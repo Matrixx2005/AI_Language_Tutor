@@ -4,7 +4,7 @@
   python scripts/eval_retrieval.py --keywords both          # đo cả hai cấu hình index_text (có/không keywords_vi)
 
 - Chỉ dùng truy vấn split=dev. Test split bị TỪ CHỐI trừ khi có --i-understand-this-uses-the-test-split
-  (Tuần 4 không chạy test split).
+  (test split để dành cho Tuần 7).
 - Không hạ cấp ngầm: Qdrant/model lỗi → dừng với lỗi rõ ràng (số liệu sai còn tệ hơn không có số liệu).
 - Mỗi lần chạy lưu một file experiments/retrieval_dev_<thời gian>.json (cấu hình, phiên bản model, git commit,
   kết quả từng truy vấn) và thêm một dòng tóm tắt vào experiments/retrieval_runs.jsonl (nhật ký mọi lần thử).
@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import statistics
 import subprocess
 import sys
 import time
@@ -150,7 +149,7 @@ def main() -> int:
     parser.add_argument("--note", default="", help="ghi chú lý do của lần chạy (lưu vào nhật ký)")
     args = parser.parse_args()
     if args.split == "test" and not args.allow_test:
-        print(f"TỪ CHỐI: test split chỉ chạy khi có {TEST_FLAG} (Tuần 4 không chạy test split).", file=sys.stderr)
+        print(f"TỪ CHỐI: test split chỉ chạy khi có {TEST_FLAG} (test split để dành cho Tuần 7).", file=sys.stderr)
         return 2
 
     base = get_settings()

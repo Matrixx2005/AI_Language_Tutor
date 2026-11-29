@@ -15,7 +15,7 @@ from app.core.config import get_settings
 from app.core.limits import AppLimits, local_day_bounds, seconds_until_local_midnight
 from app.core.errors import AppError
 from app.llm.errors import LLMContentBlockedError, LLMProviderError, LLMQuotaExhaustedError, LLMRateLimitError
-from app.llm.fake import Fail, FakeLLM, Reply
+from app.llm.fake import Fail, FakeLLM
 from app.llm.service import LLMService
 from app.models import ChatMessageRow, ChatSession, LearnerProfile, User
 from app.services import chat as chat_service
