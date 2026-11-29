@@ -62,6 +62,8 @@ def show_message(m: dict) -> None:
         if m["role"] != "assistant":
             return
         meta = [f"chế độ: {m.get('rag_mode')}"]
+        if m.get("rag_low_confidence"):
+            meta.append("KHÔNG TÌM THẤY bài học phù hợp (dưới ngưỡng tin cậy) → trả lời chung, không trích dẫn")
         if m.get("rag_fallback"):
             meta.append("HẠ CẤP về llm_only (không truy xuất được tài liệu)")
         if m.get("truncated"):

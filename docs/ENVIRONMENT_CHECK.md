@@ -817,3 +817,25 @@ Bảng nghiệm thu: `docs/WEEK5B_ACCEPTANCE.md`. Số đo: `experiments/README.
 - 4 trang Streamlit mới trên trình duyệt.
 - Chưa người nào duyệt: bài tập (0/160), taxonomy, nhãn `grading_v1`, 79 truy vấn v2.
 - Độ trễ rewrite với lời gọi 1 câu (dùng trong chat): chưa đo.
+
+### Tuần 5B — rà soát và sửa lỗi sau nghiệm thu (2026-11-29)
+
+**Claude đã chạy:**
+- Thử thật 4 trang Streamlit mới với backend trên **DB test** (`LLM_PROVIDER=fake`, `EXERCISE_ADMIN_ENABLED=true`; tạm chép 15 bài tập validated từ DB chính sang, DB chính chỉ được đọc).
+- **Lỗi thật đã sửa:**
+  1. **Trang Duyệt bài tập bị sập** (`StreamlitDuplicateElementKey`) ngay khi danh sách có bài: ô sửa JSON và nút "Sửa và duyệt" cùng dùng key `edit_<id>`. Sửa bằng key riêng (`edits_json_` / `btn_<quyết định>_`). Thêm test hồi quy với danh sách giả; đưa key trùng cũ trở lại → test đỏ; khôi phục, `cmp` khớp. Test cũ không bắt được lỗi này vì trang bị ẩn khi chưa có mã truy cập.
+  2. **Cờ `rag_low_confidence` không hiển thị** ở React và Streamlit. Đã thêm dòng thông báo ở cả hai.
+  3. **Bộ đếm báo cáo sai:** bài trùng trong cùng lần chạy bị đếm vào `skipped_existing`. Nay đếm riêng vào `duplicates_in_run`. Thêm `test_generate_script.py` (FakeLLM, DB test, cache tạm): kiểm tra đếm trùng, bài hỏng được lưu kèm lý do, chạy lại không vi phạm UNIQUE, dry-run không gọi API, dừng khi hết `--max-calls`.
+- **Không phải lỗi code:** container PostgreSQL/Qdrant đã dừng (Docker khởi động lại) nên backend báo 500. Đã chạy `docker compose up -d --wait`.
+- **Sau khi sửa:**
+  - Trang Bài tập: mcq chấm bằng quy tắc; bài dịch gặp lỗi AI → báo `llm_invalid_response`, bài làm vẫn được giữ.
+  - Trang Lỗi của tôi: có nút "Chấm lại".
+  - Trang Duyệt: 14 bài, bấm "Duyệt" ghi người duyệt và thời gian.
+  - Trang Chất lượng: số liệu khớp báo cáo.
+  - Không trang nào sập. Đã dọn DB test (0 dòng) và dừng tiến trình thử.
+- **Kiểm tra cuối:**
+  - `pytest` không mạng, không key: **520 passed, 7 skipped**; `npm test` 21/21; build đạt.
+  - Các validator đạt; `alembic check` không lệch trên cả hai DB; quét secret sạch.
+  - Không dùng thêm lời gọi Gemini nào (tổng tuần vẫn 119).
+
+**Chưa kiểm chứng:** thao tác trên trình duyệt thật (AppTest chạy app trong tiến trình, không phải trình duyệt).

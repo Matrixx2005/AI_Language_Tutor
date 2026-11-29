@@ -127,3 +127,23 @@ def test_new_exercise_pages_do_not_crash_when_backend_down(monkeypatch):
         assert not at.exception, page
     at.switch_page("pages/10_duyet_bai_tap.py").run()
     assert any("STREAMLIT_ACCESS_CODE" in i.value for i in at.info)  # trang duyệt bị ẩn khi chưa có mã
+
+
+def test_review_page_renders_queue_without_duplicate_widget_keys(monkeypatch):
+    """Hồi quy: ô sửa JSON và nút 'Sửa và duyệt' từng trùng key 'edit_<id>' → StreamlitDuplicateElementKey."""
+    import api
+
+    queue = [{"exercise_id": f"00000000-0000-0000-0000-00000000000{i}", "exercise_type": "mcq", "level_code": "A1",
+              "document_id": "gram-en-a1-be-001", "validation_status": "validated", "prompt_payload": {"question": "q"},
+              "answer_key": {"answer": "a"}, "explanation": "e", "reject_reasons": [], "generation_meta": {},
+              "review_status": "unreviewed", "reviewer": None, "reviewed_at": None} for i in (1, 2)]
+    monkeypatch.setattr(api.ApiClient, "admin_queue", lambda self, status=None: queue)
+    monkeypatch.setenv("STREAMLIT_ACCESS_CODE", "ma")
+    monkeypatch.delenv("STREAMLIT_PUBLIC_MODE", raising=False)
+    at = AppTest.from_file(str(APP_DIR / "app.py"), default_timeout=30).run()
+    at.text_input[0].input("ma")
+    at.button[0].click().run()
+    at.session_state["token"] = "t"
+    at.switch_page("pages/10_duyet_bai_tap.py").run()
+    assert not at.exception
+    assert len(at.expander) == 2 and len([b for b in at.button if b.label in ("Duyệt", "Từ chối", "Sửa và duyệt")]) == 6

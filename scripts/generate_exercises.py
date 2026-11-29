@@ -97,6 +97,7 @@ def run(*, target: str, provider: str, max_calls: int, check_max_calls: int, per
               "skipped_existing": 0, "duplicates_in_run": 0, "reject_reasons": Counter(), "independent": Counter(),
               "by_type": Counter(), "stopped": None, "llm_errors": []}
     pending: list = []  # (lesson, draft, reasons, model)
+    run_hashes: set[str] = set()
     try:
         for index, lesson in enumerate(lessons):
             if top_up and validated_per_doc.get(lesson.document_id, 0) >= 3:
@@ -118,9 +119,13 @@ def run(*, target: str, provider: str, max_calls: int, check_max_calls: int, per
             for item in output.items:
                 d = to_draft(item, lesson)
                 h = content_hash(language, d.exercise_type, d.payload, config)
-                if h in existing:
+                if h in run_hashes:  # trùng với bài vừa sinh trong CÙNG lần chạy
+                    report["duplicates_in_run"] += 1
+                    continue
+                if h in existing:  # đã có trong DB từ trước (chạy lại)
                     report["skipped_existing"] += 1
                     continue
+                run_hashes.add(h)
                 reasons = validate_draft(d, config, lesson_ids, existing)
                 existing.add(h)
                 report["drafts"] += 1

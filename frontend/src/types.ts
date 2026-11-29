@@ -53,6 +53,9 @@ export interface ChatMessage {
   /** Chế độ THỰC SỰ dùng cho câu trả lời (llm_only khi hạ cấp); null ở tin người dùng / dữ liệu cũ. */
   rag_mode?: RagMode | null
   rag_fallback?: boolean
+  /** Tài liệu không đủ tin cậy (RAG_MIN_CONFIDENCE) → trả lời không dựa vào bài học. */
+  rag_low_confidence?: boolean
+  invalid_citations?: number[]
   sources?: ChatSource[] | null
 }
 

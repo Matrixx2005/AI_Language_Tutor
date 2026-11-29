@@ -335,6 +335,7 @@ function MessageBubble({ message, onRetry }: { message: ChatMessage; onRetry?: (
     <div className="max-w-[85%] space-y-1.5">
       <RichText text={message.content} />
       {message.truncated && <p className="text-xs text-[#8a6d2f]">Câu trả lời có thể bị cắt, hãy hỏi tiếp để xem phần còn lại.</p>}
+      {message.rag_low_confidence && <p className="text-xs text-[#8a6d2f]">Không tìm thấy bài học phù hợp với câu hỏi này; câu trả lời là giải thích chung, không dựa vào tài liệu của ứng dụng.</p>}
       {message.rag_fallback && <p className="text-xs text-[#8a6d2f]">Không truy xuất được tài liệu lúc này nên câu trả lời không dùng tài liệu (không có nguồn).</p>}
       {hasNoValidCitation(message.sources) && <p className="text-xs text-[#8a6d2f]">Câu trả lời không trích dẫn tài liệu nào bên dưới — hãy kiểm tra lại.</p>}
       {message.sources && message.sources.length > 0 && <SourceList sources={message.sources} />}
