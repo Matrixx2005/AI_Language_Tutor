@@ -209,3 +209,33 @@ def test_prefer_rule_graded_skips_llm_types_but_explicit_type_still_works(client
     assert "translate_vi_en" not in seen and set(seen) <= {"mcq", "cloze"}
     explicit = client.get("/api/v1/exercises/next?type=translate_vi_en", headers=headers).json()
     assert explicit["exercise_type"] == "translate_vi_en"  # người học chủ động chọn dạng → vẫn được
+
+
+# ---------- Tuần 7A: thông tin kết quả cho giao diện ----------
+
+
+def test_submit_result_has_stars_review_box_and_public_prompt_only(client, register_and_login, bank, db_session):
+    headers = register_and_login()
+    wrong = submit(client, headers, bank["mcq"], "a").json()
+    assert wrong["stars_earned"] == 0 and wrong["review"]["box_before"] is None and wrong["review"]["box"] == 1
+    assert wrong["exercise_type"] == "mcq" and wrong["prompt"]["question"] == "I have ___ apple."
+    item = db_session.scalar(select(ReviewItem).where(ReviewItem.exercise_id == bank["mcq"].exercise_id))
+    from datetime import datetime, timedelta, timezone
+    item.due_at = datetime.now(timezone.utc) - timedelta(minutes=1)
+    db_session.flush()
+    again = submit(client, headers, bank["mcq"], "an").json()
+    assert again["is_correct"] and again["stars_earned"] == 0  # không phải lần đầu → không có sao
+    assert (again["review"]["box_before"], again["review"]["box"]) == (1, 2)
+    first_ok = submit(client, headers, bank["cloze"], "an").json()
+    assert first_ok["stars_earned"] == 1 and first_ok["review"] is None
+    hist = client.get("/api/v1/exercises/history", headers=headers).json()
+    assert all("answer_key" not in h and h["prompt"] for h in hist)
+
+
+def test_pending_result_has_no_stars_review_or_solution(client, register_and_login, bank):
+    use_llm(client, FakeLLM(default=Fail(LLMTimeoutError())))
+    headers = register_and_login()
+    r = submit(client, headers, bank["translate"], "I has apple")
+    attempt_id = r.json()["error"]["details"][0]["attempt_id"]
+    hist = next(h for h in client.get("/api/v1/exercises/history", headers=headers).json() if h["attempt_id"] == attempt_id)
+    assert hist["grading_status"] == "pending" and hist["solution"] is None and hist["stars_earned"] is None

@@ -50,15 +50,16 @@ def submit(exercise_id: uuid.UUID, data: Annotated[AttemptCreate, Body()], user:
            limits: Limits, llm: GraderLLM) -> AttemptRead:
     """Nộp bài. mcq/cloze/reorder chấm bằng quy tắc. Bài cần AI chấm mà AI lỗi: bài làm vẫn được lưu (pending),
     API trả mã lỗi ổn định kèm details.attempt_id để gọi POST /exercises/attempts/{attempt_id}/regrade."""
+    box_before = learning.review_box(db, user, exercise_id)
     attempt, ex = service.submit_attempt(db, llm, user, exercise_id, data.answer.model_dump(), limits)
-    return AttemptRead(**service.attempt_view(attempt, ex))
+    return AttemptRead(**service.attempt_view(attempt, ex), **learning.result_extras(db, user, attempt, ex, box_before))
 
 
 @router.post("/exercises/attempts/{attempt_id}/regrade", response_model=AttemptRead)
 def regrade(attempt_id: uuid.UUID, user: CurrentUser, db: DbSession, limits: Limits, llm: GraderLLM) -> AttemptRead:
     """Chấm lại bài 'pending'. Đã chấm thì trả nguyên kết quả (idempotent, không tốn lượt)."""
     attempt, ex = service.regrade(db, llm, user, attempt_id, limits)
-    return AttemptRead(**service.attempt_view(attempt, ex))
+    return AttemptRead(**service.attempt_view(attempt, ex), **learning.result_extras(db, user, attempt, ex, None))
 
 
 @router.get("/review/due", response_model=list[ExerciseRead])

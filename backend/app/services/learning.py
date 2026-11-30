@@ -91,6 +91,24 @@ def after_grade(db: Session, user: User, attempt: ExerciseAttempt, ex: Exercise,
         item.box, item.due_at, item.lapses, item.last_result = s.box, s.due_at, s.lapses, s.last_result
 
 
+def review_box(db: Session, user: User, exercise_id) -> int | None:
+    """Hộp Leitner hiện tại của bài (None = chưa có thẻ hoặc đã hoàn tất) — đọc TRƯỚC khi nộp để báo lên/xuống hộp."""
+    item = db.scalar(select(ReviewItem).where(ReviewItem.user_id == user.user_id, ReviewItem.exercise_id == exercise_id))
+    return item.box if item is not None and item.due_at is not None else None
+
+
+def result_extras(db: Session, user: User, attempt: ExerciseAttempt, ex: Exercise, box_before: int | None) -> dict:
+    """Thông tin hiển thị sau khi chấm: sao (chỉ lần nộp đầu, làm đúng) và trạng thái thẻ ôn. Chưa chấm → không có gì."""
+    if attempt.grading_status != "graded":
+        return {"stars_earned": None, "review": None}
+    cfg = get_language_config(ex.language_code).learning
+    stars = (cfg.stars or {}).get(ex.exercise_type, 0) if cfg and attempt.is_correct and is_first_attempt(db, attempt) else 0
+    item = db.scalar(select(ReviewItem).where(ReviewItem.user_id == user.user_id, ReviewItem.exercise_id == ex.exercise_id))
+    review = None if item is None else {"box_before": box_before, "box": item.box, "due_at": item.due_at,
+                                        "completed": item.due_at is None, "lapses": item.lapses}
+    return {"stars_earned": stars, "review": review}
+
+
 # ---------- Trạng thái người học ----------
 
 

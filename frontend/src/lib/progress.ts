@@ -1,0 +1,105 @@
+/** Logic thuần cho trang Tiến bộ và Lỗi của tôi (Tuần 7A). */
+import type { Attempt, ErrorTypeInfo, LessonInfo } from '../types'
+
+export function percent(value: number | null | undefined): string {
+  if (value == null || Number.isNaN(value)) return '—'
+  return `${Math.round(value * 100)}%`
+}
+
+/** Nhãn mức thành thạo hiển thị (không chỉ dựa vào màu). Ngưỡng hiển thị khớp cấu hình tạm thời của máy chủ (0,3 / 0,75). */
+export function masteryLabel(m: number): { label: string; tone: 'wrong' | 'warning' | 'correct' } {
+  if (m < 0.3) return { label: 'Cần luyện', tone: 'wrong' }
+  if (m < 0.75) return { label: 'Đang tiến bộ', tone: 'warning' }
+  return { label: 'Vững', tone: 'correct' }
+}
+
+/** Chiều cao cột (0..max) cho biểu đồ hoạt động; cột có giá trị > 0 luôn cao ít nhất 2 đơn vị để còn thấy. */
+export function barHeights(values: number[], max: number): number[] {
+  const top = Math.max(1, ...values)
+  return values.map((v) => (v <= 0 ? 0 : Math.max(2, Math.round((v / top) * max))))
+}
+
+/** "2026-11-30" → "30/11" (ngày địa phương do máy chủ đã tính). */
+export function shortDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso)
+  return m ? `${Number(m[3])}/${Number(m[2])}` : iso
+}
+
+export function streakText(days: number): string {
+  if (days <= 0) return 'Bắt đầu chuỗi ngày học hôm nay nhé!'
+  if (days === 1) return '1 ngày — khởi đầu tốt!'
+  return `${days} ngày liên tiếp`
+}
+
+export function goalText(done: number, goal: number): string {
+  if (done >= goal) return `Đã đạt mục tiêu hôm nay (${done}/${goal}) 🎉`
+  return `${done}/${goal} bài hôm nay — còn ${goal - done} bài`
+}
+
+export function clampGoal(value: number): number {
+  if (!Number.isFinite(value)) return 10
+  return Math.min(50, Math.max(1, Math.round(value)))
+}
+
+export interface ErrorGroup {
+  id: string
+  name: string
+  description: string
+  count: number
+  examples: { answer: string; correct: string | null; prompt: string; at: string }[]
+  /** Chủ đề (document_id) để "Luyện lại": chủ đề người học hay sai nhất với loại lỗi này, nếu không có thì chủ đề đầu trong taxonomy. */
+  practiceTopic: string | null
+  example: { wrong: string; right: string } | null
+}
+
+function promptText(prompt: Record<string, unknown> | null | undefined): string {
+  if (!prompt) return ''
+  const p = prompt as { question?: string; sentence?: string; source_vi?: string; tokens?: string[] }
+  return p.question || p.sentence || p.source_vi || (p.tokens ? p.tokens.join(' / ') : '')
+}
+
+/**
+ * Nhóm lỗi theo loại (taxonomy) từ lịch sử bài làm ĐÃ CHẤM của chính người dùng. Bài pending bị bỏ qua
+ * (chưa có đáp án). `counts` (từ /errors/summary, 30 ngày) quyết định thứ tự; thiếu thì đếm từ lịch sử.
+ */
+export function groupErrors(history: Attempt[], types: ErrorTypeInfo[], counts: { error_type: string; count: number }[], maxExamples = 3): ErrorGroup[] {
+  const info = new Map(types.map((t) => [t.id, t]))
+  const groups = new Map<string, ErrorGroup>()
+  const topicHits = new Map<string, Map<string, number>>()
+  const get = (id: string) => {
+    let g = groups.get(id)
+    if (!g) {
+      const t = info.get(id)
+      g = { id, name: t?.name_vi ?? (id === 'other' ? 'Lỗi khác' : id), description: t?.description_vi ?? '', count: 0, examples: [],
+        practiceTopic: t?.topics[0] ?? null, example: t ? { wrong: t.example_wrong, right: t.example_right } : null }
+      groups.set(id, g)
+    }
+    return g
+  }
+  for (const a of history) {
+    if (a.grading_status !== 'graded' || a.is_correct) continue
+    for (const id of a.error_types) {
+      const g = get(id)
+      g.count += 1
+      if (g.examples.length < maxExamples) {
+        g.examples.push({ answer: String(a.answer?.text ?? ''), correct: a.solution?.correct_answers[0] ?? null, prompt: promptText(a.prompt), at: a.created_at })
+      }
+      if (a.document_id) {
+        const hits = topicHits.get(id) ?? new Map<string, number>()
+        hits.set(a.document_id, (hits.get(a.document_id) ?? 0) + 1)
+        topicHits.set(id, hits)
+      }
+    }
+  }
+  for (const c of counts) get(c.error_type).count = Math.max(get(c.error_type).count, c.count)
+  for (const [id, hits] of topicHits) {
+    const best = [...hits.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0]
+    if (best) get(id).practiceTopic = best[0]
+  }
+  return [...groups.values()].sort((x, y) => y.count - x.count || x.name.localeCompare(y.name))
+}
+
+export function lessonTitle(lessons: LessonInfo[], documentId: string | null | undefined): string {
+  if (!documentId) return ''
+  return lessons.find((l) => l.document_id === documentId)?.title ?? documentId
+}

@@ -22,7 +22,7 @@ export function LoginPage() {
     setError(''); setEmailError(''); setBusy(true)
     try {
       await api.login({ email, password })
-      navigate('/profile', { replace: true })
+      navigate('/learn', { replace: true })
     } catch (caught) {
       if (caught instanceof ApiRequestError && caught.code === 'auth_rate_limited') {
         // Đăng nhập sai quá nhiều lần: khóa nút theo Retry-After (đọc được nhờ CORS expose).

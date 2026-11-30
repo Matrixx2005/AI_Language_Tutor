@@ -1,0 +1,30 @@
+/** Cấu hình công khai của ngôn ngữ đang học (tên loại lỗi, tiêu đề bài học). Lưu tạm trong bộ nhớ; đăng xuất thì xóa. */
+import { useEffect, useState } from 'react'
+import { api } from '../api/client'
+import type { Language } from '../types'
+
+let cache: Promise<Language | null> | null = null
+
+export function clearLanguageCache() {
+  cache = null
+}
+
+function load(): Promise<Language | null> {
+  if (!cache) {
+    cache = api.getMyProfile()
+      .then((p) => api.getLanguage(p.language_code))
+      .catch(() => { cache = null; return null }) // lỗi → lần sau thử lại; trang vẫn chạy với id thô
+  }
+  return cache
+}
+
+export function useLanguageInfo() {
+  const [language, setLanguage] = useState<Language | null>(null)
+  useEffect(() => {
+    let active = true
+    load().then((l) => { if (active) setLanguage(l) })
+    return () => { active = false }
+  }, [])
+  const errorNames: Record<string, string> = Object.fromEntries((language?.error_types ?? []).map((t) => [t.id, t.name_vi]))
+  return { language, errorNames, lessons: language?.lessons ?? [], errorTypes: language?.error_types ?? [] }
+}

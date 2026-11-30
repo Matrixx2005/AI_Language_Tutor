@@ -1,6 +1,11 @@
 import { parseRetryAfter } from '../lib/time'
 import type {
   ApiError,
+  Attempt,
+  Dashboard,
+  ErrorSummary,
+  Exercise,
+  ReviewSummary,
   ChatMessage,
   ChatSession,
   ChatTurn,
@@ -119,9 +124,13 @@ class ApiClient {
   }
 
   /** `ragMode` bỏ trống = chế độ mặc định của máy chủ (RAG_MODE). */
-  sendChatMessage(sessionId: string, content: string, ragMode?: RagMode) {
+  /** `attemptId`: hỏi gia sư về một bài làm ĐÃ CHẤM của chính mình (máy chủ kiểm tra quyền sở hữu). */
+  sendChatMessage(sessionId: string, content: string, ragMode?: RagMode, attemptId?: string) {
+    const body: Record<string, string> = { content }
+    if (ragMode) body.rag_mode = ragMode
+    if (attemptId) body.attempt_id = attemptId
     return this.request<ChatTurn>(`/chat/sessions/${encodeURIComponent(sessionId)}/messages`, {
-      method: 'POST', body: JSON.stringify(ragMode ? { content, rag_mode: ragMode } : { content }),
+      method: 'POST', body: JSON.stringify(body),
     })
   }
 
@@ -153,6 +162,53 @@ class ApiClient {
 
   applyPlacement(attemptId: string) {
     return this.request<Profile>(`/placement/attempts/${encodeURIComponent(attemptId)}/apply`, { method: 'POST' })
+  }
+
+  // ---------- Bài tập, ôn tập, tiến bộ (Tuần 7A) ----------
+
+  /** Bài tiếp theo (không kèm đáp án) + lý do đề xuất. */
+  nextExercise(filter: { topic?: string | null; type?: string | null } = {}) {
+    const params = new URLSearchParams()
+    if (filter.topic) params.set('topic', filter.topic)
+    if (filter.type) params.set('type', filter.type)
+    const query = params.toString()
+    return this.request<Exercise>(`/exercises/next${query ? `?${query}` : ''}`)
+  }
+
+  submitAttempt(exerciseId: string, text: string) {
+    return this.request<Attempt>(`/exercises/${encodeURIComponent(exerciseId)}/attempts`, {
+      method: 'POST', body: JSON.stringify({ answer: { text } }),
+    })
+  }
+
+  /** Chấm lại bài pending; idempotent (đã chấm thì trả nguyên kết quả, không tốn lượt). */
+  regradeAttempt(attemptId: string) {
+    return this.request<Attempt>(`/exercises/attempts/${encodeURIComponent(attemptId)}/regrade`, { method: 'POST' })
+  }
+
+  exerciseHistory() {
+    return this.request<Attempt[]>('/exercises/history')
+  }
+
+  reviewDue() {
+    return this.request<Exercise[]>('/review/due')
+  }
+
+  reviewSummary() {
+    return this.request<ReviewSummary>('/review/summary')
+  }
+
+  dashboard() {
+    return this.request<Dashboard>('/dashboard')
+  }
+
+  errorSummary() {
+    return this.request<ErrorSummary>('/errors/summary')
+  }
+
+  /** Người học XÁC NHẬN đề xuất lên cấp (máy chủ chỉ cho khi đủ điều kiện). */
+  levelUp() {
+    return this.request<{ current_level_code: string }>('/learning/level-up', { method: 'POST' })
   }
 }
 

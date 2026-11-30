@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check, Target, UserRound } from 'lucide-react'
 import { ApiRequestError, api } from '../api/client'
 import { FormMessage } from '../components/FormMessage'
@@ -41,6 +42,11 @@ export function ProfilePage() {
   return <div className="mx-auto max-w-5xl">
     <div className="mb-8"><p className="text-sm font-medium text-[#43836a]">KHÔNG GIAN CỦA BẠN</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Hồ sơ học tập</h1><p className="mt-2 text-[#74867e]">Điều chỉnh thông tin để hành trình học phù hợp với bạn.</p></div>
     {error && <div className="mb-5"><FormMessage>{error}</FormMessage></div>}
+    <nav aria-label="Lối tắt" className="mb-6 flex flex-wrap gap-3">
+      <Link to="/placement" className="secondary-button">Kiểm tra đầu vào</Link>
+      <Link to="/errors" className="secondary-button">Lỗi của tôi</Link>
+      <Link to="/dashboard" className="secondary-button">Tiến bộ &amp; mục tiêu ngày</Link>
+    </nav>
     <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
       <aside className="rounded-[1.75rem] bg-[#234d40] p-7 text-white sm:p-8"><span className="grid size-12 place-items-center rounded-2xl bg-white/10"><UserRound /></span><p className="mt-7 text-sm text-white/60">Tài khoản</p><h2 className="mt-1 break-all text-xl font-semibold">{profile?.display_name || profile?.email}</h2>{profile?.display_name && <p className="mt-1 break-all text-sm text-white/65">{profile.email}</p>}
         <div className="mt-8 border-t border-white/15 pt-6"><p className="text-sm text-white/60">Ngôn ngữ đang học</p><p className="mt-2 flex items-center gap-2 font-medium">{profile?.language_code.toUpperCase()} <ArrowUpRight size={16} className="text-[#a4d4b9]" /></p></div>

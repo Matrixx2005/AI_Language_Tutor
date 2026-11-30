@@ -278,11 +278,15 @@ npm ci                             # cài đúng phiên bản trong package-lock
 npm run dev                        # → http://localhost:5173 (hoặc http://127.0.0.1:5173)
 ```
 
-Giao diện tiếng Việt: đăng ký → đăng nhập → hồ sơ (chọn trình độ từ danh sách) → đăng xuất. Token lưu trong `sessionStorage` (mất khi đóng tab). Vite được ghim cổng 5173: nếu cổng bận, lệnh báo lỗi thay vì tự đổi sang cổng khác (cổng khác sẽ bị CORS chặn).
+Giao diện tiếng Việt: đăng ký → đăng nhập → **Học hôm nay** → làm bài → xem lỗi → ôn tập → xem tiến bộ → đăng xuất (xóa token và bộ nhớ tạm). Token lưu trong `sessionStorage` (mất khi đóng tab). Vite được ghim cổng 5173: nếu cổng bận, lệnh báo lỗi thay vì tự đổi sang cổng khác (cổng khác sẽ bị CORS chặn).
 
 | Trang | Nội dung |
 | --- | --- |
-| `/chat` — **Gia sư AI** | Danh sách cuộc trò chuyện, khung chat (Enter gửi, Shift+Enter xuống dòng), đếm ký tự, tin hiện ngay khi gửi, "Thử lại" khi lỗi, đếm ngược khi bị giới hạn tần suất |
+| `/learn` — **Học** (cam) | Bài tiếp theo kèm **lý do đề xuất**; làm đủ 5 dạng (trắc nghiệm phím 1–4, điền từ, sửa lỗi, sắp xếp câu bằng nút từ, dịch); bài AI chấm hiện "đang chờ chấm" và **tự chấm lại tối đa 3 lần** (5/10/20 giây, theo Retry-After); đáp án chỉ hiện **sau khi chấm**; sao, hộp ôn; phím `N` = bài tiếp theo; "Hỏi gia sư về bài này" |
+| `/review` — **Ôn** (xanh lam) | Bài đến hạn hôm nay (huy hiệu số bài trên thanh điều hướng), làm lần lượt, báo lên/xuống hộp Leitner, tổng kết, trạng thái trống |
+| `/dashboard` — **Tiến bộ** (trung tính ấm) | Chuỗi ngày, mục tiêu ngày (đổi được), hoạt động 14 ngày (SVG + bảng thay thế), độ chính xác và sao theo lần làm đầu, thành thạo theo chủ đề (có nhãn chữ), lỗi hay gặp, **đề xuất** lên cấp (người học tự bấm) |
+| `/errors` — **Lỗi của tôi** | Loại lỗi theo bảng phân loại, ví dụ từ chính bài làm đã chấm, nút "Luyện lại loại lỗi này" |
+| `/chat` — **Gia sư AI** (xanh lá) | Danh sách cuộc trò chuyện, khung chat (Enter gửi, Shift+Enter xuống dòng), đếm ký tự, tin hiện ngay khi gửi, "Thử lại" khi lỗi, đếm ngược khi bị giới hạn tần suất |
 | `/placement` — **Kiểm tra đầu vào** | 30 câu trên một trang, tiến độ "Đã trả lời X/30", nộp bài (hỏi lại nếu còn câu trống), kết quả, nhóm yếu, chủ đề cần ôn, xem lại đáp án, nút "Dùng trình độ này" |
 
 **Làm giao diện mà không tốn hạn mức Gemini:** đặt `LLM_PROVIDER=fake` trong `.env` rồi khởi động lại backend. Gia sư trả một câu cố định (`Đây là câu trả lời thử nghiệm từ FakeLLM…`), không gọi mạng; lượt `fake` không tính vào giới hạn ngày (vẫn tính giới hạn 6 tin/phút). Placement không dùng AI nên chạy giống hệt ở cả hai chế độ.
@@ -293,10 +297,13 @@ Giao diện tiếng Việt: đăng ký → đăng nhập → hồ sơ (chọn tr
 
 ```powershell
 cd frontend
-npm test                           # = node --test tests/*.test.ts
+npm test                           # = node --test tests/*.test.ts  +  vitest (tests/components, jsdom)
 ```
 
-Các test nằm trong `frontend/tests/` và kiểm các hàm thuần ở `src/lib/` (đọc `Retry-After`, định dạng thời gian chờ, mã lỗi, gộp lượt chat đã thử lại, chọn phiên, lượt placement mới nhất…). Giao diện React (bấm, gõ, bố cục) **không** được test tự động — cần thử trên trình duyệt.
+- `tests/*.test.ts` (`node:test`): hàm thuần ở `src/lib/` — lý do đề xuất, chấm lại có giới hạn, hộp Leitner, nhóm lỗi, tương phản màu của **mọi cặp token** (`src/styles/tokens.ts` ↔ `tokens.css`), kiểm tra tĩnh (không `dangerouslySetInnerHTML`, không three/WebGL, token chỉ ở `api/client.ts`).
+- `tests/components/*.test.tsx` (vitest + Testing Library, Tuần 7A; API giả, không mạng): escape nội dung API, phím tắt, reorder, đáp án chỉ sau khi chấm, polling tối đa 3 lần, trạng thái trống, bảng thay thế biểu đồ, đăng xuất. Chạy qua `tests/run-vitest.mjs` (chuẩn hóa chữ ổ đĩa trên Windows).
+- Màu theo tính năng ở `src/styles/tokens.ts`; `MascotSlot` là khung cố định chờ gắn nhân vật sau này.
+- Bố cục thật trên trình duyệt (360px, bàn phím, trình đọc màn hình) **chưa** được kiểm tự động — xem checklist trong `docs/WEEK7_ACCEPTANCE.md`.
 
 ## 6b. Streamlit test console (Tuần 5A)
 

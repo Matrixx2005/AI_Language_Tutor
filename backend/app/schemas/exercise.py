@@ -51,6 +51,13 @@ class AttemptRead(BaseModel):
     answer: dict[str, Any]
     created_at: datetime
     solution: Solution | None = None  # chỉ có khi grading_status='graded'
+    # Tuần 7A (chỉ thêm, phục vụ giao diện): đề công khai của bài (như ExerciseRead.prompt), không có đáp án.
+    exercise_type: str | None = None
+    document_id: str | None = None
+    prompt: dict[str, Any] | None = None
+    # Chỉ có ở phản hồi nộp/chấm lại: sao nhận được (0 nếu sai hoặc không phải lần đầu; None khi chưa chấm) và hộp Leitner.
+    stars_earned: int | None = None
+    review: dict[str, Any] | None = None
 
 
 class ReviewIn(BaseModel):

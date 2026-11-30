@@ -1,0 +1,50 @@
+/** Trạng thái tải / lỗi / trống dùng chung cho các trang tính năng (Tuần 7A). */
+import { AlertCircle, Clock, Inbox, RotateCcw } from 'lucide-react'
+import { ApiRequestError } from '../api/client'
+import { busyMessage, messageForCode } from '../lib/apiErrors'
+import { formatWait } from '../lib/time'
+
+export function LoadingState({ label = 'Đang tải…' }: { label?: string }) {
+  return (
+    <div className="flex items-center justify-center gap-3 py-14 text-sm muted-text" role="status" aria-live="polite">
+      <span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-[var(--fborder,#c9ddd1)] border-t-[var(--accent,#28765c)] motion-reduce:animate-none" />
+      {label}
+    </div>
+  )
+}
+
+export interface UiError { status: number; code: string; message: string; retryAfter?: number; busy: boolean }
+
+/** Chuyển lỗi bất kỳ thành thông điệp tiếng Việt; lỗi giới hạn/AI bận được đánh dấu `busy` (không phải lỗi người học). */
+export function toUiError(caught: unknown): UiError {
+  if (caught instanceof ApiRequestError) {
+    const busy = busyMessage(caught.status, caught.code)
+    return { status: caught.status, code: caught.code, message: busy ?? messageForCode(caught.code, caught.message), retryAfter: caught.retryAfterSeconds, busy: busy !== null }
+  }
+  return { status: 0, code: 'unknown', message: messageForCode(null), busy: false }
+}
+
+export function ErrorState({ error, onRetry, compact = false }: { error: UiError; onRetry?: () => void; compact?: boolean }) {
+  const Icon = error.busy ? Clock : AlertCircle
+  return (
+    <div role="alert" className={`flex flex-wrap items-start gap-3 rounded-2xl ${error.busy ? 'status-warning' : 'status-wrong'} ${compact ? 'px-4 py-3' : 'px-5 py-4'}`}>
+      <Icon size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
+      <div className="min-w-0 flex-1 text-sm">
+        <p className="font-semibold">{error.message}</p>
+        {error.retryAfter ? <p className="mt-0.5">Thử lại sau khoảng {formatWait(error.retryAfter)}.</p> : null}
+      </div>
+      {onRetry ? <button type="button" onClick={onRetry} className="ghost-button"><RotateCcw size={15} aria-hidden="true" />Thử lại</button> : null}
+    </div>
+  )
+}
+
+export function EmptyState({ title, children, action }: { title: string; children?: React.ReactNode; action?: React.ReactNode }) {
+  return (
+    <div className="feature-card flex flex-col items-center gap-3 px-6 py-12 text-center">
+      <Inbox size={28} aria-hidden="true" className="accent-text" />
+      <h2 className="text-lg font-semibold strong-text">{title}</h2>
+      {children ? <div className="max-w-md text-sm muted-text">{children}</div> : null}
+      {action}
+    </div>
+  )
+}

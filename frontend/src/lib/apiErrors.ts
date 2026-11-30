@@ -7,6 +7,8 @@ export const LIMIT_CODES = [
   'chat_busy',
   'service_busy',
   'auth_rate_limited',
+  'exercise_rate_limited',
+  'exercise_daily_limit_reached',
 ] as const
 
 /** Lỗi phía gia sư AI (nhà cung cấp LLM). */
@@ -46,6 +48,25 @@ const MESSAGES: Record<string, string> = {
   placement_superseded: 'Đã có kết quả mới hơn.',
   placement_not_completed: 'Hãy nộp bài trước khi cập nhật trình độ.',
   placement_not_found: 'Không tìm thấy bài kiểm tra.',
+  // Bài tập, ôn tập (Tuần 7A)
+  exercise_rate_limited: 'Bạn nộp bài hơi nhanh, nghỉ một chút rồi làm tiếp nhé.',
+  exercise_daily_limit_reached: 'Bạn đã làm rất nhiều bài hôm nay! Hẹn gặp lại vào ngày mai.',
+  exercise_not_available: 'Chưa có bài phù hợp lúc này.',
+  exercise_not_found: 'Không tìm thấy bài tập.',
+  exercise_attempt_not_found: 'Không tìm thấy bài làm.',
+  attempt_not_graded: 'Bài làm chưa chấm xong nên gia sư chưa thể giải thích.',
+  level_up_not_eligible: 'Chưa đủ điều kiện lên trình độ tiếp theo.',
+}
+
+/**
+ * Thông điệp thân thiện khi bị giới hạn hoặc AI bận (429/503, lỗi nhà cung cấp AI): nói rõ KHÔNG phải lỗi của người học.
+ * null = không thuộc nhóm này.
+ */
+export function busyMessage(status: number, code: string): string | null {
+  if (status !== 429 && status !== 503 && !isLlmCode(code)) return null
+  if (code === 'exercise_rate_limited' || code === 'chat_rate_limited') return MESSAGES[code]
+  if (code === 'exercise_daily_limit_reached' || code === 'chat_daily_limit_reached') return MESSAGES[code]
+  return 'Gia sư AI đang bận hoặc tạm nghỉ — không phải lỗi của bạn. Bài làm của bạn vẫn được giữ lại.'
 }
 
 /** Lỗi mà gửi lại y nguyên vô ích (phải sửa nội dung hoặc cấu hình). */

@@ -1,0 +1,90 @@
+/**
+ * Kết quả sau khi nộp (Tuần 7A). Đáp án, giải thích và bài học nguồn CHỈ hiển thị khi bài đã chấm xong (visibleSolution).
+ * Câu trả lời của người học và giải thích hiển thị dạng chữ thuần (React escape).
+ */
+import { ArrowRight, CheckCircle2, Clock, MessageCircleQuestion, RotateCcw, Star, XCircle } from 'lucide-react'
+import { boxChangeText, RESULT_TITLES, resultTone, starsText, visibleSolution } from '../lib/exercises'
+import type { Attempt } from '../types'
+
+export interface PendingInfo {
+  /** Đang chờ lần chấm lại tự động sau N giây (null = đã dừng tự động). */
+  nextInSeconds: number | null
+  autoTriesLeft: number
+  checking: boolean
+  message?: string
+}
+
+interface Props {
+  attempt: Attempt
+  errorNames?: Record<string, string>
+  pending?: PendingInfo | null
+  onNext?: () => void
+  onAskTutor?: () => void
+  onRegrade?: () => void
+  nextLabel?: string
+}
+
+const TONE_CLASS = { correct: 'status-correct', partial: 'status-warning', wrong: 'status-wrong', pending: 'status-info' } as const
+const TONE_ICON = { correct: CheckCircle2, partial: CheckCircle2, wrong: XCircle, pending: Clock } as const
+
+export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTutor, onRegrade, nextLabel = 'Bài tiếp theo' }: Props) {
+  const tone = resultTone(attempt)
+  const Icon = TONE_ICON[tone]
+  const solution = visibleSolution(attempt)
+  const stars = starsText(attempt.stars_earned)
+  const box = boxChangeText(attempt.review)
+  const feedback = typeof attempt.feedback?.feedback_vi === 'string' ? attempt.feedback.feedback_vi : null
+
+  return (
+    <section aria-live="polite" aria-label="Kết quả bài làm" className="space-y-4">
+      <div className={`flex items-start gap-3 rounded-2xl px-5 py-4 ${TONE_CLASS[tone]}`}>
+        <Icon size={22} aria-hidden="true" className="mt-0.5 shrink-0" />
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg font-semibold">{RESULT_TITLES[tone]}</h2>
+          {tone === 'pending'
+            ? <p className="mt-1 text-sm">{pending?.message ?? 'Bài làm của bạn đã được lưu an toàn. Đáp án sẽ hiện khi chấm xong.'}</p>
+            : feedback && <p className="mt-1 text-sm">{feedback}</p>}
+        </div>
+        {stars && <span className="chip status-correct" aria-label={`Bạn nhận được ${attempt.stars_earned} sao`}><Star size={14} aria-hidden="true" />{stars}</span>}
+      </div>
+
+      {tone === 'pending' && pending && (
+        <p className="text-sm muted-text" role="status">
+          {pending.checking ? 'Đang thử chấm lại…'
+            : pending.nextInSeconds != null ? `Sẽ tự thử chấm lại sau ${pending.nextInSeconds} giây (còn ${pending.autoTriesLeft} lần tự động).`
+              : 'Đã dừng tự động chấm lại để tiết kiệm lượt AI. Bạn có thể bấm "Chấm lại" hoặc xem sau ở trang Lỗi của tôi.'}
+        </p>
+      )}
+
+      {attempt.answer?.text && (
+        <p className="text-sm"><span className="muted-text">Bạn trả lời: </span><span className="font-medium">{attempt.answer.text}</span></p>
+      )}
+
+      {solution && (
+        <div className="card space-y-2 px-5 py-4 text-sm" data-testid="solution">
+          {solution.correct_answers.length > 0 && (
+            <p><span className="muted-text">Đáp án đúng: </span><strong>{solution.correct_answers.join(' / ')}</strong></p>
+          )}
+          {solution.explanation && <p className="leading-relaxed">{solution.explanation}</p>}
+          {attempt.error_types.length > 0 && tone !== 'correct' && (
+            <p className="flex flex-wrap gap-1.5"><span className="muted-text">Loại lỗi:</span>
+              {attempt.error_types.map((t) => <span key={t} className="chip status-warning">{errorNames[t] ?? t}</span>)}</p>
+          )}
+          {solution.source?.title && <p className="muted-text">Bài học liên quan: {solution.source.title}</p>}
+        </div>
+      )}
+
+      {box && <p className="chip status-info">{box}</p>}
+
+      <div className="flex flex-wrap gap-3">
+        {onNext && <button type="button" className="feature-button" onClick={onNext} aria-keyshortcuts="N"><ArrowRight size={16} aria-hidden="true" />{nextLabel} <kbd aria-hidden="true" className="text-[var(--base-text)]">N</kbd></button>}
+        {tone === 'pending' && onRegrade && (
+          <button type="button" className="ghost-button" onClick={onRegrade} disabled={pending?.checking}><RotateCcw size={15} aria-hidden="true" />Chấm lại</button>
+        )}
+        {tone !== 'pending' && onAskTutor && (
+          <button type="button" className="ghost-button" onClick={onAskTutor}><MessageCircleQuestion size={16} aria-hidden="true" />Hỏi gia sư về bài này</button>
+        )}
+      </div>
+    </section>
+  )
+}

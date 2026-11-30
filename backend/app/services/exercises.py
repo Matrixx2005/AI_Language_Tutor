@@ -76,6 +76,7 @@ def attempt_view(attempt: ExerciseAttempt, ex: Exercise) -> dict:
         "graded_by": attempt.graded_by, "is_correct": attempt.is_correct, "score": attempt.score,
         "feedback": attempt.feedback or {}, "error_types": attempt.error_types or [], "created_at": attempt.created_at,
         "answer": attempt.answer,
+        "exercise_type": ex.exercise_type, "document_id": ex.document_id, "prompt": ex.prompt_payload,
         # C0.2: đáp án/giải thích CHỈ khi đã chấm xong (bài 'pending' có thể còn đang chờ AI chấm).
         "solution": solution(ex) if attempt.grading_status == "graded" else None,
     }

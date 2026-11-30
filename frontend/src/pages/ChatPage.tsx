@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
-import { AlertTriangle, Bot, Info, MessageSquarePlus, RotateCcw, Send, ShieldAlert } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import { MascotSlot } from '../components/MascotSlot'
+import { AlertTriangle, Bot, FileQuestion, Info, MessageSquarePlus, RotateCcw, Send, ShieldAlert, X } from 'lucide-react'
 import { ApiRequestError, api } from '../api/client'
 import { FormMessage } from '../components/FormMessage'
 import { Loading } from '../components/Loading'
@@ -54,6 +56,13 @@ export function ChatPage() {
   /** '' = theo chế độ mặc định của máy chủ. */
   const [ragMode, setRagMode] = useState<RagMode | ''>('')
   const countdown = useCountdown()
+  /** Tuần 7A: "Hỏi gia sư về bài này" mở /chat?attempt=<id>; máy chủ kiểm tra bài làm thuộc người dùng và đã chấm. */
+  const [searchParams, setSearchParams] = useSearchParams()
+  const attemptId = searchParams.get('attempt')
+  const clearAttempt = useCallback(() => setSearchParams({}, { replace: true }), [setSearchParams])
+  useEffect(() => {
+    if (attemptId) setText((t) => t || 'Vì sao mình làm sai bài này? Giải thích giúp mình nhé.')
+  }, [attemptId])
   const endRef = useRef<HTMLDivElement>(null)
   /** Phiên vừa được tạo NGAY trong lúc gửi tin: không xóa tin đang chờ, không tải lại lịch sử rỗng. */
   const createdWhileSendingRef = useRef<string | null>(null)
@@ -140,7 +149,8 @@ export function ChatPage() {
         setSessions((list) => [created, ...list])
         setSelectedId(sessionId)
       }
-      const turn = await api.sendChatMessage(sessionId, trimmed, ragMode || undefined)
+      const turn = await api.sendChatMessage(sessionId, trimmed, ragMode || undefined, attemptId || undefined)
+      if (attemptId) clearAttempt() // chỉ gắn bài làm vào câu hỏi đầu tiên
       if (!isForCurrentSession(sessionId, selectedIdRef.current)) {
         // Người dùng đã sang phiên khác (nút đổi phiên bị khóa khi đang gửi, đây là lớp chặn thứ hai):
         // tin đã lưu ở máy chủ, sẽ hiện khi mở lại phiên đó; chỉ làm mới danh sách phiên.
@@ -169,6 +179,11 @@ export function ChatPage() {
         setLimitError(error)
         countdown.start(retryAfter ?? FALLBACK_WAIT_SECONDS)
         if (current) setPending({ content: trimmed, state: 'failed', error })
+      } else if (error.code === 'attempt_not_graded' || error.code === 'exercise_attempt_not_found') {
+        if (current) setPending(null)
+        clearAttempt()
+        setText(trimmed)
+        setComposerError(error.message)
       } else if (!canRetry(error.code)) {
         // Phải sửa nội dung (quá dài, sai định dạng...): trả nội dung về ô nhập.
         if (current) setPending(null)
@@ -221,11 +236,17 @@ export function ChatPage() {
 
   return <div className="mx-auto max-w-6xl">
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div><p className="text-sm font-medium text-[#43836a]">GIA SƯ AI</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Hỏi đáp tiếng Anh</h1></div>
+      <div data-feature="chat" className="flex items-center gap-4"><MascotSlot feature="chat" /><div><p className="text-sm font-medium text-[var(--chat-accent)]">GIA SƯ AI</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Hỏi đáp tiếng Anh</h1></div></div>
       <button type="button" className="secondary-button lg:hidden" aria-expanded={showSessions} onClick={() => setShowSessions((v) => !v)}>
         Các cuộc trò chuyện ({sessions.length})
       </button>
     </div>
+
+    {attemptId && <div role="status" className="status-info mb-5 flex flex-wrap items-start gap-3 rounded-2xl px-4 py-3 text-sm">
+      <FileQuestion size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
+      <p className="min-w-0 flex-1">Câu hỏi tiếp theo sẽ kèm <strong>bài làm đã chấm</strong> của bạn: gia sư thấy câu trả lời của bạn, đáp án và bài học liên quan.</p>
+      <button type="button" className="ghost-button" onClick={clearAttempt}><X size={14} aria-hidden="true" />Bỏ đính kèm</button>
+    </div>}
 
     <div className="grid gap-5 lg:grid-cols-[17rem_1fr]">
       <aside className={`${showSessions ? 'block' : 'hidden'} rounded-[1.5rem] bg-white p-4 lg:block`} aria-label="Danh sách cuộc trò chuyện">

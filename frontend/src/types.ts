@@ -6,6 +6,8 @@ export interface Profile {
   current_level_code: string
   native_language_code: string
   learning_goal: string | null
+  /** Mục tiêu số bài mỗi ngày (Tuần 6A; 1–50). */
+  daily_goal?: number
   created_at: string
   updated_at: string
 }
@@ -14,6 +16,7 @@ export interface ProfileUpdate {
   display_name?: string | null
   learning_goal?: string | null
   current_level_code?: string
+  daily_goal?: number
 }
 
 export interface LevelOption {
@@ -28,7 +31,21 @@ export interface Language {
   display_name: string
   display_name_vi: string
   levels: LevelOption[]
+  /** Bảng phân loại lỗi và tiêu đề bài học (công khai, Tuần 7A). */
+  error_types?: ErrorTypeInfo[]
+  lessons?: LessonInfo[]
 }
+
+export interface ErrorTypeInfo {
+  id: string
+  name_vi: string
+  description_vi: string
+  topics: string[]
+  example_wrong: string
+  example_right: string
+}
+
+export interface LessonInfo { document_id: string; title: string; level: string }
 
 // ---------- Chat (khớp backend/app/schemas/chat.py) ----------
 
@@ -155,5 +172,106 @@ export interface PlacementAttemptSummary {
 export interface ApiError {
   code: string
   message: string
-  details?: Array<{ field: string; type: string; message: string }>
+  /** Lỗi kiểm tra dữ liệu: {field, type, message}; lỗi chấm bài AI: [{attempt_id}] (bài làm vẫn được lưu). */
+  details?: Array<Record<string, string>>
+}
+
+// ---------- Bài tập, ôn tập, tiến bộ (khớp backend/app/schemas/exercise.py, services/learning.py) ----------
+
+export type ExerciseType = 'mcq' | 'cloze' | 'error_correction' | 'reorder' | 'translate_vi_en'
+export type ReasonCode = 'review_due' | 'weak_topic' | 'new_topic' | 'practice'
+
+/** Đề bài: KHÔNG có đáp án. Trường có mặt tùy dạng bài. */
+export interface ExercisePrompt {
+  question?: string
+  options?: string[]
+  sentence?: string
+  tokens?: string[]
+  source_vi?: string
+  [key: string]: unknown
+}
+
+export interface Exercise {
+  exercise_id: string
+  language_code: string
+  level_code: string
+  exercise_type: ExerciseType
+  document_id: string
+  topic: string
+  prompt: ExercisePrompt
+  review_status: string
+  reason?: { code: string; message: string } | null
+}
+
+export interface Solution {
+  correct_answers: string[]
+  explanation: string
+  source: Record<string, string>
+}
+
+export interface ReviewResult {
+  box_before: number | null
+  box: number
+  due_at: string | null
+  completed: boolean
+  lapses: number
+}
+
+export interface Attempt {
+  attempt_id: string
+  exercise_id: string
+  grading_status: string
+  graded_by: string
+  is_correct: boolean | null
+  score: number | null
+  feedback: { verdict?: string; feedback_vi?: string; errors?: Array<{ error_type?: string; span?: string; correction?: string }>; [key: string]: unknown }
+  error_types: string[]
+  answer: { text?: string }
+  created_at: string
+  /** CHỈ có khi grading_status = 'graded'. */
+  solution?: Solution | null
+  exercise_type?: ExerciseType | null
+  document_id?: string | null
+  prompt?: ExercisePrompt | null
+  stars_earned?: number | null
+  review?: ReviewResult | null
+}
+
+export interface ReviewSummary {
+  due_today: number
+  due_tomorrow: number
+  active: number
+  completed: number
+  daily_cap: number
+  due_by_topic: Record<string, number>
+}
+
+export interface LevelSuggestion { from_level: string; to_level: string; strong_topics: number; attempts: number; status: string }
+
+export interface Dashboard {
+  streak_days: number
+  daily_goal: number
+  done_today: number
+  goal_progress: number | null
+  activity_14d: { date: string; attempts: number; correct: number }[]
+  accuracy_by_topic: Record<string, number | null>
+  accuracy_by_type: Record<string, number | null>
+  first_attempts: number
+  total_attempts: number
+  stars: number
+  mastery: { document_id: string; title: string; level: string; mastery: number }[]
+  top_errors: { error_type: string; name_vi: string; count: number }[]
+  review: ReviewSummary
+  level_suggestion: LevelSuggestion | null
+  recent_attempts: { attempt_id: string; exercise_type: string; document_id: string; grading_status: string; is_correct: boolean | null; created_at: string }[]
+}
+
+export interface ErrorSummary {
+  attempts: number
+  graded: number
+  correct: number
+  top_error_types: { error_type: string; count: number }[]
+  accuracy_by_topic: Record<string, number | null>
+  accuracy_by_type: Record<string, number | null>
+  needs_practice: { document_id: string; errors: number; wrong: number; attempts: number; error_rate: number | null }[]
 }

@@ -882,3 +882,28 @@ Bảng nghiệm thu: `docs/WEEK5B_ACCEPTANCE.md`. Số đo: `experiments/README.
 - Tham số học (trọng số, bán rã, khoảng ôn, ngưỡng lên cấp) trên người học thật.
 - 43 bài reorder mới: chưa người nào duyệt.
 - Hành vi `EXERCISE_PREFER_RULE_GRADED=auto` khi thật sự gần hết hạn mức ngày với Gemini (chỉ có test với FakeLLM tính phí giả).
+
+## Tuần 7A — giao diện React cho bài tập, ôn tập, tiến bộ (2026-11-30)
+
+### Claude đã chạy
+
+- **Cài thêm (người dùng đồng ý, đã `--dry-run` trước):** `vitest@5.1.0`, `@testing-library/react@16.3.3`, `@testing-library/dom@10.4.2`, `jsdom@31.0.0` (devDependencies, `--save-exact`, bản ≥ 2 tuần tuổi; 55 gói). `npm install` báo 0 lỗ hổng.
+- **Backend (chỉ thêm trường, không đổi hành vi):** `AttemptRead` thêm `exercise_type`, `document_id`, `prompt` (đề công khai), `stars_earned`, `review` (hộp trước/sau); `GET /languages/{code}` thêm `error_types` (tên loại lỗi) và `lessons` (tiêu đề bài học). Test mới: sao chỉ ở lần đầu đúng, hộp 1 → 2, bài pending không có sao/hộp/đáp án, cấu hình ngôn ngữ không lộ ngưỡng placement.
+- **Làm hỏng code frontend có chủ đích — 6/6 đỏ**, khôi phục khớp sha256:
+
+  | Đột biến | Test bắt được |
+  |---|---|
+  | `visibleSolution` trả đáp án khi pending | `exercises.test.ts` "đáp án CHỈ hiện khi đã chấm" |
+  | `ResultPanel` dùng thẳng `attempt.solution` | `exercise.test.tsx` "bài PENDING không bao giờ hiện đáp án" |
+  | Bỏ giới hạn số lần tự chấm lại | `exercises.test.ts` "DỪNG sau 3 lần" |
+  | Hạ ngưỡng tương phản 4,5 → 3 | `tokens.test.ts` "công thức tương phản…" |
+  | Đề trắc nghiệm render bằng `dangerouslySetInnerHTML` | `static.test.ts` "không có dangerouslySetInnerHTML" |
+  | Màu cam Học đổi sang `#f59e0b` (nhạt) | `tokens.test.ts` (tương phản + tokens.css lệch) |
+
+- **Kết quả:** `npm test` — `node:test` **39/39**, vitest **15/15**; `npm run build` sạch (không lỗi/cảnh báo TypeScript). Bundle JS **313,55 kB → 357,96 kB** (gzip 98,56 → 111,87 kB), CSS 24,29 → 34,11 kB. `pytest` không mạng/key: **631 passed, 8 skipped**.
+- **Tương phản:** 40 cặp token chữ/nền đều ≥ 4,5:1. Thấp nhất: `learn.accent/soft` 4,59; `learn.accent/surface` 5,02; chữ trắng trên nút cam 5,02; `review.muted/soft` 5,28 (cam là màu khó nhất — đã chọn `#b4530a` thay vì cam sáng).
+- **Ghi chú rủi ro (A6):** token đăng nhập giữ nguyên cơ chế cũ (`sessionStorage`, chỉ đọc/ghi trong `api/client.ts`). Nếu trang bị XSS, script có thể đọc token — giảm thiểu bằng việc không có chỗ nào chèn HTML thô (kiểm tra tĩnh). Chuyển sang cookie HttpOnly là việc của Tuần 8 (`docs/KNOWN_RISKS.md`).
+
+### Chưa kiểm chứng
+
+- Mọi thao tác trên trình duyệt thật: bố cục 360px, điều hướng bằng bàn phím (Tab/Enter/phím 1–4/N), trình đọc màn hình, màu hiển thị thực tế. Checklist ở `docs/WEEK7_ACCEPTANCE.md`.

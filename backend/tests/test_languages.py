@@ -31,3 +31,11 @@ def test_unknown_or_unsafe_language_returns_404(api, code):
 
 def test_levels_endpoint_needs_no_token(api):
     assert api.get("/api/v1/languages/en", headers={}).status_code == 200
+
+
+def test_language_exposes_public_taxonomy_and_lesson_titles_only(client):
+    body = client.get("/api/v1/languages/en").json()
+    article = next(t for t in body["error_types"] if t["id"] == "article")
+    assert article["name_vi"] and article["topics"] == ["gram-en-a1-articles-003"] and article["example_right"]
+    assert len(body["lessons"]) == 33 and {"document_id", "title", "level"} == set(body["lessons"][0])
+    assert "thresholds" not in str(body) and "placement" not in body
