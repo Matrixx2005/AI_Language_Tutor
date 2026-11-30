@@ -156,3 +156,25 @@ exercises:
     apostrophes: ["’", "‘", "`", "´"]
     quotes: ["“", "”"]
     strip_final_punctuation: true
+
+# Tuần 6A — cá nhân hóa. MỌI tham số là TẠM THỜI, chưa hiệu chỉnh với người dùng thật (docs/PERSONALIZATION.md).
+learning:
+  mastery:
+    prior: 0.3                      # chủ đề chưa làm
+    prior_missed_in_placement: 0.2  # chủ đề làm sai trong placement (thấp hơn một chút, không phải 0)
+    # Trọng số cập nhật theo dạng bài: bài mở (dịch) khó đoán mò nên nặng hơn trắc nghiệm.
+    weights: {mcq: 0.15, cloze: 0.2, reorder: 0.2, error_correction: 0.25, translate_vi_en: 0.3}
+    decay_half_life_days: 30        # quên: phần vượt sàn giảm một nửa sau 30 ngày không làm
+    decay_floor: 0.2                # quên không kéo xuống dưới sàn này
+    # Chủ đề "yếu" khi mastery < ngưỡng này (dưới điểm khởi đầu = sai nhiều hơn đúng). Tách khỏi ngưỡng lên cấp:
+    # mô phỏng cho thấy dùng chung 0,75 làm gần như mọi chủ đề đã làm bị coi là yếu → không bao giờ tới chủ đề mới.
+    weak_threshold: 0.3
+  level_up:
+    min_topics: 6                   # ≥ 6 chủ đề của cấp hiện tại...
+    mastery_threshold: 0.75         # ...có mastery ≥ 0,75
+    min_attempts: 15                # và đã làm ≥ 15 bài (lần đầu) ở cấp hiện tại
+  review:
+    intervals_days: [1, 2, 4, 8, 16]   # hộp Leitner 1..5
+  # Điểm "sao" cho mỗi bài làm ĐÚNG ở lần đầu (làm lại không thêm sao).
+  stars: {mcq: 1, cloze: 1, reorder: 1, error_correction: 2, translate_vi_en: 3}
+  rule_graded_types: [mcq, cloze, reorder, error_correction]

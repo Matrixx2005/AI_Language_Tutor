@@ -35,6 +35,8 @@ class ChatMessageCreate(BaseModel):
     content: MessageText
     # Chế độ trả lời cho riêng tin này; bỏ trống = RAG_MODE của máy chủ. Giá trị lạ → 422.
     rag_mode: Literal["llm_only", "dense", "hybrid"] | None = None
+    # C5: "giải thích lỗi của tớ" — bài làm của chính người hỏi, đã chấm xong.
+    attempt_id: uuid.UUID | None = None
 
     @field_validator("content", mode="before")
     @classmethod

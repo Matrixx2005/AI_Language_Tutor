@@ -18,6 +18,7 @@ class ExerciseRead(BaseModel):
     topic: str
     prompt: dict[str, Any]
     review_status: str
+    reason: dict[str, str] | None = None  # C3: vì sao được chọn bài này {code, message}
 
 
 class AnswerIn(BaseModel):
@@ -49,13 +50,12 @@ class AttemptRead(BaseModel):
     error_types: list[str]
     answer: dict[str, Any]
     created_at: datetime
-    solution: Solution
+    solution: Solution | None = None  # chỉ có khi grading_status='graded'
 
 
 class ReviewIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     decision: Literal["approve", "reject", "edit"]
-    reviewer: str = Field(min_length=1, max_length=120)
     edits: dict[str, Any] | None = None
 
 

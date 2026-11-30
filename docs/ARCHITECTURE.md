@@ -188,12 +188,42 @@ Mã nguồn: `backend/app/retrieval/`. Không có mã nào hardcode tiếng Anh 
 - `error_events` và `exercise_attempts` là đầu vào cho mô hình thành thạo (`mastery`) và lịch ôn tập.
 - `choose_next` là chỗ thay bằng thuật toán cá nhân hóa; API `GET /exercises/next` giữ nguyên.
 
-**Duyệt bài:** API `/exercises/admin/*` chỉ mở khi `EXERCISE_ADMIN_ENABLED=true`, ngược lại trả 404. Trang Streamlit "Duyệt bài tập" chỉ hiện khi có `STREAMLIT_ACCESS_CODE` và không ở chế độ công khai. Hiện chưa có phân quyền theo vai trò (Tuần 8).
+**Duyệt bài:** API `/exercises/admin/*` chỉ mở khi `EXERCISE_ADMIN_ENABLED=true` **và** (từ Tuần 6A) email tài khoản nằm trong `EXERCISE_ADMIN_EMAILS`, ngược lại trả 404; người duyệt lấy từ tài khoản. Trang Streamlit "Duyệt bài tập" chỉ hiện khi có `STREAMLIT_ACCESS_CODE` và không ở chế độ công khai. Hiện chưa có phân quyền theo vai trò (Tuần 8).
 
 **B1 — cải tiến truy xuất** (`app/retrieval/rewrite.py`, `confidence.py`):
 - **`RAG_QUERY_REWRITE`**: LLM viết lại câu hỏi thành truy vấn và từ khóa tiếng Anh; câu hỏi nằm trong khối phân cách; lỗi → dùng câu gốc.
 - **`RAG_MIN_CONFIDENCE`**: điểm dense hạng 1 dưới ngưỡng → dùng prompt `tutor_low_confidence.md`, không trích dẫn, gắn cờ `rag_low_confidence`.
 - Cả hai **mặc định tắt**, theo quy tắc quyết định ghi trước (`experiments/README.md` mục 4).
+
+## Mô hình người học và cá nhân hóa (Tuần 6A)
+
+Công thức đầy đủ và ví dụ tính tay: `docs/PERSONALIZATION.md`. Toàn bộ logic là **hàm thuần** trong `backend/app/learning/` (test không cần DB); `services/learning.py` chỉ đọc/ghi DB rồi gọi các hàm đó. Tham số ở khối `learning` của `languages/<code>.yaml` (không hardcode), đều **tạm thời**.
+
+```mermaid
+flowchart LR
+  A[POST /exercises/{id}/attempts] --> G{chấm}
+  G -->|quy tắc| U[after_grade]
+  G -->|LLM qua TrackedLLM| L[(llm_usage)] --> U
+  U -->|lần nộp ĐẦU| M[(topic_mastery)]
+  U -->|sai / đang ôn| R[(review_items)]
+  M --> N[GET /exercises/next v2]
+  R --> N
+  E[(error_events)] --> N
+  N -->|bài + reason| A
+  R --> D[GET /review/due]
+  M --> DB[GET /dashboard]
+  M --> T[ngữ cảnh người học trong prompt gia sư]
+```
+
+- **Thành thạo (`mastery.py`)**: trung bình trượt `m' = m + w·(s − m)` theo dạng bài; chỉ cập nhật ở **lần nộp đầu** mỗi bài (làm lại bài cũ không tăng điểm). Quên được áp **khi đọc** (bán rã về sàn), không ghi đè giá trị lưu.
+- **Ôn tập (`scheduler.py`)**: Leitner 5 hộp, hạn là 00:00 giờ `USER_TIMEZONE`. Thẻ được tạo khi làm sai; đúng → lên hộp, sai → về hộp 1. `/review/due` trả tối đa `REVIEW_DAILY_CAP` bài/ngày.
+- **Chọn bài v2 (`selection.py`)**: thứ tự `review_due` → `weak_topic` → `new_topic` (cùng cấp) → `practice`; trong mỗi nhóm tránh 10 bài và chủ đề của 2 bài gần nhất, xen kẽ dạng bài, chọn có seed (tất định). Khi `EXERCISE_PREFER_RULE_GRADED=auto` và đã dùng > 70% `LLM_GLOBAL_PER_DAY`, ưu tiên bài chấm bằng quy tắc. Trả `reason` để người học biết vì sao.
+- **Lên cấp**: chỉ **đề xuất** (≥ 6 chủ đề ở cấp hiện tại có thành thạo ≥ 0,75 và ≥ 15 bài); người học bấm xác nhận (`POST /learning/level-up`). Hệ thống không tự đổi trình độ.
+- **Dashboard (`dashboard.py`)**: streak theo ngày địa phương, độ chính xác và sao tính trên **lần làm đầu**, hoạt động 14 ngày. Không lưu số dư sao.
+- **Gia sư có ngữ cảnh**: khi `LEARNER_CONTEXT_IN_TUTOR=true`, system prompt thêm khối ≤ 400 ký tự (trình độ, ≤ 3 chủ đề chưa vững, ≤ 3 *tên* loại lỗi 7 ngày) của **chính** người hỏi — không có câu trả lời gốc. Khi gửi `attempt_id`: owner check (404), phải đã chấm (409, để không lộ đáp án sớm); bài làm nằm trong khối phân cách `<<<BAI_LAM_NGUOI_HOC>>>`, mỗi trường cắt 300 ký tự; nguồn RAG = đúng bài học của bài tập.
+- **`llm_usage`**: `TrackedLLM` bọc LLM ở tầng ứng dụng (chat, chấm, viết lại truy vấn); `BudgetedLLM` của script sinh bài cũng ghi vào đây. `LLM_GLOBAL_PER_DAY` đếm từ bảng này nên gồm **mọi** mục đích, không chỉ chat. Kiểm tra hạn mức chấm bài chạy **trước** khi commit bài `pending`, nên khi vượt hạn mức không có bài treo.
+
+**Chưa làm (ngoài phạm vi 6A):** giao diện React cho các tính năng này (Phần B), hiệu chỉnh tham số trên người học thật, phân quyền theo vai trò (Tuần 8).
 
 ## Giới hạn tần suất và chống lạm dụng (Tuần 3, Buổi 4)
 

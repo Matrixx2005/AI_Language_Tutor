@@ -23,8 +23,10 @@ from app.exercises.analysis import AttemptFact, Candidate, ErrorFact, choose_nex
 from app.exercises.grading import GraderOutput, LlmGrade, clean_answer, finalize_llm_grade, grade_rule
 from app.llm.errors import LLMError
 from app.llm.service import LLMService
+from app.llm.usage import TrackedLLM, llm_calls_between
 from app.llm.types import ChatMessage, LLMRequest
 from app.models import ErrorEvent, Exercise, ExerciseAttempt, PlacementResult, User
+from app.services import learning
 from app.retrieval.corpus import load_lessons
 
 logger = logging.getLogger("app.exercises")
@@ -73,7 +75,9 @@ def attempt_view(attempt: ExerciseAttempt, ex: Exercise) -> dict:
         "attempt_id": attempt.attempt_id, "exercise_id": attempt.exercise_id, "grading_status": attempt.grading_status,
         "graded_by": attempt.graded_by, "is_correct": attempt.is_correct, "score": attempt.score,
         "feedback": attempt.feedback or {}, "error_types": attempt.error_types or [], "created_at": attempt.created_at,
-        "answer": attempt.answer, "solution": solution(ex),
+        "answer": attempt.answer,
+        # C0.2: đáp án/giải thích CHỈ khi đã chấm xong (bài 'pending' có thể còn đang chờ AI chấm).
+        "solution": solution(ex) if attempt.grading_status == "graded" else None,
     }
 
 
@@ -203,6 +207,7 @@ def submit_attempt(db: Session, llm: LLMService | None, user: User, exercise_id:
         db.flush()
         if not outcome.is_correct:
             _record_errors(db, attempt, ex, [ex.error_type])
+        learning.after_grade(db, user, attempt, ex, float(outcome.score or 0.0))  # thành thạo (lần đầu) + lịch ôn
         db.commit()
         logger.info("exercise graded attempt=%s type=%s by=rule correct=%s", attempt.attempt_id, ex.exercise_type, outcome.is_correct)
         return attempt, ex
@@ -219,11 +224,21 @@ def _grade_pending_with_llm(db: Session, llm: LLMService | None, attempt_id: uui
     # Đọc mọi giá trị cần dùng rồi kết thúc giao dịch đọc trước khi gọi LLM.
     ex_type, payload, key, level, lang = ex.exercise_type, dict(ex.prompt_payload), dict(ex.answer_key), ex.level_code, ex.language_code
     answer = (attempt.answer or {}).get("text", "") if isinstance(attempt.answer, dict) else ""
-    db.commit()
+    user_id = attempt.user_id
     details = [{"attempt_id": str(attempt_id)}]
+    settings = get_settings()
+    over_day = False
+    if llm is not None and getattr(llm, "consumes_quota", True) and settings.llm_global_per_day:
+        start, end = local_day_bounds(limits_module.utcnow(), settings.user_timezone)
+        over_day = llm_calls_between(db, start, end) >= settings.llm_global_per_day
+    db.commit()  # kết thúc giao dịch đọc TRƯỚC khi gọi LLM
     if llm is None:
         raise AppError(503, "llm_not_configured", "Gia sư AI chưa được cấu hình; bài làm đã được lưu để chấm sau.", details=details)
+    if over_day:  # hạn mức LLM ngày của cả hệ thống (dùng chung với chat)
+        wait = seconds_until_local_midnight(limits_module.utcnow(), settings.user_timezone)
+        raise AppError(429, "service_busy", SERVICE_BUSY, headers={"Retry-After": str(max(1, round(wait)))}, details=details)
     _check_llm_capacity(llm, limits, attempt_id)
+    llm = TrackedLLM(llm, db, purpose="grading", user_id=user_id, language_code=lang)
     started = time.perf_counter()
     try:
         result = llm.generate(build_grader_request(ex_type, payload, key, level, answer, lang))
@@ -241,6 +256,7 @@ def _grade_pending_with_llm(db: Session, llm: LLMService | None, attempt_id: uui
     if attempt.grading_status == "graded":  # đã được chấm ở yêu cầu khác (idempotent)
         return attempt, ex
     _apply_llm_grade(db, attempt, ex, grade)
+    learning.after_grade(db, db.get(User, attempt.user_id), attempt, ex, grade.score)
     attempt.latency_ms = int((time.perf_counter() - started) * 1000)
     db.commit()
     logger.info("exercise graded attempt=%s type=%s by=llm verdict=%s", attempt_id, ex_type, grade.verdict)
@@ -276,6 +292,9 @@ def error_summary(db: Session, user: User) -> dict:
     attempts = db.execute(select(ExerciseAttempt.exercise_id, Exercise.document_id, Exercise.exercise_type, ExerciseAttempt.is_correct,
                                  ExerciseAttempt.created_at).join(Exercise, Exercise.exercise_id == ExerciseAttempt.exercise_id)
                           .where(ExerciseAttempt.user_id == user.user_id, ExerciseAttempt.created_at >= since)).all()
+    # C0.6: độ chính xác chỉ tính LẦN NỘP ĐẦU của mỗi bài (lần làm lại vẫn lưu, dùng cho ôn tập).
+    seen: set = set()
+    attempts = [a for a in sorted(attempts, key=lambda a: a[4]) if not (a[0] in seen or seen.add(a[0]))]
     errors = db.execute(select(ErrorEvent.error_type, ErrorEvent.document_id, ErrorEvent.created_at)
                         .where(ErrorEvent.user_id == user.user_id, ErrorEvent.created_at >= since)).all()
     return summarize([AttemptFact(str(a[0]), a[1], a[2], a[3], a[4]) for a in attempts],
@@ -285,8 +304,10 @@ def error_summary(db: Session, user: User) -> dict:
 # ---------- Duyệt bài (chỉ khi EXERCISE_ADMIN_ENABLED) ----------
 
 
-def require_admin() -> None:
-    if not get_settings().exercise_admin_enabled:
+def require_admin(user: User) -> None:
+    """C0.3: cờ EXERCISE_ADMIN_ENABLED bật VÀ email nằm trong EXERCISE_ADMIN_EMAILS; ngược lại 404 (không lộ API tồn tại)."""
+    settings = get_settings()
+    if not settings.exercise_admin_enabled or (user.email or "").lower() not in settings.exercise_admin_email_set:
         raise AppError(404, "not_found", "Không tìm thấy tài nguyên.")
 
 

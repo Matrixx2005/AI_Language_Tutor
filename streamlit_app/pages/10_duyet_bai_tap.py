@@ -19,11 +19,11 @@ try:
     queue = api.admin_queue(status)
 except ApiError as error:
     if error.status == 404:
-        st.info("Backend chưa bật EXERCISE_ADMIN_ENABLED=true.")
+        st.info("Backend chưa bật EXERCISE_ADMIN_ENABLED=true hoặc email của bạn không nằm trong EXERCISE_ADMIN_EMAILS.")
     else:
         show_error(error, "admin")
     st.stop()
-reviewer = st.text_input("Người duyệt (tên/ký hiệu)")
+st.caption("Người duyệt được ghi theo tài khoản đang đăng nhập (email phải nằm trong EXERCISE_ADMIN_EMAILS của backend).")
 st.caption(f"{len(queue)} bài")
 for ex in queue:
     with st.expander(f"{ex['exercise_type']} · {ex['level_code']} · {ex['document_id']} · {ex['validation_status']}"):
@@ -38,10 +38,10 @@ for ex in queue:
         edited = st.text_area("Sửa đáp án (JSON, tùy chọn)", value="", key=f"edits_json_{ex['exercise_id']}")
         c1, c2, c3 = st.columns(3)
         for col, decision, label in ((c1, "approve", "Duyệt"), (c2, "reject", "Từ chối"), (c3, "edit", "Sửa và duyệt")):
-            if col.button(label, key=f"btn_{decision}_{ex['exercise_id']}", disabled=not reviewer.strip()):
+            if col.button(label, key=f"btn_{decision}_{ex['exercise_id']}", ):
                 try:
                     edits = {"answer_key": json.loads(edited)} if decision == "edit" and edited.strip() else None
-                    api.admin_review(ex["exercise_id"], decision, reviewer.strip(), edits)
+                    api.admin_review(ex["exercise_id"], decision, edits)
                     st.rerun()
                 except (ApiError, ValueError) as error:
                     st.error(str(error))

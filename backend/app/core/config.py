@@ -96,6 +96,12 @@ class Settings(BaseSettings):
     exercise_submit_per_minute: int = Field(default=10, ge=0, le=1000)
     exercise_submit_per_day: int = Field(default=200, ge=0, le=100_000)
     exercise_admin_enabled: bool = False  # bật API duyệt bài tập (chỉ dùng trong console)
+    # C0.3: email được duyệt bài, cách nhau dấu phẩy. Rỗng = không ai (kể cả khi cờ bật).
+    exercise_admin_emails: str = ""
+    # C0.5: ưu tiên bài chấm bằng quy tắc: auto (khi đã dùng > 70% LLM_GLOBAL_PER_DAY) | true | false
+    exercise_prefer_rule_graded: Literal["auto", "true", "false"] = "auto"
+    review_daily_cap: int = Field(default=15, ge=1, le=200)  # C2: số bài ôn tối đa mỗi ngày
+    learner_context_in_tutor: bool = True  # C5: thêm hồ sơ người học ngắn vào prompt gia sư
     exercise_independent_check: bool = True  # script sinh: LLM giải bài không kèm đáp án để đối chiếu
     qdrant_timeout_seconds: int = Field(default=5, ge=1, le=60)
 
@@ -111,6 +117,10 @@ class Settings(BaseSettings):
         # Như PostgreSQL: trên Windows "localhost" thử IPv6 ::1 trước, Docker chỉ mở IPv4 → mỗi lời gọi
         # chậm ~2 giây (đo được 2024 ms so với 5 ms). Đổi sang 127.0.0.1.
         return value.replace("://localhost:", "://127.0.0.1:").replace("://localhost/", "://127.0.0.1/")
+
+    @property
+    def exercise_admin_email_set(self) -> frozenset[str]:
+        return frozenset(e.strip().lower() for e in self.exercise_admin_emails.split(",") if e.strip())
 
     @property
     def embedding_cache_path(self) -> Path:

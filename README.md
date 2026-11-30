@@ -2,7 +2,7 @@
 
 Hệ thống hỗ trợ học tiếng Anh A1–B1 cho người Việt, dùng Retrieval-Augmented Generation (BM25 + BGE-M3 + RRF), Gemini Flash và cá nhân hóa học tập. Đồ án tốt nghiệp Khoa học máy tính.
 
-**Trạng thái:** Tuần 4 — RAG: chat có ba chế độ `llm_only` / `dense` (BGE-M3 + Qdrant) / `hybrid` (BM25 + dense + RRF), trích dẫn nguồn [n] đã kiểm tra, số đo truy xuất thật trên dev (`experiments/README.md`). Nghiệm thu: [`docs/WEEK4_ACCEPTANCE.md`](docs/WEEK4_ACCEPTANCE.md), [`docs/WEEK3_ACCEPTANCE.md`](docs/WEEK3_ACCEPTANCE.md). Kế hoạch: [`docs/PROJECT_MASTER_PLAN.md`](docs/PROJECT_MASTER_PLAN.md).
+**Trạng thái:** Tuần 6A — mô hình người học (mức thành thạo theo chủ đề), ôn tập ngắt quãng Leitner, chọn bài có lý do (`/next` v2), dashboard, gia sư có ngữ cảnh người học; mô phỏng chính sách chọn bài (`experiments/README.md`, mục mô phỏng — **giả lập**, không phải người dùng thật). Nghiệm thu: [`docs/WEEK6A_ACCEPTANCE.md`](docs/WEEK6A_ACCEPTANCE.md); công thức: [`docs/PERSONALIZATION.md`](docs/PERSONALIZATION.md); kịch bản demo: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md). Trước đó — Tuần 4 — RAG: chat có ba chế độ `llm_only` / `dense` (BGE-M3 + Qdrant) / `hybrid` (BM25 + dense + RRF), trích dẫn nguồn [n] đã kiểm tra, số đo truy xuất thật trên dev (`experiments/README.md`). Nghiệm thu: [`docs/WEEK4_ACCEPTANCE.md`](docs/WEEK4_ACCEPTANCE.md), [`docs/WEEK3_ACCEPTANCE.md`](docs/WEEK3_ACCEPTANCE.md). Kế hoạch: [`docs/PROJECT_MASTER_PLAN.md`](docs/PROJECT_MASTER_PLAN.md).
 
 Hướng dẫn dưới đây viết cho **Windows + PowerShell**, chạy từ thư mục gốc dự án trừ khi ghi khác. Làm lần lượt từ bước 1 đến bước 7.
 
@@ -241,6 +241,33 @@ Biến mới (đều có mặc định): `RAG_QUERY_REWRITE`, `RAG_MIN_CONFIDENC
 
 **Smoke test bài tập với Gemini thật** (mặc định bỏ qua; tốn 2 lời gọi): `$env:RUN_EXERCISE_SMOKE = "1"; pytest backend/tests/test_exercise_smoke.py -s`.
 
+### Cá nhân hóa (Tuần 6A)
+
+Công thức và ví dụ tính tay: [`docs/PERSONALIZATION.md`](docs/PERSONALIZATION.md). Mọi tham số nằm ở khối `learning` của `languages/en.yaml` và là **tạm thời, chưa hiệu chỉnh** trên người học thật.
+
+| API | Mô tả |
+| --- | --- |
+| `GET /api/v1/exercises/next` | (v2) Bài tiếp theo kèm `reason` = `review_due` / `weak_topic` / `new_topic` / `practice` và câu giải thích tiếng Việt |
+| `GET /api/v1/review/due` | Bài đến hạn ôn hôm nay (tối đa `REVIEW_DAILY_CAP`). Làm bằng `POST /exercises/{id}/attempts` như bài thường |
+| `GET /api/v1/review/summary` | Số bài đến hạn hôm nay / ngày mai, đang ôn, đã hoàn tất |
+| `GET /api/v1/dashboard` | Chuỗi ngày, mục tiêu ngày, hoạt động 14 ngày, độ chính xác (lần làm đầu), sao, thành thạo, lỗi hay gặp, đề xuất lên cấp |
+| `POST /api/v1/learning/level-up` | Xác nhận lên trình độ khi có đề xuất (không đủ điều kiện → `409 level_up_not_eligible`). Hệ thống **không** tự đổi trình độ |
+| `POST /api/v1/chat/sessions/{id}/messages` | Thêm trường tùy chọn `attempt_id`: hỏi gia sư về **bài làm đã chấm của chính mình** (người khác → 404; đang chờ chấm → 409) |
+
+Thay đổi hành vi so với 5B: `solution` (đáp án) chỉ trả khi bài đã chấm xong; API duyệt bài cần `EXERCISE_ADMIN_ENABLED=true` **và** email nằm trong `EXERCISE_ADMIN_EMAILS`, người duyệt lấy từ tài khoản (gửi `reviewer` → 422); `LLM_GLOBAL_PER_DAY` đếm từ bảng `llm_usage` (chat + chấm bài + viết lại truy vấn + script sinh bài); thống kê lỗi chỉ tính lần làm đầu.
+
+Biến mới (đều có mặc định): `EXERCISE_ADMIN_EMAILS` (trống), `EXERCISE_PREFER_RULE_GRADED` (`auto`: ưu tiên bài chấm bằng quy tắc khi đã dùng > 70% hạn mức ngày), `REVIEW_DAILY_CAP` (`15`), `LEARNER_CONTEXT_IN_TUTOR` (`true`), `SEED_DEMO_EMAIL` / `SEED_DEMO_PASSWORD` (chỉ cho `seed_demo.py`).
+
+```powershell
+python scripts/simulate_learners.py                       # MÔ PHỎNG 3 loại người học × 3 chính sách (giả lập) → experiments/simulation_*.json
+$env:SEED_DEMO_EMAIL = "demo@example.com"; $env:SEED_DEMO_PASSWORD = "<tự đặt>"
+python scripts/seed_demo.py                               # tài khoản demo ~14 ngày, DỮ LIỆU GIẢ LẬP, mặc định DB TEST
+python scripts/seed_demo.py --cleanup                     # xóa tài khoản demo (từ chối nếu không phải tài khoản giả lập)
+python scripts/generate_exercises.py --types reorder --limit-lessons 25 --max-calls 25   # sinh lại riêng một dạng
+```
+
+**Smoke test Tuần 6 với Gemini thật** (mặc định bỏ qua; tốn 2 lời gọi): `$env:RUN_WEEK6_SMOKE = "1"; pytest backend/tests/test_week6_smoke.py -s`.
+
 ## 6. Frontend
 
 Mở terminal thứ hai:
@@ -273,7 +300,7 @@ Các test nằm trong `frontend/tests/` và kiểm các hàm thuần ở `src/li
 
 ## 6b. Streamlit test console (Tuần 5A)
 
-Bảng điều khiển để thử và trình bày, gồm 7 trang:
+Bảng điều khiển để thử và trình bày. 7 trang gốc (Tuần 5A) dưới đây; 5B thêm Bài tập, Lỗi của tôi, Duyệt bài tập, Chất lượng bài tập; 6A thêm **Dashboard** và **Ôn tập hôm nay** (ở chế độ công khai + Gemini chỉ hiện bài chấm bằng quy tắc):
 - Tài khoản;
 - Chat (chọn chế độ, xem nguồn, trích dẫn, hạ cấp, độ trễ);
 - Kiểm tra đầu vào;
@@ -337,6 +364,7 @@ python scripts/validate_evaluation.py      # bộ đánh giá placement/RAG
 cd frontend; npm test; npm run build; cd ..   # logic giao diện (Node ≥ 22.18) + TypeScript/build
 ```
 
+- `backend/tests/test_e2e_week6.py`: vòng học Tuần 6 (placement → `/next` có lý do → làm đúng/sai → lịch ôn → ôn → dashboard → hỏi gia sư theo `attempt_id` → không lộ đáp án khi chờ chấm).
 - `backend/tests/test_e2e_week3.py`: luồng đầu-cuối qua HTTP (đăng ký → chat → lịch sử; chặn truy cập phiên/lượt của người khác; giới hạn chat và đăng nhập; placement start → nộp → áp dụng; lỗi LLM giả lập).
 
 - Test API chạy trên **DB test**, mỗi test tự rollback: không đụng dữ liệu thật.
@@ -361,14 +389,15 @@ cd frontend; npm test; npm run build; cd ..   # logic giao diện (Node ≥ 22.1
 | --- | --- |
 | `backend/app/` | FastAPI: `core/` (cấu hình, bảo mật, lỗi), `db/`, `models/`, `schemas/`, `services/`, `api/` |
 | `backend/alembic/` | Migration cơ sở dữ liệu |
+| `backend/app/learning/` | Hàm thuần Tuần 6A: thành thạo + quên, lịch ôn Leitner, chọn bài v2, số liệu dashboard |
 | `backend/app/retrieval/` | RAG: tokenizer, BM25, dense (Qdrant), RRF, hybrid, chunker, kiểm tra trích dẫn |
 | `backend/tests/` | pytest (API, ràng buộc DB, dataset, luồng đầu-cuối, truy xuất) |
 | `experiments/` | Số đo thật: BGE-M3 trên CPU, Recall@K/MRR trên dev (v1, v2 kèm bootstrap) |
-| `streamlit_app/` | Streamlit test console (7 trang), client REST `api.py`, hàm thuần `logic.py` |
+| `streamlit_app/` | Streamlit test console (13 trang), client REST `api.py`, hàm thuần `logic.py` |
 | `frontend/tests/` | `npm test`: logic thuần của giao diện (`node:test`) |
 | `frontend/` | Vite + React + TypeScript + Tailwind |
 | `languages/` | Cấu hình ngôn ngữ và trình độ (`en.yaml`) |
 | `data/` | Dataset ngữ pháp, bộ đánh giá; `data/archive/` là bản gốc không sửa |
 | `docs/` | Kế hoạch, kiến trúc, thiết kế DB, nhật ký kiểm chứng môi trường |
-| `scripts/` | Kiểm tra môi trường, validate dữ liệu |
+| `scripts/` | Kiểm tra môi trường, validate dữ liệu, sinh/đánh giá bài tập, mô phỏng người học, seed demo |
 | `docker/` | Script khởi tạo PostgreSQL |

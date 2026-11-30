@@ -307,3 +307,65 @@ Ngưỡng trên điểm dense hạng 1, chọn bằng cross-validation phân t�
 - 3 ca injection còn lại không cần LLM: bộ chấm quy tắc đã chấm "incorrect".
 - Lệch chủ yếu là câu nhãn "incorrect" bị chấm "partially" (9 ca). Bộ chấm khoan dung ở mức trung gian, nhưng không chấp nhận nhầm câu sai.
 - **Bộ chấm quy tắc:** khớp 100% với 48 nhãn rõ ràng của `grading_v1` (test tất định `test_taxonomy_grading.py`).
+
+## 6. Tuần 6A — MÔ PHỎNG chính sách chọn bài (`simulation_*.json`)
+
+> **Đây là MÔ PHỎNG với người học GIẢ LẬP, không phải người dùng thật.** Mọi giả định do Claude đặt (ghi trong trường `assumptions` của file kết quả) và chưa được kiểm chứng. Kết quả chỉ cho biết chính sách hành xử ra sao **dưới các giả định này**; không chứng minh hiệu quả học.
+
+**Thiết lập** (`scripts/simulate_learners.py`, seed 20261130, 200 người/loại, 200 bài/người, 10 bài/ngày):
+- Ngân hàng tổng hợp: 33 chủ đề × 4 bài, dạng xoay vòng; người học ở cấp A1.
+- Xác suất đúng ban đầu: `strong` 0,85 mọi chủ đề; `selective` 0,30 ở các chủ đề yếu, 0,85 ở chủ đề khác; `guesser` 0,30 mọi chủ đề.
+- Học: sau mỗi lần làm, `p ← p + lr·(0,9 − p)`, lr = 0,08 (`strong`, `selective`), 0,03 (`guesser`).
+- 3 chính sách: `random` (đều), `error_based` (`choose_next` của Tuần 5), `v2` (`app.learning.selection.choose`, dùng đúng mã của ứng dụng).
+- Chỉ số: `weak_share` (tỷ lệ bài rơi vào chủ đề yếu thật); `weak_final_p` (năng lực **thật** — giả lập — trung bình cuối kỳ trên chủ đề yếu); `reached_share` và `steps_to_master_half_weak` (≥ 50% chủ đề yếu đạt p ≥ 0,75; không đạt = 201); `repeat_rate` (bài nằm trong 10 bài trước), `repeat_non_review` (không tính bài ôn đến hạn); `coverage` (tỷ lệ chủ đề từng gặp). CI 95% bootstrap (1000 lần).
+
+**Thay đổi thiết kế SAU KHI xem mô phỏng (ghi minh bạch):**
+1. Lần chạy đầu, `v2` dùng một ngưỡng 0,75 cho cả "yếu" và "vững" → gần như mọi chủ đề đều "yếu", v2 xoay quanh vài chủ đề (độ phủ ≈ 0,11). Đã thêm `weak_threshold` = 0,3 và tránh chủ đề của 2 bài gần nhất. Đây là sửa **thuật toán của ứng dụng** dựa trên mô phỏng.
+2. Chỉ số "thành thạo" ban đầu đo trên ước lượng `m` của chính thuật toán (vòng lặp tự đánh giá) → chuyển sang đo trên p thật (giả lập), tăng lên 200 bước, thêm `weak_final_p` và `repeat_non_review`.
+3. Sau khi xem bảng A, phát hiện yếu tố gây nhiễu: chủ đề yếu của `selective` được rút từ **cả 33 chủ đề** (A1–B1), trong khi v2 và error_based chỉ mở chủ đề mới ở **cấp hiện tại** (11 chủ đề A1) → trung bình chỉ ~2,7/8 chủ đề yếu nằm trong tầm với. Đã thêm cờ `--weak-scope level` (3 chủ đề yếu rút từ 11 chủ đề A1, giữ tỷ lệ ~8/33) và chạy **thêm** bảng B. **Bảng A vẫn là kết quả của thiết kế ban đầu và không bị thay thế.**
+
+**Bảng A — thiết kế ban đầu (`simulation_20261130T123206Z.json`, chủ đề yếu rải trên cả 3 cấp)**
+
+| Loại | Chính sách | weak_share | weak_final_p | reached | repeat_non_review | coverage |
+|---|---|---|---|---|---|---|
+| selective | random | 0,239 [0,235; 0,244] | **0,528** [0,525; 0,531] | 0 | 0,070 | 0,997 |
+| selective | error_based | 0,646 [0,615; 0,677] | 0,452 [0,445; 0,459] | 0 | 0,000 | 0,258 |
+| selective | v2 | 0,631 [0,596; 0,665] | **0,448** [0,440; 0,456] | 0 | 0,000 | 0,311 |
+| guesser | random | 1,000 | 0,400 | 0 | 0,070 | 0,997 |
+| guesser | error_based | 1,000 | 0,348 | 0 | 0,000 | 0,124 |
+| guesser | v2 | 1,000 | 0,348 | 0 | 0,000 | 0,127 |
+| strong | random | — | — | — | 0,070 | 0,997 |
+| strong | error_based | — | — | — | 0,000 | 0,458 |
+| strong | v2 | — | — | — | 0,000 | 0,461 |
+
+**Bảng B — phân tích độ nhạy, bổ sung sau (`simulation_20261130T124218Z.json`, `--weak-scope level`)** (`strong`/`guesser` giống hệt bảng A vì không có chủ đề yếu riêng)
+
+| Loại | Chính sách | weak_share | weak_final_p | reached | steps_to_master_half_weak | coverage |
+|---|---|---|---|---|---|---|
+| selective | random | 0,089 [0,087; 0,092] | 0,527 [0,522; 0,533] | 0 | 201 | 0,997 |
+| selective | error_based | 0,276 [0,247; 0,306] | 0,478 [0,460; 0,497] | 0,155 | 181 [175; 187] | 0,369 |
+| selective | v2 | 0,641 [0,612; 0,671] | **0,691** [0,673; 0,708] | **0,760** | **90,6** [81,9; 99,4] | 0,267 |
+
+`repeat_rate` (tính cả bài ôn) của v2: 0,129 (`selective`), 0,272 (`guesser`), 0,081 (`strong`) — toàn bộ là bài ôn đến hạn (`repeat_non_review` = 0), đúng chủ đích của Leitner.
+
+**Nhận xét trung thực:**
+- **Kết luận phụ thuộc vào giả định.** Ở bảng A, v2 dồn ~63% bài vào chủ đề yếu nhưng năng lực cuối kỳ trên chủ đề yếu **thấp hơn** random (0,448 so với 0,528; CI không chồng nhau). Ở bảng B, v2 **cao hơn** rõ (0,691 so với 0,527) và 76% người giả lập đạt mốc sau ~91 bài, trong khi random không ai đạt.
+- Nguyên nhân chênh lệch: v2 chỉ mở chủ đề mới ở cấp hiện tại. Khi chủ đề yếu ở cấp khác, v2 hầu như không chạm tới chúng; random thì rải đều nên chạm mọi chủ đề một ít. Với mô hình học `p ← p + lr·(0,9 − p)` (lợi ích giảm dần), rải mỏng nhiều chủ đề làm tăng trung bình nhanh hơn dồn vào ít chủ đề.
+- `guesser`: v2 = error_based (0,348) < random (0,400), cùng lý do (độ phủ 0,127 so với 0,997).
+- `strong`: độ phủ của v2 chỉ 0,461 ≈ tỷ lệ chủ đề A1 (11/33 = 0,33) cộng phần luyện thêm. Mô phỏng **không** mô hình hóa việc người học xác nhận lên cấp, nên chưa phản ánh hành vi thật của v2 với người học giỏi.
+- `reached_share` = 0 ở bảng A với mọi chính sách → chỉ số này rất nhạy với tham số học giả định (lr, trần 0,9, ngưỡng 0,75); không nên dùng làm kết luận chính.
+- **Không** chỉnh tham số v2 để thắng ở bảng A. Câu hỏi "chủ đề yếu thật của người học A1–B1 nằm ở cấp nào" chỉ trả lời được bằng dữ liệu thật (Tuần 7 trở đi).
+
+## 7. Tuần 6A — C0.4: sinh lại dạng reorder (`exercise_generation_20261130T123325Z.json`)
+
+**Nguyên nhân tỷ lệ qua thấp ở 5B:** 17/20 bài `missing_accepted_answers` là reorder — mô hình trả `tokens` nhưng bỏ trống câu đúng. **Sửa:** prompt v1.2 (`exercise_generate_v1.2`) chỉ yêu cầu câu đúng `accepted`; hệ thống tự tách và xáo `tokens` một cách tất định (sha256 của câu), nên không thể thiếu đáp án và không lộ thứ tự đúng.
+
+**Lần chạy** (Gemini thật, DB chính, `--types reorder --limit-lessons 25 --max-calls 25`): 25 lời gọi sinh + 9 lời gọi kiểm tra độc lập = **34 lời gọi**; 50 bài nháp, 5 trùng bài đã có (bỏ qua), 45 đưa vào kiểm tra.
+
+| | Trước (5B) | Lần chạy 6A | Sau (DB chính) |
+|---|---|---|---|
+| reorder validated / tổng | 10/32 (31%) | **43/45 (96%)** | **53/77** |
+| Lý do loại | 17 `missing_accepted_answers`, … | 2 `independent_check_mismatch` | |
+| Kiểm tra độc lập khớp | — | 43/45 | |
+
+Các dạng khác không đổi (cloze 21, error_correction 24, mcq 31, translate 33 bài validated). Các bài reorder mới **chưa được người duyệt**.

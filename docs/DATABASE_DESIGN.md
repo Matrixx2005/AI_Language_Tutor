@@ -271,3 +271,51 @@ Index `(language_code, validation_status, document_id, exercise_type)`. Bài b�
 - Dữ liệu đầu vào cho cá nhân hóa ở Tuần 6.
 
 Khóa ngoại dùng `RESTRICT`, giống các bảng cũ; chính sách xóa dữ liệu vẫn chưa chốt.
+
+## Cập nhật Tuần 6A (migration `a598fb38abe1`)
+
+```mermaid
+erDiagram
+  users ||--o{ topic_mastery : "thành thạo"
+  users ||--o{ review_items : "ôn tập"
+  users |o--o{ llm_usage : "gây ra (SET NULL khi xóa user)"
+  exercises ||--o{ review_items : "được ôn"
+  users ||--|| learner_profiles : "có"
+```
+
+**`llm_usage`** — một dòng cho mỗi lời gọi LLM **thật** (FakeLLM không ghi). Nguồn đếm duy nhất cho `LLM_GLOBAL_PER_DAY` và chỉ số "Lời gọi LLM thật hôm nay" ở trang Hệ thống.
+
+| Cột | Nội dung |
+|---|---|
+| `usage_id` | PK |
+| `ts` | Thời điểm (`clock_timestamp()`), **index** `ix_llm_usage_ts` để đếm theo ngày `USER_TIMEZONE` |
+| `language_code` | Có thể NULL (script không gắn ngôn ngữ) |
+| `purpose` | CHECK ∈ `chat` \| `grading` \| `generation` \| `rewrite` \| `other` |
+| `model_id`, `status` (CHECK `ok`\|`error`), `error_code` | Không lưu nội dung prompt/câu trả lời |
+| `user_id` | FK `users`, **ON DELETE SET NULL** (giữ thống kê hạn mức khi xóa tài khoản); NULL cho script |
+| `calls`, `input_tokens`, `output_tokens` | `calls` mặc định 1 |
+
+**`topic_mastery`** — mức thành thạo ước lượng của một người trên một chủ đề (= một bài học `document_id`).
+
+| Cột | Nội dung |
+|---|---|
+| `mastery` | Float, CHECK 0–1. Giá trị **lưu** là trước khi áp quên; quên được tính khi đọc (xem `docs/PERSONALIZATION.md`) |
+| `attempts`, `correct` | Chỉ đếm lần nộp ĐẦU của mỗi bài |
+| `last_attempt_at`, `last_correct_at`, `updated_at` | |
+| Ràng buộc | **UNIQUE (`user_id`, `language_code`, `document_id`)** |
+
+**`review_items`** — thẻ ôn Leitner cho một bài tập người học từng làm sai.
+
+| Cột | Nội dung |
+|---|---|
+| `exercise_id` | FK `exercises` (RESTRICT); kèm `document_id`, `error_type` để thống kê không cần join |
+| `box` | CHECK 1–5 |
+| `due_at` | 00:00 giờ địa phương của ngày đến hạn; **NULL = đã hoàn tất** (đúng ở hộp 5) |
+| `last_result`, `lapses` | `lapses` tăng mỗi lần sai khi đang ôn |
+| Ràng buộc | **UNIQUE (`user_id`, `exercise_id`)**; index (`user_id`, `due_at`) cho `/review/due` |
+
+**Cột mới:** `learner_profiles.daily_goal` (int, mặc định 10, API giới hạn 1–50); `users.is_synthetic` (bool, mặc định false; `true` chỉ cho tài khoản do `scripts/seed_demo.py` tạo — script từ chối xóa tài khoản có `is_synthetic = false`).
+
+**Không lưu:** số sao/điểm thưởng (tính lại từ lần làm đầu mỗi khi đọc dashboard, nên không thể "cày" bằng cách làm lại bài cũ); streak (tính từ `exercise_attempts.created_at`).
+
+Chu trình migration đã chạy trên DB test (`upgrade` → `check` → `downgrade -1` → `upgrade`) và DB chính đã `upgrade` lên `a598fb38abe1`, `alembic check` sạch (xem `docs/ENVIRONMENT_CHECK.md`).

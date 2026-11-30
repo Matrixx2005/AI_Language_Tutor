@@ -56,7 +56,8 @@ def send_message(
     """Gửi tin và nhận trả lời (không streaming). Khi AI lỗi: tin của bạn vẫn được lưu, API trả mã lỗi
     ổn định (`llm_timeout`, `llm_rate_limited`, ...) và lịch sử có một dòng trả lời `status='error'`."""
     user_row, assistant_row = chat_service.send_message(
-        db, llm, user, session_id, data.content, limits, rag_mode=data.rag_mode, retriever_for=retriever_for
+        db, llm, user, session_id, data.content, limits, rag_mode=data.rag_mode, retriever_for=retriever_for,
+        attempt_id=data.attempt_id,
     )
     assistant = ChatMessageRead.model_validate(assistant_row)
     return ChatTurnRead(

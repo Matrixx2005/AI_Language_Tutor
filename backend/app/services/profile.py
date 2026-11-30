@@ -24,6 +24,7 @@ def to_profile_read(user: User) -> ProfileRead:
         current_level_code=profile.current_level_code,
         native_language_code=profile.native_language_code,
         learning_goal=profile.learning_goal,
+        daily_goal=profile.daily_goal or 10,
         created_at=user.created_at,
         updated_at=max(user.updated_at, profile.updated_at),
     )
@@ -46,6 +47,8 @@ def update_profile(session: Session, user: User, data: ProfileUpdate) -> Profile
         user.display_name = changes["display_name"]
     if "learning_goal" in changes:
         profile.learning_goal = changes["learning_goal"]
+    if changes.get("daily_goal") is not None:
+        profile.daily_goal = changes["daily_goal"]
 
     session.commit()
     session.refresh(user)

@@ -36,8 +36,11 @@ def request_key(task: str, request) -> str:
 
 
 class BudgetedLLM:
-    def __init__(self, llm, task: str, *, max_calls: int, dry_run: bool = False, per_minute: int = 8, sleep=time.sleep):
+    def __init__(self, llm, task: str, *, max_calls: int, dry_run: bool = False, per_minute: int = 8, sleep=time.sleep,
+                 usage_engine=None, purpose: str = "other"):
         self.llm, self.task, self.max_calls, self.dry_run = llm, task, max_calls, dry_run
+        # C0.1 (Tuần 6A): ghi mọi lời gọi THẬT vào bảng llm_usage của DB này (None = không ghi, ví dụ khi test).
+        self.usage_engine, self.purpose = usage_engine, purpose
         self.min_interval = 60.0 / per_minute if per_minute else 0.0
         self.sleep = sleep
         self.real_calls = 0
@@ -79,10 +82,19 @@ class BudgetedLLM:
         record = {"parsed": result.parsed.model_dump() if result.parsed is not None else None, "text": result.text, "model": result.model,
                   "latency_ms": round((time.perf_counter() - started) * 1000, 1)}
         path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
-        self._ledger(result.model, ok, None)
+        self._ledger(result.model, ok, None, result)
         return record
 
-    def _ledger(self, model, ok, code):
+    def _ledger(self, model, ok, code, result=None):
+        if self.usage_engine is not None and getattr(self.llm, "consumes_quota", True):
+            from sqlalchemy.orm import Session
+
+            from app.llm.usage import record_usage
+
+            with Session(self.usage_engine) as db:
+                record_usage(db, purpose=self.purpose, status="ok" if ok else "error", model_id=model or getattr(self.llm, "model", None),
+                             calls=getattr(result, "attempts", 1) or 1, input_tokens=getattr(result, "input_tokens", None),
+                             output_tokens=getattr(result, "output_tokens", None), error_code=code)
         with LEDGER.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"task": self.task, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                 "model": model, "ok": ok, "error": code}) + "\n")

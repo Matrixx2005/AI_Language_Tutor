@@ -16,7 +16,8 @@ from app.llm.service import LLMService
 from app.llm.types import ChatMessage, LLMRequest
 from app.retrieval.corpus import Lesson
 
-PROMPT_VERSION = "exercise_generate_v1.1"  # v1.1: bắt buộc "accepted" (sửa 1 lần sau vòng 1, 15 bài thiếu đáp án)
+PROMPT_VERSION = "exercise_generate_v1.2"  # v1.2 (C0.4): reorder chỉ cần câu đúng, hệ thống tự xáo từ
+_OLD_PROMPT_NOTE = "v1.1"  # v1.1: bắt buộc "accepted" (sửa 1 lần sau vòng 1, 15 bài thiếu đáp án)
 ExerciseType = Literal["mcq", "cloze", "error_correction", "reorder", "translate_vi_en"]
 
 
@@ -76,11 +77,31 @@ def to_draft(item: GeneratedItem, lesson: Lesson) -> Draft:
         payload = {"sentence": item.sentence or ""}
         key = {"accepted": item.accepted or [], "wrong_span": item.wrong_span or "", "correction": item.correction or ""}
     elif t == "reorder":
-        payload, key = {"tokens": item.tokens or []}, {"accepted": item.accepted or []}
+        accepted = [a for a in (item.accepted or []) if a and a.strip()]
+        # C0.4: các từ do HỆ THỐNG xáo từ câu đúng (tất định) → tập từ luôn khớp đáp án và không lộ thứ tự đúng.
+        tokens = shuffle_tokens(accepted[0]) if accepted else (item.tokens or [])
+        payload, key = {"tokens": tokens}, {"accepted": accepted}
     else:
         payload, key = {"source_vi": item.source_vi or ""}, {"reference": item.reference or "", "rubric": item.rubric or []}
     return Draft(exercise_type=t, level_code=lesson.level, error_type=item.error_type, document_id=lesson.document_id,
                  payload=payload, answer_key=key, explanation=item.explanation_vi.strip())
+
+
+def shuffle_tokens(sentence: str) -> list[str]:
+    """Xáo các từ (giữ dấu câu dính với từ) theo seed = sha256(câu); bảo đảm thứ tự khác câu gốc khi có thể."""
+    import hashlib
+    import random
+
+    words = sentence.split()
+    if len(set(words)) < 2:
+        return words
+    rng = random.Random(int(hashlib.sha256(sentence.encode("utf-8")).hexdigest()[:16], 16))
+    shuffled = words[:]
+    for _ in range(20):
+        rng.shuffle(shuffled)
+        if shuffled != words:
+            return shuffled
+    return words[1:] + words[:1]  # dự phòng: xoay vòng
 
 
 def generation_meta(model: str, rag_mode: str = "lesson_context") -> dict:

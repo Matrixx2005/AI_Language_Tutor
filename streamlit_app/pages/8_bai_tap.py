@@ -76,7 +76,9 @@ if result:
             plain(fb["feedback_vi"])
         for e in fb.get("errors", []):
             plain(f"- {e['error_type']}: {e.get('span', '')} → {e.get('correction', '')}. {e.get('explanation_vi', '')}")
-    sol = result["solution"]
+    sol = result.get("solution")
+    if not sol:
+        st.stop()  # bài chưa chấm xong: chưa hiện đáp án
     st.markdown("**Đáp án**")
     for a in sol["correct_answers"]:
         plain(a)

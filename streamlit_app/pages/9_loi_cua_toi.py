@@ -37,7 +37,8 @@ st.subheader("Lịch sử")
 for a in history[:20]:
     label = "chờ chấm" if a["grading_status"] == "pending" else ("đúng" if a["is_correct"] else "sai")
     cols = st.columns([4, 1])
-    cols[0].caption(f"{a['created_at'][:16]} · {a['solution']['source']['title']} · {label}")
+    title = (a.get("solution") or {}).get("source", {}).get("title", "(đang chờ chấm)")
+    cols[0].caption(f"{a['created_at'][:16]} · {title} · {label}")
     if a["grading_status"] == "pending" and cols[1].button("Chấm lại", key=a["attempt_id"]):
         try:
             api.regrade(a["attempt_id"])

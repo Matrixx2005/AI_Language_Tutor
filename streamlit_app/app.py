@@ -40,6 +40,8 @@ pages = [
     st.Page("pages/9_loi_cua_toi.py", title="Lỗi của tôi", icon="📉"),
     st.Page("pages/10_duyet_bai_tap.py", title="Duyệt bài tập", icon="✅"),
     st.Page("pages/11_chat_luong_bai_tap.py", title="Chất lượng bài tập", icon="🧪"),
+    st.Page("pages/12_dashboard.py", title="Dashboard", icon="🏠"),
+    st.Page("pages/13_on_tap.py", title="Ôn tập hôm nay", icon="🔁"),
     st.Page("pages/7_he_thong.py", title="Hệ thống", icon="⚙️"),
 ]
 with st.sidebar:

@@ -129,12 +129,34 @@ def _exercise_methods():
     def admin_queue(self, review_status: str | None = None):
         return self._request("GET", "/exercises/admin/queue", params={"review_status": review_status} if review_status else None)
 
-    def admin_review(self, exercise_id: str, decision: str, reviewer: str, edits: dict | None = None):
-        return self._request("POST", f"/exercises/admin/{exercise_id}/review",
-                             json={"decision": decision, "reviewer": reviewer, "edits": edits})
+    def admin_review(self, exercise_id: str, decision: str, edits: dict | None = None):
+        # Người duyệt do máy chủ lấy từ tài khoản đăng nhập.
+        return self._request("POST", f"/exercises/admin/{exercise_id}/review", json={"decision": decision, "edits": edits})
 
     for fn in (next_exercise, exercise, submit_exercise, regrade, exercise_history, error_summary, admin_queue, admin_review):
         setattr(ApiClient, fn.__name__, fn)
 
 
 _exercise_methods()
+
+
+def _learning_methods():
+    """Tuần 6A — gắn vào ApiClient."""
+
+    def dashboard(self):
+        return self._request("GET", "/dashboard")
+
+    def review_due(self):
+        return self._request("GET", "/review/due")
+
+    def review_summary(self):
+        return self._request("GET", "/review/summary")
+
+    def level_up(self):
+        return self._request("POST", "/learning/level-up")
+
+    for fn in (dashboard, review_due, review_summary, level_up):
+        setattr(ApiClient, fn.__name__, fn)
+
+
+_learning_methods()

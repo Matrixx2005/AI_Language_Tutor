@@ -9,7 +9,9 @@ from app.llm import get_llm_service
 from app.llm.errors import LLMConfigError
 from app.llm.service import LLMService
 from app.schemas.exercise import AdminExerciseRead, AttemptCreate, AttemptRead, ExerciseRead, ReviewIn
+from app.learning.selection import REASONS
 from app.services import exercises as service
+from app.services import learning
 
 router = APIRouter(tags=["exercises"])
 
@@ -28,8 +30,9 @@ GraderLLM = Annotated[LLMService | None, Depends(get_grader_llm)]
 @router.get("/exercises/next", response_model=ExerciseRead)
 def next_exercise(user: CurrentUser, db: DbSession, topic: Annotated[str | None, Query(max_length=80)] = None,
                   type: Annotated[str | None, Query(max_length=32)] = None) -> ExerciseRead:  # noqa: A002
-    """Bài tiếp theo: ưu tiên chủ đề có lỗi gần đây, rồi chủ đề yếu từ placement; tránh bài vừa làm."""
-    return ExerciseRead(**service.public_exercise(service.next_exercise(db, user, topic, type)))
+    """Bài tiếp theo (v2): bài đến hạn ôn → chủ đề yếu/lỗi gần đây → chủ đề mới cùng cấp → luyện thêm; kèm `reason`."""
+    exercise, code = learning.next_exercise_v2(db, user, topic, type)
+    return ExerciseRead(**service.public_exercise(exercise), reason={"code": code, "message": REASONS[code]})
 
 
 @router.get("/exercises/history", response_model=list[AttemptRead])
@@ -58,6 +61,35 @@ def regrade(attempt_id: uuid.UUID, user: CurrentUser, db: DbSession, limits: Lim
     return AttemptRead(**service.attempt_view(attempt, ex))
 
 
+@router.get("/review/due", response_model=list[ExerciseRead])
+def review_due(user: CurrentUser, db: DbSession) -> list[ExerciseRead]:
+    """Bài đến hạn ôn hôm nay (quá hạn lâu nhất trước; tối đa REVIEW_DAILY_CAP mỗi ngày). Làm bằng POST /exercises/{id}/attempts."""
+    items = learning.due_reviews(db, user, user.profile.language_code if user.profile else "en")
+    out = []
+    for item in items:
+        ex = db.get(service.Exercise, item.exercise_id)
+        if ex is not None and ex.validation_status == "validated" and ex.review_status != "rejected_by_human":
+            out.append(ExerciseRead(**service.public_exercise(ex), reason={"code": "review_due", "message": REASONS["review_due"]}))
+    return out
+
+
+@router.get("/review/summary")
+def review_summary(user: CurrentUser, db: DbSession) -> dict:
+    return learning.review_summary(db, user)
+
+
+@router.get("/dashboard")
+def dashboard(user: CurrentUser, db: DbSession) -> dict:
+    """Chỉ dữ liệu của chính người dùng: chuỗi ngày, mục tiêu, hoạt động 14 ngày, độ chính xác (lần đầu), mastery, lỗi, ôn tập, sao."""
+    return learning.dashboard(db, user)
+
+
+@router.post("/learning/level-up")
+def level_up(user: CurrentUser, db: DbSession) -> dict:
+    """Người học xác nhận đề xuất lên cấp (chỉ khi đủ điều kiện; ngưỡng tạm thời)."""
+    return {"current_level_code": learning.apply_level_up(db, user)}
+
+
 @router.get("/errors/summary")
 def error_summary(user: CurrentUser, db: DbSession) -> dict:
     """Tổng hợp 30 ngày: loại lỗi hay gặp, độ chính xác theo chủ đề/dạng, xu hướng 7/30 ngày, chủ đề nên luyện."""
@@ -66,11 +98,12 @@ def error_summary(user: CurrentUser, db: DbSession) -> dict:
 
 @router.get("/exercises/admin/queue", response_model=list[AdminExerciseRead], include_in_schema=False)
 def admin_queue(user: CurrentUser, db: DbSession, review_status: Annotated[str | None, Query(max_length=24)] = None) -> list[AdminExerciseRead]:
-    service.require_admin()
+    service.require_admin(user)
     return [AdminExerciseRead.model_validate(e) for e in service.review_queue(db, review_status)]
 
 
 @router.post("/exercises/admin/{exercise_id}/review", response_model=AdminExerciseRead, include_in_schema=False)
 def admin_review(exercise_id: uuid.UUID, data: Annotated[ReviewIn, Body()], user: CurrentUser, db: DbSession) -> AdminExerciseRead:
-    service.require_admin()
-    return AdminExerciseRead.model_validate(service.review(db, exercise_id, data.decision, data.reviewer, data.edits))
+    service.require_admin(user)
+    # Người duyệt lấy từ tài khoản đăng nhập (không tin giá trị client gửi).
+    return AdminExerciseRead.model_validate(service.review(db, exercise_id, data.decision, user.email, data.edits))

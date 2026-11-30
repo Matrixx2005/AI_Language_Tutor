@@ -76,7 +76,8 @@ def fake_generation_llm():
 
 
 def run(*, target: str, provider: str, max_calls: int, check_max_calls: int, per_lesson: int, top_up: bool, dry_run: bool,
-        independent: bool, lessons_filter: list[str] | None = None, engine=None, language: str = "en") -> dict:
+        independent: bool, lessons_filter: list[str] | None = None, engine=None, language: str = "en",
+        types_only: list[str] | None = None, limit_lessons: int | None = None) -> dict:
     config = get_language_config(language)
     settings = get_settings()
     engine = engine or create_engine(settings.database_url(test=(target == "test")))
@@ -84,14 +85,19 @@ def run(*, target: str, provider: str, max_calls: int, check_max_calls: int, per
     lesson_ids = {x.document_id for x in load_lessons(language)}
     llm = None if dry_run else make_llm(provider)
     gen = BudgetedLLM(llm, f"exercise_generate_{'fake' if provider == 'fake' else 'gemini'}", max_calls=max_calls, dry_run=dry_run,
-                      per_minute=0 if provider == "fake" else 8)
+                      per_minute=0 if provider == "fake" else 8, usage_engine=engine, purpose="generation")
     check = BudgetedLLM(llm, f"exercise_check_{'fake' if provider == 'fake' else 'gemini'}", max_calls=check_max_calls, dry_run=dry_run,
-                        per_minute=0 if provider == "fake" else 8)
+                        per_minute=0 if provider == "fake" else 8, usage_engine=engine, purpose="generation")
 
     with Session(engine) as db:
         existing = {h for (h,) in db.execute(select(Exercise.content_hash).where(Exercise.language_code == language))}
         validated_per_doc = Counter(d for (d,) in db.execute(select(Exercise.document_id).where(
             Exercise.language_code == language, Exercise.validation_status == "validated")))
+        typed_per_doc = Counter(d for (d,) in db.execute(select(Exercise.document_id).where(
+            Exercise.language_code == language, Exercise.validation_status == "validated",
+            Exercise.exercise_type.in_(types_only or []))))
+    if types_only:  # C0.4: chỉ sinh các dạng này, ưu tiên bài học đang có ít bài validated của dạng đó nhất
+        lessons = sorted(lessons, key=lambda x: (typed_per_doc.get(x.document_id, 0), x.document_id))[:limit_lessons or len(lessons)]
     report = {"started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "target": target, "provider": provider,
               "dry_run": dry_run, "lessons": 0, "drafts": 0, "inserted_validated": 0, "inserted_rejected": 0,
               "skipped_existing": 0, "duplicates_in_run": 0, "reject_reasons": Counter(), "independent": Counter(),
@@ -102,9 +108,12 @@ def run(*, target: str, provider: str, max_calls: int, check_max_calls: int, per
         for index, lesson in enumerate(lessons):
             if top_up and validated_per_doc.get(lesson.document_id, 0) >= 3:
                 continue
-            types = types_for(index + (7 if top_up else 0), per_lesson, config.exercises.types)
+            types = [types_only[i % len(types_only)] for i in range(per_lesson)] if types_only else                 types_for(index + (7 if top_up else 0), per_lesson, config.exercises.types)
             request = build_generation_request(lesson, config, types)
-            if top_up:
+            if types_only:
+                request = LLMRequest(request.system_prompt, (ChatMessage("user", f"Create the exercises now. (only: {', '.join(types_only)})"),),
+                                     request.response_schema, request.max_output_tokens)
+            elif top_up:
                 request = LLMRequest(request.system_prompt, (ChatMessage("user", "Create the exercises now. (round 2: new sentences)"),),
                                      request.response_schema, request.max_output_tokens)
             try:
@@ -183,10 +192,14 @@ def main() -> int:
     parser.add_argument("--no-independent-check", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--lessons", nargs="*")
+    parser.add_argument("--types", nargs="*", choices=["mcq", "cloze", "error_correction", "reorder", "translate_vi_en"],
+                        help="chỉ sinh các dạng này (C0.4: --types reorder)")
+    parser.add_argument("--limit-lessons", type=int, help="số bài học tối đa (ưu tiên bài ít bài validated của dạng đã chọn)")
     args = parser.parse_args()
     independent = get_settings().exercise_independent_check and not args.no_independent_check
     report = run(target=args.target, provider=args.provider, max_calls=args.max_calls, check_max_calls=args.check_max_calls,
-                 per_lesson=args.per_lesson, top_up=args.top_up, dry_run=args.dry_run, independent=independent, lessons_filter=args.lessons)
+                 per_lesson=args.per_lesson, top_up=args.top_up, dry_run=args.dry_run, independent=independent, lessons_filter=args.lessons,
+                 types_only=args.types, limit_lessons=args.limit_lessons)
     out = {k: (dict(v) if isinstance(v, Counter) else v) for k, v in report.items()}
     print(json.dumps(out, ensure_ascii=False, indent=2))
     if not args.dry_run:

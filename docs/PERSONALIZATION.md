@@ -1,0 +1,135 @@
+# Cá nhân hóa học tập (Tuần 6A)
+
+Tài liệu này mô tả **chính xác** các công thức đang chạy trong `backend/app/learning/` và tham số trong khối `learning` của `languages/en.yaml`.
+
+> **Mọi tham số dưới đây là TẠM THỜI.** Chúng do nhóm phát triển chọn theo trực giác và tài liệu phổ biến về Leitner/ôn tập ngắt quãng, **chưa được hiệu chỉnh trên người học thật**. Số liệu "mô phỏng" ở cuối tài liệu đến từ người học **giả lập** với giả định do nhóm đặt, không phải bằng chứng hiệu quả học.
+
+Mọi ví dụ số dưới đây đã được tính lại bằng chính hàm trong mã (`app.learning.mastery`, `app.learning.scheduler`) và có test tương ứng trong `backend/tests/test_learning_pure.py`.
+
+## 1. Mức thành thạo theo chủ đề
+
+Một **chủ đề** = một bài học trong corpus (`document_id`, 33 bài: 11 A1, 11 A2, 11 B1). Mức thành thạo `m ∈ [0, 1]` là **ước lượng** khả năng người học làm đúng bài thuộc chủ đề đó.
+
+### 1.1. Khởi tạo
+
+| Trường hợp | `m` ban đầu | Tham số |
+|---|---|---|
+| Chủ đề chưa làm bao giờ | 0,3 | `mastery.prior` |
+| Chủ đề có câu sai trong bài kiểm tra đầu vào (placement) | 0,2 | `mastery.prior_missed_in_placement` |
+
+### 1.2. Cập nhật sau mỗi bài
+
+```
+m' = m + w · (s − m)        (kẹp vào [0, 1], làm tròn 6 chữ số)
+```
+
+- `s` = điểm bài làm (0 hoặc 1 với bài chấm bằng quy tắc; 0–1 với bài LLM chấm).
+- `w` = trọng số theo dạng bài — dạng càng "khó đoán mò" thì càng đáng tin, trọng số càng lớn:
+
+| Dạng | mcq | cloze | reorder | error_correction | translate_vi_en |
+|---|---|---|---|---|---|
+| `w` | 0,15 | 0,20 | 0,20 | 0,25 | 0,30 |
+
+- **Chỉ cập nhật ở lần nộp ĐẦU của mỗi bài.** Làm lại bài cũ (kể cả khi ôn tập) không đổi `m` — chống "cày điểm" bằng cách học thuộc đáp án. Lần ôn vẫn cập nhật lịch ôn (mục 2).
+
+**Ví dụ tính tay:**
+
+| Bắt đầu | Bài | `s` | Tính | Kết quả |
+|---|---|---|---|---|
+| 0,3 | mcq đúng | 1 | 0,3 + 0,15·(1 − 0,3) | **0,405** |
+| 0,3 | translate sai | 0 | 0,3 + 0,30·(0 − 0,3) | **0,21** |
+| 0,3 | translate "gần đúng" | 0,5 | 0,3 + 0,30·(0,5 − 0,3) | **0,36** |
+| 0,3 → | mcq sai | 0 | 0,3 + 0,15·(0 − 0,3) | 0,255 |
+| 0,255 → | cloze đúng | 1 | 0,255 + 0,20·(1 − 0,255) | **0,404** |
+| 0,404 → | error_correction đúng | 1 | 0,404 + 0,25·(1 − 0,404) | 0,553 |
+
+### 1.3. Quên (áp khi ĐỌC, không ghi đè giá trị lưu)
+
+```
+nếu m > sàn:   m_hiện_tại = sàn + (m − sàn) · 2^(−d / T)
+ngược lại:     m_hiện_tại = m
+```
+
+`d` = số ngày từ lần làm gần nhất; `T` = 30 ngày (`decay_half_life_days`); sàn = 0,2 (`decay_floor`).
+
+Ví dụ: `m` = 0,8, nghỉ 30 ngày → 0,2 + 0,6 · 0,5 = **0,5**. `m` = 0,15 (dưới sàn) → giữ 0,15 (quên không làm tăng điểm).
+
+### 1.4. Ngưỡng dùng trong hệ thống
+
+| Ngưỡng | Giá trị | Dùng ở đâu |
+|---|---|---|
+| Chủ đề **yếu** (`weak_threshold`) | `m` < 0,3 | `/exercises/next` nhóm `weak_topic` |
+| Chủ đề "chưa vững" cho gia sư | `m` < 0,5 (= ngưỡng yếu + 0,2) | Khối ngữ cảnh người học trong prompt gia sư |
+| Chủ đề **vững** để lên cấp | `m` ≥ 0,75 | Đề xuất lên cấp |
+
+Vì sao ngưỡng yếu là 0,3 mà không phải 0,75: bản đầu dùng chung 0,75 cho cả "yếu" và "vững". Mô phỏng cho thấy gần như mọi chủ đề đều "yếu" (vì khởi tạo 0,3), nên v2 chỉ xoay quanh vài chủ đề đã làm (độ phủ ~0,11). Ngưỡng 0,3 nghĩa là "đã từng làm và **tụt xuống dưới** mức khởi tạo" — tức là có bằng chứng sai. Thay đổi này được làm **sau khi xem mô phỏng**, ghi lại ở `experiments/README.md` mục 6.
+
+### 1.5. Đề xuất lên cấp
+
+Điều kiện (đều phải đạt): ở **cấp hiện tại** có ≥ 6 chủ đề với `m` (đã áp quên) ≥ 0,75, **và** tổng số bài (lần đầu) ở cấp đó ≥ 15. Khi đạt, `/dashboard` trả `level_suggestion` (kèm `status: "tạm thời, chưa hiệu chỉnh"`). Hệ thống **không tự đổi** trình độ; người học bấm xác nhận → `POST /learning/level-up` (không đủ điều kiện → 409).
+
+Số bài đúng liên tiếp (lần đầu) để một chủ đề đi từ 0,3 lên ≥ 0,75: translate 3 bài (0,3 → 0,51 → 0,657 → 0,76); cloze 5 bài (→ 0,44 → 0,552 → 0,642 → 0,713 → 0,771); mcq 7 bài (→ … → 0,736 → 0,776). Vậy 6 chủ đề vững cần khoảng 18–42 bài đúng ở cùng cấp, chưa tính bài sai.
+
+## 2. Ôn tập ngắt quãng (Leitner)
+
+| Hộp | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Khoảng tới lần ôn sau (ngày) | 1 | 2 | 4 | 8 | 16 |
+
+- **Tạo thẻ** khi làm **sai** một bài (chưa có thẻ): hộp 1, hạn = 00:00 (giờ `USER_TIMEZONE`) của ngày **mai** theo giờ địa phương.
+- **Ôn đúng**: lên hộp kế; hạn = 00:00 địa phương sau `khoảng(hộp mới)` ngày. **Đúng ở hộp 5** → `due_at = NULL` = hoàn tất.
+- **Ôn sai**: về hộp 1, `lapses + 1`, hạn = 00:00 ngày mai.
+- `/review/due`: thẻ có `due_at` trước 00:00 ngày mai, quá hạn lâu nhất trước, tối đa `REVIEW_DAILY_CAP` (15) bài/ngày (trừ số đã ôn hôm nay).
+
+Ví dụ (giờ Việt Nam, UTC+7): sai lúc 23:30 ngày 30/11 → hạn 00:00 ngày 01/12 (giờ VN) — đến hạn ngay "ngày hôm sau" theo lịch của người học, không phải 24 giờ sau. Ôn đúng ngày 01/12 → hộp 2, hạn 00:00 ngày 03/12. Ôn sai ngày 03/12 → hộp 1, lapses 1, hạn 00:00 ngày 04/12.
+
+Lý do dùng mốc nửa đêm địa phương: người học nghĩ theo "hôm nay/ngày mai", và streak, mục tiêu ngày, giới hạn ngày đều dùng cùng ranh giới.
+
+## 3. Chọn bài tiếp theo (`/exercises/next` v2)
+
+Ứng viên: bài `validated`, không bị người duyệt loại, cùng ngôn ngữ (lọc thêm `topic`/`type` nếu client gửi). Thứ tự ưu tiên, dừng ở nhóm đầu tiên còn ứng viên:
+
+| Thứ tự | `reason.code` | Điều kiện | Câu hiển thị |
+|---|---|---|---|
+| 1 | `review_due` | Bài có thẻ ôn đến hạn hôm nay | Đến hạn ôn lại … |
+| 2 | `weak_topic` | Chủ đề đã làm có `m` (đã áp quên) < 0,3, hoặc có lỗi trong 7 ngày; chủ đề có `m` thấp nhất được chọn trước | Chủ đề bạn còn yếu … |
+| 3 | `new_topic` | Chủ đề chưa làm, **cùng cấp hiện tại** | Chủ đề mới ở trình độ của bạn … |
+| 4 | `practice` | Mọi bài còn lại | Luyện thêm để giữ phong độ. |
+
+Trước khi chia nhóm: nếu đang ưu tiên bài chấm bằng quy tắc → chỉ giữ bài trong `rule_graded_types` (nếu còn).
+
+Trong một nhóm:
+1. Bỏ 10 bài gần nhất. Nhóm 1–3 hết bài sau bước này thì chuyển sang nhóm sau; riêng `practice` được phép lặp.
+2. Bỏ các bài thuộc chủ đề của 2 bài gần nhất (nếu còn bài khác).
+3. Ưu tiên dạng bài khác với bài vừa làm (xen kẽ).
+4. Chọn ngẫu nhiên có seed (tất định theo `user_id` + số bài đã làm) → test lặp lại được.
+
+**Ưu tiên bài chấm bằng quy tắc** (`EXERCISE_PREFER_RULE_GRADED`): `true` luôn bật; `false` không bao giờ; `auto` (mặc định) bật khi số lời gọi LLM thật hôm nay > 70% `LLM_GLOBAL_PER_DAY` (đếm từ `llm_usage`). Mục đích: còn hạn mức cho chat.
+
+## 4. Dashboard
+
+- **Chuỗi ngày (streak)**: số ngày liên tiếp (theo giờ địa phương) có ít nhất 1 bài; nếu hôm nay chưa làm thì tính đến hôm qua (chưa "mất chuỗi" cho đến hết ngày).
+- **Mục tiêu ngày**: `learner_profiles.daily_goal` (mặc định 10; 1–50); tiến độ = số bài hôm nay / mục tiêu (tối đa 1).
+- **Độ chính xác** theo chủ đề và dạng bài: chỉ trên **lần làm đầu** mỗi bài.
+- **Sao**: tổng sao của các bài **làm đúng ngay lần đầu** (mcq/cloze/reorder 1, error_correction 2, translate 3). Tính lại mỗi lần đọc, không lưu số dư → làm lại bài cũ không thêm sao.
+- **Hoạt động 14 ngày**: số bài và số bài đúng mỗi ngày (mọi lần nộp, kể cả ôn).
+
+## 5. Ngữ cảnh người học trong prompt gia sư
+
+Khi `LEARNER_CONTEXT_IN_TUTOR=true`, system prompt của gia sư có thêm khối (`prompts/en/learner_context.md`, ≤ 400 ký tự): trình độ hiện tại, tối đa 3 chủ đề "chưa vững" (`m` < 0,5) và tối đa 3 **tên** loại lỗi trong 7 ngày. Không đưa câu trả lời gốc của người học vào khối này; chỉ dữ liệu của chính người hỏi.
+
+## 6. Mô phỏng — đọc với cảnh báo
+
+Chi tiết, giả định và bảng số: `experiments/README.md` mục 6. Tóm tắt trung thực:
+
+- Kết luận **phụ thuộc mạnh vào giả định** của mô phỏng. Với thiết kế ban đầu (chủ đề yếu rải trên cả 3 cấp), v2 **thua** random về năng lực cuối kỳ trên chủ đề yếu (0,448 so với 0,528). Với biến thể bổ sung sau (chủ đề yếu nằm ở cấp hiện tại), v2 **thắng** rõ (0,691 so với 0,528).
+- Lý do chênh: v2 chỉ mở chủ đề mới ở cấp hiện tại, nên khi chủ đề yếu nằm ở cấp khác, v2 hầu như không chạm tới chúng.
+- Không có dữ liệu người học thật nào trong các số trên.
+
+## 7. Hạn chế đã biết
+
+- Tham số chưa hiệu chỉnh; chưa có dữ liệu người học thật để ước lượng `w`, `T`, khoảng ôn.
+- Mức thành thạo theo chủ đề, không theo kỹ năng con; một bài thuộc đúng một chủ đề.
+- Quên dùng bán rã mũ đơn giản, giống nhau cho mọi người và mọi chủ đề.
+- Chọn bài v2 không tự mở chủ đề cấp khác cho đến khi người học xác nhận lên cấp (mục 6 cho thấy đây là đánh đổi có thật).
+- Không mô hình hóa đoán mò ở mcq ngoài việc dùng trọng số nhỏ.

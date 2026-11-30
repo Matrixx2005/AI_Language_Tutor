@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 from app.schemas.auth import DisplayName
 
@@ -25,6 +25,7 @@ class ProfileRead(BaseModel):
     current_level_code: str
     native_language_code: str
     learning_goal: str | None
+    daily_goal: int = 10
     created_at: datetime
     updated_at: datetime
 
@@ -41,6 +42,7 @@ class ProfileUpdate(BaseModel):
     display_name: DisplayName | None = None
     learning_goal: LearningGoal | None = None
     current_level_code: LevelCode | None = None
+    daily_goal: int | None = Field(default=None, ge=1, le=50)
 
     @field_validator("current_level_code")
     @classmethod

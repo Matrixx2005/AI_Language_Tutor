@@ -304,19 +304,29 @@ def test_logs_do_not_contain_learner_answers(client, register_and_login, bank, g
     assert "bimatcauTraLoi" not in caplog.text and "BiMatDichCau" not in caplog.text
 
 
-def test_admin_review_hidden_unless_enabled(client, register_and_login, bank, monkeypatch):
-    headers = register_and_login()
-    assert client.get("/api/v1/exercises/admin/queue", headers=headers).status_code == 404
+def test_admin_review_requires_flag_and_listed_email(client, register_and_login, bank, monkeypatch):
+    """C0.3: cờ bật VÀ email trong EXERCISE_ADMIN_EMAILS; người duyệt lấy từ tài khoản, không tin client."""
     from app.core.config import get_settings
 
-    settings = get_settings().model_copy(update={"exercise_admin_enabled": True})
+    admin = register_and_login("admin@example.com")
+    other = register_and_login("hocvien@example.com")
+    assert client.get("/api/v1/exercises/admin/queue", headers=admin).status_code == 404  # cờ tắt
+    flag_only = get_settings().model_copy(update={"exercise_admin_enabled": True})
+    monkeypatch.setattr("app.services.exercises.get_settings", lambda: flag_only)
+    assert client.get("/api/v1/exercises/admin/queue", headers=admin).status_code == 404  # danh sách rỗng = không ai
+    settings = get_settings().model_copy(update={"exercise_admin_enabled": True, "exercise_admin_emails": " Admin@Example.com , x@y.z"})
     monkeypatch.setattr("app.services.exercises.get_settings", lambda: settings)
-    queue = client.get("/api/v1/exercises/admin/queue", headers=headers)
-    assert queue.status_code == 200 and "answer_key" in queue.json()[0]
+    assert client.get("/api/v1/exercises/admin/queue", headers=other).status_code == 404  # không thuộc danh sách
     ex_id = bank["mcq"].exercise_id
-    reviewed = client.post(f"/api/v1/exercises/admin/{ex_id}/review", headers=headers, json={"decision": "reject", "reviewer": "GV"})
-    assert reviewed.json()["review_status"] == "rejected_by_human" and reviewed.json()["reviewer"] == "GV"
-    assert client.get(f"/api/v1/exercises/{ex_id}", headers=headers).status_code == 404
+    assert client.post(f"/api/v1/exercises/admin/{ex_id}/review", headers=other, json={"decision": "edit", "edits": {"answer_key": {"answer": "a"}}}).status_code == 404
+    queue = client.get("/api/v1/exercises/admin/queue", headers=admin)
+    assert queue.status_code == 200 and "answer_key" in queue.json()[0]
+    spoofed = client.post(f"/api/v1/exercises/admin/{ex_id}/review", headers=admin, json={"decision": "reject", "reviewer": "GV giả"})
+    assert spoofed.status_code == 422  # không nhận reviewer từ client
+    reviewed = client.post(f"/api/v1/exercises/admin/{ex_id}/review", headers=admin, json={"decision": "reject"})
+    assert reviewed.json()["review_status"] == "rejected_by_human" and reviewed.json()["reviewer"] == "admin@example.com"
+    assert client.get(f"/api/v1/exercises/{ex_id}", headers=other).status_code == 404
+
 
 
 def test_mcq_answer_appearing_twice_is_not_exactly_one_correct():

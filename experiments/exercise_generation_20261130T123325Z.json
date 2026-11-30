@@ -1,0 +1,29 @@
+{
+  "started_at": "2026-11-30T12:29:22+00:00",
+  "target": "main",
+  "provider": "gemini",
+  "dry_run": false,
+  "lessons": 25,
+  "drafts": 45,
+  "inserted_validated": 43,
+  "inserted_rejected": 2,
+  "skipped_existing": 5,
+  "duplicates_in_run": 0,
+  "reject_reasons": {
+    "independent_check_mismatch": 2
+  },
+  "independent": {
+    "match": 43,
+    "mismatch": 2
+  },
+  "by_type": {
+    "reorder:validated": 43,
+    "reorder:rejected": 2
+  },
+  "stopped": null,
+  "llm_errors": [],
+  "calls": {
+    "generate": "[exercise_generate_gemini] lời gọi thật: 25, dùng cache: 0",
+    "check": "[exercise_check_gemini] lời gọi thật: 9, dùng cache: 0"
+  }
+}

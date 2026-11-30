@@ -31,7 +31,10 @@ from app.llm.errors import LLMError
 from app.llm.service import LLMService
 from app.llm.types import ChatMessage, LLMRequest, LLMResult
 from app.models import ChatMessageRow, ChatSession, User
+from app.llm.usage import TrackedLLM, llm_calls_between
 from app.retrieval.citations import check_citations, format_context
+from app.retrieval.corpus import load_lessons
+from app.services import learning
 from app.retrieval.confidence import dense_top_score
 from app.retrieval.hybrid import HybridRetriever
 from app.retrieval.rewrite import LLMRewriter, branch_queries
@@ -148,6 +151,43 @@ def _low_confidence_prompt(language_code: str, level_code: str) -> str:
                          level_name=level.display_name_vi if level else level_code)
 
 
+ATTEMPT_FIELD_MAX = 300
+
+
+def _own_graded_attempt(db: Session, user: User, attempt_id: uuid.UUID):
+    """Bài làm của CHÍNH người hỏi (khác → 404) và đã chấm xong (pending → 409, để không lộ đáp án sớm)."""
+    from app.models import Exercise
+    from app.services.exercises import get_own_attempt
+
+    attempt = get_own_attempt(db, user, attempt_id)
+    if attempt.grading_status != "graded":
+        raise AppError(409, "attempt_not_graded", "Bài làm chưa được chấm xong nên chưa thể giải thích.")
+    return attempt, db.get(Exercise, attempt.exercise_id)
+
+
+def _attempt_context(attempt, ex) -> tuple[str, list[RetrievedDoc]]:
+    from app.services.exercises import solution
+
+    def clean(value: object) -> str:
+        text = " ".join(str(value or "").split()).replace("<<<", "").replace(">>>", "")
+        return text[:ATTEMPT_FIELD_MAX]
+
+    p = ex.prompt_payload or {}
+    task = p.get("question") or p.get("sentence") or " / ".join(p.get("tokens") or []) or p.get("source_vi") or ""
+    if p.get("options"):
+        task = f"{task} (options: {' / '.join(p['options'])})"
+    sol = solution(ex)
+    text = render_prompt(ex.language_code, "attempt_context", exercise_type=ex.exercise_type, task=clean(task),
+                         answer=clean((attempt.answer or {}).get("text")), correct=clean(" | ".join(sol["correct_answers"])),
+                         result="correct" if attempt.is_correct else "incorrect", lesson_title=clean(sol["source"]["title"]))
+    docs = []
+    lesson = next((x for x in load_lessons(ex.language_code) if x.document_id == ex.document_id), None)
+    if lesson is not None:
+        docs = [RetrievedDoc(document_id=lesson.document_id, title=lesson.title, level=lesson.level, score=1.0, text=lesson.content,
+                             rank=1, chunk_id=f"{lesson.document_id}#1")]
+    return text, docs
+
+
 _CITATION_MARK = re.compile(r"\s?\[\d{1,2}(?:\s*,\s*\d{1,2})*\](?!\()")
 
 
@@ -168,6 +208,7 @@ def send_message(
     *,
     rag_mode: str | None = None,
     retriever_for=None,
+    attempt_id: uuid.UUID | None = None,
 ) -> tuple[ChatMessageRow, ChatMessageRow]:
     """Thứ tự kiểm tra (Buổi 4): chủ sở hữu (404) → độ dài (422) → đồng thời (409) → giới hạn
     phút/ngày theo người dùng → ngưỡng toàn hệ thống → lưu tin → gọi LLM.
@@ -179,6 +220,8 @@ def send_message(
             422, "message_too_long", f"Tin nhắn dài tối đa {settings.chat_max_message_chars} ký tự."
         )
     rag = _RagRequest(rag_mode or settings.rag_mode, retriever_for, llm)
+    if attempt_id is not None:  # C5: "giải thích lỗi của tớ" — kiểm tra quyền TRƯỚC mọi giới hạn/ghi DB
+        rag.attempt = _own_graded_attempt(db, user, attempt_id)
     if limits is None:
         return _process_turn(db, llm, user, chat, content, settings, None, rag)
 
@@ -224,7 +267,8 @@ def _enforce_limits(db: Session, user: User, limits: AppLimits, settings, *, con
     if cooldown > 0:
         log_rejection("llm_cooldown", user_id=user.user_id, retry_after=cooldown)
         raise rate_limit_error(429, "service_busy", SERVICE_BUSY_MESSAGE, cooldown)
-    if settings.llm_global_per_day and _all_messages_today(db, start, end) >= settings.llm_global_per_day:
+    # Tuần 6A (C0.1): đếm MỌI lời gọi LLM thật (chat, chấm bài, sinh bài, rewrite) từ bảng llm_usage.
+    if settings.llm_global_per_day and llm_calls_between(db, start, end) >= settings.llm_global_per_day:
         log_rejection("llm_global_day", user_id=user.user_id, retry_after=until_midnight)
         raise rate_limit_error(429, "service_busy", SERVICE_BUSY_MESSAGE, until_midnight)
     global_minute = limits.llm_global_minute.hit("llm")
@@ -262,21 +306,11 @@ def _user_messages_today(db: Session, user_id: uuid.UUID, start, end) -> int:
     return max(0, (sent or 0) - (not_counted or 0))
 
 
-def _all_messages_today(db: Session, start, end) -> int:
-    """Số lượt gọi LLM THẬT hôm nay của cả hệ thống (lượt lỗi vẫn tốn hạn mức; lượt `fake:` thì không)."""
-    in_window = (ChatMessageRow.created_at >= start, ChatMessageRow.created_at < end)
-    sent = db.scalar(select(func.count()).select_from(ChatMessageRow).where(ChatMessageRow.role == "user", *in_window))
-    fake = db.scalar(
-        select(func.count()).select_from(ChatMessageRow)
-        .where(ChatMessageRow.role == "assistant", _is_fake_turn(), *in_window)
-    )
-    return max(0, (sent or 0) - (fake or 0))
-
-
 class _RagRequest:
     """Chế độ trả lời của một lượt + cách lấy retriever (route truyền vào; test thay bằng bản in-memory)."""
 
     def __init__(self, mode: str, retriever_for, llm=None):
+        self.attempt = None  # (attempt, exercise) khi người học hỏi về một bài đã chấm
         self.mode = mode
         self.retriever_for = retriever_for
         self.llm = llm  # dùng cho viết lại truy vấn khi RAG_QUERY_REWRITE bật
@@ -313,6 +347,17 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     language_code = chat.language_code
     history = _strip_history_citations(build_history(_recent_messages(db, chat_id), settings.chat_history_turns))
     level_code = user.profile.current_level_code if user.profile else (chat.level_code or "")
+    user_id = user.user_id
+    # C5: hồ sơ người học (chỉ dữ liệu của chính người này) + bài làm được hỏi (nếu có) — đọc trước khi commit.
+    extra_context = learning.learner_context_text(db, user, language_code) if settings.learner_context_in_tutor else ""
+    attempt_docs = []
+    if rag.attempt is not None:
+        attempt_text, attempt_docs = _attempt_context(*rag.attempt)
+        extra_context += attempt_text
+    # Mọi lời gọi LLM thật của lượt này được ghi vào llm_usage (fake thì không).
+    llm = TrackedLLM(llm, db, purpose="chat", user_id=user_id, language_code=language_code)
+    if rag.llm is not None:
+        rag.llm = TrackedLLM(rag.llm, db, purpose="rewrite", user_id=user_id, language_code=language_code)
 
     # 1) Lưu tin người dùng và commit TRƯỚC khi gọi LLM. KHÔNG refresh ở đây: refresh mở transaction
     #    mới và giữ kết nối DB suốt thời gian chờ LLM (có thể tới LLM_TIMEOUT_SECONDS).
@@ -325,7 +370,10 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     # 1b) Truy xuất (RAG) — sau commit, không có transaction nào mở. Lỗi hạ tầng (Qdrant, model, chưa có
     #     index) → hạ cấp về llm_only, đánh dấu rag_fallback để giao diện báo người dùng; chat không chết.
     effective_mode, fallback, docs = "llm_only", False, []
-    if rag.mode != "llm_only":
+    if attempt_docs and rag.mode != "llm_only":
+        # Hỏi về một bài làm: tài liệu là đúng bài học nguồn của bài đó (không truy xuất ngẫu nhiên).
+        docs, effective_mode = attempt_docs, rag.mode
+    elif rag.mode != "llm_only":
         try:
             docs = _retrieve(rag, content, language_code, level_code, settings)
             effective_mode = rag.mode
@@ -342,6 +390,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
         docs = []
     else:
         system_prompt = _system_prompt(language_code, level_code, docs if effective_mode != "llm_only" else None)
+    system_prompt += extra_context
 
     # 2) Gọi LLM khi không có transaction nào mở. Nội dung người dùng chỉ nằm trong danh sách tin
     #    nhắn, không bao giờ được ghép vào system prompt.

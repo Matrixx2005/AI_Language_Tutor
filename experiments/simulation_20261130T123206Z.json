@@ -1,0 +1,350 @@
+{
+  "run_at": "20261130T123206Z",
+  "kind": "SIMULATION (không phải người dùng thật)",
+  "seed": 20261130,
+  "learners_per_type": 200,
+  "steps": 200,
+  "per_day": 10,
+  "assumptions": "C3 (Tuần 6A): MÔ PHỎNG so sánh chính sách chọn bài — KHÔNG phải người dùng thật.\n\nGiả định (do Claude đặt, ghi trong file kết quả; chưa kiểm chứng với người học thật):\n- Ngân hàng tổng hợp: 33 chủ đề (đúng corpus), mỗi chủ đề 4 bài, dạng bài xoay vòng; người học ở cấp A1.\n- Xác suất làm đúng ban đầu theo loại người học:\n    strong    : 0,85 mọi chủ đề\n    selective : 8 chủ đề yếu (chọn ngẫu nhiên theo seed) 0,30; còn lại 0,85\n    guesser   : 0,30 mọi chủ đề (đoán mò)\n- Học: sau mỗi lần làm một chủ đề, p ← p + lr·(0,9 − p), lr = 0,08 (strong/selective), 0,03 (guesser).\n- 10 bài/ngày, 200 bài/người (20 ngày). Bài ôn đến hạn theo lịch Leitner của ứng dụng (ngày mô phỏng).",
+  "results": {
+    "strong|random": {
+      "repeat_rate": {
+        "mean": 0.0702,
+        "ci95": [
+          0.0679,
+          0.0727
+        ]
+      },
+      "repeat_rate_non_review": {
+        "mean": 0.0702,
+        "ci95": [
+          0.0679,
+          0.0727
+        ]
+      },
+      "coverage": {
+        "mean": 0.9974,
+        "ci95": [
+          0.9962,
+          0.9985
+        ]
+      }
+    },
+    "strong|error_based": {
+      "repeat_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "repeat_rate_non_review": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "mean": 0.4577,
+        "ci95": [
+          0.4329,
+          0.4826
+        ]
+      }
+    },
+    "strong|v2": {
+      "repeat_rate": {
+        "mean": 0.0811,
+        "ci95": [
+          0.0789,
+          0.0834
+        ]
+      },
+      "repeat_rate_non_review": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "mean": 0.4608,
+        "ci95": [
+          0.4377,
+          0.4844
+        ]
+      }
+    },
+    "selective|random": {
+      "repeat_rate": {
+        "mean": 0.0701,
+        "ci95": [
+          0.0678,
+          0.0727
+        ]
+      },
+      "repeat_rate_non_review": {
+        "mean": 0.0701,
+        "ci95": [
+          0.0678,
+          0.0727
+        ]
+      },
+      "coverage": {
+        "mean": 0.9974,
+        "ci95": [
+          0.9962,
+          0.9985
+        ]
+      },
+      "weak_share": {
+        "mean": 0.2393,
+        "ci95": [
+          0.235,
+          0.244
+        ]
+      },
+      "steps_to_master_half_weak": {
+        "mean": 201.0,
+        "ci95": [
+          201.0,
+          201.0
+        ]
+      },
+      "reached_share": 0.0,
+      "weak_final_p": {
+        "mean": 0.5281,
+        "ci95": [
+          0.5249,
+          0.5315
+        ]
+      }
+    },
+    "selective|error_based": {
+      "repeat_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "repeat_rate_non_review": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "mean": 0.2577,
+        "ci95": [
+          0.2424,
+          0.2736
+        ]
+      },
+      "weak_share": {
+        "mean": 0.6456,
+        "ci95": [
+          0.6146,
+          0.6767
+        ]
+      },
+      "steps_to_master_half_weak": {
+        "mean": 201.0,
+        "ci95": [
+          201.0,
+          201.0
+        ]
+      },
+      "reached_share": 0.0,
+      "weak_final_p": {
+        "mean": 0.4519,
+        "ci95": [
+          0.4446,
+          0.4593
+        ]
+      }
+    },
+    "selective|v2": {
+      "repeat_rate": {
+        "mean": 0.1291,
+        "ci95": [
+          0.1248,
+          0.1331
+        ]
+      },
+      "repeat_rate_non_review": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "mean": 0.3108,
+        "ci95": [
+          0.2948,
+          0.3267
+        ]
+      },
+      "weak_share": {
+        "mean": 0.6311,
+        "ci95": [
+          0.5962,
+          0.6655
+        ]
+      },
+      "steps_to_master_half_weak": {
+        "mean": 201.0,
+        "ci95": [
+          201.0,
+          201.0
+        ]
+      },
+      "reached_share": 0.0,
+      "weak_final_p": {
+        "mean": 0.4481,
+        "ci95": [
+          0.4401,
+          0.4559
+        ]
+      }
+    },
+    "guesser|random": {
+      "repeat_rate": {
+        "mean": 0.0702,
+        "ci95": [
+          0.0679,
+          0.0727
+        ]
+      },
+      "repeat_rate_non_review": {
+        "mean": 0.0702,
+        "ci95": [
+          0.0679,
+          0.0727
+        ]
+      },
+      "coverage": {
+        "mean": 0.9974,
+        "ci95": [
+          0.9962,
+          0.9985
+        ]
+      },
+      "weak_share": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "steps_to_master_half_weak": {
+        "mean": 201.0,
+        "ci95": [
+          201.0,
+          201.0
+        ]
+      },
+      "reached_share": 0.0,
+      "weak_final_p": {
+        "mean": 0.3998,
+        "ci95": [
+          0.3997,
+          0.3998
+        ]
+      }
+    },
+    "guesser|error_based": {
+      "repeat_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "repeat_rate_non_review": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "mean": 0.1239,
+        "ci95": [
+          0.1188,
+          0.1297
+        ]
+      },
+      "weak_share": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "steps_to_master_half_weak": {
+        "mean": 201.0,
+        "ci95": [
+          201.0,
+          201.0
+        ]
+      },
+      "reached_share": 0.0,
+      "weak_final_p": {
+        "mean": 0.3479,
+        "ci95": [
+          0.3478,
+          0.3481
+        ]
+      }
+    },
+    "guesser|v2": {
+      "repeat_rate": {
+        "mean": 0.2717,
+        "ci95": [
+          0.2674,
+          0.276
+        ]
+      },
+      "repeat_rate_non_review": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "mean": 0.1265,
+        "ci95": [
+          0.1211,
+          0.1324
+        ]
+      },
+      "weak_share": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "steps_to_master_half_weak": {
+        "mean": 201.0,
+        "ci95": [
+          201.0,
+          201.0
+        ]
+      },
+      "reached_share": 0.0,
+      "weak_final_p": {
+        "mean": 0.3479,
+        "ci95": [
+          0.3478,
+          0.348
+        ]
+      }
+    }
+  }
+}

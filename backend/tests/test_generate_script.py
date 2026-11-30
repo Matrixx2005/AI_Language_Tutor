@@ -61,3 +61,17 @@ def test_dry_run_and_max_calls_stop(isolated, test_engine):
     assert "DRY-RUN: 1" in dry["calls"]["generate"] and len(isolated.calls) == 0
     stopped = run(test_engine, max_calls=0)
     assert stopped["stopped"] and "max-calls" in stopped["stopped"] and len(isolated.calls) == 0
+
+
+def test_reorder_tokens_are_shuffled_by_system_from_accepted_sentence():
+    from app.retrieval.corpus import load_lessons
+    from app.services.exercise_generation import GeneratedItem, shuffle_tokens, to_draft
+
+    lesson = load_lessons("en")[0]
+    item = GeneratedItem(exercise_type="reorder", error_type="other", accepted=["She goes to school every day."], tokens=None, explanation_vi="x")
+    d = to_draft(item, lesson)
+    assert sorted(d.payload["tokens"]) == sorted("She goes to school every day.".split())
+    assert d.payload["tokens"] != "She goes to school every day.".split()  # không lộ thứ tự đúng
+    assert shuffle_tokens("She goes to school every day.") == d.payload["tokens"]  # tất định
+    missing = to_draft(GeneratedItem(exercise_type="reorder", error_type="other", tokens=["a", "b", "c"], explanation_vi="x"), lesson)
+    assert missing.answer_key["accepted"] == []  # thiếu câu đúng → bộ kiểm tra sẽ loại (missing_accepted_answers)

@@ -1,0 +1,244 @@
+"""Cá nhân hóa (Tuần 6A): cập nhật mô hình người học sau chấm, chọn bài v2, ôn tập, dashboard, đề xuất lên cấp.
+
+Mọi truy vấn lọc theo user hiện tại. Hàm tính toán nằm ở app/learning/* (thuần, có test); ở đây chỉ đọc/ghi DB.
+"""
+from __future__ import annotations
+
+import uuid
+from collections import Counter
+from datetime import datetime, timedelta
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.core import limits as limits_module
+from app.core.config import get_settings
+from app.core.errors import AppError
+from app.core.languages import get_language_config
+from app.core.limits import local_day_bounds
+from app.learning import dashboard as dash
+from app.learning import mastery as mastery_fn
+from app.learning import scheduler, selection
+from app.llm.usage import llm_calls_between
+from app.models import ErrorEvent, Exercise, ExerciseAttempt, PlacementResult, ReviewItem, TopicMastery, User
+from app.retrieval.corpus import load_lessons
+
+
+def _lang(user: User) -> str:
+    return user.profile.language_code if user.profile else "en"
+
+
+def _lessons(lang: str) -> dict[str, object]:
+    try:
+        return {x.document_id: x for x in load_lessons(lang)}
+    except Exception:
+        return {}
+
+
+def placement_missed_docs(db: Session, user: User, lang: str) -> set[str]:
+    latest = db.scalar(select(PlacementResult).where(PlacementResult.user_id == user.user_id, PlacementResult.language_code == lang,
+                                                     PlacementResult.status == "completed").order_by(PlacementResult.completed_at.desc()).limit(1))
+    missed = {t.lower() for t in ((latest.answer_summary or {}).get("missed_topics", []) if latest else [])}
+    return {d for d, x in _lessons(lang).items() if x.topic.lower() in missed}
+
+
+# ---------- Sau khi chấm (gọi trong cùng giao dịch ghi kết quả) ----------
+
+
+def is_first_attempt(db: Session, attempt: ExerciseAttempt) -> bool:
+    earlier = db.scalar(select(func.count()).select_from(ExerciseAttempt).where(
+        ExerciseAttempt.user_id == attempt.user_id, ExerciseAttempt.exercise_id == attempt.exercise_id,
+        ExerciseAttempt.created_at < attempt.created_at)) or 0
+    return earlier == 0
+
+
+def after_grade(db: Session, user: User, attempt: ExerciseAttempt, ex: Exercise, score: float) -> None:
+    """Cập nhật thành thạo (CHỈ lần nộp đầu) và lịch ôn (mọi lần nộp) — không commit (người gọi commit)."""
+    cfg = get_language_config(ex.language_code).learning
+    if cfg is None:
+        return
+    settings = get_settings()
+    now = limits_module.utcnow()
+    correct = bool(attempt.is_correct)
+    db.flush()
+    if is_first_attempt(db, attempt):
+        row = db.scalar(select(TopicMastery).where(TopicMastery.user_id == user.user_id, TopicMastery.language_code == ex.language_code,
+                                                   TopicMastery.document_id == ex.document_id))
+        if row is None:
+            row = TopicMastery(user_id=user.user_id, language_code=ex.language_code, document_id=ex.document_id,
+                               mastery=mastery_fn.initial_mastery(ex.document_id, placement_missed_docs(db, user, ex.language_code), cfg),
+                               attempts=0, correct=0)
+            db.add(row)
+        current = mastery_fn.decayed(row.mastery, row.last_attempt_at, now, cfg)
+        row.mastery = mastery_fn.update(current, score, ex.exercise_type, cfg)
+        row.attempts = (row.attempts or 0) + 1
+        row.correct = (row.correct or 0) + int(correct)
+        row.last_attempt_at = now
+        if correct:
+            row.last_correct_at = now
+    item = db.scalar(select(ReviewItem).where(ReviewItem.user_id == user.user_id, ReviewItem.exercise_id == ex.exercise_id))
+    if item is None:
+        if not correct:
+            s = scheduler.start_review(now, settings.user_timezone, cfg.review_intervals_days)
+            db.add(ReviewItem(user_id=user.user_id, language_code=ex.language_code, exercise_id=ex.exercise_id, document_id=ex.document_id,
+                              error_type=(attempt.error_types or [ex.error_type])[0], box=s.box, due_at=s.due_at, last_result=s.last_result,
+                              lapses=0))
+    elif item.due_at is not None:  # đang trong lịch ôn
+        s = scheduler.after_review(item.box, item.lapses, correct, now, settings.user_timezone, cfg.review_intervals_days)
+        item.box, item.due_at, item.lapses, item.last_result = s.box, s.due_at, s.lapses, s.last_result
+    elif not correct:  # đã hoàn tất mà lại sai → ôn lại từ hộp 1
+        s = scheduler.after_review(item.box, item.lapses, False, now, settings.user_timezone, cfg.review_intervals_days)
+        item.box, item.due_at, item.lapses, item.last_result = s.box, s.due_at, s.lapses, s.last_result
+
+
+# ---------- Trạng thái người học ----------
+
+
+def mastery_map(db: Session, user: User, lang: str) -> dict[str, TopicMastery]:
+    return {r.document_id: r for r in db.scalars(select(TopicMastery).where(TopicMastery.user_id == user.user_id, TopicMastery.language_code == lang))}
+
+
+def decayed_mastery(db: Session, user: User, lang: str, now: datetime) -> dict[str, float]:
+    cfg = get_language_config(lang).learning
+    return {d: mastery_fn.decayed(r.mastery, r.last_attempt_at, now, cfg) for d, r in mastery_map(db, user, lang).items()}
+
+
+def due_reviews(db: Session, user: User, lang: str) -> list[ReviewItem]:
+    settings = get_settings()
+    now = limits_module.utcnow()
+    _, tomorrow = local_day_bounds(now, settings.user_timezone)
+    rows = list(db.scalars(select(ReviewItem).where(ReviewItem.user_id == user.user_id, ReviewItem.language_code == lang,
+                                                    ReviewItem.due_at.is_not(None), ReviewItem.due_at < tomorrow)
+                           .order_by(ReviewItem.due_at, ReviewItem.review_id)))
+    start, _ = local_day_bounds(now, settings.user_timezone)
+    reviewed_today = db.scalar(select(func.count()).select_from(ReviewItem).where(
+        ReviewItem.user_id == user.user_id, ReviewItem.updated_at >= start, ReviewItem.created_at < start)) or 0
+    return rows[: max(0, settings.review_daily_cap - reviewed_today)]
+
+
+def review_summary(db: Session, user: User) -> dict:
+    lang, settings, now = _lang(user), get_settings(), limits_module.utcnow()
+    items = list(db.scalars(select(ReviewItem).where(ReviewItem.user_id == user.user_id, ReviewItem.language_code == lang)))
+    today = [i for i in items if scheduler.is_due_today(i.due_at, now, settings.user_timezone)]
+    tomorrow = [i for i in items if scheduler.is_due_tomorrow(i.due_at, now, settings.user_timezone)]
+    return {"due_today": len(today), "due_tomorrow": len(tomorrow), "active": sum(1 for i in items if i.due_at is not None),
+            "completed": sum(1 for i in items if i.due_at is None), "daily_cap": settings.review_daily_cap,
+            "due_by_topic": dict(Counter(i.document_id for i in today))}
+
+
+# ---------- Chọn bài v2 ----------
+
+
+def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: str | None) -> tuple[Exercise, str]:
+    lang, settings, now = _lang(user), get_settings(), limits_module.utcnow()
+    cfg = get_language_config(lang).learning
+    rows = db.execute(select(Exercise.exercise_id, Exercise.document_id, Exercise.exercise_type, Exercise.level_code).where(
+        Exercise.language_code == lang, Exercise.validation_status == "validated", Exercise.review_status != "rejected_by_human")).all()
+    candidates = [selection.Item(str(r[0]), r[1], r[2], r[3]) for r in rows]
+    recent_attempts = db.execute(select(ExerciseAttempt.exercise_id, Exercise.exercise_type, Exercise.document_id).join(Exercise, Exercise.exercise_id == ExerciseAttempt.exercise_id)
+                                 .where(ExerciseAttempt.user_id == user.user_id).order_by(ExerciseAttempt.created_at.desc()).limit(10)).all()
+    week_ago = now - timedelta(days=7)
+    recent_errors = set(db.scalars(select(ErrorEvent.document_id).where(ErrorEvent.user_id == user.user_id, ErrorEvent.created_at >= week_ago)))
+    start, end = local_day_bounds(now, settings.user_timezone)
+    prefer = selection.prefer_rule_graded(settings.exercise_prefer_rule_graded, llm_calls_between(db, start, end), settings.llm_global_per_day)
+    masteries = decayed_mastery(db, user, lang, now)
+    attempts_count = db.scalar(select(func.count()).select_from(ExerciseAttempt).where(ExerciseAttempt.user_id == user.user_id)) or 0
+    picked = selection.choose(
+        candidates, due_review_ids=[str(i.exercise_id) for i in due_reviews(db, user, lang)], mastery=masteries,
+        recent_error_docs={d for d in recent_errors if d}, attempted_docs=set(masteries),
+        current_level=user.profile.current_level_code if user.profile else "", recent_exercise_ids=[str(r[0]) for r in recent_attempts],
+        last_type=recent_attempts[0][1] if recent_attempts else None, weak_threshold=cfg.weak_threshold if cfg else 0.3,
+        rule_graded_types=cfg.rule_graded_types if cfg else (), prefer_rule=prefer,
+        seed=int(uuid.UUID(str(user.user_id)).int % 1_000_003) + attempts_count, topic=topic, exercise_type=exercise_type,
+        recent_docs=[r[2] for r in recent_attempts])
+    if picked is None:
+        raise AppError(404, "exercise_not_available", "Chưa có bài tập phù hợp với lựa chọn này.")
+    item, reason = picked
+    return db.get(Exercise, uuid.UUID(item.exercise_id)), reason
+
+
+# ---------- Dashboard + lên cấp ----------
+
+
+def _attempt_rows(db: Session, user: User, lang: str) -> list[dash.AttemptRow]:
+    rows = db.execute(select(ExerciseAttempt.exercise_id, Exercise.document_id, Exercise.exercise_type, ExerciseAttempt.is_correct,
+                             ExerciseAttempt.created_at, ExerciseAttempt.grading_status)
+                      .join(Exercise, Exercise.exercise_id == ExerciseAttempt.exercise_id)
+                      .where(ExerciseAttempt.user_id == user.user_id, ExerciseAttempt.language_code == lang)).all()
+    return [dash.AttemptRow(str(r[0]), r[1], r[2], r[3], r[4], r[5] == "graded") for r in rows]
+
+
+def level_suggestion(db: Session, user: User) -> dict | None:
+    lang, now = _lang(user), limits_module.utcnow()
+    config = get_language_config(lang)
+    lessons = _lessons(lang)
+    states = [mastery_fn.TopicState(d, getattr(lessons.get(d), "level", ""), m, mastery_map(db, user, lang)[d].attempts)
+              for d, m in decayed_mastery(db, user, lang, now).items()]
+    return mastery_fn.level_up_suggestion(states, user.profile.current_level_code, config.level_codes, config.learning)
+
+
+def apply_level_up(db: Session, user: User) -> str:
+    suggestion = level_suggestion(db, user)
+    if suggestion is None:
+        raise AppError(409, "level_up_not_eligible", "Chưa đủ điều kiện để lên trình độ tiếp theo.")
+    user.profile.current_level_code = suggestion["to_level"]
+    db.commit()
+    return suggestion["to_level"]
+
+
+def dashboard(db: Session, user: User) -> dict:
+    lang, settings, now = _lang(user), get_settings(), limits_module.utcnow()
+    config = get_language_config(lang)
+    tz = settings.user_timezone
+    rows = _attempt_rows(db, user, lang)
+    days = {dash.local_day(r.created_at, tz) for r in rows}
+    today = dash.local_day(now, tz)
+    done_today = sum(1 for r in rows if dash.local_day(r.created_at, tz) == today)
+    names = {t.id: t.name_vi for t in config.error_taxonomy}
+    since = now - timedelta(days=30)
+    errors = Counter(db.scalars(select(ErrorEvent.error_type).where(ErrorEvent.user_id == user.user_id, ErrorEvent.created_at >= since)))
+    lessons = _lessons(lang)
+    masteries = decayed_mastery(db, user, lang, now)
+    recent = db.execute(select(ExerciseAttempt, Exercise).join(Exercise, Exercise.exercise_id == ExerciseAttempt.exercise_id)
+                        .where(ExerciseAttempt.user_id == user.user_id).order_by(ExerciseAttempt.created_at.desc()).limit(10)).all()
+    goal = user.profile.daily_goal if user.profile else 10
+    return {
+        "streak_days": dash.streak(days, today),
+        "daily_goal": goal, "done_today": done_today, "goal_progress": round(min(1.0, done_today / goal), 4) if goal else None,
+        "activity_14d": dash.activity(rows, now, tz, 14),
+        "accuracy_by_topic": dash.accuracy_by(rows, "document_id"),
+        "accuracy_by_type": dash.accuracy_by(rows, "exercise_type"),
+        "first_attempts": len(dash.first_attempts(rows)), "total_attempts": len(rows),
+        "stars": dash.stars(rows, config.learning.stars if config.learning else {}),
+        "mastery": [{"document_id": d, "title": getattr(lessons.get(d), "title", d), "level": getattr(lessons.get(d), "level", ""),
+                     "mastery": round(m, 4)} for d, m in sorted(masteries.items())],
+        "top_errors": [{"error_type": t, "name_vi": names.get(t, t), "count": c} for t, c in errors.most_common(5)],
+        "review": review_summary(db, user),
+        "level_suggestion": level_suggestion(db, user),
+        "recent_attempts": [{"attempt_id": a.attempt_id, "exercise_type": e.exercise_type, "document_id": e.document_id,
+                             "grading_status": a.grading_status, "is_correct": a.is_correct if a.grading_status == "graded" else None,
+                             "created_at": a.created_at} for a, e in recent],
+    }
+
+
+# ---------- C5: ngữ cảnh người học cho gia sư ----------
+
+LEARNER_CONTEXT_MAX_CHARS = 400
+
+
+def learner_context_text(db: Session, user: User, lang: str) -> str:
+    """Khối ngắn: trình độ, ≤ 3 chủ đề yếu, ≤ 3 loại lỗi gần đây (chỉ TÊN, không có câu trả lời gốc). Chỉ dữ liệu của chính `user`."""
+    from app.core.prompts import render_prompt
+
+    config = get_language_config(lang)
+    now = limits_module.utcnow()
+    lessons = _lessons(lang)
+    threshold = config.learning.weak_threshold + 0.2 if config.learning else 0.5  # "chưa vững" cho gia sư
+    weak = sorted(((m, d) for d, m in decayed_mastery(db, user, lang, now).items() if m < threshold))[:3]
+    names = {t.id: t.name_vi for t in config.error_taxonomy}
+    week_ago = now - timedelta(days=7)
+    errors = Counter(db.scalars(select(ErrorEvent.error_type).where(ErrorEvent.user_id == user.user_id, ErrorEvent.created_at >= week_ago)))
+    text = render_prompt(lang, "learner_context", level_code=user.profile.current_level_code if user.profile else "",
+                         weak_topics=", ".join(getattr(lessons.get(d), "title", d) for _, d in weak) or "none yet",
+                         recent_errors=", ".join(names.get(t, t) for t, _ in errors.most_common(3)) or "none yet")
+    return text[:LEARNER_CONTEXT_MAX_CHARS]

@@ -82,6 +82,24 @@ class ExerciseConfig:
 
 
 @dataclass(frozen=True)
+class LearningConfig:
+    """Khối `learning` (Tuần 6A). Tham số TẠM THỜI, chưa hiệu chỉnh."""
+
+    prior: float = 0.3
+    prior_missed: float = 0.2
+    weights: dict = None  # dạng bài → trọng số cập nhật
+    half_life_days: float = 30.0
+    decay_floor: float = 0.2
+    weak_threshold: float = 0.3
+    level_up_min_topics: int = 6
+    level_up_threshold: float = 0.75
+    level_up_min_attempts: int = 15
+    review_intervals_days: tuple[int, ...] = (1, 2, 4, 8, 16)
+    stars: dict = None
+    rule_graded_types: tuple[str, ...] = ("mcq", "cloze", "reorder", "error_correction")
+
+
+@dataclass(frozen=True)
 class LanguageConfig:
     language_code: str
     display_name: str
@@ -91,6 +109,7 @@ class LanguageConfig:
     retrieval: RetrievalConfig | None = None
     error_taxonomy: tuple[ErrorType, ...] = ()
     exercises: ExerciseConfig | None = None
+    learning: LearningConfig | None = None
 
     @property
     def error_type_ids(self) -> tuple[str, ...]:
@@ -146,7 +165,29 @@ def get_language_config(language_code: str) -> LanguageConfig:
         retrieval=_parse_retrieval(data.get("retrieval"), path.name),
         error_taxonomy=_parse_taxonomy(data.get("error_taxonomy"), path.name),
         exercises=_parse_exercises(data.get("exercises"), tuple(level.code for level in levels), path.name),
+        learning=_parse_learning(data.get("learning"), path.name),
     )
+
+
+def _parse_learning(raw, filename: str) -> LearningConfig | None:
+    if raw is None:
+        return None
+    try:
+        m, lu, rv = raw["mastery"], raw["level_up"], raw["review"]
+        cfg = LearningConfig(prior=float(m["prior"]), prior_missed=float(m["prior_missed_in_placement"]),
+                             weights={k: float(v) for k, v in m["weights"].items()}, half_life_days=float(m["decay_half_life_days"]),
+                             decay_floor=float(m["decay_floor"]), weak_threshold=float(m.get("weak_threshold", 0.3)),
+                             level_up_min_topics=int(lu["min_topics"]),
+                             level_up_threshold=float(lu["mastery_threshold"]), level_up_min_attempts=int(lu["min_attempts"]),
+                             review_intervals_days=tuple(int(x) for x in rv["intervals_days"]),
+                             stars={k: int(v) for k, v in raw["stars"].items()}, rule_graded_types=tuple(raw["rule_graded_types"]))
+    except (KeyError, TypeError, ValueError) as exc:
+        raise UnknownLanguageError(f"File {filename}: learning sai cấu trúc") from exc
+    intervals = list(cfg.review_intervals_days)
+    weights_ok = all(0 < w <= 1 for w in cfg.weights.values())
+    if not (0 <= cfg.prior_missed <= cfg.prior <= 1) or not weights_ok or len(intervals) < 2 or intervals != sorted(intervals):
+        raise UnknownLanguageError(f"File {filename}: tham số learning không hợp lệ")
+    return cfg
 
 
 def _parse_taxonomy(raw, filename: str) -> tuple[ErrorType, ...]:

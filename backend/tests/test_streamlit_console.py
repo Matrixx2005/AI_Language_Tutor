@@ -147,3 +147,72 @@ def test_review_page_renders_queue_without_duplicate_widget_keys(monkeypatch):
     at.switch_page("pages/10_duyet_bai_tap.py").run()
     assert not at.exception
     assert len(at.expander) == 2 and len([b for b in at.button if b.label in ("Duyệt", "Từ chối", "Sửa và duyệt")]) == 6
+    assert not [t for t in at.text_input if "Người duyệt" in t.label]  # người duyệt lấy từ tài khoản
+
+
+# ---------- Tuần 6A: Dashboard + Ôn tập hôm nay ----------
+
+DASH = {"streak_days": 3, "daily_goal": 10, "done_today": 4, "goal_progress": 0.4,
+        "activity_14d": [{"date": f"2026-11-{d:02d}", "attempts": d % 3, "correct": d % 2} for d in range(17, 31)],
+        "accuracy_by_topic": {"gram-en-a1-be-001": 0.5}, "accuracy_by_type": {"mcq": 0.5}, "first_attempts": 4, "total_attempts": 5,
+        "stars": 2, "mastery": [{"document_id": "gram-en-a1-be-001", "title": "To be", "level": "A1", "mastery": 0.42}],
+        "top_errors": [{"error_type": "tense_form", "name_vi": "Thì", "count": 2}],
+        "review": {"due_today": 1, "due_tomorrow": 0, "active": 2, "completed": 0, "daily_cap": 15, "due_by_topic": {}},
+        "level_suggestion": None,
+        "recent_attempts": [{"attempt_id": "a", "exercise_type": "mcq", "document_id": "d", "grading_status": "graded",
+                             "is_correct": True, "created_at": "2026-11-30T08:00:00Z"}]}
+DUE = [{"exercise_id": "00000000-0000-0000-0000-000000000001", "language_code": "en", "level_code": "A1", "exercise_type": "mcq",
+        "document_id": "gram-en-a1-be-001", "topic": "to be", "prompt": {"question": "I ___ a student.", "options": ["am", "is"]},
+        "review_status": "unreviewed", "reason": {"code": "review_due", "message": "Đến hạn ôn"}},
+       {"exercise_id": "00000000-0000-0000-0000-000000000002", "language_code": "en", "level_code": "A1", "exercise_type": "translate_vi_en",
+        "document_id": "gram-en-a1-be-001", "topic": "to be", "prompt": {"source_vi": "Tôi là sinh viên."},
+        "review_status": "unreviewed", "reason": {"code": "review_due", "message": "Đến hạn ôn"}}]
+
+
+def _logged_in_app(monkeypatch):
+    monkeypatch.delenv("STREAMLIT_ACCESS_CODE", raising=False)
+    at = AppTest.from_file(str(APP_DIR / "app.py"), default_timeout=30).run()
+    at.session_state["token"] = "t"
+    return at
+
+
+def test_dashboard_page_renders_metrics(monkeypatch):
+    import api
+
+    monkeypatch.setattr(api.ApiClient, "dashboard", lambda self: DASH)
+    at = _logged_in_app(monkeypatch)
+    at.switch_page("pages/12_dashboard.py").run()
+    assert not at.exception
+    labels = {m.label: m.value for m in at.metric}
+    assert labels["Chuỗi ngày học"] == "3 ngày" and labels["Hôm nay"] == "4/10 bài" and labels["Đến hạn ôn hôm nay"] == "1"
+
+
+def test_review_page_public_gemini_hides_llm_types_and_submits(monkeypatch):
+    import api
+
+    sent = []
+    monkeypatch.setenv("STREAMLIT_PUBLIC_MODE", "true")
+    monkeypatch.setattr(api.ApiClient, "review_summary", lambda self: DASH["review"])
+    monkeypatch.setattr(api.ApiClient, "review_due", lambda self: [] if sent else DUE)
+    monkeypatch.setattr(api.ApiClient, "system_status", lambda self: {"llm_provider": "gemini"})
+    monkeypatch.setattr(api.ApiClient, "submit_exercise", lambda self, ex_id, text: sent.append((ex_id, text)) or
+                        {"grading_status": "graded", "is_correct": True, "solution": {"correct_answers": ["am"]}})
+    at = _logged_in_app(monkeypatch)
+    at.switch_page("pages/13_on_tap.py").run()
+    assert not at.exception
+    assert at.subheader[0].value.startswith("Trắc nghiệm") and "Đến hạn ôn" in at.caption[-1].value
+    assert not at.text_input  # bài dịch (cần LLM) bị ẩn ở chế độ công khai + gemini
+    at.radio[0].set_value("am").run()
+    next(b for b in at.button if b.label == "Nộp").click().run()
+    assert not at.exception and sent == [(DUE[0]["exercise_id"], "am")]
+    assert any("Đúng" in s.value for s in at.success)
+    next(b for b in at.button if b.label == "Bài tiếp theo").click().run()
+    assert any("Hết bài" in s.value for s in at.success)
+
+
+def test_new_week6_pages_do_not_crash_when_backend_down(monkeypatch):
+    monkeypatch.setenv("STREAMLIT_API_BASE_URL", "http://127.0.0.1:9/api/v1")
+    at = _logged_in_app(monkeypatch)
+    for page in ("pages/12_dashboard.py", "pages/13_on_tap.py"):
+        at.switch_page(page).run()
+        assert not at.exception, page
