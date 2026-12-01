@@ -19,9 +19,10 @@ from app.retrieval.types import RetrievalError, Retriever
 RAG_MODES = ("llm_only", "dense", "hybrid")
 
 
-def collection_prefix(include_keywords: bool) -> str:
-    """Mỗi cấu hình index_text một collection riêng (không trộn vector của hai cấu hình)."""
-    return "lessons_kwvi" if include_keywords else "lessons"
+def collection_prefix(include_keywords: bool, corpus_set: str = "frozen") -> str:
+    """Mỗi cấu hình index_text + corpus_set một collection riêng (không trộn vector giữa corpus đóng băng và mở rộng)."""
+    base = "lessons_ext" if corpus_set == "extended" else "lessons"
+    return f"{base}_kwvi" if include_keywords else base
 
 
 @lru_cache
@@ -52,7 +53,7 @@ def build_retriever(mode: str, settings: Settings | None = None, *, dense: Dense
         embedder = get_sentence_embedder(settings.embedding_model, settings.embedding_model_revision,
                                          str(settings.embedding_cache_path))
         dense = DenseRetriever(qdrant_client(settings.qdrant_url, settings.qdrant_timeout_seconds), embedder,
-                               prefix=collection_prefix(include))
+                               prefix=collection_prefix(include, settings.corpus_set))
     if mode == "dense":
         return dense
     if mode == "hybrid":

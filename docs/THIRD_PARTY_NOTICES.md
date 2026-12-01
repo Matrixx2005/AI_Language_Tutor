@@ -15,5 +15,14 @@ Dự án sử dụng các thư viện mã nguồn mở và tài nguyên sau (kh�
 | **Three.js** (`0.187.0`), **@react-three/fiber** (`9.8.2`) | MIT | Cảnh 3D nhẹ cho Rùa Bảo ở trang chưa đăng nhập |
 | **Streamlit**, **Pandas** | Apache-2.0 / BSD-3 | Bảng điều khiển thí nghiệm nội bộ |
 | **CEFR-J Grammar Profile** (Tono Laboratory, TUFS) | Miễn phí, yêu cầu trích dẫn nguồn | Chỉ tải cục bộ (không commit vào Git) cho `scripts/coverage_audit.py` |
-| **Nội dung ngữ pháp `grammar_lessons_v1.json`** | CC BY 4.0 | Biên soạn mới cho dự án |
+| **Nội dung ngữ pháp `grammar_lessons_v1.json`** | CC BY 4.0 | Biên soạn mới cho dự án (corpus đóng băng Tuần 7) |
+| **NGSL 1.2** (`data/extended/ngsl_1_2.json`, Browne, Culligan & Phillips) | **CC BY-SA 4.0** | Danh sách 2.808 từ cốt lõi để gán mức A1–B1 và hỗ trợ chế độ `vocab` (Tuần 9) |
+| **Tatoeba EN–VI** (`data/extended/tatoeba_en_vi.json`, qua ManyThings, không audio) | **CC BY 2.0 FR** | 5.629 câu song ngữ Anh–Việt đã lọc cho ví dụ `vocab` và bài tập nháp chưa duyệt (Tuần 9) |
 | **Nhân vật Rùa Bảo (2D SVG & 3D mã nguồn)** | MIT (nguyên bản của dự án) | Không sao chép hay mô phỏng thương hiệu/nhân vật có sẵn |
+
+## Lưu ý về giấy phép kho mở rộng (`data/extended/`) và tác động tới `LICENSE`
+
+- **Mã nguồn dự án** (`backend/`, `frontend/`, `scripts/`) giữ nguyên giấy phép **MIT** trong [`LICENSE`](../LICENSE).
+- **Thư mục `data/extended/`** (chứa dữ liệu phái sinh kết hợp NGSL 1.2 CC BY-SA 4.0 và Tatoeba CC BY 2.0 FR) được phát hành theo **CC BY-SA 4.0** (ShareAlike — chủ dự án đã chấp nhận điều kiện BY-SA). Mọi bản phân phối lại `data/extended/` phải giữ ghi công tác giả gốc và cùng giấy phép CC BY-SA 4.0.
+- Dự án **KHÔNG** sử dụng W&I+LOCNESS cho sản phẩm.
+

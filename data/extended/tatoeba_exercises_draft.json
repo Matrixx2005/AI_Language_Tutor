@@ -1,0 +1,1268 @@
+{
+  "source": "tatoeba_extended",
+  "review_status": "unreviewed",
+  "validated_count": 60,
+  "rejected_count": 0,
+  "items": [
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-466",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "6d2df970b28b5dedb3aa1bd69b834297cca5865f98b9529944df002578b2a9a3",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Tôi thấy một con chó."
+      },
+      "answer_key": {
+        "reference": "I saw a dog.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I saw a dog."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-619",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "34c24f8d9d7acbf287c0cf86de613efb803df5b4d8ca8b73b98bb8afe0963f0a",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Tôi đang ở nhà."
+      },
+      "answer_key": {
+        "reference": "I am at home.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I am at home."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-619",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "2890711b9b2b30c6a7df5a528680b45d80e0757dc53f7f00c51272d60ec9d488",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "preposition",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "prompt_payload": {
+        "sentence": "I am ___ home."
+      },
+      "answer_key": {
+        "accepted": [
+          "at"
+        ]
+      },
+      "explanation": "Chọn giới từ at trước giờ hoặc địa điểm cụ thể. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-656",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "3205f2dee65ee1adff320eaa8bcbadc8335180436d899ae88a5aed772e220fe2",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Tôi đi bộ rất nhiều."
+      },
+      "answer_key": {
+        "reference": "I walk a lot.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I walk a lot."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-853",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "73b9172ec42eaceac1e22a7cf3711ec61a251a8442813be6a0502352728e1ced",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Anh ấy đã đào một cái hố."
+      },
+      "answer_key": {
+        "reference": "He dug a hole.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): He dug a hole."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-855",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "d81166521b1b295b101b24a2a667baf64a96c5340e9e1efed5884e05c993a630",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Anh ấy ăn nhiều."
+      },
+      "answer_key": {
+        "reference": "He eats a lot.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): He eats a lot."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-857",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "69afe1d42464c3156cdab3aff84872d5e72bb129d6e0ec3ffda851091902fbe6",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Nó cách bao xa?"
+      },
+      "answer_key": {
+        "reference": "How far is it?",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): How far is it?"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-861",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "2caee783abd80a67b892cd93f8194d46a5feed547e065acdc3831cfc6ae507b3",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Tôi đến bằng ô tô."
+      },
+      "answer_key": {
+        "reference": "I came by car.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I came by car."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-862",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "5d9827e61bec0eddebecdbfb104ff6c38c2957f462f37f715d89286eb7bb5a34",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Tôi không thể tiếp tục."
+      },
+      "answer_key": {
+        "reference": "I can't go on.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I can't go on."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-862",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "fb9055cc872d639a3e4a34e5531b23be28a9a29f643cc8dcd5cf3e541f060405",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "preposition",
+      "document_id": "gram-en-a1-prepositions-place-017",
+      "prompt_payload": {
+        "sentence": "I can't go ___."
+      },
+      "answer_key": {
+        "accepted": [
+          "on"
+        ]
+      },
+      "explanation": "Chọn giới từ chỉ vị trí hoặc ngày phù hợp. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-864",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "c5843799a927b93eafef631f5b418ae4e25f2cb8afb100e9225a3bafb0c90ce6",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Tôi đã có thể làm điều này."
+      },
+      "answer_key": {
+        "reference": "I could do it.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I could do it."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-878",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "63f68790c4c74f94f1167a6f22094e5d1e09c2ffced4e7d281ee75ae1727aed8",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Tôi có một cuốn sách."
+      },
+      "answer_key": {
+        "reference": "I have a book.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I have a book."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-878",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "b751c32735d5ca34adb91619df0b4d70124ca403a666e248cd4892a9981879f6",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ a book."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-892",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "3c7efb19060cb94a2358347e08eb9a8d6206b11499b2730ce1e4b3dbbf7ed846",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Tôi thấy một ngôi nhà."
+      },
+      "answer_key": {
+        "reference": "I see a house.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I see a house."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-900",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "f0f5abdb53832d417acf98c3637add3cda1a48e98b7edeb746a230c9780e0b8e",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Tôi muốn ăn."
+      },
+      "answer_key": {
+        "reference": "I want to eat.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I want to eat."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-951",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "2a0aacca516ac93f2151754fc72ad3ef56c822ddffb2d44c92d816ef6d1bdeb8",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Để anh ấy làm đi."
+      },
+      "answer_key": {
+        "reference": "Let him do it.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): Let him do it."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-958",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "f4cedab941e55113786f4407448fb821c880c5cac89e8d393f1d7dea603bfd4f",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Tôi có thể hỏi tại sao không?"
+      },
+      "answer_key": {
+        "reference": "May I ask why?",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): May I ask why?"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-959",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "d2c9d08fbe3bf7bb47b1602cac56c3942b1dcb1b85db3cea6f73a79da03f60eb",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Con về nhà được không?"
+      },
+      "answer_key": {
+        "reference": "May I go home?",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): May I go home?"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1014",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "f53bffaa5f47ba3487ad341108f58641fa97f5cc61b90e128569b2940ef4945e",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "error_type": "other",
+      "document_id": "gram-en-b1-modals-013",
+      "prompt_payload": {
+        "source_vi": "Đó là một cách chơi chữ."
+      },
+      "answer_key": {
+        "reference": "This is a pun.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): This is a pun."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1067",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "73c6bc2cf0678aa6954fb45cf3ac06b12b8ad48f3dd51e6ab4db41b5e8ac6b4d",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Chúng tôi muốn một chiếc xe."
+      },
+      "answer_key": {
+        "reference": "We want a car.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): We want a car."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1091",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "b9090b70b658261b22d1ba7a31ddc61f5580d7a15757f81a19f687814fc1a10d",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "bạn có thể làm được"
+      },
+      "answer_key": {
+        "reference": "You can do it.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): You can do it."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1091",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "332985738fc8246555330e57ca90e24df70cf1205d7349a71555d3cfb18db453",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "modal_verb",
+      "document_id": "gram-en-a1-can-ability-019",
+      "prompt_payload": {
+        "sentence": "You ___ do it."
+      },
+      "answer_key": {
+        "accepted": [
+          "can"
+        ]
+      },
+      "explanation": "Động từ khuyết thiếu can diễn tả khả năng, theo sau là động từ nguyên mẫu. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1118",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "a38047768118009b317e44731b2f08503329199eba72258adf7af8eebccd88d4",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Bạn thích làm gì thì làm."
+      },
+      "answer_key": {
+        "reference": "Do as you like.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): Do as you like."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1121",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "844d831dc9e48696f41afc4cd27f4f1800b582c3d8b86ba07c18f753913a62db",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Bạn có nhớ tôi không?"
+      },
+      "answer_key": {
+        "reference": "Do you miss me?",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): Do you miss me?"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1139",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "45adcea9d69d52e09d9f92ff7b77e8df7d7e7cd4aff9e84511cd00168e4a056b",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Hãy đi dạo một chút đi."
+      },
+      "answer_key": {
+        "reference": "Go take a walk.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): Go take a walk."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1147",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "a5eb8314d7fa56f1549a81eca8742ee554f73ab8ffbae37b045c0b59fa9ebc05",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "error_type": "other",
+      "document_id": "gram-en-b1-modals-013",
+      "prompt_payload": {
+        "source_vi": "Chìa khóa của tôi đây."
+      },
+      "answer_key": {
+        "reference": "Here is my key.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): Here is my key."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1149",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "868f23bb49b3c2bfd7cf8b6c34e97e04c4d2e716baed5be231c3384c69fa4f23",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "error_type": "other",
+      "document_id": "gram-en-b1-modals-013",
+      "prompt_payload": {
+        "source_vi": "Tôi là một thằng nhóc hay mắc cỡ."
+      },
+      "answer_key": {
+        "reference": "I am a shy boy.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I am a shy boy."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1150",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "e2ce53bd6241e7547681c51089f007061e5d72756cba414d52c17d1b260ffeaa",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "error_type": "other",
+      "document_id": "gram-en-b1-modals-013",
+      "prompt_payload": {
+        "source_vi": "Tôi đã ăn một quả chuối."
+      },
+      "answer_key": {
+        "reference": "I ate a banana.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I ate a banana."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1151",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "0f33175d7e33b1d3ca80e39ed9e13197039344eb9aabe83f8510d2688a5540e5",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Tôi đi làm bằng xe đạp."
+      },
+      "answer_key": {
+        "reference": "I bike to work.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I bike to work."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1157",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "cf8d208cc39fd9db399a7479bdc045c9c6812bb15d4b4b903fda43d82ebcf475",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Tôi không hiểu."
+      },
+      "answer_key": {
+        "reference": "I don't get it.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I don't get it."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1163",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "1f9777d00f0f39ebba7c0297e839546d04e80ad7c82ffbdb95ceda40395735f0",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Tôi đã phải đồng ý."
+      },
+      "answer_key": {
+        "reference": "I had to agree.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I had to agree."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1171",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "672ee59597b6be7f52fafb437555ae5a9c530252e1130dddd3164509c91ca5fe",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "error_type": "other",
+      "document_id": "gram-en-a1-present-simple-002",
+      "prompt_payload": {
+        "source_vi": "Tôi có ước mơ."
+      },
+      "answer_key": {
+        "reference": "I have a dream.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I have a dream."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1171",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "09d2781f0cfd4b35a3aeb089a72d171cfd687d39a7bec219c848a88c3062ea49",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ a dream."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1174",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "c006d737791a16210181fbd1eaa11c190c86574e84258460537ac8592ca914a1",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Tôi phải trốn."
+      },
+      "answer_key": {
+        "reference": "I have to hide.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I have to hide."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1174",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "313c5a234bde61504aace8c29751f2012ce444b0972395302cc073a0ef37ce76",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ to hide."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1185",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "f810055cb01f1be0ce368819129c8a9a0e979e7042152ac91b8b5ba695f1cbdc",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "error_type": "other",
+      "document_id": "gram-en-a2-past-simple-006",
+      "prompt_payload": {
+        "source_vi": "Tôi thích tên của mình."
+      },
+      "answer_key": {
+        "reference": "I like my name.",
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Gợi ý dịch tự nhiên (nguồn Tatoeba, chưa duyệt): I like my name."
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1249",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "976bd7ec3122bfb52769388d9da8e358817c8c8755b546f15515534b7db0580d",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "preposition",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "prompt_payload": {
+        "sentence": "Let me come ___."
+      },
+      "answer_key": {
+        "accepted": [
+          "in"
+        ]
+      },
+      "explanation": "Chọn giới từ đúng theo ngữ cảnh thời gian/nơi chốn. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1304",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "466681f565816a89d18a178613d368d0fe915f6f2ec8376ad9c13aeebafc6b14",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "preposition",
+      "document_id": "gram-en-a1-prepositions-place-017",
+      "prompt_payload": {
+        "sentence": "This is ___ you."
+      },
+      "answer_key": {
+        "accepted": [
+          "on"
+        ]
+      },
+      "explanation": "Chọn giới từ chỉ vị trí hoặc ngày phù hợp. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1451",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "e539894d177edf6a56c19f108aac8124d75b5bed75b20bf2fcdeee8eb9a72646",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ a laptop."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1453",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "588d8d67ae6bd7c3f3dec67f0f116684c94ef60aa23eda0f526f428f0850a1fc",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ bad news."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1457",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "707db14357ad6f30a8453ba0cc0699bda876bd4b8f47684914ea3547b36192db",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ no horse."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1458",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "1ce570524ee929e85faf1ac3ec8bfebc65c946813b37337108ab3c3f64baa377",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ the list."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1459",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "8a6c167853eb16d10b94321fb20e38732e490cb7ec74c1a3aecd4780032136f2",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ two cats."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1460",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "9234c49cfec47fbff2e758e91749c7992271d502bee1633bbeb67666d0d7b0ea",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ two jobs."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1492",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "0abf568ffd139968bd7f089f462cada034ea7a5545e8e57d0e466b34dbbce1c7",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "future_form",
+      "document_id": "gram-en-a2-will-future-024",
+      "prompt_payload": {
+        "sentence": "I ___ miss you."
+      },
+      "answer_key": {
+        "accepted": [
+          "will"
+        ]
+      },
+      "explanation": "Dùng will + động từ nguyên mẫu cho hành động tương lai. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1775",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "81034c0661e3461d9c35501733f97b142f7dfe5a4d5a15eaf9aef2fb638f5551",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "modal_verb",
+      "document_id": "gram-en-a1-can-ability-019",
+      "prompt_payload": {
+        "sentence": "He ___ swim fast."
+      },
+      "answer_key": {
+        "accepted": [
+          "can"
+        ]
+      },
+      "explanation": "Động từ khuyết thiếu can diễn tả khả năng, theo sau là động từ nguyên mẫu. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1795",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "807ff719e4b8368366ed3611564f2c644ca147236dd184f8374b5ba2ec3c9a30",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "preposition",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "prompt_payload": {
+        "sentence": "I believe ___ you."
+      },
+      "answer_key": {
+        "accepted": [
+          "in"
+        ]
+      },
+      "explanation": "Chọn giới từ đúng theo ngữ cảnh thời gian/nơi chốn. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1815",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "ce863a3b5bdadd4d2c21409c64d1a01990bba9fac61e865b6a23c151874975af",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ some time."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1817",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "e6dfa562ba455d61b61867a4f0056ec4d1147057f82fb80793a80ca139a5632f",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "I ___ two books."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1865",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "8c2954246f1e48ed53c9ec9a16ebffc7542f198160477370d27c0ad73c704e46",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "preposition",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "prompt_payload": {
+        "sentence": "I'm ___ the hotel."
+      },
+      "answer_key": {
+        "accepted": [
+          "at"
+        ]
+      },
+      "explanation": "Chọn giới từ at trước giờ hoặc địa điểm cụ thể. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1873",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "0497543d17afbd64a6f09e0d38d5bb3a302ce4c241d6d2047832c2afbe08bd2b",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "preposition",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "prompt_payload": {
+        "sentence": "I'm ___ pain here."
+      },
+      "answer_key": {
+        "accepted": [
+          "in"
+        ]
+      },
+      "explanation": "Chọn giới từ đúng theo ngữ cảnh thời gian/nơi chốn. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1911",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "aa1bb421c69599df85964d1b10e610ae04a2bc6c21131b502ed8db81425e6f52",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "preposition",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "prompt_payload": {
+        "sentence": "Let them come ___."
+      },
+      "answer_key": {
+        "accepted": [
+          "in"
+        ]
+      },
+      "explanation": "Chọn giới từ đúng theo ngữ cảnh thời gian/nơi chốn. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1912",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "b620e2314a40ccbcb85bb902791e39ae534d4662b978691db742da14e4f08a04",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "Let's ___ a try."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1921",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "1c372376a2387ec190cdfe28940db94a82385cd2822f77d5e6cc0028df0ba7b7",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "future_form",
+      "document_id": "gram-en-a2-will-future-024",
+      "prompt_payload": {
+        "sentence": "No one ___ know."
+      },
+      "answer_key": {
+        "accepted": [
+          "will"
+        ]
+      },
+      "explanation": "Dùng will + động từ nguyên mẫu cho hành động tương lai. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-1974",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "d31812651aa7d62de61ae9a1ea0a6ee848475360ea758db5388a263696ccab84",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "future_form",
+      "document_id": "gram-en-a2-will-future-024",
+      "prompt_payload": {
+        "sentence": "This ___ be fun."
+      },
+      "answer_key": {
+        "accepted": [
+          "will"
+        ]
+      },
+      "explanation": "Dùng will + động từ nguyên mẫu cho hành động tương lai. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-2057",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "bb530b61f58973586480aed93506f4fa927512cf6d5d78894f771e5c4511bc14",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "modal_verb",
+      "document_id": "gram-en-a1-can-ability-019",
+      "prompt_payload": {
+        "sentence": "We ___ do better."
+      },
+      "answer_key": {
+        "accepted": [
+          "can"
+        ]
+      },
+      "explanation": "Động từ khuyết thiếu can diễn tả khả năng, theo sau là động từ nguyên mẫu. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-2059",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "8215c2eb663cbb8e5217ef0414ec72fdea97c34e831a5c96c914fb164497fce2",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "modal_verb",
+      "document_id": "gram-en-a1-can-ability-019",
+      "prompt_payload": {
+        "sentence": "We ___'t give up."
+      },
+      "answer_key": {
+        "accepted": [
+          "can"
+        ]
+      },
+      "explanation": "Động từ khuyết thiếu can diễn tả khả năng, theo sau là động từ nguyên mẫu. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-2063",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "436a88db8e59cf6cf481e5907e7934124c4d975256eae21b1467ea6817db211c",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "We ___ no water."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-2065",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "7b15dc8ff7614de4e3999ec2d9bd89d62d199cb96a676bb7a56f36d740fb4363",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "We ___ two kids."
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    },
+    {
+      "source": "tatoeba_extended",
+      "source_pair_id": "tatoeba-2077",
+      "review_status": "unreviewed",
+      "validation_status": "validated",
+      "content_hash": "2bff0d97ae9589e5ac93d29d152c79639503c83df990fc32c7e7e0c9cb48a50c",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "error_type": "tense_form",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "prompt_payload": {
+        "sentence": "What ___ I done?"
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Kiểm tra dạng động từ/trợ động từ phù hợp với chủ ngữ và thì. (Nguồn Tatoeba, chưa duyệt.)"
+    }
+  ]
+}
