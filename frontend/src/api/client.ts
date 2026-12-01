@@ -240,6 +240,11 @@ class ApiClient {
   levelUp() {
     return this.request<{ current_level_code: string }>('/learning/level-up', { method: 'POST' })
   }
+
+  /** Tuần 8: xóa vĩnh viễn tài khoản và toàn bộ dữ liệu học tập (xác nhận bằng mật khẩu; sai → 403). */
+  deleteAccount(password: string) {
+    return this.request<void>('/account/delete', { method: 'POST', body: JSON.stringify({ password }) })
+  }
 }
 
 export const api = new ApiClient()
