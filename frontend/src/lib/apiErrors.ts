@@ -7,6 +7,7 @@ export const LIMIT_CODES = [
   'chat_busy',
   'service_busy',
   'auth_rate_limited',
+  'placement_rate_limited',
   'exercise_rate_limited',
   'exercise_daily_limit_reached',
 ] as const
@@ -48,6 +49,7 @@ const MESSAGES: Record<string, string> = {
   placement_superseded: 'Đã có kết quả mới hơn.',
   placement_not_completed: 'Hãy nộp bài trước khi cập nhật trình độ.',
   placement_not_found: 'Không tìm thấy bài kiểm tra.',
+  placement_rate_limited: 'Bạn thao tác bài kiểm tra hơi nhanh, đợi một chút nhé.',
   // Bài tập, ôn tập (Tuần 7A)
   exercise_rate_limited: 'Bạn nộp bài hơi nhanh, nghỉ một chút rồi làm tiếp nhé.',
   exercise_daily_limit_reached: 'Bạn đã làm rất nhiều bài hôm nay! Hẹn gặp lại vào ngày mai.',

@@ -41,3 +41,14 @@ def test_week8_routes_registered_in_openapi():
     assert "/api/v1/auth/logout" in paths and "post" in paths["/api/v1/auth/logout"]
     assert "/api/v1/account/export" in paths and "get" in paths["/api/v1/account/export"]
     assert "/api/v1/account/delete" in paths and "post" in paths["/api/v1/account/delete"]
+
+
+def test_placement_rate_limiter_blocks_after_cap():
+    from app.core.config import Settings
+    from app.core.limits import AppLimits
+
+    limits = AppLimits(Settings(_env_file=None, jwt_secret="x" * 32, placement_per_minute=2), clock=lambda: 100.0)
+    assert limits.placement_minute.hit("u1").allowed is True
+    assert limits.placement_minute.hit("u1").allowed is True
+    blocked = limits.placement_minute.hit("u1")
+    assert blocked.allowed is False and blocked.retry_after and blocked.retry_after > 0

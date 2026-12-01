@@ -5,6 +5,7 @@ from fastapi import APIRouter, Body, Request, Response, status
 
 from app.api.deps import CurrentUser, DbSession, Limits
 from app.core.config import get_settings
+from app.core.csrf import CSRF_COOKIE, SESSION_COOKIE
 from app.core.errors import AppError
 from app.core.limits import client_ip, log_rejection, rate_limit_error
 from app.core.security import verify_password
@@ -39,7 +40,7 @@ def delete_my_account(
     - Sau khi xóa, token cũ trả 401.
     """
     ip = client_ip(request, get_settings().trusted_proxy_count)
-    email_key, ip_key = f"login-email:{user.email}", f"login-ip:{ip}"
+    email_key, ip_key = f"login-email-ip:{user.email}:{ip}", f"login-ip:{ip}"
     for kind, limiter, key in (("login_email", limits.login_email, email_key), ("login_ip", limits.login_ip, ip_key)):
         decision = limiter.check(key)
         if not decision.allowed:
@@ -54,4 +55,7 @@ def delete_my_account(
 
     delete_account(session, user)
     limits.login_email.reset(email_key)
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
+    resp = Response(status_code=status.HTTP_204_NO_CONTENT)
+    resp.delete_cookie(SESSION_COOKIE, path="/")
+    resp.delete_cookie(CSRF_COOKIE, path="/")
+    return resp

@@ -105,6 +105,8 @@ class Settings(BaseSettings):
     exercise_submit_per_day: int = Field(default=200, ge=0, le=100_000)
     # Tuần 7B: số phản hồi 👍/👎 mỗi phút mỗi người (0 = tắt giới hạn).
     feedback_per_minute: int = Field(default=10, ge=0, le=1000)
+    # Tuần 8 (A6): giới hạn tần suất tạo/nộp placement mỗi phút mỗi người (0 = tắt).
+    placement_per_minute: int = Field(default=10, ge=0, le=1000)
     exercise_admin_enabled: bool = False  # bật API duyệt bài tập (chỉ dùng trong console)
     # C0.3: email được duyệt bài, cách nhau dấu phẩy. Rỗng = không ai (kể cả khi cờ bật).
     exercise_admin_emails: str = ""

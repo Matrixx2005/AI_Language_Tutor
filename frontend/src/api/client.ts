@@ -59,6 +59,10 @@ class ApiClient {
 
   clearToken() {
     this.authenticated = false
+    // Xóa cookie đánh dấu alt_csrf phía trình duyệt để tránh vòng lặp chuyển hướng 401 khi alt_session đã hết hạn.
+    if (typeof document !== 'undefined') {
+      document.cookie = `${CSRF_COOKIE_NAME}=; Max-Age=0; path=/; SameSite=Lax`
+    }
   }
 
   async request<T>(path: string, init: RequestInit = {}): Promise<T> {

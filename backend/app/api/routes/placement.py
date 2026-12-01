@@ -3,8 +3,9 @@ from typing import Annotated
 
 from fastapi import APIRouter, Body, Response, status
 
-from app.api.deps import CurrentUser, DbSession
+from app.api.deps import CurrentUser, DbSession, Limits
 from app.core.languages import get_language_config
+from app.core.limits import log_rejection, rate_limit_error
 from app.models import PlacementResult, Question
 from app.schemas.placement import (
     GroupRead,
@@ -78,9 +79,17 @@ def _attempt_read(attempt: PlacementResult, questions: list[Question]) -> Placem
     )
 
 
+def _check_placement_limit(user, limits: Limits) -> None:
+    decision = limits.placement_minute.hit(str(user.user_id))
+    if not decision.allowed:
+        log_rejection("placement_minute", user_id=user.user_id, retry_after=decision.retry_after)
+        raise rate_limit_error(429, "placement_rate_limited", "Bạn thao tác bài kiểm tra hơi nhanh. Vui lòng đợi một chút.", decision.retry_after)
+
+
 @router.post("/attempts", response_model=PlacementAttemptRead, status_code=status.HTTP_201_CREATED)
-def start_attempt(user: CurrentUser, db: DbSession, response: Response) -> PlacementAttemptRead:
+def start_attempt(user: CurrentUser, db: DbSession, response: Response, limits: Limits) -> PlacementAttemptRead:
     """Bắt đầu bài kiểm tra đầu vào (câu hỏi KHÔNG kèm đáp án). Đang có lượt dở → trả lại lượt đó (200)."""
+    _check_placement_limit(user, limits)
     attempt, questions, created = placement_service.start_attempt(db, user)
     if not created:
         response.status_code = status.HTTP_200_OK
@@ -110,9 +119,10 @@ def get_attempt(attempt_id: uuid.UUID, user: CurrentUser, db: DbSession) -> Plac
 
 @router.post("/attempts/{attempt_id}/submit", response_model=PlacementAttemptRead)
 def submit_attempt(
-    attempt_id: uuid.UUID, data: Annotated[PlacementSubmit, Body()], user: CurrentUser, db: DbSession
+    attempt_id: uuid.UUID, data: Annotated[PlacementSubmit, Body()], user: CurrentUser, db: DbSession, limits: Limits
 ) -> PlacementAttemptRead:
     """Nộp bài một lần duy nhất (lần hai → 409). Câu bỏ trống tính sai."""
+    _check_placement_limit(user, limits)
     return _attempt_read(*placement_service.submit_attempt(db, user, attempt_id, data.answers))
 
 
