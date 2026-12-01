@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   Tuần 8 (B3'): Khởi động bản demo công khai miễn phí (Docker prod + FastAPI 1 worker + cloudflared tunnel).
   Không đọc hay in .env.production. Mặc định dùng -Fake nếu chưa chỉ định -RealLlm.

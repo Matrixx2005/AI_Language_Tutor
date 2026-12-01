@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   Tuần 8 (B3'): Dừng bản demo công khai (tắt cloudflared và uvicorn; thêm -Docker để dừng DB/Qdrant mà KHÔNG xóa dữ liệu).
 #>
