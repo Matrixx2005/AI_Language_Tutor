@@ -223,15 +223,24 @@ def test_vocab_lookup_reads_ngsl_and_tatoeba_fixture(tmp_path):
 
 # ---------- A4: explain_attempt requires ownership & graded status ----------
 
-def test_explain_attempt_enforces_owner_and_graded_check():
+def test_explain_attempt_enforces_owner_and_graded_check(monkeypatch):
     db, user, chat, _ = _fake_db_and_user()
     fake = FakeLLM(steps=[Reply("ok")])
     llm = LLMService(fake, model="fake-model")
-    # Chưa có attempt_id khi chọn explain_attempt → 422
-    with pytest.raises(AppError) as exc:
+    # Giả lập phiên thuộc về user, nhưng bài làm thuộc người khác → _own_graded_attempt phải chặn 404 trước khi gọi LLM
+    monkeypatch.setattr(chat_service, "get_own_session", lambda _db, _u, _sid: chat)
+    with pytest.raises(AppError) as exc_missing:
         chat_service.send_message(db, llm, user, chat.session_id, "Giải thích", tutor_mode="explain_attempt")
-    # Do get_own_session trả mock chat → kiểm tra ở đây hoặc khi get_own_session pass
-    assert exc.value.status_code in (404, 422)
+    assert exc_missing.value.status_code == 422
+
+    # Khi có attempt_id của người khác (db.scalar trả None trong get_own_attempt) → 404 và 0 lần gọi LLM
+    with pytest.raises(AppError) as exc_owner:
+        chat_service.send_message(
+            db, llm, user, chat.session_id, "Giải thích bài này",
+            attempt_id=uuid.uuid4(), tutor_mode="explain_attempt",
+        )
+    assert exc_owner.value.status_code == 404
+    assert len(fake.calls) == 0
 
 
 # ---------- A5: chat_analysis error mastery weight < exercise weight ----------
