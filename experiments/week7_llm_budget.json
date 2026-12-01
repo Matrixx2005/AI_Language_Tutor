@@ -4,5 +4,19 @@
     "main": 34,
     "test": 0
   },
-  "created_at": "2026-11-30T15:13:43+00:00"
+  "created_at": "2026-11-30T15:13:43+00:00",
+  "adjustments": [
+    {
+      "calls": 93,
+      "what": "B2 eval_answers (test split)",
+      "evidence": "experiments/answers_test_20261201T004849Z.json: llm_calls_made=93, 93 records, 0 errors, 0 retries, model gemini-3.5-flash-lite",
+      "reason": "seed_demo.cleanup (dùng để dọn tài khoản giả lập) đã XÓA các dòng llm_usage của tài khoản đó; đã sửa thành đặt user_id=NULL"
+    },
+    {
+      "calls": 10,
+      "what": "B3 eval_adversarial (Gemini thật)",
+      "evidence": "experiments/adversarial_real_20261201T005305Z.json (10 ca); 10 dòng llm_usage chat/ok gemini-3.5-flash-lite 00:51–00:52 UTC trên DB test",
+      "reason": "chuyển từ DB test vào sổ rồi xóa khỏi DB test: test tự động cần DB test không có lời gọi thật"
+    }
+  ]
 }

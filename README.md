@@ -268,6 +268,22 @@ python scripts/generate_exercises.py --types reorder --limit-lessons 25 --max-ca
 
 **Smoke test Tuần 6 với Gemini thật** (mặc định bỏ qua; tốn 2 lời gọi): `$env:RUN_WEEK6_SMOKE = "1"; pytest backend/tests/test_week6_smoke.py -s`.
 
+### Đánh giá đăng ký trước, đối kháng, tải, pilot (Tuần 7B)
+
+Kết quả và phương pháp: [`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md). Đăng ký trước: [`docs/EVAL_PREREGISTRATION.md`](docs/EVAL_PREREGISTRATION.md). Rủi ro: [`docs/KNOWN_RISKS.md`](docs/KNOWN_RISKS.md). Quyền riêng tư (**cổng bắt buộc trước pilot**): [`docs/PRIVACY_NOTES.md`](docs/PRIVACY_NOTES.md). Kế hoạch pilot (chưa chạy): [`docs/PILOT_PLAN.md`](docs/PILOT_PLAN.md).
+
+```powershell
+python scripts/eval_freeze.py --check        # cấu hình đánh giá có khớp bản đóng băng không
+python scripts/week7_budget.py               # số lời gọi Gemini thật đã dùng trong tuần (đếm từ llm_usage)
+python scripts/eval_answers.py --provider fake --split dev --limit 6   # thử đường ống đánh giá câu trả lời bằng LLM giả
+python scripts/eval_answers.py --score-rating docs/HUMAN_RATING.csv  # sau khi bạn chấm phiếu mù
+python scripts/load_test.py --users 5,10,20 --seconds 30             # thử tải (LLM giả, DB test, backend riêng cổng 8100)
+```
+
+Test split (31 truy vấn) **đã dùng một lần**; các script từ chối chạy lại.
+
+API mới: `POST /api/v1/feedback` `{target_type: chat_message|exercise_attempt, target_id, rating: up|down, comment?}` — chỉ cho nội dung của chính mình (404), tối đa `FEEDBACK_PER_MINUTE` (mặc định 10) lần/phút, gửi lại = cập nhật, email/số điện thoại trong bình luận bị che. Giao diện React có nút 👍/👎 dưới câu trả lời gia sư và kết quả bài tập.
+
 ## 6. Frontend
 
 Mở terminal thứ hai:

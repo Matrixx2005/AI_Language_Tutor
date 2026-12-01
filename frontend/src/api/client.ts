@@ -206,6 +206,11 @@ class ApiClient {
     return this.request<ErrorSummary>('/errors/summary')
   }
 
+  /** Tuần 7B: phản hồi 👍/👎 cho câu trả lời gia sư hoặc bài làm của chính mình (gửi lại = cập nhật). */
+  sendFeedback(data: { target_type: 'chat_message' | 'exercise_attempt'; target_id: string; rating: 'up' | 'down'; comment: string | null }) {
+    return this.request<{ feedback_id: string }>('/feedback', { method: 'POST', body: JSON.stringify(data) })
+  }
+
   /** Người học XÁC NHẬN đề xuất lên cấp (máy chủ chỉ cho khi đủ điều kiện). */
   levelUp() {
     return this.request<{ current_level_code: string }>('/learning/level-up', { method: 'POST' })

@@ -1,0 +1,67 @@
+{
+  "run_at": "2026-12-01T01:13:32+00:00",
+  "llm": "fake",
+  "qdrant_down": true,
+  "machine_note": "Máy cá nhân Windows, CPU; backend 1 worker + PostgreSQL + Qdrant (Docker) + BGE-M3 trên cùng máy. KHÔNG đại diện máy chủ.",
+  "backend_rss_mb_idle_after_warmup": 2024.5,
+  "levels": [
+    {
+      "users": 10,
+      "seconds": 30.0,
+      "requests": 1596,
+      "rps": 53.2,
+      "by_endpoint": {
+        "GET /dashboard": {
+          "n": 399,
+          "ok": 399,
+          "429": 0,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 106.5,
+          "p95_ms": 141.8,
+          "p99_ms": 154.5,
+          "first_429_at_s": null,
+          "rag_fallback": 0
+        },
+        "GET /exercises/next": {
+          "n": 399,
+          "ok": 399,
+          "429": 0,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 118.8,
+          "p95_ms": 163.3,
+          "p99_ms": 178.3,
+          "first_429_at_s": null,
+          "rag_fallback": 0
+        },
+        "POST /attempts": {
+          "n": 399,
+          "ok": 100,
+          "429": 299,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 161.1,
+          "p95_ms": 210.3,
+          "p99_ms": 218.3,
+          "first_429_at_s": 14.6,
+          "rag_fallback": 0
+        },
+        "POST chat (hybrid, fake)": {
+          "n": 399,
+          "ok": 60,
+          "429": 339,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 2192.1,
+          "p95_ms": 2268.6,
+          "p99_ms": 2292.3,
+          "first_429_at_s": 14.3,
+          "rag_fallback": 60
+        }
+      },
+      "backend_rss_mb_after": 2031.8,
+      "qdrant_mem": "0B / 0B"
+    }
+  ]
+}

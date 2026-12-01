@@ -37,9 +37,10 @@ def totals() -> dict[str, int]:
 def used() -> int:
     if not LEDGER.exists():
         raise SystemExit("Chưa có mốc ngân sách — chạy: python scripts/week7_budget.py --init")
-    base = json.loads(LEDGER.read_text(encoding="utf-8"))["baseline"]
-    now = totals()
-    return sum(max(0, now[k] - base.get(k, 0)) for k in now)
+    ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
+    base, now = ledger["baseline"], totals()
+    # "adjustments": lời gọi thật đã xảy ra nhưng dòng llm_usage bị xóa nhầm (lỗi dọn dẹp, đã sửa) — ghi kèm bằng chứng.
+    return sum(max(0, now[k] - base.get(k, 0)) for k in now) + sum(a["calls"] for a in ledger.get("adjustments", []))
 
 
 def remaining() -> int:

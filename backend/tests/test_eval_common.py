@@ -55,3 +55,15 @@ def test_statistics_and_decision_rule():
     with pytest.raises(ValueError):
         ec.paired_bootstrap([1], [1, 2])
     assert ec.percentile([1, 2, 3, 4], 0.5) == 2.5 and ec.percentile([], 0.5) is None
+
+
+def test_test_split_cannot_run_twice_or_with_other_config():
+    """B1 đã chạy đúng một lần: mọi lần gọi sau đều bị từ chối TRƯỚC khi truy xuất (chỉ đọc thư mục experiments/)."""
+    from argparse import Namespace
+
+    import eval_retrieval
+
+    args = Namespace(queries="v2", keywords="settings", methods="bm25,dense,hybrid")
+    if not sorted(eval_retrieval.OUT_DIR.glob("retrieval_test_*.json")):
+        pytest.skip("test split chưa chạy trên máy này")
+    assert "đã chạy" in eval_retrieval.test_split_refusal(args)

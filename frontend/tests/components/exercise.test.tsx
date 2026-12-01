@@ -95,3 +95,13 @@ describe('ResultPanel', () => {
     expect(screen.getByText('+3 sao')).toBeTruthy()
   })
 })
+
+describe('FeedbackButtons trong ResultPanel', () => {
+  it('chỉ hiện khi đã chấm; bài pending không có nút phản hồi', () => {
+    render(<ResultPanel attempt={graded} />)
+    expect(screen.getByRole('button', { name: 'Hữu ích' })).toBeTruthy()
+    cleanup()
+    render(<ResultPanel attempt={{ ...graded, grading_status: 'pending' }} />)
+    expect(screen.queryByRole('button', { name: 'Hữu ích' })).toBeNull()
+  })
+})

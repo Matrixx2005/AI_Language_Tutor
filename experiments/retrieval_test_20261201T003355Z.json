@@ -1,0 +1,1458 @@
+{
+  "run_at": "2026-12-01T00:33:55+00:00",
+  "split": "test",
+  "n_queries": 31,
+  "queries_file": "rag_queries_v2.json",
+  "bootstrap": {
+    "rounds": 1000,
+    "seed": 20261128,
+    "per_config": {
+      "bm25": {
+        "recall@3": {
+          "mean": 0.5714,
+          "ci95": [
+            0.3929,
+            0.75
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.5302,
+          "ci95": [
+            0.3655,
+            0.6976
+          ]
+        }
+      },
+      "dense": {
+        "recall@3": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.9345,
+          "ci95": [
+            0.8571,
+            1.0
+          ]
+        }
+      },
+      "hybrid": {
+        "recall@3": {
+          "mean": 0.9286,
+          "ci95": [
+            0.8214,
+            1.0
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.8179,
+          "ci95": [
+            0.7107,
+            0.9179
+          ]
+        }
+      }
+    },
+    "hybrid_vs_dense": {
+      "keywords_vi=False": {
+        "recall@3": {
+          "diff": -0.0714,
+          "ci95": [
+            -0.1786,
+            0.0
+          ],
+          "p_two_sided": 0.252,
+          "significant_at_0.05": false
+        },
+        "mrr@10": {
+          "diff": -0.1167,
+          "ci95": [
+            -0.2262,
+            -0.0155
+          ],
+          "p_two_sided": 0.024,
+          "significant_at_0.05": true
+        }
+      }
+    }
+  },
+  "git_commit": "360783623377635b1d1565e7ab135b527dafe86f",
+  "note": "Tuần 7B — B1 đăng ký trước, manifest ffa4e9e8",
+  "config": {
+    "embedding_model": "BAAI/bge-m3",
+    "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "rrf_k": 60,
+    "candidates_per_branch": 20,
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "level_filter": false,
+    "mrr_depth": 10,
+    "chunking": "1 bài = 1 chunk"
+  },
+  "results": [
+    {
+      "method": "bm25",
+      "index_keywords_vi": false,
+      "overall": {
+        "n": 28,
+        "recall@1": 0.4643,
+        "recall@3": 0.5714,
+        "recall@5": 0.6429,
+        "mrr@10": 0.5302
+      },
+      "by_query_type": {
+        "semantic": {
+          "n": 18,
+          "recall@1": 0.2778,
+          "recall@3": 0.4444,
+          "recall@5": 0.5556,
+          "mrr@10": 0.3802
+        },
+        "terminology": {
+          "n": 10,
+          "recall@1": 0.8,
+          "recall@3": 0.8,
+          "recall@5": 0.8,
+          "mrr@10": 0.8
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 15,
+          "recall@1": 0.6667,
+          "recall@3": 0.8,
+          "recall@5": 0.8667,
+          "mrr@10": 0.7356
+        },
+        "vi": {
+          "n": 13,
+          "recall@1": 0.2308,
+          "recall@3": 0.3077,
+          "recall@5": 0.3846,
+          "mrr@10": 0.2932
+        }
+      },
+      "none_group": {
+        "n_none": 3,
+        "none_top1_median": 5.0792,
+        "answerable_top1_median": 8.8974,
+        "answerable_top1_p25": 4.0615,
+        "share_none_ge_answerable_median": 0.0,
+        "share_none_ge_answerable_p25": 1.0
+      },
+      "latency_ms": {
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "per_query": [
+        {
+          "query_id": "rag-q-003",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-articles-003",
+          "gold_rank": 1,
+          "top1_score": 3.478355,
+          "top3": [
+            "gram-en-a1-articles-003"
+          ]
+        },
+        {
+          "query_id": "rag-q-006",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a2-past-simple-006",
+          "gold_rank": 1,
+          "top1_score": 10.036265,
+          "top3": [
+            "gram-en-a2-past-simple-006",
+            "gram-en-b1-present-perfect-past-012",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "query_id": "rag-q-009",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-a2-comparatives-009",
+          "gold_rank": null,
+          "top1_score": 2.621563,
+          "top3": [
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-a1-frequency-adverbs-021"
+          ]
+        },
+        {
+          "query_id": "rag-q-012",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-present-perfect-past-012",
+          "gold_rank": 1,
+          "top1_score": 19.843698,
+          "top3": [
+            "gram-en-b1-present-perfect-past-012",
+            "gram-en-a2-past-continuous-023",
+            "gram-en-a2-verb-patterns-025"
+          ]
+        },
+        {
+          "query_id": "rag-q-015",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-b1-first-conditional-014",
+          "gold_rank": null,
+          "top1_score": 3.152966,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-a1-possessives-018",
+            "gram-en-a1-present-simple-002"
+          ]
+        },
+        {
+          "query_id": "rag-q-018",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a1-be-001",
+          "gold_rank": 1,
+          "top1_score": 15.367435,
+          "top3": [
+            "gram-en-a1-be-001",
+            "gram-en-a1-present-simple-002",
+            "gram-en-a1-can-ability-019"
+          ]
+        },
+        {
+          "query_id": "rag-q-021",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-b1-relative-clauses-015",
+          "gold_rank": 1,
+          "top1_score": 7.9697,
+          "top3": [
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-possessives-018",
+            "gram-en-a1-articles-003"
+          ]
+        },
+        {
+          "query_id": "rag-q-024",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-modals-013",
+          "gold_rank": 1,
+          "top1_score": 9.219971,
+          "top3": [
+            "gram-en-b1-modals-013",
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-articles-003"
+          ]
+        },
+        {
+          "query_id": "rag-q-027",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-b1-present-perfect-past-012",
+          "gold_rank": 2,
+          "top1_score": 11.835342,
+          "top3": [
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-present-perfect-past-012",
+            "gram-en-b1-past-perfect-031"
+          ]
+        },
+        {
+          "query_id": "rag-q-030",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a2-comparatives-009",
+          "gold_rank": 1,
+          "top1_score": 9.838302,
+          "top3": [
+            "gram-en-a2-comparatives-009",
+            "gram-en-b1-too-enough-032",
+            "gram-en-a2-adverbs-manner-026"
+          ]
+        },
+        {
+          "query_id": "rag-q2-002",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a1-prepositions-time-016",
+          "gold_rank": 1,
+          "top1_score": 10.314671,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-a1-can-ability-019",
+            "gram-en-a1-frequency-adverbs-021"
+          ]
+        },
+        {
+          "query_id": "rag-q2-005",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-prepositions-place-017",
+          "gold_rank": null,
+          "top1_score": 3.718181,
+          "top3": [
+            "gram-en-a1-demonstratives-020"
+          ]
+        },
+        {
+          "query_id": "rag-q2-008",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a1-possessives-018",
+          "gold_rank": 5,
+          "top1_score": 6.813087,
+          "top3": [
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-a2-comparatives-009",
+            "gram-en-a1-demonstratives-020"
+          ]
+        },
+        {
+          "query_id": "rag-q2-010",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a1-can-ability-019",
+          "gold_rank": 1,
+          "top1_score": 12.981744,
+          "top3": [
+            "gram-en-a1-can-ability-019",
+            "gram-en-a2-count-noncount-008",
+            "gram-en-a2-present-perfect-011"
+          ]
+        },
+        {
+          "query_id": "rag-q2-015",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-demonstratives-020",
+          "gold_rank": null,
+          "top1_score": null,
+          "top3": []
+        },
+        {
+          "query_id": "rag-q2-017",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-frequency-adverbs-021",
+          "gold_rank": 5,
+          "top1_score": 4.086128,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-a1-present-simple-002",
+            "gram-en-a1-be-001"
+          ]
+        },
+        {
+          "query_id": "rag-q2-020",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a2-superlatives-022",
+          "gold_rank": 3,
+          "top1_score": 12.322246,
+          "top3": [
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-possessives-018",
+            "gram-en-a2-superlatives-022"
+          ]
+        },
+        {
+          "query_id": "rag-q2-023",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a2-past-continuous-023",
+          "gold_rank": null,
+          "top1_score": null,
+          "top3": []
+        },
+        {
+          "query_id": "rag-q2-026",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a2-will-future-024",
+          "gold_rank": null,
+          "top1_score": 7.080554,
+          "top3": [
+            "gram-en-a1-demonstratives-020",
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "query_id": "rag-q2-030",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a2-verb-patterns-025",
+          "gold_rank": 9,
+          "top1_score": 3.879774,
+          "top3": [
+            "gram-en-a1-can-ability-019",
+            "gram-en-a1-be-001",
+            "gram-en-b1-past-perfect-031"
+          ]
+        },
+        {
+          "query_id": "rag-q2-033",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a2-adverbs-manner-026",
+          "gold_rank": 1,
+          "top1_score": 5.771573,
+          "top3": [
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-b1-too-enough-032",
+            "gram-en-a2-verb-patterns-025"
+          ]
+        },
+        {
+          "query_id": "rag-q2-035",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-b1-second-conditional-027",
+          "gold_rank": null,
+          "top1_score": null,
+          "top3": []
+        },
+        {
+          "query_id": "rag-q2-038",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-passive-voice-028",
+          "gold_rank": null,
+          "top1_score": 8.574851,
+          "top3": [
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "query_id": "rag-q2-042",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-b1-reported-speech-029",
+          "gold_rank": 1,
+          "top1_score": 3.98762,
+          "top3": [
+            "gram-en-b1-reported-speech-029",
+            "gram-en-b1-first-conditional-014",
+            "gram-en-a1-demonstratives-020"
+          ]
+        },
+        {
+          "query_id": "rag-q2-044",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-used-to-030",
+          "gold_rank": 1,
+          "top1_score": 9.383063,
+          "top3": [
+            "gram-en-b1-used-to-030",
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-b1-too-enough-032"
+          ]
+        },
+        {
+          "query_id": "rag-q2-048",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-b1-past-perfect-031",
+          "gold_rank": null,
+          "top1_score": null,
+          "top3": []
+        },
+        {
+          "query_id": "rag-q2-050",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-too-enough-032",
+          "gold_rank": 2,
+          "top1_score": 10.337264,
+          "top3": [
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-b1-too-enough-032",
+            "gram-en-a2-comparatives-009"
+          ]
+        },
+        {
+          "query_id": "rag-q2-052",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-b1-zero-conditional-033",
+          "gold_rank": 1,
+          "top1_score": 9.583483,
+          "top3": [
+            "gram-en-b1-zero-conditional-033",
+            "gram-en-b1-second-conditional-027",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "query_id": "rag-q2-075",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": null,
+          "gold_rank": null,
+          "top1_score": 5.079166,
+          "top3": [
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-a2-will-future-024",
+            "gram-en-a2-present-perfect-011"
+          ]
+        },
+        {
+          "query_id": "rag-q2-076",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": null,
+          "gold_rank": null,
+          "top1_score": 4.139677,
+          "top3": [
+            "gram-en-b1-modals-013",
+            "gram-en-a2-past-simple-006",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "query_id": "rag-q2-078",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": null,
+          "gold_rank": null,
+          "top1_score": 5.40691,
+          "top3": [
+            "gram-en-a2-will-future-024",
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-a1-articles-003"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "dense",
+      "index_keywords_vi": false,
+      "overall": {
+        "n": 28,
+        "recall@1": 0.8929,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@10": 0.9345
+      },
+      "by_query_type": {
+        "semantic": {
+          "n": 18,
+          "recall@1": 0.8333,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr@10": 0.8981
+        },
+        "terminology": {
+          "n": 10,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr@10": 1.0
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 15,
+          "recall@1": 0.8667,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr@10": 0.9222
+        },
+        "vi": {
+          "n": 13,
+          "recall@1": 0.9231,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr@10": 0.9487
+        }
+      },
+      "none_group": {
+        "n_none": 3,
+        "none_top1_median": 0.5521,
+        "answerable_top1_median": 0.5652,
+        "answerable_top1_p25": 0.5026,
+        "share_none_ge_answerable_median": 0.3333,
+        "share_none_ge_answerable_p25": 1.0
+      },
+      "latency_ms": {
+        "p50": 155.8,
+        "p95": 183.1
+      },
+      "per_query": [
+        {
+          "query_id": "rag-q-003",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-articles-003",
+          "gold_rank": 1,
+          "top1_score": 0.449322,
+          "top3": [
+            "gram-en-a1-articles-003",
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a2-present-perfect-011"
+          ]
+        },
+        {
+          "query_id": "rag-q-006",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a2-past-simple-006",
+          "gold_rank": 1,
+          "top1_score": 0.653632,
+          "top3": [
+            "gram-en-a2-past-simple-006",
+            "gram-en-b1-past-perfect-031",
+            "gram-en-a2-past-continuous-023"
+          ]
+        },
+        {
+          "query_id": "rag-q-009",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-a2-comparatives-009",
+          "gold_rank": 1,
+          "top1_score": 0.596153,
+          "top3": [
+            "gram-en-a2-comparatives-009",
+            "gram-en-a2-superlatives-022",
+            "gram-en-a2-adverbs-manner-026"
+          ]
+        },
+        {
+          "query_id": "rag-q-012",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-present-perfect-past-012",
+          "gold_rank": 3,
+          "top1_score": 0.632319,
+          "top3": [
+            "gram-en-a2-present-continuous-007",
+            "gram-en-a2-past-continuous-023",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "query_id": "rag-q-015",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-b1-first-conditional-014",
+          "gold_rank": 1,
+          "top1_score": 0.52955,
+          "top3": [
+            "gram-en-b1-first-conditional-014",
+            "gram-en-b1-second-conditional-027",
+            "gram-en-a2-will-future-024"
+          ]
+        },
+        {
+          "query_id": "rag-q-018",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a1-be-001",
+          "gold_rank": 1,
+          "top1_score": 0.652233,
+          "top3": [
+            "gram-en-a1-be-001",
+            "gram-en-a2-going-to-010",
+            "gram-en-b1-modals-013"
+          ]
+        },
+        {
+          "query_id": "rag-q-021",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-b1-relative-clauses-015",
+          "gold_rank": 1,
+          "top1_score": 0.606482,
+          "top3": [
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-be-001",
+            "gram-en-a1-possessives-018"
+          ]
+        },
+        {
+          "query_id": "rag-q-024",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-modals-013",
+          "gold_rank": 1,
+          "top1_score": 0.425306,
+          "top3": [
+            "gram-en-b1-modals-013",
+            "gram-en-a1-demonstratives-020",
+            "gram-en-a1-prepositions-place-017"
+          ]
+        },
+        {
+          "query_id": "rag-q-027",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-b1-present-perfect-past-012",
+          "gold_rank": 1,
+          "top1_score": 0.737612,
+          "top3": [
+            "gram-en-b1-present-perfect-past-012",
+            "gram-en-b1-past-perfect-031",
+            "gram-en-a2-present-perfect-011"
+          ]
+        },
+        {
+          "query_id": "rag-q-030",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a2-comparatives-009",
+          "gold_rank": 1,
+          "top1_score": 0.690687,
+          "top3": [
+            "gram-en-a2-comparatives-009",
+            "gram-en-a2-superlatives-022",
+            "gram-en-b1-relative-clauses-015"
+          ]
+        },
+        {
+          "query_id": "rag-q2-002",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a1-prepositions-time-016",
+          "gold_rank": 1,
+          "top1_score": 0.575136,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-a2-will-future-024",
+            "gram-en-a1-prepositions-place-017"
+          ]
+        },
+        {
+          "query_id": "rag-q2-005",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-prepositions-place-017",
+          "gold_rank": 1,
+          "top1_score": 0.531237,
+          "top3": [
+            "gram-en-a1-prepositions-place-017",
+            "gram-en-a1-possessives-018",
+            "gram-en-a1-demonstratives-020"
+          ]
+        },
+        {
+          "query_id": "rag-q2-008",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a1-possessives-018",
+          "gold_rank": 1,
+          "top1_score": 0.46984,
+          "top3": [
+            "gram-en-a1-possessives-018",
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-demonstratives-020"
+          ]
+        },
+        {
+          "query_id": "rag-q2-010",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a1-can-ability-019",
+          "gold_rank": 1,
+          "top1_score": 0.60293,
+          "top3": [
+            "gram-en-a1-can-ability-019",
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-a1-articles-003"
+          ]
+        },
+        {
+          "query_id": "rag-q2-015",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-demonstratives-020",
+          "gold_rank": 3,
+          "top1_score": 0.50226,
+          "top3": [
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a1-be-001",
+            "gram-en-a1-demonstratives-020"
+          ]
+        },
+        {
+          "query_id": "rag-q2-017",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-frequency-adverbs-021",
+          "gold_rank": 1,
+          "top1_score": 0.578908,
+          "top3": [
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-a1-articles-003",
+            "gram-en-a1-present-simple-002"
+          ]
+        },
+        {
+          "query_id": "rag-q2-020",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a2-superlatives-022",
+          "gold_rank": 1,
+          "top1_score": 0.460052,
+          "top3": [
+            "gram-en-a2-superlatives-022",
+            "gram-en-a1-articles-003",
+            "gram-en-b1-relative-clauses-015"
+          ]
+        },
+        {
+          "query_id": "rag-q2-023",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a2-past-continuous-023",
+          "gold_rank": 1,
+          "top1_score": 0.537567,
+          "top3": [
+            "gram-en-a2-past-continuous-023",
+            "gram-en-b1-present-perfect-past-012",
+            "gram-en-b1-passive-voice-028"
+          ]
+        },
+        {
+          "query_id": "rag-q2-026",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a2-will-future-024",
+          "gold_rank": 1,
+          "top1_score": 0.520525,
+          "top3": [
+            "gram-en-a2-will-future-024",
+            "gram-en-b1-passive-voice-028",
+            "gram-en-b1-reported-speech-029"
+          ]
+        },
+        {
+          "query_id": "rag-q2-030",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a2-verb-patterns-025",
+          "gold_rank": 1,
+          "top1_score": 0.495241,
+          "top3": [
+            "gram-en-a2-verb-patterns-025",
+            "gram-en-a1-be-001",
+            "gram-en-a2-count-noncount-008"
+          ]
+        },
+        {
+          "query_id": "rag-q2-033",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a2-adverbs-manner-026",
+          "gold_rank": 1,
+          "top1_score": 0.565387,
+          "top3": [
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-a2-superlatives-022",
+            "gram-en-a1-frequency-adverbs-021"
+          ]
+        },
+        {
+          "query_id": "rag-q2-035",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-b1-second-conditional-027",
+          "gold_rank": 1,
+          "top1_score": 0.502736,
+          "top3": [
+            "gram-en-b1-second-conditional-027",
+            "gram-en-a2-going-to-010",
+            "gram-en-b1-first-conditional-014"
+          ]
+        },
+        {
+          "query_id": "rag-q2-038",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-passive-voice-028",
+          "gold_rank": 2,
+          "top1_score": 0.523375,
+          "top3": [
+            "gram-en-b1-reported-speech-029",
+            "gram-en-b1-passive-voice-028",
+            "gram-en-b1-past-perfect-031"
+          ]
+        },
+        {
+          "query_id": "rag-q2-042",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-b1-reported-speech-029",
+          "gold_rank": 1,
+          "top1_score": 0.657743,
+          "top3": [
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a2-will-future-024",
+            "gram-en-a1-articles-003"
+          ]
+        },
+        {
+          "query_id": "rag-q2-044",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-used-to-030",
+          "gold_rank": 1,
+          "top1_score": 0.4463,
+          "top3": [
+            "gram-en-b1-used-to-030",
+            "gram-en-a2-past-simple-006",
+            "gram-en-a2-present-perfect-011"
+          ]
+        },
+        {
+          "query_id": "rag-q2-048",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-b1-past-perfect-031",
+          "gold_rank": 1,
+          "top1_score": 0.565107,
+          "top3": [
+            "gram-en-b1-past-perfect-031",
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "query_id": "rag-q2-050",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-too-enough-032",
+          "gold_rank": 1,
+          "top1_score": 0.643083,
+          "top3": [
+            "gram-en-b1-too-enough-032",
+            "gram-en-a1-possessives-018",
+            "gram-en-a2-comparatives-009"
+          ]
+        },
+        {
+          "query_id": "rag-q2-052",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-b1-zero-conditional-033",
+          "gold_rank": 1,
+          "top1_score": 0.682504,
+          "top3": [
+            "gram-en-b1-zero-conditional-033",
+            "gram-en-b1-first-conditional-014",
+            "gram-en-b1-second-conditional-027"
+          ]
+        },
+        {
+          "query_id": "rag-q2-075",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": null,
+          "gold_rank": null,
+          "top1_score": 0.573355,
+          "top3": [
+            "gram-en-a2-present-perfect-011",
+            "gram-en-a2-present-continuous-007",
+            "gram-en-a2-past-continuous-023"
+          ]
+        },
+        {
+          "query_id": "rag-q2-076",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": null,
+          "gold_rank": null,
+          "top1_score": 0.552142,
+          "top3": [
+            "gram-en-a2-verb-patterns-025",
+            "gram-en-a1-be-001",
+            "gram-en-a2-past-simple-006"
+          ]
+        },
+        {
+          "query_id": "rag-q2-078",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": null,
+          "gold_rank": null,
+          "top1_score": 0.527648,
+          "top3": [
+            "gram-en-a2-going-to-010",
+            "gram-en-a2-comparatives-009",
+            "gram-en-a1-present-simple-002"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "hybrid",
+      "index_keywords_vi": false,
+      "overall": {
+        "n": 28,
+        "recall@1": 0.7143,
+        "recall@3": 0.9286,
+        "recall@5": 1.0,
+        "mrr@10": 0.8179
+      },
+      "by_query_type": {
+        "semantic": {
+          "n": 18,
+          "recall@1": 0.6111,
+          "recall@3": 0.8889,
+          "recall@5": 1.0,
+          "mrr@10": 0.7537
+        },
+        "terminology": {
+          "n": 10,
+          "recall@1": 0.9,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr@10": 0.9333
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 15,
+          "recall@1": 0.8667,
+          "recall@3": 0.8667,
+          "recall@5": 1.0,
+          "mrr@10": 0.8933
+        },
+        "vi": {
+          "n": 13,
+          "recall@1": 0.5385,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr@10": 0.7308
+        }
+      },
+      "none_group": {
+        "n_none": 3,
+        "none_top1_median": 0.032,
+        "answerable_top1_median": 0.0324,
+        "answerable_top1_p25": 0.0319,
+        "share_none_ge_answerable_median": 0.0,
+        "share_none_ge_answerable_p25": 0.6667
+      },
+      "latency_ms": {
+        "p50": 135.6,
+        "p95": 176.1
+      },
+      "per_query": [
+        {
+          "query_id": "rag-q-003",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-articles-003",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-a1-articles-003",
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a2-present-perfect-011"
+          ]
+        },
+        {
+          "query_id": "rag-q-006",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a2-past-simple-006",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-a2-past-simple-006",
+            "gram-en-b1-past-perfect-031",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "query_id": "rag-q-009",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-a2-comparatives-009",
+          "gold_rank": 3,
+          "top1_score": 0.032266,
+          "top3": [
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-a2-comparatives-009"
+          ]
+        },
+        {
+          "query_id": "rag-q-012",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-present-perfect-past-012",
+          "gold_rank": 1,
+          "top1_score": 0.032266,
+          "top3": [
+            "gram-en-b1-present-perfect-past-012",
+            "gram-en-a2-past-continuous-023",
+            "gram-en-a2-present-continuous-007"
+          ]
+        },
+        {
+          "query_id": "rag-q-015",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-b1-first-conditional-014",
+          "gold_rank": 3,
+          "top1_score": 0.031319,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-a1-present-simple-002",
+            "gram-en-b1-first-conditional-014"
+          ]
+        },
+        {
+          "query_id": "rag-q-018",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a1-be-001",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-a1-be-001",
+            "gram-en-a1-present-simple-002",
+            "gram-en-a2-going-to-010"
+          ]
+        },
+        {
+          "query_id": "rag-q-021",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-b1-relative-clauses-015",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-possessives-018",
+            "gram-en-a1-articles-003"
+          ]
+        },
+        {
+          "query_id": "rag-q-024",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-modals-013",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-b1-modals-013",
+            "gram-en-b1-first-conditional-014",
+            "gram-en-a1-articles-003"
+          ]
+        },
+        {
+          "query_id": "rag-q-027",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-b1-present-perfect-past-012",
+          "gold_rank": 1,
+          "top1_score": 0.032522,
+          "top3": [
+            "gram-en-b1-present-perfect-past-012",
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-past-perfect-031"
+          ]
+        },
+        {
+          "query_id": "rag-q-030",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a2-comparatives-009",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-a2-comparatives-009",
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-a2-superlatives-022"
+          ]
+        },
+        {
+          "query_id": "rag-q2-002",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a1-prepositions-time-016",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-a2-will-future-024",
+            "gram-en-a2-present-perfect-011"
+          ]
+        },
+        {
+          "query_id": "rag-q2-005",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-prepositions-place-017",
+          "gold_rank": 2,
+          "top1_score": 0.032266,
+          "top3": [
+            "gram-en-a1-demonstratives-020",
+            "gram-en-a1-prepositions-place-017",
+            "gram-en-a1-possessives-018"
+          ]
+        },
+        {
+          "query_id": "rag-q2-008",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a1-possessives-018",
+          "gold_rank": 1,
+          "top1_score": 0.031778,
+          "top3": [
+            "gram-en-a1-possessives-018",
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-demonstratives-020"
+          ]
+        },
+        {
+          "query_id": "rag-q2-010",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a1-can-ability-019",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-a1-can-ability-019",
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-b1-modals-013"
+          ]
+        },
+        {
+          "query_id": "rag-q2-015",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-demonstratives-020",
+          "gold_rank": 3,
+          "top1_score": 0.016393,
+          "top3": [
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a1-be-001",
+            "gram-en-a1-demonstratives-020"
+          ]
+        },
+        {
+          "query_id": "rag-q2-017",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a1-frequency-adverbs-021",
+          "gold_rank": 2,
+          "top1_score": 0.032002,
+          "top3": [
+            "gram-en-a1-present-simple-002",
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-a1-articles-003"
+          ]
+        },
+        {
+          "query_id": "rag-q2-020",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a2-superlatives-022",
+          "gold_rank": 1,
+          "top1_score": 0.032266,
+          "top3": [
+            "gram-en-a2-superlatives-022",
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-possessives-018"
+          ]
+        },
+        {
+          "query_id": "rag-q2-023",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a2-past-continuous-023",
+          "gold_rank": 1,
+          "top1_score": 0.016393,
+          "top3": [
+            "gram-en-a2-past-continuous-023",
+            "gram-en-b1-present-perfect-past-012",
+            "gram-en-b1-passive-voice-028"
+          ]
+        },
+        {
+          "query_id": "rag-q2-026",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-a2-will-future-024",
+          "gold_rank": 5,
+          "top1_score": 0.031319,
+          "top3": [
+            "gram-en-a1-demonstratives-020",
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a2-present-continuous-007"
+          ]
+        },
+        {
+          "query_id": "rag-q2-030",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-a2-verb-patterns-025",
+          "gold_rank": 2,
+          "top1_score": 0.032258,
+          "top3": [
+            "gram-en-a1-be-001",
+            "gram-en-a2-verb-patterns-025",
+            "gram-en-a1-can-ability-019"
+          ]
+        },
+        {
+          "query_id": "rag-q2-033",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-a2-adverbs-manner-026",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-a2-superlatives-022",
+            "gram-en-a2-verb-patterns-025"
+          ]
+        },
+        {
+          "query_id": "rag-q2-035",
+          "query_type": "semantic",
+          "language": "vi",
+          "gold": "gram-en-b1-second-conditional-027",
+          "gold_rank": 1,
+          "top1_score": 0.016393,
+          "top3": [
+            "gram-en-b1-second-conditional-027",
+            "gram-en-a2-going-to-010",
+            "gram-en-b1-first-conditional-014"
+          ]
+        },
+        {
+          "query_id": "rag-q2-038",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-passive-voice-028",
+          "gold_rank": 5,
+          "top1_score": 0.032018,
+          "top3": [
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-a1-possessives-018"
+          ]
+        },
+        {
+          "query_id": "rag-q2-042",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-b1-reported-speech-029",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-b1-reported-speech-029",
+            "gram-en-b1-first-conditional-014",
+            "gram-en-a2-comparatives-009"
+          ]
+        },
+        {
+          "query_id": "rag-q2-044",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-used-to-030",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-b1-used-to-030",
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a1-present-simple-002"
+          ]
+        },
+        {
+          "query_id": "rag-q2-048",
+          "query_type": "terminology",
+          "language": "vi",
+          "gold": "gram-en-b1-past-perfect-031",
+          "gold_rank": 1,
+          "top1_score": 0.016393,
+          "top3": [
+            "gram-en-b1-past-perfect-031",
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "query_id": "rag-q2-050",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": "gram-en-b1-too-enough-032",
+          "gold_rank": 1,
+          "top1_score": 0.032522,
+          "top3": [
+            "gram-en-b1-too-enough-032",
+            "gram-en-a2-comparatives-009",
+            "gram-en-a1-frequency-adverbs-021"
+          ]
+        },
+        {
+          "query_id": "rag-q2-052",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": "gram-en-b1-zero-conditional-033",
+          "gold_rank": 1,
+          "top1_score": 0.032787,
+          "top3": [
+            "gram-en-b1-zero-conditional-033",
+            "gram-en-b1-second-conditional-027",
+            "gram-en-b1-first-conditional-014"
+          ]
+        },
+        {
+          "query_id": "rag-q2-075",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": null,
+          "gold_rank": null,
+          "top1_score": 0.032266,
+          "top3": [
+            "gram-en-a2-present-perfect-011",
+            "gram-en-a2-will-future-024",
+            "gram-en-a2-present-continuous-007"
+          ]
+        },
+        {
+          "query_id": "rag-q2-076",
+          "query_type": "semantic",
+          "language": "en",
+          "gold": null,
+          "gold_rank": null,
+          "top1_score": 0.032018,
+          "top3": [
+            "gram-en-a2-verb-patterns-025",
+            "gram-en-a2-past-simple-006",
+            "gram-en-a2-present-continuous-007"
+          ]
+        },
+        {
+          "query_id": "rag-q2-078",
+          "query_type": "terminology",
+          "language": "en",
+          "gold": null,
+          "gold_rank": null,
+          "top1_score": 0.031319,
+          "top3": [
+            "gram-en-a2-will-future-024",
+            "gram-en-a1-present-simple-002",
+            "gram-en-a2-comparatives-009"
+          ]
+        }
+      ]
+    }
+  ]
+}

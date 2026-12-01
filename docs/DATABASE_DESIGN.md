@@ -319,3 +319,22 @@ erDiagram
 **Không lưu:** số sao/điểm thưởng (tính lại từ lần làm đầu mỗi khi đọc dashboard, nên không thể "cày" bằng cách làm lại bài cũ); streak (tính từ `exercise_attempts.created_at`).
 
 Chu trình migration đã chạy trên DB test (`upgrade` → `check` → `downgrade -1` → `upgrade`) và DB chính đã `upgrade` lên `a598fb38abe1`, `alembic check` sạch (xem `docs/ENVIRONMENT_CHECK.md`).
+
+## Cập nhật Tuần 7B (migration `88919251c4c0`)
+
+**`feedback`** — phản hồi 👍/👎 cho câu trả lời gia sư (`chat_message`) hoặc bài làm (`exercise_attempt`) của **chính** người dùng.
+
+| Cột | Nội dung |
+|---|---|
+| `feedback_id` | PK |
+| `user_id` | FK `users`, ON DELETE CASCADE |
+| `language_code` | Ngôn ngữ của mục được phản hồi |
+| `target_type` | CHECK `chat_message` \| `exercise_attempt` |
+| `target_id` | id tin nhắn trợ lý / bài làm (kiểm tra quyền ở tầng dịch vụ; không FK vì hai loại đích) |
+| `rating` | CHECK `up` \| `down` |
+| `comment` | ≤ 300 ký tự, email/dãy số dài bị che trước khi lưu |
+| `rag_mode`, `exercise_type` | Ngữ cảnh để phân tích (không chứa nội dung) |
+| `created_at`, `updated_at` | — |
+| Ràng buộc | **UNIQUE (`user_id`, `target_type`, `target_id`)**: gửi lại = cập nhật; index `created_at` |
+
+Thay đổi hành vi dọn dẹp: xóa tài khoản giả lập (`scripts/seed_demo.py --cleanup`) **không còn xóa** `llm_usage`, chỉ bỏ liên kết người dùng (sổ hạn mức phải đầy đủ).

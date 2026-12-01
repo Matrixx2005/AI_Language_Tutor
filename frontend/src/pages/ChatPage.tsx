@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MascotSlot } from '../components/MascotSlot'
+import { FeedbackButtons } from '../components/FeedbackButtons'
 import { AlertTriangle, Bot, FileQuestion, Info, MessageSquarePlus, RotateCcw, Send, ShieldAlert, X } from 'lucide-react'
 import { ApiRequestError, api } from '../api/client'
 import { FormMessage } from '../components/FormMessage'
@@ -360,6 +361,7 @@ function MessageBubble({ message, onRetry }: { message: ChatMessage; onRetry?: (
       {message.rag_fallback && <p className="text-xs text-[#8a6d2f]">Không truy xuất được tài liệu lúc này nên câu trả lời không dùng tài liệu (không có nguồn).</p>}
       {hasNoValidCitation(message.sources) && <p className="text-xs text-[#8a6d2f]">Câu trả lời không trích dẫn tài liệu nào bên dưới — hãy kiểm tra lại.</p>}
       {message.sources && message.sources.length > 0 && <SourceList sources={message.sources} />}
+      <FeedbackButtons targetType="chat_message" targetId={message.message_id} />
     </div>
   </div>
 }

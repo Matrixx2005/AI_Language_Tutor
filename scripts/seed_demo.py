@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
-from sqlalchemy import create_engine, delete, select  # noqa: E402
+from sqlalchemy import create_engine, delete, select, update  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
 from app.core import limits as limits_module  # noqa: E402
@@ -41,8 +41,10 @@ def cleanup(db: Session, email: str) -> int:
     if not user.is_synthetic:
         raise SystemExit(f"TỪ CHỐI: {email} không phải tài khoản giả lập (is_synthetic=false) — không xóa.")
     uid = user.user_id
-    for model in (ErrorEvent, ReviewItem, TopicMastery, ExerciseAttempt, PlacementResult, LlmUsage):
+    for model in (ErrorEvent, ReviewItem, TopicMastery, ExerciseAttempt, PlacementResult):
         db.execute(delete(model).where(model.user_id == uid))
+    # llm_usage là sổ hạn mức/ngân sách: KHÔNG xóa, chỉ bỏ liên kết người dùng (giống ON DELETE SET NULL).
+    db.execute(update(LlmUsage).where(LlmUsage.user_id == uid).values(user_id=None))
     sessions = select(ChatSession.session_id).where(ChatSession.user_id == uid)
     db.execute(delete(ChatMessageRow).where(ChatMessageRow.session_id.in_(sessions)))
     db.execute(delete(ChatSession).where(ChatSession.user_id == uid))

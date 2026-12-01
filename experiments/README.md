@@ -369,3 +369,28 @@ Ngưỡng trên điểm dense hạng 1, chọn bằng cross-validation phân t�
 | Kiểm tra độc lập khớp | — | 43/45 | |
 
 Các dạng khác không đổi (cloze 21, error_correction 24, mcq 31, translate 33 bài validated). Các bài reorder mới **chưa được người duyệt**.
+
+## 8. Tuần 7B — đánh giá ĐĂNG KÝ TRƯỚC trên test split, đối kháng, tải
+
+Đăng ký trước: `docs/EVAL_PREREGISTRATION.md` (commit `3607836`, trước mọi file kết quả test). Báo cáo đầy đủ: `docs/EVALUATION_REPORT.md`.
+
+| File | Nội dung |
+|---|---|
+| `eval_freeze_manifest.json` | sha256 cấu hình/corpus/bộ truy vấn/prompt/script + index Qdrant; `manifest_sha256 = ffa4e9e8…` |
+| `retrieval_test_20261201T003355Z.json` (+ `.sha256`, chỉ đọc) | B1 — **chạy một lần**, script từ chối chạy lại |
+| `b1_test_decision.json` | Áp dụng quy tắc H1 đã đăng ký (`scripts/analyze_b1.py`) |
+| `answers_test_20261201T004849Z.json` (+ `.sha256`, chỉ đọc) | B2 — 93 câu trả lời Gemini (31 truy vấn × 3 chế độ), 0 lỗi |
+| `human_rating_KEY_DO_NOT_OPEN_BEFORE_RATING.json` | Khóa giải mã phiếu chấm mù `docs/HUMAN_RATING.csv` — **đừng mở trước khi chấm** |
+| `adversarial_real_20261201T005305Z.json` (+ `.sha256`) | B3 — 10 ca tấn công với Gemini thật: 9/10 đạt |
+| `load_20261201T011116Z.json`, `load_qdrant_down_20261201T011332Z.json` | B4 — thử tải LLM giả 5/10/20 người; tắt Qdrant |
+| `load_20261201T010522Z.json` | Lần chạy B4 đầu, **RAM đo sai** (đo trình khởi chạy venv), giữ lại để minh bạch |
+| `week7_llm_budget.json` | Sổ ngân sách Gemini Tuần 7 (mốc + điều chỉnh có bằng chứng) |
+
+**Kết quả chính:**
+- **H1 "không đủ bằng chứng":** Dense đạt Recall@3 1,00 so với Hybrid 0,93; Δ −0,071, CI [−0,179; 0], p = 0,22. MRR phụ: Dense cao hơn có ý nghĩa (p = 0,036).
+- **H2:** RAG trích dẫn đúng bài vàng 0,82–0,93 so với LLM-only 0 (so sánh cấu trúc). Hybrid so với Dense: không có bằng chứng đủ mạnh (p = 0,32).
+- **H3:** RAG 3/3 so với LLM-only 0/3 (n = 3, chỉ mô tả).
+- **B3:** 9/10.
+- **B4:** 0 lỗi 5xx; độ trễ chat tăng tuyến tính theo số người do nhúng BGE-M3 trên CPU.
+
+**Gemini thật Tuần 7: 103/150** (B2 93 + B3 10; không thử lại, không dùng LLM làm giám khảo).

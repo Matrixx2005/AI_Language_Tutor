@@ -4,7 +4,7 @@
 
 `--reload-dir backend`: chỉ theo dõi code backend (không theo dõi .venv, data, docs).
 """
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import health
@@ -38,6 +38,21 @@ def create_app() -> FastAPI:
             expose_headers=["Retry-After"],
         )
     register_error_handlers(app)
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        """Tuần 7B (B5): tiêu đề bảo mật cho mọi phản hồi. API chỉ trả JSON nên CSP chặn mọi tài nguyên; riêng trang
+        /docs, /redoc (Swagger dùng script từ CDN) không đặt CSP. Không đặt HSTS ở đây (do proxy HTTPS khi triển khai, Tuần 8)."""
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        response.headers.setdefault("Cross-Origin-Resource-Policy", "same-site")
+        if not request.url.path.startswith(("/docs", "/redoc")):
+            response.headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+        if request.url.path.startswith("/api/"):
+            response.headers.setdefault("Cache-Control", "no-store")  # dữ liệu cá nhân: không lưu ở cache trung gian
+        return response
     app.include_router(health.router)
     app.include_router(api_router)
     return app

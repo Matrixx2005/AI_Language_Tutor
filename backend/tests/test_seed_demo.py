@@ -71,3 +71,19 @@ def test_script_requires_env_credentials(monkeypatch, capsys):
     monkeypatch.delenv("SEED_DEMO_PASSWORD", raising=False)
     monkeypatch.setattr(sys, "argv", ["seed_demo.py"])
     assert seed_demo.main() == 2 and "SEED_DEMO_EMAIL" in capsys.readouterr().err
+
+
+def test_cleanup_keeps_llm_usage_rows_for_quota_accounting(engine_with_bank):
+    """Hồi quy Tuần 7B: dọn tài khoản giả lập từng XÓA llm_usage → mất số liệu hạn mức/ngân sách. Nay chỉ bỏ liên kết user."""
+    from app.llm.usage import record_usage
+    from app.models import LlmUsage
+
+    with Session(engine_with_bank) as db:
+        seed_demo.seed(db, EMAIL, "mat-khau-demo-1", days=2)
+        user = db.scalar(select(User).where(User.email == EMAIL))
+        record_usage(db, purpose="chat", status="ok", model_id="m-seed-test", user_id=user.user_id, language_code="en")
+        seed_demo.cleanup(db, EMAIL)
+        row = db.scalar(select(LlmUsage).where(LlmUsage.model_id == "m-seed-test"))
+        assert row is not None and row.user_id is None
+        db.delete(row)
+        db.commit()

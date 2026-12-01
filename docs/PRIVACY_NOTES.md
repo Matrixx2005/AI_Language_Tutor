@@ -1,0 +1,54 @@
+# Ghi chú quyền riêng tư (Tuần 7B)
+
+> ## ⛔ CỔNG BẮT BUỘC TRƯỚC PILOT
+> Ứng dụng đang dùng **Gemini API gói miễn phí**.
+>
+> Theo điều khoản của Google cho dịch vụ không trả phí, nội dung gửi tới API **có thể được dùng để cải thiện sản phẩm và có thể được người xem xét**. Điều khoản có thể thay đổi: **chủ dự án phải đọc lại bản hiện hành** tại trang điều khoản Gemini API trước khi quyết định.
+>
+> Vì vậy:
+> 1. **Không dùng với trẻ em**.
+> 2. **Không chạy pilot với người thật** cho đến khi chuyển sang **gói trả phí** (hoặc nhà cung cấp có cam kết không dùng dữ liệu để huấn luyện), và cập nhật tài liệu này.
+> 3. Đọc lại điều khoản về **độ tuổi người dùng** của API.
+>
+> Claude **không** bật chế độ nào cho người dùng thật.
+
+## 1. Dữ liệu gửi tới Gemini (chỉ khi `LLM_PROVIDER=gemini`)
+
+| Tính năng | Nội dung gửi đi | Không gửi |
+|---|---|---|
+| Chat gia sư | Prompt hệ thống (quy tắc gia sư, trình độ), tối đa 3 đoạn bài học được truy xuất, câu hỏi hiện tại và tối đa `CHAT_HISTORY_TURNS` (10) lượt hỏi–đáp gần nhất của **cuộc trò chuyện đó** | Email, tên hiển thị, mật khẩu, mục tiêu học tập, cuộc trò chuyện khác |
+| Ngữ cảnh người học (`LEARNER_CONTEXT_IN_TUTOR`, mặc định bật) | Trình độ; tối đa 3 tên chủ đề chưa vững; tối đa 3 **tên** loại lỗi trong 7 ngày | Câu trả lời gốc của các bài khác |
+| Hỏi về bài làm (`attempt_id`) | Đề bài, câu trả lời của người học cho **bài đó**, đáp án, giải thích (mỗi trường ≤ 300 ký tự) | — |
+| Chấm bài dịch / sửa lỗi gần đúng | Đề, rubric/đáp án tham chiếu, câu trả lời của người học (≤ 400 ký tự) | Thông tin tài khoản |
+| Viết lại truy vấn (`RAG_QUERY_REWRITE`, mặc định **tắt**) | Câu hỏi | — |
+| Sinh bài tập (script ngoài app) | Nội dung bài học của corpus | Không có dữ liệu người học |
+
+Lưu ý: người học có thể **tự gõ** thông tin cá nhân vào câu hỏi. Prompt dặn mô hình không hỏi và không lặp lại thông tin cá nhân, nhưng hệ thống **chưa lọc** câu hỏi trước khi gửi (xem `docs/KNOWN_RISKS.md`, R3).
+
+## 2. Dữ liệu lưu trong PostgreSQL
+
+| Bảng | Dữ liệu | Ghi chú |
+|---|---|---|
+| `users` | Email, mật khẩu đã băm | `is_synthetic` cho tài khoản demo/thử tải |
+| `learner_profiles` | Tên hiển thị, trình độ, mục tiêu học tập, mục tiêu ngày | — |
+| `chat_sessions` / `chat_messages` | Toàn văn câu hỏi và câu trả lời | Chưa có thời hạn xóa tự động |
+| `exercise_attempts` / `error_events` | Câu trả lời bài tập, loại lỗi | — |
+| `topic_mastery` / `review_items` | Mức thành thạo, lịch ôn | — |
+| `feedback` (Tuần 7B) | 👍/👎, bình luận ≤ 300 ký tự (email và dãy số dài **bị che trước khi lưu**), chế độ RAG/dạng bài | Không lưu nội dung câu trả lời được đánh giá (chỉ tham chiếu id) |
+| `llm_usage` | Thời điểm, mục đích, model, số token, `user_id` | **Không** lưu nội dung |
+
+**Log:** chỉ lưu metadata như độ dài, số token, mã lỗi, `user_id` rút gọn. Có test bảo đảm log **không** chứa nội dung người học, bình luận phản hồi hay email (`backend/tests/test_security_week7.py`).
+
+## 3. Quyền truy cập
+
+Mọi dữ liệu học tập chỉ chủ tài khoản xem được. Truy cập dữ liệu của người khác trả 404, có test cho mọi route Tuần 5–7.
+
+Trang duyệt bài cần cờ `EXERCISE_ADMIN_ENABLED` **và** email nằm trong `EXERCISE_ADMIN_EMAILS`.
+
+## 4. Việc còn thiếu trước khi có người dùng thật (Tuần 8)
+
+- Thời hạn lưu và xóa dữ liệu; nút "xóa tài khoản và toàn bộ dữ liệu".
+- Lọc thông tin cá nhân trong câu hỏi trước khi gửi tới LLM.
+- Cookie HttpOnly thay cho `sessionStorage`.
+- HTTPS (HSTS) khi triển khai.
+- Chính sách quyền riêng tư bằng tiếng Việt cho người dùng.

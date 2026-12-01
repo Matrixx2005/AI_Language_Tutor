@@ -5,6 +5,7 @@
 import { ArrowRight, CheckCircle2, Clock, MessageCircleQuestion, RotateCcw, Star, XCircle } from 'lucide-react'
 import { boxChangeText, RESULT_TITLES, resultTone, starsText, visibleSolution } from '../lib/exercises'
 import type { Attempt } from '../types'
+import { FeedbackButtons } from './FeedbackButtons'
 
 export interface PendingInfo {
   /** Đang chờ lần chấm lại tự động sau N giây (null = đã dừng tự động). */
@@ -75,6 +76,7 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
       )}
 
       {box && <p className="chip status-info">{box}</p>}
+      {tone !== 'pending' && <FeedbackButtons targetType="exercise_attempt" targetId={attempt.attempt_id} />}
 
       <div className="flex flex-wrap gap-3">
         {onNext && <button type="button" className="feature-button" onClick={onNext} aria-keyshortcuts="N"><ArrowRight size={16} aria-hidden="true" />{nextLabel} <kbd aria-hidden="true" className="text-[var(--base-text)]">N</kbd></button>}

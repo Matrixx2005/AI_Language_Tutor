@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" font-family="Arial, sans-serif" font-size="12">
+<title>Hình 2. Câu trả lời gia sư trên test split (Gemini, 31 truy vấn × 3 chế độ)</title><rect width="100%" height="100%" fill="#ffffff"/>
+<text x="360.0" y="24" text-anchor="middle" font-size="15" font-weight="bold">Hình 2. Câu trả lời gia sư trên test split (Gemini, 31 truy vấn × 3 chế độ)</text>
+<line x1="60" x2="700" y1="310.0" y2="310.0" stroke="#e5e5e5"/><text x="54" y="314.0" text-anchor="end" fill="#444">0.00</text>
+<line x1="60" x2="700" y1="258.0" y2="258.0" stroke="#e5e5e5"/><text x="54" y="262.0" text-anchor="end" fill="#444">0.20</text>
+<line x1="60" x2="700" y1="206.0" y2="206.0" stroke="#e5e5e5"/><text x="54" y="210.0" text-anchor="end" fill="#444">0.40</text>
+<line x1="60" x2="700" y1="154.0" y2="154.0" stroke="#e5e5e5"/><text x="54" y="158.0" text-anchor="end" fill="#444">0.60</text>
+<line x1="60" x2="700" y1="102.0" y2="102.0" stroke="#e5e5e5"/><text x="54" y="106.0" text-anchor="end" fill="#444">0.80</text>
+<line x1="60" x2="700" y1="50.0" y2="50.0" stroke="#e5e5e5"/><text x="54" y="54.0" text-anchor="end" fill="#444">1.00</text>
+<text x="166.7" y="328" text-anchor="middle" fill="#222">LLM-only</text>
+<rect x="92.0" y="310.0" width="46.8" height="0.0" fill="#2f6b4f"/>
+<line x1="115.4" x2="115.4" y1="310.0" y2="310.0" stroke="#111" stroke-width="1.5"/><line x1="110.4" x2="120.4" y1="310.0" y2="310.0" stroke="#111"/><line x1="110.4" x2="120.4" y1="310.0" y2="310.0" stroke="#111"/><text x="115.4" y="305.0" text-anchor="middle" font-size="11">0.00</text>
+<rect x="141.8" y="310.0" width="46.8" height="0.0" fill="#1d5fa8"/>
+<line x1="165.2" x2="165.2" y1="310.0" y2="310.0" stroke="#111" stroke-width="1.5"/><line x1="160.2" x2="170.2" y1="310.0" y2="310.0" stroke="#111"/><line x1="160.2" x2="170.2" y1="310.0" y2="310.0" stroke="#111"/><text x="165.2" y="305.0" text-anchor="middle" font-size="11">0.00</text>
+<rect x="191.6" y="310.0" width="46.8" height="0.0" fill="#b4530a"/>
+<line x1="214.9" x2="214.9" y1="310.0" y2="310.0" stroke="#111" stroke-width="1.5"/><line x1="209.9" x2="219.9" y1="310.0" y2="310.0" stroke="#111"/><line x1="209.9" x2="219.9" y1="310.0" y2="310.0" stroke="#111"/><text x="214.9" y="305.0" text-anchor="middle" font-size="11">0.00</text>
+<text x="380.0" y="328" text-anchor="middle" fill="#222">Dense</text>
+<rect x="305.3" y="68.6" width="46.8" height="241.4" fill="#2f6b4f"/>
+<line x1="328.7" x2="328.7" y1="50.0" y2="96.4" stroke="#111" stroke-width="1.5"/><line x1="323.7" x2="333.7" y1="50.0" y2="50.0" stroke="#111"/><line x1="323.7" x2="333.7" y1="96.4" y2="96.4" stroke="#111"/><text x="328.7" y="45.0" text-anchor="middle" font-size="11">0.93</text>
+<rect x="355.1" y="91.9" width="46.8" height="218.1" fill="#1d5fa8"/>
+<line x1="378.5" x2="378.5" y1="66.8" y2="125.5" stroke="#111" stroke-width="1.5"/><line x1="373.5" x2="383.5" y1="66.8" y2="66.8" stroke="#111"/><line x1="373.5" x2="383.5" y1="125.5" y2="125.5" stroke="#111"/><text x="378.5" y="61.8" text-anchor="middle" font-size="11">0.84</text>
+<rect x="404.9" y="310.0" width="46.8" height="0.0" fill="#b4530a"/>
+<line x1="428.3" x2="428.3" y1="310.0" y2="310.0" stroke="#111" stroke-width="1.5"/><line x1="423.3" x2="433.3" y1="310.0" y2="310.0" stroke="#111"/><line x1="423.3" x2="433.3" y1="310.0" y2="310.0" stroke="#111"/><text x="428.3" y="305.0" text-anchor="middle" font-size="11">0.00</text>
+<text x="593.3" y="328" text-anchor="middle" fill="#222">Hybrid</text>
+<rect x="518.7" y="96.4" width="46.8" height="213.6" fill="#2f6b4f"/>
+<line x1="542.1" x2="542.1" y1="59.3" y2="133.6" stroke="#111" stroke-width="1.5"/><line x1="537.1" x2="547.1" y1="59.3" y2="59.3" stroke="#111"/><line x1="537.1" x2="547.1" y1="133.6" y2="133.6" stroke="#111"/><text x="542.1" y="54.3" text-anchor="middle" font-size="11">0.82</text>
+<rect x="568.4" y="117.1" width="46.8" height="192.9" fill="#1d5fa8"/>
+<line x1="591.8" x2="591.8" y1="83.5" y2="159.0" stroke="#111" stroke-width="1.5"/><line x1="586.8" x2="596.8" y1="83.5" y2="83.5" stroke="#111"/><line x1="586.8" x2="596.8" y1="159.0" y2="159.0" stroke="#111"/><text x="591.8" y="78.5" text-anchor="middle" font-size="11">0.74</text>
+<rect x="618.2" y="300.7" width="46.8" height="9.3" fill="#b4530a"/>
+<line x1="641.6" x2="641.6" y1="282.2" y2="310.0" stroke="#111" stroke-width="1.5"/><line x1="636.6" x2="646.6" y1="282.2" y2="282.2" stroke="#111"/><line x1="636.6" x2="646.6" y1="310.0" y2="310.0" stroke="#111"/><text x="641.6" y="277.2" text-anchor="middle" font-size="11">0.04</text>
+<rect x="60" y="352" width="12" height="12" fill="#2f6b4f"/><text x="78" y="362">Trích dẫn đúng bài vàng</text>
+<rect x="230" y="352" width="12" height="12" fill="#1d5fa8"/><text x="248" y="362">Có trích dẫn hợp lệ</text>
+<rect x="400" y="352" width="12" height="12" fill="#b4530a"/><text x="418" y="362">Từ chối nhầm (có đáp án)</text>
+<line x1="60" x2="700" y1="310.0" y2="310.0" stroke="#333"/></svg>

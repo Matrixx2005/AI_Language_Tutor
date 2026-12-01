@@ -1,0 +1,183 @@
+{
+  "run_at": "2026-12-01T01:05:22+00:00",
+  "llm": "fake",
+  "qdrant_down": false,
+  "machine_note": "Máy cá nhân Windows, CPU; backend 1 worker + PostgreSQL + Qdrant (Docker) + BGE-M3 trên cùng máy. KHÔNG đại diện máy chủ.",
+  "backend_rss_mb_idle_after_warmup": 4.1,
+  "levels": [
+    {
+      "users": 5,
+      "seconds": 30.0,
+      "requests": 2728,
+      "rps": 90.9,
+      "by_endpoint": {
+        "GET /dashboard": {
+          "n": 682,
+          "ok": 682,
+          "429": 0,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 53.0,
+          "p95_ms": 68.6,
+          "p99_ms": 80.9,
+          "first_429_at_s": null,
+          "rag_fallback": 0
+        },
+        "GET /exercises/next": {
+          "n": 682,
+          "ok": 682,
+          "429": 0,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 58.6,
+          "p95_ms": 73.6,
+          "p99_ms": 87.4,
+          "first_429_at_s": null,
+          "rag_fallback": 0
+        },
+        "POST /attempts": {
+          "n": 682,
+          "ok": 50,
+          "429": 632,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 70.0,
+          "p95_ms": 103.7,
+          "p99_ms": 107.6,
+          "first_429_at_s": 5.5,
+          "rag_fallback": 0
+        },
+        "POST chat (hybrid, fake)": {
+          "n": 682,
+          "ok": 30,
+          "429": 652,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 466.2,
+          "p95_ms": 736.6,
+          "p99_ms": 787.6,
+          "first_429_at_s": 4.6,
+          "rag_fallback": 0
+        }
+      },
+      "backend_rss_mb_after": 4.1,
+      "qdrant_mem": "265.2MiB / 15.43GiB"
+    },
+    {
+      "users": 10,
+      "seconds": 30.0,
+      "requests": 1428,
+      "rps": 47.6,
+      "by_endpoint": {
+        "GET /dashboard": {
+          "n": 357,
+          "ok": 357,
+          "429": 0,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 144.5,
+          "p95_ms": 196.9,
+          "p99_ms": 220.0,
+          "first_429_at_s": null,
+          "rag_fallback": 0
+        },
+        "GET /exercises/next": {
+          "n": 357,
+          "ok": 357,
+          "429": 0,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 153.1,
+          "p95_ms": 213.5,
+          "p99_ms": 233.6,
+          "first_429_at_s": null,
+          "rag_fallback": 0
+        },
+        "POST /attempts": {
+          "n": 357,
+          "ok": 100,
+          "429": 257,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 214.7,
+          "p95_ms": 281.2,
+          "p99_ms": 301.6,
+          "first_429_at_s": 14.7,
+          "rag_fallback": 0
+        },
+        "POST chat (hybrid, fake)": {
+          "n": 357,
+          "ok": 60,
+          "429": 297,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 1453.6,
+          "p95_ms": 1609.1,
+          "p99_ms": 1633.8,
+          "first_429_at_s": 12.7,
+          "rag_fallback": 0
+        }
+      },
+      "backend_rss_mb_after": 4.0,
+      "qdrant_mem": "266MiB / 15.43GiB"
+    },
+    {
+      "users": 20,
+      "seconds": 30.0,
+      "requests": 656,
+      "rps": 21.9,
+      "by_endpoint": {
+        "GET /dashboard": {
+          "n": 164,
+          "ok": 164,
+          "429": 0,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 275.5,
+          "p95_ms": 371.7,
+          "p99_ms": 429.2,
+          "first_429_at_s": null,
+          "rag_fallback": 0
+        },
+        "GET /exercises/next": {
+          "n": 164,
+          "ok": 164,
+          "429": 0,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 286.4,
+          "p95_ms": 418.8,
+          "p99_ms": 473.9,
+          "first_429_at_s": null,
+          "rag_fallback": 0
+        },
+        "POST /attempts": {
+          "n": 164,
+          "ok": 163,
+          "429": 1,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 398.5,
+          "p95_ms": 526.0,
+          "p99_ms": 592.8,
+          "first_429_at_s": 30.1,
+          "rag_fallback": 0
+        },
+        "POST chat (hybrid, fake)": {
+          "n": 164,
+          "ok": 120,
+          "429": 44,
+          "errors_5xx_or_network": 0,
+          "error_rate_non_429": 0.0,
+          "p50_ms": 3522.8,
+          "p95_ms": 3926.8,
+          "p99_ms": 4059.3,
+          "first_429_at_s": 26.6,
+          "rag_fallback": 0
+        }
+      },
+      "backend_rss_mb_after": 4.0,
+      "qdrant_mem": "277.4MiB / 15.43GiB"
+    }
+  ]
+}

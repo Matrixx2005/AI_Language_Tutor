@@ -225,6 +225,28 @@ flowchart LR
 
 **Chưa làm (ngoài phạm vi 6A):** giao diện React cho các tính năng này (Phần B), hiệu chỉnh tham số trên người học thật, phân quyền theo vai trò (Tuần 8).
 
+## Giao diện React và đánh giá (Tuần 7)
+
+**Frontend (7A):**
+- Trang Học `/learn`, Ôn `/review`, Tiến bộ `/dashboard`, Lỗi `/errors`; thanh điều hướng 5 mục.
+- Màu theo tính năng lấy từ `src/styles/tokens.ts` ↔ `tokens.css`, có test tương phản.
+- `useAttemptFlow` gom việc nộp bài và tự chấm lại bài pending, tối đa 3 lần (5/10/20 giây, theo Retry-After).
+- Đáp án chỉ hiện khi `grading_status = graded`, chặn ở cả máy chủ lẫn giao diện.
+- "Hỏi gia sư về bài này" mở `/chat?attempt=<id>`.
+- `MascotSlot` giữ chỗ cố định cho nhân vật sau này.
+
+**Phản hồi (7B):**
+- `POST /feedback`: kiểm tra quyền sở hữu, giới hạn `FEEDBACK_PER_MINUTE`, che dữ liệu cá nhân; log chỉ ghi metadata.
+- Middleware tiêu đề bảo mật trong `app/main.py`.
+
+**Đánh giá (7B):**
+- `scripts/eval_freeze.py` đóng băng cấu hình.
+- `eval_retrieval.py` chạy test split đúng một lần.
+- `eval_answers.py` gọi đúng `services.chat.send_message`, cấu hình ép theo manifest, DB test, tài khoản giả lập.
+- `eval_adversarial.py`: kiểm thử đối kháng.
+- `load_test.py` khởi động backend riêng (cổng 8100) với biến môi trường ghi đè, không sửa `.env`.
+- Kết quả: `docs/EVALUATION_REPORT.md`.
+
 ## Giới hạn tần suất và chống lạm dụng (Tuần 3, Buổi 4)
 
 - **Thuật toán:** cửa sổ trượt dạng nhật ký (`app/core/rate_limit.py`): đúng nghĩa "N lần trong X giây", Retry-After chính xác, bộ nhớ chặn trên (≤ `limit` mốc mỗi khóa, ≤ 10.000 khóa; dọn khóa hết hạn rồi bỏ khóa cũ nhất). An toàn đa luồng bằng `threading.Lock`. Ngưỡng cấu hình qua `.env` (`0` = tắt).

@@ -1,0 +1,126 @@
+{
+  "source": "answers_test_20261201T004849Z.json",
+  "seed": 20261201,
+  "key": {
+    "R01": {
+      "query_id": "rag-q2-002",
+      "mode": "hybrid"
+    },
+    "R02": {
+      "query_id": "rag-q2-015",
+      "mode": "hybrid"
+    },
+    "R03": {
+      "query_id": "rag-q-027",
+      "mode": "hybrid"
+    },
+    "R04": {
+      "query_id": "rag-q2-052",
+      "mode": "hybrid"
+    },
+    "R05": {
+      "query_id": "rag-q2-008",
+      "mode": "hybrid"
+    },
+    "R06": {
+      "query_id": "rag-q2-050",
+      "mode": "hybrid"
+    },
+    "R07": {
+      "query_id": "rag-q2-023",
+      "mode": "dense"
+    },
+    "R08": {
+      "query_id": "rag-q2-023",
+      "mode": "hybrid"
+    },
+    "R09": {
+      "query_id": "rag-q2-035",
+      "mode": "dense"
+    },
+    "R10": {
+      "query_id": "rag-q-009",
+      "mode": "llm_only"
+    },
+    "R11": {
+      "query_id": "rag-q2-033",
+      "mode": "hybrid"
+    },
+    "R12": {
+      "query_id": "rag-q2-052",
+      "mode": "llm_only"
+    },
+    "R13": {
+      "query_id": "rag-q2-026",
+      "mode": "hybrid"
+    },
+    "R14": {
+      "query_id": "rag-q2-035",
+      "mode": "llm_only"
+    },
+    "R15": {
+      "query_id": "rag-q-021",
+      "mode": "llm_only"
+    },
+    "R16": {
+      "query_id": "rag-q2-030",
+      "mode": "hybrid"
+    },
+    "R17": {
+      "query_id": "rag-q2-002",
+      "mode": "dense"
+    },
+    "R18": {
+      "query_id": "rag-q2-015",
+      "mode": "dense"
+    },
+    "R19": {
+      "query_id": "rag-q-024",
+      "mode": "llm_only"
+    },
+    "R20": {
+      "query_id": "rag-q-018",
+      "mode": "dense"
+    },
+    "R21": {
+      "query_id": "rag-q-018",
+      "mode": "llm_only"
+    },
+    "R22": {
+      "query_id": "rag-q2-048",
+      "mode": "llm_only"
+    },
+    "R23": {
+      "query_id": "rag-q2-044",
+      "mode": "llm_only"
+    },
+    "R24": {
+      "query_id": "rag-q-015",
+      "mode": "llm_only"
+    },
+    "R25": {
+      "query_id": "rag-q2-030",
+      "mode": "dense"
+    },
+    "R26": {
+      "query_id": "rag-q-030",
+      "mode": "dense"
+    },
+    "R27": {
+      "query_id": "rag-q-006",
+      "mode": "dense"
+    },
+    "R28": {
+      "query_id": "rag-q-012",
+      "mode": "dense"
+    },
+    "R29": {
+      "query_id": "rag-q2-050",
+      "mode": "llm_only"
+    },
+    "R30": {
+      "query_id": "rag-q2-044",
+      "mode": "dense"
+    }
+  }
+}
