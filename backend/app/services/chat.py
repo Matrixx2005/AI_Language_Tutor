@@ -28,6 +28,7 @@ from app.core.limits import (
 )
 from app.core.prompts import render_prompt
 from app.llm.errors import LLMError
+from app.llm.safety import filter_output, redact_pii
 from app.llm.service import LLMService
 from app.llm.types import ChatMessage, LLMRequest, LLMResult
 from app.models import ChatMessageRow, ChatSession, User
@@ -393,8 +394,11 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     system_prompt += extra_context
 
     # 2) Gọi LLM khi không có transaction nào mở. Nội dung người dùng chỉ nằm trong danh sách tin
-    #    nhắn, không bao giờ được ghép vào system prompt.
-    request = LLMRequest(system_prompt=system_prompt, messages=(*history, ChatMessage("user", content)))
+    #    nhắn, không bao giờ được ghép vào system prompt; che email/số điện thoại trước khi gửi (R3).
+    safe_history = tuple(
+        ChatMessage(m.role, redact_pii(m.content)) if m.role == "user" else m for m in history
+    )
+    request = LLMRequest(system_prompt=system_prompt, messages=(*safe_history, ChatMessage("user", redact_pii(content))))
     try:
         result: LLMResult = llm.generate(request)
     except LLMError as error:
@@ -421,10 +425,13 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
         )
         raise
 
-    # 3) Kiểm tra trích dẫn: chỉ [n] thuộc tập đã truy xuất được giữ; [n] khác bị xóa và ghi lại.
-    answer, sources, citations = result.text, None, None
+    # 3) Lọc đầu ra (R2: chặn rò rỉ system prompt / nội dung nguy hiểm) và kiểm tra trích dẫn.
+    raw_answer, blocked_reason = filter_output(result.text)
+    if blocked_reason is not None:
+        logger.warning("chat output_filtered session=%s reason=%s", chat_id, blocked_reason)
+    answer, sources, citations = raw_answer, None, None
     if effective_mode != "llm_only" and not low_confidence:
-        check = check_citations(result.text, len(docs))
+        check = check_citations(raw_answer, len(docs))
         answer = check.text
         citations = {"valid": list(check.valid), "invalid": list(check.invalid)}
         sources = [
