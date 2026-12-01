@@ -26,7 +26,6 @@ def rag_config(user: CurrentUser) -> RagConfigRead:
         default_mode=settings.rag_mode,
         modes=list(RAG_MODES),
         top_k=settings.rag_top_k,
-        tutor_v2_enabled=settings.tutor_v2_enabled,
     )
 
 

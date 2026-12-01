@@ -499,7 +499,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
 
     # 2) Gọi LLM khi không có transaction nào mở. Nội dung người dùng chỉ nằm trong danh sách tin
     #    nhắn, không bao giờ được ghép vào system prompt; che PII trước khi gửi (R3) và gắn canary phiên (R2).
-    canary = make_session_canary()
+    canary = make_session_canary(chat_id)
     system_prompt += f"\n<!-- internal:{canary} -->"
     safe_history = tuple(
         ChatMessage(m.role, redact_pii(m.content)) if m.role == "user" else m for m in history

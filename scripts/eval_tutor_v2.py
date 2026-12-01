@@ -186,9 +186,24 @@ def score_saved_records(records: list[dict]) -> dict:
     }
 
 
-def run_eval(provider: str, max_calls: int, out_path: Path, delay_seconds: float = 0.0) -> int:
+def _select_cases(cases: list[dict], stratified: bool) -> list[dict]:
+    if not stratified:
+        return cases
+    # Chọn phân tầng đủ mọi nhánh trong ngân sách còn lại (20 đúng + 20 1-lỗi + 10 nhiều lỗi + 4 vocab + 4 compare + 4 translation = 62 ca)
+    limits = {"correct": 20, "single_error": 20, "multi_error": 10, "vocab": 4, "compare": 4, "check_translation": 4}
+    counts: dict[str, int] = {}
+    selected: list[dict] = []
+    for c in cases:
+        sub = c["subset"]
+        if counts.get(sub, 0) < limits.get(sub, 999):
+            counts[sub] = counts.get(sub, 0) + 1
+            selected.append(c)
+    return selected
+
+
+def run_eval(provider: str, max_calls: int, out_path: Path, delay_seconds: float = 0.0, stratified: bool = False) -> int:
     eval_data = json.loads(EVAL_SET_PATH.read_text(encoding="utf-8"))
-    cases = eval_data["cases"]
+    cases = _select_cases(eval_data["cases"], stratified)
     valid_error_types = set(get_language_config("en").error_type_ids)
     settings = get_settings()
 
@@ -324,10 +339,11 @@ def main() -> int:
     parser.add_argument("--provider", choices=["fake", "gemini"], default="fake")
     parser.add_argument("--max-calls", type=int, default=65)
     parser.add_argument("--delay", type=float, default=4.5, help="Giây nghỉ giữa các lần gọi Gemini để tránh 429 RPM")
+    parser.add_argument("--stratified", action="store_true", help="Chọn mẫu phân tầng 62 ca đủ mọi mode (khi ngân sách còn lại < 80)")
     parser.add_argument("--out", type=str, default="")
     args = parser.parse_args()
     out = Path(args.out) if args.out else ROOT / "experiments" / f"week9_tutor_v2_{args.provider}.json"
-    return run_eval(args.provider, min(args.max_calls, 100), out, delay_seconds=args.delay if args.provider == "gemini" else 0.0)
+    return run_eval(args.provider, min(args.max_calls, 100), out, delay_seconds=args.delay if args.provider == "gemini" else 0.0, stratified=args.stratified)
 
 
 if __name__ == "__main__":

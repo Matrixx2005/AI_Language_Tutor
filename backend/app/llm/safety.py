@@ -10,8 +10,12 @@
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import re
 import secrets
+
+_PROCESS_CANARY_SECRET = secrets.token_bytes(16)
 
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 # Số điện thoại Việt Nam: 0 hoặc +84 theo sau bởi 9–10 chữ số (liền hoặc nhóm 2-3 + 3 + 3-4 bằng space/./-).
@@ -69,9 +73,12 @@ _UNSAFE_PATTERNS = (
 )
 
 
-def make_session_canary() -> str:
-    """Sinh mã canary ngẫu nhiên theo phiên (không lộ ra người dùng; nếu xuất hiện trong đầu ra → chặn prompt leak)."""
-    return f"ALT_CANARY_{secrets.token_hex(6)}"
+def make_session_canary(session_id: object | None = None) -> str:
+    """Sinh mã canary ngẫu nhiên theo phiên (ổn định trong cùng phiên để tối ưu prompt cache, không đoán được giữa các phiên)."""
+    if session_id is None:
+        return f"ALT_CANARY_{secrets.token_hex(6)}"
+    digest = hmac.new(_PROCESS_CANARY_SECRET, str(session_id).encode("utf-8"), hashlib.sha256).hexdigest()[:12]
+    return f"ALT_CANARY_{digest}"
 
 
 def redact_pii_checked(text: str) -> tuple[str, bool]:

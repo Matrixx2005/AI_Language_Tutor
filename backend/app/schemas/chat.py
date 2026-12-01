@@ -112,7 +112,3 @@ class RagConfigRead(BaseModel):
     default_mode: str
     modes: list[str]
     top_k: int
-    tutor_modes: list[str] = Field(
-        default_factory=lambda: ["explain", "analyze_text", "vocab", "compare", "check_translation", "explain_attempt"]
-    )
-    tutor_v2_enabled: bool = True

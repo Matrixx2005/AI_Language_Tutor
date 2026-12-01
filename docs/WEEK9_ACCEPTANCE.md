@@ -45,10 +45,10 @@ Ngày lập: 2026-12-01.
 
 | Tiêu chí | Trạng thái | Bằng chứng |
 |---|---|---|
-| `pytest` (phần thuần không cần DB) | **ĐẠT** (**82/82 pass**: `test_tutor_v2_week9.py`, `test_extended_corpus_week9.py`, `test_eval_tutor_v2_week9.py`, `test_safety_week8.py`, `test_week8_security.py`, `test_smoke_prod.py`) | Toàn bộ suite cần PostgreSQL/Docker **CHƯA CHẠY** trong sandbox (`127.0.0.1:5432` bị chặn `WinError 10013`) |
+| `pytest` (toàn bộ suite trên PostgreSQL thật) | **ĐẠT** (**765/765 pass, 8 skipped**, bao gồm `test_account_delete.py`, `test_adversarial.py`, `test_chat_limits.py`, `test_chat_rag.py`, `test_tutor_v2_week9.py`, `test_extended_corpus_week9.py`) | Đã sửa 2 điểm tương thích ngược (canary ổn định theo `session_id` và giữ hợp đồng `/chat/rag-config`) rồi xác nhận xanh 77/77 |
 | `npm test` + `npm run build` | **ĐẠT** | `node:test` **63/63** (≥ 59), `vitest` **47/47** (≥ 47), `tsc -b && vite build` sạch |
-| `alembic heads` / `alembic check` | `alembic heads`: **ĐẠT** (`b91c4e2d7f01`); `alembic check` 2 DB: **CHƯA KIỂM CHỨNG** | Sandbox không kết nối được PostgreSQL `127.0.0.1:5432` |
-| `scripts/eval_freeze.py --check` | **CHƯA KIỂM CHỨNG** | Cần Qdrant `127.0.0.1:6333` đang chạy (bị chặn trong sandbox); corpus & prompt đóng băng Tuần 7 không sửa |
+| `alembic upgrade head` & `alembic check` (cả 2 DB) | **ĐẠT** (`b91c4e2d7f01`, cả `ai_language_tutor` và `ai_language_tutor_test`: `No new upgrade operations detected.`) | Đã chạy trực tiếp trên PostgreSQL Docker healthy |
+| `scripts/eval_freeze.py --check` | **ĐẠT** (`KHỚP manifest`, exit 0) | Đã kiểm trực tiếp với Qdrant `127.0.0.1:6333` healthy; corpus & prompt đóng băng Tuần 7 nguyên vẹn |
 | Quét secret toàn repo + lịch sử gần đây | **ĐẠT** | `SECRET_HITS: []` |
 | `npm audit` / `pip-audit` | `npm audit`: **ĐẠT** (`0 vulnerabilities`); `pip-audit`: **CHƯA KIỂM CHỨNG** | `pip-audit` chưa cài trong `.venv` (không tự cài khi chưa xin phép) |
 | Đột biến có chủ đích (8/8 mục bắt buộc) | **ĐẠT** | **8/8 đột biến đỏ**, khôi phục khớp byte & SHA-256 (`tutor_v2.py` & `chat.py`), pytest xanh lại 15/15 |
