@@ -1,16 +1,16 @@
-# Hạ tầng triển khai bản demo miễn phí (Tuần 8 B1'): PostgreSQL 18 + Qdrant 1.20.2 chỉ mở trên 127.0.0.1.
-# Backend chạy 1 worker trên máy chủ cục bộ (hoặc VPS ≥ 4 GB RAM); tuyệt đối KHÔNG mở trực tiếp cổng 5432/6333 ra Internet.
-# Chạy: docker compose -f docker-compose.prod.yml --env-file .env.production up -d --wait
+# Hạ tầng triển khai bản demo miễn phí (Tuần 8 B1'): PostgreSQL 18 + Qdrant 1.20.2 + Backend FastAPI (1 worker).
+# Mạng nội bộ `internal_net`; KHÔNG mở cổng DB/Qdrant ra ngoài; chỉ publish 127.0.0.1:8000 cho tunnel cục bộ.
+# Chạy: docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build --wait
 services:
   postgres:
     image: postgres:18-alpine
     restart: unless-stopped
+    networks:
+      - internal_net
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?Đặt POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Đặt POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB:?Đặt POSTGRES_DB}
-    ports:
-      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata_prod:/var/lib/postgresql
     healthcheck:
@@ -26,10 +26,10 @@ services:
   qdrant:
     image: qdrant/qdrant:v1.20.2
     restart: unless-stopped
+    networks:
+      - internal_net
     environment:
       QDRANT__TELEMETRY_DISABLED: "true"
-    ports:
-      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
     volumes:
       - qdrantdata_prod:/qdrant/storage
     healthcheck:
@@ -41,6 +41,47 @@ services:
       resources:
         limits:
           memory: 512M
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    networks:
+      - internal_net
+    env_file:
+      - .env.production
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      QDRANT_URL: http://qdrant:6333
+      EMBEDDING_CACHE_DIR: /app/models/hf
+      LOG_FORMAT: json
+    ports:
+      # Chỉ mở trên localhost cho ngrok/cloudflared tunnel, không lộ ra LAN.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Gắn model BGE-M3 đã tải sẵn vào volume chỉ đọc (không tải lại ~2,3 GB mỗi lần build).
+      - ./models/hf:/app/models/hf:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3); assert r.status==200\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+
+networks:
+  internal_net:
+    driver: bridge
 
 volumes:
   pgdata_prod:
