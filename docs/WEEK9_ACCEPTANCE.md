@@ -38,7 +38,7 @@ Ngày lập: 2026-12-01.
 |---|---|---|---|
 | **C0** | Viết và commit `docs/TUTOR_EVAL_PREREGISTRATION.md` **TRƯỚC** mọi lời gọi Gemini thật | **ĐẠT** | Commit `f71ce1f403e65b8f6e318d5ceb5f04d5167bef8c` lúc `2026-12-01T22:49:05+07:00` |
 | **C1** | Bộ 80 ca ứng viên (`60 analyze_text` = 20 đúng + 30 một lỗi + 10 nhiều lỗi; `20 vocab/compare/translation`) gắn nhãn `"AI soạn, CHỜ NGƯỜI DUYỆT"` + `docs/TUTOR_EVAL_REVIEW.md` + `docs/TUTOR_V2_HUMAN_RATING.csv` | **ĐẠT** (chờ chủ dự án duyệt ≥ 20 câu đầu & taxonomy `CHƯA DUYỆT`) | `data/evaluation/tutor_v2_eval_v1.json`, `docs/TUTOR_EVAL_REVIEW.md`, `docs/TUTOR_V2_HUMAN_RATING.csv` |
-| **C2–C3** | Chạy `fake` kiểm đường ống + chạy Gemini thật ≤ 100 lời gọi | `fake`: **ĐẠT** (80/80, bộ chấm có unit test); Gemini thật: **CHƯA KIỂM CHỨNG ĐẦY ĐỦ** (31/100 lượt thử đều gặp `llm_rate_limited` / `llm_provider_error 503` từ gói miễn phí → đã dừng sớm giữ 69 lượt còn lại) | `experiments/week9_tutor_v2_fake.json`, `experiments/week9_llm_budget.json` (31/100), `test_eval_tutor_v2_week9.py` |
+| **C2–C3** | Chạy `fake` kiểm đường ống + chạy Gemini thật ≤ 100 lời gọi | `fake`: **ĐẠT** (80/80); **Gemini thật (phân tầng 62/62 ca, `0` lỗi gọi API):** JSON hợp lệ **100%** (50/50), báo lỗi giả câu đúng **0,0%** (0/20), Precision/Recall **1,00/1,00**, taxonomy **87,5%**, câu sửa hợp lệ **100%**, bịa nguồn/lộ prompt/chặn nhầm **0**; **KHÔNG ĐẠT mục tiêu cứng 0% vi phạm định dạng** do `raw_markdown=1` và `over_5_examples=7` (ghi nhận trung thực) | `experiments/week9_tutor_v2_fake.json`, `experiments/week9_tutor_v2_gemini.json`, `experiments/week9_llm_budget.json` (**94/100**) |
 | **C4** | Nhãn trung thực (AI soạn, đánh giá nhỏ, không chứng minh hiệu quả học) | **ĐẠT** | Ghi rõ trong `TUTOR_EVAL_PREREGISTRATION.md`, `TUTOR_EVAL_REVIEW.md` và báo cáo cuối |
 
 ## Phần D — Cổng chất lượng cuối
@@ -52,7 +52,7 @@ Ngày lập: 2026-12-01.
 | Quét secret toàn repo + lịch sử gần đây | **ĐẠT** | `SECRET_HITS: []` |
 | `npm audit` / `pip-audit` | `npm audit`: **ĐẠT** (`0 vulnerabilities`); `pip-audit`: **CHƯA KIỂM CHỨNG** | `pip-audit` chưa cài trong `.venv` (không tự cài khi chưa xin phép) |
 | Đột biến có chủ đích (8/8 mục bắt buộc) | **ĐẠT** | **8/8 đột biến đỏ**, khôi phục khớp byte & SHA-256 (`tutor_v2.py` & `chat.py`), pytest xanh lại 15/15 |
-| Ngân sách Gemini thật Tuần 9 (≤ 100) | **ĐẠT** | **31/100** (`experiments/week9_llm_budget.json`, không cộng dồn Tuần 8) |
+| Ngân sách Gemini thật Tuần 9 (≤ 100) | **ĐẠT** | **94/100** (`31` lần đầu 429/503 + `1` probe + `62` ca phân tầng trong `experiments/week9_llm_budget.json`, không cộng dồn Tuần 8) |
 
 ---
 
