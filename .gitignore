@@ -1,7 +1,9 @@
 # Môi trường và bí mật
 .venv/
 .env
+.env.production
 *.env.local
+backups/
 
 # Python
 __pycache__/
