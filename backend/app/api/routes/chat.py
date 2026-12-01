@@ -22,7 +22,12 @@ MESSAGE_EXAMPLES = {
 def rag_config(user: CurrentUser) -> RagConfigRead:
     """Chế độ trả lời mặc định của máy chủ và các chế độ được chọn (để giao diện hiển thị)."""
     settings = get_settings()
-    return RagConfigRead(default_mode=settings.rag_mode, modes=list(RAG_MODES), top_k=settings.rag_top_k)
+    return RagConfigRead(
+        default_mode=settings.rag_mode,
+        modes=list(RAG_MODES),
+        top_k=settings.rag_top_k,
+        tutor_v2_enabled=settings.tutor_v2_enabled,
+    )
 
 
 @router.post("/sessions", status_code=status.HTTP_201_CREATED, response_model=ChatSessionRead)
@@ -57,7 +62,7 @@ def send_message(
     ổn định (`llm_timeout`, `llm_rate_limited`, ...) và lịch sử có một dòng trả lời `status='error'`."""
     user_row, assistant_row = chat_service.send_message(
         db, llm, user, session_id, data.content, limits, rag_mode=data.rag_mode, retriever_for=retriever_for,
-        attempt_id=data.attempt_id,
+        attempt_id=data.attempt_id, tutor_mode=data.tutor_mode,
     )
     assistant = ChatMessageRead.model_validate(assistant_row)
     return ChatTurnRead(
@@ -66,4 +71,8 @@ def send_message(
         has_citations=any(s.cited for s in assistant.sources or []),
         pii_redacted=bool(getattr(assistant_row, "_pii_redacted", False)),
         output_filtered=bool(getattr(assistant_row, "_output_filtered", False)),
+        tutor_mode=str(getattr(assistant_row, "_tutor_mode", "explain")),
+        analysis=getattr(assistant_row, "_analysis", None),
+        analysis_unstructured=bool(getattr(assistant_row, "_analysis_unstructured", False)),
+        vocab_examples=getattr(assistant_row, "_vocab_examples", None),
     )

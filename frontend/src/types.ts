@@ -77,6 +77,45 @@ export interface ChatMessage {
 }
 
 export type RagMode = 'llm_only' | 'dense' | 'hybrid'
+export type TutorMode = 'explain' | 'analyze_text' | 'vocab' | 'compare' | 'check_translation' | 'explain_attempt'
+
+export interface SentenceErrorItem {
+  wrong_span: string
+  error_type: string
+  correction: string
+  explanation_vi: string
+}
+
+export interface SentenceAnalysis {
+  sentence: string
+  is_correct: boolean
+  errors: SentenceErrorItem[]
+  corrected_sentence: string | null
+  note_vi: string
+}
+
+export interface CefrEstimate {
+  level: 'A1' | 'A2' | 'B1' | 'B2' | 'unknown'
+  confidence: 'low' | 'medium' | 'high'
+  disclaimer_vi: string
+}
+
+export interface TextAnalysisResult {
+  sentences: SentenceAnalysis[]
+  strengths_vi: string[]
+  cefr_estimate: CefrEstimate
+  related_lesson_citations: number[]
+  self_check_question: string
+}
+
+export interface VocabExampleItem {
+  id: string
+  en: string
+  vi: string
+  level: string
+  source: string
+  review_status: string
+}
 
 /** Tài liệu đã truy xuất (khớp SourceRead); `n` là số dùng trong trích dẫn [n]. */
 export interface ChatSource {
@@ -102,6 +141,10 @@ export interface ChatTurn {
   has_citations: boolean
   pii_redacted?: boolean
   output_filtered?: boolean
+  tutor_mode?: TutorMode
+  analysis?: TextAnalysisResult | null
+  analysis_unstructured?: boolean
+  vocab_examples?: VocabExampleItem[] | null
 }
 
 // ---------- Placement (khớp backend/app/schemas/placement.py) ----------

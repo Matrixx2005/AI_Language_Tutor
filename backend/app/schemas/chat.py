@@ -35,6 +35,10 @@ class ChatMessageCreate(BaseModel):
     content: MessageText
     # Chế độ trả lời cho riêng tin này; bỏ trống = RAG_MODE của máy chủ. Giá trị lạ → 422.
     rag_mode: Literal["llm_only", "dense", "hybrid"] | None = None
+    # Tuần 9 (A1): chế độ gia sư (mặc định None/'explain' = hành vi cũ; 'auto' = bộ phát hiện luật).
+    tutor_mode: Literal[
+        "explain", "analyze_text", "vocab", "compare", "check_translation", "explain_attempt", "auto"
+    ] | None = None
     # C5: "giải thích lỗi của tớ" — bài làm của chính người hỏi, đã chấm xong.
     attempt_id: uuid.UUID | None = None
 
@@ -98,9 +102,17 @@ class ChatTurnRead(BaseModel):
     has_citations: bool = Field(default=False, description="Câu trả lời có ít nhất một trích dẫn [n] hợp lệ")
     pii_redacted: bool = Field(default=False, description="Email/số điện thoại/CCCD trong câu hỏi đã được che trước khi gửi AI")
     output_filtered: bool = Field(default=False, description="Câu trả lời gốc đã được bộ lọc an toàn thay thế")
+    tutor_mode: str = Field(default="explain", description="Chế độ gia sư thực tế đã áp dụng")
+    analysis: dict[str, Any] | None = Field(default=None, description="Kết quả phân tích có cấu trúc cho analyze_text")
+    analysis_unstructured: bool = Field(default=False, description="True khi analyze_text không dựng được JSON hợp lệ sau lần sinh lại")
+    vocab_examples: list[dict[str, Any]] | None = Field(default=None, description="Ví dụ từ vựng đã kiểm từ Tatoeba (mode vocab)")
 
 
 class RagConfigRead(BaseModel):
     default_mode: str
     modes: list[str]
     top_k: int
+    tutor_modes: list[str] = Field(
+        default_factory=lambda: ["explain", "analyze_text", "vocab", "compare", "check_translation", "explain_attempt"]
+    )
+    tutor_v2_enabled: bool = True

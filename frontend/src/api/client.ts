@@ -182,12 +182,22 @@ class ApiClient {
 
   /** `ragMode` bỏ trống = chế độ mặc định của máy chủ (RAG_MODE). */
   /** `attemptId`: hỏi gia sư về một bài làm ĐÃ CHẤM của chính mình (máy chủ kiểm tra quyền sở hữu). */
-  sendChatMessage(sessionId: string, content: string, ragMode?: RagMode, attemptId?: string) {
+  /** `tutorMode`: Tuần 9 A1 — chế độ gia sư (mặc định 'explain' = hành vi cũ). */
+  sendChatMessage(sessionId: string, content: string, ragMode?: RagMode, attemptId?: string, tutorMode?: string) {
     const body: Record<string, string> = { content }
     if (ragMode) body.rag_mode = ragMode
     if (attemptId) body.attempt_id = attemptId
+    if (tutorMode && tutorMode !== 'explain') body.tutor_mode = tutorMode
     return this.request<ChatTurn>(`/chat/sessions/${encodeURIComponent(sessionId)}/messages`, {
       method: 'POST', body: JSON.stringify(body),
+    })
+  }
+
+  /** Tuần 9 (A5): người học CHỦ ĐỘNG bấm lưu một lỗi từ phân tích chat vào sổ lỗi (`source='chat_analysis'`). */
+  saveAnalysisError(data: { error_type: string; document_id?: string | null }) {
+    return this.request<{ event_id: string; error_type: string; source: string }>('/errors/from-analysis', {
+      method: 'POST',
+      body: JSON.stringify(data),
     })
   }
 

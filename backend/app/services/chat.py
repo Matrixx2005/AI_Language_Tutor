@@ -30,11 +30,20 @@ from app.core.prompts import render_prompt
 from app.llm.errors import LLMError
 from app.llm.safety import filter_output, make_session_canary, redact_pii, redact_pii_checked, should_regenerate
 from app.llm.service import LLMService
+from app.llm.tutor_v2 import (
+    ANALYZE_MAX_CHARS,
+    ANALYZE_MAX_SENTENCES,
+    detect_tutor_mode,
+    parse_and_validate_analysis,
+    render_analysis_plain_text,
+    split_sentences_for_analysis,
+)
 from app.llm.types import ChatMessage, LLMRequest, LLMResult
 from app.models import ChatMessageRow, ChatSession, User
 from app.llm.usage import TrackedLLM, llm_calls_between
 from app.retrieval.citations import check_citations, format_context
 from app.retrieval.corpus import load_lessons
+from app.retrieval.extended import format_vocab_data_block, lookup_vocab_support
 from app.services import learning
 from app.retrieval.confidence import dense_top_score
 from app.retrieval.hybrid import HybridRetriever
@@ -152,6 +161,58 @@ def _low_confidence_prompt(language_code: str, level_code: str) -> str:
                          level_name=level.display_name_vi if level else level_code)
 
 
+_V2_PROMPT_NAMES: dict[str, str] = {
+    "analyze_text": "tutor_v2_analyze",
+    "vocab": "tutor_v2_vocab",
+    "compare": "tutor_v2_compare",
+    "check_translation": "tutor_v2_translation",
+    "explain_attempt": "tutor_v2_attempt",
+}
+
+
+def _system_prompt_v2(
+    tutor_mode: str,
+    language_code: str,
+    level_code: str,
+    docs: list[RetrievedDoc] | None = None,
+    *,
+    vocab_block: str = "",
+) -> str:
+    """Tuần 9 (A1–A4): prompt riêng cho các chế độ mới; KHÔNG sửa prompt đóng băng Tuần 7."""
+    language = get_language_config(language_code)
+    level = next((lv for lv in language.levels if lv.code == level_code), None)
+    level_name = level.display_name_vi if level else level_code
+    context_block = f"\n<<<TAI_LIEU>>>\n{format_context(docs)}\n<<<HET_TAI_LIEU>>>" if docs else ""
+    prompt_name = _V2_PROMPT_NAMES[tutor_mode]
+    kwargs: dict[str, str] = {
+        "level_code": level_code,
+        "level_name": level_name,
+        "context_block": context_block,
+    }
+    if tutor_mode == "analyze_text":
+        kwargs["allowed_error_types"] = ", ".join(language.error_type_ids)
+    elif tutor_mode == "vocab":
+        kwargs["vocab_block"] = vocab_block
+    return render_prompt(language_code, prompt_name, **kwargs)
+
+
+def resolve_tutor_mode(
+    requested: str | None,
+    content: str,
+    *,
+    has_attempt: bool,
+    tutor_v2_enabled: bool,
+) -> str:
+    """Quyết định chế độ gia sư hiệu lực. Mặc định 'explain' = giữ nguyên hành vi Tuần 7."""
+    if not tutor_v2_enabled:
+        return "explain"
+    if requested is None:
+        return "explain_attempt" if has_attempt else "explain"
+    if requested == "auto":
+        return detect_tutor_mode(content, has_attempt=has_attempt)
+    return requested
+
+
 ATTEMPT_FIELD_MAX = 300
 
 
@@ -210,6 +271,7 @@ def send_message(
     rag_mode: str | None = None,
     retriever_for=None,
     attempt_id: uuid.UUID | None = None,
+    tutor_mode: str | None = None,
 ) -> tuple[ChatMessageRow, ChatMessageRow]:
     """Thứ tự kiểm tra (Buổi 4): chủ sở hữu (404) → độ dài (422) → đồng thời (409) → giới hạn
     phút/ngày theo người dùng → ngưỡng toàn hệ thống → lưu tin → gọi LLM.
@@ -220,8 +282,22 @@ def send_message(
         raise AppError(
             422, "message_too_long", f"Tin nhắn dài tối đa {settings.chat_max_message_chars} ký tự."
         )
-    rag = _RagRequest(rag_mode or settings.rag_mode, retriever_for, llm)
-    if attempt_id is not None:  # C5: "giải thích lỗi của tớ" — kiểm tra quyền TRƯỚC mọi giới hạn/ghi DB
+    effective_tutor_mode = resolve_tutor_mode(
+        tutor_mode, content, has_attempt=attempt_id is not None, tutor_v2_enabled=settings.tutor_v2_enabled
+    )
+    if effective_tutor_mode == "explain_attempt" and attempt_id is None:
+        raise AppError(422, "attempt_id_required", "Chế độ giải thích bài làm cần chọn một bài làm đã chấm.")
+    if effective_tutor_mode == "analyze_text":
+        if len(content) > ANALYZE_MAX_CHARS:
+            raise AppError(
+                422, "analyze_text_too_long", f"Đoạn văn phân tích dài tối đa {ANALYZE_MAX_CHARS} ký tự."
+            )
+        if len(split_sentences_for_analysis(content)) > ANALYZE_MAX_SENTENCES:
+            raise AppError(
+                422, "analyze_text_too_many_sentences", f"Mỗi lần phân tích tối đa {ANALYZE_MAX_SENTENCES} câu."
+            )
+    rag = _RagRequest(rag_mode or settings.rag_mode, retriever_for, llm, tutor_mode=effective_tutor_mode)
+    if attempt_id is not None:  # C5/A4: "giải thích lỗi của tớ" — kiểm tra quyền TRƯỚC mọi giới hạn/ghi DB
         rag.attempt = _own_graded_attempt(db, user, attempt_id)
     if limits is None:
         return _process_turn(db, llm, user, chat, content, settings, None, rag)
@@ -310,9 +386,10 @@ def _user_messages_today(db: Session, user_id: uuid.UUID, start, end) -> int:
 class _RagRequest:
     """Chế độ trả lời của một lượt + cách lấy retriever (route truyền vào; test thay bằng bản in-memory)."""
 
-    def __init__(self, mode: str, retriever_for, llm=None):
+    def __init__(self, mode: str, retriever_for, llm=None, *, tutor_mode: str = "explain"):
         self.attempt = None  # (attempt, exercise) khi người học hỏi về một bài đã chấm
         self.mode = mode
+        self.tutor_mode = tutor_mode
         self.retriever_for = retriever_for
         self.llm = llm  # dùng cho viết lại truy vấn khi RAG_QUERY_REWRITE bật
         self.rewrite_status = "off"
@@ -386,11 +463,38 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     if effective_mode != "llm_only" and settings.rag_min_confidence is not None:
         top = dense_top_score(docs)
         low_confidence = top is None or top < settings.rag_min_confidence
-    if low_confidence:
-        system_prompt = _low_confidence_prompt(language_code, level_code)
-        docs = []
+    tutor_mode = rag.tutor_mode
+    vocab_examples: list[dict] | None = None
+    vocab_block = ""
+    if tutor_mode == "vocab":
+        support = lookup_vocab_support(content)
+        vocab_block = format_vocab_data_block(support)
+        if support.examples or support.ngsl_rank is not None:
+            vocab_examples = [
+                {
+                    "id": ex.pair_id,
+                    "en": ex.en,
+                    "vi": ex.vi,
+                    "level": ex.level,
+                    "source": ex.source,
+                    "review_status": ex.review_status,
+                }
+                for ex in support.examples
+            ]
+
+    if tutor_mode == "explain":
+        if low_confidence:
+            system_prompt = _low_confidence_prompt(language_code, level_code)
+            docs = []
+        else:
+            system_prompt = _system_prompt(language_code, level_code, docs if effective_mode != "llm_only" else None)
     else:
-        system_prompt = _system_prompt(language_code, level_code, docs if effective_mode != "llm_only" else None)
+        active_docs = None if (effective_mode == "llm_only" or low_confidence) else docs
+        if low_confidence:
+            docs = []
+        system_prompt = _system_prompt_v2(
+            tutor_mode, language_code, level_code, active_docs, vocab_block=vocab_block
+        )
     system_prompt += extra_context
 
     # 2) Gọi LLM khi không có transaction nào mở. Nội dung người dùng chỉ nằm trong danh sách tin
@@ -431,13 +535,46 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
         raise
 
     # 3) Lọc đầu ra (R2: chặn rò rỉ system prompt/canary hoặc hướng dẫn nguy hiểm) và kiểm tra trích dẫn.
-    #    A2: nếu câu trả lời bị cắt hoặc RAG có tài liệu nhưng thiếu trích dẫn hợp lệ → sinh lại tối đa `chat_max_regenerations` lần.
+    #    A2 (Tuần 8 & Tuần 9): analyze_text kiểm lược đồ JSON + taxonomy; sai → sinh lại tối đa 1 lần, vẫn sai → analysis_unstructured.
     rag_has_docs = effective_mode != "llm_only" and not low_confidence and bool(docs)
+    valid_error_types = set(get_language_config(language_code).error_type_ids)
     regen_count = 0
+    analysis_dict: dict | None = None
+    analysis_unstructured = False
     while True:
-        raw_answer, blocked_reason = filter_output(result.text, canary=canary)
+        if tutor_mode == "analyze_text":
+            parsed_analysis, _dropped = parse_and_validate_analysis(
+                result.text,
+                valid_error_types=valid_error_types,
+                max_citation=len(docs) if rag_has_docs else 0,
+            )
+            if parsed_analysis is None:
+                if regen_count < settings.chat_max_regenerations:
+                    regen_count += 1
+                    retry_req = LLMRequest(
+                        system_prompt=(
+                            f"{system_prompt}\n"
+                            "Đầu ra trước không đúng lược đồ JSON. Chỉ trả về MỘT đối tượng JSON hợp lệ đúng khóa đã yêu cầu, không kèm giải thích ngoài JSON."
+                        ),
+                        messages=request.messages,
+                    )
+                    try:
+                        result = llm.generate(retry_req)
+                        continue
+                    except LLMError:
+                        pass
+                analysis_unstructured = True
+                candidate_text = result.text
+            else:
+                analysis_dict = parsed_analysis.model_dump()
+                candidate_text = render_analysis_plain_text(parsed_analysis, level_code=level_code)
+        else:
+            candidate_text = result.text
+
+        raw_answer, blocked_reason = filter_output(candidate_text, canary=canary)
         if blocked_reason is not None:
-            logger.warning("chat output_filtered session=%s reason=%s", chat_id, blocked_reason)
+            logger.warning("chat output_filtered session=%s mode=%s reason=%s", chat_id, tutor_mode, blocked_reason)
+            analysis_dict = None
         answer, sources, citations = raw_answer, None, None
         valid_count = 0
         if effective_mode != "llm_only" and not low_confidence:
@@ -450,12 +587,16 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
                  "score": d.score, "text": d.text, "cited": n in check.valid}
                 for n, d in enumerate(docs, start=1)
             ]
-        if blocked_reason is None and should_regenerate(
-            truncated=result.truncated,
-            rag_has_docs=rag_has_docs,
-            valid_citations=valid_count,
-            regen_count=regen_count,
-            max_regenerations=settings.chat_max_regenerations,
+        if (
+            tutor_mode != "analyze_text"
+            and blocked_reason is None
+            and should_regenerate(
+                truncated=result.truncated,
+                rag_has_docs=rag_has_docs,
+                valid_citations=valid_count,
+                regen_count=regen_count,
+                max_regenerations=settings.chat_max_regenerations,
+            )
         ):
             regen_count += 1
             retry_note = (
@@ -499,11 +640,15 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     # Gắn cờ metadata tạm thời trên đối tượng trả về (không đổi schema DB) để route/UI báo gọn.
     assistant_row._pii_redacted = pii_redacted
     assistant_row._output_filtered = blocked_reason is not None
+    assistant_row._tutor_mode = tutor_mode
+    assistant_row._analysis = analysis_dict
+    assistant_row._analysis_unstructured = analysis_unstructured
+    assistant_row._vocab_examples = vocab_examples
     logger.info(
-        "chat ok session=%s history_messages=%d message_chars=%d reply_chars=%d latency_ms=%d "
+        "chat ok session=%s tutor_mode=%s analysis_unstructured=%s history_messages=%d message_chars=%d reply_chars=%d latency_ms=%d "
         "in_tokens=%s out_tokens=%s truncated=%s rag_mode=%s rag_fallback=%s low_confidence=%s rewrite=%s sources=%d "
         "citations_valid=%d citations_invalid=%d",
-        chat_id, len(history), len(content), len(result.text), result.latency_ms,
+        chat_id, tutor_mode, analysis_unstructured, len(history), len(content), len(result.text), result.latency_ms,
         result.input_tokens, result.output_tokens, result.truncated, effective_mode, fallback, low_confidence, rag.rewrite_status, len(docs),
         len(citations["valid"]) if citations else 0, len(citations["invalid"]) if citations else 0,
     )

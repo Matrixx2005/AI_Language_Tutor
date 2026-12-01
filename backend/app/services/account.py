@@ -113,7 +113,13 @@ def export_account_data(session: Session, user: User) -> dict:
             for a in attempts
         ],
         "error_events": [
-            {"error_type": e.error_type, "document_id": e.document_id, "created_at": _iso(e.created_at)} for e in errors
+            {
+                "error_type": e.error_type,
+                "source": getattr(e, "source", "exercise"),
+                "document_id": e.document_id,
+                "created_at": _iso(e.created_at),
+            }
+            for e in errors
         ],
         "topic_mastery": [
             {"topic": m.topic, "mastery_score": m.mastery_score, "attempts_count": m.attempts_count} for m in masteries

@@ -51,6 +51,11 @@ class Settings(BaseSettings):
     chat_max_message_chars: int = Field(default=2000, ge=1, le=10_000)
     # Tuần 8 (A2): tối đa số lần tự sinh lại khi câu trả lời bị cắt hoặc RAG thiếu trích dẫn (0 = tắt).
     chat_max_regenerations: int = Field(default=1, ge=0, le=2)
+    # Tuần 9 (A1–A5, B1): gia sư v2 sau cờ cấu hình (đường đánh giá Tuần 7 giữ explain + frozen).
+    tutor_v2_enabled: bool = True
+    corpus_set: Literal["frozen", "extended"] = "frozen"
+    # Trọng số lỗi lưu từ phân tích chat (thấp hơn trọng số bài tập 0,15–0,30 trong languages/en.yaml).
+    chat_analysis_error_weight: float = Field(default=0.05, gt=0.0, le=0.14)
     # Tuần 8 (A4, A5, B3', B7'): bảo mật cookie, lưu giữ dữ liệu, mã mời, định dạng log.
     cookie_secure: bool | None = None  # None = tự bật True khi ENVIRONMENT=production
     data_retention_days: int = Field(default=30, ge=1, le=365)

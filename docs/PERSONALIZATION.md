@@ -133,3 +133,11 @@ Chi tiết, giả định và bảng số: `experiments/README.md` mục 6. Tóm
 - Quên dùng bán rã mũ đơn giản, giống nhau cho mọi người và mọi chủ đề.
 - Chọn bài v2 không tự mở chủ đề cấp khác cho đến khi người học xác nhận lên cấp (mục 6 cho thấy đây là đánh đổi có thật).
 - Không mô hình hóa đoán mò ở mcq ngoài việc dùng trọng số nhỏ.
+
+## Lỗi lưu chủ động từ phân tích chat (Tuần 9 — A5)
+
+- Bảng `error_events` có cột `source` (`'exercise'` mặc định | `'chat_analysis'`).
+- Khi người học dùng chế độ `analyze_text` và **chủ động bấm** nút **"Lưu lỗi"** (`POST /api/v1/errors/from-analysis`), hệ thống ghi `ErrorEvent` với `source='chat_analysis'` (KHÔNG tự động ghi khi AI chỉ trả kết quả phân tích).
+- Nếu lỗi có gắn `document_id`, điểm thành thạo chủ đề giảm nhẹ theo hằng số cấu hình `CHAT_ANALYSIS_ERROR_WEIGHT` (mặc định `0.05`, luôn kẹp tối đa bằng nửa trọng số nhỏ nhất của bài tập `0.15 × 0.5 = 0.075`):
+  `m' = m + w_chat · (0 − m)`.
+- Xóa tài khoản (`POST /account/delete`) và xuất dữ liệu (`GET /account/export`) đều bao gồm các bản ghi `error_events` từ cả hai nguồn.

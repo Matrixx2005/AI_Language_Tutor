@@ -239,6 +239,65 @@ def dashboard(db: Session, user: User) -> dict:
     }
 
 
+# ---------- Tuần 9 (A5): lưu lỗi chủ động từ phân tích chat ----------
+
+
+def save_error_from_chat_analysis(
+    db: Session,
+    user: User,
+    *,
+    error_type: str,
+    document_id: str | None = None,
+    language_code: str | None = None,
+) -> ErrorEvent:
+    """Người học CHỦ ĐỘNG bấm 'Lưu lỗi vào sổ lỗi' sau khi xem phân tích.
+
+    - Chỉ chấp nhận error_type có trong taxonomy của ngôn ngữ (lạ → 422).
+    - Ghi ErrorEvent với source='chat_analysis'.
+    - Nếu có document_id hợp lệ, cập nhật nhẹ TopicMastery bằng trọng số thấp hơn bài tập.
+    """
+    lang = language_code or _lang(user)
+    config = get_language_config(lang)
+    if error_type not in config.error_type_ids:
+        raise AppError(422, "invalid_error_type", f"Mã lỗi không thuộc danh mục hợp lệ: {error_type!r}")
+
+    event = ErrorEvent(
+        user_id=user.user_id,
+        language_code=lang,
+        error_type=error_type,
+        source="chat_analysis",
+        document_id=document_id,
+    )
+    db.add(event)
+
+    if document_id and config.learning is not None:
+        settings = get_settings()
+        now = limits_module.utcnow()
+        row = db.scalar(
+            select(TopicMastery).where(
+                TopicMastery.user_id == user.user_id,
+                TopicMastery.language_code == lang,
+                TopicMastery.document_id == document_id,
+            )
+        )
+        if row is None:
+            row = TopicMastery(
+                user_id=user.user_id,
+                language_code=lang,
+                document_id=document_id,
+                mastery=mastery_fn.initial_mastery(document_id, placement_missed_docs(db, user, lang), config.learning),
+                attempts=0,
+                correct=0,
+            )
+            db.add(row)
+        current = mastery_fn.decayed(row.mastery, row.last_attempt_at, now, config.learning)
+        row.mastery = mastery_fn.update_from_chat_analysis(current, settings.chat_analysis_error_weight, config.learning)
+
+    db.commit()
+    db.refresh(event)
+    return event
+
+
 # ---------- C5: ngữ cảnh người học cho gia sư ----------
 
 LEARNER_CONTEXT_MAX_CHARS = 400

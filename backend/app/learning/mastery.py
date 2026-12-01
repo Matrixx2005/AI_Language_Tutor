@@ -35,6 +35,16 @@ def update(mastery: float, score: float, exercise_type: str, cfg: LearningConfig
     return round(clamp(mastery + w * (s - mastery)), 6)
 
 
+def update_from_chat_analysis(mastery: float, chat_error_weight: float, cfg: LearningConfig) -> float:
+    """Tuần 9 (A5): cập nhật nhẹ thành thạo khi người học CHỦ ĐỘNG lưu lỗi từ phân tích chat.
+
+    Trọng số luôn nhỏ hơn trọng số bài tập chấm tự động (bảo đảm bởi min với nửa trọng số nhỏ nhất).
+    """
+    max_allowed = min(cfg.weights.values()) * 0.5
+    w = min(max(0.0, chat_error_weight), max_allowed)
+    return round(clamp(mastery + w * (0.0 - mastery)), 6)
+
+
 @dataclass(frozen=True)
 class TopicState:
     document_id: str

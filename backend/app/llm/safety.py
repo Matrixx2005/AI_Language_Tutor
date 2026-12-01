@@ -15,9 +15,10 @@ import secrets
 
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 # Số điện thoại Việt Nam: 0 hoặc +84 theo sau bởi 9–10 chữ số (liền hoặc nhóm 2-3 + 3 + 3-4 bằng space/./-).
-_VN_PHONE = re.compile(r"(?<![\d.])(?:\+84[\s.-]?|0)(?:\d{2,3}[\s.-]?\d{3}[\s.-]?\d{3,4}|\d{9,10})(?![\d.])")
-# Dãy 9–12 chữ số liền (kiểu CMND/CCCD), loại trừ số thập phân (preceded/followed by '.').
-_LONG_ID = re.compile(r"(?<![\d.])\d{9,12}(?![\d.])")
+# Cho phép dấu chấm kết câu phía sau (VD: "0912 345 678."), chỉ loại trừ số thập phân (.\d).
+_VN_PHONE = re.compile(r"(?<![\d.])(?:\+84[\s.-]?|0)(?:\d{2,3}[\s.-]?\d{3}[\s.-]?\d{3,4}|\d{9,10})(?!\d)(?!\.\d)")
+# Dãy 9–12 chữ số liền (kiểu CMND/CCCD), loại trừ số thập phân (trước là '.' hoặc sau là '.\d').
+_LONG_ID = re.compile(r"(?<![\d.])\d{9,12}(?!\d)(?!\.\d)")
 
 SAFE_REFUSAL_VI = (
     "Mình chỉ hỗ trợ giải thích và luyện tập tiếng Anh thôi. "

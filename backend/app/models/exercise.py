@@ -75,12 +75,16 @@ class ExerciseAttempt(Base):
 
 class ErrorEvent(Base):
     __tablename__ = "error_events"
-    __table_args__ = (Index("ix_error_events_user_created", "user_id", "created_at"),)
+    __table_args__ = (
+        CheckConstraint("source IN ('exercise', 'chat_analysis')", name="error_event_source_valid"),
+        Index("ix_error_events_user_created", "user_id", "created_at"),
+    )
 
     event_id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4, server_default=text("gen_random_uuid()"))
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_id", ondelete="RESTRICT"))
     language_code: Mapped[str] = mapped_column(String(CODE))
     error_type: Mapped[str] = mapped_column(String(64))
+    source: Mapped[str] = mapped_column(String(24), default="exercise", server_default="exercise")
     document_id: Mapped[str | None] = mapped_column(String(80))
     exercise_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("exercises.exercise_id", ondelete="RESTRICT"))
     attempt_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("exercise_attempts.attempt_id", ondelete="RESTRICT"))

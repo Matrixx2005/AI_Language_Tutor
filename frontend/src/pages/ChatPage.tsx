@@ -13,7 +13,8 @@ import { SESSION_SWITCH_LOCKED_REASON, charCount, collapseRetriedTurns, isForCur
 import { hasNoValidCitation, orderSources, ragModeLabel, resolveMode, showNoSourceNotice } from '../lib/rag'
 import { parseRichText, type Inline } from '../lib/richText'
 import { formatWait, formatWaitApprox } from '../lib/time'
-import type { ChatMessage, ChatSession, RagConfig, RagMode } from '../types'
+import { QUICK_TUTOR_MODES, confidenceLabelVi, getQuickMode, mascotEventForChat, splitHighlightSpan } from '../lib/tutorModes'
+import type { ChatMessage, ChatSession, RagConfig, RagMode, TextAnalysisResult, TutorMode, VocabExampleItem } from '../types'
 
 /** Mặc định hiển thị; máy chủ (CHAT_MAX_MESSAGE_CHARS) mới là nơi quyết định và báo message_too_long. */
 const MAX_CHARS = 2000
@@ -57,6 +58,11 @@ export function ChatPage() {
   const [ragConfig, setRagConfig] = useState<RagConfig | null>(null)
   /** '' = theo chế độ mặc định của máy chủ. */
   const [ragMode, setRagMode] = useState<RagMode | ''>('')
+  /** Tuần 9 (A1/A7): chế độ gia sư (mặc định 'explain' = hành vi cũ). */
+  const [tutorMode, setTutorMode] = useState<TutorMode>('explain')
+  const [turnMeta, setTurnMeta] = useState<Record<string, { analysis?: TextAnalysisResult | null; analysisUnstructured?: boolean; vocabExamples?: VocabExampleItem[] | null }>>({})
+  const [lastAnalysis, setLastAnalysis] = useState<TextAnalysisResult | null>(null)
+  const [savedErrors, setSavedErrors] = useState<Record<string, boolean>>({})
   const [safetyNotice, setSafetyNotice] = useState('')
   const countdown = useCountdown()
   /** Tuần 7A: "Hỏi gia sư về bài này" mở /chat?attempt=<id>; máy chủ kiểm tra bài làm thuộc người dùng và đã chấm. */
@@ -152,7 +158,13 @@ export function ChatPage() {
         setSessions((list) => [created, ...list])
         setSelectedId(sessionId)
       }
-      const turn = await api.sendChatMessage(sessionId, trimmed, ragMode || undefined, attemptId || undefined)
+      const turn = await api.sendChatMessage(
+        sessionId,
+        trimmed,
+        ragMode || undefined,
+        attemptId || undefined,
+        attemptId ? 'explain_attempt' : tutorMode,
+      )
       if (turn.pii_redacted && turn.output_filtered) {
         setSafetyNotice('Thông tin cá nhân trong câu hỏi đã được che trước khi gửi AI, và câu trả lời đã được lọc an toàn.')
       } else if (turn.pii_redacted) {
@@ -162,6 +174,18 @@ export function ChatPage() {
       } else {
         setSafetyNotice('')
       }
+      if (turn.analysis || turn.analysis_unstructured || (turn.vocab_examples && turn.vocab_examples.length > 0)) {
+        setTurnMeta((prev) => ({
+          ...prev,
+          [turn.assistant_message.message_id]: {
+            analysis: turn.analysis ?? null,
+            analysisUnstructured: Boolean(turn.analysis_unstructured),
+            vocabExamples: turn.vocab_examples ?? null,
+          },
+        }))
+      }
+      if (turn.analysis) setLastAnalysis(turn.analysis)
+      else setLastAnalysis(null)
       if (attemptId) clearAttempt() // chỉ gắn bài làm vào câu hỏi đầu tiên
       if (!isForCurrentSession(sessionId, selectedIdRef.current)) {
         // Người dùng đã sang phiên khác (nút đổi phiên bị khóa khi đang gửi, đây là lớp chặn thứ hai):
@@ -230,10 +254,23 @@ export function ChatPage() {
   const waiting = countdown.remaining > 0
   const dailyLimit = limitError?.code === 'chat_daily_limit_reached'
   const waitText = dailyLimit ? formatWaitApprox(countdown.remaining) : formatWait(countdown.remaining)
+  const quickMode = getQuickMode(tutorMode)
+  const effectiveMaxChars = quickMode.maxChars || MAX_CHARS
   const sendBlocked = sending || waiting || !text.trim()
   const blockedReason = sending ? 'Đang chờ gia sư trả lời…' : waiting ? `Đợi ${waitText}` : ''
-  const counter = charCount(text.length, MAX_CHARS)
+  const counter = charCount(text.length, effectiveMaxChars)
   const activeMode = resolveMode(ragMode, ragConfig?.default_mode ?? null)
+  const mascotEvent = mascotEventForChat(sending, lastAnalysis)
+
+  async function saveErrorFromCard(key: string, errorType: string, documentId?: string | null) {
+    if (savedErrors[key]) return
+    try {
+      await api.saveAnalysisError({ error_type: errorType, document_id: documentId ?? null })
+      setSavedErrors((prev) => ({ ...prev, [key]: true }))
+    } catch (caught) {
+      setComposerError(toUiError(caught).message)
+    }
+  }
 
   // Ẩn lượt lỗi đã được thử lại; khi đang thử lại một lượt lỗi, tạm ẩn lượt đó để không hiện hai lần.
   const visible = collapseRetriedTurns(messages).filter((_, index, list) => {
@@ -248,7 +285,15 @@ export function ChatPage() {
 
   return <div className="mx-auto max-w-6xl">
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div data-feature="chat" className="flex items-center gap-4"><MascotSlot feature="chat" character state={sending ? directMascot('thinking') : { expression: 'idle', reaction: null, bubble: null }} reactKey={sending ? 1 : 0} /><div><p className="text-sm font-medium text-[var(--chat-accent)]">GIA SƯ AI</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Hỏi đáp tiếng Anh</h1></div></div>
+      <div data-feature="chat" className="flex items-center gap-4">
+        <MascotSlot
+          feature="chat"
+          character
+          state={mascotEvent ? directMascot(mascotEvent) : { expression: 'idle', reaction: null, bubble: null }}
+          reactKey={sending ? 1 : lastAnalysis ? 2 : 0}
+        />
+        <div><p className="text-sm font-medium text-[var(--chat-accent)]">GIA SƯ AI</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Hỏi đáp tiếng Anh</h1></div>
+      </div>
       <button type="button" className="secondary-button lg:hidden" aria-expanded={showSessions} onClick={() => setShowSessions((v) => !v)}>
         Các cuộc trò chuyện ({sessions.length})
       </button>
@@ -301,6 +346,9 @@ export function ChatPage() {
           {messagesState === 'error' && selectedId && <div className="space-y-2"><FormMessage>Không tải được tin nhắn.</FormMessage><button type="button" className="secondary-button" onClick={() => loadMessages(selectedId)}>Tải lại</button></div>}
           {messagesState === 'ready' && visible.length === 0 && !pending && <div className="py-12 text-center text-sm text-[#74867e]"><Bot className="mx-auto mb-3 text-[#9fc3b1]" size={32} />Hỏi gia sư bất cứ điều gì về ngữ pháp, từ vựng hay cách dùng tiếng Anh.</div>}
           {messagesState === 'ready' && visible.map((m, index) => <MessageBubble key={m.message_id} message={m}
+            meta={turnMeta[m.message_id]}
+            savedErrors={savedErrors}
+            onSaveError={saveErrorFromCard}
             onRetry={m.message_id === lastFailedId && m.error_code && canRetry(m.error_code) && !sending && !waiting
               ? () => { const content = precedingUserContent(visible, index); if (content) send(content, m.message_id) }
               : undefined} />)}
@@ -323,13 +371,30 @@ export function ChatPage() {
             {limitError.message} {dailyLimit ? `Bạn có thể hỏi tiếp sau ${waitText}.` : `Vui lòng thử lại sau ${waitText}.`}
           </FormMessage></div>}
           {composerError && <div className="mb-3"><FormMessage>{composerError}</FormMessage></div>}
-          <label htmlFor="chat-input" className="field-label">Tin nhắn của bạn</label>
+          <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Chế độ gia sư">
+            {QUICK_TUTOR_MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                aria-pressed={tutorMode === m.id}
+                onClick={() => setTutorMode(m.id)}
+                className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                  tutorMode === m.id
+                    ? 'bg-[#28765c] text-white'
+                    : 'border border-[#dfe7e0] bg-[#f7faf7] text-[#304b42] hover:bg-[#edf5ef]'
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+          <label htmlFor="chat-input" className="field-label">Tin nhắn của bạn · {quickMode.label}</label>
           <textarea id="chat-input" className="field-input min-h-24 resize-y" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKeyDown}
-            placeholder="Ví dụ: Khi nào dùng present perfect?" aria-describedby="chat-hint" />
+            placeholder={quickMode.placeholder} aria-describedby="chat-hint" />
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <p id="chat-hint" className="text-xs text-[#87958f]">
-                Enter để gửi, Shift+Enter để xuống dòng · <span className={counter.over ? 'font-semibold text-[#a14f3d]' : ''}>{counter.label} ký tự</span>
+                {quickMode.hint} · Enter để gửi · <span className={counter.over ? 'font-semibold text-[#a14f3d]' : ''}>{counter.label} ký tự</span>
               </p>
               <label className="flex items-center gap-1.5 text-xs text-[#5f736b]">
                 Chế độ trả lời
@@ -351,7 +416,19 @@ export function ChatPage() {
   </div>
 }
 
-function MessageBubble({ message, onRetry }: { message: ChatMessage; onRetry?: () => void }) {
+function MessageBubble({
+  message,
+  meta,
+  savedErrors,
+  onSaveError,
+  onRetry,
+}: {
+  message: ChatMessage
+  meta?: { analysis?: TextAnalysisResult | null; analysisUnstructured?: boolean; vocabExamples?: VocabExampleItem[] | null }
+  savedErrors?: Record<string, boolean>
+  onSaveError?: (key: string, errorType: string, documentId?: string | null) => void
+  onRetry?: () => void
+}) {
   if (message.role === 'user') {
     return <div className="flex justify-end">
       <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-[#28765c] px-4 py-2.5 text-sm text-white">{message.content}</p>
@@ -365,9 +442,35 @@ function MessageBubble({ message, onRetry }: { message: ChatMessage; onRetry?: (
       </div>
     </div>
   }
+  const firstDocId = message.sources?.[0]?.document_id ?? null
   return <div className="flex">
     <div className="max-w-[85%] space-y-1.5">
-      <RichText text={message.content} />
+      {meta?.analysis ? (
+        <AnalysisCards
+          messageId={message.message_id}
+          analysis={meta.analysis}
+          defaultDocId={firstDocId}
+          savedErrors={savedErrors ?? {}}
+          onSaveError={onSaveError}
+        />
+      ) : (
+        <RichText text={message.content} />
+      )}
+      {meta?.analysisUnstructured && <p className="text-xs text-[#8a6d2f]">Kết quả phân tích hiển thị ở dạng văn bản thường do không dựng được cấu trúc thẻ.</p>}
+      {meta?.vocabExamples && meta.vocabExamples.length > 0 && (
+        <div className="rounded-xl border border-[#e3e9e2] bg-white px-3 py-2 text-xs text-[#304b42]">
+          <p className="mb-1 font-semibold">Ví dụ tham khảo (nguồn: Tatoeba)</p>
+          <ul className="space-y-1">
+            {meta.vocabExamples.map((ex) => (
+              <li key={ex.id}>
+                <span>{ex.en}</span> — <span className="text-[#5f736b]">{ex.vi}</span>{' '}
+                <span className="rounded bg-[#edf5ef] px-1.5 py-0.5 text-[11px]">{ex.level}</span>{' '}
+                {ex.review_status === 'unreviewed' && <span className="rounded bg-[#fdf4df] px-1.5 py-0.5 text-[11px] text-[#8a6d2f]">chưa duyệt</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {message.truncated && <p className="text-xs text-[#8a6d2f]">Câu trả lời có thể bị cắt, hãy hỏi tiếp để xem phần còn lại.</p>}
       {message.rag_low_confidence && <p className="text-xs text-[#8a6d2f]">Không tìm thấy bài học phù hợp với câu hỏi này; câu trả lời là giải thích chung, không dựa vào tài liệu của ứng dụng.</p>}
       {message.rag_fallback && <p className="text-xs text-[#8a6d2f]">Không truy xuất được tài liệu lúc này nên câu trả lời không dùng tài liệu (không có nguồn).</p>}
@@ -376,6 +479,100 @@ function MessageBubble({ message, onRetry }: { message: ChatMessage; onRetry?: (
       <FeedbackButtons targetType="chat_message" targetId={message.message_id} />
     </div>
   </div>
+}
+
+/** Thẻ phân tích từng câu cho chế độ `analyze_text` (Tuần 9 A7): React thuần, KHÔNG HTML thô. */
+function AnalysisCards({
+  messageId,
+  analysis,
+  defaultDocId,
+  savedErrors,
+  onSaveError,
+}: {
+  messageId: string
+  analysis: TextAnalysisResult
+  defaultDocId: string | null
+  savedErrors: Record<string, boolean>
+  onSaveError?: (key: string, errorType: string, documentId?: string | null) => void
+}) {
+  return (
+    <div className="space-y-2.5 rounded-2xl rounded-bl-md bg-[#f1f5f1] p-4 text-sm text-[#19342d]" data-testid="analysis-cards">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-semibold">Phân tích từng câu</p>
+        <span className="rounded-full border border-[#d6e4da] bg-white px-2.5 py-0.5 text-xs font-medium text-[#28765c]">
+          Ước lượng CEFR: {analysis.cefr_estimate.level} · Độ tin cậy: {confidenceLabelVi(analysis.cefr_estimate.confidence)}
+        </span>
+      </div>
+      <p className="text-xs text-[#5f736b]">{analysis.cefr_estimate.disclaimer_vi}</p>
+
+      <div className="space-y-2">
+        {analysis.sentences.map((s, idx) => {
+          const firstWrong = !s.is_correct && s.errors[0] ? s.errors[0].wrong_span : ''
+          const segments = firstWrong ? splitHighlightSpan(s.sentence, firstWrong) : [{ text: s.sentence, wrong: false }]
+          return (
+            <div key={idx} className="rounded-xl border border-[#e3e9e2] bg-white p-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <p className="font-medium">
+                  {segments.map((seg, i) =>
+                    seg.wrong ? (
+                      <span key={i} className="underline decoration-[#c85a44] decoration-wavy underline-offset-2 text-[#a14f3d]">{seg.text}</span>
+                    ) : (
+                      <span key={i}>{seg.text}</span>
+                    ),
+                  )}
+                </p>
+                <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${s.is_correct ? 'bg-[#e8f5ec] text-[#28765c]' : 'bg-[#fff2ee] text-[#a14f3d]'}`}>
+                  {s.is_correct ? 'Câu này đúng' : `${s.errors.length} lỗi cần sửa`}
+                </span>
+              </div>
+              {s.is_correct && s.note_vi && <p className="mt-1 text-xs text-[#304b42]">{s.note_vi}</p>}
+              {!s.is_correct && (
+                <ul className="mt-2 space-y-1.5 text-xs">
+                  {s.errors.map((err, eIdx) => {
+                    const key = `${messageId}:${idx}:${eIdx}`
+                    const saved = Boolean(savedErrors[key])
+                    return (
+                      <li key={key} className="rounded-lg bg-[#f9fbf9] p-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span>
+                            <span className="font-semibold text-[#a14f3d]">{err.wrong_span}</span> →{' '}
+                            <span className="font-semibold text-[#28765c]">{err.correction}</span>{' '}
+                            <span className="text-[#5f736b]">({err.error_type})</span>
+                          </span>
+                          {onSaveError && (
+                            <button
+                              type="button"
+                              disabled={saved}
+                              onClick={() => onSaveError(key, err.error_type, defaultDocId)}
+                              className="rounded-lg border border-[#d6e4da] bg-white px-2 py-0.5 text-[11px] font-medium text-[#28765c] hover:bg-[#edf5ef] disabled:opacity-60"
+                            >
+                              {saved ? 'Đã lưu sổ lỗi' : 'Lưu lỗi'}
+                            </button>
+                          )}
+                        </div>
+                        <p className="mt-1 text-[#304b42]">{err.explanation_vi}</p>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+              {!s.is_correct && s.corrected_sentence && (
+                <p className="mt-2 text-xs text-[#28765c]"><strong>Câu sửa:</strong> {s.corrected_sentence}</p>
+              )}
+            </div>
+          )
+        })}
+      </div>
+
+      <div className="rounded-xl bg-white/80 p-2.5 text-xs">
+        <p className="font-semibold text-[#28765c]">Điểm tốt:</p>
+        <ul className="mt-1 list-disc pl-4">
+          {analysis.strengths_vi.map((st, i) => <li key={i}>{st}</li>)}
+        </ul>
+      </div>
+      <p className="text-xs"><strong>Tự kiểm tra:</strong> {analysis.self_check_question}</p>
+    </div>
+  )
 }
 
 /** Câu trả lời của gia sư: đoạn, danh sách, chữ đậm — dựng bằng phần tử React (không HTML, không thư viện). */

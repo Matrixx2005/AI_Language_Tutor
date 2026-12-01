@@ -97,6 +97,27 @@ def error_summary(user: CurrentUser, db: DbSession) -> dict:
     return service.error_summary(db, user)
 
 
+@router.post("/errors/from-analysis", status_code=status.HTTP_201_CREATED)
+def save_error_from_analysis(
+    data: Annotated[dict, Body()],
+    user: CurrentUser,
+    db: DbSession,
+) -> dict:
+    """Tuần 9 (A5): người học CHỦ ĐỘNG lưu lỗi từ phân tích chat vào sổ lỗi (`source='chat_analysis'`)."""
+    error_type = str(data.get("error_type") or "").strip()
+    document_id = data.get("document_id")
+    if document_id is not None:
+        document_id = str(document_id).strip() or None
+    event = learning.save_error_from_chat_analysis(db, user, error_type=error_type, document_id=document_id)
+    return {
+        "event_id": str(event.event_id),
+        "error_type": event.error_type,
+        "source": event.source,
+        "document_id": event.document_id,
+        "created_at": event.created_at,
+    }
+
+
 @router.get("/exercises/admin/queue", response_model=list[AdminExerciseRead], include_in_schema=False)
 def admin_queue(user: CurrentUser, db: DbSession, review_status: Annotated[str | None, Query(max_length=24)] = None) -> list[AdminExerciseRead]:
     service.require_admin(user)
