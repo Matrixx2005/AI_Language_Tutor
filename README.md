@@ -78,7 +78,7 @@ Mở `.env`, điền hai giá trị trên. `.env` đã nằm trong `.gitignore` 
 | `LLM_FALLBACK_MODEL_IDS` | không | Model dự phòng khi model chính hết hạn mức/quá tải, cách nhau bằng dấu phẩy (ví dụ `gemini-3.8-flash`) |
 | `LLM_TIMEOUT_SECONDS` | không (mặc định `30`) | Thời gian chờ mỗi lần gọi, 1–120 giây |
 | `LLM_MAX_RETRIES` | không (mặc định `1`) | Số lần thử lại cho lỗi tạm thời, 0–3 (ít để tiết kiệm hạn mức) |
-| `LLM_MAX_OUTPUT_TOKENS` | không (mặc định `1024`) | Giới hạn token trả lời (gồm cả token "suy nghĩ" của Gemini) |
+| `LLM_MAX_OUTPUT_TOKENS` | không (mặc định `2048`) | Giới hạn token trả lời (gồm cả token "suy nghĩ" của Gemini). Mức cũ 1024 làm 19/93 câu trả lời bị cắt trong đánh giá Tuần 7B |
 | `GEMINI_THINKING_LEVEL` | không (mặc định `low`) | `minimal` / `low` / `medium` / `high`, để trống = mặc định của model |
 | `GEMINI_API_KEY` | khi `LLM_PROVIDER=gemini` | Tạo tại Google AI Studio. **Chỉ đặt trong `.env`**, không bao giờ trong `.env.example` hay mã nguồn |
 | `CHAT_HISTORY_TURNS` | không (mặc định `10`) | Số lượt gần nhất gửi cho LLM (1 lượt = câu hỏi + trả lời; lượt lỗi không gửi), 0–50 |
