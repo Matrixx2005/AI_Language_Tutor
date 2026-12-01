@@ -28,7 +28,7 @@ Bố cục thanh dọc bên trái kiểu ứng dụng học cho trẻ em. Màu, 
 
 **Xem thêm** (cuối thanh dọc; trên màn hẹp nằm ở thanh trên): Hồ sơ, Kiểm tra đầu vào, Xuất dữ liệu, Xóa tài khoản, Đăng xuất.
 - **Xuất dữ liệu:** gom từ các API GET có sẵn (hồ sơ, tiến bộ, lịch sử bài làm, tổng hợp lỗi, các cuộc trò chuyện) thành tệp JSON tải về máy. Không có endpoint mới.
-- **Xóa tài khoản:** máy chủ **chưa có** chức năng này (tuần này không sửa backend). Trang `/account/delete` nói rõ điều đó và hướng dẫn liên hệ người quản lý bản demo.
+- **Xóa tài khoản:** trang `/account/delete` gọi `POST /api/v1/account/delete` (yêu cầu nhập lại mật khẩu và đánh dấu xác nhận; sai mật khẩu trả 403 không tự đăng xuất; thành công xóa phiên và chuyển về `/login`).
 
 ## Hành vi
 

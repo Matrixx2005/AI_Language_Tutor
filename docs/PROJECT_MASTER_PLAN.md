@@ -51,7 +51,7 @@ Baseline: LLM-only, Dense RAG. Đề xuất: Hybrid. Ablation: bật/tắt spars
 | 5 | Bài tập, phân tích lỗi | Sinh → validate → làm → chấm → giải thích → lưu lỗi | Hoàn thành: 5A Streamlit console + bộ đánh giá v2 (`docs/WEEK5A_ACCEPTANCE.md`); 5B bài tập, chấm, lỗi (`docs/WEEK5B_ACCEPTANCE.md`) |
 | 6 | Cá nhân hóa, dashboard, E2E | MVP chạy liền mạch | Hoàn thành: `docs/WEEK6A_ACCEPTANCE.md` (mastery, Leitner, `/next` v2, dashboard; mô phỏng là giả lập) |
 | 7 | Thí nghiệm | Bảng số thật, biểu đồ, phân tích lỗi | Hoàn thành: `docs/WEEK7_ACCEPTANCE.md`, `docs/EVALUATION_REPORT.md`. H1 không đủ bằng chứng (Dense ≥ Hybrid). Còn chờ người chấm `docs/HUMAN_RATING.csv` |
-| 8 | Triển khai, báo cáo | Demo chạy, README, báo cáo, slide | Đang làm: UI xong (`docs/WEEK8_UI_ACCEPTANCE.md`); xóa tài khoản xong; còn triển khai, báo cáo, slide |
+| 8 | Triển khai, báo cáo | Demo chạy, README, báo cáo, slide | Hoàn thành phần mã & tài liệu (`docs/WEEK8_ACCEPTANCE.md`): UI 2D/3D nhẹ, xóa tài khoản đầu-cuối, lọc đầu ra/PII, script xóa pilot, khung báo cáo (`docs/THESIS_OUTLINE.md`), 15 slide (`docs/DEFENSE_SLIDES.md`). Còn việc của chủ dự án: chấm `HUMAN_RATING.csv`, checklist trình duyệt, quyết định triển khai online (P2) |
 
 Nếu trễ quá 2 ngày: cắt tính năng mở rộng trước, không cắt thí nghiệm.
 

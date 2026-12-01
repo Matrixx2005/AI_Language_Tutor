@@ -45,10 +45,14 @@ Mọi dữ liệu học tập chỉ chủ tài khoản xem được. Truy cập 
 
 Trang duyệt bài cần cờ `EXERCISE_ADMIN_ENABLED` **và** email nằm trong `EXERCISE_ADMIN_EMAILS`.
 
-## 4. Việc còn thiếu trước khi có người dùng thật (Tuần 8)
+## 4. Việc đã bổ sung ở Tuần 8 và việc còn thiếu trước khi triển khai công khai
 
-- Thời hạn lưu và xóa dữ liệu; nút "xóa tài khoản và toàn bộ dữ liệu".
-- Lọc thông tin cá nhân trong câu hỏi trước khi gửi tới LLM.
-- Cookie HttpOnly thay cho `sessionStorage`.
-- HTTPS (HSTS) khi triển khai.
-- Chính sách quyền riêng tư bằng tiếng Việt cho người dùng.
+- **Đã hoàn thành (Tuần 8):**
+  - Tự xóa tài khoản và toàn bộ dữ liệu học tập (`POST /api/v1/account/delete` + trang `/account/delete`, giữ `llm_usage` với `user_id = NULL`).
+  - Script xóa dữ liệu pilot theo thời hạn 30 ngày (`scripts/purge_pilot_data.py`, mặc định `--dry-run`).
+  - Che email và số điện thoại trong câu hỏi chat trước khi gửi tới LLM (`app/llm/safety.py`).
+  - Trang tĩnh chính sách riêng tư tiếng Việt ngay trong ứng dụng (`/privacy`).
+- **Còn lại nếu triển khai online công khai (P2):**
+  - Cookie `HttpOnly` + CSRF thay cho `sessionStorage`.
+  - HTTPS (HSTS) ở reverse proxy.
+  - Chuyển sang gói Gemini trả phí (cổng bắt buộc trước pilot).
