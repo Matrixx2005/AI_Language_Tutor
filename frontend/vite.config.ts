@@ -4,6 +4,16 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Tách riêng chunk three; không gom @react-three/fiber chung để tránh vòng phụ thuộc với react làm index.html preload three.
+        manualChunks(id) {
+          if (id.includes('node_modules/three/')) return 'three'
+        },
+      },
+    },
+  },
   server: {
     // Mặc định Vite trên Windows chỉ nghe IPv6 ::1 → http://127.0.0.1:5173 không mở được.
     // Ghim IPv4 cho thống nhất với backend (127.0.0.1:8000); http://localhost:5173 vẫn dùng được.

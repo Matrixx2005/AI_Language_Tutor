@@ -8,8 +8,8 @@ import { directMascot, type Expression, type MascotEvent, type MascotState } fro
 import { CONTRAST_PAIRS } from '../styles/tokens'
 import { checkPairs } from '../lib/contrast'
 
-const EXPRESSIONS: Expression[] = ['idle', 'happy', 'think', 'oops', 'sleepy']
-const EVENTS: MascotEvent[] = ['thinking', 'answer_correct', 'answer_wrong', 'level_up', 'review_due', 'idle_long', 'idle']
+const EXPRESSIONS: Expression[] = ['idle', 'happy', 'think', 'oops', 'sleepy', 'cover_eyes']
+const EVENTS: MascotEvent[] = ['thinking', 'answer_correct', 'answer_wrong', 'level_up', 'review_due', 'idle_long', 'idle', 'auth_focus_password', 'auth_error', 'auth_success', 'auth_idle']
 
 export function MascotLabPage() {
   const [state, setState] = useState<MascotState>({ expression: 'idle', reaction: null, bubble: null })

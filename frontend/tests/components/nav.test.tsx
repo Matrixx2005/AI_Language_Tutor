@@ -111,7 +111,7 @@ describe('SideNav (màn rộng)', () => {
     expect(await screen.findByText('4 ngày', { exact: false })).toBeTruthy()
     expect(document.querySelector('.top-bar')!.textContent).toContain('2/4 bài')
     expect(screen.getByLabelText('Ngôn ngữ giao diện')).toBeTruthy()
-    expect(screen.getByRole('note').textContent).toMatch(/Bản demo — đừng nhập thông tin cá nhân/)
+    expect(screen.getByRole('note').textContent).toMatch(/Bản demo [–—] đừng nhập thông tin cá nhân/)
   })
 })
 

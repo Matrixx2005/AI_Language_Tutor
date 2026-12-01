@@ -137,3 +137,31 @@ kbd { border: 1px solid var(--base-border); border-bottom-width: 2px; border-rad
 /* Giao diện cho trẻ em: chữ lớn hơn một chút (17 px), dòng thoáng. */
 html { font-size: 106.25%; }
 body { line-height: 1.55; }
+
+/* ---------- Trang đăng nhập / đăng ký (Tuần 8 UI) ---------- */
+.auth-hero-card { position: relative; overflow: hidden; border: 2px solid var(--chat-border); border-radius: 1.75rem;
+  background: var(--mascot-bubble-bg); padding: 2rem; box-shadow: var(--shadow-card); }
+.auth-hero-card.is-narrow { padding: 1.25rem; }
+.auth-form-card { border: 2px solid var(--base-border); border-radius: 1.75rem; background: var(--base-surface);
+  box-shadow: var(--shadow-card); }
+.auth-stage { position: relative; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9999px; background: var(--chat-soft); border: 2px solid var(--chat-border); padding: .75rem; }
+.auth-badge { display: inline-flex; align-items: center; gap: .45rem; border-radius: 9999px;
+  padding: .4rem .85rem; font-size: .9rem; font-weight: 700; border: 1.5px solid var(--fborder); background: var(--soft); color: var(--strong); }
+.auth-tablist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; border-radius: 1.15rem;
+  background: var(--base-page); padding: .4rem; border: 2px solid var(--base-border); }
+.auth-tab { min-height: 54px; border: 2px solid transparent; border-radius: .85rem; background: transparent;
+  color: var(--base-muted); font-weight: 800; font-size: 1.05rem; }
+.auth-tab.is-active { background: var(--base-surface); border-color: var(--chat-border); color: var(--chat-strong);
+  box-shadow: 0 3px 0 var(--chat-border); }
+.auth-input { display: block; width: 100%; min-height: 54px; margin-top: .45rem; border: 2px solid var(--base-border);
+  border-radius: 1rem; background: #fbfcfa; padding: .85rem 1.05rem; color: var(--base-text); font-size: 1.05rem; font-weight: 500; outline: none; }
+.auth-input::placeholder { color: var(--base-muted); opacity: .75; }
+.auth-input:focus { border-color: var(--chat-accent); background: var(--base-surface); }
+.auth-input[aria-invalid="true"] { border-color: var(--wrong-text); background: var(--wrong-soft); }
+.auth-eye-button { position: absolute; right: .3rem; display: grid; min-width: 48px; min-height: 48px; place-items: center;
+  border: 0; border-radius: .8rem; background: transparent; color: var(--base-muted); }
+.auth-eye-button:hover { color: var(--base-text); background: var(--base-page); }
+.auth-submit { min-height: 56px; font-size: 1.125rem; letter-spacing: .01em; }
+.auth-sticky-submit { position: sticky; bottom: 0; z-index: 20; margin: 0 -1.5rem -1.5rem; padding: .9rem 1.5rem calc(.9rem + env(safe-area-inset-bottom));
+  background: var(--base-surface); border-top: 2px solid var(--base-border); border-radius: 0 0 1.75rem 1.75rem; }

@@ -3,8 +3,19 @@
  * Rùa Bảo là thiết kế nguyên bản của dự án.
  */
 
-export type Expression = 'idle' | 'happy' | 'think' | 'oops' | 'sleepy'
-export type MascotEvent = 'thinking' | 'answer_correct' | 'answer_wrong' | 'level_up' | 'review_due' | 'idle' | 'idle_long'
+export type Expression = 'idle' | 'happy' | 'think' | 'oops' | 'sleepy' | 'cover_eyes'
+export type MascotEvent =
+  | 'thinking'
+  | 'answer_correct'
+  | 'answer_wrong'
+  | 'level_up'
+  | 'review_due'
+  | 'idle'
+  | 'idle_long'
+  | 'auth_focus_password'
+  | 'auth_error'
+  | 'auth_success'
+  | 'auth_idle'
 
 export interface MascotState {
   expression: Expression
@@ -32,6 +43,15 @@ export function directMascot(event: MascotEvent, context: { dueCount?: number } 
     }
     case 'idle_long':
       return { expression: 'sleepy', reaction: null, bubble: null }
+    case 'auth_focus_password':
+      // Che mắt khi nhập mật khẩu: đổi biểu cảm tức thì, KHÔNG hoạt ảnh lặp.
+      return { expression: 'cover_eyes', reaction: null, bubble: 'Mình che mắt đây, bạn cứ nhập nhé!' }
+    case 'auth_error':
+      return { expression: 'oops', reaction: 'tilt', bubble: 'Ôi, mình kiểm tra lại thông tin nhé!' }
+    case 'auth_success':
+      return { expression: 'happy', reaction: 'hop', bubble: 'Chào mừng bạn vào học!' }
+    case 'auth_idle':
+      return { expression: 'sleepy', reaction: null, bubble: 'Mình chờ bạn ở đây nhé…' }
     case 'idle':
     default:
       return { expression: 'idle', reaction: null, bubble: null }

@@ -115,7 +115,7 @@ describe('An toàn và kích thước', () => {
   })
 
   it('SVG của mỗi biểu cảm < 6 KB và có đủ nhóm thân/đầu/mắt', () => {
-    for (const e of ['idle', 'happy', 'think', 'oops', 'sleepy'] as Expression[]) {
+    for (const e of ['idle', 'happy', 'think', 'oops', 'sleepy', 'cover_eyes'] as Expression[]) {
       const html = renderToStaticMarkup(<MascotFigure expression={e} />)
       expect(new TextEncoder().encode(html).length).toBeLessThan(6144)
       for (const g of ['m-root', 'm-body', 'm-head', 'm-eyes']) expect(html).toContain(`class="${g}"`)

@@ -24,7 +24,7 @@ export class MascotBoundary extends Component<{ children: ReactNode; fallback?: 
 
 /** Hình tĩnh dự phòng: không lớp animation nào. */
 export function MascotStatic({ expression = 'idle', size = 56 }: { expression?: Expression; size?: number }) {
-  return <span className="mascot" data-testid="mascot-static"><MascotFigure expression={expression} size={size} /></span>
+  return <span className="mascot" data-testid="mascot-static" data-expression={expression}><MascotFigure expression={expression} size={size} /></span>
 }
 
 interface Props {
@@ -42,9 +42,9 @@ export function MascotSprite({ state, reactKey = 0, size = 56, seed = 20261201, 
   const [blinking, setBlinking] = useState(false)
   const [reaction, setReaction] = useState<string | null>(null)
 
-  // Chớp mắt: chuỗi setTimeout với khoảng 3–6 s theo hạt giống; dừng hẳn khi không được chuyển động lặp.
+  // Chớp mắt: chuỗi setTimeout với khoảng 3–6 s theo hạt giống; dừng hẳn khi không được chuyển động lặp hoặc đang che mắt/ngủ/cười.
   useEffect(() => {
-    if (!motion.loop || state.expression === 'sleepy' || state.expression === 'happy') return
+    if (!motion.loop || state.expression === 'sleepy' || state.expression === 'happy' || state.expression === 'cover_eyes') return
     const next = blinkScheduler(seed)
     let timer: ReturnType<typeof setTimeout>
     let off: ReturnType<typeof setTimeout>

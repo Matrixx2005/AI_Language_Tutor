@@ -1,3 +1,4 @@
+import { extractInviteRequired, healthUrlFromApiBase } from '../lib/auth'
 import { parseRetryAfter } from '../lib/time'
 import type {
   ApiError,
@@ -65,7 +66,7 @@ class ApiClient {
 
     if (response.status === 401) {
       this.clearToken()
-      if (window.location.pathname !== '/login') window.location.assign('/login')
+      if (window.location.pathname !== '/login' && window.location.pathname !== '/register') window.location.assign('/login')
     }
 
     if (!response.ok) {
@@ -84,8 +85,32 @@ class ApiClient {
     return (await response.json()) as T
   }
 
-  register(data: { email: string; password: string; display_name?: string }) {
+  register(data: { email: string; password: string; display_name?: string; invite_code?: string }) {
     return this.request<Profile>('/auth/register', { method: 'POST', body: JSON.stringify(data) })
+  }
+
+  /** Kiểm tra /health (không cần đăng nhập) để phát hiện máy chủ demo đang tắt. */
+  async checkHealth(): Promise<boolean> {
+    try {
+      const response = await fetch(healthUrlFromApiBase(API_BASE_URL), { headers: { Accept: 'application/json' } })
+      return response.ok
+    } catch {
+      return false
+    }
+  }
+
+  /** Đọc cờ chế độ mã mời từ cấu hình công khai (/system/status); mặc định tắt nếu máy chủ chưa có cờ. */
+  async getPublicAuthConfig(): Promise<{ serverOnline: boolean; inviteRequired: boolean }> {
+    const healthy = await this.checkHealth()
+    if (!healthy) return { serverOnline: false, inviteRequired: false }
+    try {
+      const response = await fetch(`${API_BASE_URL}/system/status`, { headers: { Accept: 'application/json' } })
+      if (!response.ok) return { serverOnline: true, inviteRequired: false }
+      const payload = (await response.json().catch(() => null)) as unknown
+      return { serverOnline: true, inviteRequired: extractInviteRequired(payload) }
+    } catch {
+      return { serverOnline: true, inviteRequired: false }
+    }
   }
 
   async login(data: { email: string; password: string }) {

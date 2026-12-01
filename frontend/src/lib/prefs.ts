@@ -6,6 +6,7 @@ export const PREF_KEYS = {
   navCollapsed: 'alt_pref_nav_collapsed',
   reducedMotion: 'alt_pref_reduced_motion',
   hideMascot: 'alt_pref_hide_mascot',
+  disable3d: 'alt_pref_disable_3d',
   uiLanguage: 'alt_pref_ui_language',
 } as const
 

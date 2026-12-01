@@ -8,20 +8,22 @@ import { ChatPage } from './pages/ChatPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { ErrorsPage } from './pages/ErrorsPage'
 import { LearnPage } from './pages/LearnPage'
-import { LoginPage } from './pages/LoginPage'
 import { PlacementPage } from './pages/PlacementPage'
+import { PrivacyPage } from './pages/PrivacyPage'
 import { ProfilePage } from './pages/ProfilePage'
-import { RegisterPage } from './pages/RegisterPage'
 import { ReviewPage } from './pages/ReviewPage'
 
+// Tách chunk riêng cho trang đăng nhập/đăng ký để đo dung lượng và tải nhanh khi chưa đăng nhập.
+const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })))
 // /mascot-lab chỉ có trong bản dev (import.meta.env.DEV) — bản build không chứa trang này.
 const MascotLabPage = import.meta.env.DEV ? lazy(() => import('./pages/MascotLabPage').then((m) => ({ default: m.MascotLabPage }))) : null
 
 export default function App() {
   return <AppLayout><Routes>
     <Route path="/" element={<Navigate to={api.hasToken ? '/learn' : '/login'} replace />} />
-    <Route path="/login" element={<LoginPage />} />
-    <Route path="/register" element={<RegisterPage />} />
+    <Route path="/login" element={<Suspense fallback={null}><AuthPage defaultMode="login" /></Suspense>} />
+    <Route path="/register" element={<Suspense fallback={null}><AuthPage defaultMode="register" /></Suspense>} />
+    <Route path="/privacy" element={<PrivacyPage />} />
     <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
     <Route path="/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
     <Route path="/placement" element={<ProtectedRoute><PlacementPage /></ProtectedRoute>} />

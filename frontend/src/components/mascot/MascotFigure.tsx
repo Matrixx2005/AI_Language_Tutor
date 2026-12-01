@@ -19,6 +19,14 @@ const C = {
 function Eyes({ e }: { e: Expression }) {
   if (e === 'happy') return <g fill="none" stroke={C.ink} strokeWidth="3" strokeLinecap="round"><path d="M43 47q5-6 10 0" /><path d="M67 47q5-6 10 0" /></g>
   if (e === 'sleepy') return <g fill="none" stroke={C.ink} strokeWidth="3" strokeLinecap="round"><path d="M43 47h10" /><path d="M67 47h10" /></g>
+  if (e === 'cover_eyes') {
+    return (
+      <g fill={C.skin} stroke={C.ink} strokeWidth="3">
+        <ellipse cx="47" cy="48" rx="10" ry="8" transform="rotate(-12 47 48)" />
+        <ellipse cx="73" cy="48" rx="10" ry="8" transform="rotate(12 73 48)" />
+      </g>
+    )
+  }
   const look = e === 'think' ? -2 : 0
   return (
     <g fill={C.ink}>
@@ -50,7 +58,9 @@ export function MascotFigure({ expression, size = 56, title = 'Rùa Bảo' }: { 
           <ellipse cx="82" cy="106" rx="9" ry="6" fill={C.skin} stroke={C.ink} strokeWidth="3" />
           {expression === 'happy'
             ? <g fill={C.skin} stroke={C.ink} strokeWidth="3"><ellipse cx="24" cy="74" rx="6" ry="10" transform="rotate(-30 24 74)" /><ellipse cx="96" cy="74" rx="6" ry="10" transform="rotate(30 96 74)" /></g>
-            : <g fill={C.skin} stroke={C.ink} strokeWidth="3"><ellipse cx="28" cy="90" rx="6" ry="9" /><ellipse cx="92" cy="90" rx="6" ry="9" /></g>}
+            : expression === 'cover_eyes'
+              ? null
+              : <g fill={C.skin} stroke={C.ink} strokeWidth="3"><ellipse cx="28" cy="90" rx="6" ry="9" /><ellipse cx="92" cy="90" rx="6" ry="9" /></g>}
         </g>
         <g className="m-head">
           <circle cx="60" cy="48" r="26" fill={C.skin} stroke={C.ink} strokeWidth="3" />

@@ -55,3 +55,33 @@ Ngày lập: 2026-12-01.
    - Rùa Bảo có dễ thương không; các biểu cảm, nhất là oops và sleepy, có rõ không.
    - Màu mai và da có hợp với nền ấm không.
 7. **Xuất dữ liệu:** vào Xem thêm → Xuất dữ liệu; tải được file JSON và file không chứa mật khẩu.
+
+---
+
+## Phần 2 — Trang Đăng nhập / Đăng ký có Rùa Bảo 3D nhẹ (chưa đăng nhập)
+
+Ngày lập: 2026-12-01.
+- Tài liệu: `docs/UI_NAV.md` (mục Luồng đăng nhập), `docs/MASCOT.md` (kiến trúc 3D/2D, ngân sách), `docs/MASCOT_ARTIST_BRIEF.md`.
+- Nhật ký kiểm chứng: `docs/ENVIRONMENT_CHECK.md`, mục "Tuần 8 — UI: Trang đăng nhập / đăng ký 3D nhẹ".
+- **Ghi chú Bước 0 (backend chưa có — không tự sửa backend):**
+  - Cookie `HttpOnly` + CSRF (A4) chưa có ở backend; `frontend/src/api/client.ts` giữ nguyên cơ chế hiện hành (`sessionStorage`), còn mã trang đăng nhập không đọc/ghi storage cho mật khẩu/token và không log ra console.
+  - Chế độ mã mời (B3') chưa có cờ trên `/system/status` và `RegisterRequest` chưa nhận `invite_code`; mặc định ẩn ô Mã mời và không gửi `invite_code`.
+
+| # | Tiêu chí | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| L1 | Bố cục 2 cột rộng (trái: 3D Rùa Bảo + bong bóng HTML + nút Tắt/Bật 3D; phải: form to rõ) / 1 cột < 768 px (cảm ứng nhỏ mặc định 2D tĩnh, nút dính đáy); form dùng được ngay; canvas `aria-hidden` | **ĐẠT** (360 px & bàn phím ảo **CHƯA KIỂM CHỨNG**) | `AuthPage.tsx`, `LoginScene.tsx`, `tokens.css` |
+| L2 | Hai tab `role="tablist"` + `?mode=`; thanh độ mạnh mật khẩu theo đúng quy tắc backend; ô Mã mời theo cờ; banner demo + `/privacy`; lỗi không lộ email/mật khẩu; máy chủ tắt `/health`; chống gửi trùng; chuyển hướng chỉ nội bộ | **ĐẠT** (mã mời backend thật: **chưa có ở backend**; tắt tunnel thật **CHƯA KIỂM CHỨNG**) | `auth.test.ts`, `auth.test.tsx`, `PrivacyPage.tsx` |
+| L3 | Quyết định 3D/2D (`shouldUse3D`) chạy TRƯỚC import động `three`: reduced-motion, "Tắt nhân vật 3D", không WebGL, máy yếu (≤ 2 nhân / ≤ 2 GB), cảm ứng < 768 px, `VITE_ENABLE_3D=false` | **ĐẠT** | `mascot3d.test.ts` (đủ mọi điều kiện) |
+| L4 | Cảnh 3D `LoginScene`: 1 Canvas, `frameloop="demand"`, `dpr ≤ 1,25`, bóng giả, toon/flat, ≤ 6k tam giác, ≤ 15 draw call, ~30 FPS, thở/chớp mắt hạt giống/nhìn theo chuột `±20°`/`±10°`/vẫy/nhún/sự kiện form, tạm dừng khi ẩn/rảnh > 3 s, bộ điều tiết có độ trễ, `webglcontextlost` → 2D, `MascotBoundary` | **ĐẠT** (FPS/CPU 60 s trên máy yếu & điện thoại thật **CHƯA KIỂM CHỨNG**) | **4.512 tam giác**, **15 draw call** (`mascot3d.test.tsx`); `mascot3d.test.ts` (bộ điều tiết, kẹp góc nhìn, tư thế) |
+| L5 | Dọn dẹp WebGL khi unmount (`dispose` geometry/material/renderer + `forceContextLoss`); mã sau đăng nhập không import `three`/`@react-three/*`; chunk `three` tách riêng, không preload | **ĐẠT** (kiểm WebGL context thật trên DevTools **CHƯA KIỂM CHỨNG**) | `mascot3d.test.ts`, `mascot3d.test.tsx`, `static.test.ts`; `dist/index.html` không preload `three` |
+| L6 | Test, làm hỏng ≥ 5 chỗ, build sạch, quét secret, báo dung lượng chunk | **ĐẠT** | `node:test` **59/59**, `vitest` **45/45**; **5/5** đột biến đỏ; `index-*.js` **382,58 kB** (gzip 120,02 kB), `AuthPage-*.js` **19,18 kB** (gzip 7,14 kB), `LoginScene-*.js` **185,52 kB** (gzip 59,13 kB), `three-*.js` **752,31 kB** (gzip 192,69 kB); quét secret 0 |
+
+### Checklist trình duyệt cho Trang đăng nhập / đăng ký 3D (CHƯA KIỂM CHỨNG)
+
+1. **Máy yếu & điện thoại thật (60 giây):** mở `/login`, đo FPS và CPU trong DevTools → Performance / Task Manager; xác nhận tự nghỉ khi rảnh > 3 s và điện thoại cảm ứng < 768 px rơi về 2D tĩnh.
+2. **Đăng nhập xong không còn WebGL context:** đăng nhập thành công → vào `/learn` → kiểm tra DevTools không còn WebGL context hoạt động.
+3. **`prefers-reduced-motion`:** bật trên hệ điều hành → tải `/login` chỉ hiện Rùa Bảo 2D tĩnh, không tải chunk `three`.
+4. **Màn hình 360 px & bàn phím ảo:** không cuộn ngang, nút chính dính đáy không che ô đang nhập.
+5. **Trình quản lý mật khẩu & bàn phím:** tự điền `username` + `current-password`/`new-password`; Tab không bị kẹt; dùng được nút "Tắt nhân vật 3D / Bật nhân vật 3D" bằng phím.
+6. **Cookie `Set-Cookie` qua rewrite Vercel → tunnel:** chưa kiểm chứng (và backend hiện chưa dùng cookie HttpOnly).
+7. **Tắt tunnel / backend:** mở `/login` → thấy `"Máy chủ demo đang tắt, thử lại sau"`, bật lại và bấm `"Thử lại"` → hiện lại form.

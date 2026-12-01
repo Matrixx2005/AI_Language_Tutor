@@ -1002,3 +1002,39 @@ Bảng nghiệm thu: `docs/WEEK5B_ACCEPTANCE.md`. Số đo: `experiments/README.
 - reduced-motion thật của hệ điều hành.
 - Chuyển tab rồi quay lại.
 - Nhân vật trông ra sao trên màn hình: chưa ai nhìn SVG thật; test chỉ kiểm cấu trúc và kích thước.
+
+## Tuần 8 — UI: Trang đăng nhập / đăng ký 3D nhẹ (2026-12-01)
+
+### Đã chạy
+
+- **Bước 0 & cài gói (sau khi người dùng đồng ý):** `npm install --dry-run` → cài ghim `three@0.187.0`, `@react-three/fiber@9.8.2`, `@types/three@0.187.0` (0 lỗ hổng npm audit). Không cài `drei`.
+  - Ghi nhận thiếu ở backend (không tự sửa backend): cookie `HttpOnly` + CSRF (A4) chưa có; cờ mã mời / `invite_code` (B3') chưa có.
+- **Cảnh 3D (`LoginScene` + `turtleGeometry.ts`):**
+  - Đo thực tế bằng mã: **4.512 tam giác** (≤ 6.000), **15 draw call** (≤ 15).
+  - Sửa cấu hình `vite.config.ts` (`manualChunks` chỉ tách `three/`): xác nhận `dist/index.html` **không** có `modulepreload` cho `three`.
+- **Làm hỏng code có chủ đích: 5/5 đột biến làm test đỏ**, khôi phục nguyên bản khớp SHA-256:
+  1. Bỏ điều kiện máy yếu (`shouldUse3D`) → đỏ (`tests/mascot3d.test.ts`).
+  2. Bỏ giới hạn góc nhìn (`clampGaze`) → đỏ (`tests/mascot3d.test.ts`).
+  3. Bỏ `forceContextLoss` khi unmount (`disposeSceneResources`) → đỏ (`tests/mascot3d.test.ts`).
+  4. Bỏ kiểm tra chuyển hướng nội bộ (`sanitizeRedirect`) → đỏ (`tests/auth.test.ts`).
+  5. Ghi token vào `localStorage` trong `AuthPage.tsx` → đỏ (`tests/static.test.ts`).
+- **Kết quả:**
+  - `npm test`: `node:test` **59/59**, `vitest` **45/45** (6 file).
+  - `npm run build`: sạch, 0 lỗi TypeScript.
+  - Dung lượng chunk:
+    - Chính `index-*.js`: **380,20 kB → 382,58 kB** (gzip **118,55 → 120,02 kB**).
+    - `AuthPage-*.js`: **19,18 kB** (gzip **7,14 kB**).
+    - `LoginScene-*.js` (tải động): **185,52 kB** (gzip **59,13 kB**).
+    - `three-*.js` (tách riêng, chỉ tải cùng `LoginScene`): **752,31 kB** (gzip **192,69 kB**).
+    - CSS `index-*.css`: **40,28 kB → 43,39 kB** (gzip **9,28 kB**).
+  - Quét secret trong `frontend/src/`: 0 khớp.
+
+### Chưa kiểm chứng (cần trình duyệt / thiết bị thật)
+
+- FPS và CPU trang đăng nhập 60 giây trên máy yếu và điện thoại thật.
+- Đăng nhập xong không còn WebGL context (kiểm trong DevTools).
+- `prefers-reduced-motion` ra 2D tĩnh.
+- Màn hình 360 px và bàn phím ảo không che nút/ô nhập.
+- Trình quản lý mật khẩu tự điền và lưu được; Tab không bị kẹt.
+- `Set-Cookie` qua rewrite Vercel → tunnel (và backend hiện chưa dùng cookie HttpOnly).
+- Trang "Máy chủ demo đang tắt, thử lại sau" khi tắt tunnel thật.

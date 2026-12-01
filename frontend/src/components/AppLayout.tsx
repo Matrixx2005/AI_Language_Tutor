@@ -3,8 +3,7 @@
  * cột phải tóm tắt (≥ 1100 px). Chưa đăng nhập: đầu trang đơn giản (đăng nhập / tạo tài khoản).
  */
 import { useState } from 'react'
-import { BookOpen } from 'lucide-react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { clearLanguageCache } from '../hooks/useLanguageInfo'
 import { useLearnerStatus } from '../hooks/useLearnerStatus'
@@ -66,20 +65,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   if (!loggedIn) {
     return (
       <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Chuyển tới nội dung chính</a>
         <DemoBanner />
-        <header className="border-b border-[var(--base-border)] bg-white">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-            <Link to="/login" className="flex min-h-12 items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-2xl bg-[var(--chat-soft)] text-[var(--chat-accent)]"><BookOpen size={20} aria-hidden="true" /></span>
-              <strong className="text-base">Học cùng bạn</strong>
-            </Link>
-            <nav aria-label="Tài khoản" className="flex items-center gap-2 text-sm">
-              <NavLink to="/login" className={({ isActive }) => `nav-link min-h-12 ${isActive ? 'nav-link-active' : ''}`}>Đăng nhập</NavLink>
-              <NavLink to="/register" className="pill-button" data-feature="chat">Tạo tài khoản</NavLink>
-            </nav>
-          </div>
-        </header>
-        <main id="main" className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12">{children}</main>
+        <main id="main" className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">{children}</main>
       </div>
     )
   }

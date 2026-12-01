@@ -21,9 +21,21 @@ test('không có dangerouslySetInnerHTML / innerHTML / eval trong src (mọi n�
   assert.deepEqual(bad.map((f) => f.path), [])
 })
 
-test('không dùng three/WebGL ở tuần này', () => {
-  const bad = sources.filter((f) => /from ['"](three|@react-three)|getContext\(['"]webgl/.test(f.text))
-  assert.deepEqual(bad.map((f) => f.path), [])
+test('mã sau đăng nhập KHÔNG import three/@react-three/* hay dùng WebGL; 3D chỉ có ở components/mascot3d', () => {
+  const rel = (p: string) => p.replace(/\\/g, '/').split('/src/')[1] ?? p
+  const badImports = sources.filter((f) => {
+    const r = rel(f.path)
+    if (r.startsWith('components/mascot3d/')) return false
+    return /from ['"](three|@react-three)/.test(f.text)
+  })
+  assert.deepEqual(badImports.map((f) => rel(f.path)), [])
+
+  const badWebgl = sources.filter((f) => {
+    const r = rel(f.path)
+    if (r.startsWith('components/mascot3d/') || r === 'lib/mascot3d.ts') return false
+    return /getContext\(['"]webgl/.test(f.text)
+  })
+  assert.deepEqual(badWebgl.map((f) => rel(f.path)), [])
 })
 
 test('token chỉ được đọc/ghi trong api/client.ts (sessionStorage), không ở localStorage', () => {
@@ -41,7 +53,10 @@ test('các trang tính năng gắn data-feature và MascotSlot', () => {
 
 // ---------- Tuần 8 UI: nhân vật nhẹ ----------
 
-const MASCOT_FILES = sources.filter((f) => /mascot|useMotionGate/i.test(f.path.replace(/\\/g, '/').split('/src/')[1] ?? ''))
+const MASCOT_FILES = sources.filter((f) => {
+  const r = f.path.replace(/\\/g, '/').split('/src/')[1] ?? ''
+  return /(components\/mascot\/|lib\/mascot\.ts|MascotSlot\.tsx|useMotionGate\.ts)/.test(r)
+})
 
 test('mã nhân vật không dùng requestAnimationFrame, WebGL hay canvas', () => {
   assert.ok(MASCOT_FILES.length >= 5)
@@ -77,4 +92,19 @@ test('nút viên thuốc: bóng đáy tĩnh, không filter/blur trong CSS dùng 
   assert.doesNotMatch(css, /filter\s*:|backdrop-filter|blur\(/)
   assert.doesNotMatch(css, /transition[^;]*box-shadow/)
   assert.match(css, /\.pill-button \{[^}]*box-shadow: 0 4px 0/)
+})
+
+// ---------- Tuần 8 UI: trang đăng nhập / đăng ký ----------
+
+const AUTH_FILES = sources.filter((f) => /(pages\/(Auth|Login|Register|Privacy)Page\.tsx|lib\/auth\.ts)$/.test(f.path.replace(/\\/g, '/')))
+
+test('trang đăng nhập/đăng ký không dùng requestAnimationFrame, không ghi token/mật khẩu vào storage hay console', () => {
+  assert.ok(AUTH_FILES.length >= 4)
+  const strip = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
+  for (const f of AUTH_FILES) {
+    const code = strip(f.text)
+    assert.doesNotMatch(code, /requestAnimationFrame/, f.path)
+    assert.doesNotMatch(code, /\b(localStorage|sessionStorage)\b/, f.path)
+    assert.doesNotMatch(code, /console\.(log|info|debug|warn|error)\s*\(/, f.path)
+  }
 })

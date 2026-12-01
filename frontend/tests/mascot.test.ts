@@ -10,7 +10,17 @@ import { buildExport, exportFileName } from '../src/lib/exportData.ts'
 
 test('MascotDirector: mọi sự kiện → biểu cảm đúng; sai thì thân thiện', () => {
   const expect: Record<MascotEvent, string> = {
-    thinking: 'think', answer_correct: 'happy', answer_wrong: 'oops', level_up: 'happy', review_due: 'idle', idle: 'idle', idle_long: 'sleepy',
+    thinking: 'think',
+    answer_correct: 'happy',
+    answer_wrong: 'oops',
+    level_up: 'happy',
+    review_due: 'idle',
+    idle: 'idle',
+    idle_long: 'sleepy',
+    auth_focus_password: 'cover_eyes',
+    auth_error: 'oops',
+    auth_success: 'happy',
+    auth_idle: 'sleepy',
   }
   for (const [event, expression] of Object.entries(expect)) assert.equal(directMascot(event as MascotEvent).expression, expression, event)
   assert.equal(directMascot('review_due', { dueCount: 3 }).bubble, 'Có 3 bài cần ôn hôm nay.')
@@ -18,6 +28,10 @@ test('MascotDirector: mọi sự kiện → biểu cảm đúng; sai thì thân 
   assert.doesNotMatch(directMascot('answer_wrong').bubble!, /sai|kém|tệ/i)
   assert.equal(directMascot('answer_correct').reaction, 'hop')
   assert.equal(directMascot('idle_long').reaction, null)
+  assert.equal(directMascot('auth_focus_password').reaction, null) // che mắt tức thì, không hoạt ảnh lặp
+  assert.equal(directMascot('auth_error').reaction, 'tilt')
+  assert.equal(directMascot('auth_success').reaction, 'hop')
+  assert.equal(directMascot('auth_idle').reaction, null)
   assert.ok(REACTION_MS >= 400 && REACTION_MS <= 700)
 })
 

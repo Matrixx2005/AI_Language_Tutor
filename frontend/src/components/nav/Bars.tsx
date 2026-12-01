@@ -10,7 +10,10 @@ export function DemoBanner() {
   return (
     <p role="note" className="demo-banner">
       <ShieldAlert size={16} aria-hidden="true" className="shrink-0" />
-      Bản demo — đừng nhập thông tin cá nhân (họ tên đầy đủ, số điện thoại, địa chỉ) vào ô chat hay bài làm.
+      <span>
+        Bản demo – đừng nhập thông tin cá nhân; gói miễn phí của Gemini có thể dùng dữ liệu.{' '}
+        <Link to="/privacy" className="underline font-bold">Chính sách riêng tư</Link>
+      </span>
     </p>
   )
 }

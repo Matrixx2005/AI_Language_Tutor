@@ -2,7 +2,9 @@
 
 Hệ thống hỗ trợ học tiếng Anh A1–B1 cho người Việt, dùng Retrieval-Augmented Generation (BM25 + BGE-M3 + RRF), Gemini Flash và cá nhân hóa học tập. Đồ án tốt nghiệp Khoa học máy tính.
 
-**Trạng thái:** Tuần 6A — mô hình người học (mức thành thạo theo chủ đề), ôn tập ngắt quãng Leitner, chọn bài có lý do (`/next` v2), dashboard, gia sư có ngữ cảnh người học; mô phỏng chính sách chọn bài (`experiments/README.md`, mục mô phỏng — **giả lập**, không phải người dùng thật). Nghiệm thu: [`docs/WEEK6A_ACCEPTANCE.md`](docs/WEEK6A_ACCEPTANCE.md); công thức: [`docs/PERSONALIZATION.md`](docs/PERSONALIZATION.md); kịch bản demo: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md). Trước đó — Tuần 4 — RAG: chat có ba chế độ `llm_only` / `dense` (BGE-M3 + Qdrant) / `hybrid` (BM25 + dense + RRF), trích dẫn nguồn [n] đã kiểm tra, số đo truy xuất thật trên dev (`experiments/README.md`). Nghiệm thu: [`docs/WEEK4_ACCEPTANCE.md`](docs/WEEK4_ACCEPTANCE.md), [`docs/WEEK3_ACCEPTANCE.md`](docs/WEEK3_ACCEPTANCE.md). Kế hoạch: [`docs/PROJECT_MASTER_PLAN.md`](docs/PROJECT_MASTER_PLAN.md).
+**Trạng thái (2026-12-01):** Tuần 8 — đang làm. Đã xong: giao diện React đầy đủ vòng học với thanh điều hướng dọc và nhân vật Rùa Bảo ([`docs/WEEK8_UI_ACCEPTANCE.md`](docs/WEEK8_UI_ACCEPTANCE.md)); xóa tài khoản và toàn bộ dữ liệu. Còn lại: triển khai, báo cáo, slide. Tuần 7 — giao diện React cho bài tập/ôn tập/tiến bộ và đánh giá đăng ký trước trên test split: Dense (Recall@3 = 1,00) không kém Hybrid (0,93), H1 không đủ bằng chứng ([`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md), [`docs/WEEK7_ACCEPTANCE.md`](docs/WEEK7_ACCEPTANCE.md)).
+
+Các tuần trước — Tuần 6A: mô hình người học (mức thành thạo theo chủ đề), ôn tập ngắt quãng Leitner, chọn bài có lý do (`/next` v2), dashboard, gia sư có ngữ cảnh người học; mô phỏng chính sách chọn bài (`experiments/README.md`, mục mô phỏng — **giả lập**, không phải người dùng thật). Nghiệm thu: [`docs/WEEK6A_ACCEPTANCE.md`](docs/WEEK6A_ACCEPTANCE.md); công thức: [`docs/PERSONALIZATION.md`](docs/PERSONALIZATION.md); kịch bản demo: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md). Trước đó — Tuần 4 — RAG: chat có ba chế độ `llm_only` / `dense` (BGE-M3 + Qdrant) / `hybrid` (BM25 + dense + RRF), trích dẫn nguồn [n] đã kiểm tra, số đo truy xuất thật trên dev (`experiments/README.md`). Nghiệm thu: [`docs/WEEK4_ACCEPTANCE.md`](docs/WEEK4_ACCEPTANCE.md), [`docs/WEEK3_ACCEPTANCE.md`](docs/WEEK3_ACCEPTANCE.md). Kế hoạch: [`docs/PROJECT_MASTER_PLAN.md`](docs/PROJECT_MASTER_PLAN.md).
 
 Hướng dẫn dưới đây viết cho **Windows + PowerShell**, chạy từ thư mục gốc dự án trừ khi ghi khác. Làm lần lượt từ bước 1 đến bước 7.
 
@@ -94,7 +96,7 @@ Mở `.env`, điền hai giá trị trên. `.env` đã nằm trong `.gitignore` 
 | `AUTH_REGISTER_PER_IP_PER_HOUR` | không (`10`) | Số lần đăng ký mỗi giờ mỗi IP |
 | `USER_TIMEZONE` | không (`Asia/Ho_Chi_Minh`) | Ranh giới "ngày" cho giới hạn theo ngày |
 | `TRUSTED_PROXY_COUNT` | không (`0`) | Số proxy tin cậy; `0` = không đọc `X-Forwarded-For`. Chỉ đổi khi triển khai sau proxy (Tuần 8) |
-| `EMBEDDING_MODEL`, `QDRANT_URL` | chưa dùng | Dành cho Tuần 4 |
+| `EMBEDDING_MODEL`, `QDRANT_URL` | không (mặc định `BAAI/bge-m3`, `http://127.0.0.1:6333`) | Model nhúng và địa chỉ Qdrant cho RAG (xem mục RAG) |
 
 Frontend (tùy chọn): `frontend/.env.example` có `VITE_API_BASE_URL` (mặc định `http://127.0.0.1:8000/api/v1`). Chỉ cần tạo `frontend/.env.local` khi đổi địa chỉ backend. Biến `VITE_*` bị nhúng vào trang web công khai — không đặt secret ở đó.
 
@@ -117,7 +119,7 @@ Chạy từ thư mục `backend/`:
 cd backend
 alembic upgrade head               # DB chính
 alembic -x db=test upgrade head    # DB test (cần cho pytest)
-alembic current                    # → a4c9e2f17b30 (head)
+alembic current                    # → 88919251c4c0 (head)
 cd ..
 ```
 
@@ -298,7 +300,7 @@ Giao diện tiếng Việt: đăng ký → đăng nhập → **Học hôm nay** 
 
 | Trang | Nội dung |
 | --- | --- |
-| **Khung (Tuần 8 UI)** | Thanh dọc bên trái 5 mục (Học · Bài tập · Ôn tập · Tiến bộ · Lỗi của tôi) + "Xem thêm" (Hồ sơ, Kiểm tra đầu vào, Xuất dữ liệu, Xóa tài khoản, Đăng xuất), thu gọn được; dưới 768 px thành thanh tab dưới đáy; cột phải ≥ 1100 px. Nhân vật **Rùa Bảo** (SVG + CSS, chỉ transform/opacity, tự tắt khi giảm chuyển động / tab ẩn / máy yếu). Hồ sơ → **Giảm chuyển động**, **Ẩn nhân vật**. Chi tiết: [`docs/UI_NAV.md`](docs/UI_NAV.md), [`docs/MASCOT.md`](docs/MASCOT.md). Chỉ khi `npm run dev`: trang `/mascot-lab` |
+| **Khung (Tuần 8 UI)** | Thanh dọc bên trái 5 mục (Học · Bài tập · Ôn tập · Tiến bộ · Lỗi của tôi) + "Xem thêm" (Hồ sơ, Kiểm tra đầu vào, Xuất dữ liệu, Xóa tài khoản, Đăng xuất), thu gọn được; dưới 768 px thành thanh tab dưới đáy; cột phải ≥ 1100 px. Nhân vật **Rùa Bảo** 2D (SVG + CSS, chỉ transform/opacity) cho các trang học; trang **Đăng nhập / Tạo tài khoản** (`/login`, `/register`) có **Rùa Bảo 3D nhẹ** (`three` tách chunk riêng, tải động, tự rơi về 2D tĩnh trên máy yếu/giảm chuyển động/tắt 3D, unmount + `forceContextLoss` khi rời trang) và trang tĩnh `/privacy`. Chi tiết: [`docs/UI_NAV.md`](docs/UI_NAV.md), [`docs/MASCOT.md`](docs/MASCOT.md). Chỉ khi `npm run dev`: trang `/mascot-lab` |
 | `/learn` — **Bài tập** (cam) | Bài tiếp theo kèm **lý do đề xuất**; làm đủ 5 dạng (trắc nghiệm phím 1–4, điền từ, sửa lỗi, sắp xếp câu bằng nút từ, dịch); bài AI chấm hiện "đang chờ chấm" và **tự chấm lại tối đa 3 lần** (5/10/20 giây, theo Retry-After); đáp án chỉ hiện **sau khi chấm**; sao, hộp ôn; phím `N` = bài tiếp theo; "Hỏi gia sư về bài này" |
 | `/review` — **Ôn** (xanh lam) | Bài đến hạn hôm nay (huy hiệu số bài trên thanh điều hướng), làm lần lượt, báo lên/xuống hộp Leitner, tổng kết, trạng thái trống |
 | `/dashboard` — **Tiến bộ** (trung tính ấm) | Chuỗi ngày, mục tiêu ngày (đổi được), hoạt động 14 ngày (SVG + bảng thay thế), độ chính xác và sao theo lần làm đầu, thành thạo theo chủ đề (có nhãn chữ), lỗi hay gặp, **đề xuất** lên cấp (người học tự bấm) |
