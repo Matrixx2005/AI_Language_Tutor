@@ -394,3 +394,9 @@ Các dạng khác không đổi (cloze 21, error_correction 24, mcq 31, translat
 - **B4:** 0 lỗi 5xx; độ trễ chat tăng tuyến tính theo số người do nhúng BGE-M3 trên CPU.
 
 **Gemini thật Tuần 7: 103/150** (B2 93 + B3 10; không thử lại, không dùng LLM làm giám khảo).
+
+**Kiểm mã băm:**
+- Các file `.sha256` được tính trên bản ghi ra đĩa Windows (xuống dòng CRLF). Git lưu file với LF.
+- Trên Windows, `sha256sum <file>.json` khớp trực tiếp.
+- Trên Linux/macOS, đổi LF → CRLF trước khi so: `git show HEAD:experiments/<file>.json | sed 's/$/\r/' | sha256sum`.
+- Đã kiểm khớp cho cả 3 file (B1, B2, B3).
