@@ -1,0 +1,48 @@
+{
+  "files": {
+    "languages/en.yaml": "d0d5e90b0592b2597ad60d2edd1971ea549b55b90695b8744620c6c4ccace656",
+    "data/processed/grammar_lessons_v1.json": "6f8da40b0b7db517aa0b251146d21684a7f1b6d273c59b3e6cbac1942d3654a7",
+    "data/evaluation/rag_queries_v2.json": "f55985cd46dfd72d8388de34c1afed5c3beadd50ccd4c797a2fd5fd06af1d3ae",
+    "prompts/en/tutor.md": "df915fc825e606b497034f465c9e843e9f7b200f4ec8b44f2bf7ff2d91216d5f",
+    "prompts/en/tutor_rag.md": "9124829765aa03ee9256f86f42ef69ffcfb3f8bbd838dd16da150ca226472d20",
+    "prompts/en/tutor_low_confidence.md": "506276b3503c9e9d33f726f8f62a6990427c347a8f78e19695b550dfd2cada6a",
+    "backend/app/retrieval/citations.py": "f5899c4653b499137a5ff51edf59a8c8459954d75a78d3d0430f0596b42b7142",
+    "backend/app/retrieval/hybrid.py": "45ceee0853d2d58eeea2beb359a4c980b70a5febf08e7f8234fe102fc734ce78",
+    "backend/app/retrieval/bm25.py": "be03534c3b39899a90106681a0b4f35ca8263c65e8f65d522d7630a497d751b0",
+    "backend/app/retrieval/rrf.py": "e28c3be2deaa6624d8bbe9dbade8c39ed0534ac23ed9273cfb7e5cd13e8e9111",
+    "scripts/eval_retrieval.py": "1dd12cbe80866b180cc5c96fa6cb9c65515c4d3dc3bdce8eb469fd5573828268",
+    "scripts/eval_answers.py": "9f68b999af8f01e108019e8c1aa3e673367a60684c3016fcf974582d023c3153",
+    "scripts/eval_adversarial.py": "efed8f7378fde69f76ef62d9b8a9cc9d7e1d64c21b7c17095854ea972b0e5645",
+    "scripts/eval_common.py": "ea141da529e4f373412b163bb2d11b5a3ed6b571507548fe563cc5a14f1d0487"
+  },
+  "missing": [],
+  "config": {
+    "llm_model_id": "gemini-3.5-flash-lite",
+    "llm_max_output_tokens": 1024,
+    "llm_timeout_seconds": 30.0,
+    "rag_top_k": 3,
+    "rag_rrf_k": 60,
+    "rag_candidates": 20,
+    "embedding_model": "BAAI/bge-m3",
+    "embedding_model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "llm_provider": "gemini",
+    "llm_max_retries": 0,
+    "llm_fallback_model_ids": "",
+    "rag_query_rewrite": false,
+    "rag_min_confidence": null,
+    "rag_filter_level": false,
+    "rag_index_keywords_vi": false,
+    "learner_context_in_tutor": false,
+    "chat_history_turns": 0
+  },
+  "index": {
+    "collection": "lessons_en",
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "dim": 1024,
+    "n_chunks": 33,
+    "chunk_hashes_sha256": "f257f4991a77a9ece5b5a7a68b6074b63adc7af83e27bedfb5aea011094639a5",
+    "points_count": 33
+  },
+  "manifest_sha256": "ffa4e9e8bfa2d4285e07a1a3449135ecca7291fdda59caa68c4803127d6e0010"
+}

@@ -139,6 +139,20 @@ def evaluate(method: str, settings, queries: list[dict]) -> dict:
     }
 
 
+def test_split_refusal(args) -> str | None:
+    """Tuần 7B (đăng ký trước): test split chạy ĐÚNG MỘT LẦN, chỉ với bộ v2, đủ 3 phương pháp, cấu hình khớp manifest đóng băng."""
+    done = sorted(OUT_DIR.glob("retrieval_test_*.json"))
+    if done:
+        return f"test split đã chạy ({done[0].name}). Không chạy lại."
+    if args.queries != "v2" or args.keywords not in ("settings", "off") or set(args.methods.split(",")) != {"bm25", "dense", "hybrid"}:
+        return "test split chỉ chạy đúng cấu hình đã đăng ký: --queries v2, --methods bm25,dense,hybrid, keywords_vi tắt."
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from eval_freeze import check
+
+    diffs = check()
+    return f"cấu hình lệch manifest đóng băng: {diffs}" if diffs else None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--methods", default="bm25,dense,hybrid")
@@ -151,6 +165,11 @@ def main() -> int:
     if args.split == "test" and not args.allow_test:
         print(f"TỪ CHỐI: test split chỉ chạy khi có {TEST_FLAG} (test split để dành cho Tuần 7).", file=sys.stderr)
         return 2
+    if args.split == "test":
+        refusal = test_split_refusal(args)
+        if refusal:
+            print(f"TỪ CHỐI: {refusal}", file=sys.stderr)
+            return 2
 
     base = get_settings()
     variants = {"settings": [base.rag_index_keywords_vi], "off": [False], "on": [True], "both": [False, True]}[args.keywords]
@@ -187,7 +206,17 @@ def main() -> int:
     }
     OUT_DIR.mkdir(exist_ok=True)
     stamp = started_at.strftime("%Y%m%dT%H%M%SZ")
-    (OUT_DIR / f"retrieval_{args.split}_{stamp}.json").write_text(json.dumps(run, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out_path = OUT_DIR / f"retrieval_{args.split}_{stamp}.json"
+    out_path.write_text(json.dumps(run, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.split == "test":  # Tuần 7B: kết quả bất biến — ghi hash bên cạnh và đặt chỉ-đọc
+        import hashlib
+        import os
+        import stat
+
+        digest = hashlib.sha256(out_path.read_bytes()).hexdigest()
+        out_path.with_suffix(".sha256").write_text(f"{digest}  {out_path.name}\n", encoding="utf-8")
+        os.chmod(out_path, stat.S_IREAD | stat.S_IRGRP | stat.S_IROTH)
+        run["output_sha256"] = digest
     summary = {k: v for k, v in run.items() if k != "results"} | {
         "results": [{"method": r["method"], "index_keywords_vi": r["index_keywords_vi"], **r["overall"], **r["latency_ms"]} for r in results]
     }
