@@ -1,0 +1,11 @@
+{
+  "week": 8,
+  "updated_at": "2026-12-01T20:58:00+07:00",
+  "budget_cap_calls": 40,
+  "actual_real_gemini_calls": 0,
+  "breakdown": {
+    "A7_real_adversarial_rerun": 0,
+    "other": 0
+  },
+  "note": "Chưa gọi Gemini thật trong phiên Tuần 8 này (0/40). Khi chủ dự án muốn chạy lại ≤ 10 ca đối kháng thật (A7), cập nhật sổ này."
+}

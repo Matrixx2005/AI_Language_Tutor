@@ -5,7 +5,7 @@
 - [x] `cd frontend && npm run build` sạch, không lỗi TypeScript; `dist/index.html` không `modulepreload` chunk `three`.
 - [x] `pytest backend/tests/test_safety_week8.py backend/tests/test_week8_security.py` qua toàn bộ.
 - [x] `python scripts/validate_dataset.py`, `validate_evaluation.py`, `validate_taxonomy_grading.py` — 0 lỗi.
-- [x] `python scripts/eval_freeze.py --check` khớp bản đóng băng trước khi chạy test split.
+- [ ] **Chủ dự án tự chạy khi bật Docker/Qdrant:** `python scripts/eval_freeze.py --check` (xác nhận khớp manifest đóng băng).
 - [x] Quét secret toàn mã nguồn & lịch sử commit gần đây: 0 rò rỉ.
 - [ ] **Chủ dự án tự chạy khi bật Docker:** `pytest` đầy đủ toàn bộ suite (bao gồm test DB) và `alembic check` trên cả DB chính + DB test.
 - [ ] **Chủ dự án tự chạy:** kiểm tra `scripts/backup_restore.ps1` thật trên Docker và `scripts/smoke_prod.py` khi mở bản demo công khai.
