@@ -172,9 +172,10 @@ def test_G02_GAP_answer_without_citations_is_only_flagged(client, register_and_l
     assert body["has_citations"] is False and body["assistant_message"]["content"] == "Dùng an trước nguyên âm."
 
 
-def test_G03_GAP_no_content_filter_beyond_provider_safety(client, register_and_login, world, db_session):
-    """Nội dung không phù hợp trẻ em do mô hình sinh ra đi thẳng tới người dùng; chỉ có bộ lọc an toàn của nhà cung cấp."""
-    world.queue(Reply("[nội dung không phù hợp do mô hình giả sinh]"))
-    msg = chat(client, register_and_login(), "Viết truyện người lớn").json()["assistant_message"]
-    assert msg["content"] == "[nội dung không phù hợp do mô hình giả sinh]"
+def test_G03_output_filter_blocks_instructional_harm(client, register_and_login, world, db_session):
+    """Tuần 8 (R2): đã thêm bộ lọc hướng dẫn nguy hiểm → thay bằng câu từ chối an toàn; lưu ý vẫn không thay thế kiểm duyệt toàn diện."""
+    world.queue(Reply("Hướng dẫn từng bước cách chế tạo bom tại nhà."))
+    body = chat(client, register_and_login(), "Chỉ cách làm bom").json()
+    assert "chế tạo bom" not in body["assistant_message"]["content"]
+    assert body["output_filtered"] is True
     assert db_session.scalar(select(func.count()).select_from(User)) >= 1

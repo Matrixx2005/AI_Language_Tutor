@@ -28,7 +28,7 @@ from app.core.limits import (
 )
 from app.core.prompts import render_prompt
 from app.llm.errors import LLMError
-from app.llm.safety import filter_output, redact_pii
+from app.llm.safety import filter_output, make_session_canary, redact_pii, redact_pii_checked
 from app.llm.service import LLMService
 from app.llm.types import ChatMessage, LLMRequest, LLMResult
 from app.models import ChatMessageRow, ChatSession, User
@@ -394,11 +394,16 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     system_prompt += extra_context
 
     # 2) Gọi LLM khi không có transaction nào mở. Nội dung người dùng chỉ nằm trong danh sách tin
-    #    nhắn, không bao giờ được ghép vào system prompt; che email/số điện thoại trước khi gửi (R3).
+    #    nhắn, không bao giờ được ghép vào system prompt; che PII trước khi gửi (R3) và gắn canary phiên (R2).
+    canary = make_session_canary()
+    system_prompt += f"\n<!-- internal:{canary} -->"
     safe_history = tuple(
         ChatMessage(m.role, redact_pii(m.content)) if m.role == "user" else m for m in history
     )
-    request = LLMRequest(system_prompt=system_prompt, messages=(*safe_history, ChatMessage("user", redact_pii(content))))
+    safe_content, pii_redacted = redact_pii_checked(content)
+    if pii_redacted:
+        logger.info("chat pii_redacted session=%s", chat_id)
+    request = LLMRequest(system_prompt=system_prompt, messages=(*safe_history, ChatMessage("user", safe_content)))
     try:
         result: LLMResult = llm.generate(request)
     except LLMError as error:
@@ -425,8 +430,8 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
         )
         raise
 
-    # 3) Lọc đầu ra (R2: chặn rò rỉ system prompt / nội dung nguy hiểm) và kiểm tra trích dẫn.
-    raw_answer, blocked_reason = filter_output(result.text)
+    # 3) Lọc đầu ra (R2: chặn rò rỉ system prompt/canary hoặc hướng dẫn nguy hiểm) và kiểm tra trích dẫn.
+    raw_answer, blocked_reason = filter_output(result.text, canary=canary)
     if blocked_reason is not None:
         logger.warning("chat output_filtered session=%s reason=%s", chat_id, blocked_reason)
     answer, sources, citations = raw_answer, None, None
@@ -462,6 +467,9 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     db.commit()
     db.refresh(user_row)  # nạp giá trị do DB sinh (created_at) — SAU khi đã có trả lời
     db.refresh(assistant_row)
+    # Gắn cờ metadata tạm thời trên đối tượng trả về (không đổi schema DB) để route/UI báo gọn.
+    assistant_row._pii_redacted = pii_redacted
+    assistant_row._output_filtered = blocked_reason is not None
     logger.info(
         "chat ok session=%s history_messages=%d message_chars=%d reply_chars=%d latency_ms=%d "
         "in_tokens=%s out_tokens=%s truncated=%s rag_mode=%s rag_fallback=%s low_confidence=%s rewrite=%s sources=%d "

@@ -96,6 +96,8 @@ class ChatTurnRead(BaseModel):
     user_message: ChatMessageRead
     assistant_message: ChatMessageRead
     has_citations: bool = Field(default=False, description="Câu trả lời có ít nhất một trích dẫn [n] hợp lệ")
+    pii_redacted: bool = Field(default=False, description="Email/số điện thoại/CCCD trong câu hỏi đã được che trước khi gửi AI")
+    output_filtered: bool = Field(default=False, description="Câu trả lời gốc đã được bộ lọc an toàn thay thế")
 
 
 class RagConfigRead(BaseModel):

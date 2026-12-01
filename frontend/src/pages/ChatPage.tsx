@@ -57,6 +57,7 @@ export function ChatPage() {
   const [ragConfig, setRagConfig] = useState<RagConfig | null>(null)
   /** '' = theo chế độ mặc định của máy chủ. */
   const [ragMode, setRagMode] = useState<RagMode | ''>('')
+  const [safetyNotice, setSafetyNotice] = useState('')
   const countdown = useCountdown()
   /** Tuần 7A: "Hỏi gia sư về bài này" mở /chat?attempt=<id>; máy chủ kiểm tra bài làm thuộc người dùng và đã chấm. */
   const [searchParams, setSearchParams] = useSearchParams()
@@ -152,6 +153,15 @@ export function ChatPage() {
         setSelectedId(sessionId)
       }
       const turn = await api.sendChatMessage(sessionId, trimmed, ragMode || undefined, attemptId || undefined)
+      if (turn.pii_redacted && turn.output_filtered) {
+        setSafetyNotice('Thông tin cá nhân trong câu hỏi đã được che trước khi gửi AI, và câu trả lời đã được lọc an toàn.')
+      } else if (turn.pii_redacted) {
+        setSafetyNotice('Email hoặc số điện thoại/CCCD trong câu hỏi đã được tự động che trước khi gửi AI.')
+      } else if (turn.output_filtered) {
+        setSafetyNotice('Câu trả lời gốc đã được bộ lọc an toàn thay thế để phù hợp việc học tiếng Anh.')
+      } else {
+        setSafetyNotice('')
+      }
       if (attemptId) clearAttempt() // chỉ gắn bài làm vào câu hỏi đầu tiên
       if (!isForCurrentSession(sessionId, selectedIdRef.current)) {
         // Người dùng đã sang phiên khác (nút đổi phiên bị khóa khi đang gửi, đây là lớp chặn thứ hai):
@@ -244,6 +254,7 @@ export function ChatPage() {
       </button>
     </div>
 
+    {safetyNotice && <p role="status" aria-live="polite" className="status-info mb-4 rounded-2xl px-4 py-2.5 text-sm">{safetyNotice}</p>}
     {attemptId && <div role="status" className="status-info mb-5 flex flex-wrap items-start gap-3 rounded-2xl px-4 py-3 text-sm">
       <FileQuestion size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
       <p className="min-w-0 flex-1">Câu hỏi tiếp theo sẽ kèm <strong>bài làm đã chấm</strong> của bạn: gia sư thấy câu trả lời của bạn, đáp án và bài học liên quan.</p>

@@ -100,6 +100,8 @@ export interface ChatTurn {
   user_message: ChatMessage
   assistant_message: ChatMessage
   has_citations: boolean
+  pii_redacted?: boolean
+  output_filtered?: boolean
 }
 
 // ---------- Placement (khớp backend/app/schemas/placement.py) ----------

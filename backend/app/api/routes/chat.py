@@ -64,4 +64,6 @@ def send_message(
         user_message=ChatMessageRead.model_validate(user_row),
         assistant_message=assistant,
         has_citations=any(s.cited for s in assistant.sources or []),
+        pii_redacted=bool(getattr(assistant_row, "_pii_redacted", False)),
+        output_filtered=bool(getattr(assistant_row, "_output_filtered", False)),
     )
