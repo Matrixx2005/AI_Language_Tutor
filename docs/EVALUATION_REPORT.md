@@ -98,6 +98,14 @@ Nhận xét:
 - **LLM-only:** trả lời cả 3 truy vấn none như kiến thức thật (thì tương lai hoàn thành tiếp diễn, phrasal verb với *get*, câu giả định) mà không nói rằng ứng dụng không có bài đó. Đây là đúng hành vi mà RAG được thiết kế để tránh.
 - **Phát hiện "từ chối"** dùng mẫu biểu thức chính quy viết trước khi chạy. Đối chiếu thủ công cả 9 câu trả lời none (`answers_test_*.json`): 6/6 câu RAG từ chối đúng; 3/3 câu LLM-only không từ chối. Không thấy phát hiện sai.
 
+**Phát hiện SAU khi xem kết quả (không có trong đăng ký trước — chỉ mô tả, không kiểm định):**
+- **19/93 câu trả lời bị cắt giữa chừng** vì chạm trần `LLM_MAX_OUTPUT_TOKENS = 1024`. Trần này tính cả token "suy nghĩ" của Gemini; mọi câu bị cắt đều dừng ở 1020 token đầu ra.
+- Chia theo chế độ: **dense 9/31, hybrid 9/31, LLM-only 1/31**. Câu trả lời RAG dài hơn vì theo cấu trúc Quy tắc / Cấu trúc / Ví dụ / Lỗi thường gặp / Tự kiểm tra, cộng thêm phần suy nghĩ, nên bị cắt nhiều hơn.
+- Hệ thống có đánh dấu `truncated`, và giao diện hiện "Câu trả lời có thể bị cắt", nhưng câu trả lời vẫn không dùng được.
+- **1/93 câu (hybrid) có văn bản nháp của mô hình** ("Refine Text formatting…", "Level A2 appropriate? Yes.") nằm trong phần trả lời thường. Phần `thought` có đánh dấu đã được lọc; đây là mô hình tự viết nháp ra phần hiển thị.
+- **Hệ quả cho việc diễn giải:** chỉ số tự động ở Bảng 3 (trích dẫn) ít bị ảnh hưởng, nhưng **chất lượng câu trả lời RAG bị đánh giá thấp hơn mức hệ thống có thể đạt** nếu không bị cắt. Đây là **lỗi cấu hình của hệ thống**, được báo cáo đúng như đã xảy ra. Câu trả lời trên test split **không được sinh lại**, vì sinh lại chọn lọc những câu xấu sẽ làm hỏng đánh giá đăng ký trước.
+- **Hướng sửa** (đánh giá trên dữ liệu MỚI, không dùng test split): tăng `LLM_MAX_OUTPUT_TOKENS` (ví dụ 2048) hoặc giảm mức suy nghĩ; nếu câu trả lời vẫn bị cắt thì tự sinh lại một lần hoặc báo rõ cho người học.
+
 **Chấm thủ công:** `docs/HUMAN_RATING.csv` gồm 30 câu, 10 câu mỗi chế độ, thứ tự trộn, đã bỏ `[n]`.
 - **CHƯA CÓ ĐIỂM**: chờ người dùng chấm. Sau khi chấm, chạy `python scripts/eval_answers.py --score-rating docs/HUMAN_RATING.csv`.
 - Hạn chế của việc che chế độ: câu LLM-only dài hơn và không có câu "gợi ý ngoài bài học", nên người chấm có thể đoán được chế độ.
