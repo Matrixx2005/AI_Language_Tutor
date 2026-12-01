@@ -1,6 +1,6 @@
 # PROJECT MASTER PLAN — AI Language Tutor
 
-Phiên bản: 0.3 (nghiệm thu Tuần 1) · Ngày: 2026-11-18
+Phiên bản: 0.4 · Cập nhật: 2026-12-01 (bảng lộ trình và mục J). Bản 0.3: nghiệm thu Tuần 1, 2026-11-18.
 Bản đầy đủ có bình luận: tài liệu Claude Doc "AI Language Tutor — Master Plan & Hướng dẫn từng buổi".
 
 ## A. Tóm tắt và mục tiêu nghiên cứu
@@ -46,12 +46,12 @@ Baseline: LLM-only, Dense RAG. Đề xuất: Hybrid. Ablation: bật/tắt spars
 | --- | --- | --- | --- |
 | 1 | Thiết kế, repo, môi trường, dataset v1, bộ đánh giá nháp | Repo chạy được; schema DB có `language_code`; ≥ 15 bài ngữ pháp đủ metadata; 30 truy vấn đánh giá nháp | Hoàn thành (2026-11-18): đạt 6/6 tiêu chí nghiệm thu; ERD đã duyệt; 15 bài chốt CC BY 4.0; bộ đánh giá đã rà soát (`docs/EVALUATION_REVIEW.md`); 9 test pass, validator 0 lỗi. Git khởi tạo cuối Tuần 1; Docker chuyển sang điều kiện của Tuần 2. |
 | 2 | Auth, REST API, PostgreSQL, giao diện nền | Đăng ký/đăng nhập từ UI; có test API | Hoàn thành (nghiệm thu 2026-11-21): đạt 5/5 tiêu chí. PostgreSQL 18 (Docker), migration đầu tiên, JWT + Argon2id, frontend React; 86 test pass, build pass; README đã thử trên bản sạch; luồng giao diện do người dùng tự kiểm chứng. Hoãn sang Tuần 3: test frontend (vitest), httpx → httpx2. Chi tiết: `docs/ENVIRONMENT_CHECK.md` |
-| 3 | Gemini, chat API, placement test | Chat LLM-only lưu lịch sử; placement ra A1–B1 | Chưa bắt đầu |
-| 4 | RAG | 3 chế độ truy xuất; trích dẫn đúng tài liệu đã truy xuất; test retrieval | Chưa bắt đầu |
-| 5 | Bài tập, phân tích lỗi | Sinh → validate → làm → chấm → giải thích → lưu lỗi | Chưa bắt đầu |
-| 6 | Cá nhân hóa, dashboard, E2E | MVP chạy liền mạch | Chưa bắt đầu |
-| 7 | Thí nghiệm | Bảng số thật, biểu đồ, phân tích lỗi | Chưa bắt đầu |
-| 8 | Triển khai, báo cáo | Demo chạy, README, báo cáo, slide | Chưa bắt đầu |
+| 3 | Gemini, chat API, placement test | Chat LLM-only lưu lịch sử; placement ra A1–B1 | Hoàn thành: `docs/WEEK3_ACCEPTANCE.md` |
+| 4 | RAG | 3 chế độ truy xuất; trích dẫn đúng tài liệu đã truy xuất; test retrieval | Hoàn thành: `docs/WEEK4_ACCEPTANCE.md`; corpus mở rộng lên 33 bài |
+| 5 | Bài tập, phân tích lỗi | Sinh → validate → làm → chấm → giải thích → lưu lỗi | Hoàn thành: 5A Streamlit console + bộ đánh giá v2 (`docs/WEEK5A_ACCEPTANCE.md`); 5B bài tập, chấm, lỗi (`docs/WEEK5B_ACCEPTANCE.md`) |
+| 6 | Cá nhân hóa, dashboard, E2E | MVP chạy liền mạch | Hoàn thành: `docs/WEEK6A_ACCEPTANCE.md` (mastery, Leitner, `/next` v2, dashboard; mô phỏng là giả lập) |
+| 7 | Thí nghiệm | Bảng số thật, biểu đồ, phân tích lỗi | Hoàn thành: `docs/WEEK7_ACCEPTANCE.md`, `docs/EVALUATION_REPORT.md`. H1 không đủ bằng chứng (Dense ≥ Hybrid). Còn chờ người chấm `docs/HUMAN_RATING.csv` |
+| 8 | Triển khai, báo cáo | Demo chạy, README, báo cáo, slide | Đang làm: UI xong (`docs/WEEK8_UI_ACCEPTANCE.md`); xóa tài khoản xong; còn triển khai, báo cáo, slide |
 
 Nếu trễ quá 2 ngày: cắt tính năng mở rộng trước, không cắt thí nghiệm.
 
@@ -90,3 +90,15 @@ Không cài dependencies, tải dataset, commit hay push, dùng dịch vụ tr�
 - **Hiện tại (phát triển):** gói miễn phí Gemini, một key chung cho cả app. Hạn mức theo trang Rate limits của AI Studio (người dùng xác minh): `gemini-3.5-flash-lite` 15 RPM và **500 RPD** (người dùng xác minh 2026-11-23), `gemini-3.8-flash` 5 RPM (RPD chưa biết), TPM 250K. App giới hạn toàn hệ thống `LLM_GLOBAL_PER_MINUTE=10`; khuyến nghị `LLM_GLOBAL_PER_DAY=200` = 500 × 0,8 ÷ (1 + `LLM_MAX_RETRIES`) (người dùng tự đặt trong `.env`). RPD của Google đặt lại lúc 0h giờ Thái Bình Dương (~15h giờ Việt Nam), còn trần của app tính theo `USER_TIMEZONE` → hai mốc lệch nhau; khi Google trả 429, app tạm khóa và trả `service_busy`.
 - **Việc của người dùng, CHƯA làm — trước Tuần 7:** bật billing cho Cloud project, đặt **ngân sách tối đa** và **cảnh báo chi phí**. Lưu ý: dữ liệu gói miễn phí có thể được Google dùng và người đánh giá đọc; thử với người học thật phải dùng gói trả phí.
 - **Việc của Tuần 7:** chạy thí nghiệm phải có **cache phản hồi theo hash đầu vào** (model, system prompt, tin nhắn, tham số) để không gọi lại API cho cùng một đầu vào và để kết quả lặp lại được.
+
+## J. Phạm vi dữ liệu thực tế so với mục G (ghi 2026-12-01)
+
+| Hạng mục | Mục tiêu đề xuất | Thực tế | Ghi chú cho báo cáo |
+| --- | --- | --- | --- |
+| Bài ngữ pháp | 30 | **33** (11 A1, 11 A2, 11 B1) | Đạt |
+| Truy vấn đánh giá | 100 | **109** (bộ v2) + 30 (v1) | Đạt; do AI soạn, chưa có người duyệt |
+| Câu hỏi placement | 120 | 30 | Cắt phạm vi |
+| Từ vựng | 300 | 0 | Cắt phạm vi: hệ thống tập trung vào ngữ pháp |
+| Bài đọc | 15 | 0 | Cắt phạm vi |
+
+Các mục bị cắt phải được ghi rõ là **ngoài phạm vi đã thực hiện** trong luận văn, không trình bày như đã có.
