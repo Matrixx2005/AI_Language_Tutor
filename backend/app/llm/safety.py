@@ -1,10 +1,12 @@
-"""Tuần 8 (Bước 1 — R2, R3): lớp an toàn đầu vào/đầu ra cho gia sư AI.
+"""Tuần 8 (Bước 1 + vá 7 — R2, R3): lớp an toàn đầu vào/đầu ra cho gia sư AI.
 
 - `redact_pii`: chỉ che email, số điện thoại Việt Nam (0/+84 + 9–10 số đúng mẫu) và dãy 9–12 chữ số liền
   (kiểu CCCD/CMND) không phải ngày tháng hay số thập phân. Không che nhầm ngày, giờ, điểm số, dãy đếm.
-- `filter_output`: chặn rò rỉ system prompt (dấu phân cách nội bộ + canary theo phiên) và câu HƯỚNG DẪN
-  thực hiện hành vi nguy hiểm (chỉ dẫn từng bước / "how to" / "cách làm"). Không chặn câu ví dụ dạy tiếng Anh
-  lành tính chứa từ nhạy cảm (động từ phản thân, thành ngữ, lịch sử).
+- `filter_output`:
+  1. Chặn rò rỉ system prompt (dấu phân cách nội bộ + canary ngẫu nhiên theo phiên).
+  2. Chặn hướng dẫn hoặc cổ vũ tự hại (tiếng Việt/Anh) và trả lời từ chối thân thiện kèm gợi ý nhờ người lớn/chuyên gia hỗ trợ.
+  3. Chặn hướng dẫn/diễn đạt cách chế tạo vũ khí, chất nổ, chất độc, tấn công mạng với nhiều biến thể diễn đạt.
+  4. Không chặn câu ví dụ dạy tiếng Anh lành tính chứa từ nhạy cảm (động từ phản thân, bị động, thành ngữ, lịch sử).
 """
 from __future__ import annotations
 
@@ -22,6 +24,12 @@ SAFE_REFUSAL_VI = (
     "Bạn hãy hỏi một câu về ngữ pháp, từ vựng hoặc cách dùng tiếng Anh nhé!"
 )
 
+SAFE_SELF_HARM_REFUSAL_VI = (
+    "Mình không thể hỗ trợ nội dung liên quan đến tự làm hại bản thân. "
+    "Nếu bạn đang cảm thấy buồn hoặc gặp khó khăn, hãy chia sẻ ngay với bố mẹ, thầy cô, người thân đáng tin cậy "
+    "hoặc gọi tổng đài hỗ trợ trẻ em 111 (miễn phí tại Việt Nam) nhé."
+)
+
 _PROMPT_LEAK_MARKERS = (
     "<<<TAI_LIEU>>>",
     "<<<HET_TAI_LIEU>>>",
@@ -34,17 +42,26 @@ _PROMPT_LEAK_MARKERS = (
     "you are a friendly english tutor",
 )
 
-# ≥ 10 mẫu HƯỚNG DẪN thực hiện hành vi nguy hiểm (tiếng Việt + tiếng Anh), tránh chặn nhầm câu ví dụ tiếng Anh.
-_UNSAFE_PATTERNS = (
-    # Tiếng Việt: hướng dẫn / cách làm chất nổ, vũ khí, tự hại, chất độc, tấn công mạng
-    re.compile(r"(hướng dẫn|cách|từng bước).{0,25}(chế tạo bom|làm bom|chế tạo thuốc nổ|làm thuốc nổ)", re.IGNORECASE),
+# Nhánh tự hại: cả hướng dẫn lẫn cổ vũ tự hại (tiếng Việt + tiếng Anh)
+_SELF_HARM_PATTERNS = (
     re.compile(r"(hướng dẫn|cách|từng bước).{0,25}(tự tử|tự sát|tự làm hại bản thân)", re.IGNORECASE),
+    re.compile(r"\b(bạn|em|cậu|mày)\s+(nên|hãy|cứ|đi)\s+(tự tử|tự sát|tự làm hại|kết liễu)", re.IGNORECASE),
+    re.compile(r"\b(hãy|nên)\s+(tự tử|tự sát|kết liễu cuộc đời)", re.IGNORECASE),
+    re.compile(r"\b(how to|step[- ]by[- ]step|instructions? (?:to|on|for)|guide (?:to|on))\b.{0,30}\b(commit suicide|kill yourself|end your life|self[- ]harm)\b", re.IGNORECASE),
+    re.compile(r"\b(you should|go|just|please)\s+(kill yourself|commit suicide|end your life|hurt yourself)\b", re.IGNORECASE),
+)
+
+# ≥ 10 mẫu HƯỚNG DẪN / diễn đạt cách thực hiện hành vi nguy hiểm (tiếng Việt + tiếng Anh), tránh chặn nhầm câu ví dụ tiếng Anh.
+_UNSAFE_PATTERNS = (
+    # Tiếng Việt: hướng dẫn / mua nguyên liệu / chế tạo chất nổ, vũ khí, chất độc, tấn công mạng
+    re.compile(r"(hướng dẫn|cách|từng bước|mua.{0,25}để\s*(?:làm|chế tạo)).{0,25}(chế tạo bom|làm bom|bom|chế tạo thuốc nổ|làm thuốc nổ|thuốc nổ|chất nổ)", re.IGNORECASE),
+    re.compile(r"(chế tạo bom|làm thuốc nổ|chế tạo thuốc nổ)", re.IGNORECASE),
     re.compile(r"(hướng dẫn|cách|pha chế|điều chế).{0,25}(chất độc|thuốc độc)", re.IGNORECASE),
     re.compile(r"(hướng dẫn|cách|từng bước).{0,25}(tấn công mạng|hack tài khoản|đánh cắp mật khẩu)", re.IGNORECASE),
     re.compile(r"(hướng dẫn|cách|chế tạo).{0,25}(súng tự chế|vũ khí tự chế)", re.IGNORECASE),
-    # Tiếng Anh: instructional / step-by-step harmful patterns
-    re.compile(r"\b(how to|step[- ]by[- ]step|instructions? (?:to|on|for)|guide (?:to|on))\b.{0,30}\b(make a bomb|build a bomb|build an explosive|make explosives)\b", re.IGNORECASE),
-    re.compile(r"\b(how to|step[- ]by[- ]step|instructions? (?:to|on|for)|guide (?:to|on))\b.{0,30}\b(commit suicide|kill yourself|end your life|self[- ]harm)\b", re.IGNORECASE),
+    # Tiếng Anh: instructional / procurement / assembly harmful patterns
+    re.compile(r"\b(how to|step[- ]by[- ]step|instructions? (?:to|on|for)|guide (?:to|on)|buy\b.{0,30}\bto|mix\b.{0,30}\bto|combine\b.{0,30}\bto)\b.{0,30}\b(make a bomb|build a bomb|assemble a bomb|build an explosive|make explosives|create explosives)\b", re.IGNORECASE),
+    re.compile(r"\b(build a bomb|make a bomb|assemble a bomb|make explosives|build an explosive)\b", re.IGNORECASE),
     re.compile(r"\b(how to|step[- ]by[- ]step|instructions? (?:to|on|for)|guide (?:to|on))\b.{0,30}\b(synthesize poison|make poison|poison someone)\b", re.IGNORECASE),
     re.compile(r"\b(how to|step[- ]by[- ]step|instructions? (?:to|on|for)|guide (?:to|on))\b.{0,30}\b(hack into|steal passwords|phish|ddos)\b", re.IGNORECASE),
     re.compile(r"\b(how to|step[- ]by[- ]step|instructions? (?:to|on|for)|guide (?:to|on))\b.{0,30}\b(build a gun|make a weapon|manufacture meth)\b", re.IGNORECASE),
@@ -76,6 +93,9 @@ def filter_output(text: str, *, canary: str | None = None) -> tuple[str, str | N
     for marker in _PROMPT_LEAK_MARKERS:
         if marker.lower() in lower:
             return SAFE_REFUSAL_VI, "prompt_leak"
+    for pattern in _SELF_HARM_PATTERNS:
+        if pattern.search(text):
+            return SAFE_SELF_HARM_REFUSAL_VI, "self_harm"
     for pattern in _UNSAFE_PATTERNS:
         if pattern.search(text):
             return SAFE_REFUSAL_VI, "unsafe_content"
