@@ -107,3 +107,15 @@ test('trang đăng nhập/đăng ký không dùng requestAnimationFrame, không 
     assert.doesNotMatch(code, /console\.(log|info|debug|warn|error)\s*\(/, f.path)
   }
 })
+
+test('vercel.json có CSP chặt (script-src self, frame-ancestors none) và index.html không có inline script', () => {
+  const vercel = JSON.parse(readFileSync(join(SRC, '..', 'vercel.json'), 'utf8'))
+  const headers = vercel.headers?.[0]?.headers ?? []
+  const csp = headers.find((h: { key: string; value: string }) => h.key === 'Content-Security-Policy')?.value ?? ''
+  assert.match(csp, /default-src 'self'/)
+  assert.match(csp, /script-src 'self'/)
+  assert.doesNotMatch(csp, /script-src[^;]*unsafe-inline|unsafe-eval/)
+  assert.match(csp, /frame-ancestors 'none'/)
+  const html = readFileSync(join(SRC, '..', 'index.html'), 'utf8')
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i)
+})
