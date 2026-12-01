@@ -959,3 +959,46 @@ Bảng nghiệm thu: `docs/WEEK5B_ACCEPTANCE.md`. Số đo: `experiments/README.
 - Thử tải trên máy chủ thật.
 - Pilot với người thật: chưa chạy, có chủ đích (cổng ở `PRIVACY_NOTES.md`).
 - Giao diện 👍/👎 trên trình duyệt thật.
+
+## Tuần 8 — UI: thanh dọc + nhân vật 2D nhẹ (2026-12-01)
+
+### Claude đã chạy
+
+- **Bước 0:**
+  - Repo không có mã 3D/three (chưa từng cài), nên không có gì để gỡ.
+  - Không tìm thấy banner của "bản vá DEPLOY_FREE", nên viết `DemoBanner` mới.
+  - Dùng lại design tokens và `MascotSlot` 56 px của Tuần 7A.
+- **Không** sửa backend (`git diff backend` rỗng), **không** thêm thư viện (`package.json` không đổi), **không** gọi Gemini, **không** sửa `.env`.
+- **Làm hỏng code có chủ đích: 8/8 đột biến thật đều làm test đỏ.** Khôi phục xong, mã băm sha256 khớp bản gốc.
+
+  | Đột biến | Test bắt được |
+  |---|---|
+  | Bỏ điều kiện reduced-motion | `mascot.test.ts` "chuyển động lặp chỉ bật khi…" |
+  | Bỏ tạm dừng khi tab ẩn (phần logic) | như trên |
+  | Bỏ lắng nghe `visibilitychange` (phần hook) | `mascot.test.tsx` "tab ẩn → dừng" |
+  | Animate `box-shadow` trong keyframe | `static.test.ts` "CSS nhân vật chỉ animate transform/opacity" |
+  | Hạ ngưỡng tương phản 4,5 → 3 | `tokens.test.ts` |
+  | Bỏ ngưỡng máy yếu | `mascot.test.ts` "máy yếu…" |
+  | Dùng `requestAnimationFrame` cho chớp mắt | `static.test.ts` "không dùng requestAnimationFrame…" |
+  | Bỏ tô nền mục đang chọn (`current = false`) | `nav.test.tsx` "5 mục chính…" (sau khi bổ sung kiểm tra lớp `is-current`) |
+
+  Có thêm một đột biến **tương đương**: bỏ `aria-current` không làm test đỏ, vì `NavLink` của react-router tự gắn `aria-current="page"`. Hành vi không đổi nên đây không phải lỗ hổng của bộ test.
+- **Ba lỗi nằm trong chính test, đã sửa:**
+  - Biểu thức chính quy cho đường dẫn bị mất dấu `\` do heredoc.
+  - Quét `requestAnimationFrame` bắt nhầm chữ nằm trong chú thích.
+  - Test chớp mắt giả định sai thời điểm; nay dùng đúng dãy của `blinkScheduler(42)`.
+- **Kết quả:**
+  - `npm test`: node:test **48/48**, vitest **33/33**.
+  - Build sạch, không lỗi/cảnh báo TypeScript.
+  - Bundle JS **360,56 kB → 380,20 kB** (gzip 112,67 → 118,55 kB); CSS 34,43 → 40,28 kB.
+  - `/mascot-lab` **không** có trong bản build.
+  - Quét secret: sạch.
+
+### Chưa kiểm chứng (cần trình duyệt / thiết bị thật)
+
+- FPS/CPU khi mở trang Bài tập 60 giây trên máy yếu.
+- Thanh tab dưới đáy ở 360 px.
+- Tab không bị kẹt.
+- reduced-motion thật của hệ điều hành.
+- Chuyển tab rồi quay lại.
+- Nhân vật trông ra sao trên màn hình: chưa ai nhìn SVG thật; test chỉ kiểm cấu trúc và kích thước.

@@ -298,7 +298,8 @@ Giao diện tiếng Việt: đăng ký → đăng nhập → **Học hôm nay** 
 
 | Trang | Nội dung |
 | --- | --- |
-| `/learn` — **Học** (cam) | Bài tiếp theo kèm **lý do đề xuất**; làm đủ 5 dạng (trắc nghiệm phím 1–4, điền từ, sửa lỗi, sắp xếp câu bằng nút từ, dịch); bài AI chấm hiện "đang chờ chấm" và **tự chấm lại tối đa 3 lần** (5/10/20 giây, theo Retry-After); đáp án chỉ hiện **sau khi chấm**; sao, hộp ôn; phím `N` = bài tiếp theo; "Hỏi gia sư về bài này" |
+| **Khung (Tuần 8 UI)** | Thanh dọc bên trái 5 mục (Học · Bài tập · Ôn tập · Tiến bộ · Lỗi của tôi) + "Xem thêm" (Hồ sơ, Kiểm tra đầu vào, Xuất dữ liệu, Xóa tài khoản, Đăng xuất), thu gọn được; dưới 768 px thành thanh tab dưới đáy; cột phải ≥ 1100 px. Nhân vật **Rùa Bảo** (SVG + CSS, chỉ transform/opacity, tự tắt khi giảm chuyển động / tab ẩn / máy yếu). Hồ sơ → **Giảm chuyển động**, **Ẩn nhân vật**. Chi tiết: [`docs/UI_NAV.md`](docs/UI_NAV.md), [`docs/MASCOT.md`](docs/MASCOT.md). Chỉ khi `npm run dev`: trang `/mascot-lab` |
+| `/learn` — **Bài tập** (cam) | Bài tiếp theo kèm **lý do đề xuất**; làm đủ 5 dạng (trắc nghiệm phím 1–4, điền từ, sửa lỗi, sắp xếp câu bằng nút từ, dịch); bài AI chấm hiện "đang chờ chấm" và **tự chấm lại tối đa 3 lần** (5/10/20 giây, theo Retry-After); đáp án chỉ hiện **sau khi chấm**; sao, hộp ôn; phím `N` = bài tiếp theo; "Hỏi gia sư về bài này" |
 | `/review` — **Ôn** (xanh lam) | Bài đến hạn hôm nay (huy hiệu số bài trên thanh điều hướng), làm lần lượt, báo lên/xuống hộp Leitner, tổng kết, trạng thái trống |
 | `/dashboard` — **Tiến bộ** (trung tính ấm) | Chuỗi ngày, mục tiêu ngày (đổi được), hoạt động 14 ngày (SVG + bảng thay thế), độ chính xác và sao theo lần làm đầu, thành thạo theo chủ đề (có nhãn chữ), lỗi hay gặp, **đề xuất** lên cấp (người học tự bấm) |
 | `/errors` — **Lỗi của tôi** | Loại lỗi theo bảng phân loại, ví dụ từ chính bài làm đã chấm, nút "Luyện lại loại lỗi này" |

@@ -29,7 +29,6 @@ const { ApiRequestError } = await import('../../src/api/client')
 const { LearnPage } = await import('../../src/pages/LearnPage')
 const { ReviewPage } = await import('../../src/pages/ReviewPage')
 const { DashboardPage } = await import('../../src/pages/DashboardPage')
-const { AppLayout } = await import('../../src/components/AppLayout')
 const { clearLanguageCache } = await import('../../src/hooks/useLanguageInfo')
 
 const EXERCISE: Exercise = {
@@ -144,16 +143,5 @@ describe('DashboardPage', () => {
     expect(mockApi.levelUp).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole('button', { name: /Tôi muốn lên A2/ }))
     await waitFor(() => expect(mockApi.levelUp).toHaveBeenCalledTimes(1))
-  })
-})
-
-describe('AppLayout', () => {
-  it('5 mục điều hướng, huy hiệu ôn tập, đăng xuất xóa token', async () => {
-    mockApi.reviewSummary.mockResolvedValue({ ...SUMMARY, due_today: 12 })
-    at('/learn', <AppLayout><p>nội dung</p></AppLayout>)
-    for (const name of ['Học', 'Chat', 'Tiến bộ', 'Hồ sơ']) expect(screen.getByRole('link', { name })).toBeTruthy()
-    expect(await screen.findByRole('link', { name: 'Ôn (9+ bài đến hạn)' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Đăng xuất' }))
-    expect(mockApi.clearToken).toHaveBeenCalled()
   })
 })

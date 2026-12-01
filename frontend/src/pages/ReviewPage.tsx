@@ -112,7 +112,7 @@ export function ReviewPage() {
           </div>
           <section className="card px-5 py-6 sm:px-7" aria-label="Bài ôn">
             {flow.result ? (
-              <ResultPanel attempt={flow.result} errorNames={errorNames} pending={flow.pending} onRegrade={flow.regradeNow}
+              <ResultPanel attempt={flow.result} errorNames={errorNames} pending={flow.pending} onRegrade={flow.regradeNow} withMascot
                 onNext={next} nextLabel={index + 1 < queue.length ? 'Bài ôn tiếp theo' : 'Xem tổng kết'}
                 onAskTutor={() => navigate(`/chat?attempt=${encodeURIComponent(flow.result!.attempt_id)}`)} />
             ) : (

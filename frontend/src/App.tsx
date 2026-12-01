@@ -1,7 +1,9 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { api } from './api/client'
 import { AppLayout } from './components/AppLayout'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { AccountDeletePage } from './pages/AccountDeletePage'
 import { ChatPage } from './pages/ChatPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { ErrorsPage } from './pages/ErrorsPage'
@@ -11,6 +13,9 @@ import { PlacementPage } from './pages/PlacementPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ReviewPage } from './pages/ReviewPage'
+
+// /mascot-lab chỉ có trong bản dev (import.meta.env.DEV) — bản build không chứa trang này.
+const MascotLabPage = import.meta.env.DEV ? lazy(() => import('./pages/MascotLabPage').then((m) => ({ default: m.MascotLabPage }))) : null
 
 export default function App() {
   return <AppLayout><Routes>
@@ -24,6 +29,8 @@ export default function App() {
     <Route path="/review" element={<ProtectedRoute><ReviewPage /></ProtectedRoute>} />
     <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
     <Route path="/errors" element={<ProtectedRoute><ErrorsPage /></ProtectedRoute>} />
+    <Route path="/account/delete" element={<ProtectedRoute><AccountDeletePage /></ProtectedRoute>} />
+    {MascotLabPage && <Route path="/mascot-lab" element={<Suspense fallback={null}><MascotLabPage /></Suspense>} />}
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes></AppLayout>
 }

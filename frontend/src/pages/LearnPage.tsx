@@ -10,6 +10,8 @@ import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '.
 import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { isTypingTarget, reasonText } from '../lib/exercises'
+import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
+import { useIdle } from '../hooks/useIdle'
 import { lessonTitle } from '../lib/progress'
 import type { Exercise } from '../types'
 
@@ -53,13 +55,16 @@ export function LearnPage() {
   }, [flow.result, load])
 
   const reason = reasonText(exercise?.reason)
+  const idle = useIdle(IDLE_LONG_MS)
+  const headerMascot = flow.submitting ? directMascot('thinking') : idle ? directMascot('idle_long')
+    : { expression: 'idle' as const, reaction: null, bubble: exercise ? reason.title + '! Mình cùng làm nhé.' : 'Chào bạn! Mình là Rùa Bảo.' }
 
   return (
     <div data-feature="learn" className="mx-auto max-w-3xl space-y-6">
       <header className="flex items-center gap-4">
-        <MascotSlot feature="learn" mood={flow.result ? (flow.result.is_correct ? 'happy' : 'oops') : 'idle'} />
+        <MascotSlot feature="learn" character={!flow.result} state={headerMascot} reactKey={flow.submitting ? 1 : 0} showBubble />
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight strong-text">Học hôm nay</h1>
+          <h1 className="text-2xl font-semibold tracking-tight strong-text">Bài tập hôm nay</h1>
           <p className="text-sm muted-text">Mỗi bài một chút, hệ thống chọn bài phù hợp với bạn.</p>
         </div>
       </header>
@@ -92,7 +97,7 @@ export function LearnPage() {
 
           <section className="card px-5 py-6 sm:px-7" aria-label="Bài tập">
             {flow.result ? (
-              <ResultPanel attempt={flow.result} errorNames={errorNames} pending={flow.pending}
+              <ResultPanel attempt={flow.result} errorNames={errorNames} pending={flow.pending} withMascot
                 onNext={load} onRegrade={flow.regradeNow}
                 onAskTutor={() => navigate(`/chat?attempt=${encodeURIComponent(flow.result!.attempt_id)}`)} />
             ) : (

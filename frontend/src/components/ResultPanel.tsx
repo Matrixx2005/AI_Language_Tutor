@@ -6,6 +6,8 @@ import { ArrowRight, CheckCircle2, Clock, MessageCircleQuestion, RotateCcw, Star
 import { boxChangeText, RESULT_TITLES, resultTone, starsText, visibleSolution } from '../lib/exercises'
 import type { Attempt } from '../types'
 import { FeedbackButtons } from './FeedbackButtons'
+import { MascotSlot } from './MascotSlot'
+import { directMascot } from '../lib/mascot'
 
 export interface PendingInfo {
   /** Đang chờ lần chấm lại tự động sau N giây (null = đã dừng tự động). */
@@ -23,21 +25,25 @@ interface Props {
   onAskTutor?: () => void
   onRegrade?: () => void
   nextLabel?: string
+  /** Hiện Rùa Bảo phản ứng với kết quả (trang chỉ bật ở MỘT chỗ). */
+  withMascot?: boolean
 }
 
 const TONE_CLASS = { correct: 'status-correct', partial: 'status-warning', wrong: 'status-wrong', pending: 'status-info' } as const
 const TONE_ICON = { correct: CheckCircle2, partial: CheckCircle2, wrong: XCircle, pending: Clock } as const
 
-export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTutor, onRegrade, nextLabel = 'Bài tiếp theo' }: Props) {
+export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTutor, onRegrade, nextLabel = 'Bài tiếp theo', withMascot = false }: Props) {
   const tone = resultTone(attempt)
   const Icon = TONE_ICON[tone]
   const solution = visibleSolution(attempt)
   const stars = starsText(attempt.stars_earned)
   const box = boxChangeText(attempt.review)
   const feedback = typeof attempt.feedback?.feedback_vi === 'string' ? attempt.feedback.feedback_vi : null
+  const mascot = directMascot(tone === 'pending' ? 'thinking' : tone === 'correct' ? 'answer_correct' : 'answer_wrong')
 
   return (
     <section aria-live="polite" aria-label="Kết quả bài làm" className="space-y-4">
+      {withMascot && <MascotSlot feature="learn" character state={mascot} reactKey={1} showBubble />}
       <div className={`flex items-start gap-3 rounded-2xl px-5 py-4 ${TONE_CLASS[tone]}`}>
         <Icon size={22} aria-hidden="true" className="mt-0.5 shrink-0" />
         <div className="min-w-0 flex-1">

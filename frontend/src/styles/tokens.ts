@@ -40,6 +40,21 @@ export const STATUS = {
   info: { text: '#1d5fa8', soft: '#e9f1fb', border: '#c3d8f1' },
 } as const
 
+/** Màu của Rùa Bảo (Tuần 8 UI) — nhân vật nguyên bản; chỉ phần bong bóng thoại có chữ (có kiểm tra tương phản). */
+export const MASCOT = {
+  skin: '#8fcf9f',
+  skinDark: '#3d7a52',
+  shell: '#d9a24e',
+  shellDark: '#8a5a1c',
+  belly: '#f6e7c1',
+  scarf: '#3f7fc7',
+  ink: '#2b3b33',
+  cheek: '#f2a3a0',
+  bubbleBg: '#fffaf0',
+  bubbleText: '#19342d',
+  bubbleBorder: '#e8c98f',
+} as const
+
 export const TYPE_SCALE = { xs: '0.75rem', sm: '0.875rem', base: '1rem', lg: '1.125rem', xl: '1.375rem', '2xl': '1.75rem' } as const
 export const RADIUS = { sm: '0.5rem', md: '0.85rem', lg: '1.25rem', pill: '9999px' } as const
 export const SHADOW = { card: '0 1px 2px rgb(25 52 45 / 6%), 0 4px 16px rgb(25 52 45 / 5%)' } as const
@@ -67,6 +82,8 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
     { name: `${f}.onAccent/accent`, fg: BASE.onAccent, bg: p.accent },
     { name: `${f}.onAccent/strong`, fg: BASE.onAccent, bg: p.strong },
   ]),
+  { name: 'mascot.bubbleText/bubbleBg', fg: MASCOT.bubbleText, bg: MASCOT.bubbleBg },
+  { name: 'mascot.zText/skin (chữ lớn "z")', fg: MASCOT.skinDark, bg: BASE.surface, large: true },
   ...Object.entries(STATUS).flatMap(([s, c]) => [
     { name: `${s}.text/soft`, fg: c.text, bg: c.soft },
     { name: `${s}.text/surface`, fg: c.text, bg: BASE.surface },

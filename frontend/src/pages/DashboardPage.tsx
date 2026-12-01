@@ -6,6 +6,7 @@ import { Flame, Star, Target, TrendingUp } from 'lucide-react'
 import { api } from '../api/client'
 import { ActivityChart, MasteryList } from '../components/Charts'
 import { MascotSlot } from '../components/MascotSlot'
+import { directMascot } from '../lib/mascot'
 import { ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { TYPE_LABELS } from '../lib/exercises'
@@ -72,7 +73,7 @@ export function DashboardPage() {
   return (
     <div data-feature="progress" className="mx-auto max-w-4xl space-y-6">
       <header className="flex items-center gap-4">
-        <MascotSlot feature="progress" mood={data.done_today >= data.daily_goal ? 'happy' : 'idle'} />
+        <MascotSlot feature="progress" character state={directMascot(data.level_suggestion ? 'level_up' : data.review.due_today ? 'review_due' : 'idle', { dueCount: data.review.due_today })} reactKey={data.level_suggestion ? 1 : 0} showBubble />
         <div>
           <h1 className="text-2xl font-semibold tracking-tight strong-text">Tiến bộ của bạn</h1>
           <p className="text-sm muted-text">Số liệu chỉ tính lần làm đầu của mỗi bài, nên làm lại bài cũ không làm "đẹp" kết quả.</p>

@@ -5,6 +5,15 @@ import { ApiRequestError, api } from '../api/client'
 import { FormMessage } from '../components/FormMessage'
 import { Loading } from '../components/Loading'
 import type { LevelOption, Profile } from '../types'
+import { readFlag, writeFlag } from '../lib/prefs'
+
+function PrefToggle({ flag, label, hint }: { flag: 'reducedMotion' | 'hideMascot'; label: string; hint: string }) {
+  const [on, setOn] = useState(() => readFlag(flag))
+  return <label className="flex min-h-12 items-start gap-3 rounded-xl px-1 py-2">
+    <input type="checkbox" className="mt-1 size-5" checked={on} onChange={(e) => { setOn(e.target.checked); writeFlag(flag, e.target.checked) }} />
+    <span><span className="block font-semibold">{label}</span><span className="block text-sm text-[var(--base-muted)]">{hint}</span></span>
+  </label>
+}
 
 export function ProfilePage() {
   const [profile, setProfile] = useState<Profile | null>(null)
@@ -42,6 +51,11 @@ export function ProfilePage() {
   return <div className="mx-auto max-w-5xl">
     <div className="mb-8"><p className="text-sm font-medium text-[#43836a]">KHÔNG GIAN CỦA BẠN</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Hồ sơ học tập</h1><p className="mt-2 text-[#74867e]">Điều chỉnh thông tin để hành trình học phù hợp với bạn.</p></div>
     {error && <div className="mb-5"><FormMessage>{error}</FormMessage></div>}
+    <section aria-labelledby="display-prefs" className="card mb-6 px-5 py-4">
+      <h2 id="display-prefs" className="text-lg font-semibold">Hiển thị</h2>
+      <PrefToggle flag="reducedMotion" label="Giảm chuyển động" hint="Rùa Bảo đứng yên, chỉ đổi nét mặt. Hợp với máy yếu hoặc khi bạn thấy rối mắt." />
+      <PrefToggle flag="hideMascot" label="Ẩn nhân vật Rùa Bảo" hint="Thay nhân vật bằng biểu tượng nhỏ." />
+    </section>
     <nav aria-label="Lối tắt" className="mb-6 flex flex-wrap gap-3">
       <Link to="/placement" className="secondary-button">Kiểm tra đầu vào</Link>
       <Link to="/errors" className="secondary-button">Lỗi của tôi</Link>

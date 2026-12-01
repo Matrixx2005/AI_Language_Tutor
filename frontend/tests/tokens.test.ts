@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { checkPairs, contrastRatio, MIN_LARGE, MIN_NORMAL } from '../src/lib/contrast.ts'
-import { BASE, CONTRAST_PAIRS, FEATURES, STATUS } from '../src/styles/tokens.ts'
+import { BASE, CONTRAST_PAIRS, FEATURES, MASCOT, STATUS } from '../src/styles/tokens.ts'
 
 test('công thức tương phản đúng với giá trị chuẩn WCAG', () => {
   assert.equal(Math.round(contrastRatio('#000000', '#ffffff') * 100) / 100, 21)
@@ -28,5 +28,6 @@ test('tokens.css khai báo đúng giá trị của tokens.ts', () => {
   const expect = (name: string, value: string) => assert.ok(css.includes(`--${name}: ${value.toLowerCase()};`), `thiếu --${name}: ${value}`)
   for (const [f, p] of Object.entries(FEATURES)) for (const [k, v] of Object.entries(p)) expect(`${f}-${k}`, v)
   for (const [s, c] of Object.entries(STATUS)) for (const [k, v] of Object.entries(c)) expect(`${s}-${k}`, v)
+  for (const [k, v] of Object.entries(MASCOT)) expect(`mascot-${k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`, v)
   for (const [k, v] of Object.entries(BASE)) expect(`base-${k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`, v)
 })

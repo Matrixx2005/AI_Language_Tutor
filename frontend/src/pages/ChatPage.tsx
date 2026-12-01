@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MascotSlot } from '../components/MascotSlot'
+import { directMascot } from '../lib/mascot'
 import { FeedbackButtons } from '../components/FeedbackButtons'
 import { AlertTriangle, Bot, FileQuestion, Info, MessageSquarePlus, RotateCcw, Send, ShieldAlert, X } from 'lucide-react'
 import { ApiRequestError, api } from '../api/client'
@@ -237,7 +238,7 @@ export function ChatPage() {
 
   return <div className="mx-auto max-w-6xl">
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div data-feature="chat" className="flex items-center gap-4"><MascotSlot feature="chat" /><div><p className="text-sm font-medium text-[var(--chat-accent)]">GIA SƯ AI</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Hỏi đáp tiếng Anh</h1></div></div>
+      <div data-feature="chat" className="flex items-center gap-4"><MascotSlot feature="chat" character state={sending ? directMascot('thinking') : { expression: 'idle', reaction: null, bubble: null }} reactKey={sending ? 1 : 0} /><div><p className="text-sm font-medium text-[var(--chat-accent)]">GIA SƯ AI</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Hỏi đáp tiếng Anh</h1></div></div>
       <button type="button" className="secondary-button lg:hidden" aria-expanded={showSessions} onClick={() => setShowSessions((v) => !v)}>
         Các cuộc trò chuyện ({sessions.length})
       </button>
