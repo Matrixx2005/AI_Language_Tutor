@@ -1,0 +1,21 @@
+# Checklist cuối trước khi nộp & bảo vệ đồ án (`FINAL_CHECKLIST.md`)
+
+## 1. Mã nguồn & kiểm thử
+- [x] `cd frontend && npm test` (node:test + vitest) qua toàn bộ.
+- [x] `cd frontend && npm run build` sạch, không lỗi TypeScript; `dist/index.html` không `modulepreload` chunk `three`.
+- [x] `pytest backend/tests/test_safety_week8.py backend/tests/test_week8_security.py` qua toàn bộ.
+- [x] `python scripts/validate_dataset.py`, `validate_evaluation.py`, `validate_taxonomy_grading.py` — 0 lỗi.
+- [x] `python scripts/eval_freeze.py --check` khớp bản đóng băng trước khi chạy test split.
+- [x] Quét secret toàn mã nguồn & lịch sử commit gần đây: 0 rò rỉ.
+- [ ] **Chủ dự án tự chạy khi bật Docker:** `pytest` đầy đủ toàn bộ suite (bao gồm test DB) và `alembic check` trên cả DB chính + DB test.
+- [ ] **Chủ dự án tự chạy:** kiểm tra `scripts/backup_restore.ps1` thật trên Docker và `scripts/smoke_prod.py` khi mở bản demo công khai.
+
+## 2. Cấu hình & quyền riêng tư
+- [ ] **Chủ dự án tự sửa `.env`:** đặt `LLM_MAX_OUTPUT_TOKENS=2048` (không để 1024).
+- [ ] Trước bất kỳ pilot người thật nào: chuyển sang gói Gemini trả phí, đặt hạn mức chi phí, chỉ mời người lớn ≥ 18 tuổi.
+
+## 3. Nghiên cứu & báo cáo
+- [ ] **Chủ dự án chấm phiếu mù** `docs/HUMAN_RATING.csv` rồi chạy `python scripts/eval_answers.py --score-rating docs/HUMAN_RATING.csv` và điền số liệu vào `docs/THESIS_DRAFT.md` (Chương 4.3).
+- [ ] Điền danh mục tài liệu tham khảo theo `docs/REFERENCES_TODO.md` (không tự bịa trích dẫn).
+- [ ] Duyệt `docs/SLIDES_OUTLINE.md` và chạy thử kịch bản demo 10 phút theo `docs/DEMO_SCRIPT.md`.
+- [ ] Hoàn thành checklist trình duyệt thật (360 px, bàn phím ảo, DevTools không còn WebGL context sau đăng nhập, reduced-motion, trình quản lý mật khẩu) trong `docs/WEEK8_UI_ACCEPTANCE.md`.
