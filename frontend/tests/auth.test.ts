@@ -10,6 +10,7 @@ import {
   mapAuthError,
   nextAuthTab,
   parseAuthMode,
+  readCookie,
   sanitizeRedirect,
 } from '../src/lib/auth.ts'
 
@@ -87,4 +88,6 @@ test('parseAuthMode, nextAuthTab, extractInviteRequired, healthUrlFromApiBase', 
   assert.equal(extractInviteRequired(null), false)
   assert.equal(healthUrlFromApiBase('http://127.0.0.1:8000/api/v1'), 'http://127.0.0.1:8000/health')
   assert.equal(healthUrlFromApiBase('/api/v1'), '/health')
+  assert.equal(readCookie('a=1; alt_csrf=tok-123; b=2', 'alt_csrf'), 'tok-123')
+  assert.equal(readCookie('a=1', 'alt_csrf'), null)
 })

@@ -6,11 +6,13 @@
 """
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api import health
 from app.api.router import api_router
 from app.core.config import get_settings
-from app.core.errors import register_error_handlers
+from app.core.csrf import CSRF_COOKIE, CSRF_HEADER, SESSION_COOKIE, verify_csrf
+from app.core.errors import error_body, register_error_handlers
 from app.core.limits import AppLimits
 from app.core.log_config import configure_logging
 
@@ -30,9 +32,9 @@ def create_app() -> FastAPI:
         app.add_middleware(
             CORSMiddleware,
             allow_origins=cors_origins,
-            allow_credentials=False,
-            allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
-            allow_headers=["Authorization", "Content-Type"],
+            allow_credentials=True,
+            allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+            allow_headers=["Authorization", "Content-Type", CSRF_HEADER],
             # Retry-After không thuộc nhóm header "an toàn" của CORS: phải expose thì JavaScript khác
             # origin (Vite :5173 → API :8000) mới đọc được số giây chờ khi bị 429.
             expose_headers=["Retry-After"],
@@ -41,8 +43,21 @@ def create_app() -> FastAPI:
 
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
-        """Tuần 7B (B5): tiêu đề bảo mật cho mọi phản hồi. API chỉ trả JSON nên CSP chặn mọi tài nguyên; riêng trang
-        /docs, /redoc (Swagger dùng script từ CDN) không đặt CSP. Không đặt HSTS ở đây (do proxy HTTPS khi triển khai, Tuần 8)."""
+        """Tuần 7B (B5) + Tuần 8 (A4): kiểm tra CSRF cho phiên cookie HttpOnly và gắn tiêu đề bảo mật."""
+        has_cookie = bool(request.cookies.get(SESSION_COOKIE))
+        has_bearer = request.headers.get("authorization", "").lower().startswith("bearer ")
+        if not verify_csrf(
+            request.method,
+            request.url.path,
+            has_session_cookie=has_cookie,
+            has_bearer=has_bearer,
+            cookie_csrf=request.cookies.get(CSRF_COOKIE),
+            header_csrf=request.headers.get(CSRF_HEADER),
+        ):
+            return JSONResponse(
+                error_body("csrf_failed", "Phiên làm việc không hợp lệ (CSRF). Vui lòng tải lại trang."),
+                status_code=403,
+            )
         response = await call_next(request)
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")

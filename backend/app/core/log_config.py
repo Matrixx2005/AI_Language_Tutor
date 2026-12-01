@@ -1,19 +1,34 @@
-"""Log của app (logger "app.*"), cùng kiểu với log uvicorn trong terminal.
+"""Cấu hình log gọn cho các logger `app.*`. Hỗ trợ `LOG_FORMAT=text` (dev) và `LOG_FORMAT=json` (production, B7')."""
+from __future__ import annotations
 
-Quy tắc: không bao giờ ghi mật khẩu, token, hay giá trị người dùng nhập vào log.
-"""
+import json
 import logging
+from datetime import datetime, timezone
+
+from app.core.config import get_settings
 
 
-class _UvicornStyleFormatter(logging.Formatter):
+class _JsonFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
-        return f"{record.levelname + ':':<9} {record.getMessage()}"
+        payload = {
+            "ts": datetime.fromtimestamp(record.created, tz=timezone.utc).isoformat(),
+            "level": record.levelname,
+            "logger": record.name,
+            "msg": record.getMessage(),
+        }
+        return json.dumps(payload, ensure_ascii=False)
 
 
-def configure_logging(level: int = logging.INFO) -> None:
-    logger = logging.getLogger("app")
-    logger.setLevel(level)
-    if not logger.handlers:  # create_app() có thể được gọi nhiều lần (test, --reload)
-        handler = logging.StreamHandler()
-        handler.setFormatter(_UvicornStyleFormatter())
-        logger.addHandler(handler)
+def configure_logging() -> None:
+    app_logger = logging.getLogger("app")
+    if app_logger.handlers:
+        return
+    handler = logging.StreamHandler()
+    fmt = getattr(get_settings(), "log_format", "text")
+    if fmt == "json":
+        handler.setFormatter(_JsonFormatter())
+    else:
+        handler.setFormatter(logging.Formatter("%(levelname)s [%(name)s] %(message)s"))
+    app_logger.addHandler(handler)
+    app_logger.setLevel(logging.INFO)
+    app_logger.propagate = False

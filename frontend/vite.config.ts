@@ -21,5 +21,10 @@ export default defineConfig({
     port: 5173,
     // Cổng bận thì báo lỗi, không tự đổi sang 5174 (origin mới sẽ bị CORS của backend chặn).
     strictPort: true,
+    // Proxy /api và /health sang backend cục bộ để cookie HttpOnly cùng nguồn trong môi trường dev.
+    proxy: {
+      '/api': 'http://127.0.0.1:8000',
+      '/health': 'http://127.0.0.1:8000',
+    },
   },
 })

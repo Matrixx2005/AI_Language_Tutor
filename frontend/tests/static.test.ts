@@ -38,10 +38,9 @@ test('mã sau đăng nhập KHÔNG import three/@react-three/* hay dùng WebGL; 
   assert.deepEqual(badWebgl.map((f) => rel(f.path)), [])
 })
 
-test('token chỉ được đọc/ghi trong api/client.ts (sessionStorage), không ở localStorage', () => {
-  const touching = sources.filter((f) => /alt_access_token|TOKEN_KEY/.test(f.text)).map((f) => f.path.replace(/\\/g, '/').split('/src/')[1])
-  assert.deepEqual(touching, ['api/client.ts'])
-  assert.equal(sources.some((f) => /localStorage\.setItem\([^)]*token/i.test(f.text)), false)
+test('KHÔNG lưu token ở localStorage hay sessionStorage trong toàn bộ src (Tuần 8 A4: chỉ cookie HttpOnly)', () => {
+  const bad = sources.filter((f) => /alt_access_token|TOKEN_KEY|sessionStorage\.setItem\(|localStorage\.setItem\([^)]*token/i.test(f.text))
+  assert.deepEqual(bad.map((f) => f.path), [])
 })
 
 test('các trang tính năng gắn data-feature và MascotSlot', () => {

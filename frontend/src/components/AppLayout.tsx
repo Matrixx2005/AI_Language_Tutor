@@ -8,7 +8,7 @@ import { api } from '../api/client'
 import { clearLanguageCache } from '../hooks/useLanguageInfo'
 import { useLearnerStatus } from '../hooks/useLearnerStatus'
 import { useMediaQuery } from '../hooks/useMediaQuery'
-import { buildExport, exportFileName } from '../lib/exportData'
+import { exportFileName } from '../lib/exportData'
 import { NARROW_MAX_PX, RIGHT_RAIL_MIN_PX } from '../lib/nav'
 import { readFlag, writeFlag } from '../lib/prefs'
 import { DemoBanner, RightRail, TopBar } from './nav/Bars'
@@ -21,11 +21,8 @@ export function clearClientState() {
 }
 
 async function downloadMyData(): Promise<string> {
-  const [profile, dashboard, exerciseHistory, errorSummary, sessions] = await Promise.all([
-    api.getMyProfile(), api.dashboard(), api.exerciseHistory(), api.errorSummary(), api.listChatSessions(),
-  ])
-  const chats = await Promise.all(sessions.map(async (session) => ({ session, messages: await api.listChatMessages(session.session_id) })))
-  const blob = new Blob([JSON.stringify(buildExport({ profile, dashboard, exerciseHistory, errorSummary, chats }), null, 2)], { type: 'application/json' })
+  const payload = await api.exportAccount()
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
@@ -51,6 +48,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   async function onAction(id: 'export' | 'logout') {
     if (id === 'logout') {
       clearClientState()
+      void api.logout?.()
       navigate('/login', { replace: true })
       return
     }

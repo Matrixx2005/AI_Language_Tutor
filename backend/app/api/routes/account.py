@@ -9,12 +9,18 @@ from app.core.errors import AppError
 from app.core.limits import client_ip, log_rejection, rate_limit_error
 from app.core.security import verify_password
 from app.schemas.account import AccountDeleteRequest
-from app.services.account import delete_account
+from app.services.account import delete_account, export_account_data
 
 router = APIRouter(prefix="/account", tags=["account"])
 
 DELETE_EXAMPLES = {"xac_nhan": {"summary": "Xác nhận bằng mật khẩu hiện tại", "value": {"password": "matkhau123"}}}
 LIMITED_MESSAGE = "Bạn đã nhập sai mật khẩu quá nhiều lần. Vui lòng thử lại sau."
+
+
+@router.get("/export")
+def export_my_account(user: CurrentUser, session: DbSession) -> dict:
+    """Tuần 8 (A5): xuất toàn bộ dữ liệu học tập của chính người dùng dạng JSON (không bao gồm mật khẩu)."""
+    return export_account_data(session, user)
 
 
 @router.post("/delete", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)

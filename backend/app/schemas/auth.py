@@ -31,6 +31,8 @@ class RegisterRequest(BaseModel):
     # SecretStr: không lộ mật khẩu khi log/repr đối tượng.
     password: SecretStr
     display_name: DisplayName | None = None
+    # Tuần 8 (B3'): mã mời — chỉ bắt buộc khi INVITE_REQUIRED=true trên máy chủ.
+    invite_code: str | None = Field(default=None, max_length=64)
 
     @field_validator("email")
     @classmethod

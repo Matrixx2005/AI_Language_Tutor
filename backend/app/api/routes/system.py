@@ -44,6 +44,8 @@ def system_status(db: DbSession) -> dict:
         "llm_calls_today": llm_calls_today,
         "database": database,
         "qdrant": "ok" if _qdrant_ok(settings.qdrant_url) else ("error" if rag_used else "unavailable"),
+        "invite_required": settings.invite_required,
+        "data_retention_days": settings.data_retention_days,
         "limits": {
             "chat_max_message_chars": settings.chat_max_message_chars,
             "chat_user_per_minute": settings.chat_user_per_minute,

@@ -1,4 +1,4 @@
-import { extractInviteRequired, healthUrlFromApiBase } from '../lib/auth'
+import { extractInviteRequired, healthUrlFromApiBase, readCookie } from '../lib/auth'
 import { parseRetryAfter } from '../lib/time'
 import type {
   ApiError,
@@ -19,8 +19,11 @@ import type {
   RagMode,
 } from '../types'
 
-const TOKEN_KEY = 'alt_access_token'
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1').replace(/\/$/, '')
+const CSRF_COOKIE_NAME = 'alt_csrf'
+const CSRF_HEADER_NAME = 'X-CSRF-Token'
+const MUTATING_METHODS = new Set(['POST', 'PATCH', 'PUT', 'DELETE'])
+// Tuần 8 (A4): mặc định đường dẫn tương đối /api/v1 để hoạt động cùng nguồn qua Vite proxy (dev) và Vercel rewrite → tunnel.
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '')
 
 export class ApiRequestError extends Error {
   constructor(
@@ -36,30 +39,41 @@ export class ApiRequestError extends Error {
   }
 }
 
-/** Lớp duy nhất giao tiếp với backend; token chỉ được thêm tại đây. */
+/**
+ * Lớp duy nhất giao tiếp với backend (Tuần 8 A4):
+ * - Dùng cookie HttpOnly (`credentials: 'include'`) + header CSRF (`X-CSRF-Token` đọc từ cookie `alt_csrf`).
+ * - KHÔNG lưu token hay mật khẩu ở localStorage hoặc sessionStorage.
+ */
 class ApiClient {
+  private authenticated = false
+
   get hasToken() {
-    return Boolean(sessionStorage.getItem(TOKEN_KEY))
+    if (this.authenticated) return true
+    if (typeof document !== 'undefined' && readCookie(document.cookie, CSRF_COOKIE_NAME)) return true
+    return false
   }
 
-  setToken(token: string) {
-    sessionStorage.setItem(TOKEN_KEY, token)
+  markAuthenticated() {
+    this.authenticated = true
   }
 
   clearToken() {
-    sessionStorage.removeItem(TOKEN_KEY)
+    this.authenticated = false
   }
 
   async request<T>(path: string, init: RequestInit = {}): Promise<T> {
     const headers = new Headers(init.headers)
     headers.set('Accept', 'application/json')
     if (init.body) headers.set('Content-Type', 'application/json')
-    const token = sessionStorage.getItem(TOKEN_KEY)
-    if (token) headers.set('Authorization', `Bearer ${token}`)
+    const method = (init.method || 'GET').toUpperCase()
+    if (MUTATING_METHODS.has(method) && typeof document !== 'undefined') {
+      const csrf = readCookie(document.cookie, CSRF_COOKIE_NAME)
+      if (csrf) headers.set(CSRF_HEADER_NAME, csrf)
+    }
 
     let response: Response
     try {
-      response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers })
+      response = await fetch(`${API_BASE_URL}${path}`, { ...init, credentials: 'include', headers })
     } catch {
       throw new ApiRequestError('Không thể kết nối máy chủ. Vui lòng thử lại.', 0, 'network_error')
     }
@@ -117,8 +131,22 @@ class ApiClient {
     const result = await this.request<{ access_token: string; token_type: string; expires_in: number }>(
       '/auth/login', { method: 'POST', body: JSON.stringify(data) },
     )
-    this.setToken(result.access_token)
+    this.markAuthenticated()
     return result
+  }
+
+  async logout() {
+    try {
+      await this.request<void>('/auth/logout', { method: 'POST' })
+    } catch {
+      // Vẫn xóa trạng thái phiên phía trình duyệt kể cả khi mạng lỗi.
+    } finally {
+      this.clearToken()
+    }
+  }
+
+  exportAccount() {
+    return this.request<Record<string, unknown>>('/account/export')
   }
 
   getMyProfile() {

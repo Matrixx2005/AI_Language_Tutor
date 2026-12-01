@@ -3,6 +3,7 @@ import os
 
 # Test mặc định không bao giờ tải model nhúng hay gọi Qdrant thật, kể cả khi .env đặt RAG_MODE khác.
 os.environ["RAG_MODE"] = "llm_only"
+os.environ.setdefault("CHAT_MAX_REGENERATIONS", "0")
 from collections.abc import Iterator
 
 import pytest

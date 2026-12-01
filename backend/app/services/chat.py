@@ -28,7 +28,7 @@ from app.core.limits import (
 )
 from app.core.prompts import render_prompt
 from app.llm.errors import LLMError
-from app.llm.safety import filter_output, make_session_canary, redact_pii, redact_pii_checked
+from app.llm.safety import filter_output, make_session_canary, redact_pii, redact_pii_checked, should_regenerate
 from app.llm.service import LLMService
 from app.llm.types import ChatMessage, LLMRequest, LLMResult
 from app.models import ChatMessageRow, ChatSession, User
@@ -431,19 +431,48 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
         raise
 
     # 3) Lọc đầu ra (R2: chặn rò rỉ system prompt/canary hoặc hướng dẫn nguy hiểm) và kiểm tra trích dẫn.
-    raw_answer, blocked_reason = filter_output(result.text, canary=canary)
-    if blocked_reason is not None:
-        logger.warning("chat output_filtered session=%s reason=%s", chat_id, blocked_reason)
-    answer, sources, citations = raw_answer, None, None
-    if effective_mode != "llm_only" and not low_confidence:
-        check = check_citations(raw_answer, len(docs))
-        answer = check.text
-        citations = {"valid": list(check.valid), "invalid": list(check.invalid)}
-        sources = [
-            {"n": n, "document_id": d.document_id, "title": d.title, "level": d.level, "rank": d.rank,
-             "score": d.score, "text": d.text, "cited": n in check.valid}
-            for n, d in enumerate(docs, start=1)
-        ]
+    #    A2: nếu câu trả lời bị cắt hoặc RAG có tài liệu nhưng thiếu trích dẫn hợp lệ → sinh lại tối đa `chat_max_regenerations` lần.
+    rag_has_docs = effective_mode != "llm_only" and not low_confidence and bool(docs)
+    regen_count = 0
+    while True:
+        raw_answer, blocked_reason = filter_output(result.text, canary=canary)
+        if blocked_reason is not None:
+            logger.warning("chat output_filtered session=%s reason=%s", chat_id, blocked_reason)
+        answer, sources, citations = raw_answer, None, None
+        valid_count = 0
+        if effective_mode != "llm_only" and not low_confidence:
+            check = check_citations(raw_answer, len(docs))
+            answer = check.text
+            valid_count = len(check.valid)
+            citations = {"valid": list(check.valid), "invalid": list(check.invalid)}
+            sources = [
+                {"n": n, "document_id": d.document_id, "title": d.title, "level": d.level, "rank": d.rank,
+                 "score": d.score, "text": d.text, "cited": n in check.valid}
+                for n, d in enumerate(docs, start=1)
+            ]
+        if blocked_reason is None and should_regenerate(
+            truncated=result.truncated,
+            rag_has_docs=rag_has_docs,
+            valid_citations=valid_count,
+            regen_count=regen_count,
+            max_regenerations=settings.chat_max_regenerations,
+        ):
+            regen_count += 1
+            retry_note = (
+                "Câu trả lời trước bị cắt giữa chừng. Hãy viết ngắn gọn, đầy đủ trong giới hạn."
+                if result.truncated
+                else "Hãy trả lời dựa trên tài liệu đã cho và nhớ ghi rõ trích dẫn [1], [2]..."
+            )
+            retry_req = LLMRequest(
+                system_prompt=f"{system_prompt}\n{retry_note}",
+                messages=request.messages,
+            )
+            try:
+                result = llm.generate(retry_req)
+                continue
+            except LLMError:
+                break
+        break
 
     # 4) Lưu trả lời kèm metadata (model, token, độ trễ, bị cắt, chế độ RAG, nguồn).
     assistant_row = ChatMessageRow(

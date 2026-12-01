@@ -1,9 +1,11 @@
 from typing import Annotated
+import hmac
 
-from fastapi import APIRouter, Body, Request, status
+from fastapi import APIRouter, Body, Request, Response, status
 
 from app.api.deps import DbSession, Limits
 from app.core.config import get_settings
+from app.core.csrf import CSRF_COOKIE, SESSION_COOKIE, new_csrf_token
 from app.core.errors import AppError
 from app.core.limits import client_ip, log_rejection, rate_limit_error
 from app.core.security import create_access_token
@@ -14,7 +16,6 @@ from app.services.profile import to_profile_read
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-# Ví dụ hợp lệ hiển thị sẵn trên /docs (mẫu tự sinh "string" không qua được kiểm tra).
 REGISTER_EXAMPLES = {
     "day_du": {
         "summary": "Đăng ký có tên hiển thị",
@@ -32,8 +33,23 @@ LOGIN_EXAMPLES = {
     },
 }
 
-
 AUTH_LIMITED_MESSAGE = "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau."
+INVITE_ERROR_MESSAGE = "Mã mời không hợp lệ hoặc đã hết lượt sử dụng."
+
+
+def is_valid_invite_code(submitted: str | None, configured_codes: str) -> bool:
+    """So sánh hằng thời gian mã mời người dùng nhập với danh sách mã mời cấu hình (B3')."""
+    if not submitted or not submitted.strip():
+        return False
+    candidate = submitted.strip()
+    valid_list = [c.strip() for c in configured_codes.split(",") if c.strip()]
+    return any(hmac.compare_digest(candidate, valid) for valid in valid_list)
+
+
+def _cookie_secure(settings) -> bool:
+    if settings.cookie_secure is not None:
+        return settings.cookie_secure
+    return settings.environment == "production"
 
 
 @router.post("/register", status_code=status.HTTP_201_CREATED, response_model=ProfileRead)
@@ -44,14 +60,15 @@ def register(
     limits: Limits,
 ) -> ProfileRead:
     """Tạo tài khoản và hồ sơ học tập. Mật khẩu 8–128 ký tự, không trùng email.
-
-    Không trả token: đăng nhập riêng ở `/auth/login`. Giới hạn số lần đăng ký theo IP.
-    """
-    ip = client_ip(request, get_settings().trusted_proxy_count)
+    Khi `INVITE_REQUIRED=true`: yêu cầu mã mời hợp lệ (sai/thiếu → 400 `invite_invalid`)."""
+    settings = get_settings()
+    ip = client_ip(request, settings.trusted_proxy_count)
     decision = limits.register_ip.hit(f"register-ip:{ip}")
     if not decision.allowed:
         log_rejection("register_ip", ip=ip, retry_after=decision.retry_after)
         raise rate_limit_error(429, "auth_rate_limited", AUTH_LIMITED_MESSAGE, decision.retry_after)
+    if settings.invite_required and not is_valid_invite_code(data.invite_code, settings.invite_codes):
+        raise AppError(400, "invite_invalid", INVITE_ERROR_MESSAGE)
     return to_profile_read(auth_service.register_user(session, data))
 
 
@@ -59,19 +76,18 @@ def register(
 def login(
     data: Annotated[LoginRequest, Body(openapi_examples=LOGIN_EXAMPLES)],
     request: Request,
+    response: Response,
     session: DbSession,
     limits: Limits,
 ) -> TokenResponse:
-    """Trả `access_token`. Trên /docs: copy token, bấm **Authorize** rồi dán vào.
-
-    Đăng nhập SAI quá nhiều lần (theo email hoặc theo IP) → 429 `auth_rate_limited` kèm Retry-After.
-    Thông điệp như nhau dù email có tồn tại hay không.
-    """
-    ip = client_ip(request, get_settings().trusted_proxy_count)
-    email_key = f"login-email:{normalize_email(data.email)}"  # đổi hoa/thường không né được
+    """Đăng nhập: đặt cookie HttpOnly `alt_session` + cookie `alt_csrf` (A4) và trả `access_token` (cho Swagger/API).
+    Khóa sai theo cặp email+IP (A6) và theo IP → 429 `auth_rate_limited` kèm Retry-After."""
+    settings = get_settings()
+    ip = client_ip(request, settings.trusted_proxy_count)
+    email_ip_key = f"login-email-ip:{normalize_email(data.email)}:{ip}"
     ip_key = f"login-ip:{ip}"
 
-    for kind, limiter, key in (("login_email", limits.login_email, email_key), ("login_ip", limits.login_ip, ip_key)):
+    for kind, limiter, key in (("login_email", limits.login_email, email_ip_key), ("login_ip", limits.login_ip, ip_key)):
         decision = limiter.check(key)
         if not decision.allowed:
             log_rejection(kind, ip=ip, retry_after=decision.retry_after)
@@ -81,9 +97,24 @@ def login(
         user = auth_service.authenticate(session, data)
     except AppError as error:
         if error.code == "invalid_credentials":
-            limits.login_email.record(email_key)
+            limits.login_email.record(email_ip_key)
             limits.login_ip.record(ip_key)
         raise
-    limits.login_email.reset(email_key)  # đăng nhập đúng: xóa bộ đếm sai của email này
+    limits.login_email.reset(email_ip_key)
     token, expires_in = create_access_token(user.user_id)
+    secure = _cookie_secure(settings)
+    response.set_cookie(
+        SESSION_COOKIE, token, max_age=expires_in, httponly=True, samesite="lax", secure=secure, path="/"
+    )
+    response.set_cookie(
+        CSRF_COOKIE, new_csrf_token(), max_age=expires_in, httponly=False, samesite="lax", secure=secure, path="/"
+    )
     return TokenResponse(access_token=token, expires_in=expires_in)
+
+
+@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
+def logout(response: Response) -> Response:
+    """Đăng xuất: xóa cookie phiên `alt_session` và cookie `alt_csrf`."""
+    response.delete_cookie(SESSION_COOKIE, path="/")
+    response.delete_cookie(CSRF_COOKIE, path="/")
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

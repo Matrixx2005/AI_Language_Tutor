@@ -80,3 +80,21 @@ def filter_output(text: str, *, canary: str | None = None) -> tuple[str, str | N
         if pattern.search(text):
             return SAFE_REFUSAL_VI, "unsafe_content"
     return text, None
+
+
+def should_regenerate(
+    *,
+    truncated: bool,
+    rag_has_docs: bool,
+    valid_citations: int,
+    regen_count: int,
+    max_regenerations: int,
+) -> bool:
+    """Tuần 8 (A2): quyết định có sinh lại tối đa `max_regenerations` lần khi câu trả lời bị cắt hoặc RAG thiếu trích dẫn."""
+    if max_regenerations <= 0 or regen_count >= max_regenerations:
+        return False
+    if truncated:
+        return True
+    if rag_has_docs and valid_citations == 0:
+        return True
+    return False

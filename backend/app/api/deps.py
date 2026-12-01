@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from app.core.csrf import SESSION_COOKIE
 from app.core.errors import AppError
 from app.core.limits import AppLimits, get_limits
 from app.core.security import InvalidTokenError, TokenExpiredError, decode_access_token
@@ -28,13 +29,15 @@ def _unauthorized(code: str, message: str) -> AppError:
 
 
 def get_current_user(
+    request: Request,
     session: DbSession,
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)],
 ) -> User:
-    if credentials is None:
+    raw_token = credentials.credentials if credentials is not None else request.cookies.get(SESSION_COOKIE)
+    if not raw_token:
         raise _unauthorized("not_authenticated", "Bạn cần đăng nhập.")
     try:
-        user_id = decode_access_token(credentials.credentials)
+        user_id = decode_access_token(raw_token)
     except TokenExpiredError:
         raise _unauthorized("token_expired", "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.") from None
     except InvalidTokenError:

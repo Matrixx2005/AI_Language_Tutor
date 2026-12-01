@@ -82,6 +82,19 @@ export function evaluatePasswordStrength(password: string, email: string): Passw
   return { lengthOk, maxLengthOk, differsFromEmail, valid: true, score: 2, label: 'Đạt yêu cầu' }
 }
 
+/** Đọc giá trị cookie theo tên từ chuỗi `document.cookie` (hàm thuần để test CSRF header). */
+export function readCookie(cookieHeader: string, name: string): string | null {
+  if (!cookieHeader) return null
+  for (const part of cookieHeader.split(';')) {
+    const idx = part.indexOf('=')
+    if (idx === -1) continue
+    if (part.slice(0, idx).trim() === name) {
+      return decodeURIComponent(part.slice(idx + 1).trim())
+    }
+  }
+  return null
+}
+
 /** Suy ra URL /health từ VITE_API_BASE_URL (ví dụ http://127.0.0.1:8000/api/v1 → http://127.0.0.1:8000/health; /api/v1 → /health). */
 export function healthUrlFromApiBase(apiBaseUrl: string): string {
   const clean = apiBaseUrl.replace(/\/+$/, '')

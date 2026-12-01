@@ -49,6 +49,14 @@ class Settings(BaseSettings):
     # Chat (quyết định Tuần 3, mục 4): gửi N lượt gần nhất; giới hạn độ dài mỗi tin người dùng.
     chat_history_turns: int = Field(default=10, ge=0, le=50)
     chat_max_message_chars: int = Field(default=2000, ge=1, le=10_000)
+    # Tuần 8 (A2): tối đa số lần tự sinh lại khi câu trả lời bị cắt hoặc RAG thiếu trích dẫn (0 = tắt).
+    chat_max_regenerations: int = Field(default=1, ge=0, le=2)
+    # Tuần 8 (A4, A5, B3', B7'): bảo mật cookie, lưu giữ dữ liệu, mã mời, định dạng log.
+    cookie_secure: bool | None = None  # None = tự bật True khi ENVIRONMENT=production
+    data_retention_days: int = Field(default=30, ge=1, le=365)
+    invite_required: bool = False  # B3': bật chế độ mã mời khi mở bản demo công khai
+    invite_codes: str = ""  # danh sách mã mời hợp lệ cách nhau bằng dấu phẩy (đặt trong .env)
+    log_format: Literal["text", "json"] = "text"
 
     # Giới hạn tần suất (Tuần 3, Buổi 4). 0 = tắt giới hạn đó. Bộ đếm phút/IP nằm trong bộ nhớ
     # (chỉ đúng khi chạy MỘT tiến trình); giới hạn NGÀY đếm từ DB.
