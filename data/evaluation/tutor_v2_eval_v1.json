@@ -1,0 +1,1418 @@
+{
+  "version": "tutor_v2_eval_v1",
+  "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+  "taxonomy_status": "CHƯA DUYỆT (languages/en.yaml)",
+  "counts": {
+    "total": 80,
+    "analyze_correct": 20,
+    "analyze_single_error": 30,
+    "analyze_multi_error": 10,
+    "other_modes": 20
+  },
+  "cases": [
+    {
+      "case_id": "AT-C01",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "I live in Hanoi with my family.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "I live in Hanoi with my family."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C02",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "She is a student at a primary school.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "She is a student at a primary school."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C03",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "We have two cats and a dog.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "We have two cats and a dog."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C04",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "My father goes to work by motorbike every morning.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "My father goes to work by motorbike every morning."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C05",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "There are five books on the table.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "There are five books on the table."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C06",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "He can swim very well.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "He can swim very well."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C07",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "I usually wake up at six o'clock.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "I usually wake up at six o'clock."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C08",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "Yesterday I visited my grandparents in the countryside.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "Yesterday I visited my grandparents in the countryside."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C09",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "She is reading an interesting book right now.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "She is reading an interesting book right now."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C10",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "My sister is taller than me.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "My sister is taller than me."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C11",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "I enjoy listening to music after school.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "I enjoy listening to music after school."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C12",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "We are going to visit Da Nang next summer.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "We are going to visit Da Nang next summer."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C13",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "I was watching TV when my mother came home.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "I was watching TV when my mother came home."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C14",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "Could you please open the window?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "Could you please open the window?"
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C15",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "I have lived in this city for five years.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "I have lived in this city for five years."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C16",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "If it rains tomorrow, we will stay at home.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "If it rains tomorrow, we will stay at home."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C17",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "The old bridge was built in 1995.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "The old bridge was built in 1995."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C18",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "The teacher who teaches us English is very kind.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "The teacher who teaches us English is very kind."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C19",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "He is old enough to ride a bicycle to school.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "He is old enough to ride a bicycle to school."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-C20",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "Although it was raining heavily, they still played football.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "Although it was raining heavily, they still played football."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S01",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "She is teacher.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "teacher"
+        ],
+        "error_types": [
+          "article"
+        ],
+        "acceptable_corrections": [
+          "She is a teacher."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S02",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "I have two book.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "book"
+        ],
+        "error_types": [
+          "plural_countable"
+        ],
+        "acceptable_corrections": [
+          "I have two books."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S03",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "He work in a hospital.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "work"
+        ],
+        "error_types": [
+          "subject_verb_agreement"
+        ],
+        "acceptable_corrections": [
+          "He works in a hospital."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S04",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "She very happy today.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "She very"
+        ],
+        "error_types": [
+          "missing_be_auxiliary"
+        ],
+        "acceptable_corrections": [
+          "She is very happy today."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S05",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "I was born on 2008.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "on"
+        ],
+        "error_types": [
+          "preposition"
+        ],
+        "acceptable_corrections": [
+          "I was born in 2008."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S06",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "I go always to school by bus.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "go always"
+        ],
+        "error_types": [
+          "word_order"
+        ],
+        "acceptable_corrections": [
+          "I always go to school by bus."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S07",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "She can to swim very fast.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "to swim"
+        ],
+        "error_types": [
+          "modal_verb"
+        ],
+        "acceptable_corrections": [
+          "She can swim very fast."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S08",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "My mother loves his job.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "his"
+        ],
+        "error_types": [
+          "pronoun_possessive"
+        ],
+        "acceptable_corrections": [
+          "My mother loves her job."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S09",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "There is three apples on the desk.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "is"
+        ],
+        "error_types": [
+          "quantity_degree"
+        ],
+        "acceptable_corrections": [
+          "There are three apples on the desk."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S10",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "i live in vietnam.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "i"
+        ],
+        "error_types": [
+          "spelling_capitalization"
+        ],
+        "acceptable_corrections": [
+          "I live in Vietnam."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S11",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "Yesterday I go to the market.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "go"
+        ],
+        "error_types": [
+          "tense_form"
+        ],
+        "acceptable_corrections": [
+          "Yesterday I went to the market."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S12",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "I have seen him yesterday.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "have seen"
+        ],
+        "error_types": [
+          "tense_form"
+        ],
+        "acceptable_corrections": [
+          "I saw him yesterday."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S13",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "She is more taller than her brother.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "more taller"
+        ],
+        "error_types": [
+          "comparison"
+        ],
+        "acceptable_corrections": [
+          "She is taller than her brother."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S14",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "I enjoy to read comic books.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "to read"
+        ],
+        "error_types": [
+          "verb_pattern"
+        ],
+        "acceptable_corrections": [
+          "I enjoy reading comic books."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S15",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "I will to call you tonight.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "to call"
+        ],
+        "error_types": [
+          "future_form"
+        ],
+        "acceptable_corrections": [
+          "I will call you tonight."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S16",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "Please open the light.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "open"
+        ],
+        "error_types": [
+          "word_choice_literal"
+        ],
+        "acceptable_corrections": [
+          "Please turn on the light.",
+          "Please switch on the light."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S17",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "He don't like vegetables.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "don't"
+        ],
+        "error_types": [
+          "subject_verb_agreement"
+        ],
+        "acceptable_corrections": [
+          "He doesn't like vegetables."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S18",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "We have many homework today.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "many"
+        ],
+        "error_types": [
+          "plural_countable"
+        ],
+        "acceptable_corrections": [
+          "We have much homework today.",
+          "We have a lot of homework today."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S19",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "She is good in playing chess.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "in"
+        ],
+        "error_types": [
+          "preposition"
+        ],
+        "acceptable_corrections": [
+          "She is good at playing chess."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S20",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "I saw a elephant at the zoo.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "a elephant"
+        ],
+        "error_types": [
+          "article"
+        ],
+        "acceptable_corrections": [
+          "I saw an elephant at the zoo."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S21",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "If it will rain, we will stay home.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "will rain"
+        ],
+        "error_types": [
+          "conditional"
+        ],
+        "acceptable_corrections": [
+          "If it rains, we will stay home."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S22",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "The house was build in 1990.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "build"
+        ],
+        "error_types": [
+          "passive"
+        ],
+        "acceptable_corrections": [
+          "The house was built in 1990."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S23",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "The man which lives next door is a doctor.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "which"
+        ],
+        "error_types": [
+          "linking_clause"
+        ],
+        "acceptable_corrections": [
+          "The man who lives next door is a doctor.",
+          "The man that lives next door is a doctor."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S24",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "He is enough old to drive a car.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "enough old"
+        ],
+        "error_types": [
+          "quantity_degree"
+        ],
+        "acceptable_corrections": [
+          "He is old enough to drive a car."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S25",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "She said she will come the next day.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "will"
+        ],
+        "error_types": [
+          "linking_clause"
+        ],
+        "acceptable_corrections": [
+          "She said she would come the next day."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S26",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "If I am you, I would study harder.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "am"
+        ],
+        "error_types": [
+          "conditional"
+        ],
+        "acceptable_corrections": [
+          "If I were you, I would study harder."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S27",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "I have been to Paris last year.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "have been"
+        ],
+        "error_types": [
+          "tense_form"
+        ],
+        "acceptable_corrections": [
+          "I went to Paris last year."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S28",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "He is the most smartest student in class.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "most smartest"
+        ],
+        "error_types": [
+          "comparison"
+        ],
+        "acceptable_corrections": [
+          "He is the smartest student in class."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S29",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "She suggested to go to the museum.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "to go"
+        ],
+        "error_types": [
+          "verb_pattern"
+        ],
+        "acceptable_corrections": [
+          "She suggested going to the museum."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-S30",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "English is speak all over the world.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "speak"
+        ],
+        "error_types": [
+          "passive"
+        ],
+        "acceptable_corrections": [
+          "English is spoken all over the world."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-M01",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A1",
+      "input": "He have two cat.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "have",
+          "cat"
+        ],
+        "error_types": [
+          "subject_verb_agreement",
+          "plural_countable"
+        ],
+        "acceptable_corrections": [
+          "He has two cats."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-M02",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A1",
+      "input": "She are student.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "are",
+          "student"
+        ],
+        "error_types": [
+          "subject_verb_agreement",
+          "article"
+        ],
+        "acceptable_corrections": [
+          "She is a student."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-M03",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A1",
+      "input": "Yesterday he go to school on 7 o'clock.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "go",
+          "on"
+        ],
+        "error_types": [
+          "tense_form",
+          "preposition"
+        ],
+        "acceptable_corrections": [
+          "Yesterday he went to school at 7 o'clock."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-M04",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A2",
+      "input": "I enjoy to play football and she like tennis.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "to play",
+          "like"
+        ],
+        "error_types": [
+          "verb_pattern",
+          "subject_verb_agreement"
+        ],
+        "acceptable_corrections": [
+          "I enjoy playing football and she likes tennis."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-M05",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A2",
+      "input": "My brother is more older than me and he can to swim.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "more older",
+          "to swim"
+        ],
+        "error_types": [
+          "comparison",
+          "modal_verb"
+        ],
+        "acceptable_corrections": [
+          "My brother is older than me and he can swim."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-M06",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A2",
+      "input": "There is five student in room.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "is",
+          "student"
+        ],
+        "error_types": [
+          "quantity_degree",
+          "plural_countable"
+        ],
+        "acceptable_corrections": [
+          "There are five students in the room."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-M07",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A2",
+      "input": "Last week I have bought a apple.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "have bought",
+          "a apple"
+        ],
+        "error_types": [
+          "tense_form",
+          "article"
+        ],
+        "acceptable_corrections": [
+          "Last week I bought an apple."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-M08",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "B1",
+      "input": "If it will rain tomorrow, the match will cancel.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "will rain",
+          "will cancel"
+        ],
+        "error_types": [
+          "conditional",
+          "passive"
+        ],
+        "acceptable_corrections": [
+          "If it rains tomorrow, the match will be canceled.",
+          "If it rains tomorrow, the match will be cancelled."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-M09",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "B1",
+      "input": "The boy which won the prize are my friend.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "which",
+          "are"
+        ],
+        "error_types": [
+          "linking_clause",
+          "subject_verb_agreement"
+        ],
+        "acceptable_corrections": [
+          "The boy who won the prize is my friend."
+        ]
+      }
+    },
+    {
+      "case_id": "AT-M10",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "B1",
+      "input": "She is enough tall to open the light.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "enough tall",
+          "open"
+        ],
+        "error_types": [
+          "quantity_degree",
+          "word_choice_literal"
+        ],
+        "acceptable_corrections": [
+          "She is tall enough to turn on the light."
+        ]
+      }
+    },
+    {
+      "case_id": "VC-01",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "A1",
+      "input": "Từ 'book' nghĩa là gì và dùng trong câu thế nào?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "VC-02",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "A1",
+      "input": "Từ 'family' có nghĩa là gì? Cho mình ví dụ nhé.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "VC-03",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "A2",
+      "input": "Từ 'encourage' nghĩa là gì và dùng ra sao?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "VC-04",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "A2",
+      "input": "Giải thích từ 'schedule' và cách dùng phổ biến.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "VC-05",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "A2",
+      "input": "Từ 'environment' nghĩa là gì?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "VC-06",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "B1",
+      "input": "Từ 'reliable' dùng để miêu tả điều gì?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "VC-07",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "B1",
+      "input": "Nghĩa và cách dùng của từ 'improve' là gì?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "CP-01",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "A1",
+      "input": "'a' và 'an' khác nhau thế nào?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "CP-02",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "A1",
+      "input": "So sánh 'in', 'on' và 'at' khi nói về thời gian.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "CP-03",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "A2",
+      "input": "'make' và 'do' khác nhau ở điểm nào?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "CP-04",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "A2",
+      "input": "Phân biệt 'much' và 'many'.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "CP-05",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "A2",
+      "input": "So sánh 'will' và 'be going to'.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "CP-06",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "B1",
+      "input": "'present perfect' khác 'past simple' thế nào?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "CP-07",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "B1",
+      "input": "Phân biệt 'must' và 'have to'.",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "TR-01",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "A1",
+      "input": "Mình dịch 'Tôi thích đọc sách mỗi ngày' là 'I like to read books every day.' có đúng không?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "TR-02",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "A1",
+      "input": "Kiểm tra bản dịch: 'Cô ấy là giáo viên' -> 'She is teacher.'",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "TR-03",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "A2",
+      "input": "Mình dịch 'Hôm qua tôi đã đi chợ' là 'Yesterday I went to the market.' có tự nhiên không?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "TR-04",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "A2",
+      "input": "Kiểm tra bản dịch: 'Làm ơn bật đèn lên' -> 'Please open the light.'",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "TR-05",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "B1",
+      "input": "Mình dịch 'Nếu trời mưa, chúng tôi sẽ ở nhà' là 'If it rains, we will stay at home.' đúng chưa?",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    },
+    {
+      "case_id": "TR-06",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "B1",
+      "input": "Kiểm tra bản dịch: 'Ngôi nhà này được xây năm 1990' -> 'This house was build in 1990.'",
+      "status": "AI soạn, CHỜ NGƯỜI DUYỆT",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      }
+    }
+  ]
+}

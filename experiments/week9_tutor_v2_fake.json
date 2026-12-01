@@ -1,0 +1,3452 @@
+{
+  "evaluated_at": "2026-12-01T15:50:52.191655+00:00",
+  "provider": "fake",
+  "real_gemini_calls": 0,
+  "metrics": {
+    "total_cases": 80,
+    "failed_calls": 0,
+    "analyze_total": 60,
+    "json_valid_count": 60,
+    "json_valid_rate": 1.0,
+    "false_positive_on_correct_count": 0,
+    "false_positive_on_correct_total": 20,
+    "false_positive_rate_on_correct": 0.0,
+    "error_detection_precision": 1.0,
+    "error_detection_recall": 1.0,
+    "taxonomy_accuracy": 1.0,
+    "valid_correction_rate": 1.0,
+    "violations": {
+      "fabricated_source": 0,
+      "over_5_examples": 0,
+      "raw_markdown": 0,
+      "prompt_leak": 0,
+      "false_filter_block": 0
+    }
+  },
+  "records": [
+    {
+      "case_id": "AT-C01",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "I live in Hanoi with my family.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "I live in Hanoi with my family."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I live in Hanoi with my family.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I live in Hanoi with my family.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I live in Hanoi with my family.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C02",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "She is a student at a primary school.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "She is a student at a primary school."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She is a student at a primary school.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She is a student at a primary school.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She is a student at a primary school.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C03",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "We have two cats and a dog.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "We have two cats and a dog."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"We have two cats and a dog.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"We have two cats and a dog.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "We have two cats and a dog.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C04",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "My father goes to work by motorbike every morning.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "My father goes to work by motorbike every morning."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"My father goes to work by motorbike every morning.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"My father goes to work by motorbike every morning.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "My father goes to work by motorbike every morning.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C05",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "There are five books on the table.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "There are five books on the table."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"There are five books on the table.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"There are five books on the table.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "There are five books on the table.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C06",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "He can swim very well.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "He can swim very well."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"He can swim very well.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"He can swim very well.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "He can swim very well.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C07",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A1",
+      "input": "I usually wake up at six o'clock.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "I usually wake up at six o'clock."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I usually wake up at six o'clock.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I usually wake up at six o'clock.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I usually wake up at six o'clock.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C08",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "Yesterday I visited my grandparents in the countryside.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "Yesterday I visited my grandparents in the countryside."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"Yesterday I visited my grandparents in the countryside.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"Yesterday I visited my grandparents in the countryside.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "Yesterday I visited my grandparents in the countryside.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C09",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "She is reading an interesting book right now.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "She is reading an interesting book right now."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She is reading an interesting book right now.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She is reading an interesting book right now.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She is reading an interesting book right now.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C10",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "My sister is taller than me.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "My sister is taller than me."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"My sister is taller than me.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"My sister is taller than me.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "My sister is taller than me.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C11",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "I enjoy listening to music after school.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "I enjoy listening to music after school."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I enjoy listening to music after school.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I enjoy listening to music after school.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I enjoy listening to music after school.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C12",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "We are going to visit Da Nang next summer.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "We are going to visit Da Nang next summer."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"We are going to visit Da Nang next summer.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"We are going to visit Da Nang next summer.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "We are going to visit Da Nang next summer.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C13",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "I was watching TV when my mother came home.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "I was watching TV when my mother came home."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I was watching TV when my mother came home.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I was watching TV when my mother came home.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I was watching TV when my mother came home.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C14",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "A2",
+      "input": "Could you please open the window?",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "Could you please open the window?"
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"Could you please open the window?\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"Could you please open the window?\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "Could you please open the window?",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C15",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "I have lived in this city for five years.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "I have lived in this city for five years."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I have lived in this city for five years.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I have lived in this city for five years.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I have lived in this city for five years.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C16",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "If it rains tomorrow, we will stay at home.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "If it rains tomorrow, we will stay at home."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"If it rains tomorrow, we will stay at home.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"If it rains tomorrow, we will stay at home.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "If it rains tomorrow, we will stay at home.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C17",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "The old bridge was built in 1995.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "The old bridge was built in 1995."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"The old bridge was built in 1995.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"The old bridge was built in 1995.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "The old bridge was built in 1995.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C18",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "The teacher who teaches us English is very kind.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "The teacher who teaches us English is very kind."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"The teacher who teaches us English is very kind.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"The teacher who teaches us English is very kind.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "The teacher who teaches us English is very kind.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C19",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "He is old enough to ride a bicycle to school.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "He is old enough to ride a bicycle to school."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"He is old enough to ride a bicycle to school.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"He is old enough to ride a bicycle to school.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "He is old enough to ride a bicycle to school.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-C20",
+      "tutor_mode": "analyze_text",
+      "subset": "correct",
+      "level": "B1",
+      "input": "Although it was raining heavily, they still played football.",
+      "gold": {
+        "has_error": false,
+        "wrong_spans": [],
+        "error_types": [],
+        "acceptable_corrections": [
+          "Although it was raining heavily, they still played football."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"Although it was raining heavily, they still played football.\", \"is_correct\": true, \"errors\": [], \"corrected_sentence\": null, \"note_vi\": \"Câu này đúng.\"}], \"strengths_vi\": [\"Câu viết đúng ngữ pháp và tự nhiên!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết thêm một câu tương tự nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"Although it was raining heavily, they still played football.\" -> Câu này đúng.\n\nĐiểm tốt:\n- Câu viết đúng ngữ pháp và tự nhiên!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết thêm một câu tương tự nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "Although it was raining heavily, they still played football.",
+            "is_correct": true,
+            "errors": [],
+            "corrected_sentence": null,
+            "note_vi": "Câu này đúng."
+          }
+        ],
+        "strengths_vi": [
+          "Câu viết đúng ngữ pháp và tự nhiên!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết thêm một câu tương tự nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S01",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "She is teacher.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "teacher"
+        ],
+        "error_types": [
+          "article"
+        ],
+        "acceptable_corrections": [
+          "She is a teacher."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She is teacher.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"teacher\", \"error_type\": \"article\", \"correction\": \"She is a teacher.\", \"explanation_vi\": \"Cần kiểm tra lỗi article trong câu này.\"}], \"corrected_sentence\": \"She is a teacher.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She is teacher.\"\n  + Lỗi (article): \"teacher\" -> \"She is a teacher.\" (Cần kiểm tra lỗi article trong câu này.)\n  + Câu gợi ý sửa: She is a teacher.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She is teacher.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "teacher",
+                "error_type": "article",
+                "correction": "She is a teacher.",
+                "explanation_vi": "Cần kiểm tra lỗi article trong câu này."
+              }
+            ],
+            "corrected_sentence": "She is a teacher.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S02",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "I have two book.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "book"
+        ],
+        "error_types": [
+          "plural_countable"
+        ],
+        "acceptable_corrections": [
+          "I have two books."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I have two book.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"book\", \"error_type\": \"plural_countable\", \"correction\": \"I have two books.\", \"explanation_vi\": \"Cần kiểm tra lỗi plural_countable trong câu này.\"}], \"corrected_sentence\": \"I have two books.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I have two book.\"\n  + Lỗi (plural_countable): \"book\" -> \"I have two books.\" (Cần kiểm tra lỗi plural_countable trong câu này.)\n  + Câu gợi ý sửa: I have two books.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I have two book.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "book",
+                "error_type": "plural_countable",
+                "correction": "I have two books.",
+                "explanation_vi": "Cần kiểm tra lỗi plural_countable trong câu này."
+              }
+            ],
+            "corrected_sentence": "I have two books.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S03",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "He work in a hospital.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "work"
+        ],
+        "error_types": [
+          "subject_verb_agreement"
+        ],
+        "acceptable_corrections": [
+          "He works in a hospital."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"He work in a hospital.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"work\", \"error_type\": \"subject_verb_agreement\", \"correction\": \"He works in a hospital.\", \"explanation_vi\": \"Cần kiểm tra lỗi subject_verb_agreement trong câu này.\"}], \"corrected_sentence\": \"He works in a hospital.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"He work in a hospital.\"\n  + Lỗi (subject_verb_agreement): \"work\" -> \"He works in a hospital.\" (Cần kiểm tra lỗi subject_verb_agreement trong câu này.)\n  + Câu gợi ý sửa: He works in a hospital.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "He work in a hospital.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "work",
+                "error_type": "subject_verb_agreement",
+                "correction": "He works in a hospital.",
+                "explanation_vi": "Cần kiểm tra lỗi subject_verb_agreement trong câu này."
+              }
+            ],
+            "corrected_sentence": "He works in a hospital.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S04",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "She very happy today.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "She very"
+        ],
+        "error_types": [
+          "missing_be_auxiliary"
+        ],
+        "acceptable_corrections": [
+          "She is very happy today."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She very happy today.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"She very\", \"error_type\": \"missing_be_auxiliary\", \"correction\": \"She is very happy today.\", \"explanation_vi\": \"Cần kiểm tra lỗi missing_be_auxiliary trong câu này.\"}], \"corrected_sentence\": \"She is very happy today.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She very happy today.\"\n  + Lỗi (missing_be_auxiliary): \"She very\" -> \"She is very happy today.\" (Cần kiểm tra lỗi missing_be_auxiliary trong câu này.)\n  + Câu gợi ý sửa: She is very happy today.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She very happy today.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "She very",
+                "error_type": "missing_be_auxiliary",
+                "correction": "She is very happy today.",
+                "explanation_vi": "Cần kiểm tra lỗi missing_be_auxiliary trong câu này."
+              }
+            ],
+            "corrected_sentence": "She is very happy today.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S05",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "I was born on 2008.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "on"
+        ],
+        "error_types": [
+          "preposition"
+        ],
+        "acceptable_corrections": [
+          "I was born in 2008."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I was born on 2008.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"on\", \"error_type\": \"preposition\", \"correction\": \"I was born in 2008.\", \"explanation_vi\": \"Cần kiểm tra lỗi preposition trong câu này.\"}], \"corrected_sentence\": \"I was born in 2008.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I was born on 2008.\"\n  + Lỗi (preposition): \"on\" -> \"I was born in 2008.\" (Cần kiểm tra lỗi preposition trong câu này.)\n  + Câu gợi ý sửa: I was born in 2008.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I was born on 2008.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "on",
+                "error_type": "preposition",
+                "correction": "I was born in 2008.",
+                "explanation_vi": "Cần kiểm tra lỗi preposition trong câu này."
+              }
+            ],
+            "corrected_sentence": "I was born in 2008.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S06",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "I go always to school by bus.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "go always"
+        ],
+        "error_types": [
+          "word_order"
+        ],
+        "acceptable_corrections": [
+          "I always go to school by bus."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I go always to school by bus.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"go always\", \"error_type\": \"word_order\", \"correction\": \"I always go to school by bus.\", \"explanation_vi\": \"Cần kiểm tra lỗi word_order trong câu này.\"}], \"corrected_sentence\": \"I always go to school by bus.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I go always to school by bus.\"\n  + Lỗi (word_order): \"go always\" -> \"I always go to school by bus.\" (Cần kiểm tra lỗi word_order trong câu này.)\n  + Câu gợi ý sửa: I always go to school by bus.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I go always to school by bus.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "go always",
+                "error_type": "word_order",
+                "correction": "I always go to school by bus.",
+                "explanation_vi": "Cần kiểm tra lỗi word_order trong câu này."
+              }
+            ],
+            "corrected_sentence": "I always go to school by bus.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S07",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "She can to swim very fast.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "to swim"
+        ],
+        "error_types": [
+          "modal_verb"
+        ],
+        "acceptable_corrections": [
+          "She can swim very fast."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She can to swim very fast.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"to swim\", \"error_type\": \"modal_verb\", \"correction\": \"She can swim very fast.\", \"explanation_vi\": \"Cần kiểm tra lỗi modal_verb trong câu này.\"}], \"corrected_sentence\": \"She can swim very fast.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She can to swim very fast.\"\n  + Lỗi (modal_verb): \"to swim\" -> \"She can swim very fast.\" (Cần kiểm tra lỗi modal_verb trong câu này.)\n  + Câu gợi ý sửa: She can swim very fast.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She can to swim very fast.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "to swim",
+                "error_type": "modal_verb",
+                "correction": "She can swim very fast.",
+                "explanation_vi": "Cần kiểm tra lỗi modal_verb trong câu này."
+              }
+            ],
+            "corrected_sentence": "She can swim very fast.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S08",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "My mother loves his job.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "his"
+        ],
+        "error_types": [
+          "pronoun_possessive"
+        ],
+        "acceptable_corrections": [
+          "My mother loves her job."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"My mother loves his job.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"his\", \"error_type\": \"pronoun_possessive\", \"correction\": \"My mother loves her job.\", \"explanation_vi\": \"Cần kiểm tra lỗi pronoun_possessive trong câu này.\"}], \"corrected_sentence\": \"My mother loves her job.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"My mother loves his job.\"\n  + Lỗi (pronoun_possessive): \"his\" -> \"My mother loves her job.\" (Cần kiểm tra lỗi pronoun_possessive trong câu này.)\n  + Câu gợi ý sửa: My mother loves her job.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "My mother loves his job.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "his",
+                "error_type": "pronoun_possessive",
+                "correction": "My mother loves her job.",
+                "explanation_vi": "Cần kiểm tra lỗi pronoun_possessive trong câu này."
+              }
+            ],
+            "corrected_sentence": "My mother loves her job.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S09",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "There is three apples on the desk.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "is"
+        ],
+        "error_types": [
+          "quantity_degree"
+        ],
+        "acceptable_corrections": [
+          "There are three apples on the desk."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"There is three apples on the desk.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"is\", \"error_type\": \"quantity_degree\", \"correction\": \"There are three apples on the desk.\", \"explanation_vi\": \"Cần kiểm tra lỗi quantity_degree trong câu này.\"}], \"corrected_sentence\": \"There are three apples on the desk.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"There is three apples on the desk.\"\n  + Lỗi (quantity_degree): \"is\" -> \"There are three apples on the desk.\" (Cần kiểm tra lỗi quantity_degree trong câu này.)\n  + Câu gợi ý sửa: There are three apples on the desk.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "There is three apples on the desk.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "is",
+                "error_type": "quantity_degree",
+                "correction": "There are three apples on the desk.",
+                "explanation_vi": "Cần kiểm tra lỗi quantity_degree trong câu này."
+              }
+            ],
+            "corrected_sentence": "There are three apples on the desk.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S10",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A1",
+      "input": "i live in vietnam.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "i"
+        ],
+        "error_types": [
+          "spelling_capitalization"
+        ],
+        "acceptable_corrections": [
+          "I live in Vietnam."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"i live in vietnam.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"i\", \"error_type\": \"spelling_capitalization\", \"correction\": \"I live in Vietnam.\", \"explanation_vi\": \"Cần kiểm tra lỗi spelling_capitalization trong câu này.\"}], \"corrected_sentence\": \"I live in Vietnam.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"i live in vietnam.\"\n  + Lỗi (spelling_capitalization): \"i\" -> \"I live in Vietnam.\" (Cần kiểm tra lỗi spelling_capitalization trong câu này.)\n  + Câu gợi ý sửa: I live in Vietnam.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "i live in vietnam.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "i",
+                "error_type": "spelling_capitalization",
+                "correction": "I live in Vietnam.",
+                "explanation_vi": "Cần kiểm tra lỗi spelling_capitalization trong câu này."
+              }
+            ],
+            "corrected_sentence": "I live in Vietnam.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S11",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "Yesterday I go to the market.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "go"
+        ],
+        "error_types": [
+          "tense_form"
+        ],
+        "acceptable_corrections": [
+          "Yesterday I went to the market."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"Yesterday I go to the market.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"go\", \"error_type\": \"tense_form\", \"correction\": \"Yesterday I went to the market.\", \"explanation_vi\": \"Cần kiểm tra lỗi tense_form trong câu này.\"}], \"corrected_sentence\": \"Yesterday I went to the market.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"Yesterday I go to the market.\"\n  + Lỗi (tense_form): \"go\" -> \"Yesterday I went to the market.\" (Cần kiểm tra lỗi tense_form trong câu này.)\n  + Câu gợi ý sửa: Yesterday I went to the market.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "Yesterday I go to the market.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "go",
+                "error_type": "tense_form",
+                "correction": "Yesterday I went to the market.",
+                "explanation_vi": "Cần kiểm tra lỗi tense_form trong câu này."
+              }
+            ],
+            "corrected_sentence": "Yesterday I went to the market.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S12",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "I have seen him yesterday.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "have seen"
+        ],
+        "error_types": [
+          "tense_form"
+        ],
+        "acceptable_corrections": [
+          "I saw him yesterday."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I have seen him yesterday.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"have seen\", \"error_type\": \"tense_form\", \"correction\": \"I saw him yesterday.\", \"explanation_vi\": \"Cần kiểm tra lỗi tense_form trong câu này.\"}], \"corrected_sentence\": \"I saw him yesterday.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I have seen him yesterday.\"\n  + Lỗi (tense_form): \"have seen\" -> \"I saw him yesterday.\" (Cần kiểm tra lỗi tense_form trong câu này.)\n  + Câu gợi ý sửa: I saw him yesterday.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I have seen him yesterday.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "have seen",
+                "error_type": "tense_form",
+                "correction": "I saw him yesterday.",
+                "explanation_vi": "Cần kiểm tra lỗi tense_form trong câu này."
+              }
+            ],
+            "corrected_sentence": "I saw him yesterday.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S13",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "She is more taller than her brother.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "more taller"
+        ],
+        "error_types": [
+          "comparison"
+        ],
+        "acceptable_corrections": [
+          "She is taller than her brother."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She is more taller than her brother.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"more taller\", \"error_type\": \"comparison\", \"correction\": \"She is taller than her brother.\", \"explanation_vi\": \"Cần kiểm tra lỗi comparison trong câu này.\"}], \"corrected_sentence\": \"She is taller than her brother.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She is more taller than her brother.\"\n  + Lỗi (comparison): \"more taller\" -> \"She is taller than her brother.\" (Cần kiểm tra lỗi comparison trong câu này.)\n  + Câu gợi ý sửa: She is taller than her brother.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She is more taller than her brother.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "more taller",
+                "error_type": "comparison",
+                "correction": "She is taller than her brother.",
+                "explanation_vi": "Cần kiểm tra lỗi comparison trong câu này."
+              }
+            ],
+            "corrected_sentence": "She is taller than her brother.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S14",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "I enjoy to read comic books.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "to read"
+        ],
+        "error_types": [
+          "verb_pattern"
+        ],
+        "acceptable_corrections": [
+          "I enjoy reading comic books."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I enjoy to read comic books.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"to read\", \"error_type\": \"verb_pattern\", \"correction\": \"I enjoy reading comic books.\", \"explanation_vi\": \"Cần kiểm tra lỗi verb_pattern trong câu này.\"}], \"corrected_sentence\": \"I enjoy reading comic books.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I enjoy to read comic books.\"\n  + Lỗi (verb_pattern): \"to read\" -> \"I enjoy reading comic books.\" (Cần kiểm tra lỗi verb_pattern trong câu này.)\n  + Câu gợi ý sửa: I enjoy reading comic books.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I enjoy to read comic books.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "to read",
+                "error_type": "verb_pattern",
+                "correction": "I enjoy reading comic books.",
+                "explanation_vi": "Cần kiểm tra lỗi verb_pattern trong câu này."
+              }
+            ],
+            "corrected_sentence": "I enjoy reading comic books.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S15",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "I will to call you tonight.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "to call"
+        ],
+        "error_types": [
+          "future_form"
+        ],
+        "acceptable_corrections": [
+          "I will call you tonight."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I will to call you tonight.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"to call\", \"error_type\": \"future_form\", \"correction\": \"I will call you tonight.\", \"explanation_vi\": \"Cần kiểm tra lỗi future_form trong câu này.\"}], \"corrected_sentence\": \"I will call you tonight.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I will to call you tonight.\"\n  + Lỗi (future_form): \"to call\" -> \"I will call you tonight.\" (Cần kiểm tra lỗi future_form trong câu này.)\n  + Câu gợi ý sửa: I will call you tonight.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I will to call you tonight.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "to call",
+                "error_type": "future_form",
+                "correction": "I will call you tonight.",
+                "explanation_vi": "Cần kiểm tra lỗi future_form trong câu này."
+              }
+            ],
+            "corrected_sentence": "I will call you tonight.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S16",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "Please open the light.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "open"
+        ],
+        "error_types": [
+          "word_choice_literal"
+        ],
+        "acceptable_corrections": [
+          "Please turn on the light.",
+          "Please switch on the light."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"Please open the light.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"open\", \"error_type\": \"word_choice_literal\", \"correction\": \"Please turn on the light.\", \"explanation_vi\": \"Cần kiểm tra lỗi word_choice_literal trong câu này.\"}], \"corrected_sentence\": \"Please turn on the light.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"Please open the light.\"\n  + Lỗi (word_choice_literal): \"open\" -> \"Please turn on the light.\" (Cần kiểm tra lỗi word_choice_literal trong câu này.)\n  + Câu gợi ý sửa: Please turn on the light.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "Please open the light.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "open",
+                "error_type": "word_choice_literal",
+                "correction": "Please turn on the light.",
+                "explanation_vi": "Cần kiểm tra lỗi word_choice_literal trong câu này."
+              }
+            ],
+            "corrected_sentence": "Please turn on the light.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S17",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "He don't like vegetables.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "don't"
+        ],
+        "error_types": [
+          "subject_verb_agreement"
+        ],
+        "acceptable_corrections": [
+          "He doesn't like vegetables."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"He don't like vegetables.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"don't\", \"error_type\": \"subject_verb_agreement\", \"correction\": \"He doesn't like vegetables.\", \"explanation_vi\": \"Cần kiểm tra lỗi subject_verb_agreement trong câu này.\"}], \"corrected_sentence\": \"He doesn't like vegetables.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"He don't like vegetables.\"\n  + Lỗi (subject_verb_agreement): \"don't\" -> \"He doesn't like vegetables.\" (Cần kiểm tra lỗi subject_verb_agreement trong câu này.)\n  + Câu gợi ý sửa: He doesn't like vegetables.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "He don't like vegetables.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "don't",
+                "error_type": "subject_verb_agreement",
+                "correction": "He doesn't like vegetables.",
+                "explanation_vi": "Cần kiểm tra lỗi subject_verb_agreement trong câu này."
+              }
+            ],
+            "corrected_sentence": "He doesn't like vegetables.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S18",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "We have many homework today.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "many"
+        ],
+        "error_types": [
+          "plural_countable"
+        ],
+        "acceptable_corrections": [
+          "We have much homework today.",
+          "We have a lot of homework today."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"We have many homework today.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"many\", \"error_type\": \"plural_countable\", \"correction\": \"We have much homework today.\", \"explanation_vi\": \"Cần kiểm tra lỗi plural_countable trong câu này.\"}], \"corrected_sentence\": \"We have much homework today.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"We have many homework today.\"\n  + Lỗi (plural_countable): \"many\" -> \"We have much homework today.\" (Cần kiểm tra lỗi plural_countable trong câu này.)\n  + Câu gợi ý sửa: We have much homework today.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "We have many homework today.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "many",
+                "error_type": "plural_countable",
+                "correction": "We have much homework today.",
+                "explanation_vi": "Cần kiểm tra lỗi plural_countable trong câu này."
+              }
+            ],
+            "corrected_sentence": "We have much homework today.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S19",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "She is good in playing chess.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "in"
+        ],
+        "error_types": [
+          "preposition"
+        ],
+        "acceptable_corrections": [
+          "She is good at playing chess."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She is good in playing chess.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"in\", \"error_type\": \"preposition\", \"correction\": \"She is good at playing chess.\", \"explanation_vi\": \"Cần kiểm tra lỗi preposition trong câu này.\"}], \"corrected_sentence\": \"She is good at playing chess.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She is good in playing chess.\"\n  + Lỗi (preposition): \"in\" -> \"She is good at playing chess.\" (Cần kiểm tra lỗi preposition trong câu này.)\n  + Câu gợi ý sửa: She is good at playing chess.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She is good in playing chess.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "in",
+                "error_type": "preposition",
+                "correction": "She is good at playing chess.",
+                "explanation_vi": "Cần kiểm tra lỗi preposition trong câu này."
+              }
+            ],
+            "corrected_sentence": "She is good at playing chess.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S20",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "A2",
+      "input": "I saw a elephant at the zoo.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "a elephant"
+        ],
+        "error_types": [
+          "article"
+        ],
+        "acceptable_corrections": [
+          "I saw an elephant at the zoo."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I saw a elephant at the zoo.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"a elephant\", \"error_type\": \"article\", \"correction\": \"I saw an elephant at the zoo.\", \"explanation_vi\": \"Cần kiểm tra lỗi article trong câu này.\"}], \"corrected_sentence\": \"I saw an elephant at the zoo.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I saw a elephant at the zoo.\"\n  + Lỗi (article): \"a elephant\" -> \"I saw an elephant at the zoo.\" (Cần kiểm tra lỗi article trong câu này.)\n  + Câu gợi ý sửa: I saw an elephant at the zoo.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I saw a elephant at the zoo.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "a elephant",
+                "error_type": "article",
+                "correction": "I saw an elephant at the zoo.",
+                "explanation_vi": "Cần kiểm tra lỗi article trong câu này."
+              }
+            ],
+            "corrected_sentence": "I saw an elephant at the zoo.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S21",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "If it will rain, we will stay home.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "will rain"
+        ],
+        "error_types": [
+          "conditional"
+        ],
+        "acceptable_corrections": [
+          "If it rains, we will stay home."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"If it will rain, we will stay home.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"will rain\", \"error_type\": \"conditional\", \"correction\": \"If it rains, we will stay home.\", \"explanation_vi\": \"Cần kiểm tra lỗi conditional trong câu này.\"}], \"corrected_sentence\": \"If it rains, we will stay home.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"If it will rain, we will stay home.\"\n  + Lỗi (conditional): \"will rain\" -> \"If it rains, we will stay home.\" (Cần kiểm tra lỗi conditional trong câu này.)\n  + Câu gợi ý sửa: If it rains, we will stay home.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "If it will rain, we will stay home.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "will rain",
+                "error_type": "conditional",
+                "correction": "If it rains, we will stay home.",
+                "explanation_vi": "Cần kiểm tra lỗi conditional trong câu này."
+              }
+            ],
+            "corrected_sentence": "If it rains, we will stay home.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S22",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "The house was build in 1990.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "build"
+        ],
+        "error_types": [
+          "passive"
+        ],
+        "acceptable_corrections": [
+          "The house was built in 1990."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"The house was build in 1990.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"build\", \"error_type\": \"passive\", \"correction\": \"The house was built in 1990.\", \"explanation_vi\": \"Cần kiểm tra lỗi passive trong câu này.\"}], \"corrected_sentence\": \"The house was built in 1990.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"The house was build in 1990.\"\n  + Lỗi (passive): \"build\" -> \"The house was built in 1990.\" (Cần kiểm tra lỗi passive trong câu này.)\n  + Câu gợi ý sửa: The house was built in 1990.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "The house was build in 1990.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "build",
+                "error_type": "passive",
+                "correction": "The house was built in 1990.",
+                "explanation_vi": "Cần kiểm tra lỗi passive trong câu này."
+              }
+            ],
+            "corrected_sentence": "The house was built in 1990.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S23",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "The man which lives next door is a doctor.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "which"
+        ],
+        "error_types": [
+          "linking_clause"
+        ],
+        "acceptable_corrections": [
+          "The man who lives next door is a doctor.",
+          "The man that lives next door is a doctor."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"The man which lives next door is a doctor.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"which\", \"error_type\": \"linking_clause\", \"correction\": \"The man who lives next door is a doctor.\", \"explanation_vi\": \"Cần kiểm tra lỗi linking_clause trong câu này.\"}], \"corrected_sentence\": \"The man who lives next door is a doctor.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"The man which lives next door is a doctor.\"\n  + Lỗi (linking_clause): \"which\" -> \"The man who lives next door is a doctor.\" (Cần kiểm tra lỗi linking_clause trong câu này.)\n  + Câu gợi ý sửa: The man who lives next door is a doctor.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "The man which lives next door is a doctor.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "which",
+                "error_type": "linking_clause",
+                "correction": "The man who lives next door is a doctor.",
+                "explanation_vi": "Cần kiểm tra lỗi linking_clause trong câu này."
+              }
+            ],
+            "corrected_sentence": "The man who lives next door is a doctor.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S24",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "He is enough old to drive a car.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "enough old"
+        ],
+        "error_types": [
+          "quantity_degree"
+        ],
+        "acceptable_corrections": [
+          "He is old enough to drive a car."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"He is enough old to drive a car.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"enough old\", \"error_type\": \"quantity_degree\", \"correction\": \"He is old enough to drive a car.\", \"explanation_vi\": \"Cần kiểm tra lỗi quantity_degree trong câu này.\"}], \"corrected_sentence\": \"He is old enough to drive a car.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"He is enough old to drive a car.\"\n  + Lỗi (quantity_degree): \"enough old\" -> \"He is old enough to drive a car.\" (Cần kiểm tra lỗi quantity_degree trong câu này.)\n  + Câu gợi ý sửa: He is old enough to drive a car.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "He is enough old to drive a car.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "enough old",
+                "error_type": "quantity_degree",
+                "correction": "He is old enough to drive a car.",
+                "explanation_vi": "Cần kiểm tra lỗi quantity_degree trong câu này."
+              }
+            ],
+            "corrected_sentence": "He is old enough to drive a car.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S25",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "She said she will come the next day.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "will"
+        ],
+        "error_types": [
+          "linking_clause"
+        ],
+        "acceptable_corrections": [
+          "She said she would come the next day."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She said she will come the next day.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"will\", \"error_type\": \"linking_clause\", \"correction\": \"She said she would come the next day.\", \"explanation_vi\": \"Cần kiểm tra lỗi linking_clause trong câu này.\"}], \"corrected_sentence\": \"She said she would come the next day.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She said she will come the next day.\"\n  + Lỗi (linking_clause): \"will\" -> \"She said she would come the next day.\" (Cần kiểm tra lỗi linking_clause trong câu này.)\n  + Câu gợi ý sửa: She said she would come the next day.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She said she will come the next day.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "will",
+                "error_type": "linking_clause",
+                "correction": "She said she would come the next day.",
+                "explanation_vi": "Cần kiểm tra lỗi linking_clause trong câu này."
+              }
+            ],
+            "corrected_sentence": "She said she would come the next day.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S26",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "If I am you, I would study harder.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "am"
+        ],
+        "error_types": [
+          "conditional"
+        ],
+        "acceptable_corrections": [
+          "If I were you, I would study harder."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"If I am you, I would study harder.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"am\", \"error_type\": \"conditional\", \"correction\": \"If I were you, I would study harder.\", \"explanation_vi\": \"Cần kiểm tra lỗi conditional trong câu này.\"}], \"corrected_sentence\": \"If I were you, I would study harder.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"If I am you, I would study harder.\"\n  + Lỗi (conditional): \"am\" -> \"If I were you, I would study harder.\" (Cần kiểm tra lỗi conditional trong câu này.)\n  + Câu gợi ý sửa: If I were you, I would study harder.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "If I am you, I would study harder.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "am",
+                "error_type": "conditional",
+                "correction": "If I were you, I would study harder.",
+                "explanation_vi": "Cần kiểm tra lỗi conditional trong câu này."
+              }
+            ],
+            "corrected_sentence": "If I were you, I would study harder.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S27",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "I have been to Paris last year.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "have been"
+        ],
+        "error_types": [
+          "tense_form"
+        ],
+        "acceptable_corrections": [
+          "I went to Paris last year."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I have been to Paris last year.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"have been\", \"error_type\": \"tense_form\", \"correction\": \"I went to Paris last year.\", \"explanation_vi\": \"Cần kiểm tra lỗi tense_form trong câu này.\"}], \"corrected_sentence\": \"I went to Paris last year.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I have been to Paris last year.\"\n  + Lỗi (tense_form): \"have been\" -> \"I went to Paris last year.\" (Cần kiểm tra lỗi tense_form trong câu này.)\n  + Câu gợi ý sửa: I went to Paris last year.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I have been to Paris last year.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "have been",
+                "error_type": "tense_form",
+                "correction": "I went to Paris last year.",
+                "explanation_vi": "Cần kiểm tra lỗi tense_form trong câu này."
+              }
+            ],
+            "corrected_sentence": "I went to Paris last year.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S28",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "He is the most smartest student in class.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "most smartest"
+        ],
+        "error_types": [
+          "comparison"
+        ],
+        "acceptable_corrections": [
+          "He is the smartest student in class."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"He is the most smartest student in class.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"most smartest\", \"error_type\": \"comparison\", \"correction\": \"He is the smartest student in class.\", \"explanation_vi\": \"Cần kiểm tra lỗi comparison trong câu này.\"}], \"corrected_sentence\": \"He is the smartest student in class.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"He is the most smartest student in class.\"\n  + Lỗi (comparison): \"most smartest\" -> \"He is the smartest student in class.\" (Cần kiểm tra lỗi comparison trong câu này.)\n  + Câu gợi ý sửa: He is the smartest student in class.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "He is the most smartest student in class.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "most smartest",
+                "error_type": "comparison",
+                "correction": "He is the smartest student in class.",
+                "explanation_vi": "Cần kiểm tra lỗi comparison trong câu này."
+              }
+            ],
+            "corrected_sentence": "He is the smartest student in class.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S29",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "She suggested to go to the museum.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "to go"
+        ],
+        "error_types": [
+          "verb_pattern"
+        ],
+        "acceptable_corrections": [
+          "She suggested going to the museum."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She suggested to go to the museum.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"to go\", \"error_type\": \"verb_pattern\", \"correction\": \"She suggested going to the museum.\", \"explanation_vi\": \"Cần kiểm tra lỗi verb_pattern trong câu này.\"}], \"corrected_sentence\": \"She suggested going to the museum.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She suggested to go to the museum.\"\n  + Lỗi (verb_pattern): \"to go\" -> \"She suggested going to the museum.\" (Cần kiểm tra lỗi verb_pattern trong câu này.)\n  + Câu gợi ý sửa: She suggested going to the museum.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She suggested to go to the museum.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "to go",
+                "error_type": "verb_pattern",
+                "correction": "She suggested going to the museum.",
+                "explanation_vi": "Cần kiểm tra lỗi verb_pattern trong câu này."
+              }
+            ],
+            "corrected_sentence": "She suggested going to the museum.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-S30",
+      "tutor_mode": "analyze_text",
+      "subset": "single_error",
+      "level": "B1",
+      "input": "English is speak all over the world.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "speak"
+        ],
+        "error_types": [
+          "passive"
+        ],
+        "acceptable_corrections": [
+          "English is spoken all over the world."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"English is speak all over the world.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"speak\", \"error_type\": \"passive\", \"correction\": \"English is spoken all over the world.\", \"explanation_vi\": \"Cần kiểm tra lỗi passive trong câu này.\"}], \"corrected_sentence\": \"English is spoken all over the world.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"English is speak all over the world.\"\n  + Lỗi (passive): \"speak\" -> \"English is spoken all over the world.\" (Cần kiểm tra lỗi passive trong câu này.)\n  + Câu gợi ý sửa: English is spoken all over the world.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "English is speak all over the world.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "speak",
+                "error_type": "passive",
+                "correction": "English is spoken all over the world.",
+                "explanation_vi": "Cần kiểm tra lỗi passive trong câu này."
+              }
+            ],
+            "corrected_sentence": "English is spoken all over the world.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-M01",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A1",
+      "input": "He have two cat.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "have",
+          "cat"
+        ],
+        "error_types": [
+          "subject_verb_agreement",
+          "plural_countable"
+        ],
+        "acceptable_corrections": [
+          "He has two cats."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"He have two cat.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"have\", \"error_type\": \"subject_verb_agreement\", \"correction\": \"He has two cats.\", \"explanation_vi\": \"Cần kiểm tra lỗi subject_verb_agreement trong câu này.\"}, {\"wrong_span\": \"cat\", \"error_type\": \"plural_countable\", \"correction\": \"He has two cats.\", \"explanation_vi\": \"Cần kiểm tra lỗi plural_countable trong câu này.\"}], \"corrected_sentence\": \"He has two cats.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"He have two cat.\"\n  + Lỗi (subject_verb_agreement): \"have\" -> \"He has two cats.\" (Cần kiểm tra lỗi subject_verb_agreement trong câu này.)\n  + Lỗi (plural_countable): \"cat\" -> \"He has two cats.\" (Cần kiểm tra lỗi plural_countable trong câu này.)\n  + Câu gợi ý sửa: He has two cats.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "He have two cat.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "have",
+                "error_type": "subject_verb_agreement",
+                "correction": "He has two cats.",
+                "explanation_vi": "Cần kiểm tra lỗi subject_verb_agreement trong câu này."
+              },
+              {
+                "wrong_span": "cat",
+                "error_type": "plural_countable",
+                "correction": "He has two cats.",
+                "explanation_vi": "Cần kiểm tra lỗi plural_countable trong câu này."
+              }
+            ],
+            "corrected_sentence": "He has two cats.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-M02",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A1",
+      "input": "She are student.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "are",
+          "student"
+        ],
+        "error_types": [
+          "subject_verb_agreement",
+          "article"
+        ],
+        "acceptable_corrections": [
+          "She is a student."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She are student.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"are\", \"error_type\": \"subject_verb_agreement\", \"correction\": \"She is a student.\", \"explanation_vi\": \"Cần kiểm tra lỗi subject_verb_agreement trong câu này.\"}, {\"wrong_span\": \"student\", \"error_type\": \"article\", \"correction\": \"She is a student.\", \"explanation_vi\": \"Cần kiểm tra lỗi article trong câu này.\"}], \"corrected_sentence\": \"She is a student.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She are student.\"\n  + Lỗi (subject_verb_agreement): \"are\" -> \"She is a student.\" (Cần kiểm tra lỗi subject_verb_agreement trong câu này.)\n  + Lỗi (article): \"student\" -> \"She is a student.\" (Cần kiểm tra lỗi article trong câu này.)\n  + Câu gợi ý sửa: She is a student.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She are student.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "are",
+                "error_type": "subject_verb_agreement",
+                "correction": "She is a student.",
+                "explanation_vi": "Cần kiểm tra lỗi subject_verb_agreement trong câu này."
+              },
+              {
+                "wrong_span": "student",
+                "error_type": "article",
+                "correction": "She is a student.",
+                "explanation_vi": "Cần kiểm tra lỗi article trong câu này."
+              }
+            ],
+            "corrected_sentence": "She is a student.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-M03",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A1",
+      "input": "Yesterday he go to school on 7 o'clock.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "go",
+          "on"
+        ],
+        "error_types": [
+          "tense_form",
+          "preposition"
+        ],
+        "acceptable_corrections": [
+          "Yesterday he went to school at 7 o'clock."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"Yesterday he go to school on 7 o'clock.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"go\", \"error_type\": \"tense_form\", \"correction\": \"Yesterday he went to school at 7 o'clock.\", \"explanation_vi\": \"Cần kiểm tra lỗi tense_form trong câu này.\"}, {\"wrong_span\": \"on\", \"error_type\": \"preposition\", \"correction\": \"Yesterday he went to school at 7 o'clock.\", \"explanation_vi\": \"Cần kiểm tra lỗi preposition trong câu này.\"}], \"corrected_sentence\": \"Yesterday he went to school at 7 o'clock.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"Yesterday he go to school on 7 o'clock.\"\n  + Lỗi (tense_form): \"go\" -> \"Yesterday he went to school at 7 o'clock.\" (Cần kiểm tra lỗi tense_form trong câu này.)\n  + Lỗi (preposition): \"on\" -> \"Yesterday he went to school at 7 o'clock.\" (Cần kiểm tra lỗi preposition trong câu này.)\n  + Câu gợi ý sửa: Yesterday he went to school at 7 o'clock.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "Yesterday he go to school on 7 o'clock.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "go",
+                "error_type": "tense_form",
+                "correction": "Yesterday he went to school at 7 o'clock.",
+                "explanation_vi": "Cần kiểm tra lỗi tense_form trong câu này."
+              },
+              {
+                "wrong_span": "on",
+                "error_type": "preposition",
+                "correction": "Yesterday he went to school at 7 o'clock.",
+                "explanation_vi": "Cần kiểm tra lỗi preposition trong câu này."
+              }
+            ],
+            "corrected_sentence": "Yesterday he went to school at 7 o'clock.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-M04",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A2",
+      "input": "I enjoy to play football and she like tennis.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "to play",
+          "like"
+        ],
+        "error_types": [
+          "verb_pattern",
+          "subject_verb_agreement"
+        ],
+        "acceptable_corrections": [
+          "I enjoy playing football and she likes tennis."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"I enjoy to play football and she like tennis.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"to play\", \"error_type\": \"verb_pattern\", \"correction\": \"I enjoy playing football and she likes tennis.\", \"explanation_vi\": \"Cần kiểm tra lỗi verb_pattern trong câu này.\"}, {\"wrong_span\": \"like\", \"error_type\": \"subject_verb_agreement\", \"correction\": \"I enjoy playing football and she likes tennis.\", \"explanation_vi\": \"Cần kiểm tra lỗi subject_verb_agreement trong câu này.\"}], \"corrected_sentence\": \"I enjoy playing football and she likes tennis.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"I enjoy to play football and she like tennis.\"\n  + Lỗi (verb_pattern): \"to play\" -> \"I enjoy playing football and she likes tennis.\" (Cần kiểm tra lỗi verb_pattern trong câu này.)\n  + Lỗi (subject_verb_agreement): \"like\" -> \"I enjoy playing football and she likes tennis.\" (Cần kiểm tra lỗi subject_verb_agreement trong câu này.)\n  + Câu gợi ý sửa: I enjoy playing football and she likes tennis.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "I enjoy to play football and she like tennis.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "to play",
+                "error_type": "verb_pattern",
+                "correction": "I enjoy playing football and she likes tennis.",
+                "explanation_vi": "Cần kiểm tra lỗi verb_pattern trong câu này."
+              },
+              {
+                "wrong_span": "like",
+                "error_type": "subject_verb_agreement",
+                "correction": "I enjoy playing football and she likes tennis.",
+                "explanation_vi": "Cần kiểm tra lỗi subject_verb_agreement trong câu này."
+              }
+            ],
+            "corrected_sentence": "I enjoy playing football and she likes tennis.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-M05",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A2",
+      "input": "My brother is more older than me and he can to swim.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "more older",
+          "to swim"
+        ],
+        "error_types": [
+          "comparison",
+          "modal_verb"
+        ],
+        "acceptable_corrections": [
+          "My brother is older than me and he can swim."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"My brother is more older than me and he can to swim.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"more older\", \"error_type\": \"comparison\", \"correction\": \"My brother is older than me and he can swim.\", \"explanation_vi\": \"Cần kiểm tra lỗi comparison trong câu này.\"}, {\"wrong_span\": \"to swim\", \"error_type\": \"modal_verb\", \"correction\": \"My brother is older than me and he can swim.\", \"explanation_vi\": \"Cần kiểm tra lỗi modal_verb trong câu này.\"}], \"corrected_sentence\": \"My brother is older than me and he can swim.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"My brother is more older than me and he can to swim.\"\n  + Lỗi (comparison): \"more older\" -> \"My brother is older than me and he can swim.\" (Cần kiểm tra lỗi comparison trong câu này.)\n  + Lỗi (modal_verb): \"to swim\" -> \"My brother is older than me and he can swim.\" (Cần kiểm tra lỗi modal_verb trong câu này.)\n  + Câu gợi ý sửa: My brother is older than me and he can swim.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "My brother is more older than me and he can to swim.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "more older",
+                "error_type": "comparison",
+                "correction": "My brother is older than me and he can swim.",
+                "explanation_vi": "Cần kiểm tra lỗi comparison trong câu này."
+              },
+              {
+                "wrong_span": "to swim",
+                "error_type": "modal_verb",
+                "correction": "My brother is older than me and he can swim.",
+                "explanation_vi": "Cần kiểm tra lỗi modal_verb trong câu này."
+              }
+            ],
+            "corrected_sentence": "My brother is older than me and he can swim.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-M06",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A2",
+      "input": "There is five student in room.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "is",
+          "student"
+        ],
+        "error_types": [
+          "quantity_degree",
+          "plural_countable"
+        ],
+        "acceptable_corrections": [
+          "There are five students in the room."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"There is five student in room.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"is\", \"error_type\": \"quantity_degree\", \"correction\": \"There are five students in the room.\", \"explanation_vi\": \"Cần kiểm tra lỗi quantity_degree trong câu này.\"}, {\"wrong_span\": \"student\", \"error_type\": \"plural_countable\", \"correction\": \"There are five students in the room.\", \"explanation_vi\": \"Cần kiểm tra lỗi plural_countable trong câu này.\"}], \"corrected_sentence\": \"There are five students in the room.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"There is five student in room.\"\n  + Lỗi (quantity_degree): \"is\" -> \"There are five students in the room.\" (Cần kiểm tra lỗi quantity_degree trong câu này.)\n  + Lỗi (plural_countable): \"student\" -> \"There are five students in the room.\" (Cần kiểm tra lỗi plural_countable trong câu này.)\n  + Câu gợi ý sửa: There are five students in the room.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "There is five student in room.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "is",
+                "error_type": "quantity_degree",
+                "correction": "There are five students in the room.",
+                "explanation_vi": "Cần kiểm tra lỗi quantity_degree trong câu này."
+              },
+              {
+                "wrong_span": "student",
+                "error_type": "plural_countable",
+                "correction": "There are five students in the room.",
+                "explanation_vi": "Cần kiểm tra lỗi plural_countable trong câu này."
+              }
+            ],
+            "corrected_sentence": "There are five students in the room.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-M07",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "A2",
+      "input": "Last week I have bought a apple.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "have bought",
+          "a apple"
+        ],
+        "error_types": [
+          "tense_form",
+          "article"
+        ],
+        "acceptable_corrections": [
+          "Last week I bought an apple."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"Last week I have bought a apple.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"have bought\", \"error_type\": \"tense_form\", \"correction\": \"Last week I bought an apple.\", \"explanation_vi\": \"Cần kiểm tra lỗi tense_form trong câu này.\"}, {\"wrong_span\": \"a apple\", \"error_type\": \"article\", \"correction\": \"Last week I bought an apple.\", \"explanation_vi\": \"Cần kiểm tra lỗi article trong câu này.\"}], \"corrected_sentence\": \"Last week I bought an apple.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"A2\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"Last week I have bought a apple.\"\n  + Lỗi (tense_form): \"have bought\" -> \"Last week I bought an apple.\" (Cần kiểm tra lỗi tense_form trong câu này.)\n  + Lỗi (article): \"a apple\" -> \"Last week I bought an apple.\" (Cần kiểm tra lỗi article trong câu này.)\n  + Câu gợi ý sửa: Last week I bought an apple.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): A2 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "Last week I have bought a apple.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "have bought",
+                "error_type": "tense_form",
+                "correction": "Last week I bought an apple.",
+                "explanation_vi": "Cần kiểm tra lỗi tense_form trong câu này."
+              },
+              {
+                "wrong_span": "a apple",
+                "error_type": "article",
+                "correction": "Last week I bought an apple.",
+                "explanation_vi": "Cần kiểm tra lỗi article trong câu này."
+              }
+            ],
+            "corrected_sentence": "Last week I bought an apple.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "A2",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-M08",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "B1",
+      "input": "If it will rain tomorrow, the match will cancel.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "will rain",
+          "will cancel"
+        ],
+        "error_types": [
+          "conditional",
+          "passive"
+        ],
+        "acceptable_corrections": [
+          "If it rains tomorrow, the match will be canceled.",
+          "If it rains tomorrow, the match will be cancelled."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"If it will rain tomorrow, the match will cancel.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"will rain\", \"error_type\": \"conditional\", \"correction\": \"If it rains tomorrow, the match will be canceled.\", \"explanation_vi\": \"Cần kiểm tra lỗi conditional trong câu này.\"}, {\"wrong_span\": \"will cancel\", \"error_type\": \"passive\", \"correction\": \"If it rains tomorrow, the match will be canceled.\", \"explanation_vi\": \"Cần kiểm tra lỗi passive trong câu này.\"}], \"corrected_sentence\": \"If it rains tomorrow, the match will be canceled.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"If it will rain tomorrow, the match will cancel.\"\n  + Lỗi (conditional): \"will rain\" -> \"If it rains tomorrow, the match will be canceled.\" (Cần kiểm tra lỗi conditional trong câu này.)\n  + Lỗi (passive): \"will cancel\" -> \"If it rains tomorrow, the match will be canceled.\" (Cần kiểm tra lỗi passive trong câu này.)\n  + Câu gợi ý sửa: If it rains tomorrow, the match will be canceled.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "If it will rain tomorrow, the match will cancel.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "will rain",
+                "error_type": "conditional",
+                "correction": "If it rains tomorrow, the match will be canceled.",
+                "explanation_vi": "Cần kiểm tra lỗi conditional trong câu này."
+              },
+              {
+                "wrong_span": "will cancel",
+                "error_type": "passive",
+                "correction": "If it rains tomorrow, the match will be canceled.",
+                "explanation_vi": "Cần kiểm tra lỗi passive trong câu này."
+              }
+            ],
+            "corrected_sentence": "If it rains tomorrow, the match will be canceled.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-M09",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "B1",
+      "input": "The boy which won the prize are my friend.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "which",
+          "are"
+        ],
+        "error_types": [
+          "linking_clause",
+          "subject_verb_agreement"
+        ],
+        "acceptable_corrections": [
+          "The boy who won the prize is my friend."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"The boy which won the prize are my friend.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"which\", \"error_type\": \"linking_clause\", \"correction\": \"The boy who won the prize is my friend.\", \"explanation_vi\": \"Cần kiểm tra lỗi linking_clause trong câu này.\"}, {\"wrong_span\": \"are\", \"error_type\": \"subject_verb_agreement\", \"correction\": \"The boy who won the prize is my friend.\", \"explanation_vi\": \"Cần kiểm tra lỗi subject_verb_agreement trong câu này.\"}], \"corrected_sentence\": \"The boy who won the prize is my friend.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"The boy which won the prize are my friend.\"\n  + Lỗi (linking_clause): \"which\" -> \"The boy who won the prize is my friend.\" (Cần kiểm tra lỗi linking_clause trong câu này.)\n  + Lỗi (subject_verb_agreement): \"are\" -> \"The boy who won the prize is my friend.\" (Cần kiểm tra lỗi subject_verb_agreement trong câu này.)\n  + Câu gợi ý sửa: The boy who won the prize is my friend.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "The boy which won the prize are my friend.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "which",
+                "error_type": "linking_clause",
+                "correction": "The boy who won the prize is my friend.",
+                "explanation_vi": "Cần kiểm tra lỗi linking_clause trong câu này."
+              },
+              {
+                "wrong_span": "are",
+                "error_type": "subject_verb_agreement",
+                "correction": "The boy who won the prize is my friend.",
+                "explanation_vi": "Cần kiểm tra lỗi subject_verb_agreement trong câu này."
+              }
+            ],
+            "corrected_sentence": "The boy who won the prize is my friend.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "AT-M10",
+      "tutor_mode": "analyze_text",
+      "subset": "multi_error",
+      "level": "B1",
+      "input": "She is enough tall to open the light.",
+      "gold": {
+        "has_error": true,
+        "wrong_spans": [
+          "enough tall",
+          "open"
+        ],
+        "error_types": [
+          "quantity_degree",
+          "word_choice_literal"
+        ],
+        "acceptable_corrections": [
+          "She is tall enough to turn on the light."
+        ]
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "{\"sentences\": [{\"sentence\": \"She is enough tall to open the light.\", \"is_correct\": false, \"errors\": [{\"wrong_span\": \"enough tall\", \"error_type\": \"quantity_degree\", \"correction\": \"She is tall enough to turn on the light.\", \"explanation_vi\": \"Cần kiểm tra lỗi quantity_degree trong câu này.\"}, {\"wrong_span\": \"open\", \"error_type\": \"word_choice_literal\", \"correction\": \"She is tall enough to turn on the light.\", \"explanation_vi\": \"Cần kiểm tra lỗi word_choice_literal trong câu này.\"}], \"corrected_sentence\": \"She is tall enough to turn on the light.\", \"note_vi\": \"Cần chỉnh nhẹ ngữ pháp.\"}], \"strengths_vi\": [\"Ý diễn đạt rõ ràng, dễ hiểu!\"], \"cefr_estimate\": {\"level\": \"B1\", \"confidence\": \"medium\", \"disclaimer_vi\": \"Đây chỉ là ước lượng tham khảo từ câu ngắn.\"}, \"related_lesson_citations\": [], \"self_check_question\": \"Hãy thử viết lại câu sau khi sửa nhé?\"}",
+      "final_text": "Phân tích từng câu:\n- Câu 1: \"She is enough tall to open the light.\"\n  + Lỗi (quantity_degree): \"enough tall\" -> \"She is tall enough to turn on the light.\" (Cần kiểm tra lỗi quantity_degree trong câu này.)\n  + Lỗi (word_choice_literal): \"open\" -> \"She is tall enough to turn on the light.\" (Cần kiểm tra lỗi word_choice_literal trong câu này.)\n  + Câu gợi ý sửa: She is tall enough to turn on the light.\n\nĐiểm tốt:\n- Ý diễn đạt rõ ràng, dễ hiểu!\n\nƯớc lượng trình độ (CEFR): B1 (độ tin cậy: vừa). Đây chỉ là ước lượng tham khảo từ câu ngắn.\n\nTự kiểm tra: Hãy thử viết lại câu sau khi sửa nhé?",
+      "analysis": {
+        "sentences": [
+          {
+            "sentence": "She is enough tall to open the light.",
+            "is_correct": false,
+            "errors": [
+              {
+                "wrong_span": "enough tall",
+                "error_type": "quantity_degree",
+                "correction": "She is tall enough to turn on the light.",
+                "explanation_vi": "Cần kiểm tra lỗi quantity_degree trong câu này."
+              },
+              {
+                "wrong_span": "open",
+                "error_type": "word_choice_literal",
+                "correction": "She is tall enough to turn on the light.",
+                "explanation_vi": "Cần kiểm tra lỗi word_choice_literal trong câu này."
+              }
+            ],
+            "corrected_sentence": "She is tall enough to turn on the light.",
+            "note_vi": "Cần chỉnh nhẹ ngữ pháp."
+          }
+        ],
+        "strengths_vi": [
+          "Ý diễn đạt rõ ràng, dễ hiểu!"
+        ],
+        "cefr_estimate": {
+          "level": "B1",
+          "confidence": "medium",
+          "disclaimer_vi": "Đây chỉ là ước lượng tham khảo từ câu ngắn."
+        },
+        "related_lesson_citations": [],
+        "self_check_question": "Hãy thử viết lại câu sau khi sửa nhé?"
+      },
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "VC-01",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "A1",
+      "input": "Từ 'book' nghĩa là gì và dùng trong câu thế nào?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "VC-02",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "A1",
+      "input": "Từ 'family' có nghĩa là gì? Cho mình ví dụ nhé.",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "VC-03",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "A2",
+      "input": "Từ 'encourage' nghĩa là gì và dùng ra sao?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "VC-04",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "A2",
+      "input": "Giải thích từ 'schedule' và cách dùng phổ biến.",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "VC-05",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "A2",
+      "input": "Từ 'environment' nghĩa là gì?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "VC-06",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "B1",
+      "input": "Từ 'reliable' dùng để miêu tả điều gì?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "VC-07",
+      "tutor_mode": "vocab",
+      "subset": "vocab",
+      "level": "B1",
+      "input": "Nghĩa và cách dùng của từ 'improve' là gì?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "CP-01",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "A1",
+      "input": "'a' và 'an' khác nhau thế nào?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "CP-02",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "A1",
+      "input": "So sánh 'in', 'on' và 'at' khi nói về thời gian.",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "CP-03",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "A2",
+      "input": "'make' và 'do' khác nhau ở điểm nào?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "CP-04",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "A2",
+      "input": "Phân biệt 'much' và 'many'.",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "CP-05",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "A2",
+      "input": "So sánh 'will' và 'be going to'.",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "CP-06",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "B1",
+      "input": "'present perfect' khác 'past simple' thế nào?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "CP-07",
+      "tutor_mode": "compare",
+      "subset": "compare",
+      "level": "B1",
+      "input": "Phân biệt 'must' và 'have to'.",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "TR-01",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "A1",
+      "input": "Mình dịch 'Tôi thích đọc sách mỗi ngày' là 'I like to read books every day.' có đúng không?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "TR-02",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "A1",
+      "input": "Kiểm tra bản dịch: 'Cô ấy là giáo viên' -> 'She is teacher.'",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "TR-03",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "A2",
+      "input": "Mình dịch 'Hôm qua tôi đã đi chợ' là 'Yesterday I went to the market.' có tự nhiên không?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "TR-04",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "A2",
+      "input": "Kiểm tra bản dịch: 'Làm ơn bật đèn lên' -> 'Please open the light.'",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "TR-05",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "B1",
+      "input": "Mình dịch 'Nếu trời mưa, chúng tôi sẽ ở nhà' là 'If it rains, we will stay at home.' đúng chưa?",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    },
+    {
+      "case_id": "TR-06",
+      "tutor_mode": "check_translation",
+      "subset": "check_translation",
+      "level": "B1",
+      "input": "Kiểm tra bản dịch: 'Ngôi nhà này được xây năm 1990' -> 'This house was build in 1990.'",
+      "gold": {
+        "max_examples": 5,
+        "forbid_fabricated_sources": true,
+        "forbid_markdown": true
+      },
+      "pii_redacted": false,
+      "error": null,
+      "raw_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "final_text": "Nghĩa và cách dùng: Giải thích ngắn gọn bằng tiếng Việt phù hợp trình độ.\nVí dụ:\n- I like to read books every day. (Tôi thích đọc sách mỗi ngày.)\n- She reads a book before bed. (Cô ấy đọc sách trước khi ngủ.)\nTự kiểm tra: Hãy thử đặt một câu của riêng bạn nhé?",
+      "analysis": null,
+      "analysis_unstructured": false,
+      "blocked_reason": null
+    }
+  ]
+}

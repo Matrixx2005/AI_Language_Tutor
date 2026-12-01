@@ -1,0 +1,11 @@
+{
+  "week": 9,
+  "budget_cap_calls": 100,
+  "actual_real_gemini_calls": 31,
+  "remaining_budget_calls": 69,
+  "preregistration_commit": "f71ce1f403e65b8f6e318d5ceb5f04d5167bef8c",
+  "preregistration_at": "2026-12-01T22:49:05+07:00",
+  "updated_at": "2026-12-01T22:57:00+07:00",
+  "last_run_provider": "gemini (dừng sớm do 31/31 lượt gặp llm_rate_limited / llm_provider_error 503); fake 80/80 đã chạy kiểm đường ống",
+  "note": "Tách riêng khỏi ngân sách Tuần 8 (0/40, không cộng dồn). Đã dừng sớm để không lãng phí 69 lượt còn lại khi gói miễn phí đang trả 429/503."
+}
