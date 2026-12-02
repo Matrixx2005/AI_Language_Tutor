@@ -456,7 +456,7 @@ def get_today_plan(db: Session, user: User) -> dict:
         Exercise.validation_status == "validated",
         Exercise.review_status != "rejected_by_human",
     )
-    if not settings.show_unreviewed_content:
+    if not settings.show_unreviewed_exercises:
         ex_query = ex_query.where(Exercise.review_status == "approved")
     ex_rows = list(db.scalars(ex_query.limit(40)))
     error_exercises = [

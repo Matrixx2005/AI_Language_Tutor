@@ -150,8 +150,11 @@ def review_summary(db: Session, user: User) -> dict:
 def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: str | None) -> tuple[Exercise, str]:
     lang, settings, now = _lang(user), get_settings(), limits_module.utcnow()
     cfg = get_language_config(lang).learning
-    rows = db.execute(select(Exercise.exercise_id, Exercise.document_id, Exercise.exercise_type, Exercise.level_code).where(
-        Exercise.language_code == lang, Exercise.validation_status == "validated", Exercise.review_status != "rejected_by_human")).all()
+    q = select(Exercise.exercise_id, Exercise.document_id, Exercise.exercise_type, Exercise.level_code).where(
+        Exercise.language_code == lang, Exercise.validation_status == "validated", Exercise.review_status != "rejected_by_human")
+    if not settings.show_unreviewed_exercises:
+        q = q.where(Exercise.review_status == "approved")
+    rows = db.execute(q).all()
     candidates = [selection.Item(str(r[0]), r[1], r[2], r[3]) for r in rows]
     recent_attempts = db.execute(select(ExerciseAttempt.exercise_id, Exercise.exercise_type, Exercise.document_id).join(Exercise, Exercise.exercise_id == ExerciseAttempt.exercise_id)
                                  .where(ExerciseAttempt.user_id == user.user_id).order_by(ExerciseAttempt.created_at.desc()).limit(10)).all()

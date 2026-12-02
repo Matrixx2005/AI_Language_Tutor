@@ -43,7 +43,7 @@ def _visible_query(language_code: str):
         Exercise.language_code == language_code, Exercise.validation_status.in_(VISIBLE),
         Exercise.review_status != "rejected_by_human",
     )
-    if not get_settings().show_unreviewed_content:
+    if not get_settings().show_unreviewed_exercises:
         q = q.where(Exercise.review_status == "approved")
     return q
 
