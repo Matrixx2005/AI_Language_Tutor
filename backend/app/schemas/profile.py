@@ -26,6 +26,7 @@ class ProfileRead(BaseModel):
     native_language_code: str
     learning_goal: str | None
     daily_goal: int = 10
+    vocab_daily_new_limit: int = 5
     created_at: datetime
     updated_at: datetime
 
@@ -43,6 +44,7 @@ class ProfileUpdate(BaseModel):
     learning_goal: LearningGoal | None = None
     current_level_code: LevelCode | None = None
     daily_goal: int | None = Field(default=None, ge=1, le=50)
+    vocab_daily_new_limit: int | None = Field(default=None, ge=1, le=20)
 
     @field_validator("current_level_code")
     @classmethod

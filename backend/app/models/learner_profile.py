@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -19,6 +19,12 @@ CODE_LENGTH = 16
 
 class LearnerProfile(Base):
     __tablename__ = "learner_profiles"
+    __table_args__ = (
+        CheckConstraint(
+            "vocab_daily_new_limit >= 1 AND vocab_daily_new_limit <= 20",
+            name="vocab_daily_new_limit_range",
+        ),
+    )
 
     # 1:1 với users. Không cascade khi xóa user: chính sách xóa tài khoản chưa được chốt
     # (docs/DATABASE_DESIGN.md), nên DB chặn xóa user còn hồ sơ thay vì âm thầm xóa dữ liệu.
@@ -31,6 +37,8 @@ class LearnerProfile(Base):
     learning_goal: Mapped[str | None] = mapped_column(Text)
     # Tuần 6A: mục tiêu số bài mỗi ngày (1–50) cho dashboard.
     daily_goal: Mapped[int] = mapped_column(Integer, server_default="10")
+    # Tuần 10 (C5): giới hạn số thẻ từ vựng mới mỗi ngày (1–20) trong khu vực phụ huynh.
+    vocab_daily_new_limit: Mapped[int] = mapped_column(Integer, default=5, server_default="5")
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )

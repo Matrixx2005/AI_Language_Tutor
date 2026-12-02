@@ -20,6 +20,9 @@ from app.core.config import get_settings
 from app.models import (
     ChatMessageRow,
     ChatSession,
+    DailyPlanCompletion,
+    DictationAttempt,
+    DictationFlag,
     ErrorEvent,
     ExerciseAttempt,
     Feedback,
@@ -27,8 +30,10 @@ from app.models import (
     LlmUsage,
     PlacementResult,
     ReviewItem,
+    StoryPackAttempt,
     TopicMastery,
     User,
+    VocabProgress,
 )
 
 logger = logging.getLogger("app.account")
@@ -43,6 +48,11 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
         counts[name] = session.execute(statement).rowcount or 0
 
     _delete("feedback", delete(Feedback).where(Feedback.user_id == uid))
+    _delete("daily_plan_completions", delete(DailyPlanCompletion).where(DailyPlanCompletion.user_id == uid))
+    _delete("story_pack_attempts", delete(StoryPackAttempt).where(StoryPackAttempt.user_id == uid))
+    _delete("dictation_flags", delete(DictationFlag).where(DictationFlag.user_id == uid))
+    _delete("dictation_attempts", delete(DictationAttempt).where(DictationAttempt.user_id == uid))
+    _delete("vocab_progress", delete(VocabProgress).where(VocabProgress.user_id == uid))
     _delete("error_events", delete(ErrorEvent).where(ErrorEvent.user_id == uid))
     _delete("review_items", delete(ReviewItem).where(ReviewItem.user_id == uid))
     _delete("topic_mastery", delete(TopicMastery).where(TopicMastery.user_id == uid))
@@ -91,6 +101,11 @@ def export_account_data(session: Session, user: User) -> dict:
     reviews = list(session.scalars(select(ReviewItem).where(ReviewItem.user_id == uid)))
     placements = list(session.scalars(select(PlacementResult).where(PlacementResult.user_id == uid).order_by(PlacementResult.started_at.asc())))
     feedbacks = list(session.scalars(select(Feedback).where(Feedback.user_id == uid).order_by(Feedback.created_at.asc())))
+    vocab_rows = list(session.scalars(select(VocabProgress).where(VocabProgress.user_id == uid).order_by(VocabProgress.created_at.asc())))
+    dictation_rows = list(session.scalars(select(DictationAttempt).where(DictationAttempt.user_id == uid).order_by(DictationAttempt.created_at.asc())))
+    dictation_flag_rows = list(session.scalars(select(DictationFlag).where(DictationFlag.user_id == uid).order_by(DictationFlag.created_at.asc())))
+    pack_rows = list(session.scalars(select(StoryPackAttempt).where(StoryPackAttempt.user_id == uid).order_by(StoryPackAttempt.created_at.asc())))
+    daily_rows = list(session.scalars(select(DailyPlanCompletion).where(DailyPlanCompletion.user_id == uid).order_by(DailyPlanCompletion.completed_at.asc())))
 
     return {
         "format": "ai-language-tutor-export-v1",
@@ -134,5 +149,25 @@ def export_account_data(session: Session, user: User) -> dict:
         ],
         "feedback": [
             {"target_type": f.target_type, "rating": f.rating, "comment": f.comment, "created_at": _iso(f.created_at)} for f in feedbacks
+        ],
+        "vocab_progress": [
+            {"word": v.word, "language_code": v.language_code, "box": v.box, "due_at": _iso(v.due_at), "lapses": v.lapses, "last_result": v.last_result}
+            for v in vocab_rows
+        ],
+        "dictation_attempts": [
+            {"pair_id": d.pair_id, "user_text": d.user_text, "score": d.score, "is_correct": d.is_correct, "listen_count": d.listen_count, "created_at": _iso(d.created_at)}
+            for d in dictation_rows
+        ],
+        "dictation_flags": [
+            {"pair_id": fl.pair_id, "reason": fl.reason, "created_at": _iso(fl.created_at)}
+            for fl in dictation_flag_rows
+        ],
+        "story_pack_attempts": [
+            {"pack_id": p.pack_id, "score": p.score, "correct_count": p.correct_count, "total_questions": p.total_questions, "created_at": _iso(p.created_at)}
+            for p in pack_rows
+        ],
+        "daily_plan_completions": [
+            {"plan_date": dp.plan_date, "steps_completed": dp.steps_completed, "steps_total": dp.steps_total, "completed_at": _iso(dp.completed_at)}
+            for dp in daily_rows
         ],
     }

@@ -25,6 +25,7 @@ def to_profile_read(user: User) -> ProfileRead:
         native_language_code=profile.native_language_code,
         learning_goal=profile.learning_goal,
         daily_goal=profile.daily_goal or 10,
+        vocab_daily_new_limit=getattr(profile, "vocab_daily_new_limit", None) or 5,
         created_at=user.created_at,
         updated_at=max(user.updated_at, profile.updated_at),
     )
@@ -49,6 +50,8 @@ def update_profile(session: Session, user: User, data: ProfileUpdate) -> Profile
         profile.learning_goal = changes["learning_goal"]
     if changes.get("daily_goal") is not None:
         profile.daily_goal = changes["daily_goal"]
+    if changes.get("vocab_daily_new_limit") is not None:
+        profile.vocab_daily_new_limit = changes["vocab_daily_new_limit"]
 
     session.commit()
     session.refresh(user)

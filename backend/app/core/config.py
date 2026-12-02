@@ -116,6 +116,12 @@ class Settings(BaseSettings):
     placement_per_minute: int = Field(default=10, ge=0, le=1000)
     # Tuần 9 (Sửa nhanh 2): giới hạn tần suất lưu lỗi từ phân tích chat mỗi giờ mỗi người (0 = tắt).
     chat_analysis_save_per_hour: int = Field(default=30, ge=0, le=1000)
+    # Tuần 10 (Phần A): từ vựng, chép chính tả, bài hôm nay, gói bài ngắn.
+    vocab_default_daily_new: int = Field(default=5, ge=1, le=20)
+    dictation_flag_hide_threshold: int = Field(default=2, ge=1, le=20)
+    daily_plan_min_minutes: int = Field(default=5, ge=3, le=15)
+    daily_plan_max_minutes: int = Field(default=10, ge=5, le=20)
+    week10_action_per_minute: int = Field(default=30, ge=0, le=1000)
     exercise_admin_enabled: bool = False  # bật API duyệt bài tập (chỉ dùng trong console)
     # C0.3: email được duyệt bài, cách nhau dấu phẩy. Rỗng = không ai (kể cả khi cờ bật).
     exercise_admin_emails: str = ""
