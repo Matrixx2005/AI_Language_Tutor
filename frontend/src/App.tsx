@@ -11,6 +11,7 @@ import { ErrorsPage } from './pages/ErrorsPage'
 import { LearnPage } from './pages/LearnPage'
 import { PackDetailPage, PackPrintPage, PacksListPage } from './pages/PacksPage'
 import { PlacementPage } from './pages/PlacementPage'
+import { PracticeSetPage } from './pages/PracticeSetPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { ReviewPage } from './pages/ReviewPage'
@@ -29,6 +30,7 @@ export default function App() {
     <Route path="/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
     <Route path="/placement" element={<ProtectedRoute><PlacementPage /></ProtectedRoute>} />
     <Route path="/learn" element={<ProtectedRoute><LearnPage /></ProtectedRoute>} />
+    <Route path="/practice" element={<ProtectedRoute><PracticeSetPage /></ProtectedRoute>} />
     <Route path="/review" element={<ProtectedRoute><ReviewPage /></ProtectedRoute>} />
     <Route path="/packs" element={<ProtectedRoute><PacksListPage /></ProtectedRoute>} />
     <Route path="/packs/:packId" element={<ProtectedRoute><PackDetailPage /></ProtectedRoute>} />

@@ -15,26 +15,11 @@ export function ErrorsPage() {
   const [groups, setGroups] = useState<ErrorGroup[] | null>(null)
   const [raw, setRaw] = useState<Parameters<typeof groupErrors> | null>(null)
   const [loadError, setLoadError] = useState<UiError | null>(null)
-  const [practiceNotice, setPracticeNotice] = useState<string | null>(null)
 
-  async function startPractice5(errorId: string, practiceTopic: string | null) {
-    setPracticeNotice(null)
-    try {
-      const res = await api.createPracticeSet({
-        target_error_type: errorId,
-        target_lesson_id: practiceTopic,
-        size: 5,
-      })
-      if (res.total === 0 && res.notice_vi) {
-        setPracticeNotice(res.notice_vi)
-        return
-      }
-      if (res.notice_vi) setPracticeNotice(res.notice_vi)
-      const nextTopic = practiceTopic || res.exercises[0]?.document_id
-      navigate(nextTopic ? `/learn?topic=${encodeURIComponent(nextTopic)}` : '/learn')
-    } catch {
-      if (practiceTopic) navigate(`/learn?topic=${encodeURIComponent(practiceTopic)}`)
-    }
+  function startPractice5(errorId: string, practiceTopic: string | null) {
+    const qs = new URLSearchParams({ error: errorId, size: '5' })
+    if (practiceTopic) qs.set('topic', practiceTopic)
+    navigate(`/practice?${qs.toString()}`)
   }
 
   const load = useCallback(async () => {
@@ -62,11 +47,6 @@ export function ErrorsPage() {
       </header>
 
       {loadError && <ErrorState error={loadError} onRetry={load} />}
-      {practiceNotice && (
-        <div role="status" className="rounded-xl border border-[var(--base-border)] bg-[var(--chat-soft)] px-4 py-3 text-sm font-medium text-[var(--base-text)]">
-          {practiceNotice}
-        </div>
-      )}
       {!loadError && !groups && <LoadingState />}
       {groups && groups.length === 0 && (
         <EmptyState title="Chưa có lỗi nào" action={<button type="button" className="feature-button" onClick={() => navigate('/learn')}>Làm bài ngay</button>}>
