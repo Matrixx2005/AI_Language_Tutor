@@ -143,3 +143,26 @@ def test_buddy_rate_limit_20_per_hour(client, register_and_login):
         json={"buddy_kind": "dino", "buddy_color": "cam", "buddy_name": "Meo 21"},
     )
     assert r_21.status_code == 429
+
+
+def test_legacy_account_without_explicit_buddy_gets_defaults_from_get_me(client, register_and_login, db_session):
+    """Tài khoản cũ sau migration luôn nhận đủ 3 trường bạn đồng hành mặc định qua GET /me."""
+    from sqlalchemy import select
+    from app.models.learner_profile import LearnerProfile
+    from app.models.user import User
+
+    headers = register_and_login("legacy_buddy@example.com")
+    user = db_session.scalar(select(User).where(User.email == "legacy_buddy@example.com"))
+    profile = db_session.scalar(select(LearnerProfile).where(LearnerProfile.user_id == user.user_id))
+    assert profile is not None
+    assert profile.buddy_kind == "dino"
+    assert profile.buddy_color == "cam"
+    assert profile.buddy_name == "Bé Mèo"
+
+    me = client.get("/api/v1/me", headers=headers)
+    assert me.status_code == 200
+    body = me.json()
+    assert body["buddy_kind"] == "dino"
+    assert body["buddy_color"] == "cam"
+    assert body["buddy_name"] == "Bé Mèo"
+
