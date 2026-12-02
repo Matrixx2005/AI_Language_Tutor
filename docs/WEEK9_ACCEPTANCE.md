@@ -45,13 +45,13 @@ Ngày lập: 2026-12-01.
 
 | Tiêu chí | Trạng thái | Bằng chứng |
 |---|---|---|
-| `pytest` (toàn bộ suite trên PostgreSQL thật) | **ĐẠT** (**769/769 pass, 8 skipped, 0 failed**, `121.58s` — gồm `test_analysis_error_endpoint_week9.py`, `test_eval_tutor_v2_week9.py`, `test_account_delete.py`, `test_adversarial.py`, `test_tutor_v2_week9.py`, `test_extended_corpus_week9.py`) | Chạy trực tiếp trên PostgreSQL Docker healthy sau bản sửa nhanh Tuần 9 |
+| `pytest` (toàn bộ suite trên PostgreSQL thật) | **ĐẠT** (**777/777 pass, 8 skipped, 0 failed**, `158.94s` — gồm `test_invite_limits_week9.py`, `test_startup_guards_week9.py`, `test_analysis_error_endpoint_week9.py`, `test_eval_tutor_v2_week9.py`, `test_smoke_prod.py`, `test_account_delete.py`, `test_adversarial.py`) | Chạy trực tiếp trên PostgreSQL Docker healthy sau 5 việc vá sau Tuần 9 |
 | `npm test` + `npm run build` | **ĐẠT** | `node:test` **63/63** (≥ 59), `vitest` **47/47** (≥ 47), `tsc -b && vite build` sạch |
-| `alembic upgrade head` & `alembic check` (cả 2 DB) | **ĐẠT** (`b91c4e2d7f01`, cả `ai_language_tutor` và `ai_language_tutor_test`: `No new upgrade operations detected.`) | Đã chạy trực tiếp trên PostgreSQL Docker healthy |
+| `alembic upgrade head` & `alembic check` (cả 2 DB) | **ĐẠT** (`c4a8d2e19f02`, gồm bảng `invite_code_usage`, cả `ai_language_tutor` và `ai_language_tutor_test`: `No new upgrade operations detected.`) | Đã chạy trực tiếp trên PostgreSQL Docker healthy |
 | `scripts/eval_freeze.py --check` | **ĐẠT** (`KHỚP manifest`, exit 0) | Đã kiểm trực tiếp với Qdrant `127.0.0.1:6333` healthy; corpus & prompt đóng băng Tuần 7 nguyên vẹn |
 | Quét secret toàn repo + lịch sử gần đây | **ĐẠT** | `SECRET_HITS: []` |
 | `npm audit` / `pip-audit` | `npm audit`: **ĐẠT** (`0 vulnerabilities`); `pip-audit`: **CHƯA KIỂM CHỨNG** | `pip-audit` chưa cài trong `.venv` (không tự cài khi chưa xin phép) |
-| Đột biến có chủ đích (8 cũ + 1 mới = **9/9**) | **ĐẠT** | **9/9 đột biến đỏ**, khôi phục khớp byte & SHA-256 (`tutor_v2.py`, `chat.py`, và `learning.py` bỏ kiểm `document_id` → `2 failed`, khôi phục `8cafcc3b…` → `3 passed`) |
+| Đột biến có chủ đích (8 cũ + 2 mới = **10/10**) | **ĐẠT** | **10/10 đột biến đỏ**, khôi phục khớp byte & SHA-256 (`tutor_v2.py`, `chat.py`, `learning.py` bỏ kiểm `document_id` → `2 failed`, và `invites.py` bỏ đếm lượt mã mời → `2 failed`, khôi phục `610ff304…` → `3 passed`) |
 | Ngân sách Gemini thật Tuần 9 (≤ 100) | **ĐẠT** | **94/100** (`31` lần đầu 429/503 + `1` probe + `62` ca trong `experiments/week9_llm_budget.json`, không cộng dồn Tuần 8; **6 lời gọi còn lại cố ý KHÔNG dùng** vì 6 < 18 ca còn thiếu) |
 
 ---
