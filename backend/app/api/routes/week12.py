@@ -126,3 +126,9 @@ def post_chat_not_understood(body: NotUnderstoodIn, user: CurrentUser) -> dict:
         llm_available=False,
         lang=lang,
     )
+
+
+@router.get("/kids-topics")
+def get_kids_topics(user: CurrentUser) -> dict:
+    """Tuần 12B (Mục 4): Chỉ trả chủ đề trẻ em đã approved (hoặc khi SHOW_UNREVIEWED_CONTENT=true ở dev)."""
+    return svc.list_kids_topics()

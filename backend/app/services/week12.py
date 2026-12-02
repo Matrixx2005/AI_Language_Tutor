@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from datetime import timedelta
+import json
+from pathlib import Path
 import uuid
 
 from sqlalchemy import func, select
@@ -351,3 +353,38 @@ def create_practice_set(
         "notice_vi": result.notice_vi,
         "exercises": exercises_out,
     }
+
+
+def list_kids_topics() -> dict:
+    """Tuần 12B (Mục 4): Trả chủ đề trẻ em từ kids_topics_v1.json CHỈ khi approved hoặc SHOW_UNREVIEWED_CONTENT=true."""
+    settings = get_settings()
+    path = Path(__file__).resolve().parents[3] / "data" / "extended" / "kids_topics_v1.json"
+    if not path.exists():
+        return {"items": []}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    file_status = str(raw.get("review_status", "unreviewed"))
+    if not settings.show_unreviewed_content and file_status != "approved":
+        return {"items": []}
+
+    items = []
+    for t in raw.get("topics") or []:
+        topic_status = str(t.get("review_status", file_status))
+        if not settings.show_unreviewed_content and topic_status != "approved":
+            continue
+        items.append({
+            "id": str(t["id"]),
+            "slug": str(t["id"]),
+            "title_vi": str(t.get("name_vi") or t["id"]),
+            "title_en": str(t.get("id", "")).title(),
+            "level": "A1",
+            "words": [
+                {
+                    "word": str(w["word"]),
+                    "meaning_vi": str(w["meaning_vi"]),
+                    "example_en": str(w.get("example_en", "")),
+                    "icon_key": w.get("svg_icon"),
+                }
+                for w in (t.get("words") or [])
+            ],
+        })
+    return {"items": items}

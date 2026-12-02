@@ -10,6 +10,7 @@ import { QuickLessonCard } from '../components/QuickLessonCard'
 import { ResultPanel } from '../components/ResultPanel'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { TodayCard } from '../components/TodayCard'
+import { isTopicIconName, TopicBlockSvg } from '../components/buddy/TopicBlockSvg'
 import { BrickBadge, BrickButton, BrickCard } from '../components/ui'
 import { COPY } from '../copy/vi'
 import { useAttemptFlow } from '../hooks/useAttemptFlow'
@@ -19,7 +20,7 @@ import { isTypingTarget, mayNeedAi, reasonText } from '../lib/exercises'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { useIdle } from '../hooks/useIdle'
 import { lessonTitle } from '../lib/progress'
-import type { Dashboard, Exercise, LessonRecommendationItem, QuickLessonCard as QuickLessonCardData } from '../types'
+import type { Dashboard, Exercise, KidsTopicItem, LessonRecommendationItem, QuickLessonCard as QuickLessonCardData } from '../types'
 
 export function LearnPage() {
   const [params, setParams] = useSearchParams()
@@ -30,6 +31,7 @@ export function LearnPage() {
   const [exercise, setExercise] = useState<Exercise | null>(null)
   const [masteryList, setMasteryList] = useState<Dashboard['mastery']>([])
   const [recommendations, setRecommendations] = useState<LessonRecommendationItem[]>([])
+  const [kidsTopics, setKidsTopics] = useState<KidsTopicItem[]>([])
   const [lessonCard, setLessonCard] = useState<QuickLessonCardData | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading')
   const [loadError, setLoadError] = useState<UiError | null>(null)
@@ -45,6 +47,9 @@ export function LearnPage() {
     Promise.resolve(api.learnRecommendations?.()).then((res) => {
       if (active && Array.isArray(res?.recommendations)) setRecommendations(res.recommendations)
     }).catch(() => { /* gợi ý bài học là bổ sung */ })
+    Promise.resolve(api.listKidsTopics?.()).then((res) => {
+      if (active && Array.isArray(res?.items)) setKidsTopics(res.items)
+    }).catch(() => { /* chủ đề trẻ em tự rút gọn khi ẩn */ })
     return () => { active = false }
   }, [])
 
@@ -140,6 +145,28 @@ export function LearnPage() {
           }}
           onClose={() => setLessonCard(null)}
         />
+      )}
+
+      {kidsTopics.length > 0 && (
+        <BrickCard as="section" aria-label={COPY.KIDS_TOPICS_HEADING} className="space-y-3 p-5">
+          <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">{COPY.KIDS_TOPICS_HEADING}</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {kidsTopics.slice(0, 4).map((kt) => {
+              const firstIcon = kt.words.find((w) => isTopicIconName(w.icon_key))?.icon_key
+              return (
+                <div key={kt.id} className="flex items-center gap-3 rounded-2xl border border-[var(--base-border)] bg-[var(--base-page)] p-3">
+                  {isTopicIconName(firstIcon) && <TopicBlockSvg name={firstIcon} size={44} label={kt.title_vi} />}
+                  <div className="min-w-0">
+                    <p className="font-display font-bold text-[var(--base-text)]">{kt.title_vi}</p>
+                    <p className="truncate text-xs text-[var(--base-muted)]">
+                      {kt.words.slice(0, 3).map((w) => w.word).join(', ')}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </BrickCard>
       )}
 
       {masteryList.length > 0 && (
