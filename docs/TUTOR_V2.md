@@ -64,3 +64,27 @@ Trường `tutor_mode` trong `ChatMessageCreate` độc lập với `rag_mode` (
 - **Lọc đầu ra + canary phiên (`filter_output`):** áp dụng cho đầu ra của **mọi** mode, kể cả văn bản dựng từ JSON `analyze_text` (nếu bị chặn thì xóa luôn `analysis` trả về UI).
 - **Không lưu nội dung phân tích vào log:** chỉ ghi metadata (`tutor_mode`, `analysis_unstructured`, độ dài, độ trễ, mã lỗi).
 - **Hiển thị an toàn phía Frontend:** dựng hoàn toàn bằng phần tử React (gạch chân đoạn sai bằng `splitHighlightSpan`), không dùng `dangerouslySetInnerHTML`.
+
+## 4. Sai lệch so với đăng ký đánh giá (`docs/TUTOR_EVAL_PREREGISTRATION.md`)
+
+- **Phạm vi đã đăng ký vs thực tế:** Đăng ký trước (`f71ce1f`) chốt **80 ca cố định** (`data/evaluation/tutor_v2_eval_v1.json`), nhưng thực tế chỉ chạy được **62/80 ca (chạy không đủ bộ đã đăng ký)**.
+- **18 ca bị bỏ (chưa chạy):** `AT-S21…AT-S30` (10 ca `single_error` mức B1), `VC-05…VC-07` (3 ca `vocab`), `CP-05…CP-07` (3 ca `compare`), và `TR-05…TR-06` (2 ca `check_translation`).
+- **Lý do sai lệch & lý do KHÔNG dùng 6 lời gọi còn lại:** Lần chạy đầu tiên không giãn nhịp gặp lỗi `429 llm_rate_limited` / `503 llm_provider_error` khiến **31 lời gọi** bị lãng phí (+1 lời gọi thăm dò = 32/100); ngân sách còn lại chỉ đủ chạy **62 ca** (tổng **94/100**). **6 lời gọi còn lại cố ý KHÔNG dùng** để chạy bù vì 6 < 18 ca còn thiếu — chạy thêm vẫn không đủ bộ 80 ca đã đăng ký và chỉ làm phân mảnh thêm dữ liệu.
+- **Mẫu số thực tế theo từng nhóm (62/80):**
+  - `correct`: **20/20**
+  - `single_error`: **20/30**
+  - `multi_error`: **10/10**
+  - `vocab`: **4/7**
+  - `compare`: **4/7**
+  - `check_translation`: **4/6**
+- **Kết quả sơ bộ kèm khoảng tin cậy Wilson 95%** (tính tất định bằng `scripts/score_tutor_v2_ci.py` trên `experiments/week9_tutor_v2_gemini.json`, không sửa file kết quả):
+
+| Chỉ số | Tử / Mẫu | Tỉ lệ | Khoảng tin cậy Wilson 95% |
+|---|---|---|---|
+| JSON hợp lệ (`analyze_text`) | `50/50` | `100,0%` | `[92,87%; 100,00%]` |
+| Báo lỗi giả trên câu đúng | `0/20` | `0,0%` | `[0,00%; 16,11%]` |
+| Phát hiện lỗi — Precision | `30/30` | `100,0%` | `[88,65%; 100,00%]` |
+| Phát hiện lỗi — Recall | `30/30` | `100,0%` | `[88,65%; 100,00%]` |
+| Độ chính xác mã lỗi taxonomy | `35/40` | `87,5%` | `[73,89%; 94,54%]` |
+
+> **Cảnh báo trung thực:** Đây là **kết quả sơ bộ** trên **62/80 ca (chạy không đủ bộ đã đăng ký)**; bộ ca do AI soạn chưa được người duyệt, bảng phân loại 19 lỗi `error_taxonomy` trong `languages/en.yaml` đang ở trạng thái **`CHƯA DUYỆT`**, và kết quả này **không chứng minh hiệu quả học tập**.

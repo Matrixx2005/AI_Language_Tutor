@@ -26,6 +26,7 @@ Thang mức độ:
 | R17 | **Báo lỗi giả trên câu đúng** (AI bịa lỗi hoặc sửa phong cách cá nhân thành lỗi ngữ pháp) | **Cao** | `docs/TUTOR_EVAL_PREREGISTRATION.md` (ngưỡng đăng ký trước `≤ 15%`), `test_tutor_v2_week9.py` | Prompt cấm bịa lỗi, máy chủ ép `is_correct=true -> errors=[]`, đo riêng tỉ lệ báo lỗi giả trên 20 câu đúng |
 | R18 | **Dữ liệu kho mở rộng (`data/extended/`, Tatoeba EN–VI) là dữ liệu cộng đồng chưa được người duyệt** (5.629 câu và 60 bài tập nháp đều gắn `unreviewed`) | Trung bình | `data/extended/MANIFEST.json`, `docs/EXTENDED_REVIEW.md` | Tách hẳn khỏi corpus đóng băng Tuần 7, mặc định `CORPUS_SET=frozen`, hiển thị nhãn `chưa duyệt` trên UI và có mẫu 60 câu (`seed=20261201`) để chủ dự án duyệt |
 | R19 | **Bảng phân loại 19 lỗi `error_taxonomy` trong `languages/en.yaml` vẫn ở trạng thái `CHƯA DUYỆT`** (có thể phân ranh giới lỗi chưa chuẩn sư phạm) | Trung bình | `languages/en.yaml`, `docs/TUTOR_EVAL_REVIEW.md` | Ghi rõ trạng thái `CHƯA DUYỆT` trong mọi báo cáo đánh giá; chờ giáo viên/chủ dự án duyệt trước pilot thật |
+| R20 | **Sai lệch đánh giá Tuần 9 (chạy 62/80 ca đã đăng ký)** do 31 lời gọi đầu gặp 429/503 không giãn nhịp; bỏ 10 ca `single_error` B1 và 8 ca `vocab`/`compare`/`translation` | Trung bình | `docs/TUTOR_V2.md`, `docs/WEEK9_ACCEPTANCE.md`, `scripts/score_tutor_v2_ci.py` | Ghi rõ là kết quả sơ bộ kèm khoảng tin cậy Wilson 95% (cận trên báo lỗi giả `16,11%` với `n=20`); chạy bù 18 ca khi có ngân sách mới và gắn nhãn "chạy bổ sung sau đăng ký" |
 
 ## Đã sửa trong Tuần 7B
 

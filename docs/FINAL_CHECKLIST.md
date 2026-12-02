@@ -19,3 +19,4 @@
 - [ ] Điền danh mục tài liệu tham khảo theo `docs/REFERENCES_TODO.md` (không tự bịa trích dẫn).
 - [ ] Duyệt `docs/SLIDES_OUTLINE.md` và chạy thử kịch bản demo 10 phút theo `docs/DEMO_SCRIPT.md`.
 - [ ] Hoàn thành checklist trình duyệt thật (360 px, bàn phím ảo, DevTools không còn WebGL context sau đăng nhập, reduced-motion, trình quản lý mật khẩu) trong `docs/WEEK8_UI_ACCEPTANCE.md`.
+- [ ] **Tuần 9 (chạy bổ sung sau đăng ký):** khi có ngân sách Gemini mới, chạy nốt 18 ca còn thiếu (`AT-S21…S30`, `VC-05…07`, `CP-05…07`, `TR-05…06`) so với bộ 80 ca đăng ký trước và ghi rõ nhãn **"chạy bổ sung sau đăng ký"**; duyệt ≥ 20 câu đầu (`docs/TUTOR_EVAL_REVIEW.md`), chấm tay 20 phản hồi (`docs/TUTOR_V2_HUMAN_RATING.csv`), duyệt 60 câu Tatoeba (`docs/EXTENDED_REVIEW.md`) và duyệt `error_taxonomy` (`languages/en.yaml`).

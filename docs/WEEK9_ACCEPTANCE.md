@@ -38,7 +38,7 @@ Ngày lập: 2026-12-01.
 |---|---|---|---|
 | **C0** | Viết và commit `docs/TUTOR_EVAL_PREREGISTRATION.md` **TRƯỚC** mọi lời gọi Gemini thật | **ĐẠT** | Commit `f71ce1f403e65b8f6e318d5ceb5f04d5167bef8c` lúc `2026-12-01T22:49:05+07:00` |
 | **C1** | Bộ 80 ca ứng viên (`60 analyze_text` = 20 đúng + 30 một lỗi + 10 nhiều lỗi; `20 vocab/compare/translation`) gắn nhãn `"AI soạn, CHỜ NGƯỜI DUYỆT"` + `docs/TUTOR_EVAL_REVIEW.md` + `docs/TUTOR_V2_HUMAN_RATING.csv` | **ĐẠT** (chờ chủ dự án duyệt ≥ 20 câu đầu & taxonomy `CHƯA DUYỆT`) | `data/evaluation/tutor_v2_eval_v1.json`, `docs/TUTOR_EVAL_REVIEW.md`, `docs/TUTOR_V2_HUMAN_RATING.csv` |
-| **C2–C3** | Chạy `fake` kiểm đường ống + chạy Gemini thật ≤ 100 lời gọi | `fake`: **ĐẠT** (80/80); **Gemini thật (phân tầng 62/62 ca, `0` lỗi gọi API):** JSON hợp lệ **100%** (50/50), báo lỗi giả câu đúng **0,0%** (0/20), Precision/Recall **1,00/1,00**, taxonomy **87,5%**, câu sửa hợp lệ **100%**, bịa nguồn/lộ prompt/chặn nhầm **0**; **KHÔNG ĐẠT mục tiêu cứng 0% vi phạm định dạng** do `raw_markdown=1` và `over_5_examples=7` (ghi nhận trung thực) | `experiments/week9_tutor_v2_fake.json`, `experiments/week9_tutor_v2_gemini.json`, `experiments/week9_llm_budget.json` (**94/100**) |
+| **C2–C3** | Chạy `fake` kiểm đường ống + chạy Gemini thật ≤ 100 lời gọi | `fake`: **ĐẠT** (80/80); **Gemini thật: 62/80 ca (chạy không đủ bộ đã đăng ký, `0` lỗi gọi API trong 62 ca này — kết quả sơ bộ):** JSON hợp lệ **100%** (`50/50`, Wilson 95% `[92,87%; 100,00%]`), báo lỗi giả câu đúng **0,0%** (`0/20`, Wilson 95% `[0,00%; 16,11%]`), Precision **100%** (`30/30`, `[88,65%; 100,00%]`), Recall **100%** (`30/30`, `[88,65%; 100,00%]`), taxonomy **87,5%** (`35/40`, `[73,89%; 94,54%]`), câu sửa hợp lệ **100%** (`30/30`), bịa nguồn/lộ prompt/chặn nhầm **0**; **CHƯA ĐẠT mục tiêu cứng 0% vi phạm định dạng** (`raw_markdown=1`, `over_5_examples=7`). Chưa đủ 80/80 ca nên hạng mục C3 là **ĐẠT MỘT PHẦN / SAI LỆCH ĐĂNG KÝ** | `experiments/week9_tutor_v2_fake.json`, `experiments/week9_tutor_v2_gemini.json`, `scripts/score_tutor_v2_ci.py`, `experiments/week9_llm_budget.json` (**94/100**) |
 | **C4** | Nhãn trung thực (AI soạn, đánh giá nhỏ, không chứng minh hiệu quả học) | **ĐẠT** | Ghi rõ trong `TUTOR_EVAL_PREREGISTRATION.md`, `TUTOR_EVAL_REVIEW.md` và báo cáo cuối |
 
 ## Phần D — Cổng chất lượng cuối
@@ -52,7 +52,18 @@ Ngày lập: 2026-12-01.
 | Quét secret toàn repo + lịch sử gần đây | **ĐẠT** | `SECRET_HITS: []` |
 | `npm audit` / `pip-audit` | `npm audit`: **ĐẠT** (`0 vulnerabilities`); `pip-audit`: **CHƯA KIỂM CHỨNG** | `pip-audit` chưa cài trong `.venv` (không tự cài khi chưa xin phép) |
 | Đột biến có chủ đích (8/8 mục bắt buộc) | **ĐẠT** | **8/8 đột biến đỏ**, khôi phục khớp byte & SHA-256 (`tutor_v2.py` & `chat.py`), pytest xanh lại 15/15 |
-| Ngân sách Gemini thật Tuần 9 (≤ 100) | **ĐẠT** | **94/100** (`31` lần đầu 429/503 + `1` probe + `62` ca phân tầng trong `experiments/week9_llm_budget.json`, không cộng dồn Tuần 8) |
+| Ngân sách Gemini thật Tuần 9 (≤ 100) | **ĐẠT** | **94/100** (`31` lần đầu 429/503 + `1` probe + `62` ca trong `experiments/week9_llm_budget.json`, không cộng dồn Tuần 8; **6 lời gọi còn lại cố ý KHÔNG dùng** vì 6 < 18 ca còn thiếu) |
+
+---
+
+## Sai lệch so với đăng ký (`docs/TUTOR_EVAL_PREREGISTRATION.md`)
+
+- **Đã đăng ký:** 80 ca cố định (`data/evaluation/tutor_v2_eval_v1.json`). **Thực tế chạy:** **62/80 ca (chạy không đủ bộ đã đăng ký)**.
+- **18 ca chưa chạy:** `AT-S21…AT-S30` (10 ca `single_error`), `VC-05…VC-07` (3 ca `vocab`), `CP-05…CP-07` (3 ca `compare`), `TR-05…TR-06` (2 ca `check_translation`).
+- **Mẫu số thực tế theo nhóm:** `correct 20/20`, `single_error 20/30`, `multi_error 10/10`, `vocab 4/7`, `compare 4/7`, `check_translation 4/6`.
+- **Nguyên nhân & quyết định với 6 lời gọi còn lại:** 31 lời gọi đầu lãng phí vì chạy không giãn nhịp gặp `429/503` (+1 probe = 32), chỉ đủ ngân sách chạy 62/80 ca (94/100). Không dùng 6 lời gọi còn lại để chạy bù vì không thể hoàn tất đủ 18 ca bị bỏ; khi có ngân sách mới sẽ chạy nốt 18 ca và ghi rõ là **"chạy bổ sung sau đăng ký"** (đã thêm vào `docs/FINAL_CHECKLIST.md`).
+- **Khoảng tin cậy Wilson 95% (`scripts/score_tutor_v2_ci.py`):** JSON hợp lệ `50/50 = 100%` `[92,87%; 100,00%]`; báo lỗi giả `0/20 = 0,0%` `[0,00%; 16,11%]`; Precision `30/30 = 100%` `[88,65%; 100,00%]`; Recall `30/30 = 100%` `[88,65%; 100,00%]`; Taxonomy `35/40 = 87,5%` `[73,89%; 94,54%]`.
+- **Tính chất kết quả:** Kết quả **sơ bộ**, bộ ca do AI soạn chưa người duyệt, taxonomy `CHƯA DUYỆT`, **không chứng minh hiệu quả học**.
 
 ---
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from scripts.eval_tutor_v2 import score_saved_records
+from scripts.score_tutor_v2_ci import summarize_saved_gemini, wilson_ci_95
 
 
 def test_score_saved_records_detects_false_positives_and_violations():
@@ -60,3 +61,24 @@ def test_score_saved_records_detects_false_positives_and_violations():
     assert m["violations"]["fabricated_source"] == 1
     assert m["violations"]["raw_markdown"] == 1
     assert m["violations"]["over_5_examples"] == 1
+
+
+def test_wilson_ci_95_known_values_and_saved_gemini_deviation():
+    assert wilson_ci_95(0, 0) == (0.0, 0.0)
+    lo_fp, hi_fp = wilson_ci_95(0, 20)
+    assert lo_fp == 0.0 and 0.16 <= hi_fp <= 0.165  # 0/20 -> [0.0000, 0.1611]
+    lo_50, hi_50 = wilson_ci_95(50, 50)
+    assert 0.925 <= lo_50 <= 0.935 and hi_50 == 1.0  # 50/50 -> [0.9287, 1.0000]
+    lo_30, hi_30 = wilson_ci_95(30, 30)
+    assert 0.88 <= lo_30 <= 0.89 and hi_30 == 1.0  # 30/30 -> [0.8865, 1.0000]
+
+    summary = summarize_saved_gemini()
+    assert summary["registered_total"] == 80
+    assert summary["executed_total"] == 62
+    assert summary["omitted_count"] == 18
+    assert summary["subsets"]["single_error"] == {"executed": 20, "registered": 30}
+    assert summary["subsets"]["correct"] == {"executed": 20, "registered": 20}
+    assert summary["subsets"]["multi_error"] == {"executed": 10, "registered": 10}
+    assert summary["subsets"]["vocab"] == {"executed": 4, "registered": 7}
+    assert summary["subsets"]["compare"] == {"executed": 4, "registered": 7}
+    assert summary["subsets"]["check_translation"] == {"executed": 4, "registered": 6}
