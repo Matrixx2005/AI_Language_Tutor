@@ -49,3 +49,9 @@ Thang mức độ:
 - **Câu chép chính tả từ cộng đồng Tatoeba (CC BY 2.0 FR)**: dù đã qua bộ lọc an toàn trẻ em tự động (4–14 từ, chặn bạo lực/người lớn/tôn giáo/chính trị/thương hiệu/tên riêng) và cơ chế báo xấu ẩn ngay + ẩn toàn cục (≥ 2 lượt báo), vẫn cần người lớn duyệt mẫu (`docs/tuan-10/DICTATION_REVIEW.md`) trước khi dùng với trẻ nhỏ.
 - **Giọng đọc trình duyệt (`window.speechSynthesis`)**: ứng dụng ưu tiên `voice.localService === true`, nhưng trên một số trình duyệt/HĐH không có giọng tiếng Anh cục bộ, trình duyệt có thể tự chuyển sang giọng đám mây của nhà cung cấp HĐH/trình duyệt (ngoài tầm kiểm soát của ứng dụng).
 - **Văn bản đích chép chính tả gửi xuống phía client**: để trình duyệt tự đọc bằng `Web Speech API` mà không lưu hay gọi dịch vụ TTS trả phí, câu tiếng Anh đích nằm trong phản hồi API `/dictation/next`; người học am hiểu kỹ thuật có thể mở DevTools xem trước. Chấp nhận được cho mục tiêu luyện tập tự giác, không dùng làm bài thi kiểm soát gian lận.
+
+## Cập nhật rủi ro ở Tuần 11 (Giao diện Khối xếp & Bạn đồng hành)
+
+- **Đã loại bỏ rủi ro 3D / WebGL ở trang đăng nhập:** đã gỡ hoàn toàn `three`, `@react-three/fiber`, `LoginScene` và chuyển sang nhân vật SVG 2D thuần (`Buddy.tsx`). Bundle trang đăng nhập giảm từ ~960 kB (260 kB gzip) xuống 10,69 kB (4,23 kB gzip).
+- **Tên bạn đồng hành là chữ tự do do trẻ nhập (`buddy_name`, ≤ 14 ký tự):** backend đã chuẩn hóa (cắt khoảng trắng, loại ký tự điều khiển) và chặn PII/từ nhạy cảm (`redact_pii_checked` + `CHILD_UNSAFE_WORDS`), đồng thời **không bao giờ** đưa `buddy_name` vào prompt gửi LLM. Tuy nhiên trẻ vẫn có thể nhập biệt danh nhạy cảm ngoài từ điển; phụ huynh nên xem qua tên bạn đồng hành trong hồ sơ.
+- **Phông chữ tự lưu (`@fontsource/baloo-2`, `@fontsource/nunito`):** giữ được CSP chặt (`font-src 'self'`, 0 kết nối Google Fonts), đổi lại thư mục `dist/assets/` chứa thêm các tệp `.woff2`/`.woff` tĩnh (trình duyệt chỉ tải đúng subset `vietnamese`/`latin` khi hiển thị).

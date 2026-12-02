@@ -37,3 +37,4 @@ Phần trên do `scripts/check_env.py` tự ghi đè. Nhật ký kiểm chứng 
 - [Tuần 8](tuan-08/NHAT_KY.md) — giao diện, nhân vật, đăng nhập 3D
 - [Tuần 9](tuan-09/NHAT_KY.md) — Gia sư phân tích sâu, kho mở rộng
 - [Tuần 10](tuan-10/NHAT_KY.md) — Bài hôm nay, chép chính tả, từ vựng
+- [Tuần 11](tuan-11/NHAT_KY.md) — Giao diện khối xếp đồ chơi & Chọn bạn đồng hành
