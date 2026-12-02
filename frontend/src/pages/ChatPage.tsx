@@ -314,11 +314,11 @@ export function ChatPage() {
           title={sending ? SESSION_SWITCH_LOCKED_REASON : undefined} aria-describedby={sending ? 'session-lock-hint' : undefined}>
           <MessageSquarePlus size={17} /> {creating ? 'Đang tạo…' : 'Cuộc trò chuyện mới'}
         </button>
-        {sending && <p id="session-lock-hint" className="mt-2 text-xs text-[#74867e]">{SESSION_SWITCH_LOCKED_REASON}</p>}
+        {sending && <p id="session-lock-hint" className="mt-2 text-xs text-[var(--base-muted)]">{SESSION_SWITCH_LOCKED_REASON}</p>}
         <div className="mt-4">
           {sessionsState === 'loading' && <Loading label="Đang tải cuộc trò chuyện…" />}
           {sessionsState === 'error' && <div className="space-y-2"><FormMessage>Không tải được danh sách cuộc trò chuyện.</FormMessage><button type="button" className="secondary-button w-full" onClick={() => loadSessions(selectedId)}>Thử lại</button></div>}
-          {sessionsState === 'ready' && sessions.length === 0 && <p className="px-2 py-6 text-center text-sm text-[#74867e]">Chưa có cuộc trò chuyện nào. Hãy gửi câu hỏi đầu tiên.</p>}
+          {sessionsState === 'ready' && sessions.length === 0 && <p className="px-2 py-6 text-center text-sm text-[var(--base-muted)]">Chưa có cuộc trò chuyện nào. Hãy gửi câu hỏi đầu tiên.</p>}
           {sessionsState === 'ready' && sessions.length > 0 && <ul className="space-y-1">
             {sessions.map((s) => <li key={s.session_id}>
               <button type="button" onClick={() => { setSelectedId(s.session_id); setShowSessions(false) }}
@@ -326,9 +326,9 @@ export function ChatPage() {
                 disabled={sending && s.session_id !== selectedId}
                 title={sending && s.session_id !== selectedId ? SESSION_SWITCH_LOCKED_REASON : undefined}
                 aria-describedby={sending ? 'session-lock-hint' : undefined}
-                className={`w-full rounded-xl px-3 py-2.5 text-left text-sm transition ${s.session_id === selectedId ? 'bg-[#edf5ef] font-semibold text-[#28765c]' : 'hover:bg-[#f5f7f2] disabled:hover:bg-transparent'}`}>
+                className={`w-full rounded-xl px-3 py-2.5 text-left text-sm transition ${s.session_id === selectedId ? 'bg-[var(--chat-soft)] font-semibold text-[var(--chat-accent)]' : 'hover:bg-[var(--base-page)] disabled:hover:bg-transparent'}`}>
                 <span className="block truncate">{s.title || 'Cuộc trò chuyện mới'}</span>
-                <span className="block text-xs font-normal text-[#87958f]">{new Date(s.updated_at).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}</span>
+                <span className="block text-xs font-normal text-[var(--base-muted)]">{new Date(s.updated_at).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}</span>
               </button>
             </li>)}
           </ul>}
@@ -336,7 +336,7 @@ export function ChatPage() {
       </aside>
 
       <section className="flex min-h-[32rem] flex-col rounded-[1.5rem] bg-white" aria-label="Khung chat">
-        <div className="space-y-1.5 border-b border-[#eef2ee] px-4 py-3 text-xs text-[#5f736b] sm:px-6">
+        <div className="space-y-1.5 border-b border-[var(--base-border)] px-4 py-3 text-xs text-[var(--base-muted)] sm:px-6">
           {showNoSourceNotice(activeMode)
             ? <p className="flex items-start gap-2"><Info size={14} className="mt-0.5 shrink-0" />Chế độ "Chỉ AI": câu trả lời không dẫn nguồn (không dùng tài liệu). Hãy kiểm tra lại kiến thức quan trọng.</p>
             : <p className="flex items-start gap-2"><Info size={14} className="mt-0.5 shrink-0" />Câu trả lời dựa trên các bài ngữ pháp của ứng dụng (bản nháp, chưa được giáo viên duyệt); nguồn hiện dưới mỗi câu trả lời.</p>}
@@ -346,7 +346,7 @@ export function ChatPage() {
         <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
           {messagesState === 'loading' && <Loading label="Đang tải tin nhắn…" />}
           {messagesState === 'error' && selectedId && <div className="space-y-2"><FormMessage>Không tải được tin nhắn.</FormMessage><button type="button" className="secondary-button" onClick={() => loadMessages(selectedId)}>Tải lại</button></div>}
-          {messagesState === 'ready' && visible.length === 0 && !pending && <div className="py-12 text-center text-sm text-[#74867e]"><Bot className="mx-auto mb-3 text-[#9fc3b1]" size={32} />Hỏi gia sư bất cứ điều gì về ngữ pháp, từ vựng hay cách dùng tiếng Anh.</div>}
+          {messagesState === 'ready' && visible.length === 0 && !pending && <div className="py-12 text-center text-sm text-[var(--base-muted)]"><Bot className="mx-auto mb-3 text-[var(--chat-border)]" size={32} />Hỏi gia sư bất cứ điều gì về ngữ pháp, từ vựng hay cách dùng tiếng Anh.</div>}
           {messagesState === 'ready' && visible.map((m, index) => <MessageBubble key={m.message_id} message={m}
             meta={turnMeta[m.message_id]}
             savedErrors={savedErrors}
@@ -356,19 +356,19 @@ export function ChatPage() {
               : undefined} />)}
           {pending && <div className="flex justify-end">
             <div className="max-w-[85%] space-y-1.5">
-              <p className="whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-[#28765c] px-4 py-2.5 text-sm text-white">{pending.content}</p>
-              {pending.state === 'failed' && pending.error && <div role="alert" className="flex flex-wrap items-center justify-end gap-2 text-xs text-[#a14f3d]">
+              <p className="whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-[var(--chat-accent)] px-4 py-2.5 text-sm text-white">{pending.content}</p>
+              {pending.state === 'failed' && pending.error && <div role="alert" className="flex flex-wrap items-center justify-end gap-2 text-xs text-[var(--wrong-text)]">
                 <span>{pending.error.message}</span>
                 <button type="button" className="inline-flex items-center gap-1 font-semibold underline disabled:no-underline" disabled={waiting}
                   onClick={() => send(pending.content)}><RotateCcw size={13} />{waiting ? `Thử lại sau ${waitText}` : 'Thử lại'}</button>
               </div>}
             </div>
           </div>}
-          {sending && <p className="text-sm text-[#74867e]" role="status"><span className="inline-block size-2 animate-pulse rounded-full bg-[#6da98c]" /> Gia sư đang trả lời…</p>}
+          {sending && <p className="text-sm text-[var(--base-muted)]" role="status"><span className="inline-block size-2 animate-pulse rounded-full bg-[var(--chat-accent)]" /> Gia sư đang trả lời…</p>}
           <div ref={endRef} />
         </div>
 
-        <form onSubmit={submit} className="border-t border-[#eef2ee] px-4 py-4 sm:px-6">
+        <form onSubmit={submit} className="border-t border-[var(--base-border)] px-4 py-4 sm:px-6">
           {limitError && waiting && <div className="mb-3"><FormMessage>
             {limitError.message} {dailyLimit ? `Bạn có thể hỏi tiếp sau ${waitText}.` : `Vui lòng thử lại sau ${waitText}.`}
           </FormMessage></div>}
@@ -382,8 +382,8 @@ export function ChatPage() {
                 onClick={() => setTutorMode(m.id)}
                 className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                   tutorMode === m.id
-                    ? 'bg-[#28765c] text-white'
-                    : 'border border-[#dfe7e0] bg-[#f7faf7] text-[#304b42] hover:bg-[#edf5ef]'
+                    ? 'bg-[var(--chat-accent)] text-white'
+                    : 'border border-[var(--base-border)] bg-[var(--base-page)] text-[var(--base-text)] hover:bg-[var(--chat-soft)]'
                 }`}
               >
                 {m.label}
@@ -395,20 +395,20 @@ export function ChatPage() {
             placeholder={quickMode.placeholder} aria-describedby="chat-hint" />
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <p id="chat-hint" className="text-xs text-[#87958f]">
-                {quickMode.hint} · Enter để gửi · <span className={counter.over ? 'font-semibold text-[#a14f3d]' : ''}>{counter.label} ký tự</span>
+              <p id="chat-hint" className="text-xs text-[var(--base-muted)]">
+                {quickMode.hint} · Enter để gửi · <span className={counter.over ? 'font-semibold text-[var(--wrong-text)]' : ''}>{counter.label} ký tự</span>
               </p>
-              <label className="flex items-center gap-1.5 text-xs text-[#5f736b]">
+              <label className="flex items-center gap-1.5 text-xs text-[var(--base-muted)]">
                 Chế độ trả lời
                 <select value={ragMode} onChange={(e) => setRagMode(e.target.value as RagMode | '')}
-                  className="max-w-[14rem] rounded-lg border border-[#dfe7e0] bg-white px-2 py-1 text-xs text-[#19342d]">
+                  className="max-w-[14rem] rounded-lg border border-[var(--base-border)] bg-white px-2 py-1 text-xs text-[var(--base-text)]">
                   <option value="">Mặc định ({ragModeLabel(ragConfig?.default_mode)})</option>
                   {(ragConfig?.modes ?? ['llm_only', 'dense', 'hybrid']).map((m) => <option key={m} value={m}>{ragModeLabel(m)}</option>)}
                 </select>
               </label>
             </div>
             <div className="flex items-center gap-3">
-              {blockedReason && <span className="text-xs text-[#74867e]" aria-live="polite">{blockedReason}</span>}
+              {blockedReason && <span className="text-xs text-[var(--base-muted)]" aria-live="polite">{blockedReason}</span>}
               <button className="primary-button gap-2" disabled={sendBlocked} title={blockedReason || undefined}><Send size={16} /> Gửi</button>
             </div>
           </div>
@@ -433,12 +433,12 @@ function MessageBubble({
 }) {
   if (message.role === 'user') {
     return <div className="flex justify-end">
-      <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-[#28765c] px-4 py-2.5 text-sm text-white">{message.content}</p>
+      <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-[var(--chat-accent)] px-4 py-2.5 text-sm text-white">{message.content}</p>
     </div>
   }
   if (message.status === 'error') {
     return <div className="flex">
-      <div role="alert" className="max-w-[85%] rounded-2xl rounded-bl-md border border-[#f1d0c8] bg-[#fff5f2] px-4 py-2.5 text-sm text-[#a14f3d]">
+      <div role="alert" className="max-w-[85%] rounded-2xl rounded-bl-md border border-[var(--wrong-border)] bg-[var(--wrong-soft)] px-4 py-2.5 text-sm text-[var(--wrong-text)]">
         <p className="flex items-start gap-2"><AlertTriangle size={16} className="mt-0.5 shrink-0" />{messageForCode(message.error_code)}</p>
         {onRetry && <button type="button" onClick={onRetry} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold underline"><RotateCcw size={13} /> Thử lại</button>}
       </div>
@@ -462,9 +462,9 @@ function MessageBubble({
       ) : (
         <RichText text={message.content} />
       )}
-      {meta?.analysisUnstructured && <p className="text-xs text-[#8a6d2f]">Kết quả phân tích hiển thị ở dạng văn bản thường do không dựng được cấu trúc thẻ.</p>}
+      {meta?.analysisUnstructured && <p className="text-xs text-[var(--warning-text)]">Kết quả phân tích hiển thị ở dạng văn bản thường do không dựng được cấu trúc thẻ.</p>}
       {meta?.vocabExamples && meta.vocabExamples.length > 0 && (
-        <div className="rounded-xl border border-[#e3e9e2] bg-white px-3 py-2 text-xs text-[#304b42]">
+        <div className="rounded-xl border border-[var(--base-border)] bg-white px-3 py-2 text-xs text-[var(--base-text)]">
           <p className="mb-1 font-semibold">Ví dụ tham khảo (nguồn: Tatoeba)</p>
           <ul className="space-y-1">
             {meta.vocabExamples.map((ex) => (
@@ -476,10 +476,10 @@ function MessageBubble({
           </ul>
         </div>
       )}
-      {message.truncated && <p className="text-xs text-[#8a6d2f]">Câu trả lời có thể bị cắt, hãy hỏi tiếp để xem phần còn lại.</p>}
-      {message.rag_low_confidence && <p className="text-xs text-[#8a6d2f]">Không tìm thấy bài học phù hợp với câu hỏi này; câu trả lời là giải thích chung, không dựa vào tài liệu của ứng dụng.</p>}
-      {message.rag_fallback && <p className="text-xs text-[#8a6d2f]">Không truy xuất được tài liệu lúc này nên câu trả lời không dùng tài liệu (không có nguồn).</p>}
-      {hasNoValidCitation(message.sources) && <p className="text-xs text-[#8a6d2f]">Câu trả lời không trích dẫn tài liệu nào bên dưới — hãy kiểm tra lại.</p>}
+      {message.truncated && <p className="text-xs text-[var(--warning-text)]">Câu trả lời có thể bị cắt, hãy hỏi tiếp để xem phần còn lại.</p>}
+      {message.rag_low_confidence && <p className="text-xs text-[var(--warning-text)]">Không tìm thấy bài học phù hợp với câu hỏi này; câu trả lời là giải thích chung, không dựa vào tài liệu của ứng dụng.</p>}
+      {message.rag_fallback && <p className="text-xs text-[var(--warning-text)]">Không truy xuất được tài liệu lúc này nên câu trả lời không dùng tài liệu (không có nguồn).</p>}
+      {hasNoValidCitation(message.sources) && <p className="text-xs text-[var(--warning-text)]">Câu trả lời không trích dẫn tài liệu nào bên dưới — hãy kiểm tra lại.</p>}
       {message.sources && message.sources.length > 0 && <SourceList sources={message.sources} />}
       <FeedbackButtons targetType="chat_message" targetId={message.message_id} />
     </div>
@@ -501,68 +501,68 @@ function AnalysisCards({
   onSaveError?: (key: string, errorType: string, documentId?: string | null) => void
 }) {
   return (
-    <div className="space-y-2.5 rounded-2xl rounded-bl-md bg-[#f1f5f1] p-4 text-sm text-[#19342d]" data-testid="analysis-cards">
+    <div className="space-y-2.5 rounded-2xl rounded-bl-md bg-[var(--base-page)] p-4 text-sm text-[var(--base-text)]" data-testid="analysis-cards">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-semibold">Phân tích từng câu</p>
-        <span className="rounded-full border border-[#d6e4da] bg-white px-2.5 py-0.5 text-xs font-medium text-[#28765c]">
+        <span className="rounded-full border border-[var(--chat-border)] bg-white px-2.5 py-0.5 text-xs font-medium text-[var(--chat-accent)]">
           Ước lượng CEFR: {analysis.cefr_estimate.level} · Độ tin cậy: {confidenceLabelVi(analysis.cefr_estimate.confidence)}
         </span>
       </div>
-      <p className="text-xs text-[#5f736b]">{analysis.cefr_estimate.disclaimer_vi}</p>
+      <p className="text-xs text-[var(--base-muted)]">{analysis.cefr_estimate.disclaimer_vi}</p>
 
       <div className="space-y-2">
         {analysis.sentences.map((s, idx) => {
           const firstWrong = !s.is_correct && s.errors[0] ? s.errors[0].wrong_span : ''
           const segments = firstWrong ? splitHighlightSpan(s.sentence, firstWrong) : [{ text: s.sentence, wrong: false }]
           return (
-            <div key={idx} className="rounded-xl border border-[#e3e9e2] bg-white p-3">
+            <div key={idx} className="rounded-xl border border-[var(--base-border)] bg-white p-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <p className="font-medium">
                   {segments.map((seg, i) =>
                     seg.wrong ? (
-                      <span key={i} className="underline decoration-[#c85a44] decoration-wavy underline-offset-2 text-[#a14f3d]">{seg.text}</span>
+                      <span key={i} className="underline decoration-[var(--wrong-text)] decoration-wavy underline-offset-2 text-[var(--wrong-text)]">{seg.text}</span>
                     ) : (
                       <span key={i}>{seg.text}</span>
                     ),
                   )}
                 </p>
-                <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${s.is_correct ? 'bg-[#e8f5ec] text-[#28765c]' : 'bg-[#fff2ee] text-[#a14f3d]'}`}>
+                <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${s.is_correct ? 'bg-[var(--chat-soft)] text-[var(--chat-accent)]' : 'bg-[var(--wrong-soft)] text-[var(--wrong-text)]'}`}>
                   {s.is_correct ? 'Câu này đúng' : `${s.errors.length} lỗi cần sửa`}
                 </span>
               </div>
-              {s.is_correct && s.note_vi && <p className="mt-1 text-xs text-[#304b42]">{s.note_vi}</p>}
+              {s.is_correct && s.note_vi && <p className="mt-1 text-xs text-[var(--base-text)]">{s.note_vi}</p>}
               {!s.is_correct && (
                 <ul className="mt-2 space-y-1.5 text-xs">
                   {s.errors.map((err, eIdx) => {
                     const key = `${messageId}:${idx}:${eIdx}`
                     const saved = Boolean(savedErrors[key])
                     return (
-                      <li key={key} className="rounded-lg bg-[#f9fbf9] p-2">
+                      <li key={key} className="rounded-lg bg-[var(--base-page)] p-2">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span>
-                            <span className="font-semibold text-[#a14f3d]">{err.wrong_span}</span> →{' '}
-                            <span className="font-semibold text-[#28765c]">{err.correction}</span>{' '}
-                            <span className="text-[#5f736b]">({err.error_type})</span>
+                            <span className="font-semibold text-[var(--wrong-text)]">{err.wrong_span}</span> →{' '}
+                            <span className="font-semibold text-[var(--chat-accent)]">{err.correction}</span>{' '}
+                            <span className="text-[var(--base-muted)]">({err.error_type})</span>
                           </span>
                           {onSaveError && (
                             <button
                               type="button"
                               disabled={saved}
                               onClick={() => onSaveError(key, err.error_type, defaultDocId)}
-                              className="rounded-lg border border-[#d6e4da] bg-white px-2 py-0.5 text-[11px] font-medium text-[#28765c] hover:bg-[#edf5ef] disabled:opacity-60"
+                              className="rounded-lg border border-[var(--chat-border)] bg-white px-2 py-0.5 text-[11px] font-medium text-[var(--chat-accent)] hover:bg-[var(--chat-soft)] disabled:opacity-60"
                             >
                               {saved ? 'Đã lưu sổ lỗi' : 'Lưu lỗi'}
                             </button>
                           )}
                         </div>
-                        <p className="mt-1 text-[#304b42]">{err.explanation_vi}</p>
+                        <p className="mt-1 text-[var(--base-text)]">{err.explanation_vi}</p>
                       </li>
                     )
                   })}
                 </ul>
               )}
               {!s.is_correct && s.corrected_sentence && (
-                <p className="mt-2 text-xs text-[#28765c]"><strong>Câu sửa:</strong> {s.corrected_sentence}</p>
+                <p className="mt-2 text-xs text-[var(--chat-accent)]"><strong>Câu sửa:</strong> {s.corrected_sentence}</p>
               )}
             </div>
           )
@@ -570,7 +570,7 @@ function AnalysisCards({
       </div>
 
       <div className="rounded-xl bg-white/80 p-2.5 text-xs">
-        <p className="font-semibold text-[#28765c]">Điểm tốt:</p>
+        <p className="font-semibold text-[var(--chat-accent)]">Điểm tốt:</p>
         <ul className="mt-1 list-disc pl-4">
           {analysis.strengths_vi.map((st, i) => <li key={i}>{st}</li>)}
         </ul>
@@ -583,7 +583,7 @@ function AnalysisCards({
 /** Câu trả lời của gia sư: đoạn, danh sách, chữ đậm — dựng bằng phần tử React (không HTML, không thư viện). */
 function RichText({ text }: { text: string }) {
   const inline = (parts: Inline[]) => parts.map((p, i) => p.bold ? <strong key={i}>{p.text}</strong> : <span key={i}>{p.text}</span>)
-  return <div className="space-y-2 break-words rounded-2xl rounded-bl-md bg-[#f1f5f1] px-4 py-2.5 text-sm leading-relaxed text-[#19342d]">
+  return <div className="space-y-2 break-words rounded-2xl rounded-bl-md bg-[var(--base-page)] px-4 py-2.5 text-sm leading-relaxed text-[var(--base-text)]">
     {parseRichText(text).map((block, i) => block.kind === 'list'
       ? (block.ordered
         ? <ol key={i} className="list-decimal space-y-1 pl-5">{block.items.map((item, j) => <li key={j}>{inline(item)}</li>)}</ol>
@@ -593,7 +593,7 @@ function RichText({ text }: { text: string }) {
 }
 
 function SourceList({ sources }: { sources: NonNullable<ChatMessage['sources']> }) {
-  return <div className="rounded-xl border border-[#e3e9e2] bg-white px-3 py-2 text-xs text-[#304b42]">
+  return <div className="rounded-xl border border-[var(--base-border)] bg-white px-3 py-2 text-xs text-[var(--base-text)]">
     <p className="mb-1 font-semibold">Nguồn (bài ngữ pháp của ứng dụng)</p>
     <ul className="space-y-1">
       {orderSources(sources).map((s) => <li key={s.n}>
@@ -602,7 +602,7 @@ function SourceList({ sources }: { sources: NonNullable<ChatMessage['sources']> 
             <span className="font-semibold">[{s.n}]</span> {s.title} · {s.level}{s.cited ? '' : ' · (không được trích dẫn)'}
           </summary>
           {/* Văn bản thuần: React tự escape. */}
-          <p className="mt-1 whitespace-pre-wrap rounded-lg bg-[#f5f7f2] p-2 text-[#19342d]">{s.text}</p>
+          <p className="mt-1 whitespace-pre-wrap rounded-lg bg-[var(--base-page)] p-2 text-[var(--base-text)]">{s.text}</p>
         </details>
       </li>)}
     </ul>

@@ -33,8 +33,8 @@ import { formatWait } from '../lib/time'
 
 function BlockTower({ side }: { side: 'left' | 'right' }) {
   const colors = side === 'left'
-    ? ['#FFA024', '#2E8CFF', '#FFC800', '#17803A']
-    : ['#F0483E', '#FFC800', '#A77BFF', '#2E8CFF']
+    ? ['var(--brick-orange)', 'var(--brick-blue)', 'var(--brick-yellow)', 'var(--brick-green)']
+    : ['var(--brick-red)', 'var(--brick-yellow)', 'var(--review-accent)', 'var(--brick-blue)']
   return (
     <div
       aria-hidden="true"

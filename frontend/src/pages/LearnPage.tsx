@@ -117,10 +117,10 @@ export function LearnPage() {
                     onClick={() => setParams({ topic: item.document_id })}
                     className={`flex w-full min-h-16 items-center justify-between gap-3 rounded-2xl border-2 px-4 py-3 text-left font-display font-extrabold ${
                       done
-                        ? 'border-[#0E5A28] bg-[#17803A] text-white shadow-[0_5px_0_#0E5A28]'
+                        ? 'border-[var(--brick-green-shadow)] bg-[var(--brick-green)] text-white shadow-[0_5px_0_var(--brick-green-shadow)]'
                         : isCurrent
-                          ? 'border-[#C47410] bg-[#FFA024] text-[#2B2A33] shadow-[0_5px_0_#C47410]'
-                          : 'border-[#A8A398] bg-[#D9D5CB] text-[#5B5866] shadow-[0_4px_0_#A8A398]'
+                          ? 'border-[var(--brick-orange-shadow)] bg-[var(--brick-orange)] text-[var(--base-text)] shadow-[0_5px_0_var(--brick-orange-shadow)]'
+                          : 'border-[var(--brick-locked-shadow)] bg-[var(--brick-locked)] text-[var(--base-muted)] shadow-[0_4px_0_var(--brick-locked-shadow)]'
                     }`}
                   >
                     <span className="min-w-0">
@@ -129,11 +129,11 @@ export function LearnPage() {
                         Trình độ {item.level} · {Math.round(item.mastery * 100)}%
                       </span>
                     </span>
-                    <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-extrabold text-[#2B2A33]">
+                    <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-extrabold text-[var(--base-text)]">
                       {done ? (
-                        <><Check size={14} aria-hidden="true" className="text-[#17803A]" /> Đã xong</>
+                        <><Check size={14} aria-hidden="true" className="text-[var(--brick-green)]" /> Đã xong</>
                       ) : isCurrent ? (
-                        <><Sparkles size={14} aria-hidden="true" className="text-[#C47410]" /> Bắt đầu!</>
+                        <><Sparkles size={14} aria-hidden="true" className="text-[var(--brick-orange-shadow)]" /> Bắt đầu!</>
                       ) : (
                         <><Lock size={14} aria-hidden="true" /> Chưa mở</>
                       )}

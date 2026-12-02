@@ -126,9 +126,9 @@ export function PlacementPage() {
     }
   }
 
-  const header = <div className="mb-6"><p className="text-sm font-medium text-[#43836a]">KIỂM TRA ĐẦU VÀO</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Xếp trình độ tiếng Anh</h1></div>
+  const header = <div className="mb-6"><p className="text-sm font-medium text-[var(--chat-accent)]">KIỂM TRA ĐẦU VÀO</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Xếp trình độ tiếng Anh</h1></div>
   const messages = <>
-    {notice && <div role="status" className="mb-4 rounded-xl bg-[#edf5ef] px-4 py-3 text-sm text-[#28765c]">{notice}</div>}
+    {notice && <div role="status" className="mb-4 rounded-xl bg-[var(--chat-soft)] px-4 py-3 text-sm text-[var(--chat-accent)]">{notice}</div>}
     {error && <div className="mb-4"><FormMessage>{error}</FormMessage></div>}
   </>
 
@@ -139,9 +139,9 @@ export function PlacementPage() {
     const resuming = Boolean(inProgressId(summaries))
     return <div className="mx-auto max-w-3xl">{header}{messages}
       <section className="rounded-[1.5rem] bg-white p-6 sm:p-8">
-        <ClipboardCheck className="text-[#28765c]" size={32} />
+        <ClipboardCheck className="text-[var(--chat-accent)]" size={32} />
         <h2 className="mt-4 text-xl font-semibold">{resuming ? 'Bạn đang có một bài làm dở' : 'Bài kiểm tra 30 câu trắc nghiệm'}</h2>
-        <p className="mt-2 text-sm leading-6 text-[#5f736b]">
+        <p className="mt-2 text-sm leading-6 text-[var(--base-muted)]">
           Gồm ngữ pháp và từ vựng ở nhiều mức độ. Mất khoảng 10–15 phút. Kết quả chỉ là <strong>đề xuất</strong> trình độ;
           bạn tự quyết định có cập nhật hồ sơ hay không. Chấm điểm tự động trên máy chủ, không dùng AI.
           {resuming && ' Các lựa chọn chưa nộp không được lưu, bạn sẽ làm lại từ đầu với cùng bộ câu hỏi.'}
@@ -159,27 +159,27 @@ export function PlacementPage() {
     const answered = countAnswered(answers, questions.map((q) => q.question_id))
     const unanswered = questions.length - answered
     return <div className="mx-auto max-w-3xl">{header}{messages}
-      <div className="sticky top-0 z-10 -mx-2 mb-5 rounded-2xl bg-[#f5f7f2]/95 px-2 py-3 backdrop-blur">
-        <div className="flex items-center justify-between text-sm font-medium"><span>Đã trả lời {answered}/{questions.length}</span><span className="text-[#74867e]">Bỏ trống tính là sai</span></div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#dfe7e0]" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answered} aria-label="Tiến độ làm bài">
-          <div className="h-full rounded-full bg-[#28765c] transition-all" style={{ width: `${(answered / questions.length) * 100}%` }} />
+      <div className="sticky top-0 z-10 -mx-2 mb-5 rounded-2xl bg-[var(--base-page)]/95 px-2 py-3 backdrop-blur">
+        <div className="flex items-center justify-between text-sm font-medium"><span>Đã trả lời {answered}/{questions.length}</span><span className="text-[var(--base-muted)]">Bỏ trống tính là sai</span></div>
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--base-border)]" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answered} aria-label="Tiến độ làm bài">
+          <div className="h-full rounded-full bg-[var(--chat-accent)] transition-all" style={{ width: `${(answered / questions.length) * 100}%` }} />
         </div>
       </div>
       <ol className="space-y-4">
         {questions.map((q) => <li key={q.question_id}>
           <fieldset className="rounded-[1.25rem] bg-white p-5">
             <legend className="block w-full">
-              <span className="block text-xs font-medium text-[#74867e]">Câu {q.position} · {categoryLabel(q.category)}</span>
+              <span className="block text-xs font-medium text-[var(--base-muted)]">Câu {q.position} · {categoryLabel(q.category)}</span>
               <span className="mt-1.5 block font-medium">{q.prompt}</span>
             </legend>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {q.options.map((option) => <label key={option} className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm transition ${answers[q.question_id] === option ? 'border-[#6da98c] bg-[#edf5ef]' : 'border-[#dfe7e0] hover:bg-[#fbfcfa]'}`}>
+              {q.options.map((option) => <label key={option} className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm transition ${answers[q.question_id] === option ? 'border-[var(--chat-accent)] bg-[var(--chat-soft)]' : 'border-[var(--base-border)] hover:bg-[var(--base-surface)]'}`}>
                 <input type="radio" name={q.question_id} value={option} checked={answers[q.question_id] === option}
-                  onChange={() => setAnswers((current) => ({ ...current, [q.question_id]: option }))} className="accent-[#28765c]" />
+                  onChange={() => setAnswers((current) => ({ ...current, [q.question_id]: option }))} className="accent-[var(--chat-accent)]" />
                 {option}
               </label>)}
             </div>
-            {answers[q.question_id] && <button type="button" className="mt-2 text-xs text-[#74867e] underline"
+            {answers[q.question_id] && <button type="button" className="mt-2 text-xs text-[var(--base-muted)] underline"
               onClick={() => setAnswers((current) => { const next = { ...current }; delete next[q.question_id]; return next })}>Bỏ chọn</button>}
           </fieldset>
         </li>)}
@@ -201,42 +201,42 @@ export function PlacementPage() {
     const applicable = canApply(attempt.attempt_id, summaries, result.applied_at)
     const isLatest = latestCompletedId(summaries) === attempt.attempt_id
     return <div className="mx-auto max-w-3xl">{header}{messages}
-      <section className="rounded-[1.5rem] bg-[#234d40] p-6 text-white sm:p-8">
+      <section className="rounded-[1.5rem] bg-[var(--chat-strong)] p-6 text-white sm:p-8">
         <p className="text-sm text-white/70">Trình độ đề xuất</p>
         <p className="mt-1 text-3xl font-semibold">{result.suggested_level_code} · {result.suggested_level_name_vi}</p>
         <p className="mt-3 text-sm text-white/80">Đúng {result.score}/{result.max_score} câu ({result.percent}%)</p>
         {appliedLevel && <p role="status" className="mt-4 rounded-xl bg-white/10 px-4 py-3 text-sm">Đã cập nhật trình độ hồ sơ thành {appliedLevel}.</p>}
         {!appliedLevel && result.applied_at && <p className="mt-4 text-sm text-white/80">Bạn đã dùng trình độ này cho hồ sơ.</p>}
         <div className="mt-5 flex flex-wrap gap-3">
-          {applicable && <button type="button" className="primary-button bg-white text-[#234d40] hover:bg-[#edf5ef]" onClick={apply} disabled={busy}>{busy ? 'Đang cập nhật…' : 'Dùng trình độ này'}</button>}
+          {applicable && <button type="button" className="primary-button bg-white text-[var(--chat-strong)] hover:bg-[var(--chat-soft)]" onClick={apply} disabled={busy}>{busy ? 'Đang cập nhật…' : 'Dùng trình độ này'}</button>}
           <button type="button" className="secondary-button border-white/40 bg-transparent text-white hover:bg-white/10" onClick={() => start()} disabled={busy}><RotateCcw size={15} /> Làm lại bài kiểm tra</button>
         </div>
         {!isLatest && <p className="mt-3 text-xs text-white/70">Đây là kết quả cũ; chỉ kết quả mới nhất mới dùng để cập nhật hồ sơ.</p>}
       </section>
-      <p className="mt-3 text-xs leading-5 text-[#74867e]">{result.disclaimer}</p>
+      <p className="mt-3 text-xs leading-5 text-[var(--base-muted)]">{result.disclaimer}</p>
 
       <section className="mt-6 rounded-[1.5rem] bg-white p-6">
         <h2 className="text-lg font-semibold">Nhóm cần cải thiện</h2>
-        {result.weak_groups.length === 0 ? <p className="mt-2 text-sm text-[#5f736b]">Không có nhóm nào dưới 60%.</p>
-          : <ul className="mt-3 space-y-2">{result.weak_groups.map((g) => <li key={`${g.level_code}-${g.category}`} className="flex justify-between rounded-xl bg-[#fff5f2] px-4 py-2.5 text-sm"><span>{categoryLabel(g.category)} {g.level_code}</span><span>{g.correct}/{g.total} ({g.percent}%)</span></li>)}</ul>}
+        {result.weak_groups.length === 0 ? <p className="mt-2 text-sm text-[var(--base-muted)]">Không có nhóm nào dưới 60%.</p>
+          : <ul className="mt-3 space-y-2">{result.weak_groups.map((g) => <li key={`${g.level_code}-${g.category}`} className="flex justify-between rounded-xl bg-[var(--wrong-soft)] px-4 py-2.5 text-sm"><span>{categoryLabel(g.category)} {g.level_code}</span><span>{g.correct}/{g.total} ({g.percent}%)</span></li>)}</ul>}
         <h2 className="mt-6 text-lg font-semibold">Chủ đề cần ôn</h2>
-        {result.missed_topics.length === 0 ? <p className="mt-2 text-sm text-[#5f736b]">Không có.</p>
-          : <ul className="mt-3 flex flex-wrap gap-2">{result.missed_topics.map((t) => <li key={t} className="rounded-full bg-[#f1f5f1] px-3 py-1 text-xs">{t}</li>)}</ul>}
+        {result.missed_topics.length === 0 ? <p className="mt-2 text-sm text-[var(--base-muted)]">Không có.</p>
+          : <ul className="mt-3 flex flex-wrap gap-2">{result.missed_topics.map((t) => <li key={t} className="rounded-full bg-[var(--base-page)] px-3 py-1 text-xs">{t}</li>)}</ul>}
       </section>
 
       <section className="mt-6 rounded-[1.5rem] bg-white p-6">
         <h2 className="text-lg font-semibold">Xem lại từng câu</h2>
         <ol className="mt-3 space-y-2">
           {result.review.map((item, index) => <li key={item.question_id}>
-            <details className="rounded-xl border border-[#eef2ee] px-4 py-3">
+            <details className="rounded-xl border border-[var(--base-border)] px-4 py-3">
               <summary className="flex cursor-pointer items-start gap-2 text-sm">
-                {item.is_correct ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#28765c]" aria-label="Đúng" /> : <XCircle size={17} className="mt-0.5 shrink-0 text-[#a14f3d]" aria-label="Sai" />}
+                {item.is_correct ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[var(--chat-accent)]" aria-label="Đúng" /> : <XCircle size={17} className="mt-0.5 shrink-0 text-[var(--wrong-text)]" aria-label="Sai" />}
                 <span>Câu {index + 1}: {item.prompt}</span>
               </summary>
               <dl className="mt-3 space-y-1 pl-6 text-sm">
-                <div><dt className="inline text-[#74867e]">Bạn chọn: </dt><dd className="inline">{item.selected ?? '(bỏ trống)'}</dd></div>
-                <div><dt className="inline text-[#74867e]">Đáp án đúng: </dt><dd className="inline font-medium">{item.correct_answer}</dd></div>
-                {item.explanation && <div><dt className="inline text-[#74867e]">Giải thích: </dt><dd className="inline">{item.explanation}</dd></div>}
+                <div><dt className="inline text-[var(--base-muted)]">Bạn chọn: </dt><dd className="inline">{item.selected ?? '(bỏ trống)'}</dd></div>
+                <div><dt className="inline text-[var(--base-muted)]">Đáp án đúng: </dt><dd className="inline font-medium">{item.correct_answer}</dd></div>
+                {item.explanation && <div><dt className="inline text-[var(--base-muted)]">Giải thích: </dt><dd className="inline">{item.explanation}</dd></div>}
               </dl>
             </details>
           </li>)}
@@ -254,11 +254,11 @@ function History({ summaries, current, onView }: { summaries: PlacementAttemptSu
   if (completed.length === 0) return null
   return <section className="mt-6 rounded-[1.5rem] bg-white p-6">
     <h2 className="text-lg font-semibold">Các lần làm trước</h2>
-    <ul className="mt-3 divide-y divide-[#eef2ee]">
+    <ul className="mt-3 divide-y divide-[var(--base-border)]">
       {completed.map((s) => <li key={s.attempt_id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
         <span>{s.completed_at ? new Date(s.completed_at).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : ''} · {s.suggested_level_code} · {s.score}/{s.max_score}{s.applied_at ? ' · đã áp dụng' : ''}</span>
-        {s.attempt_id === current ? <span className="text-xs text-[#74867e]">Đang xem</span>
-          : <button type="button" className="text-xs font-semibold text-[#28765c] underline" onClick={() => onView(s.attempt_id)}>Xem kết quả</button>}
+        {s.attempt_id === current ? <span className="text-xs text-[var(--base-muted)]">Đang xem</span>
+          : <button type="button" className="text-xs font-semibold text-[var(--chat-accent)] underline" onClick={() => onView(s.attempt_id)}>Xem kết quả</button>}
       </li>)}
     </ul>
   </section>

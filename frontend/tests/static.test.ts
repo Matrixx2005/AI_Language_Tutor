@@ -121,3 +121,14 @@ test('Tuần 11B: không còn nhãn "chưa duyệt" hay "AI soạn" trong toàn 
   const bad = sources.filter((f) => /chưa duyệt|ai soạn|bản tự động/i.test(strip(f.text)))
   assert.deepEqual(bad.map((f) => rel(f.path)), [])
 })
+
+test('Tuần 11B: không còn màu cứng [#hex] trong frontend/src/pages/ và frontend/src/components/', () => {
+  const rel = (p: string) => p.replace(/\\/g, '/').split('/src/')[1] ?? p
+  const hexBracket = /\[[^\]]*#[0-9a-fA-F]{3,8}[^\]]*\]/
+  const bad = sources.filter((f) => {
+    const r = rel(f.path)
+    if (!r.startsWith('pages/') && !r.startsWith('components/')) return false
+    return hexBracket.test(f.text)
+  })
+  assert.deepEqual(bad.map((f) => rel(f.path)), [])
+})

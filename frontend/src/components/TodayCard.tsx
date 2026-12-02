@@ -52,12 +52,12 @@ export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'd
       studColor="rgba(255,255,255,0.28)"
       as="section"
       aria-label="Bài hôm nay"
-      className="border-[#1B54B8] bg-[#2E8CFF] text-white shadow-[0_6px_0_#1B54B8]"
+      className="border-[var(--brick-blue-shadow)] bg-[var(--brick-blue)] text-white shadow-[0_6px_0_var(--brick-blue-shadow)]"
     >
       <div className="space-y-4 px-5 py-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-white/95 p-1.5 shadow-[0_3px_0_#1B54B8]" aria-hidden="true">
+            <div className="rounded-2xl bg-white/95 p-1.5 shadow-[0_3px_0_var(--brick-blue-shadow)]" aria-hidden="true">
               <Buddy kind={buddy.kind} color={buddy.color} size={52} title={buddy.name} />
             </div>
             <div>
@@ -69,7 +69,7 @@ export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'd
               </h2>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-sm font-extrabold text-[#1B54B8]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-sm font-extrabold text-[var(--brick-blue-shadow)]">
             <Clock size={15} aria-hidden="true" /> {plan.completed_steps}/{plan.total_steps} bước
           </span>
         </div>
@@ -81,24 +81,24 @@ export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'd
           {plan.steps.slice(0, 4).map((step) => (
             <li
               key={step.step_id}
-              className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[#1B54B8]/25 bg-white px-3.5 py-2.5 text-sm text-[var(--base-text)] shadow-[0_3px_0_rgba(27,84,184,0.25)]"
+              className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--brick-blue-shadow)]/25 bg-white px-3.5 py-2.5 text-sm text-[var(--base-text)] shadow-[0_3px_0_rgba(27,84,184,0.25)]"
             >
               <span className="flex min-w-0 items-center gap-2">
                 <CheckCircle2
                   size={18}
                   aria-hidden="true"
-                  className={step.completed ? 'shrink-0 text-[var(--brick-green)]' : 'shrink-0 text-[#a8a398]'}
+                  className={step.completed ? 'shrink-0 text-[var(--brick-green)]' : 'shrink-0 text-[var(--brick-locked-shadow)]'}
                 />
                 <span className={`truncate ${step.completed ? 'line-through text-[var(--base-muted)]' : 'font-extrabold'}`}>
                   {step.title}
                 </span>
               </span>
               {step.kind === 'dictation' && onSelectTab ? (
-                <button type="button" onClick={() => onSelectTab('dictation')} className="shrink-0 font-extrabold text-[#1B54B8] underline-offset-2 hover:underline">
+                <button type="button" onClick={() => onSelectTab('dictation')} className="shrink-0 font-extrabold text-[var(--brick-blue-shadow)] underline-offset-2 hover:underline">
                   Mở
                 </button>
               ) : (
-                <Link to={step.target_path} className="shrink-0 font-extrabold text-[#1B54B8] underline-offset-2 hover:underline">
+                <Link to={step.target_path} className="shrink-0 font-extrabold text-[var(--brick-blue-shadow)] underline-offset-2 hover:underline">
                   Mở
                 </Link>
               )}

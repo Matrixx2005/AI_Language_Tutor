@@ -30,7 +30,7 @@ export function PacksListPage() {
       </header>
 
       {loading && <p className="text-sm muted-text">Đang tải gói bài…</p>}
-      {error && <p role="alert" className="text-sm text-[#a14f3d]">{error}</p>}
+      {error && <p role="alert" className="text-sm text-[var(--wrong-text)]">{error}</p>}
       {!loading && packs.length === 0 && (
         <div className="brick-card p-6 text-center">
           <p className="font-display text-lg font-extrabold text-[var(--base-text)]">{COPY.CONTENT_PREPARING}</p>
@@ -102,14 +102,14 @@ export function PackDetailPage() {
     }
   }
 
-  if (error) return <p role="alert" className="mx-auto max-w-3xl p-6 text-sm text-[#a14f3d]">{error}</p>
+  if (error) return <p role="alert" className="mx-auto max-w-3xl p-6 text-sm text-[var(--wrong-text)]">{error}</p>
   if (!pack) return <p className="mx-auto max-w-3xl p-6 text-sm muted-text">Đang tải gói bài…</p>
 
   return (
     <div data-feature="learn" className="mx-auto max-w-3xl space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold text-[#8a6d2f]">{pack.level} · {pack.label}</p>
+          <p className="text-xs font-semibold text-[var(--warning-text)]">{pack.level} · {pack.label}</p>
           <h1 className="mt-1 text-2xl font-semibold strong-text">{pack.title}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -127,13 +127,13 @@ export function PackDetailPage() {
         <h2 className="text-base font-semibold strong-text">Bản đọc từng câu</h2>
         <ul className="space-y-2.5">
           {pack.sentences.map((s, idx) => (
-            <li key={idx} className="flex items-start gap-3 rounded-xl bg-[#f8fbf8] p-3">
+            <li key={idx} className="flex items-start gap-3 rounded-xl bg-[var(--base-page)] p-3">
               <button type="button" onClick={() => speakEnglish(s.en)} className="secondary-button min-h-12 shrink-0 px-3" aria-label={`Nghe câu ${idx + 1}`}>
                 <Volume2 size={16} aria-hidden="true" />
               </button>
               <div className="min-w-0">
-                <p className="font-medium text-[#19342d]">{s.en}</p>
-                {showVi && <p className="mt-1 text-xs text-[#5f736b]">{s.vi}</p>}
+                <p className="font-medium text-[var(--base-text)]">{s.en}</p>
+                {showVi && <p className="mt-1 text-xs text-[var(--base-muted)]">{s.vi}</p>}
               </div>
             </li>
           ))}
@@ -147,7 +147,7 @@ export function PackDetailPage() {
         </div>
         <ul className="grid gap-2 sm:grid-cols-2">
           {pack.new_words.map((nw, i) => (
-            <li key={i} className="flex items-center justify-between rounded-xl border border-[#e3e9e2] px-3 py-2 text-sm">
+            <li key={i} className="flex items-center justify-between rounded-xl border border-[var(--base-border)] px-3 py-2 text-sm">
               <span><strong>{nw.word}</strong> — {nw.meaning_vi}</span>
               <button type="button" onClick={() => speakEnglish(nw.word)} className="ghost-button" aria-label={`Nghe từ ${nw.word}`}>
                 <Volume2 size={15} aria-hidden="true" />
@@ -161,11 +161,11 @@ export function PackDetailPage() {
         <h2 className="text-base font-semibold strong-text">Bài đố nhanh (3 câu)</h2>
         <form onSubmit={submitQuiz} className="space-y-4">
           {pack.quizzes.map((q, idx) => (
-            <fieldset key={q.id} className="space-y-2 rounded-xl border border-[#e3e9e2] p-3">
+            <fieldset key={q.id} className="space-y-2 rounded-xl border border-[var(--base-border)] p-3">
               <legend className="px-1 text-sm font-semibold">{idx + 1}. {q.question}</legend>
               <div className="grid gap-2 sm:grid-cols-2">
                 {q.options.map((opt) => (
-                  <label key={opt} className="flex min-h-12 cursor-pointer items-center gap-2 rounded-lg bg-[#f8fbf8] px-3 py-2 text-sm">
+                  <label key={opt} className="flex min-h-12 cursor-pointer items-center gap-2 rounded-lg bg-[var(--base-page)] px-3 py-2 text-sm">
                     <input type="radio" name={q.id} value={opt} checked={answers[q.id] === opt} onChange={() => setAnswers((a) => ({ ...a, [q.id]: opt }))} />
                     <span>{opt}</span>
                   </label>
@@ -179,17 +179,17 @@ export function PackDetailPage() {
         </form>
 
         {quizResult && (
-          <div className="space-y-2 rounded-xl bg-[#f5f8f5] p-4 text-sm">
+          <div className="space-y-2 rounded-xl bg-[var(--base-page)] p-4 text-sm">
             <p className="font-semibold strong-text">Kết quả: {quizResult.correct_count}/{quizResult.total_questions} câu đúng</p>
             {quizResult.results.map((r) => (
               <div key={r.question_id} className="rounded-lg bg-white p-2.5 text-xs">
-                <p className={r.is_correct ? 'font-semibold text-[#28765c]' : 'font-semibold text-[#a14f3d]'}>
+                <p className={r.is_correct ? 'font-semibold text-[var(--chat-accent)]' : 'font-semibold text-[var(--wrong-text)]'}>
                   {r.is_correct ? '✓ Đúng' : `✗ Chưa đúng (đáp án: ${r.correct_answer})`}
                 </p>
-                <p className="mt-0.5 text-[#304b42]">{r.explanation_vi}</p>
+                <p className="mt-0.5 text-[var(--base-text)]">{r.explanation_vi}</p>
                 {!r.is_correct && r.suggested_error_type && (
                   <button type="button" disabled={Boolean(savedErrs[r.question_id])} onClick={() => void saveSuggestedError(r.question_id, r.suggested_error_type!)}
-                    className="mt-1.5 rounded-lg border border-[#d6e4da] px-2.5 py-1 text-[11px] font-medium text-[#28765c]">
+                    className="mt-1.5 rounded-lg border border-[var(--chat-border)] px-2.5 py-1 text-[11px] font-medium text-[var(--chat-accent)]">
                     {savedErrs[r.question_id] ? 'Đã lưu sổ lỗi' : 'Lưu lỗi vào sổ lỗi'}
                   </button>
                 )}

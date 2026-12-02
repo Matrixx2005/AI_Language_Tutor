@@ -7,7 +7,7 @@ import { formatWait } from '../lib/time'
 export function LoadingState({ label = 'Đang tải…' }: { label?: string }) {
   return (
     <div className="flex items-center justify-center gap-3 py-14 text-sm muted-text" role="status" aria-live="polite">
-      <span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-[var(--fborder,#c9ddd1)] border-t-[var(--accent,#28765c)] motion-reduce:animate-none" />
+      <span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-[var(--fborder)] border-t-[var(--accent)] motion-reduce:animate-none" />
       {label}
     </div>
   )

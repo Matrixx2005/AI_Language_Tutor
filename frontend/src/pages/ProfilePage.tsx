@@ -69,7 +69,7 @@ export function ProfilePage() {
 
   if (loading) return <div className="mx-auto max-w-3xl rounded-[2rem] bg-white p-8"><Loading label="Đang tải hồ sơ của bạn…" /></div>
   return <div className="mx-auto max-w-5xl">
-    <div className="mb-8"><p className="text-sm font-medium text-[#43836a]">KHÔNG GIAN CỦA BẠN</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Hồ sơ học tập</h1><p className="mt-2 text-[#74867e]">Điều chỉnh thông tin để hành trình học phù hợp với bạn.</p></div>
+    <div className="mb-8"><p className="text-sm font-medium text-[var(--chat-accent)]">KHÔNG GIAN CỦA BẠN</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Hồ sơ học tập</h1><p className="mt-2 text-[var(--base-muted)]">Điều chỉnh thông tin để hành trình học phù hợp với bạn.</p></div>
     {error && <div className="mb-5"><FormMessage>{error}</FormMessage></div>}
     <section aria-labelledby="display-prefs" className="card mb-6 px-5 py-4">
       <h2 id="display-prefs" className="text-lg font-semibold">Hiển thị</h2>
@@ -94,7 +94,7 @@ export function ProfilePage() {
     </nav>
     <section aria-labelledby="parent-area" className="card mb-6 px-5 py-4 space-y-3">
       <div className="flex items-center gap-2">
-        <ShieldCheck size={18} className="text-[#28765c]" aria-hidden="true" />
+        <ShieldCheck size={18} className="text-[var(--chat-accent)]" aria-hidden="true" />
         <h2 id="parent-area" className="text-lg font-semibold">Khu vực phụ huynh</h2>
       </div>
       <p className="text-sm text-[var(--base-muted)]">
@@ -102,19 +102,19 @@ export function ProfilePage() {
       </p>
       {(dashSummary || vocabSummary) && (
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-center">
-          <div className="rounded-xl bg-[#f4f8f5] p-3">
+          <div className="rounded-xl bg-[var(--base-page)] p-3">
             <dt className="text-xs text-[var(--base-muted)]">Bài hôm nay</dt>
             <dd className="text-lg font-semibold">{dashSummary ? `${dashSummary.done_today}/${dashSummary.daily_goal}` : '—'}</dd>
           </div>
-          <div className="rounded-xl bg-[#f4f8f5] p-3">
+          <div className="rounded-xl bg-[var(--base-page)] p-3">
             <dt className="text-xs text-[var(--base-muted)]">Chuỗi ngày</dt>
             <dd className="text-lg font-semibold">{dashSummary ? dashSummary.streak_days : '—'}</dd>
           </div>
-          <div className="rounded-xl bg-[#f4f8f5] p-3">
+          <div className="rounded-xl bg-[var(--base-page)] p-3">
             <dt className="text-xs text-[var(--base-muted)]">Từ đã học</dt>
             <dd className="text-lg font-semibold">{vocabSummary ? vocabSummary.total_started : '—'}</dd>
           </div>
-          <div className="rounded-xl bg-[#f4f8f5] p-3">
+          <div className="rounded-xl bg-[var(--base-page)] p-3">
             <dt className="text-xs text-[var(--base-muted)]">Từ đã thuộc</dt>
             <dd className="text-lg font-semibold">{vocabSummary ? vocabSummary.mastered : '—'}</dd>
           </div>
@@ -126,13 +126,13 @@ export function ProfilePage() {
       </div>
     </section>
     <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
-      <aside className="rounded-[1.75rem] bg-[#234d40] p-7 text-white sm:p-8"><span className="grid size-12 place-items-center rounded-2xl bg-white/10"><UserRound /></span><p className="mt-7 text-sm text-white/60">Tài khoản</p><h2 className="mt-1 break-all text-xl font-semibold">{profile?.display_name || profile?.email}</h2>{profile?.display_name && <p className="mt-1 break-all text-sm text-white/65">{profile.email}</p>}
-        <div className="mt-8 border-t border-white/15 pt-6"><p className="text-sm text-white/60">Ngôn ngữ đang học</p><p className="mt-2 flex items-center gap-2 font-medium">{profile?.language_code.toUpperCase()} <ArrowUpRight size={16} className="text-[#a4d4b9]" /></p></div>
+      <aside className="rounded-[1.75rem] bg-[var(--chat-strong)] p-7 text-white sm:p-8"><span className="grid size-12 place-items-center rounded-2xl bg-white/10"><UserRound /></span><p className="mt-7 text-sm text-white/60">Tài khoản</p><h2 className="mt-1 break-all text-xl font-semibold">{profile?.display_name || profile?.email}</h2>{profile?.display_name && <p className="mt-1 break-all text-sm text-white/65">{profile.email}</p>}
+        <div className="mt-8 border-t border-white/15 pt-6"><p className="text-sm text-white/60">Ngôn ngữ đang học</p><p className="mt-2 flex items-center gap-2 font-medium">{profile?.language_code.toUpperCase()} <ArrowUpRight size={16} className="text-[var(--chat-soft)]" /></p></div>
         <div className="mt-6 rounded-2xl bg-white/10 p-4"><p className="text-xs text-white/60">Hồ sơ được tạo</p><p className="mt-1 text-sm">{profile ? new Date(profile.created_at).toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</p></div>
       </aside>
-      <section className="rounded-[1.75rem] bg-white p-6 shadow-[0_18px_60px_-48px_#426b5a] sm:p-9">
-        <div className="flex items-start gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e8f3ec] text-[#28765c]"><Target size={19} /></span><div><h2 className="text-lg font-semibold">Thông tin học tập</h2><p className="mt-1 text-sm text-[#74867e]">Các thay đổi sẽ được lưu vào hồ sơ của bạn.</p></div></div>
-        {notice && <div role="status" className="mt-5 flex items-center gap-2 rounded-xl bg-[#edf7f0] px-4 py-3 text-sm text-[#28765c]"><Check size={17} />{notice}</div>}
+      <section className="rounded-[1.75rem] bg-white p-6 shadow-[0_6px_0_var(--base-border)] sm:p-9">
+        <div className="flex items-start gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--chat-soft)] text-[var(--chat-accent)]"><Target size={19} /></span><div><h2 className="text-lg font-semibold">Thông tin học tập</h2><p className="mt-1 text-sm text-[var(--base-muted)]">Các thay đổi sẽ được lưu vào hồ sơ của bạn.</p></div></div>
+        {notice && <div role="status" className="mt-5 flex items-center gap-2 rounded-xl bg-[var(--chat-soft)] px-4 py-3 text-sm text-[var(--chat-accent)]"><Check size={17} />{notice}</div>}
         <form onSubmit={submit} className="mt-7 space-y-5">
           <label className="field-label">Tên hiển thị<input className="field-input" autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="Tên bạn muốn mọi người gọi" /></label>
           <label className="field-label">Trình độ hiện tại
@@ -141,11 +141,11 @@ export function ProfilePage() {
               {!levels.some((option) => option.code === level) && level && <option value={level}>{level}</option>}
               {levels.map((option) => <option key={option.code} value={option.code}>{option.code} — {option.display_name_vi}</option>)}
             </select>
-            <span className="mt-1.5 block text-xs font-normal text-[#87958f]">{levelsError ? 'Chưa tải được danh sách trình độ; trình độ hiện tại được giữ nguyên.' : 'Chọn trình độ bạn đang học.'}</span>
+            <span className="mt-1.5 block text-xs font-normal text-[var(--base-muted)]">{levelsError ? 'Chưa tải được danh sách trình độ; trình độ hiện tại được giữ nguyên.' : 'Chọn trình độ bạn đang học.'}</span>
           </label>
           <label className="field-label">Số từ mới mỗi ngày (1–20)
             <input type="number" min={1} max={20} className="field-input" value={vocabLimit} onChange={(e) => setVocabLimit(Number(e.target.value))} />
-            <span className="mt-1.5 block text-xs font-normal text-[#87958f]">Giới hạn thẻ từ vựng mới thêm vào mỗi ngày để không quá tải.</span>
+            <span className="mt-1.5 block text-xs font-normal text-[var(--base-muted)]">Giới hạn thẻ từ vựng mới thêm vào mỗi ngày để không quá tải.</span>
           </label>
           <label className="field-label">Mục tiêu học tập<textarea className="field-input min-h-28 resize-y" maxLength={1000} value={goal} onChange={(e) => setGoal(e.target.value)} placeholder="Bạn muốn đạt được điều gì khi học?" /></label>
           <button disabled={busy || !profile} className="primary-button">{busy ? 'Đang lưu…' : 'Lưu thay đổi'}</button>

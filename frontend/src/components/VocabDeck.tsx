@@ -87,7 +87,7 @@ export function VocabDeck() {
         </dl>
       )}
 
-      {notice && <p role="alert" className="text-sm text-[#a14f3d]">{notice}</p>}
+      {notice && <p role="alert" className="text-sm text-[var(--wrong-text)]">{notice}</p>}
 
       {!current ? (
         <div className="brick-card space-y-3 p-6 text-center">
@@ -102,7 +102,7 @@ export function VocabDeck() {
             <span>Thẻ {index + 1}/{cards.length} · Mức {current.level} (xấp xỉ NGSL #{current.ngsl_rank})</span>
           </div>
 
-          <div className="rounded-2xl border border-[#dfe7e0] bg-[#f8fbf8] p-6 text-center">
+          <div className="rounded-2xl border border-[var(--base-border)] bg-[var(--base-page)] p-6 text-center">
             <p className="text-3xl font-bold tracking-tight strong-text">{current.word}</p>
             {current.pos && <p className="mt-1 text-xs uppercase tracking-wide muted-text">{current.pos}</p>}
             <div className="mt-4 flex flex-wrap justify-center gap-3">
@@ -115,12 +115,12 @@ export function VocabDeck() {
             </div>
 
             {flipped && (
-              <div className="mt-5 space-y-3 border-t border-[#dfe7e0] pt-4 text-left text-sm">
+              <div className="mt-5 space-y-3 border-t border-[var(--base-border)] pt-4 text-left text-sm">
                 <p><strong>Nghĩa tiếng Việt:</strong> {current.meaning_vi || 'Chưa có nghĩa tiếng Việt (xem ví dụ bên dưới).'}</p>
-                {current.common_mistake_vi && <p className="text-xs text-[#8a6d2f]"><strong>Lưu ý dễ nhầm:</strong> {current.common_mistake_vi}</p>}
+                {current.common_mistake_vi && <p className="text-xs text-[var(--warning-text)]"><strong>Lưu ý dễ nhầm:</strong> {current.common_mistake_vi}</p>}
                 {current.examples.length > 0 && (
                   <div className="space-y-1.5">
-                    <p className="text-xs font-semibold text-[#28765c]">Ví dụ (nguồn: Tatoeba):</p>
+                    <p className="text-xs font-semibold text-[var(--chat-accent)]">Ví dụ (nguồn: Tatoeba):</p>
                     <ul className="space-y-1 text-xs">
                       {current.examples.map((ex) => (
                         <li key={ex.id} className="rounded-lg bg-[var(--base-surface)] p-2">

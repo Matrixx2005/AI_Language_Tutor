@@ -95,7 +95,7 @@ export function DictationPanel() {
         </button>
       </div>
 
-      <p className="rounded-xl bg-[#f5f8f5] px-4 py-2.5 text-sm text-[#304b42]">
+      <p className="rounded-xl bg-[var(--base-page)] px-4 py-2.5 text-sm text-[var(--base-text)]">
         <strong>Gợi ý nghĩa:</strong> {item.vi_hint}
       </p>
 
@@ -110,9 +110,9 @@ export function DictationPanel() {
       </div>
 
       {noSpeech && (
-        <div role="status" className="rounded-xl border border-[#e7d8b5] bg-[#fffaf0] px-4 py-3 text-xs text-[#6d5420]">
+        <div role="status" className="rounded-xl border border-[var(--warning-border)] bg-[var(--warning-soft)] px-4 py-3 text-xs text-[var(--warning-text)]">
           <p className="font-semibold">Trình duyệt chưa hỗ trợ giọng đọc tiếng Anh — chuyển sang chế độ "đọc rồi gõ lại":</p>
-          <p className="mt-1 font-mono text-sm text-[#19342d]">{item.speak_text}</p>
+          <p className="mt-1 font-mono text-sm text-[var(--base-text)]">{item.speak_text}</p>
         </div>
       )}
 
@@ -140,32 +140,32 @@ export function DictationPanel() {
         </div>
       </form>
 
-      {notice && <p role="status" className="text-xs text-[#28765c]">{notice}</p>}
+      {notice && <p role="status" className="text-xs text-[var(--chat-accent)]">{notice}</p>}
 
       {result && (
-        <div className="space-y-3 rounded-2xl border border-[#dfe7e0] bg-[#f8fbf8] p-4 text-sm" data-testid="dictation-result">
+        <div className="space-y-3 rounded-2xl border border-[var(--base-border)] bg-[var(--base-page)] p-4 text-sm" data-testid="dictation-result">
           <p className="font-semibold strong-text">
             {result.is_correct ? 'Chính xác hoàn toàn! 🎉' : `Độ chính xác: ${Math.round(result.score * 100)}%`}
           </p>
           <div className="flex flex-wrap gap-1.5" aria-label="So sánh từng từ">
             {result.diff.map((tok, i) => {
               if (tok.status === 'ok') {
-                return <span key={i} className="rounded-lg bg-[#e8f5ec] px-2 py-0.5 text-[#1f5e48]">✓ {tok.expected}</span>
+                return <span key={i} className="rounded-lg bg-[var(--chat-soft)] px-2 py-0.5 text-[var(--chat-strong)]">✓ {tok.expected}</span>
               }
               if (tok.status === 'wrong') {
                 return (
-                  <span key={i} className="rounded-lg bg-[#fff0ec] px-2 py-0.5 text-[#a14f3d]">
+                  <span key={i} className="rounded-lg bg-[var(--wrong-soft)] px-2 py-0.5 text-[var(--wrong-text)]">
                     ✗ <span className="line-through">{tok.actual}</span> → <strong className="underline">{tok.expected}</strong>
                   </span>
                 )
               }
               if (tok.status === 'missing') {
-                return <span key={i} className="rounded-lg bg-[#fff6e5] px-2 py-0.5 text-[#8a6d2f]">[thiếu: <strong className="underline">{tok.expected}</strong>]</span>
+                return <span key={i} className="rounded-lg bg-[var(--warning-soft)] px-2 py-0.5 text-[var(--warning-text)]">[thiếu: <strong className="underline">{tok.expected}</strong>]</span>
               }
-              return <span key={i} className="rounded-lg bg-[#f3e8ff] px-2 py-0.5 text-[#6b21a8]">[thừa: <span className="line-through">{tok.actual}</span>]</span>
+              return <span key={i} className="rounded-lg bg-[var(--review-soft)] px-2 py-0.5 text-[var(--review-strong)]">[thừa: <span className="line-through">{tok.actual}</span>]</span>
             })}
           </div>
-          <p className="text-xs text-[#304b42]"><strong>Câu chuẩn:</strong> {result.expected_text}</p>
+          <p className="text-xs text-[var(--base-text)]"><strong>Câu chuẩn:</strong> {result.expected_text}</p>
         </div>
       )}
     </section>

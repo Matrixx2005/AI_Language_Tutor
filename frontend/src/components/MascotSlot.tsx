@@ -10,8 +10,7 @@ import { useBuddy } from '../lib/buddy'
 import type { MascotState } from '../lib/mascot'
 import { readFlag } from '../lib/prefs'
 import type { Feature } from '../styles/tokens'
-import { AnimatedBuddy } from './buddy/AnimatedBuddy'
-import { MascotBoundary } from './mascot/MascotSprite'
+import { AnimatedBuddy, BuddyBoundary } from './buddy/AnimatedBuddy'
 
 export const MASCOT_SLOT_SIZE = 56 // px — giữ nguyên khi thay bằng nhân vật thật
 
@@ -55,9 +54,9 @@ export function MascotSlot({ feature, mood = 'idle', character = false, state, s
   return (
     <div className="flex min-w-0 items-center gap-3">
       <div aria-hidden="true" data-testid="mascot" data-mascot-slot={feature} className="grid shrink-0 place-items-center" style={{ width: MASCOT_SLOT_SIZE, height: MASCOT_SLOT_SIZE }}>
-        <MascotBoundary fallback={<Placeholder feature={feature} mood={mood} />}>
+        <BuddyBoundary fallback={<Placeholder feature={feature} mood={mood} />}>
           <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={MASCOT_SLOT_SIZE} title={buddy.name} />
-        </MascotBoundary>
+        </BuddyBoundary>
       </div>
       {showBubble && state.bubble && (
         <p key={state.bubble} className="speech-bubble text-sm" aria-live="polite">{state.bubble}</p>
