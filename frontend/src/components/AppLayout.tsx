@@ -12,7 +12,7 @@ import { saveStoredBuddy } from '../lib/buddy'
 import { exportFileName } from '../lib/exportData'
 import { NARROW_MAX_PX, RIGHT_RAIL_MIN_PX } from '../lib/nav'
 import { readFlag, writeFlag } from '../lib/prefs'
-import { DemoBanner, RightRail, TopBar } from './nav/Bars'
+import { RightRail, TopBar } from './nav/Bars'
 import { BottomTabs, SideNav } from './nav/Navigation'
 
 /** Xóa mọi trạng thái phía trình duyệt của phiên đăng nhập (token + bộ nhớ tạm). Tùy chọn giao diện được giữ. */
@@ -79,7 +79,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     return (
       <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Chuyển tới nội dung chính</a>
-        <DemoBanner />
         <div id="main">{children}</div>
       </div>
     )
@@ -88,7 +87,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Bỏ qua điều hướng</a>
-      <DemoBanner />
       <div className={`app-shell ${narrow ? 'is-narrow' : ''}`}>
         {!narrow && <SideNav dueToday={status.dueToday} collapsed={collapsed} learnerName={learnerName} onToggle={toggleCollapsed} onAction={onAction} />}
         <div className="app-main">

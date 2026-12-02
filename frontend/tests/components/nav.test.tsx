@@ -105,13 +105,13 @@ describe('SideNav (màn rộng)', () => {
     expect(mockApi.nextExercise).not.toHaveBeenCalled() // không gọi /next khi không cần
   })
 
-  it('thanh trên: chuỗi ngày, mục tiêu n/mục tiêu, chọn ngôn ngữ; banner demo', async () => {
+  it('thanh trên: chuỗi ngày, mục tiêu n/mục tiêu, chọn ngôn ngữ; không còn banner demo trên cùng', async () => {
     screenWidth(1280)
     renderAt('/learn')
     expect(await screen.findByText('4 ngày', { exact: false })).toBeTruthy()
     expect(document.querySelector('.top-bar')!.textContent).toContain('2/4 bài')
     expect(screen.getByLabelText('Ngôn ngữ giao diện')).toBeTruthy()
-    expect(screen.getByRole('note').textContent).toMatch(/Bản demo [–—] đừng nhập thông tin cá nhân/)
+    expect(document.querySelector('.demo-banner')).toBeNull()
   })
 })
 

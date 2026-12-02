@@ -152,5 +152,11 @@ export function ProfilePage() {
         </form>
       </section>
     </div>
+    <p className="mt-8 text-center text-sm text-[var(--base-muted)]">
+      Bản demo học tập — vui lòng không nhập thông tin cá nhân thật.{' '}
+      <Link to="/privacy" className="font-bold text-[var(--review-accent)] underline underline-offset-2">
+        Chính sách riêng tư
+      </Link>
+    </p>
   </div>
 }

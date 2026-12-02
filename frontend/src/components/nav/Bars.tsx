@@ -1,23 +1,11 @@
-/** Thanh trên tối giản, cột phải (≥ 1100 px) và banner demo (Tuần 8 UI). Không mạng xã hội, không quảng cáo. */
+/** Thanh trên tối giản và cột phải (≥ 1100 px). Không mạng xã hội, không quảng cáo, không banner cảnh báo trên cùng. */
 import { Link } from 'react-router-dom'
-import { CalendarCheck, Flame, Lightbulb, ShieldAlert, Target } from 'lucide-react'
+import { CalendarCheck, Flame, Lightbulb, Target } from 'lucide-react'
 import type { LearnerStatus } from '../../hooks/useLearnerStatus'
 import { reasonText, TYPE_LABELS } from '../../lib/exercises'
 import { readPref, writePref } from '../../lib/prefs'
 import { ProgressBar } from '../ui'
 import { MoreMenu } from './Navigation'
-
-export function DemoBanner() {
-  return (
-    <p role="note" className="demo-banner">
-      <ShieldAlert size={16} aria-hidden="true" className="shrink-0" />
-      <span>
-        Bản demo – đừng nhập thông tin cá nhân; gói miễn phí của Gemini có thể dùng dữ liệu.{' '}
-        <Link to="/privacy" className="underline font-bold">Chính sách riêng tư</Link>
-      </span>
-    </p>
-  )
-}
 
 export function TopBar({ status, narrow, onAction }: { status: LearnerStatus; narrow: boolean; onAction: (id: 'export' | 'logout') => void }) {
   return (

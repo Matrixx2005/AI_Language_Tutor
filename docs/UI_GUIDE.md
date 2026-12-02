@@ -28,7 +28,7 @@ Tài liệu mô tả hệ thống design tokens, thư viện thành phần dùng
 | `BrickBadge` | Nhãn bo tròn viền `2px` theo 6 biến thể màu |
 | `ProgressBar` | Thanh tiến độ vàng trong rãnh kem, đủ `role="progressbar"` và `aria-value*` |
 | `SpeechBubble` | Bong bóng lời thoại cho bạn đồng hành, tùy chọn `live` (`aria-live="polite"`) |
-| `DemoNotice` | Hộp vàng cảnh báo bản demo (`role="note"`) |
+| `DemoNotice` | Hộp vàng cảnh báo bản demo (`role="note"`), chỉ đặt ở trang Đăng nhập/Đăng ký (không dùng banner dính phía trên khung ứng dụng; trang Hồ sơ có dòng ghi chú + liên kết Chính sách riêng tư) |
 
 ## 3. Cách thêm nhân vật hoặc màu mới cho Bạn đồng hành
 

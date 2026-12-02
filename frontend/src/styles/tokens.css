@@ -226,13 +226,7 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
 }
 
 /* ---------- Khung ứng dụng Tuần 11: sidebar 232px / tab đáy <900px ---------- */
-.demo-banner {
-  display: flex; align-items: center; gap: .5rem; margin: 0; padding: .55rem 1rem;
-  font-size: .92rem; font-weight: 700;
-  background: var(--brick-demo-bg); color: var(--base-text);
-  border-bottom: 3px solid var(--brick-demo-border);
-}
-.app-shell { display: flex; min-height: calc(100vh - 2.6rem); background: var(--base-page); }
+.app-shell { display: flex; min-height: 100vh; background: var(--base-page); }
 .app-main { display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .app-content { display: flex; flex: 1; gap: 1.25rem; }
 .app-shell.is-narrow .app-content { padding-bottom: 6rem; }
@@ -311,7 +305,7 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
 /* ---------- Trang đăng nhập / đăng ký Khối xếp (Tuần 11) ---------- */
 .auth-sky {
   position: relative;
-  min-height: calc(100vh - 2.6rem);
+  min-height: 100vh;
   background: linear-gradient(180deg, var(--brick-sky) 0%, #ddf0ff 68%, var(--brick-cream) 100%);
   overflow-x: hidden;
 }
