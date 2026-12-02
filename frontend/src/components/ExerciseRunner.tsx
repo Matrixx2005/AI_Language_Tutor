@@ -1,13 +1,14 @@
 /**
- * Trình chạy bài tập cho cả 5 dạng (Tuần 7A). Chỉ nhận ĐỀ (không có đáp án); gửi câu trả lời dạng chuỗi lên trang cha.
- * Mọi nội dung đề hiển thị dưới dạng chữ (React tự escape) — không dùng HTML.
- * Phím tắt: 1–9 chọn phương án trắc nghiệm; Enter nộp bài (trong ô nhập dùng Enter của form).
+ * Trình chạy bài tập cho cả 5 dạng cổ điển + 5 dạng trẻ em mới (Tuần 7A & Tuần 12B).
+ * Chỉ nhận ĐỀ (không có đáp án). Mọi nội dung hiển thị dạng chữ (React tự escape).
+ * Hỗ trợ luồng thử lại 2 lần (`retryHint`), phím tắt 1–9, Enter gửi, focus về ô nhập khi thử lại.
  */
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { RotateCcw, Send, Undo2 } from 'lucide-react'
+import { RotateCcw, Send, Undo2, Volume2 } from 'lucide-react'
 import { COPY } from '../copy/vi'
 import type { RetryHintState } from '../hooks/useAttemptFlow'
 import { answerText, isTypingTarget, optionIndexForKey, remainingTokens, TYPE_HINTS, TYPE_LABELS } from '../lib/exercises'
+import { isTopicIconName, TopicBlockSvg } from './buddy/TopicBlockSvg'
 import { BrickBadge } from './ui'
 import type { Exercise } from '../types'
 
@@ -20,6 +21,25 @@ interface Props {
   onRetryClick?: () => void
   onSubmit: (answer: string) => void
   onSubmitPayload?: (payload: Record<string, unknown>, label: string) => void
+}
+
+function speakEnglish(text: string): boolean {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false
+  try {
+    const synth = window.speechSynthesis
+    const voices = typeof synth.getVoices === 'function' ? synth.getVoices() : []
+    const enVoice = voices.find((v) => v.lang?.toLowerCase().startsWith('en') && v.localService)
+      ?? voices.find((v) => v.lang?.toLowerCase().startsWith('en'))
+    if (voices.length > 0 && !enVoice) return false
+    const utter = new SpeechSynthesisUtterance(text)
+    utter.lang = 'en-US'
+    if (enVoice) utter.voice = enVoice
+    synth.cancel()
+    synth.speak(utter)
+    return true
+  } catch {
+    return false
+  }
 }
 
 export function ExerciseRunner({
@@ -36,48 +56,128 @@ export function ExerciseRunner({
   const [text, setText] = useState('')
   const [choice, setChoice] = useState<string | null>(null)
   const [picked, setPicked] = useState<number[]>([])
+  // match_pairs state
+  const [activeLeft, setActiveLeft] = useState<string | null>(null)
+  const [pairs, setPairs] = useState<Record<string, string>>({})
+  // fix_the_sentence state
+  const [selectedWordIdx, setSelectedWordIdx] = useState<number | null>(null)
+  const [replacement, setReplacement] = useState('')
+  // listen_choose TTS fallback state
+  const [noVoiceFallback, setNoVoiceFallback] = useState(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return true
+    const voices = typeof window.speechSynthesis.getVoices === 'function' ? window.speechSynthesis.getVoices() : []
+    return voices.length > 0 && !voices.some((v) => v.lang?.toLowerCase().startsWith('en'))
+  })
+
   const formRef = useRef<HTMLFormElement | null>(null)
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null)
-  const options = prompt.options ?? []
-  const tokens = prompt.tokens ?? []
-  const answer = answerText(type, { text, choice, order: picked.map((i) => tokens[i]) })
-  const ready = answer.length > 0 && (type !== 'reorder' || picked.length === tokens.length)
+
+  const options = (Array.isArray(prompt.options) ? prompt.options : []) as string[]
+  const tokens = (Array.isArray(prompt.tokens) ? prompt.tokens : []) as string[]
+  const leftItems = (Array.isArray(prompt.left) ? prompt.left : []) as string[]
+  const rightItems = (Array.isArray(prompt.right) ? prompt.right : []) as string[]
+  const iconsMap = (prompt.icons && typeof prompt.icons === 'object' ? prompt.icons : {}) as Record<string, string>
+  const fixChoices = (Array.isArray(prompt.choices) ? prompt.choices : []) as string[]
+
+  const isOrderType = type === 'reorder' || type === 'word_order_kids'
+  const isChoiceType = type === 'mcq' || type === 'listen_choose'
+
+  let ready = false
+  let payload: Record<string, unknown> = {}
+  let label = ''
+
+  if (type === 'true_false') {
+    ready = choice === 'true' || choice === 'false'
+    payload = { text: choice ?? '' }
+    label = choice === 'true' ? 'Đúng' : choice === 'false' ? 'Sai' : ''
+  } else if (type === 'match_pairs') {
+    ready = leftItems.length > 0 && leftItems.every((w) => Boolean(pairs[w]))
+    payload = { pairs }
+    label = Object.entries(pairs).map(([k, v]) => `${k} → ${v}`).join(', ')
+  } else if (type === 'fix_the_sentence') {
+    const cleanRep = replacement.trim()
+    ready = selectedWordIdx !== null && cleanRep.length > 0
+    payload = { selected_index: selectedWordIdx, replacement: cleanRep }
+    label = selectedWordIdx !== null ? `${tokens[selectedWordIdx] ?? ''} → ${cleanRep}` : cleanRep
+  } else if (isOrderType) {
+    const joined = answerText('reorder', { order: picked.map((i) => tokens[i]) })
+    ready = joined.length > 0 && picked.length === tokens.length
+    payload = { text: joined }
+    label = joined
+  } else if (isChoiceType) {
+    const val = (choice ?? '').trim()
+    ready = val.length > 0
+    payload = { text: val }
+    label = val
+  } else {
+    const val = answerText(type, { text, choice, order: picked.map((i) => tokens[i]) })
+    ready = val.length > 0
+    payload = { text: val }
+    label = val
+  }
+
   const inputId = `answer-${exercise.exercise_id}`
 
-  // Khi người học bấm "Thử lại", đưa focus về ô nhập / nút chọn đầu tiên
   useEffect(() => {
     if (!focusSignal) return
     if (inputRef.current) {
       inputRef.current.focus()
     } else {
-      const firstControl = formRef.current?.querySelector<HTMLElement>('button[role="radio"], button.token-button, input, textarea')
+      const firstControl = formRef.current?.querySelector<HTMLElement>(
+        'button[role="radio"], button.token-button, button[data-pair-left], button[data-fix-word], input, textarea',
+      )
       firstControl?.focus()
     }
   }, [focusSignal])
 
   useEffect(() => {
-    if (type !== 'mcq' || disabled) return
+    if (disabled) return
+    if (!isChoiceType && type !== 'true_false') return
+    const keyOpts = type === 'true_false' ? ['true', 'false'] : options
     function onKey(event: KeyboardEvent) {
       if (event.altKey || event.ctrlKey || event.metaKey || isTypingTarget(event.target)) return
-      const index = optionIndexForKey(event.key, options.length)
+      const index = optionIndexForKey(event.key, keyOpts.length)
       if (index !== null) {
         event.preventDefault()
-        setChoice(options[index])
+        setChoice(keyOpts[index])
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [type, options, disabled])
+  }, [type, isChoiceType, options, disabled])
 
   function submit(event: FormEvent) {
     event.preventDefault()
     if (!ready || disabled || submitting) return
     if (onSubmitPayload) {
-      onSubmitPayload({ text: answer }, answer)
+      onSubmitPayload(payload, label)
     } else {
-      onSubmit(answer)
+      onSubmit(label)
     }
   }
+
+  function handleListen() {
+    const speakText = typeof prompt.speak_text === 'string' ? prompt.speak_text : ''
+    if (!speakText) return
+    const ok = speakEnglish(speakText)
+    if (!ok) setNoVoiceFallback(true)
+  }
+
+  function pairWithRight(rightVal: string) {
+    if (!activeLeft) return
+    setPairs((prev) => {
+      const next = { ...prev }
+      // bỏ ghép cũ nếu nghĩa này đã nối với từ khác
+      for (const [k, v] of Object.entries(next)) {
+        if (v === rightVal) delete next[k]
+      }
+      next[activeLeft] = rightVal
+      return next
+    })
+    setActiveLeft(null)
+  }
+
+  const usedRights = new Set(Object.values(pairs))
 
   return (
     <form ref={formRef} onSubmit={submit} className="space-y-5" aria-describedby={`hint-${exercise.exercise_id}`}>
@@ -112,11 +212,13 @@ export function ExerciseRunner({
           )}
         </div>
       )}
+
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide accent-text">{TYPE_LABELS[type] ?? type}</p>
         <p id={`hint-${exercise.exercise_id}`} className="mt-1 text-sm muted-text">{TYPE_HINTS[type]}</p>
       </div>
 
+      {/* 1. MCQ */}
       {type === 'mcq' && (
         <fieldset disabled={disabled} className="space-y-3">
           <legend className="mb-3 text-lg font-semibold leading-relaxed">{prompt.question}</legend>
@@ -131,6 +233,186 @@ export function ExerciseRunner({
         </fieldset>
       )}
 
+      {/* 2. True / False */}
+      {type === 'true_false' && (
+        <fieldset disabled={disabled} className="space-y-3">
+          <legend className="mb-3 text-lg font-semibold leading-relaxed">
+            {typeof prompt.statement === 'string' ? prompt.statement : prompt.sentence}
+          </legend>
+          <div role="radiogroup" aria-label="Chọn Đúng hoặc Sai" className="grid gap-3 sm:grid-cols-2">
+            {[
+              { value: 'true', text: 'Đúng' },
+              { value: 'false', text: 'Sai' },
+            ].map((item, idx) => (
+              <button
+                key={item.value}
+                type="button"
+                role="radio"
+                aria-checked={choice === item.value}
+                className="option-button font-display text-base font-extrabold"
+                onClick={() => setChoice(item.value)}
+              >
+                <kbd aria-hidden="true">{idx + 1}</kbd>
+                <span>{item.text}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      {/* 3. Listen & Choose */}
+      {type === 'listen_choose' && (
+        <fieldset disabled={disabled} className="space-y-4">
+          <legend className="mb-2 text-lg font-semibold leading-relaxed">
+            {prompt.question || 'Nghe và chọn đáp án đúng'}
+          </legend>
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-[var(--chat-soft)] p-4">
+            {isTopicIconName(prompt.svg_icon) && (
+              <TopicBlockSvg name={prompt.svg_icon} size={52} label={String(prompt.speak_text ?? prompt.svg_icon)} />
+            )}
+            <button
+              type="button"
+              onClick={handleListen}
+              className="brick-btn brick-btn--blue inline-flex items-center gap-2 text-sm"
+            >
+              <Volume2 size={18} aria-hidden="true" />
+              {COPY.LISTEN_PLAY}
+            </button>
+            {noVoiceFallback && typeof prompt.speak_text === 'string' && (
+              <p className="text-sm text-[var(--base-text)]" role="note">
+                <span className="muted-text">{COPY.LISTEN_NO_VOICE} </span>
+                <strong className="font-bold">{prompt.speak_text}</strong>
+              </p>
+            )}
+          </div>
+          <div role="radiogroup" aria-label="Các phương án nghe" className="grid gap-2 sm:grid-cols-2">
+            {options.map((option, index) => (
+              <button key={`${index}-${option}`} type="button" role="radio" aria-checked={choice === option}
+                className="option-button" onClick={() => setChoice(option)}>
+                <kbd aria-hidden="true">{index + 1}</kbd><span>{option}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      {/* 4. Match Pairs */}
+      {type === 'match_pairs' && (
+        <div className="space-y-4" role="group" aria-label="Nối cặp từ và nghĩa">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-2">
+              <p className="field-label">Từ tiếng Anh</p>
+              {leftItems.map((word) => {
+                const iconKey = iconsMap[word]
+                const paired = pairs[word]
+                const isActive = activeLeft === word
+                return (
+                  <button
+                    key={word}
+                    type="button"
+                    data-pair-left={word}
+                    disabled={disabled}
+                    aria-pressed={isActive}
+                    onClick={() => setActiveLeft(isActive ? null : word)}
+                    className={`option-button flex w-full items-center justify-between gap-2 ${
+                      isActive ? 'ring-2 ring-[var(--brick-blue)]' : ''
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      {isTopicIconName(iconKey) && <TopicBlockSvg name={iconKey} size={32} label={word} />}
+                      <span className="font-bold">{word}</span>
+                    </span>
+                    {paired && <BrickBadge variant="green">{paired}</BrickBadge>}
+                  </button>
+                )
+              })}
+            </div>
+            <div className="space-y-2">
+              <p className="field-label">Nghĩa tiếng Việt</p>
+              {rightItems.map((meaning) => {
+                const isUsed = usedRights.has(meaning)
+                return (
+                  <button
+                    key={meaning}
+                    type="button"
+                    data-pair-right={meaning}
+                    disabled={disabled || !activeLeft}
+                    onClick={() => pairWithRight(meaning)}
+                    className={`option-button w-full text-left ${isUsed ? 'opacity-70' : ''}`}
+                  >
+                    {meaning}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+          {Object.keys(pairs).length > 0 && (
+            <button type="button" className="ghost-button" disabled={disabled} onClick={() => { setPairs({}); setActiveLeft(null) }}>
+              <Undo2 size={15} aria-hidden="true" />Nối lại từ đầu
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* 5. Fix the sentence */}
+      {type === 'fix_the_sentence' && (
+        <div className="space-y-4" role="group" aria-label="Bấm vào từ chưa đúng để sửa">
+          <div className="flex flex-wrap gap-2 rounded-2xl border-2 border-[var(--fborder)] p-3">
+            {tokens.map((tok, idx) => (
+              <button
+                key={`${idx}-${tok}`}
+                type="button"
+                data-fix-word={idx}
+                disabled={disabled}
+                aria-pressed={selectedWordIdx === idx}
+                onClick={() => setSelectedWordIdx(idx)}
+                className={`token-button ${selectedWordIdx === idx ? 'ring-2 ring-[var(--brick-orange)] font-extrabold' : ''}`}
+              >
+                {tok}
+              </button>
+            ))}
+          </div>
+          {selectedWordIdx !== null && (
+            <div className="space-y-2">
+              <p className="text-sm font-semibold">
+                Đang sửa từ: <strong className="accent-text">{tokens[selectedWordIdx]}</strong>
+              </p>
+              {fixChoices.length > 0 && (
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Gợi ý từ thay thế">
+                  {fixChoices.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      disabled={disabled}
+                      aria-pressed={replacement === c}
+                      onClick={() => setReplacement(c)}
+                      className="token-button"
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <label htmlFor={inputId} className="field-label">
+                Từ thay thế đúng
+                <input
+                  ref={(el) => { inputRef.current = el }}
+                  id={inputId}
+                  className="field-input mt-1"
+                  value={replacement}
+                  disabled={disabled}
+                  maxLength={100}
+                  autoComplete="off"
+                  spellCheck={false}
+                  onChange={(e) => setReplacement(e.target.value)}
+                />
+              </label>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 6. Cloze / Error correction / Translate */}
       {(type === 'cloze' || type === 'error_correction' || type === 'translate_vi_en') && (
         <div>
           <p className="text-lg font-semibold leading-relaxed">{type === 'translate_vi_en' ? prompt.source_vi : prompt.sentence}</p>
@@ -148,8 +430,12 @@ export function ExerciseRunner({
         </div>
       )}
 
-      {type === 'reorder' && (
+      {/* 7. Reorder & Word Order Kids */}
+      {isOrderType && (
         <div className="space-y-4">
+          {typeof prompt.hint_vi === 'string' && prompt.hint_vi && (
+            <p className="text-sm font-medium text-[var(--base-text)]">{prompt.hint_vi}</p>
+          )}
           <div>
             <p className="field-label">Câu của bạn</p>
             <div aria-live="polite" className="mt-2 flex min-h-14 flex-wrap gap-2 rounded-2xl border-2 border-dashed border-[var(--fborder)] p-2">

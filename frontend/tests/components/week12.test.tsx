@@ -37,9 +37,9 @@ describe('Tuần 12 — Giao diện Brick* & copy/vi.ts', () => {
   })
 
   it('TopicBlockSvg vẽ khối đồ chơi SVG với aria-label chuẩn', () => {
-    const { container } = render(<TopicBlockSvg topic="animals" label="Động vật" />)
+    const { container } = render(<TopicBlockSvg name="cat" label="Con mèo" />)
     const svg = container.querySelector('svg')
     expect(svg).not.toBeNull()
-    expect(svg?.getAttribute('aria-label')).toBe('Động vật')
+    expect(svg?.getAttribute('aria-label')).toBe('Con mèo')
   })
 })

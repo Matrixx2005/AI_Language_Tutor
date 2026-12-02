@@ -8,6 +8,15 @@ export type TopicIconName =
   | 'cat' | 'dog' | 'bird' | 'fish' | 'apple' | 'sun'
   | 'book' | 'ball' | 'car' | 'house' | 'tree' | 'star'
 
+export const TOPIC_ICON_NAMES: ReadonlySet<string> = new Set<TopicIconName>([
+  'cat', 'dog', 'bird', 'fish', 'apple', 'sun',
+  'book', 'ball', 'car', 'house', 'tree', 'star',
+])
+
+export function isTopicIconName(value: unknown): value is TopicIconName {
+  return typeof value === 'string' && TOPIC_ICON_NAMES.has(value)
+}
+
 export function TopicBlockSvg({ name, size = 56, label }: { name: TopicIconName; size?: number; label?: string }): ReactElement {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label={label ?? name}>
