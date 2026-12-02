@@ -1,0 +1,43 @@
+{
+  "version": "v1",
+  "language_code": "en",
+  "status_note": "thứ tự do leader đề xuất, CHƯA DUYỆT bởi giáo viên",
+  "review_status": "unreviewed",
+  "nodes": [
+    {"lesson_id": "gram-en-a1-be-001", "level": "A1", "order": 1, "estimated_minutes": 5, "prerequisites": []},
+    {"lesson_id": "gram-en-a1-articles-003", "level": "A1", "order": 2, "estimated_minutes": 5, "prerequisites": ["gram-en-a1-be-001"]},
+    {"lesson_id": "gram-en-a1-plurals-004", "level": "A1", "order": 3, "estimated_minutes": 5, "prerequisites": ["gram-en-a1-articles-003"]},
+    {"lesson_id": "gram-en-a1-there-be-005", "level": "A1", "order": 4, "estimated_minutes": 5, "prerequisites": ["gram-en-a1-be-001", "gram-en-a1-plurals-004"]},
+    {"lesson_id": "gram-en-a1-demonstratives-020", "level": "A1", "order": 5, "estimated_minutes": 5, "prerequisites": ["gram-en-a1-plurals-004"]},
+    {"lesson_id": "gram-en-a1-possessives-018", "level": "A1", "order": 6, "estimated_minutes": 5, "prerequisites": ["gram-en-a1-be-001"]},
+    {"lesson_id": "gram-en-a1-present-simple-002", "level": "A1", "order": 7, "estimated_minutes": 6, "prerequisites": ["gram-en-a1-be-001"]},
+    {"lesson_id": "gram-en-a1-frequency-adverbs-021", "level": "A1", "order": 8, "estimated_minutes": 5, "prerequisites": ["gram-en-a1-present-simple-002"]},
+    {"lesson_id": "gram-en-a1-prepositions-time-016", "level": "A1", "order": 9, "estimated_minutes": 5, "prerequisites": ["gram-en-a1-present-simple-002"]},
+    {"lesson_id": "gram-en-a1-prepositions-place-017", "level": "A1", "order": 10, "estimated_minutes": 5, "prerequisites": ["gram-en-a1-there-be-005"]},
+    {"lesson_id": "gram-en-a1-can-ability-019", "level": "A1", "order": 11, "estimated_minutes": 5, "prerequisites": ["gram-en-a1-present-simple-002"]},
+
+    {"lesson_id": "gram-en-a2-present-continuous-007", "level": "A2", "order": 12, "estimated_minutes": 6, "prerequisites": ["gram-en-a1-be-001", "gram-en-a1-present-simple-002"]},
+    {"lesson_id": "gram-en-a2-past-simple-006", "level": "A2", "order": 13, "estimated_minutes": 7, "prerequisites": ["gram-en-a1-present-simple-002"]},
+    {"lesson_id": "gram-en-a2-past-continuous-023", "level": "A2", "order": 14, "estimated_minutes": 6, "prerequisites": ["gram-en-a2-past-simple-006", "gram-en-a2-present-continuous-007"]},
+    {"lesson_id": "gram-en-a2-count-noncount-008", "level": "A2", "order": 15, "estimated_minutes": 6, "prerequisites": ["gram-en-a1-articles-003", "gram-en-a1-plurals-004"]},
+    {"lesson_id": "gram-en-a2-comparatives-009", "level": "A2", "order": 16, "estimated_minutes": 6, "prerequisites": ["gram-en-a1-be-001"]},
+    {"lesson_id": "gram-en-a2-superlatives-022", "level": "A2", "order": 17, "estimated_minutes": 6, "prerequisites": ["gram-en-a2-comparatives-009"]},
+    {"lesson_id": "gram-en-a2-going-to-010", "level": "A2", "order": 18, "estimated_minutes": 6, "prerequisites": ["gram-en-a2-present-continuous-007"]},
+    {"lesson_id": "gram-en-a2-will-future-024", "level": "A2", "order": 19, "estimated_minutes": 6, "prerequisites": ["gram-en-a2-going-to-010"]},
+    {"lesson_id": "gram-en-a2-verb-patterns-025", "level": "A2", "order": 20, "estimated_minutes": 6, "prerequisites": ["gram-en-a1-present-simple-002"]},
+    {"lesson_id": "gram-en-a2-adverbs-manner-026", "level": "A2", "order": 21, "estimated_minutes": 5, "prerequisites": ["gram-en-a1-frequency-adverbs-021"]},
+    {"lesson_id": "gram-en-a2-present-perfect-011", "level": "A2", "order": 22, "estimated_minutes": 7, "prerequisites": ["gram-en-a2-past-simple-006"]},
+
+    {"lesson_id": "gram-en-b1-present-perfect-past-012", "level": "B1", "order": 23, "estimated_minutes": 7, "prerequisites": ["gram-en-a2-present-perfect-011", "gram-en-a2-past-simple-006"]},
+    {"lesson_id": "gram-en-b1-past-perfect-031", "level": "B1", "order": 24, "estimated_minutes": 7, "prerequisites": ["gram-en-a2-past-simple-006", "gram-en-a2-present-perfect-011"]},
+    {"lesson_id": "gram-en-b1-used-to-030", "level": "B1", "order": 25, "estimated_minutes": 6, "prerequisites": ["gram-en-a2-past-simple-006"]},
+    {"lesson_id": "gram-en-b1-modals-013", "level": "B1", "order": 26, "estimated_minutes": 6, "prerequisites": ["gram-en-a1-can-ability-019"]},
+    {"lesson_id": "gram-en-b1-zero-conditional-033", "level": "B1", "order": 27, "estimated_minutes": 6, "prerequisites": ["gram-en-a1-present-simple-002"]},
+    {"lesson_id": "gram-en-b1-first-conditional-014", "level": "B1", "order": 28, "estimated_minutes": 7, "prerequisites": ["gram-en-b1-zero-conditional-033", "gram-en-a2-will-future-024"]},
+    {"lesson_id": "gram-en-b1-second-conditional-027", "level": "B1", "order": 29, "estimated_minutes": 7, "prerequisites": ["gram-en-b1-first-conditional-014", "gram-en-a2-past-simple-006"]},
+    {"lesson_id": "gram-en-b1-relative-clauses-015", "level": "B1", "order": 30, "estimated_minutes": 7, "prerequisites": ["gram-en-a1-present-simple-002"]},
+    {"lesson_id": "gram-en-b1-passive-voice-028", "level": "B1", "order": 31, "estimated_minutes": 7, "prerequisites": ["gram-en-a2-past-simple-006", "gram-en-a1-be-001"]},
+    {"lesson_id": "gram-en-b1-reported-speech-029", "level": "B1", "order": 32, "estimated_minutes": 7, "prerequisites": ["gram-en-a2-past-simple-006"]},
+    {"lesson_id": "gram-en-b1-too-enough-032", "level": "B1", "order": 33, "estimated_minutes": 6, "prerequisites": ["gram-en-a2-comparatives-009"]}
+  ]
+}

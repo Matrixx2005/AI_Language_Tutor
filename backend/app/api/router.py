@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.routes import account, auth, chat, exercises, feedback, languages, placement, profile, system, week10
+from app.api.routes import account, auth, chat, exercises, feedback, languages, placement, profile, system, week10, week12
 
 # API nghiệp vụ có phiên bản.
 api_router = APIRouter(prefix="/api/v1")
@@ -15,3 +15,4 @@ api_router.include_router(system.router)
 api_router.include_router(exercises.router)
 api_router.include_router(feedback.router)
 api_router.include_router(week10.router)
+api_router.include_router(week12.router)
