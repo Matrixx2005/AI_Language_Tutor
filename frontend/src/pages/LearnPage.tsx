@@ -1,7 +1,7 @@
 /** "Học hôm nay" (Tuần 7A): bài tiếp theo + lý do đề xuất, làm bài 5 dạng, kết quả sau khi chấm, hỏi gia sư về bài này. */
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Lightbulb, X } from 'lucide-react'
+import { Check, Lightbulb, Lock, Sparkles, X } from 'lucide-react'
 import { api } from '../api/client'
 import { DictationPanel } from '../components/DictationPanel'
 import { ExerciseRunner } from '../components/ExerciseRunner'
@@ -9,13 +9,15 @@ import { MascotSlot } from '../components/MascotSlot'
 import { ResultPanel } from '../components/ResultPanel'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { TodayCard } from '../components/TodayCard'
+import { BrickCard } from '../components/ui'
 import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
+import { useBuddy } from '../lib/buddy'
 import { isTypingTarget, reasonText } from '../lib/exercises'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { useIdle } from '../hooks/useIdle'
 import { lessonTitle } from '../lib/progress'
-import type { Exercise } from '../types'
+import type { Dashboard, Exercise } from '../types'
 
 export function LearnPage() {
   const [params, setParams] = useSearchParams()
@@ -24,10 +26,20 @@ export function LearnPage() {
   const navigate = useNavigate()
   const { errorNames, lessons } = useLanguageInfo()
   const [exercise, setExercise] = useState<Exercise | null>(null)
+  const [masteryList, setMasteryList] = useState<Dashboard['mastery']>([])
   const [state, setState] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading')
   const [loadError, setLoadError] = useState<UiError | null>(null)
+  const buddy = useBuddy()
   const flow = useAttemptFlow()
   const { reset } = flow
+
+  useEffect(() => {
+    let active = true
+    Promise.resolve(api.dashboard?.()).then((d) => {
+      if (active && Array.isArray(d?.mastery)) setMasteryList(d.mastery)
+    }).catch(() => { /* bỏ qua nếu chưa tải được đường xếp khối */ })
+    return () => { active = false }
+  }, [])
 
   const load = useCallback(async () => {
     reset()
@@ -60,7 +72,10 @@ export function LearnPage() {
   const reason = reasonText(exercise?.reason)
   const idle = useIdle(IDLE_LONG_MS)
   const headerMascot = flow.submitting ? directMascot('thinking') : idle ? directMascot('idle_long')
-    : { expression: 'idle' as const, reaction: null, bubble: exercise ? reason.title + '! Mình cùng làm nhé.' : 'Chào bạn! Mình là Rùa Bảo.' }
+    : { expression: 'idle' as const, reaction: null, bubble: exercise ? reason.title + '! Mình cùng làm nhé.' : `Chào bạn! Mình là ${buddy.name}.` }
+
+  // Tìm chủ điểm đang học (chủ điểm đầu tiên chưa đạt >= 0.75) cho Đường xếp khối
+  const activeStepIdx = masteryList.findIndex((m) => m.mastery < 0.75)
 
   return (
     <div data-feature="learn" className="mx-auto max-w-3xl space-y-6">
@@ -72,7 +87,64 @@ export function LearnPage() {
         </div>
       </header>
 
-      <TodayCard />
+      <TodayCard
+        onSelectTab={(tab) => {
+          const next = new URLSearchParams(params)
+          if (tab === 'dictation') next.set('tab', 'dictation')
+          else next.delete('tab')
+          setParams(next)
+        }}
+      />
+
+      {masteryList.length > 0 && (
+        <BrickCard studs as="section" aria-label="Đường xếp khối của mình" className="p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 className="text-xl font-extrabold text-[var(--base-text)]">Đường xếp khối của mình</h2>
+            <span className="text-sm font-bold text-[var(--base-muted)]">
+              Đã xong {masteryList.filter((m) => m.mastery >= 0.75).length}/{masteryList.length} chủ điểm
+            </span>
+          </div>
+          <ol className="grid gap-3 sm:grid-cols-2">
+            {masteryList.slice(0, 8).map((item, idx) => {
+              const done = item.mastery >= 0.75
+              const isCurrent = !done && idx === (activeStepIdx === -1 ? 0 : activeStepIdx)
+              const locked = !done && !isCurrent && item.mastery === 0
+              return (
+                <li key={item.document_id}>
+                  <button
+                    type="button"
+                    disabled={locked}
+                    onClick={() => setParams({ topic: item.document_id })}
+                    className={`flex w-full min-h-16 items-center justify-between gap-3 rounded-2xl border-2 px-4 py-3 text-left font-display font-extrabold ${
+                      done
+                        ? 'border-[#0E5A28] bg-[#17803A] text-white shadow-[0_5px_0_#0E5A28]'
+                        : isCurrent
+                          ? 'border-[#C47410] bg-[#FFA024] text-[#2B2A33] shadow-[0_5px_0_#C47410]'
+                          : 'border-[#A8A398] bg-[#D9D5CB] text-[#5B5866] shadow-[0_4px_0_#A8A398]'
+                    }`}
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate text-base">{item.title}</span>
+                      <span className={`block text-xs font-bold ${done ? 'text-white/90' : 'text-current opacity-85'}`}>
+                        Trình độ {item.level} · {Math.round(item.mastery * 100)}%
+                      </span>
+                    </span>
+                    <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-extrabold text-[#2B2A33]">
+                      {done ? (
+                        <><Check size={14} aria-hidden="true" className="text-[#17803A]" /> Đã xong</>
+                      ) : isCurrent ? (
+                        <><Sparkles size={14} aria-hidden="true" className="text-[#C47410]" /> Bắt đầu!</>
+                      ) : (
+                        <><Lock size={14} aria-hidden="true" /> Chưa mở</>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+        </BrickCard>
+      )}
 
       <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-2" role="tablist" aria-label="Chế độ học">
         <button

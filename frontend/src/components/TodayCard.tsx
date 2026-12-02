@@ -1,14 +1,21 @@
-/** Tuần 10 (C1): Thẻ "Bài hôm nay" (5–10 phút) — thanh tiến độ, thời gian ước tính, bước xen kẽ, huy hiệu nhẹ. */
+/**
+ * Thẻ "Bài hôm nay" phong cách Khối xếp đồ chơi (Tuần 11 Mục 5.3 — dùng DailyPlan Tuần 10).
+ * Khối xanh dương có núm, 4 ô tiến độ, nhân vật nhỏ, nút "Học tiếp". Dữ liệu thật từ /today.
+ */
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Award, CheckCircle2, Clock, Sparkles } from 'lucide-react'
 import { api } from '../api/client'
+import { useBuddy } from '../lib/buddy'
 import type { DailyPlan } from '../types'
+import { Buddy } from './buddy/Buddy'
+import { BrickButton, BrickCard, ProgressBar } from './ui'
 
 export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'dictation') => void }) {
   const [plan, setPlan] = useState<DailyPlan | null>(null)
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
+  const buddy = useBuddy()
 
   const load = useCallback(async () => {
     try {
@@ -22,8 +29,8 @@ export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'd
 
   if (!plan || plan.steps.length === 0) return null
 
-  const pct = plan.total_steps > 0 ? Math.min(100, Math.round((plan.completed_steps / plan.total_steps) * 100)) : 0
   const canComplete = !plan.completed_today && plan.actual_actions_today >= plan.min_steps_to_complete
+  const nextStep = plan.steps.find((s) => !s.completed) ?? plan.steps[0]
 
   async function markComplete() {
     setBusy(true)
@@ -40,57 +47,93 @@ export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'd
   }
 
   return (
-    <section aria-label="Bài hôm nay" className="feature-card space-y-4 px-5 py-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide accent-text">
-            <Sparkles size={14} aria-hidden="true" /> Bài hôm nay ({plan.plan_date})
-          </p>
-          <h2 className="mt-0.5 text-lg font-semibold strong-text">
-            Vòng học nhẹ nhàng {plan.estimated_minutes} phút
-          </h2>
+    <BrickCard
+      studs
+      studColor="rgba(255,255,255,0.28)"
+      as="section"
+      aria-label="Bài hôm nay"
+      className="border-[#1B54B8] bg-[#2E8CFF] text-white shadow-[0_6px_0_#1B54B8]"
+    >
+      <div className="space-y-4 px-5 py-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="rounded-2xl bg-white/95 p-1.5 shadow-[0_3px_0_#1B54B8]" aria-hidden="true">
+              <Buddy kind={buddy.kind} color={buddy.color} size={52} title={buddy.name} />
+            </div>
+            <div>
+              <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-white/95">
+                <Sparkles size={14} aria-hidden="true" /> Bài hôm nay · {plan.plan_date}
+              </p>
+              <h2 className="mt-0.5 text-2xl font-extrabold text-white">
+                Vòng học {plan.estimated_minutes} phút cùng {buddy.name}
+              </h2>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-sm font-extrabold text-[#1B54B8]">
+            <Clock size={15} aria-hidden="true" /> {plan.completed_steps}/{plan.total_steps} bước
+          </span>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-[#28765c]">
-          <Clock size={13} aria-hidden="true" /> {plan.completed_steps}/{plan.total_steps} bước
-        </span>
-      </div>
 
-      <div className="h-2.5 overflow-hidden rounded-full bg-white/80" role="progressbar" aria-label="Tiến độ Bài hôm nay"
-        aria-valuemin={0} aria-valuemax={plan.total_steps} aria-valuenow={plan.completed_steps}>
-        <div className="h-full bg-[var(--accent)] transition-all" style={{ width: `${pct}%` }} />
-      </div>
+        <ProgressBar value={plan.completed_steps} max={Math.max(1, plan.total_steps)} label="Tiến độ Bài hôm nay" />
 
-      <ul className="grid gap-2 sm:grid-cols-2">
-        {plan.steps.slice(0, 6).map((step) => (
-          <li key={step.step_id} className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-xs">
-            <span className="flex min-w-0 items-center gap-2">
-              <CheckCircle2 size={15} aria-hidden="true" className={step.completed ? 'text-[#28765c]' : 'text-[#c2d0c8]'} />
-              <span className={`truncate ${step.completed ? 'line-through text-[#74867e]' : 'font-medium text-[#19342d]'}`}>{step.title}</span>
-            </span>
-            {step.kind === 'dictation' && onSelectTab ? (
-              <button type="button" onClick={() => onSelectTab('dictation')} className="shrink-0 font-semibold accent-text hover:underline">
-                Mở
-              </button>
-            ) : (
-              <Link to={step.target_path} className="shrink-0 font-semibold accent-text hover:underline">Mở</Link>
-            )}
-          </li>
-        ))}
-      </ul>
+        {/* 4 ô tiến độ chính */}
+        <ul className="grid gap-2.5 sm:grid-cols-2">
+          {plan.steps.slice(0, 4).map((step) => (
+            <li
+              key={step.step_id}
+              className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[#1B54B8]/25 bg-white px-3.5 py-2.5 text-sm text-[var(--base-text)] shadow-[0_3px_0_rgba(27,84,184,0.25)]"
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <CheckCircle2
+                  size={18}
+                  aria-hidden="true"
+                  className={step.completed ? 'shrink-0 text-[var(--brick-green)]' : 'shrink-0 text-[#a8a398]'}
+                />
+                <span className={`truncate ${step.completed ? 'line-through text-[var(--base-muted)]' : 'font-extrabold'}`}>
+                  {step.title}
+                </span>
+              </span>
+              {step.kind === 'dictation' && onSelectTab ? (
+                <button type="button" onClick={() => onSelectTab('dictation')} className="shrink-0 font-extrabold text-[#1B54B8] underline-offset-2 hover:underline">
+                  Mở
+                </button>
+              ) : (
+                <Link to={step.target_path} className="shrink-0 font-extrabold text-[#1B54B8] underline-offset-2 hover:underline">
+                  Mở
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {plan.completed_today ? (
-          <p role="status" className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f5ec] px-3 py-1.5 text-xs font-semibold text-[#28765c]">
-            <Award size={15} aria-hidden="true" /> Huy hiệu hôm nay: Đã hoàn thành vòng học!
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {plan.completed_today ? (
+            <p role="status" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-[var(--brick-green)]">
+              <Award size={16} aria-hidden="true" /> Huy hiệu hôm nay: Đã hoàn thành vòng học!
+            </p>
+          ) : canComplete ? (
+            <BrickButton variant="yellow" disabled={busy} onClick={markComplete}>
+              {busy ? 'Đang ghi nhận…' : 'Hoàn thành Bài hôm nay'}
+            </BrickButton>
+          ) : nextStep.kind === 'dictation' && onSelectTab ? (
+            <BrickButton variant="yellow" onClick={() => onSelectTab('dictation')}>
+              Học tiếp
+            </BrickButton>
+          ) : (
+            <Link to={nextStep.target_path} className="brick-btn brick-btn--yellow">
+              Học tiếp
+            </Link>
+          )}
+          <Link to="/packs" className="brick-btn brick-btn--soft text-base">
+            Gói bài ngắn
+          </Link>
+        </div>
+        {notice && (
+          <p role="status" className="rounded-xl bg-white/95 px-3 py-2 text-sm font-extrabold text-[var(--brick-green)]">
+            {notice}
           </p>
-        ) : (
-          <button type="button" className="feature-button min-h-12" disabled={busy || !canComplete} onClick={markComplete}>
-            {busy ? 'Đang ghi nhận…' : canComplete ? 'Hoàn thành Bài hôm nay' : `Làm ít nhất ${plan.min_steps_to_complete} bước để nhận huy hiệu (${plan.actual_actions_today}/${plan.min_steps_to_complete})`}
-          </button>
         )}
-        <Link to="/packs" className="secondary-button min-h-12">Gói bài ngắn</Link>
       </div>
-      {notice && <p role="status" className="text-xs font-medium text-[#28765c]">{notice}</p>}
-    </section>
+    </BrickCard>
   )
 }

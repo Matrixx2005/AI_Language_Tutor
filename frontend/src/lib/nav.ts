@@ -24,6 +24,7 @@ export type MoreAction = { kind: 'link'; to: string; label: string } | { kind: '
 
 /** Mục phụ, gom vào "Xem thêm" ở cuối thanh. */
 export const MORE_NAV: MoreAction[] = [
+  { kind: 'link', to: '/buddy', label: 'Đổi bạn đồng hành' },
   { kind: 'link', to: '/profile', label: 'Hồ sơ' },
   { kind: 'link', to: '/placement', label: 'Kiểm tra đầu vào' },
   { kind: 'action', id: 'export', label: 'Xuất dữ liệu' },
@@ -36,8 +37,8 @@ export function activeMainNav(pathname: string): string | null {
   return MAIN_NAV.find((i) => pathname === i.to || pathname.startsWith(`${i.to}/`))?.to ?? null
 }
 
-/** Dưới 768 px: thanh tab dưới đáy thay cho thanh dọc. */
-export const NARROW_MAX_PX = 767
+/** Dưới 900 px: thanh tab dưới đáy 5 nút có chữ thay cho thanh dọc. */
+export const NARROW_MAX_PX = 899
 /** Cột phải chỉ hiện khi rộng ≥ 1100 px. */
 export const RIGHT_RAIL_MIN_PX = 1100
 

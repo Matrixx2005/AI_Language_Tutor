@@ -4,6 +4,7 @@ import { CalendarCheck, Flame, Lightbulb, ShieldAlert, Target } from 'lucide-rea
 import type { LearnerStatus } from '../../hooks/useLearnerStatus'
 import { reasonText, TYPE_LABELS } from '../../lib/exercises'
 import { readPref, writePref } from '../../lib/prefs'
+import { ProgressBar } from '../ui'
 import { MoreMenu } from './Navigation'
 
 export function DemoBanner() {
@@ -46,17 +47,13 @@ export function TopBar({ status, narrow, onAction }: { status: LearnerStatus; na
 export function RightRail({ status }: { status: LearnerStatus }) {
   const goal = status.goal ?? 0
   const done = status.done ?? 0
-  const pct = goal ? Math.min(100, Math.round((done / goal) * 100)) : 0
   const next = status.next
   return (
     <aside className="right-rail" aria-label="Tóm tắt hôm nay">
       <section className="card px-4 py-4" data-feature="chat">
         <h2 className="flex items-center gap-2 text-base font-bold"><Target size={18} aria-hidden="true" className="accent-text" />Mục tiêu hôm nay</h2>
-        <p className="mt-1 text-sm">{status.done ?? '—'}/{status.goal ?? '—'} bài</p>
-        <div className="mt-2 h-3 overflow-hidden rounded-full bg-[var(--soft)]" role="progressbar" aria-label="Tiến độ mục tiêu hôm nay"
-          aria-valuemin={0} aria-valuemax={goal || 1} aria-valuenow={Math.min(done, goal)}>
-          <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${pct}%` }} />
-        </div>
+        <p className="mt-1 text-sm font-bold">{status.done ?? '—'}/{status.goal ?? '—'} bài</p>
+        <ProgressBar value={Math.min(done, goal)} max={goal || 1} label="Tiến độ mục tiêu hôm nay" className="mt-2" />
       </section>
       <section className="card px-4 py-4" data-feature="review">
         <h2 className="flex items-center gap-2 text-base font-bold"><CalendarCheck size={18} aria-hidden="true" className="accent-text" />Thẻ ôn đến hạn</h2>

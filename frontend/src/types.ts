@@ -10,6 +10,10 @@ export interface Profile {
   daily_goal?: number
   /** Giới hạn số thẻ từ vựng mới mỗi ngày (Tuần 10 C5; 1–20). */
   vocab_daily_new_limit?: number
+  /** Bạn đồng hành (Tuần 11; chỉ hiển thị giao diện, không gửi LLM). */
+  buddy_kind?: 'dino' | 'turtle' | 'bunny'
+  buddy_color?: 'cam' | 'xanh_la' | 'xanh_duong' | 'hong' | 'tim' | 'vang'
+  buddy_name?: string
   created_at: string
   updated_at: string
 }

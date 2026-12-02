@@ -4,6 +4,7 @@ import { api } from './api/client'
 import { AppLayout } from './components/AppLayout'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { AccountDeletePage } from './pages/AccountDeletePage'
+import { BuddyPickerPage } from './pages/BuddyPickerPage'
 import { ChatPage } from './pages/ChatPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { ErrorsPage } from './pages/ErrorsPage'
@@ -26,6 +27,7 @@ export default function App() {
     <Route path="/register" element={<Suspense fallback={null}><AuthPage defaultMode="register" /></Suspense>} />
     <Route path="/privacy" element={<PrivacyPage />} />
     <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+    <Route path="/buddy" element={<ProtectedRoute><BuddyPickerPage /></ProtectedRoute>} />
     <Route path="/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
     <Route path="/placement" element={<ProtectedRoute><PlacementPage /></ProtectedRoute>} />
     <Route path="/learn" element={<ProtectedRoute><LearnPage /></ProtectedRoute>} />

@@ -6,10 +6,12 @@
  */
 import { useEffect, useState } from 'react'
 import { BookOpenCheck, MessagesSquare, Repeat, Sprout } from 'lucide-react'
+import { useBuddy } from '../lib/buddy'
 import type { MascotState } from '../lib/mascot'
 import { readFlag } from '../lib/prefs'
 import type { Feature } from '../styles/tokens'
-import { MascotBoundary, MascotSprite } from './mascot/MascotSprite'
+import { AnimatedBuddy } from './buddy/AnimatedBuddy'
+import { MascotBoundary } from './mascot/MascotSprite'
 
 export const MASCOT_SLOT_SIZE = 56 // px — giữ nguyên khi thay bằng nhân vật thật
 
@@ -46,18 +48,19 @@ function Placeholder({ feature, mood = 'idle' }: { feature: Feature; mood?: stri
   )
 }
 
-export function MascotSlot({ feature, mood = 'idle', character = false, state, reactKey = 0, showBubble = false }: Props) {
+export function MascotSlot({ feature, mood = 'idle', character = false, state, showBubble = false }: Props) {
   const hidden = useHideMascot()
+  const buddy = useBuddy()
   if (!character || hidden || !state) return <Placeholder feature={feature} mood={mood} />
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <div aria-hidden="true" data-mascot-slot={feature} className="grid shrink-0 place-items-center" style={{ width: MASCOT_SLOT_SIZE, height: MASCOT_SLOT_SIZE }}>
+      <div aria-hidden="true" data-testid="mascot" data-mascot-slot={feature} className="grid shrink-0 place-items-center" style={{ width: MASCOT_SLOT_SIZE, height: MASCOT_SLOT_SIZE }}>
         <MascotBoundary fallback={<Placeholder feature={feature} mood={mood} />}>
-          <MascotSprite state={state} reactKey={reactKey} size={MASCOT_SLOT_SIZE} />
+          <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={MASCOT_SLOT_SIZE} title={buddy.name} />
         </MascotBoundary>
       </div>
       {showBubble && state.bubble && (
-        <p key={state.bubble} className="mascot-bubble is-entering" aria-live="polite">{state.bubble}</p>
+        <p key={state.bubble} className="speech-bubble text-sm" aria-live="polite">{state.bubble}</p>
       )}
     </div>
   )

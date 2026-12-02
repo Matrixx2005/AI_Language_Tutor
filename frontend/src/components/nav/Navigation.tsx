@@ -5,8 +5,10 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AlertTriangle, BookOpen, BookOpenCheck, ChevronsLeft, ChevronsRight, Ellipsis, MessagesSquare, Repeat, Sprout } from 'lucide-react'
+import { AlertTriangle, BookOpenCheck, ChevronsLeft, ChevronsRight, Ellipsis, MessagesSquare, Repeat, Sprout } from 'lucide-react'
 import { activeMainNav, badgeText, MAIN_NAV, MORE_NAV, type NavItem } from '../../lib/nav'
+import { useBuddy } from '../../lib/buddy'
+import { Buddy } from '../buddy/Buddy'
 
 const ICONS = { chat: MessagesSquare, learn: BookOpenCheck, review: Repeat, progress: Sprout, errors: AlertTriangle } as const
 
@@ -63,12 +65,20 @@ export function MoreMenu({ onAction, compact = false, placement = 'up' }: { onAc
   )
 }
 
-export function SideNav({ dueToday, collapsed, onToggle, onAction }: { dueToday: number | null; collapsed: boolean; onToggle: () => void; onAction: (id: 'export' | 'logout') => void }) {
+export function SideNav({ dueToday, collapsed, learnerName = '', onToggle, onAction }: { dueToday: number | null; collapsed: boolean; learnerName?: string; onToggle: () => void; onAction: (id: 'export' | 'logout') => void }) {
+  const buddy = useBuddy()
   return (
     <aside className={`side-nav ${collapsed ? 'is-collapsed' : ''}`}>
       <Link to="/learn" className="side-brand" aria-label="Học cùng bạn — trang bài tập">
-        <span className="side-brand-icon" aria-hidden="true"><BookOpen size={22} /></span>
-        {!collapsed && <span><strong className="block text-base">Học cùng bạn</strong><span className="text-xs muted-text">AI Language Tutor</span></span>}
+        <span className="side-brand-icon" aria-hidden="true">
+          <Buddy kind={buddy.kind} color={buddy.color} size={34} title={buddy.name} />
+        </span>
+        {!collapsed && (
+          <span className="min-w-0">
+            <strong className="block truncate font-display text-lg leading-tight">Học cùng bạn</strong>
+            <span className="block truncate text-xs muted-text">{learnerName ? `${learnerName} & ${buddy.name}` : buddy.name}</span>
+          </span>
+        )}
       </Link>
       <nav aria-label="Điều hướng chính" className="flex flex-1 flex-col gap-1.5">
         {MAIN_NAV.map((item) => <NavEntry key={item.to} item={item} dueToday={dueToday} compact={collapsed} variant="side" />)}

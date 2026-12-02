@@ -161,6 +161,18 @@ class ApiClient {
     return this.request<Profile>('/profile/me', { method: 'PATCH', body: JSON.stringify(data) })
   }
 
+  getMe() {
+    return this.request<Profile>('/me')
+  }
+
+  updateBuddy(data: {
+    buddy_kind: 'dino' | 'turtle' | 'bunny'
+    buddy_color: 'cam' | 'xanh_la' | 'xanh_duong' | 'hong' | 'tim' | 'vang'
+    buddy_name?: string
+  }) {
+    return this.request<Profile>('/me/buddy', { method: 'PATCH', body: JSON.stringify(data) })
+  }
+
   /** Danh sách trình độ hợp lệ; không hardcode A1/A2/B1 ở frontend. */
   getLanguage(languageCode: string) {
     return this.request<Language>(`/languages/${encodeURIComponent(languageCode)}`)

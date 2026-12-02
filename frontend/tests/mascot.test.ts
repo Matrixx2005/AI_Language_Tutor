@@ -72,7 +72,7 @@ test('chớp mắt tất định theo hạt giống, khoảng 3–6 s', () => {
 test('điều hướng: 5 mục chính, mục phụ trong "Xem thêm", khớp đường dẫn', () => {
   assert.equal(MAIN_NAV.length, 5)
   assert.deepEqual(MAIN_NAV.map((i) => i.label), ['Học', 'Bài tập', 'Ôn tập', 'Tiến bộ', 'Lỗi của tôi'])
-  assert.deepEqual(MORE_NAV.map((i) => i.label), ['Hồ sơ', 'Kiểm tra đầu vào', 'Xuất dữ liệu', 'Xóa tài khoản', 'Đăng xuất'])
+  assert.deepEqual(MORE_NAV.map((i) => i.label), ['Đổi bạn đồng hành', 'Hồ sơ', 'Kiểm tra đầu vào', 'Xuất dữ liệu', 'Xóa tài khoản', 'Đăng xuất'])
   assert.equal(MAIN_NAV.find((i) => i.to === '/review')?.badge, 'review')
   assert.equal(activeMainNav('/learn'), '/learn')
   assert.equal(activeMainNav('/chat'), '/chat')

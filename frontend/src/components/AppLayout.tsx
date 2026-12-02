@@ -2,12 +2,13 @@
  * Khung trang (Tuần 8 UI): banner demo, thanh dọc bên trái (rộng) hoặc thanh tab dưới đáy (< 768 px), thanh trên tối giản,
  * cột phải tóm tắt (≥ 1100 px). Chưa đăng nhập: đầu trang đơn giản (đăng nhập / tạo tài khoản).
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { clearLanguageCache } from '../hooks/useLanguageInfo'
 import { useLearnerStatus } from '../hooks/useLearnerStatus'
 import { useMediaQuery } from '../hooks/useMediaQuery'
+import { saveStoredBuddy } from '../lib/buddy'
 import { exportFileName } from '../lib/exportData'
 import { NARROW_MAX_PX, RIGHT_RAIL_MIN_PX } from '../lib/nav'
 import { readFlag, writeFlag } from '../lib/prefs'
@@ -40,6 +41,20 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const status = useLearnerStatus(loggedIn, loggedIn && wide)
   const [collapsed, setCollapsed] = useState(() => readFlag('navCollapsed'))
   const [notice, setNotice] = useState('')
+  const [learnerName, setLearnerName] = useState('')
+
+  useEffect(() => {
+    if (!loggedIn) return
+    let active = true
+    Promise.resolve(api.getMyProfile?.()).then((p) => {
+      if (!active || !p) return
+      setLearnerName(p.display_name || p.email.split('@')[0] || '')
+      if (p.buddy_kind && p.buddy_color) {
+        saveStoredBuddy({ kind: p.buddy_kind, color: p.buddy_color, name: p.buddy_name })
+      }
+    }).catch(() => { /* bỏ qua nếu chưa tải được hồ sơ */ })
+    return () => { active = false }
+  }, [loggedIn])
 
   function toggleCollapsed() {
     setCollapsed((c) => { writeFlag('navCollapsed', !c); return !c })
@@ -65,7 +80,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Chuyển tới nội dung chính</a>
         <DemoBanner />
-        <main id="main" className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">{children}</main>
+        <div id="main">{children}</div>
       </div>
     )
   }
@@ -75,7 +90,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Bỏ qua điều hướng</a>
       <DemoBanner />
       <div className={`app-shell ${narrow ? 'is-narrow' : ''}`}>
-        {!narrow && <SideNav dueToday={status.dueToday} collapsed={collapsed} onToggle={toggleCollapsed} onAction={onAction} />}
+        {!narrow && <SideNav dueToday={status.dueToday} collapsed={collapsed} learnerName={learnerName} onToggle={toggleCollapsed} onAction={onAction} />}
         <div className="app-main">
           <TopBar status={status} narrow={narrow} onAction={onAction} />
           {notice && <p role="status" className="mx-4 mt-2 text-sm muted-text">{notice}</p>}
