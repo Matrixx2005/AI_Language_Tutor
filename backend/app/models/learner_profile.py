@@ -24,6 +24,18 @@ class LearnerProfile(Base):
             "vocab_daily_new_limit >= 1 AND vocab_daily_new_limit <= 20",
             name="vocab_daily_new_limit_range",
         ),
+        CheckConstraint(
+            "buddy_kind IN ('dino', 'turtle', 'bunny')",
+            name="buddy_kind_valid",
+        ),
+        CheckConstraint(
+            "buddy_color IN ('cam', 'xanh_la', 'xanh_duong', 'hong', 'tim', 'vang')",
+            name="buddy_color_valid",
+        ),
+        CheckConstraint(
+            "char_length(buddy_name) >= 1 AND char_length(buddy_name) <= 14",
+            name="buddy_name_length",
+        ),
     )
 
     # 1:1 với users. Không cascade khi xóa user: chính sách xóa tài khoản chưa được chốt
@@ -39,6 +51,10 @@ class LearnerProfile(Base):
     daily_goal: Mapped[int] = mapped_column(Integer, server_default="10")
     # Tuần 10 (C5): giới hạn số thẻ từ vựng mới mỗi ngày (1–20) trong khu vực phụ huynh.
     vocab_daily_new_limit: Mapped[int] = mapped_column(Integer, default=5, server_default="5")
+    # Tuần 11: bạn đồng hành (chỉ dùng để hiển thị giao diện, KHÔNG gửi vào prompt LLM).
+    buddy_kind: Mapped[str] = mapped_column(String(16), default="dino", server_default="dino")
+    buddy_color: Mapped[str] = mapped_column(String(16), default="cam", server_default="cam")
+    buddy_name: Mapped[str] = mapped_column(String(14), default="Bé Mèo", server_default="Bé Mèo")
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )

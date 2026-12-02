@@ -120,6 +120,9 @@ def export_account_data(session: Session, user: User) -> dict:
             "current_level_code": profile.current_level_code if profile else None,
             "learning_goal": profile.learning_goal if profile else None,
             "daily_goal": profile.daily_goal if profile else None,
+            "buddy_kind": getattr(profile, "buddy_kind", None) if profile else None,
+            "buddy_color": getattr(profile, "buddy_color", None) if profile else None,
+            "buddy_name": getattr(profile, "buddy_name", None) if profile else None,
         },
         "chats": chats,
         "exercise_attempts": [
