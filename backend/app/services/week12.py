@@ -1,6 +1,7 @@
 """Tuần 12 (sau đăng ký): Dịch vụ gợi ý bài học, thẻ học nhanh tất định, bộ luyện tập và gia sư nâng cao."""
 from __future__ import annotations
 
+from datetime import timedelta
 import uuid
 
 from sqlalchemy import func, select
@@ -12,6 +13,7 @@ from app.core import limits as limits_module
 from app.exercises.grading import grade_rule
 from app.learning import error_hints as err_fn
 from app.learning import mastery as mastery_fn
+from app.learning import practice_sets as ps_fn
 from app.learning import recommendations as rec_fn
 from app.learning import scheduler
 from app.models import ErrorEvent, Exercise, ExerciseAttempt, ReviewItem, TopicMastery, User
@@ -256,4 +258,88 @@ def submit_retry_attempt(
         "error_type": None if decision.is_correct else ex.error_type,
         "lesson_card_path": f"/api/v1/lessons/{ex.document_id}/card",
         "solution": ex_svc.solution(ex) if decision.reveal_solution else None,
+    }
+
+
+def create_practice_set(
+    db: Session,
+    user: User,
+    *,
+    target_error_type: str | None = None,
+    target_lesson_id: str | None = None,
+    missed_exercise_type: str | None = None,
+    size: int = 5,
+) -> dict:
+    """Tuần 12 (Mục 6, sau đăng ký): Tạo bộ luyện tập 5 câu tập trung, 0 LLM, chống lặp 24h."""
+    lang = _lang(user)
+    settings = get_settings()
+    now = limits_module.utcnow()
+
+    q = select(Exercise).where(
+        Exercise.language_code == lang,
+        Exercise.validation_status == "validated",
+        Exercise.review_status != "rejected_by_human",
+    )
+    if not settings.show_unreviewed_exercises:
+        q = q.where(Exercise.review_status == "approved")
+    if target_error_type:
+        q = q.where(Exercise.error_type == target_error_type)
+    if target_lesson_id:
+        q = q.where(Exercise.document_id == target_lesson_id)
+
+    rows = list(db.scalars(q))
+    ex_by_id = {str(ex.exercise_id): ex for ex in rows}
+
+    since_24h = now - timedelta(hours=24)
+    recent_24h_ids = {
+        str(eid)
+        for eid in db.scalars(
+            select(ExerciseAttempt.exercise_id).where(
+                ExerciseAttempt.user_id == user.user_id,
+                ExerciseAttempt.created_at >= since_24h,
+            )
+        )
+    }
+
+    candidates = [
+        ps_fn.PracticeCandidate(
+            exercise_id=str(ex.exercise_id),
+            document_id=ex.document_id,
+            exercise_type=ex.exercise_type,
+            error_type=ex.error_type,
+            level_code=ex.level_code,
+        )
+        for ex in rows
+    ]
+    seed = int(uuid.UUID(str(user.user_id)).int % 1_000_003) + len(recent_24h_ids)
+    result = ps_fn.build_practice_set(
+        candidates,
+        target_error_type=target_error_type,
+        target_lesson_id=target_lesson_id,
+        missed_exercise_type=missed_exercise_type,
+        recent_24h_ids=recent_24h_ids,
+        size=size,
+        seed=seed,
+    )
+
+    exercises_out = [
+        {
+            "exercise_id": str(ex_by_id[item.exercise_id].exercise_id),
+            "language_code": ex_by_id[item.exercise_id].language_code,
+            "level_code": ex_by_id[item.exercise_id].level_code,
+            "document_id": ex_by_id[item.exercise_id].document_id,
+            "exercise_type": ex_by_id[item.exercise_id].exercise_type,
+            "error_type": ex_by_id[item.exercise_id].error_type,
+            "prompt": ex_by_id[item.exercise_id].prompt_payload,
+        }
+        for item in result.items
+        if item.exercise_id in ex_by_id
+    ]
+    return {
+        "target_error_type": target_error_type,
+        "target_lesson_id": target_lesson_id,
+        "requested": result.requested_size,
+        "total": len(exercises_out),
+        "notice_vi": result.notice_vi,
+        "exercises": exercises_out,
     }

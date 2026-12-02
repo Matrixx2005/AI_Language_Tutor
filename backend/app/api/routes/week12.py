@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import uuid
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Request, status
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.api.deps import CurrentUser, DbSession
 from app.core.errors import AppError
+from app.core.limits import get_limits, log_rejection, rate_limit_error
 from app.learning.lesson_cards import build_quick_lesson_card
 from app.services import week12 as svc
 
@@ -19,6 +20,15 @@ class RetryAttemptIn(BaseModel):
 
     answer: dict
     attempt_index: int = Field(default=1, ge=1, le=3)
+
+
+class PracticeSetIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    target_error_type: str | None = Field(default=None, max_length=64)
+    target_lesson_id: str | None = Field(default=None, max_length=64)
+    missed_exercise_type: str | None = Field(default=None, max_length=64)
+    size: int = Field(default=5, ge=1, le=10)
 
 
 @router.get("/learn/recommendations")
@@ -46,3 +56,31 @@ def retry_exercise_attempt(
 ) -> dict:
     """Nộp bài theo luồng sửa lỗi 2 lần thử lại (attempt_index 1..3), che PII trước khi lưu."""
     return svc.submit_retry_attempt(db, user, exercise_id, answer=body.answer, attempt_index=body.attempt_index)
+
+
+@router.post("/practice/sets", status_code=status.HTTP_201_CREATED)
+def post_practice_set(
+    body: PracticeSetIn,
+    request: Request,
+    user: CurrentUser,
+    db: DbSession,
+) -> dict:
+    """Tạo bộ luyện tập tập trung 5 câu (0 LLM), giới hạn 20 lần/giờ/người, chống lặp 24h."""
+    limits = get_limits(request)
+    decision = limits.practice_set_hour.hit(str(user.user_id))
+    if not decision.allowed:
+        log_rejection("practice_set_hour", user_id=user.user_id, retry_after=decision.retry_after)
+        raise rate_limit_error(
+            429,
+            "practice_set_rate_limited",
+            "Bạn đã tạo quá nhiều bộ luyện tập trong giờ này. Nghỉ một chút rồi thử lại nhé.",
+            decision.retry_after,
+        )
+    return svc.create_practice_set(
+        db,
+        user,
+        target_error_type=body.target_error_type,
+        target_lesson_id=body.target_lesson_id,
+        missed_exercise_type=body.missed_exercise_type,
+        size=body.size,
+    )
