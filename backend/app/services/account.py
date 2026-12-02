@@ -123,6 +123,7 @@ def export_account_data(session: Session, user: User) -> dict:
             "buddy_kind": getattr(profile, "buddy_kind", None) if profile else None,
             "buddy_color": getattr(profile, "buddy_color", None) if profile else None,
             "buddy_name": getattr(profile, "buddy_name", None) if profile else None,
+            "age_group": getattr(profile, "age_group", None) if profile else None,
         },
         "chats": chats,
         "exercise_attempts": [

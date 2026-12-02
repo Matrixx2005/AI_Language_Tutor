@@ -3,14 +3,21 @@ from __future__ import annotations
 
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
+from app.core.languages import get_language_config
 from app.core import limits as limits_module
+from app.exercises.grading import grade_rule
+from app.learning import error_hints as err_fn
+from app.learning import mastery as mastery_fn
 from app.learning import recommendations as rec_fn
-from app.models import Exercise, ExerciseAttempt, ReviewItem, TopicMastery, User
+from app.learning import scheduler
+from app.models import ErrorEvent, Exercise, ExerciseAttempt, ReviewItem, TopicMastery, User
 from app.retrieval.corpus import load_lessons
+from app.services import exercises as ex_svc
+from app.services import learning as learning_svc
 
 
 def _lang(user: User) -> str:
@@ -98,4 +105,155 @@ def get_lesson_recommendations(db: Session, user: User) -> dict:
             for r in recs
         ],
         "path": path,
+    }
+
+
+def submit_retry_attempt(
+    db: Session,
+    user: User,
+    exercise_id: uuid.UUID,
+    *,
+    answer: dict,
+    attempt_index: int,
+) -> dict:
+    """Tuần 12 (Mục 5): Luồng sửa lỗi thử lại (tối đa 2 lần thử lại = attempt_index 1..3), 0 LLM.
+
+    - Ghi `attempt_index` mỗi lần thử (đã che PII trước khi lưu).
+    - Chỉ lần cuối (`is_final`) mới cập nhật TopicMastery; ErrorEvent chỉ ghi 1 lần khi chốt sai.
+    - Câu sai vào hàng ôn Leitner ngắn (10 phút -> 1 -> 3 -> 7 ngày), tối đa 10 thẻ lỗi mới/ngày.
+    """
+    ex = ex_svc.get_exercise(db, user, exercise_id)
+    config = get_language_config(ex.language_code)
+    safe_answer = ex_svc.redact_answer_pii(answer)
+    outcome = grade_rule(ex.exercise_type, ex.prompt_payload, ex.answer_key, safe_answer, config)
+    is_correct = bool(outcome.is_correct)
+
+    decision = err_fn.evaluate_retry_step(attempt_index, is_correct, ex.error_type)
+    attempt = ExerciseAttempt(
+        user_id=user.user_id,
+        exercise_id=ex.exercise_id,
+        language_code=ex.language_code,
+        answer=safe_answer,
+        is_correct=is_correct,
+        score=float(outcome.score or 0.0),
+        graded_by="rule",
+        grading_status="graded",
+        feedback={"hint_level": decision.hint_level, "hint_vi": decision.hint_vi, "explain_vi": decision.explain_vi},
+        error_types=[] if is_correct else [ex.error_type],
+        attempt_index=decision.attempt_index,
+    )
+    db.add(attempt)
+    db.flush()
+
+    if decision.record_error_event:
+        db.add(
+            ErrorEvent(
+                user_id=user.user_id,
+                language_code=ex.language_code,
+                error_type=ex.error_type,
+                source="exercise",
+                document_id=ex.document_id,
+                exercise_id=ex.exercise_id,
+                attempt_id=attempt.attempt_id,
+            )
+        )
+
+    if decision.record_mastery:
+        now = limits_module.utcnow()
+        settings = get_settings()
+        cfg = config.learning
+        if cfg is not None:
+            row = db.scalar(
+                select(TopicMastery).where(
+                    TopicMastery.user_id == user.user_id,
+                    TopicMastery.language_code == ex.language_code,
+                    TopicMastery.document_id == ex.document_id,
+                )
+            )
+            if row is None:
+                row = TopicMastery(
+                    user_id=user.user_id,
+                    language_code=ex.language_code,
+                    document_id=ex.document_id,
+                    mastery=mastery_fn.initial_mastery(
+                        ex.document_id,
+                        learning_svc.placement_missed_docs(db, user, ex.language_code),
+                        cfg,
+                    ),
+                    attempts=0,
+                    correct=0,
+                )
+                db.add(row)
+            current = mastery_fn.decayed(row.mastery, row.last_attempt_at, now, cfg)
+            row.mastery = mastery_fn.update(current, float(attempt.score or 0.0), ex.exercise_type, cfg)
+            row.attempts = (row.attempts or 0) + 1
+            row.correct = (row.correct or 0) + int(is_correct)
+            row.last_attempt_at = now
+            if is_correct:
+                row.last_correct_at = now
+
+            rev = db.scalar(
+                select(ReviewItem).where(
+                    ReviewItem.user_id == user.user_id,
+                    ReviewItem.exercise_id == ex.exercise_id,
+                )
+            )
+            if not is_correct:
+                # Lịch ôn Leitner ngắn (10 phút -> 1 -> 3 -> 7 ngày), trần 10 thẻ lỗi mới/ngày
+                start, _ = limits_module.local_day_bounds(now, settings.user_timezone)
+                created_today = (
+                    db.scalar(
+                        select(func.count())
+                        .select_from(ReviewItem)
+                        .where(
+                            ReviewItem.user_id == user.user_id,
+                            ReviewItem.created_at >= start,
+                        )
+                    )
+                    or 0
+                )
+                if rev is None:
+                    short_due = err_fn.next_error_review_due(0, now, error_cards_created_today=created_today)
+                    if short_due is not None:
+                        db.add(
+                            ReviewItem(
+                                user_id=user.user_id,
+                                language_code=ex.language_code,
+                                exercise_id=ex.exercise_id,
+                                document_id=ex.document_id,
+                                error_type=ex.error_type,
+                                box=1,
+                                due_at=short_due,
+                                last_result="wrong",
+                                lapses=0,
+                            )
+                        )
+                else:
+                    short_due = err_fn.next_error_review_due(0, now, error_cards_created_today=0)
+                    rev.box = 1
+                    rev.due_at = short_due
+                    rev.last_result = "wrong"
+                    rev.lapses = (rev.lapses or 0) + 1
+            elif rev is not None and rev.due_at is not None:
+                s = scheduler.after_review(
+                    rev.box, rev.lapses, True, now, settings.user_timezone, cfg.review_intervals_days
+                )
+                rev.box, rev.due_at, rev.lapses, rev.last_result = s.box, s.due_at, s.lapses, s.last_result
+
+    db.commit()
+    db.refresh(attempt)
+    return {
+        "attempt_id": str(attempt.attempt_id),
+        "exercise_id": str(ex.exercise_id),
+        "attempt_index": decision.attempt_index,
+        "is_correct": decision.is_correct,
+        "score": attempt.score,
+        "is_final": decision.is_final,
+        "can_retry": decision.can_retry,
+        "hint_level": decision.hint_level,
+        "hint_vi": decision.hint_vi,
+        "explain_vi": decision.explain_vi,
+        "error_type": None if decision.is_correct else ex.error_type,
+        "lesson_card_path": f"/api/v1/lessons/{ex.document_id}/card",
+        "solution": ex_svc.solution(ex) if decision.reveal_solution else None,
     }

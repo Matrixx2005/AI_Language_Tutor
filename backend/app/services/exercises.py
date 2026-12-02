@@ -22,6 +22,7 @@ from app.core.prompts import render_prompt
 from app.exercises.analysis import AttemptFact, Candidate, ErrorFact, choose_next, summarize
 from app.exercises.grading import GraderOutput, LlmGrade, clean_answer, finalize_llm_grade, grade_rule
 from app.llm.errors import LLMError
+from app.llm.safety import redact_pii_checked
 from app.llm.service import LLMService
 from app.llm.usage import TrackedLLM, llm_calls_between
 from app.llm.types import ChatMessage, LLMRequest
@@ -192,6 +193,20 @@ def _apply_llm_grade(db: Session, attempt: ExerciseAttempt, ex: Exercise, grade:
         _record_errors(db, attempt, ex, types)
 
 
+def redact_answer_pii(answer: dict) -> dict:
+    """Tuần 12 (Mục 7): che PII trong câu trả lời tự do của người học trước khi lưu DB."""
+    if not isinstance(answer, dict):
+        return answer
+    cleaned: dict = {}
+    for k, v in answer.items():
+        if isinstance(v, str):
+            redacted, _ = redact_pii_checked(v)
+            cleaned[k] = redacted
+        else:
+            cleaned[k] = v
+    return cleaned
+
+
 def submit_attempt(db: Session, llm: LLMService | None, user: User, exercise_id: uuid.UUID, answer: dict,
                    limits: AppLimits | None = None) -> tuple[ExerciseAttempt, Exercise]:
     settings = get_settings()
@@ -199,8 +214,9 @@ def submit_attempt(db: Session, llm: LLMService | None, user: User, exercise_id:
     _enforce_submit_limits(db, user, limits, settings)
     config = get_language_config(ex.language_code)
     started = time.perf_counter()
-    outcome = grade_rule(ex.exercise_type, ex.prompt_payload, ex.answer_key, answer, config)
-    attempt = ExerciseAttempt(user_id=user.user_id, exercise_id=ex.exercise_id, language_code=ex.language_code, answer=answer)
+    safe_answer = redact_answer_pii(answer)
+    outcome = grade_rule(ex.exercise_type, ex.prompt_payload, ex.answer_key, safe_answer, config)
+    attempt = ExerciseAttempt(user_id=user.user_id, exercise_id=ex.exercise_id, language_code=ex.language_code, answer=safe_answer)
     if not outcome.needs_llm:
         attempt.grading_status, attempt.graded_by = "graded", "rule"
         attempt.is_correct, attempt.score = outcome.is_correct, outcome.score

@@ -52,6 +52,7 @@ class ExerciseAttempt(Base):
     __table_args__ = (
         CheckConstraint("graded_by IN ('rule', 'llm', 'pending')", name="graded_by_valid"),
         CheckConstraint("grading_status IN ('graded', 'pending')", name="grading_status_valid"),
+        CheckConstraint("attempt_index >= 1 AND attempt_index <= 3", name="attempt_index_range"),
         Index("ix_exercise_attempts_user_created", "user_id", "created_at"),
     )
 
@@ -67,6 +68,7 @@ class ExerciseAttempt(Base):
     feedback: Mapped[Any] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
     error_types: Mapped[Any] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
     latency_ms: Mapped[int | None] = mapped_column(Integer)
+    attempt_index: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.clock_timestamp())
 
     def __repr__(self) -> str:  # không in câu trả lời

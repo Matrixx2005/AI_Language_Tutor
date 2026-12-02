@@ -1,0 +1,82 @@
+# Tuần 12 (Mục 5 — sau đăng ký): Gợi ý sửa lỗi 2 cấp + giải thích ngắn cho 19 loại lỗi taxonomy.
+# Tách riêng khỏi languages/en.yaml để giữ nguyên hash đóng băng Tuần 7 (eval_freeze.py --check).
+# Trạng thái: nháp chưa duyệt (KHÔNG hiển thị nhãn chưa duyệt trên giao diện).
+version: "v1"
+review_status: "unreviewed"
+error_hints:
+  article:
+    hint_l1_vi: "Kiểm tra xem trước danh từ đếm được số ít có cần a, an hay the không nhé."
+    hint_l2_vi: "Dùng an trước âm nguyên âm (a, e, i, o, u), a trước phụ âm, the khi đã xác định."
+    explain_vi: "Danh từ đếm được số ít thường cần mạo từ a, an hoặc the đứng trước."
+  plural_countable:
+    hint_l1_vi: "Xem danh từ này đang ở số ít hay số nhiều (có nhiều hơn một không) nhé."
+    hint_l2_vi: "Danh từ số nhiều thường thêm -s hoặc -es; danh từ không đếm được như water không thêm -s."
+    explain_vi: "Khi nói từ hai vật trở lên, ta chuyển danh từ đếm được sang dạng số nhiều."
+  subject_verb_agreement:
+    hint_l1_vi: "Nhìn lại chủ ngữ là số ít (he, she, it) hay số nhiều (they, we) nhé."
+    hint_l2_vi: "Ở thì hiện tại đơn, chủ ngữ he/she/it thường đi với động từ thêm -s/-es hoặc is/has."
+    explain_vi: "Động từ cần hòa hợp với chủ ngữ số ít hoặc số nhiều trong câu."
+  tense_form:
+    hint_l1_vi: "Xem câu này đang kể chuyện hôm nay, hôm qua hay đang diễn ra nhé."
+    hint_l2_vi: "Chú ý dấu hiệu thời gian như yesterday (quá khứ), every day (hiện tại) để chọn dạng động từ."
+    explain_vi: "Thì của động từ cần khớp với mốc thời gian được nhắc tới trong câu."
+  missing_be_auxiliary:
+    hint_l1_vi: "Kiểm tra xem câu đã có động từ to be (am/is/are) hoặc trợ động từ (do/does/did) chưa nhé."
+    hint_l2_vi: "Trước tính từ hoặc danh từ cần có am/is/are; câu hỏi và phủ định cần do/does/did."
+    explain_vi: "Tiếng Anh cần động từ to be hoặc trợ động từ để câu đầy đủ ngữ pháp."
+  preposition:
+    hint_l1_vi: "Chú ý từ chỉ thời gian hoặc vị trí nhỏ như in, on, at, to nhé."
+    hint_l2_vi: "Gợi ý: at cho giờ, on cho ngày/thứ, in cho tháng/năm hoặc bên trong một nơi."
+    explain_vi: "Giới từ giúp nối đúng vị trí, thời gian hoặc hướng di chuyển trong câu."
+  word_order:
+    hint_l1_vi: "Thử sắp xếp lại thứ tự Chủ ngữ → Động từ → Tân ngữ xem câu đã trôi chưa nhé."
+    hint_l2_vi: "Tính từ đứng trước danh từ; trong câu hỏi, trợ động từ thường đứng trước chủ ngữ."
+    explain_vi: "Trật tự từ chuẩn giúp người nghe hiểu rõ ai làm gì và ở đâu."
+  comparison:
+    hint_l1_vi: "Xem câu đang so sánh hai vật (hơn) hay từ ba vật trở lên (nhất) nhé."
+    hint_l2_vi: "Tính từ ngắn thêm -er than / the -est; tính từ dài dùng more ... than / the most ..."
+    explain_vi: "Dạng so sánh hơn cần than, còn so sánh nhất thường đi cùng mạo từ the."
+  pronoun_possessive:
+    hint_l1_vi: "Kiểm tra đại từ chỉ người (he/she/they) hoặc từ chỉ sở hữu (my/his/her) nhé."
+    hint_l2_vi: "Trước danh từ dùng tính từ sở hữu (my, your, his, her, our, their) thay vì đại từ chủ ngữ."
+    explain_vi: "Đại từ và từ sở hữu cần khớp với người hoặc vật đang được nói tới."
+  modal_verb:
+    hint_l1_vi: "Sau can, must, should, động từ đứng ngay phía sau ở dạng nào nhỉ?"
+    hint_l2_vi: "Sau động từ khuyết thiếu (can/must/should), luôn dùng động từ nguyên mẫu không to và không thêm -s."
+    explain_vi: "Động từ theo sau can, must, should luôn giữ nguyên mẫu không chia."
+  conditional:
+    hint_l1_vi: "Xem mệnh đề có if và mệnh đề kết quả đã khớp cặp thì với nhau chưa nhé."
+    hint_l2_vi: "Câu điều kiện loại 1 dùng If + hiện tại đơn, vế còn lại dùng will + động từ nguyên mẫu."
+    explain_vi: "Hai vế của câu điều kiện cần phối hợp đúng cặp thì theo tình huống."
+  passive:
+    hint_l1_vi: "Xem chủ ngữ tự làm hành động hay đang được/bị tác động nhé."
+    hint_l2_vi: "Câu bị động có dạng be (is/are/was/were) + động từ cột 3 (V3/V-ed)."
+    explain_vi: "Cấu trúc bị động luôn gồm động từ to be chia theo thì cộng quá khứ phân từ."
+  verb_pattern:
+    hint_l1_vi: "Kiểm tra xem động từ đứng trước cần theo sau bằng V-ing hay to + V nhé."
+    hint_l2_vi: "Ví dụ: like/enjoy thường đi với V-ing; want/decide thường đi với to + động từ nguyên mẫu."
+    explain_vi: "Mỗi động từ trong tiếng Anh có mẫu kết hợp riêng với V-ing hoặc to-V."
+  linking_clause:
+    hint_l1_vi: "Kiểm tra từ nối giữa hai ý như who, which, that, because hoặc but nhé."
+    hint_l2_vi: "Dùng who cho người, which cho vật, và giữ trật tự câu khẳng định sau từ nối."
+    explain_vi: "Từ nối đúng giúp ghép hai mệnh đề rõ nghĩa và tự nhiên hơn."
+  quantity_degree:
+    hint_l1_vi: "Xem lại từ chỉ số lượng hoặc mức độ như too, enough, many, much, there is/are nhé."
+    hint_l2_vi: "Dùng too trước tính từ, enough sau tính từ; many cho đếm được, much cho không đếm được."
+    explain_vi: "Từ chỉ lượng và mức độ có vị trí riêng và phân biệt danh từ đếm được."
+  future_form:
+    hint_l1_vi: "Câu này nói về kế hoạch tương lai — thử kiểm tra will hoặc be going to nhé."
+    hint_l2_vi: "Sau will và be going to đều dùng động từ nguyên mẫu không thêm -s hay -ed."
+    explain_vi: "Để nói về tương lai, ta dùng will hoặc be going to cộng động từ nguyên mẫu."
+  spelling_capitalization:
+    hint_l1_vi: "Soát lại chính tả từng chữ cái và chữ viết hoa đầu câu hoặc từ I nhé."
+    hint_l2_vi: "Đọc chậm từng chữ trong từ bạn vừa gõ xem có thiếu hay đảo chữ cái nào không."
+    explain_vi: "Viết đúng chính tả và viết hoa đầu câu giúp câu tiếng Anh rõ ràng hơn."
+  word_choice_literal:
+    hint_l1_vi: "Thử nghĩ cách diễn đạt tự nhiên trong tiếng Anh thay vì dịch từng chữ nhé."
+    hint_l2_vi: "Kiểm tra xem từ bạn chọn có đúng nghĩa trong ngữ cảnh câu này không."
+    explain_vi: "Một số cụm từ tiếng Anh có cách dùng riêng khác với dịch từng chữ từ tiếng Việt."
+  other:
+    hint_l1_vi: "Đọc lại câu thật chậm và kiểm tra các từ khóa chính trong đề nhé."
+    hint_l2_vi: "Thử đối chiếu câu của bạn với mẫu câu quen thuộc trong thẻ học nhanh nhé."
+    explain_vi: "Mỗi lần thử lại giúp bạn nhận ra điểm cần chú ý và nhớ bài lâu hơn."

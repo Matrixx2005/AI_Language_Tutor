@@ -36,6 +36,10 @@ class LearnerProfile(Base):
             "char_length(buddy_name) >= 1 AND char_length(buddy_name) <= 14",
             name="buddy_name_length",
         ),
+        CheckConstraint(
+            "age_group IN ('child', 'teen', 'adult')",
+            name="age_group_valid",
+        ),
     )
 
     # 1:1 với users. Không cascade khi xóa user: chính sách xóa tài khoản chưa được chốt
@@ -55,6 +59,8 @@ class LearnerProfile(Base):
     buddy_kind: Mapped[str] = mapped_column(String(16), default="dino", server_default="dino")
     buddy_color: Mapped[str] = mapped_column(String(16), default="cam", server_default="cam")
     buddy_name: Mapped[str] = mapped_column(String(14), default="Bé Mèo", server_default="Bé Mèo")
+    # Tuần 12 (Mục 4): nhóm tuổi tự chọn (child | teen | adult), KHÔNG thu thập ngày sinh.
+    age_group: Mapped[str] = mapped_column(String(16), default="child", server_default="child")
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )

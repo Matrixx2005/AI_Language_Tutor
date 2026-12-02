@@ -19,6 +19,7 @@ BUDDY_NAME_MAX_LENGTH = 14
 
 BuddyKind = Literal["dino", "turtle", "bunny"]
 BuddyColor = Literal["cam", "xanh_la", "xanh_duong", "hong", "tim", "vang"]
+AgeGroup = Literal["child", "teen", "adult"]
 
 LEARNING_GOAL_MAX_LENGTH = 1000
 LearningGoal = Annotated[
@@ -42,6 +43,7 @@ class ProfileRead(BaseModel):
     buddy_kind: BuddyKind = "dino"
     buddy_color: BuddyColor = "cam"
     buddy_name: str = "Bé Mèo"
+    age_group: AgeGroup = "child"
     created_at: datetime
     updated_at: datetime
 
@@ -70,6 +72,7 @@ class ProfileUpdate(BaseModel):
     current_level_code: LevelCode | None = None
     daily_goal: int | None = Field(default=None, ge=1, le=50)
     vocab_daily_new_limit: int | None = Field(default=None, ge=1, le=20)
+    age_group: AgeGroup | None = None
 
     @field_validator("current_level_code")
     @classmethod

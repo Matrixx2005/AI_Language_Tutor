@@ -42,6 +42,7 @@ def to_profile_read(user: User) -> ProfileRead:
         buddy_kind=getattr(profile, "buddy_kind", None) or "dino",
         buddy_color=getattr(profile, "buddy_color", None) or "cam",
         buddy_name=getattr(profile, "buddy_name", None) or BUDDY_DEFAULT_NAMES.get(getattr(profile, "buddy_kind", "dino"), "Bé Mèo"),
+        age_group=getattr(profile, "age_group", None) or "child",
         created_at=user.created_at,
         updated_at=max(user.updated_at, profile.updated_at),
     )
@@ -104,6 +105,8 @@ def update_profile(session: Session, user: User, data: ProfileUpdate) -> Profile
         profile.daily_goal = changes["daily_goal"]
     if changes.get("vocab_daily_new_limit") is not None:
         profile.vocab_daily_new_limit = changes["vocab_daily_new_limit"]
+    if changes.get("age_group") is not None:
+        profile.age_group = changes["age_group"]
 
     session.commit()
     session.refresh(user)
