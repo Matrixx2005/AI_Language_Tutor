@@ -63,6 +63,14 @@
       ],
       "review_status": "unreviewed",
       "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "name": "Kids Topics v1 (Week 12)",
+      "license": "CC BY 4.0",
+      "output_file": "data/extended/kids_topics_v1.json",
+      "output_sha256": "f732e022c505e63d96a31e8a65bcd6e36294e7cee494f29faab6d14a01fdca65",
+      "topic_count": 8,
+      "review_status": "unreviewed"
     }
   ]
 }

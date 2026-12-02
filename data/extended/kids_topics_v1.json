@@ -1,0 +1,99 @@
+{
+  "version": "v1",
+  "license": "CC BY 4.0",
+  "review_status": "unreviewed",
+  "note": "Chủ đề từ vựng trẻ em tự biên soạn (<= 60 từ/chủ đề, chưa duyệt bởi giáo viên).",
+  "topics": [
+    {
+      "id": "animals",
+      "name_vi": "Động vật",
+      "words": [
+        {"word": "cat", "meaning_vi": "con mèo", "example_en": "My cat sleeps on the bed.", "svg_icon": "cat"},
+        {"word": "dog", "meaning_vi": "con chó", "example_en": "The brown dog runs fast.", "svg_icon": "dog"},
+        {"word": "bird", "meaning_vi": "con chim", "example_en": "A small bird sings in the tree.", "svg_icon": "bird"},
+        {"word": "fish", "meaning_vi": "con cá", "example_en": "The little fish swims in the water.", "svg_icon": "fish"},
+        {"word": "duck", "meaning_vi": "con vịt", "example_en": "Two yellow ducks swim together."},
+        {"word": "rabbit", "meaning_vi": "con thỏ", "example_en": "The white rabbit likes carrots."}
+      ]
+    },
+    {
+      "id": "colors",
+      "name_vi": "Màu sắc",
+      "words": [
+        {"word": "red", "meaning_vi": "màu đỏ", "example_en": "I have a red ball."},
+        {"word": "blue", "meaning_vi": "màu xanh dương", "example_en": "The sky is blue today."},
+        {"word": "green", "meaning_vi": "màu xanh lá", "example_en": "The grass is green."},
+        {"word": "yellow", "meaning_vi": "màu vàng", "example_en": "The bright sun is yellow.", "svg_icon": "sun"},
+        {"word": "orange", "meaning_vi": "màu cam", "example_en": "My bag is orange."},
+        {"word": "pink", "meaning_vi": "màu hồng", "example_en": "She likes pink flowers."}
+      ]
+    },
+    {
+      "id": "family",
+      "name_vi": "Gia đình",
+      "words": [
+        {"word": "mother", "meaning_vi": "mẹ", "example_en": "My mother cooks warm soup."},
+        {"word": "father", "meaning_vi": "bố", "example_en": "My father reads a story with me."},
+        {"word": "sister", "meaning_vi": "chị / em gái", "example_en": "My sister draws cute animals."},
+        {"word": "brother", "meaning_vi": "anh / em trai", "example_en": "My brother plays football."},
+        {"word": "family", "meaning_vi": "gia đình", "example_en": "We eat dinner with our family."}
+      ]
+    },
+    {
+      "id": "food",
+      "name_vi": "Đồ ăn",
+      "words": [
+        {"word": "apple", "meaning_vi": "quả táo", "example_en": "I eat a sweet apple.", "svg_icon": "apple"},
+        {"word": "rice", "meaning_vi": "cơm", "example_en": "We eat hot rice for lunch."},
+        {"word": "milk", "meaning_vi": "sữa", "example_en": "He drinks fresh milk every morning."},
+        {"word": "bread", "meaning_vi": "bánh mì", "example_en": "She likes soft bread."},
+        {"word": "water", "meaning_vi": "nước", "example_en": "Drink clean water after class."}
+      ]
+    },
+    {
+      "id": "school",
+      "name_vi": "Trường học",
+      "words": [
+        {"word": "book", "meaning_vi": "quyển sách", "example_en": "Open your English book.", "svg_icon": "book"},
+        {"word": "pencil", "meaning_vi": "bút chì", "example_en": "I write with a yellow pencil."},
+        {"word": "desk", "meaning_vi": "bàn học", "example_en": "My notebook is on the desk."},
+        {"word": "teacher", "meaning_vi": "thầy / cô giáo", "example_en": "Our teacher is very kind."},
+        {"word": "class", "meaning_vi": "lớp học", "example_en": "We learn new words in class."}
+      ]
+    },
+    {
+      "id": "body",
+      "name_vi": "Cơ thể",
+      "words": [
+        {"word": "hand", "meaning_vi": "bàn tay", "example_en": "Wash your hands before dinner."},
+        {"word": "eye", "meaning_vi": "mắt", "example_en": "Close your eyes and listen."},
+        {"word": "ear", "meaning_vi": "tai", "example_en": "The rabbit has two long ears."},
+        {"word": "nose", "meaning_vi": "mũi", "example_en": "Touch your nose."},
+        {"word": "smile", "meaning_vi": "nụ cười", "example_en": "She has a happy smile."}
+      ]
+    },
+    {
+      "id": "weather",
+      "name_vi": "Thời tiết",
+      "words": [
+        {"word": "sun", "meaning_vi": "mặt trời", "example_en": "The sun shines bright today.", "svg_icon": "sun"},
+        {"word": "rain", "meaning_vi": "mưa", "example_en": "I like the sound of soft rain."},
+        {"word": "cloud", "meaning_vi": "đám mây", "example_en": "Look at the big white cloud."},
+        {"word": "wind", "meaning_vi": "gió", "example_en": "The cool wind blows gently."},
+        {"word": "tree", "meaning_vi": "cái cây", "example_en": "A green tree stands in the yard.", "svg_icon": "tree"},
+        {"word": "star", "meaning_vi": "ngôi sao", "example_en": "We see bright stars at night.", "svg_icon": "star"}
+      ]
+    },
+    {
+      "id": "toys",
+      "name_vi": "Đồ chơi",
+      "words": [
+        {"word": "ball", "meaning_vi": "quả bóng", "example_en": "Let us play with the red ball.", "svg_icon": "ball"},
+        {"word": "car", "meaning_vi": "xe ô tô đồ chơi", "example_en": "He has a small blue car.", "svg_icon": "car"},
+        {"word": "house", "meaning_vi": "ngôi nhà khối xếp", "example_en": "We build a tall toy house.", "svg_icon": "house"},
+        {"word": "block", "meaning_vi": "khối xếp", "example_en": "Stack three green blocks together."},
+        {"word": "kite", "meaning_vi": "cái diều", "example_en": "The kite flies high in the sky."}
+      ]
+    }
+  ]
+}

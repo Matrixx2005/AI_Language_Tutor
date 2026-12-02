@@ -19,6 +19,7 @@ Dự án sử dụng các thư viện mã nguồn mở và tài nguyên sau (kh�
 | **NGSL 1.2** (`data/extended/ngsl_1_2.json`, Browne, Culligan & Phillips) | **CC BY-SA 4.0** | Danh sách 2.808 từ cốt lõi để gán mức A1–B1 và hỗ trợ chế độ `vocab` (Tuần 9) |
 | **Tatoeba EN–VI** (`data/extended/tatoeba_en_vi.json`, qua ManyThings, không audio) | **CC BY 2.0 FR** | 5.629 câu song ngữ Anh–Việt đã lọc cho ví dụ `vocab`, chép chính tả và bài tập nháp chưa duyệt (Tuần 9–10) |
 | **Nghĩa Việt NGSL & Gói bài ngắn (Tuần 10)** (`data/extended/vocab_glosses_vi.json`, `data/extended/packs/*.json`) | **CC BY-SA 4.0** | Nội dung do AI soạn trên cơ sở NGSL 1.2, gắn nhãn `AI soạn, chưa duyệt` (chờ chủ dự án duyệt) |
+| **Chủ đề từ vựng trẻ em (Tuần 12)** (`data/extended/kids_topics_v1.json`) | **CC BY 4.0** | 8 chủ đề cơ bản tự biên soạn (≤ 60 từ/chủ đề), kèm 12 hình SVG khối xếp vẽ tay, mặc định `unreviewed` |
 | **Nhân vật Rùa Bảo (2D SVG & 3D mã nguồn)** | MIT (nguyên bản của dự án) | Không sao chép hay mô phỏng thương hiệu/nhân vật có sẵn |
 
 ## Lưu ý về giấy phép kho mở rộng (`data/extended/`) và tác động tới `LICENSE`
