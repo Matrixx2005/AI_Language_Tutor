@@ -15,6 +15,7 @@ from app.core.csrf import CSRF_COOKIE, CSRF_HEADER, SESSION_COOKIE, verify_csrf
 from app.core.errors import error_body, register_error_handlers
 from app.core.limits import AppLimits
 from app.core.log_config import configure_logging
+from app.core.startup import check_multi_worker_guard
 
 
 def create_app() -> FastAPI:
@@ -22,6 +23,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     # Thiếu JWT_SECRET thì dừng ngay khi khởi động, không chạy với secret rỗng/yếu.
     settings.require_jwt_secret()
+    check_multi_worker_guard(settings)
 
     app = FastAPI(title=settings.app_name)
     # Bộ giới hạn tần suất của app này (trong bộ nhớ, một tiến trình). Xem app/core/limits.py.

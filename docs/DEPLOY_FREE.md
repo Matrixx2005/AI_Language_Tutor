@@ -3,6 +3,7 @@
 Kiến trúc 0 đồng cho đồ án:
 - **Frontend tĩnh:** Vercel (Hobby miễn phí, phi thương mại) phục vụ `frontend/dist` và cấu hình rewrite `/api/*`, `/health` trong [`frontend/vercel.json`](../frontend/vercel.json) về tunnel backend. Nhờ rewrite cùng nguồn, trình duyệt giữ được cookie `HttpOnly` (`alt_session`) + `alt_csrf` mà không gặp lỗi third-party cookie.
 - **Backend + DB + Qdrant:** chạy trên máy cá nhân (hoặc VPS ≥ 4 GB RAM, vì BGE-M3 chiếm ~2,1 GB RAM) với **1 worker** (`--workers 1`) bằng [`docker-compose.prod.yml`](../docker-compose.prod.yml) và [`scripts/start_public.ps1`](../scripts/start_public.ps1).
+  - **Ràng buộc bắt buộc (A6/R6):** **giới hạn tốc độ nằm trong bộ nhớ 1 tiến trình** (`app.state.limits`). Nếu chạy `WEB_CONCURRENCY > 1` hoặc `--workers > 1`, backend sẽ ghi cảnh báo rõ ràng và ở `ENVIRONMENT=production` sẽ **từ chối khởi động** trừ khi đặt tường minh `ALLOW_MULTI_WORKER=true`.
 - **Tunnel công khai (chỉ cổng `127.0.0.1:8000`, KHÔNG tunnel 5432/6333):**
   - **Ưu tiên:** `ngrok` gói miễn phí với **tên miền dev cố định** (`NGROK_DOMAIN` trong `.env.production`) — không phải sửa `frontend/vercel.json` và redeploy Vercel mỗi lần khởi động lại.
   - **Dự phòng:** Cloudflare Quick Tunnel (`cloudflared tunnel --url http://127.0.0.1:8000`) — không cần tài khoản nhưng **URL `https://*.trycloudflare.com` đổi mỗi lần chạy**, cần cập nhật lại `frontend/vercel.json` và redeploy.
