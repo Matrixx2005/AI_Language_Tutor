@@ -12,7 +12,7 @@ import { ExerciseRunner } from '../components/ExerciseRunner'
 import { QuickLessonCard } from '../components/QuickLessonCard'
 import { ResultPanel } from '../components/ResultPanel'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
-import { BrickBadge, BrickButton, BrickCard, BrickProgress } from '../components/ui'
+import { BrickBadge, BrickButton, BrickCard, ProgressBar } from '../components/ui'
 import { COPY } from '../copy/vi'
 import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
@@ -159,7 +159,7 @@ export function PracticeSetPage() {
           )}
         </div>
         {total > 0 && !finished && (
-          <BrickBadge variant="blue" aria-label={`Tiến độ ${index + 1} trên ${total}`}>
+          <BrickBadge variant="blue">
             {COPY.PRACTICE_PROGRESS(index + 1, total)}
           </BrickBadge>
         )}
@@ -195,7 +195,7 @@ export function PracticeSetPage() {
 
       {!loading && !loadError && total > 0 && !finished && currentExercise && (
         <>
-          <BrickProgress
+          <ProgressBar
             value={index + (flow.result ? 1 : 0)}
             max={total}
             label={COPY.PRACTICE_PROGRESS(index + 1, total)}
