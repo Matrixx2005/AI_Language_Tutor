@@ -11,6 +11,7 @@ from app.core.languages import get_language_config
 from app.core.security import burn_password_check, hash_password, verify_password
 from app.models import LearnerProfile, User
 from app.schemas.auth import LoginRequest, RegisterRequest
+from app.services.invites import consume_invite_code
 
 
 # Tạo lỗi mới mỗi lần raise (không dùng chung instance giữa các request).
@@ -22,9 +23,24 @@ def invalid_credentials() -> AppError:
     return AppError(401, "invalid_credentials", "Email hoặc mật khẩu không đúng.")
 
 
-def register_user(session: Session, data: RegisterRequest) -> User:
+def invite_exhausted() -> AppError:
+    return AppError(403, "invite_exhausted", "Mã mời không hợp lệ hoặc đã hết lượt sử dụng.")
+
+
+def register_user(
+    session: Session,
+    data: RegisterRequest,
+    *,
+    invite_match: tuple[str, int] | None = None,
+) -> User:
     if session.scalar(select(User.user_id).where(User.email == data.email)) is not None:
         raise email_taken()
+
+    if invite_match is not None:
+        code_hash, max_uses = invite_match
+        if not consume_invite_code(session, code_hash, max_uses):
+            session.rollback()
+            raise invite_exhausted()
 
     language = get_language_config(get_settings().default_language_code)
     user = User(

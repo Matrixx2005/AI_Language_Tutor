@@ -2,9 +2,10 @@
 from app.models.chat import ChatMessageRow, ChatSession
 from app.models.exercise import ErrorEvent, Exercise, ExerciseAttempt
 from app.models.feedback import Feedback
+from app.models.invite import InviteCodeUsage
 from app.models.learning import LlmUsage, ReviewItem, TopicMastery
 from app.models.learner_profile import LearnerProfile
 from app.models.placement import PlacementResult, Question
 from app.models.user import User
 
-__all__ = ["ChatMessageRow", "ChatSession", "ErrorEvent", "Exercise", "ExerciseAttempt", "Feedback", "LlmUsage", "ReviewItem", "TopicMastery", "LearnerProfile", "PlacementResult", "Question", "User"]
+__all__ = ["ChatMessageRow", "ChatSession", "ErrorEvent", "Exercise", "ExerciseAttempt", "Feedback", "InviteCodeUsage", "LlmUsage", "ReviewItem", "TopicMastery", "LearnerProfile", "PlacementResult", "Question", "User"]

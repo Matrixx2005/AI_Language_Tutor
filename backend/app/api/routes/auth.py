@@ -12,6 +12,7 @@ from app.core.security import create_access_token
 from app.schemas.auth import LoginRequest, RegisterRequest, TokenResponse, normalize_email
 from app.schemas.profile import ProfileRead
 from app.services import auth as auth_service
+from app.services.invites import match_invite_code
 from app.services.profile import to_profile_read
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -37,13 +38,9 @@ AUTH_LIMITED_MESSAGE = "Bạn đã thử quá nhiều lần. Vui lòng thử l�
 INVITE_ERROR_MESSAGE = "Mã mời không hợp lệ hoặc đã hết lượt sử dụng."
 
 
-def is_valid_invite_code(submitted: str | None, configured_codes: str) -> bool:
-    """So sánh hằng thời gian mã mời người dùng nhập với danh sách mã mời cấu hình (B3')."""
-    if not submitted or not submitted.strip():
-        return False
-    candidate = submitted.strip()
-    valid_list = [c.strip() for c in configured_codes.split(",") if c.strip()]
-    return any(hmac.compare_digest(candidate, valid) for valid in valid_list)
+def is_valid_invite_code(submitted: str | None, configured_codes: str, default_max_uses: int = 5) -> bool:
+    """So sánh hằng thời gian mã mời người dùng nhập với danh sách mã mời cấu hình (B3' + Tuần 9 vá 1)."""
+    return match_invite_code(submitted, configured_codes, default_max_uses) is not None
 
 
 def _cookie_secure(settings) -> bool:
@@ -60,16 +57,20 @@ def register(
     limits: Limits,
 ) -> ProfileRead:
     """Tạo tài khoản và hồ sơ học tập. Mật khẩu 8–128 ký tự, không trùng email.
-    Khi `INVITE_REQUIRED=true`: yêu cầu mã mời hợp lệ (sai/thiếu → 400 `invite_invalid`)."""
+    Khi `INVITE_REQUIRED=true`: yêu cầu mã mời hợp lệ còn lượt (sai hoặc hết lượt → 403 `invite_exhausted`,
+    cùng thông điệp chung để không lộ mã tồn tại hay không)."""
     settings = get_settings()
     ip = client_ip(request, settings.trusted_proxy_count)
     decision = limits.register_ip.hit(f"register-ip:{ip}")
     if not decision.allowed:
         log_rejection("register_ip", ip=ip, retry_after=decision.retry_after)
         raise rate_limit_error(429, "auth_rate_limited", AUTH_LIMITED_MESSAGE, decision.retry_after)
-    if settings.invite_required and not is_valid_invite_code(data.invite_code, settings.invite_codes):
-        raise AppError(400, "invite_invalid", INVITE_ERROR_MESSAGE)
-    return to_profile_read(auth_service.register_user(session, data))
+    invite_match: tuple[str, int] | None = None
+    if settings.invite_required:
+        invite_match = match_invite_code(data.invite_code, settings.invite_codes, settings.invite_default_max_uses)
+        if invite_match is None:
+            raise auth_service.invite_exhausted()
+    return to_profile_read(auth_service.register_user(session, data, invite_match=invite_match))
 
 
 @router.post("/login", response_model=TokenResponse)

@@ -60,7 +60,9 @@ class Settings(BaseSettings):
     cookie_secure: bool | None = None  # None = tự bật True khi ENVIRONMENT=production
     data_retention_days: int = Field(default=30, ge=1, le=365)
     invite_required: bool = False  # B3': bật chế độ mã mời khi mở bản demo công khai
-    invite_codes: str = ""  # danh sách mã mời hợp lệ cách nhau bằng dấu phẩy (đặt trong .env)
+    invite_codes: str = ""  # danh sách mã mời dạng "MA" hoặc "MA:SO_LUOT" cách nhau bằng dấu phẩy
+    invite_default_max_uses: int = Field(default=5, ge=1, le=10_000)  # số lượt mặc định khi mã mời không ghi ":SO_LUOT"
+    allow_multi_worker: bool = False  # A6: chỉ cho phép WEB_CONCURRENCY > 1 ở production khi đặt tường minh true
     log_format: Literal["text", "json"] = "text"
 
     # Giới hạn tần suất (Tuần 3, Buổi 4). 0 = tắt giới hạn đó. Bộ đếm phút/IP nằm trong bộ nhớ
