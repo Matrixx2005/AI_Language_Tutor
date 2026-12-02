@@ -3,10 +3,12 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Lightbulb, X } from 'lucide-react'
 import { api } from '../api/client'
+import { DictationPanel } from '../components/DictationPanel'
 import { ExerciseRunner } from '../components/ExerciseRunner'
 import { MascotSlot } from '../components/MascotSlot'
 import { ResultPanel } from '../components/ResultPanel'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
+import { TodayCard } from '../components/TodayCard'
 import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { isTypingTarget, reasonText } from '../lib/exercises'
@@ -18,6 +20,7 @@ import type { Exercise } from '../types'
 export function LearnPage() {
   const [params, setParams] = useSearchParams()
   const topic = params.get('topic')
+  const activeTab = params.get('tab') === 'dictation' ? 'dictation' : 'exercise'
   const navigate = useNavigate()
   const { errorNames, lessons } = useLanguageInfo()
   const [exercise, setExercise] = useState<Exercise | null>(null)
@@ -69,47 +72,87 @@ export function LearnPage() {
         </div>
       </header>
 
-      {topic && (
-        <p className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="chip status-info">Đang luyện: {lessonTitle(lessons, topic)}</span>
-          <button type="button" className="ghost-button" onClick={() => setParams({})}><X size={14} aria-hidden="true" />Bỏ lọc chủ đề</button>
-        </p>
-      )}
+      <TodayCard />
 
-      {state === 'loading' && <LoadingState label="Đang chọn bài cho bạn…" />}
-      {state === 'error' && loadError && <ErrorState error={loadError} onRetry={load} />}
-      {state === 'empty' && (
-        <EmptyState title="Chưa có bài phù hợp lúc này" action={topic ? <button type="button" className="feature-button" onClick={() => setParams({})}>Học chủ đề khác</button> : undefined}>
-          Ngân hàng bài tập chưa có bài cho lựa chọn này. Hãy thử lại sau hoặc trò chuyện với gia sư AI.
-        </EmptyState>
-      )}
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-2" role="tablist" aria-label="Chế độ học">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'exercise'}
+          className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === 'exercise' ? 'feature-button' : 'ghost-button'}`}
+          onClick={() => {
+            const next = new URLSearchParams(params)
+            next.delete('tab')
+            setParams(next)
+          }}
+        >
+          Bài tập
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'dictation'}
+          className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === 'dictation' ? 'feature-button' : 'ghost-button'}`}
+          onClick={() => {
+            const next = new URLSearchParams(params)
+            next.set('tab', 'dictation')
+            setParams(next)
+          }}
+        >
+          Chép chính tả
+        </button>
+        <Link to="/packs" className="ghost-button ml-auto min-h-11 text-sm font-semibold">
+          Gói bài ngắn
+        </Link>
+      </div>
 
-      {state === 'ready' && exercise && (
+      {activeTab === 'dictation' ? (
+        <DictationPanel />
+      ) : (
         <>
-          <div className="feature-card flex items-start gap-3 px-5 py-4" role="note" aria-label="Vì sao có bài này">
-            <Lightbulb size={20} aria-hidden="true" className="mt-0.5 shrink-0 accent-text" />
-            <div className="text-sm">
-              <p className="font-semibold strong-text">{reason.title}</p>
-              <p className="mt-0.5">{reason.detail}</p>
-              <p className="mt-1 muted-text">Chủ đề: {lessonTitle(lessons, exercise.document_id) || exercise.topic} · Trình độ {exercise.level_code}</p>
-            </div>
-          </div>
+          {topic && (
+            <p className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="chip status-info">Đang luyện: {lessonTitle(lessons, topic)}</span>
+              <button type="button" className="ghost-button" onClick={() => setParams({})}><X size={14} aria-hidden="true" />Bỏ lọc chủ đề</button>
+            </p>
+          )}
 
-          <section className="card px-5 py-6 sm:px-7" aria-label="Bài tập">
-            {flow.result ? (
-              <ResultPanel attempt={flow.result} errorNames={errorNames} pending={flow.pending} withMascot
-                onNext={load} onRegrade={flow.regradeNow}
-                onAskTutor={() => navigate(`/chat?attempt=${encodeURIComponent(flow.result!.attempt_id)}`)} />
-            ) : (
-              <ExerciseRunner key={exercise.exercise_id} exercise={exercise} submitting={flow.submitting}
-                onSubmit={(answer) => flow.submit(exercise.exercise_id, answer)} />
-            )}
-            {flow.error && <div className="mt-4"><ErrorState error={flow.error} compact /></div>}
-          </section>
+          {state === 'loading' && <LoadingState label="Đang chọn bài cho bạn…" />}
+          {state === 'error' && loadError && <ErrorState error={loadError} onRetry={load} />}
+          {state === 'empty' && (
+            <EmptyState title="Chưa có bài phù hợp lúc này" action={topic ? <button type="button" className="feature-button" onClick={() => setParams({})}>Học chủ đề khác</button> : undefined}>
+              Ngân hàng bài tập chưa có bài cho lựa chọn này. Hãy thử lại sau hoặc trò chuyện với gia sư AI.
+            </EmptyState>
+          )}
 
-          <p className="text-center text-sm muted-text">
-            Muốn xem lại lỗi hay gặp? <Link to="/errors" className="font-semibold accent-text underline-offset-2 hover:underline">Lỗi của tôi</Link>
-          </p>
+          {state === 'ready' && exercise && (
+            <>
+              <div className="feature-card flex items-start gap-3 px-5 py-4" role="note" aria-label="Vì sao có bài này">
+                <Lightbulb size={20} aria-hidden="true" className="mt-0.5 shrink-0 accent-text" />
+                <div className="text-sm">
+                  <p className="font-semibold strong-text">{reason.title}</p>
+                  <p className="mt-0.5">{reason.detail}</p>
+                  <p className="mt-1 muted-text">Chủ đề: {lessonTitle(lessons, exercise.document_id) || exercise.topic} · Trình độ {exercise.level_code}</p>
+                </div>
+              </div>
+
+              <section className="card px-5 py-6 sm:px-7" aria-label="Bài tập">
+                {flow.result ? (
+                  <ResultPanel attempt={flow.result} errorNames={errorNames} pending={flow.pending} withMascot
+                    onNext={load} onRegrade={flow.regradeNow}
+                    onAskTutor={() => navigate(`/chat?attempt=${encodeURIComponent(flow.result!.attempt_id)}`)} />
+                ) : (
+                  <ExerciseRunner key={exercise.exercise_id} exercise={exercise} submitting={flow.submitting}
+                    onSubmit={(answer) => flow.submit(exercise.exercise_id, answer)} />
+                )}
+                {flow.error && <div className="mt-4"><ErrorState error={flow.error} compact /></div>}
+              </section>
+
+              <p className="text-center text-sm muted-text">
+                Muốn xem lại lỗi hay gặp? <Link to="/errors" className="font-semibold accent-text underline-offset-2 hover:underline">Lỗi của tôi</Link>
+              </p>
+            </>
+          )}
         </>
       )}
     </div>

@@ -1,10 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Check, Target, UserRound } from 'lucide-react'
+import { ArrowUpRight, Check, ShieldCheck, Target, UserRound } from 'lucide-react'
 import { ApiRequestError, api } from '../api/client'
 import { FormMessage } from '../components/FormMessage'
 import { Loading } from '../components/Loading'
-import type { LevelOption, Profile } from '../types'
+import type { Dashboard, LevelOption, Profile, VocabSummary } from '../types'
 import { readFlag, writeFlag } from '../lib/prefs'
 
 function PrefToggle({ flag, label, hint }: { flag: 'reducedMotion' | 'hideMascot'; label: string; hint: string }) {
@@ -20,8 +20,11 @@ export function ProfilePage() {
   const [name, setName] = useState('')
   const [goal, setGoal] = useState('')
   const [level, setLevel] = useState('')
+  const [vocabLimit, setVocabLimit] = useState(5)
   const [levels, setLevels] = useState<LevelOption[]>([])
   const [levelsError, setLevelsError] = useState(false)
+  const [dashSummary, setDashSummary] = useState<Dashboard | null>(null)
+  const [vocabSummary, setVocabSummary] = useState<VocabSummary | null>(null)
   const [busy, setBusy] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -30,8 +33,14 @@ export function ProfilePage() {
   useEffect(() => {
     api.getMyProfile().then(async (data) => {
       setProfile(data); setName(data.display_name || ''); setGoal(data.learning_goal || ''); setLevel(data.current_level_code)
+      setVocabLimit(data.vocab_daily_new_limit ?? 5)
       // Trình độ hợp lệ lấy từ cấu hình ngôn ngữ của chính hồ sơ (languages/<code>.yaml).
       try { setLevels((await api.getLanguage(data.language_code)).levels) } catch { setLevelsError(true) }
+      try {
+        const [dRes, vRes] = await Promise.allSettled([api.dashboard(), api.vocabSummary()])
+        if (dRes.status === 'fulfilled') setDashSummary(dRes.value)
+        if (vRes.status === 'fulfilled') setVocabSummary(vRes.value)
+      } catch { /* phụ huynh tóm tắt là tùy chọn */ }
     }).catch((caught: unknown) => {
       if (!(caught instanceof ApiRequestError && caught.status === 401)) setError(caught instanceof Error ? caught.message : 'Không tải được hồ sơ.')
     }).finally(() => setLoading(false))
@@ -40,8 +49,15 @@ export function ProfilePage() {
   async function submit(event: FormEvent) {
     event.preventDefault(); setBusy(true); setError(''); setNotice('')
     try {
-      const updated = await api.updateMyProfile({ display_name: name.trim() || null, learning_goal: goal.trim() || null, current_level_code: level.trim() })
+      const clampedLimit = Math.max(1, Math.min(20, Number(vocabLimit) || 5))
+      const updated = await api.updateMyProfile({
+        display_name: name.trim() || null,
+        learning_goal: goal.trim() || null,
+        current_level_code: level.trim(),
+        vocab_daily_new_limit: clampedLimit,
+      })
       setProfile(updated); setName(updated.display_name || ''); setGoal(updated.learning_goal || '')
+      setVocabLimit(updated.vocab_daily_new_limit ?? clampedLimit)
       setNotice('Hồ sơ của bạn đã được cập nhật.')
     } catch (caught) { setError(caught instanceof Error ? caught.message : 'Chưa lưu được thay đổi.') }
     finally { setBusy(false) }
@@ -60,7 +76,41 @@ export function ProfilePage() {
       <Link to="/placement" className="secondary-button">Kiểm tra đầu vào</Link>
       <Link to="/errors" className="secondary-button">Lỗi của tôi</Link>
       <Link to="/dashboard" className="secondary-button">Tiến bộ &amp; mục tiêu ngày</Link>
+      <Link to="/packs" className="secondary-button">Gói bài ngắn &amp; phiếu in</Link>
     </nav>
+    <section aria-labelledby="parent-area" className="card mb-6 px-5 py-4 space-y-3">
+      <div className="flex items-center gap-2">
+        <ShieldCheck size={18} className="text-[#28765c]" aria-hidden="true" />
+        <h2 id="parent-area" className="text-lg font-semibold">Khu vực phụ huynh</h2>
+      </div>
+      <p className="text-sm text-[var(--base-muted)]">
+        Tóm tắt nhanh tiến độ, giới hạn từ mới mỗi ngày, và quyền xuất hoặc xóa toàn bộ dữ liệu học tập. Không thu âm giọng nói, không quảng cáo.
+      </p>
+      {(dashSummary || vocabSummary) && (
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-center">
+          <div className="rounded-xl bg-[#f4f8f5] p-3">
+            <dt className="text-xs text-[var(--base-muted)]">Bài hôm nay</dt>
+            <dd className="text-lg font-semibold">{dashSummary ? `${dashSummary.done_today}/${dashSummary.daily_goal}` : '—'}</dd>
+          </div>
+          <div className="rounded-xl bg-[#f4f8f5] p-3">
+            <dt className="text-xs text-[var(--base-muted)]">Chuỗi ngày</dt>
+            <dd className="text-lg font-semibold">{dashSummary ? dashSummary.streak_days : '—'}</dd>
+          </div>
+          <div className="rounded-xl bg-[#f4f8f5] p-3">
+            <dt className="text-xs text-[var(--base-muted)]">Từ đã học</dt>
+            <dd className="text-lg font-semibold">{vocabSummary ? vocabSummary.total_started : '—'}</dd>
+          </div>
+          <div className="rounded-xl bg-[#f4f8f5] p-3">
+            <dt className="text-xs text-[var(--base-muted)]">Từ đã thuộc</dt>
+            <dd className="text-lg font-semibold">{vocabSummary ? vocabSummary.mastered : '—'}</dd>
+          </div>
+        </dl>
+      )}
+      <div className="flex flex-wrap gap-3 pt-1">
+        <Link to="/privacy" className="secondary-button text-sm">Quyền riêng tư &amp; an toàn trẻ em</Link>
+        <Link to="/account/delete" className="secondary-button text-sm">Xuất / Xóa tài khoản</Link>
+      </div>
+    </section>
     <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
       <aside className="rounded-[1.75rem] bg-[#234d40] p-7 text-white sm:p-8"><span className="grid size-12 place-items-center rounded-2xl bg-white/10"><UserRound /></span><p className="mt-7 text-sm text-white/60">Tài khoản</p><h2 className="mt-1 break-all text-xl font-semibold">{profile?.display_name || profile?.email}</h2>{profile?.display_name && <p className="mt-1 break-all text-sm text-white/65">{profile.email}</p>}
         <div className="mt-8 border-t border-white/15 pt-6"><p className="text-sm text-white/60">Ngôn ngữ đang học</p><p className="mt-2 flex items-center gap-2 font-medium">{profile?.language_code.toUpperCase()} <ArrowUpRight size={16} className="text-[#a4d4b9]" /></p></div>
@@ -78,6 +128,10 @@ export function ProfilePage() {
               {levels.map((option) => <option key={option.code} value={option.code}>{option.code} — {option.display_name_vi}</option>)}
             </select>
             <span className="mt-1.5 block text-xs font-normal text-[#87958f]">{levelsError ? 'Chưa tải được danh sách trình độ; trình độ hiện tại được giữ nguyên.' : 'Chọn trình độ bạn đang học.'}</span>
+          </label>
+          <label className="field-label">Số từ mới mỗi ngày (1–20)
+            <input type="number" min={1} max={20} className="field-input" value={vocabLimit} onChange={(e) => setVocabLimit(Number(e.target.value))} />
+            <span className="mt-1.5 block text-xs font-normal text-[#87958f]">Giới hạn thẻ từ vựng mới thêm vào mỗi ngày để không quá tải.</span>
           </label>
           <label className="field-label">Mục tiêu học tập<textarea className="field-input min-h-28 resize-y" maxLength={1000} value={goal} onChange={(e) => setGoal(e.target.value)} placeholder="Bạn muốn đạt được điều gì khi học?" /></label>
           <button disabled={busy || !profile} className="primary-button">{busy ? 'Đang lưu…' : 'Lưu thay đổi'}</button>

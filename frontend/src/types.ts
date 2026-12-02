@@ -8,6 +8,8 @@ export interface Profile {
   learning_goal: string | null
   /** Mục tiêu số bài mỗi ngày (Tuần 6A; 1–50). */
   daily_goal?: number
+  /** Giới hạn số thẻ từ vựng mới mỗi ngày (Tuần 10 C5; 1–20). */
+  vocab_daily_new_limit?: number
   created_at: string
   updated_at: string
 }
@@ -17,6 +19,7 @@ export interface ProfileUpdate {
   learning_goal?: string | null
   current_level_code?: string
   daily_goal?: number
+  vocab_daily_new_limit?: number
 }
 
 export interface LevelOption {
@@ -319,4 +322,123 @@ export interface ErrorSummary {
   accuracy_by_topic: Record<string, number | null>
   accuracy_by_type: Record<string, number | null>
   needs_practice: { document_id: string; errors: number; wrong: number; attempts: number; error_rate: number | null }[]
+}
+
+// ---------- Tuần 10: Từ vựng, Chép chính tả, Bài hôm nay, Gói bài ngắn ----------
+
+export interface VocabExample {
+  id: string
+  en: string
+  vi: string
+  source: string
+  review_status: string
+}
+
+export interface VocabCard {
+  word: string
+  ngsl_rank: number
+  level: string
+  level_note: string
+  pos: string
+  meaning_vi: string
+  common_mistake_vi: string
+  examples: VocabExample[]
+  review_status: string
+  box: number
+  due_at: string | null
+  lapses: number
+}
+
+export interface VocabSummary {
+  total_started: number
+  mastered: number
+  due_today: number
+  daily_new_limit: number
+}
+
+export interface DictationItem {
+  pair_id: string
+  level: string
+  vi_hint: string
+  speak_text: string
+  word_count: number
+  source: string
+  review_status: string
+  client_note: string
+}
+
+export interface DictationDiffToken {
+  status: 'ok' | 'wrong' | 'missing' | 'extra'
+  expected: string | null
+  actual: string | null
+}
+
+export interface DictationResult {
+  attempt_id: string
+  pair_id: string
+  expected_text: string
+  vi_translation: string
+  source: string
+  score: number
+  is_correct: boolean
+  diff: DictationDiffToken[]
+  error_types: string[]
+}
+
+export interface DailyPlanStep {
+  step_id: string
+  kind: 'review' | 'dictation' | 'vocab' | 'exercise'
+  ref_id: string
+  title: string
+  estimated_minutes: number
+  target_path: string
+  completed: boolean
+}
+
+export interface DailyPlan {
+  plan_date: string
+  completed_today: boolean
+  actual_actions_today: number
+  steps: DailyPlanStep[]
+  estimated_minutes: number
+  min_steps_to_complete: number
+  completed_steps: number
+  total_steps: number
+}
+
+export interface StoryPackSummary {
+  id: string
+  level: string
+  title: string
+  word_count: number
+  new_words_count: number
+  review_status: string
+  label: string
+}
+
+export interface StoryPackDetail {
+  id: string
+  level: string
+  title: string
+  sentences: { en: string; vi: string }[]
+  new_words: { word: string; meaning_vi: string }[]
+  quizzes: { id: string; question: string; options: string[] }[]
+  review_status: string
+  label: string
+}
+
+export interface StoryQuizResult {
+  attempt_id: string
+  pack_id: string
+  score: number
+  correct_count: number
+  total_questions: number
+  results: {
+    question_id: string
+    is_correct: boolean
+    selected: string | null
+    correct_answer: string
+    explanation_vi: string
+    suggested_error_type: string | null
+  }[]
 }

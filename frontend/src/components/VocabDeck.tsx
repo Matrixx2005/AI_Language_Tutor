@@ -1,0 +1,150 @@
+/** Tuần 10 (C2): Tab Từ vựng trong Ôn tập — thẻ lật Leitner, nghe phát âm, ví dụ Tatoeba, phím tắt, chạm ≥ 48px. */
+import { useCallback, useEffect, useState } from 'react'
+import { RotateCw, Volume2 } from 'lucide-react'
+import { api } from '../api/client'
+import { speakEnglish } from '../lib/speech'
+import type { VocabCard, VocabSummary } from '../types'
+
+export function VocabDeck() {
+  const [cards, setCards] = useState<VocabCard[]>([])
+  const [summary, setSummary] = useState<VocabSummary | null>(null)
+  const [index, setIndex] = useState(0)
+  const [flipped, setFlipped] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState('')
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    setNotice('')
+    try {
+      const [due, fresh, sum] = await Promise.all([api.vocabDue(20), api.vocabNew(), api.vocabSummary()])
+      const seen = new Set<string>()
+      const merged: VocabCard[] = []
+      for (const c of [...due, ...fresh]) {
+        if (!seen.has(c.word)) { seen.add(c.word); merged.push(c) }
+      }
+      setCards(merged)
+      setSummary(sum)
+      setIndex(0)
+      setFlipped(false)
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Chưa tải được thẻ từ vựng.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => { void load() }, [load])
+
+  const current = cards[index]
+
+  const submitAnswer = useCallback(async (remembered: boolean) => {
+    if (!current || busy) return
+    setBusy(true)
+    try {
+      const key = `${current.word}-${Date.now()}`
+      await api.vocabReview({ word: current.word, remembered, submission_key: key })
+      setFlipped(false)
+      setIndex((i) => i + 1)
+      setSummary(await api.vocabSummary())
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Chưa lưu được tiến độ từ vựng.')
+    } finally {
+      setBusy(false)
+    }
+  }, [current, busy])
+
+  useEffect(() => {
+    if (!current) return
+    function onKey(e: KeyboardEvent) {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (e.code === 'Space') { e.preventDefault(); setFlipped((f) => !f) }
+      else if (flipped && e.key === '1') { e.preventDefault(); void submitAnswer(false) }
+      else if (flipped && e.key === '2') { e.preventDefault(); void submitAnswer(true) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [current, flipped, submitAnswer])
+
+  if (loading) return <p className="py-6 text-sm muted-text">Đang tải thẻ từ vựng…</p>
+
+  return (
+    <section aria-label="Thẻ từ vựng" className="space-y-4">
+      {summary && (
+        <dl className="grid grid-cols-3 gap-3 text-center">
+          {[
+            ['Đã bắt đầu', summary.total_started],
+            ['Đã thuộc', summary.mastered],
+            ['Đến hạn hôm nay', summary.due_today],
+          ].map(([label, val]) => (
+            <div key={String(label)} className="feature-card px-3 py-3">
+              <dt className="text-xs muted-text">{label}</dt>
+              <dd className="text-xl font-semibold strong-text">{val}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {notice && <p role="alert" className="text-sm text-[#a14f3d]">{notice}</p>}
+
+      {!current ? (
+        <div className="card space-y-3 p-6 text-center">
+          <p className="font-semibold strong-text">Bạn đã học hết thẻ từ vựng trong phiên này!</p>
+          <button type="button" onClick={load} className="feature-button min-h-12">Tải lại danh sách</button>
+        </div>
+      ) : (
+        <div className="card space-y-5 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs muted-text">
+            <span>Thẻ {index + 1}/{cards.length} · Mức {current.level} (xấp xỉ NGSL #{current.ngsl_rank})</span>
+            <span>{current.review_status === 'unreviewed' ? 'AI soạn, chưa duyệt' : 'Đã duyệt'}</span>
+          </div>
+
+          <div className="rounded-2xl border border-[#dfe7e0] bg-[#f8fbf8] p-6 text-center">
+            <p className="text-3xl font-bold tracking-tight strong-text">{current.word}</p>
+            {current.pos && <p className="mt-1 text-xs uppercase tracking-wide muted-text">{current.pos}</p>}
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
+              <button type="button" onClick={() => speakEnglish(current.word)} className="secondary-button min-h-12 gap-2">
+                <Volume2 size={17} aria-hidden="true" /> Nghe từ
+              </button>
+              <button type="button" onClick={() => setFlipped((f) => !f)} className="feature-button min-h-12 gap-2">
+                <RotateCw size={16} aria-hidden="true" /> {flipped ? 'Ẩn nghĩa' : 'Lật xem nghĩa (Space)'}
+              </button>
+            </div>
+
+            {flipped && (
+              <div className="mt-5 space-y-3 border-t border-[#dfe7e0] pt-4 text-left text-sm">
+                <p><strong>Nghĩa tiếng Việt:</strong> {current.meaning_vi || 'Chưa có nghĩa tiếng Việt (xem ví dụ bên dưới).'}</p>
+                {current.common_mistake_vi && <p className="text-xs text-[#8a6d2f]"><strong>Lưu ý dễ nhầm:</strong> {current.common_mistake_vi}</p>}
+                {current.examples.length > 0 && (
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-semibold text-[#28765c]">Ví dụ (nguồn: Tatoeba):</p>
+                    <ul className="space-y-1 text-xs">
+                      {current.examples.map((ex) => (
+                        <li key={ex.id} className="rounded-lg bg-white p-2">
+                          <span className="font-medium">{ex.en}</span> — <span className="text-[#5f736b]">{ex.vi}</span>
+                          {ex.review_status === 'unreviewed' && <span className="ml-1.5 rounded bg-[#fdf4df] px-1.5 py-0.5 text-[10px] text-[#8a6d2f]">chưa duyệt</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {flipped && (
+            <div className="grid grid-cols-2 gap-3">
+              <button type="button" disabled={busy} onClick={() => void submitAnswer(false)} className="secondary-button min-h-12">
+                Chưa nhớ (1)
+              </button>
+              <button type="button" disabled={busy} onClick={() => void submitAnswer(true)} className="primary-button min-h-12">
+                Nhớ rồi (2)
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}

@@ -287,6 +287,70 @@ class ApiClient {
   deleteAccount(password: string) {
     return this.request<void>('/account/delete', { method: 'POST', body: JSON.stringify({ password }) })
   }
+
+  // ---------- Tuần 10: Từ vựng, Chép chính tả, Bài hôm nay, Gói bài ngắn ----------
+
+  vocabNew(limit?: number) {
+    return this.request<import('../types').VocabCard[]>(`/vocab/new${limit ? `?limit=${limit}` : ''}`)
+  }
+
+  vocabDue(limit = 20) {
+    return this.request<import('../types').VocabCard[]>(`/vocab/due?limit=${limit}`)
+  }
+
+  vocabReview(data: { word: string; remembered: boolean; submission_key?: string }) {
+    return this.request<{ word: string; box: number; due_at: string | null; idempotent_replay: boolean }>('/vocab/review', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
+  }
+
+  vocabSummary() {
+    return this.request<import('../types').VocabSummary>('/vocab/summary')
+  }
+
+  dictationNext(level?: string) {
+    return this.request<import('../types').DictationItem>(`/dictation/next${level ? `?level=${encodeURIComponent(level)}` : ''}`)
+  }
+
+  dictationSubmit(data: { pair_id: string; user_text: string; listen_count: number }) {
+    return this.request<import('../types').DictationResult>('/dictation/submit', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
+  }
+
+  dictationFlag(data: { pair_id: string; reason?: string }) {
+    return this.request<{ pair_id: string; hidden_for_you: boolean; hidden_globally: boolean }>('/dictation/flag', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
+  }
+
+  todayPlan() {
+    return this.request<import('../types').DailyPlan>('/today')
+  }
+
+  todayComplete() {
+    return this.request<{ plan_date: string; completed: boolean; already_completed: boolean }>('/today/complete', {
+      method: 'POST',
+    })
+  }
+
+  listPacks(level?: string) {
+    return this.request<import('../types').StoryPackSummary[]>(`/packs${level ? `?level=${encodeURIComponent(level)}` : ''}`)
+  }
+
+  getPack(packId: string) {
+    return this.request<import('../types').StoryPackDetail>(`/packs/${encodeURIComponent(packId)}`)
+  }
+
+  submitPackQuiz(packId: string, answers: Record<string, string>) {
+    return this.request<import('../types').StoryQuizResult>(`/packs/${encodeURIComponent(packId)}/quiz`, {
+      method: 'POST',
+      body: JSON.stringify({ answers }),
+    })
+  }
 }
 
 export const api = new ApiClient()
