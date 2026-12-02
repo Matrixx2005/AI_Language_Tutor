@@ -2,8 +2,11 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check, ShieldCheck, Target, UserRound } from 'lucide-react'
 import { ApiRequestError, api } from '../api/client'
+import { AnimatedBuddy } from '../components/buddy/AnimatedBuddy'
 import { FormMessage } from '../components/FormMessage'
 import { Loading } from '../components/Loading'
+import { BrickCard } from '../components/ui'
+import { useBuddy } from '../lib/buddy'
 import type { Dashboard, LevelOption, Profile, VocabSummary } from '../types'
 import { readFlag, writeFlag } from '../lib/prefs'
 
@@ -16,6 +19,7 @@ function PrefToggle({ flag, label, hint }: { flag: 'reducedMotion' | 'hideMascot
 }
 
 export function ProfilePage() {
+  const buddy = useBuddy()
   const [profile, setProfile] = useState<Profile | null>(null)
   const [name, setName] = useState('')
   const [goal, setGoal] = useState('')
@@ -69,9 +73,19 @@ export function ProfilePage() {
     {error && <div className="mb-5"><FormMessage>{error}</FormMessage></div>}
     <section aria-labelledby="display-prefs" className="card mb-6 px-5 py-4">
       <h2 id="display-prefs" className="text-lg font-semibold">Hiển thị</h2>
-      <PrefToggle flag="reducedMotion" label="Giảm chuyển động" hint="Rùa Bảo đứng yên, chỉ đổi nét mặt. Hợp với máy yếu hoặc khi bạn thấy rối mắt." />
-      <PrefToggle flag="hideMascot" label="Ẩn nhân vật Rùa Bảo" hint="Thay nhân vật bằng biểu tượng nhỏ." />
+      <PrefToggle flag="reducedMotion" label="Giảm chuyển động" hint="Bạn đồng hành đứng yên. Hợp với máy yếu hoặc khi bạn thấy rối mắt." />
+      <PrefToggle flag="hideMascot" label="Ẩn nhân vật bạn đồng hành" hint="Thay nhân vật bằng biểu tượng nhỏ." />
     </section>
+    <BrickCard studs as="section" aria-labelledby="my-buddy-card" className="mb-6 flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+      <div className="flex items-center gap-4">
+        <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={72} title={buddy.name} />
+        <div>
+          <h2 id="my-buddy-card" className="text-xl font-extrabold">Bạn đồng hành: {buddy.name}</h2>
+          <p className="text-sm text-[var(--base-muted)]">Bạn có thể đổi nhân vật, màu sắc và tên bất cứ lúc nào.</p>
+        </div>
+      </div>
+      <Link to="/buddy" className="brick-btn brick-btn--orange">Đổi bạn đồng hành</Link>
+    </BrickCard>
     <nav aria-label="Lối tắt" className="mb-6 flex flex-wrap gap-3">
       <Link to="/placement" className="secondary-button">Kiểm tra đầu vào</Link>
       <Link to="/errors" className="secondary-button">Lỗi của tôi</Link>

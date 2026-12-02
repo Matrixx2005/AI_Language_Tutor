@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MascotSlot } from '../components/MascotSlot'
+import { Buddy } from '../components/buddy/Buddy'
+import { useBuddy } from '../lib/buddy'
 import { directMascot } from '../lib/mascot'
 import { FeedbackButtons } from '../components/FeedbackButtons'
 import { AlertTriangle, Bot, FileQuestion, Info, MessageSquarePlus, RotateCcw, Send, ShieldAlert, X } from 'lucide-react'
@@ -443,7 +445,11 @@ function MessageBubble({
     </div>
   }
   const firstDocId = message.sources?.[0]?.document_id ?? null
-  return <div className="flex">
+  const buddy = useBuddy()
+  return <div className="flex items-start gap-2.5">
+    <span className="mt-1 shrink-0 rounded-xl border-2 border-[var(--chat-border)] bg-[var(--chat-soft)] p-1" aria-hidden="true">
+      <Buddy kind={buddy.kind} color={buddy.color} size={34} title={buddy.name} />
+    </span>
     <div className="max-w-[85%] space-y-1.5">
       {meta?.analysis ? (
         <AnalysisCards
