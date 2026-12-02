@@ -191,6 +191,14 @@ def test_kids_topics_flag_and_next_exercise_diversity(client, register_and_login
     assert r_next.status_code == 200
     assert r_next.json()["exercise_id"] == str(ok_ex.exercise_id)
 
+    # Khi lọc đích danh dạng match_pairs (từ kids_topics unreviewed): cờ false -> 404, cờ true -> 200
+    r_mp_hidden = client.get("/api/v1/exercises/next?type=match_pairs", headers=headers)
+    assert r_mp_hidden.status_code == 404
+    monkeypatch.setattr(settings, "show_unreviewed_content", True)
+    r_mp_shown = client.get("/api/v1/exercises/next?type=match_pairs", headers=headers)
+    assert r_mp_shown.status_code == 200 and r_mp_shown.json()["exercise_id"] == str(kt_ex.exercise_id)
+    monkeypatch.setattr(settings, "show_unreviewed_content", False)
+
     # 4) /practice/sets khi kho rỗng -> total=0 + notice_vi trung thực
     r_empty = client.post("/api/v1/practice/sets", headers=headers, json={"target_error_type": "nonexistent_err", "size": 5})
     assert r_empty.status_code == 201

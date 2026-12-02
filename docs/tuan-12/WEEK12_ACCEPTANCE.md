@@ -1,47 +1,46 @@
-# Nghiệm thu Tuần 12 — Hoàn thiện chức năng học (sau đăng ký)
+# Nghiệm thu Tuần 12 & 12B — Hoàn thiện chức năng học và nối ra giao diện (sau đăng ký)
 
 > Trạng thái đóng băng Tuần 7: `python scripts/eval_freeze.py --check` → **`KHỚP manifest`** (0 thay đổi đối với `languages/en.yaml`, `data/processed/grammar_lessons_v1.json`, `prompts/en/tutor*.md` đóng băng, test split và bộ truy vấn eval).
-> Ngân sách Gemini thật: **`0 / 40` lời gọi** (`experiments/week12_llm_budget.json`) — toàn bộ tính năng Tuần 12 vận hành tất định không cần LLM.
+> Ngân sách Gemini thật: **`0 / 40` lời gọi** (`experiments/week12_llm_budget.json`) — toàn bộ Tuần 12 & 12B chạy tất định 0 LLM.
 
-## 1. Hạng mục đã hoàn thiện theo commit
+## 1. Hạng mục đã hoàn thiện theo commit (phân biệt rõ 12A và 12B)
 
-1. **Bước 0 (`e0a66db`) — Vá an toàn công cụ duyệt CSV (`scripts/review_exercises_csv.py`):**
-   - Từ chối đổi trạng thái bài có `validation_status != "validated"`.
-   - Nếu CSV có bất kỳ dòng lỗi nào → dừng nguyên tử, không ghi DB, in đủ danh sách lỗi.
-   - Đếm riêng hành động `"Sửa"` (`needs_edit`), không tự đổi `review_status`.
-2. **Mục 2 (`c2be815`) — Đồ thị tiên quyết 33 bài & Gợi ý học (`GET /api/v1/learn/recommendations`):**
-   - `data/processed/lesson_graph_v1.json` (33 bài A1–B1, không vòng lặp, không đảo cấp; ghi rõ `"thứ tự do leader đề xuất, CHƯA DUYỆT bởi giáo viên"`).
-   - `backend/app/learning/recommendations.py`: ưu tiên `review_due` → `fix_weak` → `next_in_path` → `challenge` (tối đa 1/ngày), đồng bộ trạng thái Đường xếp khối (`mastered` / `unlocked` / `locked`).
-3. **Mục 3A (`ca316b7`) & Mục 3B (`02ad0c6`) — 5 dạng bài trẻ em chấm quy tắc, đa dạng phiên, thẻ học nhanh & 12 hình khối SVG:**
-   - `backend/app/exercises/kids_types.py`: `match_pairs`, `true_false`, `listen_choose`, `word_order_kids`, `fix_the_sentence` + `arrange_diverse_session`.
-   - `backend/app/learning/lesson_cards.py` + `GET /api/v1/lessons/{lesson_id}/card`: thẻ học nhanh 2–3 phút rút gọn tất định từ corpus.
-   - `data/extended/kids_topics_v1.json` (8 chủ đề trẻ em, CC BY 4.0, `unreviewed`) + `TopicBlockSvg.tsx` (12 khối đồ chơi SVG, 0 ảnh ngoài/emoji).
-4. **Mục 5 (`3e07bc0`) — Luồng sửa lỗi thử lại 2 lần, 19 gợi ý lỗi & migration Alembic:**
-   - Migration `2026_12_02_2230-f7d2b4e81c09_week12_attempt_index_and_age_group.py` (`exercise_attempts.attempt_index`, `learner_profiles.age_group`), đã kiểm `upgrade → downgrade → upgrade` + `alembic check` trên cả `ai_language_tutor_test` và `ai_language_tutor`.
-   - `languages/en_week12_ext.yaml` (19 lỗi taxonomy, giọng nhẹ nhàng ≤ 25 từ) + `backend/app/learning/error_hints.py` + `POST /api/v1/exercises/{exercise_id}/retry-attempt` (tối đa 2 lần thử lại, che PII trước khi lưu, chỉ ghi 1 `ErrorEvent` khi chốt sai, lịch ôn ngắn 10 phút → 1 → 3 → 7 ngày, trần 10 thẻ lỗi mới/ngày).
-5. **Mục 6 (`5156c90`) — Bộ luyện tập 5 câu (`POST /api/v1/practice/sets`) & Mô phỏng:**
-   - `backend/app/learning/practice_sets.py`: 2 dễ + 2 vừa + 1 thử thách, chống lặp 24h, thu ngắn trung thực kèm `notice_vi`, giới hạn 20 lần/giờ/người, `extra="forbid"`, CSRF cookie, cách ly theo chủ tài khoản.
-   - `scripts/simulate_practice_sets.py`: so sánh 3 chiến lược (`random`, `weak_only`, `practice_set_v2`) trên 100 phiên mô phỏng — *chỉ chứng minh hành vi hệ thống dưới giả định mô phỏng, KHÔNG chứng minh hiệu quả học*.
-6. **Mục 4 (`9065e65`) — Gia sư AI nhóm tuổi, Quick Replies & 3 tầng "Chưa hiểu":**
-   - `prompts/en/tutor_child.md` (prompt riêng cho `age_group="child"`, không đụng prompt đóng băng Tuần 7, không chèn `buddy_name`).
-   - `GET /api/v1/chat/quick-replies` (2–3 nút cố định, 0 LLM, không lặp lại chữ người dùng).
-   - `POST /api/v1/chat/not-understood` (3 tầng; khi hết quota LLM luôn rơi về thẻ học nhanh tất định).
-7. **Giao diện (`79317f7`) — Brick*, `copy/vi.ts` & Vitest:**
-   - `QuickLessonCard.tsx`, cập nhật `LearnPage.tsx`, `ErrorsPage.tsx`, `ChatPage.tsx`, `ProfilePage.tsx`, `copy/vi.ts`, `tests/components/week12.test.tsx`.
+### Phần 12A (nền tảng backend & thành phần khởi đầu)
+1. `e0a66db` (**Bước 0**): Vá an toàn `scripts/review_exercises_csv.py` (chặn bài `validation_status != "validated"`, dừng nguyên tử nếu có bất kỳ dòng lỗi, đếm riêng `"Sửa"` vào `needs_edit`).
+2. `c2be815` (**Mục 2**): Đồ thị tiên quyết 33 bài `data/processed/lesson_graph_v1.json` (`"thứ tự do leader đề xuất, CHƯA DUYỆT bởi giáo viên"`), `recommend_lessons`, `GET /api/v1/learn/recommendations`.
+3. `ca316b7` & `02ad0c6` (**Mục 3**): Validator + rule grader 5 dạng trẻ em (`kids_types.py`), thẻ học nhanh 2–3 phút (`lesson_cards.py` + `GET /api/v1/lessons/{lesson_id}/card`), `data/extended/kids_topics_v1.json` (8 chủ đề `unreviewed`, CC BY 4.0), `TopicBlockSvg.tsx` (12 hình khối SVG).
+4. `3e07bc0` (**Mục 5**): `languages/en_week12_ext.yaml` (19 gợi ý lỗi nhẹ nhàng), `error_hints.py`, migration Alembic `f7d2b4e81c09` (`attempt_index`, `age_group`), `POST /api/v1/exercises/{id}/retry-attempt` (che PII, lịch ôn ngắn 10p→1→3→7 ngày trần 10 thẻ lỗi/ngày).
+5. `5156c90` (**Mục 6**): `practice_sets.py`, `POST /api/v1/practice/sets` (chống lặp 24h, `20/giờ/người`, `extra="forbid"`, CSRF), `scripts/simulate_practice_sets.py`.
+6. `9065e65` (**Mục 4**): `prompts/en/tutor_child.md`, `GET /api/v1/chat/quick-replies` (0 LLM), `POST /api/v1/chat/not-understood` (3 tầng rơi về thẻ học nhanh tất định).
+7. `79317f7` (**Giao diện bước đầu**): `QuickLessonCard.tsx`, gợi ý học ở `LearnPage`, nút `"Chưa hiểu"` ở `ChatPage`, chọn `age_group` ở `ProfilePage`.
+
+### Phần 12B (MỚI nối đầu–cuối ra giao diện & dữ liệu tất định)
+8. `82b88bb` (**12B Mục 1 — Luồng sửa lỗi thử lại**): Nối `POST /api/v1/exercises/{id}/retry-attempt` vào `useAttemptFlow.submitRetry`, `ExerciseRunner` (banner gợi ý cấp 1 → cấp 2 với `aria-live="polite"`, số lần thử còn lại, nút `"Thử lại"` đưa focus về ô nhập/nút chọn, chưa lộ đáp án trước lần cuối) và `ResultPanel` (nút mở thẻ học nhanh); bổ sung giới hạn tốc độ `exercise_submit_minute` (429) trên endpoint `retry-attempt`.
+9. `0a69045` (**12B Mục 2a & 2c — Sinh dữ liệu 5 dạng mới & chọn bài đa dạng**): Script `scripts/build_kids_exercises.py` (0 LLM, idempotent theo `content_hash`, `--dry-run`, bộ lọc an toàn trẻ em, `generation_meta.generator = "template_v1"`, `review_status = "unreviewed"`, tôn trọng `SHOW_UNREVIEWED_CONTENT`). Đã sinh **88 bài `template_v1`** từ 33 bài ngữ pháp (`true_false`: 42, `word_order_kids`: 18, `listen_choose`: 17, `fix_the_sentence`: 11; 0 bài `match_pairs` từ `kids_topics_v1.json` vì cờ `SHOW_UNREVIEWED_CONTENT=false`) và xuất lại **250 dòng** (`162` Gemini + `88` `template_v1`) ra `docs/tuan-11/EXERCISES_REVIEW.csv`. Nối `arrange_diverse_session` và lọc `is_kids_topic_exercise_allowed` vào `/exercises/next`, `/practice/sets`, `get_exercise`.
+10. `a032e13` (**12B Mục 2b — Giao diện 5 dạng bài mới**): Hoàn thiện 5 dạng trong `ExerciseRunner.tsx` (`true_false`, `match_pairs`, `listen_choose` kèm TTS + tự hiện chữ khi thiếu giọng, `word_order_kids`, `fix_the_sentence`), `TYPE_LABELS` / `TYPE_HINTS`, dùng `Brick*` và `TopicBlockSvg` cho các từ mẫu có icon.
+11. `5daa35e` (**12B Mục 3 — Phiên Luyện 5 câu**): Trang mới `PracticeSetPage.tsx` (`/practice`) chạy tuần tự đúng bộ bài trả về từ `POST /api/v1/practice/sets`, tiến độ `x/N` (`ProgressBar`), dùng luồng thử lại 2 lần, hiện `notice_vi` trung thực khi kho thiếu/rỗng, cuối phiên tóm tắt đúng `x/N` + lỗi còn lại + gợi ý từ `recommend_lessons` + cập nhật mục tiêu ngày. Nút `"Luyện 5 câu về lỗi này"` ở `ErrorsPage.tsx` điều hướng trực tiếp sang `/practice`.
+12. `a91cd3d` (**12B Mục 4 — Cờ nội dung trẻ em**): Endpoint `GET /api/v1/kids-topics` chỉ trả chủ đề khi `review_status == "approved"` hoặc `SHOW_UNREVIEWED_CONTENT=true`; khi ẩn trả `{"items": []}` và giao diện `LearnPage` tự rút gọn, không lỗi 500, không ô trống. `TopicBlockSvg` được dùng thật ở cả `ExerciseRunner` (`match_pairs`, `listen_choose`) và khối chủ đề trẻ em trên `LearnPage`.
+13. `b1d4a5f` (**12B Mục 5 — Test mở rộng**): `backend/tests/test_week12b_integration.py` và `frontend/tests/components/week12b.test.tsx`.
 
 ## 2. Sai lệch minh bạch so với đề bài
 
-- **Tệp gợi ý lỗi (`languages/en_week12_ext.yaml`):** đề bài gợi ý thêm vào `languages/en.yaml`, nhưng `languages/en.yaml` nằm trong manifest đóng băng Tuần 7 (`scripts/eval_freeze.py`). Nhóm tách sang `languages/en_week12_ext.yaml` để giữ nguyên `KHỚP manifest`.
-- **Không sinh thêm bài bằng Gemini:** giữ 0/40 lời gọi Gemini; 5 dạng bài trẻ em mới đã có bộ kiểm tra & chấm quy tắc hoàn chỉnh trong `kids_types.py`, sẵn sàng nạp dữ liệu đã duyệt khi chủ dự án cho phép.
+- **Tệp gợi ý lỗi (`languages/en_week12_ext.yaml`):** tách khỏi `languages/en.yaml` để giữ nguyên manifest đóng băng Tuần 7 (`eval_freeze.py --check` = `KHỚP manifest`).
+- **Số bài `match_pairs` trong DB hiện tại = 0:** vì `data/extended/kids_topics_v1.json` đang ở trạng thái `unreviewed` và `SHOW_UNREVIEWED_CONTENT=false` mặc định, `scripts/build_kids_exercises.py` đã bỏ qua các bài dựa trên `kids_topics` theo đúng quy tắc an toàn nội dung. Khi chủ dự án duyệt `kids_topics_v1.json` (`approved`) hoặc bật cờ dev, chạy lại `build_kids_exercises.py` sẽ chèn thêm `match_pairs` + `listen_choose` chủ đề trẻ em (idempotent).
 
-## 3. Kiểm thử & Mutation
+## 3. Kết quả kiểm thử, build & Mutation thật (Tuần 12B)
 
-- Backend Tuần 12 + 11B: **16/16 passed** (`pytest` trên PostgreSQL thật `ai_language_tutor_test`).
-- Frontend: **61/61 node tests + 46/46 Vitest** (gồm `week12.test.tsx` 3/3) + `npm run build` (0 lỗi TypeScript/Vite).
-- Mutation testing: **10/10 đột biến có chủ đích đều làm test ĐỎ (KILLED)** và khôi phục nguyên trạng từng byte (kiểm SHA-256).
+- **Đóng băng Tuần 7:** `python scripts/eval_freeze.py --check` → **`KHỚP manifest`**.
+- **Backend FULL (`pytest -q`):** **`815 passed, 0 failed, 8 skipped`** (94.04s trên PostgreSQL thật `ai_language_tutor_test`).
+- **Frontend FULL (`npm test`):** **`61 / 61`** node tests (gồm kiểm tra 0 `"chưa duyệt"`/`"AI soạn"`, 0 `[#hex]`) + **`10 / 10` file Vitest (`49 / 49` tests passed)**.
+- **Build (`tsc -b && vite build`):** **0 lỗi**, 1760 modules, hoàn tất trong 4.28s.
+- **Mutation testing:**
+  - Tuần 12A: **10 / 10** đột biến KILLED (ĐỎ) và khôi phục byte-for-byte SHA-256.
+  - Tuần 12B: **8 / 8** đột biến KILLED (ĐỎ) (5 backend + 3 frontend) và khôi phục byte-for-byte SHA-256.
 
-## 4. Hạng mục CHƯA KIỂM CHỨNG (cần mở trình duyệt thật)
+## 4. Hạng mục CHƯA KIỂM CHỨNG (cần mở trình duyệt thật & điện thoại)
 
-- [ ] **CHƯA KIỂM CHỨNG** giao diện thực tế ở 360 px / 768 px / 1280 px cho `QuickLessonCard`, khối gợi ý học trên `LearnPage`, nút `"Luyện 5 câu về lỗi này"` trên `ErrorsPage`, nút `"Chưa hiểu"` trên `ChatPage`, và ô chọn `age_group` trên `ProfilePage`.
-- [ ] **CHƯA KIỂM CHỨNG** tương tác bàn phím, độ tương phản thị giác thực tế trên trình duyệt thật và phát âm `speechSynthesis` với các dạng bài nghe.
-- [ ] **CHƯA KIỂM CHỨNG** hiệu quả học tập với người học thật (mô phỏng chỉ kiểm chứng hành vi thuật toán).
+- [ ] **CHƯA KIỂM CHỨNG** bố cục thực tế ở 360 px / 768 px / 1280 px (đặc biệt `match_pairs` 2 cột, `fix_the_sentence`, `QuickLessonCard`, `PracticeSetPage`).
+- [ ] **CHƯA KIỂM CHỨNG** điều hướng bàn phím đầy đủ (Tab/Shift+Tab/Enter/phím 1–4, trả focus khi bấm `"Thử lại"`) trên trình duyệt thật.
+- [ ] **CHƯA KIỂM CHỨNG** Web Speech TTS (`listen_choose`) trên trình duyệt có giọng tiếng Anh cục bộ và trình duyệt không có giọng tiếng Anh.
+- [ ] **CHƯA KIỂM CHỨNG** chế độ giảm chuyển động (`prefers-reduced-motion` / nút bật tắt trong Hồ sơ) trên thiết bị thật.
+- [ ] **CHƯA KIỂM CHỨNG** luồng học liên hoàn trực quan trên trình duyệt thật: làm sai lần 1 → gợi ý 1 → thử lại lần 2 → gợi ý 2 → lần 3 hiện đáp án & thẻ học nhanh → sang phiên Luyện 5 câu → tổng kết cuối phiên.
