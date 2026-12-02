@@ -5,6 +5,8 @@ import { Buddy } from '../components/buddy/Buddy'
 import { useBuddy } from '../lib/buddy'
 import { directMascot } from '../lib/mascot'
 import { FeedbackButtons } from '../components/FeedbackButtons'
+import { QuickLessonCard } from '../components/QuickLessonCard'
+import { COPY } from '../copy/vi'
 import { AlertTriangle, Bot, FileQuestion, Info, MessageSquarePlus, RotateCcw, Send, ShieldAlert, X } from 'lucide-react'
 import { ApiRequestError, api } from '../api/client'
 import { FormMessage } from '../components/FormMessage'
@@ -16,7 +18,7 @@ import { hasNoValidCitation, orderSources, ragModeLabel, resolveMode, showNoSour
 import { parseRichText, type Inline } from '../lib/richText'
 import { formatWait, formatWaitApprox } from '../lib/time'
 import { QUICK_TUTOR_MODES, confidenceLabelVi, getQuickMode, mascotEventForChat, splitHighlightSpan } from '../lib/tutorModes'
-import type { ChatMessage, ChatSession, RagConfig, RagMode, TextAnalysisResult, TutorMode, VocabExampleItem } from '../types'
+import type { ChatMessage, ChatSession, NotUnderstoodResponse, RagConfig, RagMode, TextAnalysisResult, TutorMode, VocabExampleItem } from '../types'
 
 /** Mặc định hiển thị; máy chủ (CHAT_MAX_MESSAGE_CHARS) mới là nơi quyết định và báo message_too_long. */
 const MAX_CHARS = 2000
@@ -38,6 +40,21 @@ function toUiError(caught: unknown): UiError {
 export function ChatPage() {
   const [sessions, setSessions] = useState<ChatSession[]>([])
   const [sessionsState, setSessionsState] = useState<LoadState>('loading')
+  const [notUnderstood, setNotUnderstood] = useState<NotUnderstoodResponse | null>(null)
+  const [notUnderstoodBusy, setNotUnderstoodBusy] = useState(false)
+
+  async function askNotUnderstood() {
+    setNotUnderstoodBusy(true)
+    const nextTier = notUnderstood?.next_tier ?? 1
+    try {
+      const res = await api.chatNotUnderstood({ tier: nextTier })
+      setNotUnderstood(res)
+    } catch {
+      /* giữ nguyên nếu mất kết nối */
+    } finally {
+      setNotUnderstoodBusy(false)
+    }
+  }
   const [selectedId, setSelectedIdState] = useState<string | null>(null)
   /**
    * Phiên đang chọn, cập nhật ĐỒNG BỘ cùng state: các yêu cầu bất đồng bộ (gửi tin, tải lịch sử) so với
@@ -373,22 +390,41 @@ export function ChatPage() {
             {limitError.message} {dailyLimit ? `Bạn có thể hỏi tiếp sau ${waitText}.` : `Vui lòng thử lại sau ${waitText}.`}
           </FormMessage></div>}
           {composerError && <div className="mb-3"><FormMessage>{composerError}</FormMessage></div>}
-          <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Chế độ gia sư">
-            {QUICK_TUTOR_MODES.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                aria-pressed={tutorMode === m.id}
-                onClick={() => setTutorMode(m.id)}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                  tutorMode === m.id
-                    ? 'bg-[var(--chat-accent)] text-white'
-                    : 'border border-[var(--base-border)] bg-[var(--base-page)] text-[var(--base-text)] hover:bg-[var(--chat-soft)]'
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
+          {notUnderstood && (
+            <div className="mb-3 space-y-2 rounded-2xl border border-[var(--chat-border)] bg-[var(--chat-soft)] p-3 text-sm" role="status">
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-medium text-[var(--base-text)]">{notUnderstood.message_vi}</p>
+                <button type="button" onClick={() => setNotUnderstood(null)} className="text-xs font-bold text-[var(--base-muted)] hover:text-[var(--base-text)]">Đóng</button>
+              </div>
+              {notUnderstood.lesson_card && <QuickLessonCard card={notUnderstood.lesson_card} />}
+            </div>
+          )}
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5" role="group" aria-label="Chế độ gia sư">
+            <div className="flex flex-wrap gap-1.5">
+              {QUICK_TUTOR_MODES.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  aria-pressed={tutorMode === m.id}
+                  onClick={() => setTutorMode(m.id)}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                    tutorMode === m.id
+                      ? 'bg-[var(--chat-accent)] text-white'
+                      : 'border border-[var(--base-border)] bg-[var(--base-page)] text-[var(--base-text)] hover:bg-[var(--chat-soft)]'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              disabled={notUnderstoodBusy}
+              onClick={askNotUnderstood}
+              className="rounded-full border border-[var(--chat-border)] bg-[var(--chat-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--chat-accent)] hover:opacity-90 disabled:opacity-60"
+            >
+              {notUnderstood?.next_tier ? COPY.NOT_UNDERSTOOD_MORE : COPY.NOT_UNDERSTOOD_BTN}
+            </button>
           </div>
           <label htmlFor="chat-input" className="field-label">Tin nhắn của bạn · {quickMode.label}</label>
           <textarea id="chat-input" className="field-input min-h-24 resize-y" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKeyDown}

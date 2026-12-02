@@ -363,6 +363,41 @@ class ApiClient {
       body: JSON.stringify({ answers }),
     })
   }
+
+  // ---------- Tuần 12: Gợi ý học, thẻ học nhanh, bộ luyện tập & gia sư ----------
+
+  learnRecommendations() {
+    return this.request<import('../types').LessonRecommendationsResponse>('/learn/recommendations')
+  }
+
+  getLessonCard(lessonId: string) {
+    return this.request<import('../types').QuickLessonCard>(`/lessons/${encodeURIComponent(lessonId)}/card`)
+  }
+
+  createPracticeSet(data: {
+    target_error_type?: string | null
+    target_lesson_id?: string | null
+    missed_exercise_type?: string | null
+    size?: number
+  }) {
+    return this.request<import('../types').PracticeSetResponse>('/practice/sets', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
+  }
+
+  chatQuickReplies(tutorMode: string = 'free_chat') {
+    return this.request<{ tutor_mode: string; quick_replies: import('../types').QuickReplyItem[] }>(
+      `/chat/quick-replies?tutor_mode=${encodeURIComponent(tutorMode)}`,
+    )
+  }
+
+  chatNotUnderstood(data: { tier: number; lesson_id?: string | null; error_type?: string | null }) {
+    return this.request<import('../types').NotUnderstoodResponse>('/chat/not-understood', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
+  }
 }
 
 export const api = new ApiClient()

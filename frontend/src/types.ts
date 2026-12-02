@@ -14,6 +14,8 @@ export interface Profile {
   buddy_kind?: 'dino' | 'turtle' | 'bunny'
   buddy_color?: 'cam' | 'xanh_la' | 'xanh_duong' | 'hong' | 'tim' | 'vang'
   buddy_name?: string
+  /** Nhóm tuổi tự chọn (Tuần 12; không hỏi ngày sinh). */
+  age_group?: 'child' | 'teen' | 'adult'
   created_at: string
   updated_at: string
 }
@@ -24,6 +26,7 @@ export interface ProfileUpdate {
   current_level_code?: string
   daily_goal?: number
   vocab_daily_new_limit?: number
+  age_group?: 'child' | 'teen' | 'adult'
 }
 
 export interface LevelOption {
@@ -445,4 +448,65 @@ export interface StoryQuizResult {
     explanation_vi: string
     suggested_error_type: string | null
   }[]
+}
+
+// ---------- Tuần 12: Gợi ý học, thẻ học nhanh, bộ luyện tập & gia sư ----------
+
+export interface LessonRecommendationItem {
+  lesson_id: string
+  title: string
+  level: string
+  reason_code: 'review_due' | 'weak_topic' | 'next_unlocked'
+  reason_vi: string
+  mastery: number
+  due_count: number
+}
+
+export interface LessonRecommendationsResponse {
+  level: string
+  recommendations: LessonRecommendationItem[]
+  lesson_statuses: Record<string, 'mastered' | 'unlocked' | 'locked'>
+}
+
+export interface QuickLessonCard {
+  lesson_id: string
+  level: string
+  title: string
+  explanation_vi: string
+  examples: { en: string; vi: string }[]
+  memory_tip_vi: string
+  estimated_minutes: number
+}
+
+export interface PracticeSetResponse {
+  target_error_type: string | null
+  target_lesson_id: string | null
+  requested: number
+  total: number
+  notice_vi: string | null
+  exercises: {
+    exercise_id: string
+    language_code: string
+    level_code: string
+    document_id: string
+    exercise_type: string
+    error_type: string
+    prompt: ExercisePrompt
+  }[]
+}
+
+export interface QuickReplyItem {
+  id: string
+  label_vi: string
+  action: string
+}
+
+export interface NotUnderstoodResponse {
+  tier: number
+  next_tier: number | null
+  fallback_used: boolean
+  source: string
+  message_vi: string
+  examples: { en: string; vi: string }[]
+  lesson_card: QuickLessonCard | null
 }

@@ -6,6 +6,7 @@ import { AnimatedBuddy } from '../components/buddy/AnimatedBuddy'
 import { FormMessage } from '../components/FormMessage'
 import { Loading } from '../components/Loading'
 import { BrickCard } from '../components/ui'
+import { COPY } from '../copy/vi'
 import { useBuddy } from '../lib/buddy'
 import type { Dashboard, LevelOption, Profile, VocabSummary } from '../types'
 import { readFlag, writeFlag } from '../lib/prefs'
@@ -25,6 +26,7 @@ export function ProfilePage() {
   const [goal, setGoal] = useState('')
   const [level, setLevel] = useState('')
   const [vocabLimit, setVocabLimit] = useState(5)
+  const [ageGroup, setAgeGroup] = useState<'child' | 'teen' | 'adult'>('adult')
   const [levels, setLevels] = useState<LevelOption[]>([])
   const [levelsError, setLevelsError] = useState(false)
   const [dashSummary, setDashSummary] = useState<Dashboard | null>(null)
@@ -38,6 +40,7 @@ export function ProfilePage() {
     api.getMyProfile().then(async (data) => {
       setProfile(data); setName(data.display_name || ''); setGoal(data.learning_goal || ''); setLevel(data.current_level_code)
       setVocabLimit(data.vocab_daily_new_limit ?? 5)
+      setAgeGroup(data.age_group ?? 'adult')
       // Trình độ hợp lệ lấy từ cấu hình ngôn ngữ của chính hồ sơ (languages/<code>.yaml).
       try { setLevels((await api.getLanguage(data.language_code)).levels) } catch { setLevelsError(true) }
       try {
@@ -59,9 +62,11 @@ export function ProfilePage() {
         learning_goal: goal.trim() || null,
         current_level_code: level.trim(),
         vocab_daily_new_limit: clampedLimit,
+        age_group: ageGroup,
       })
       setProfile(updated); setName(updated.display_name || ''); setGoal(updated.learning_goal || '')
       setVocabLimit(updated.vocab_daily_new_limit ?? clampedLimit)
+      setAgeGroup(updated.age_group ?? ageGroup)
       setNotice('Hồ sơ của bạn đã được cập nhật.')
     } catch (caught) { setError(caught instanceof Error ? caught.message : 'Chưa lưu được thay đổi.') }
     finally { setBusy(false) }
@@ -146,6 +151,14 @@ export function ProfilePage() {
           <label className="field-label">Số từ mới mỗi ngày (1–20)
             <input type="number" min={1} max={20} className="field-input" value={vocabLimit} onChange={(e) => setVocabLimit(Number(e.target.value))} />
             <span className="mt-1.5 block text-xs font-normal text-[var(--base-muted)]">Giới hạn thẻ từ vựng mới thêm vào mỗi ngày để không quá tải.</span>
+          </label>
+          <label className="field-label">{COPY.AGE_GROUP_LABEL}
+            <select className="field-input" value={ageGroup} onChange={(e) => setAgeGroup(e.target.value as 'child' | 'teen' | 'adult')}>
+              <option value="child">{COPY.AGE_GROUP_CHILD}</option>
+              <option value="teen">{COPY.AGE_GROUP_TEEN}</option>
+              <option value="adult">{COPY.AGE_GROUP_ADULT}</option>
+            </select>
+            <span className="mt-1.5 block text-xs font-normal text-[var(--base-muted)]">Không hỏi ngày sinh; bạn có thể đổi bất cứ lúc nào.</span>
           </label>
           <label className="field-label">Mục tiêu học tập<textarea className="field-input min-h-28 resize-y" maxLength={1000} value={goal} onChange={(e) => setGoal(e.target.value)} placeholder="Bạn muốn đạt được điều gì khi học?" /></label>
           <button disabled={busy || !profile} className="primary-button">{busy ? 'Đang lưu…' : 'Lưu thay đổi'}</button>

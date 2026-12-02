@@ -12,4 +12,16 @@ export const COPY = {
   PRIVACY_LINK: 'Chính sách riêng tư',
   LOADING: 'Đang tải…',
   RETRY: 'Thử lại nhé',
+  // Tuần 12 — Gợi ý học, thẻ học nhanh, bộ luyện tập & gia sư
+  RECOMMENDED_HEADING: 'Gợi ý học tiếp cho bạn',
+  QUICK_CARD_OPEN: 'Xem thẻ học nhanh (2 phút)',
+  QUICK_CARD_START_PRACTICE: 'Bắt đầu làm bài nhé',
+  PRACTICE_5_FOR_ERROR: 'Luyện 5 câu về lỗi này',
+  ASK_TUTOR_ABOUT_ERROR: 'Hỏi gia sư về lỗi này',
+  NOT_UNDERSTOOD_BTN: 'Chưa hiểu',
+  NOT_UNDERSTOOD_MORE: 'Vẫn chưa rõ, xem thêm nhé',
+  AGE_GROUP_LABEL: 'Nhóm tuổi (điều chỉnh cách gia sư giải thích)',
+  AGE_GROUP_CHILD: 'Trẻ em (câu ngắn, nhẹ nhàng)',
+  AGE_GROUP_TEEN: 'Thiếu niên',
+  AGE_GROUP_ADULT: 'Người lớn',
 } as const

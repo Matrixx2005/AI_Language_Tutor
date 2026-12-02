@@ -1,10 +1,11 @@
 /** "Lỗi của tôi" (Tuần 7A): loại lỗi theo bảng phân loại, ví dụ từ CHÍNH bài làm đã chấm của người dùng, nút luyện lại. */
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { RefreshCw } from 'lucide-react'
+import { MessageCircle, RefreshCw } from 'lucide-react'
 import { api } from '../api/client'
 import { MascotSlot } from '../components/MascotSlot'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
+import { COPY } from '../copy/vi'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { groupErrors, lessonTitle, type ErrorGroup } from '../lib/progress'
 
@@ -14,6 +15,27 @@ export function ErrorsPage() {
   const [groups, setGroups] = useState<ErrorGroup[] | null>(null)
   const [raw, setRaw] = useState<Parameters<typeof groupErrors> | null>(null)
   const [loadError, setLoadError] = useState<UiError | null>(null)
+  const [practiceNotice, setPracticeNotice] = useState<string | null>(null)
+
+  async function startPractice5(errorId: string, practiceTopic: string | null) {
+    setPracticeNotice(null)
+    try {
+      const res = await api.createPracticeSet({
+        target_error_type: errorId,
+        target_lesson_id: practiceTopic,
+        size: 5,
+      })
+      if (res.total === 0 && res.notice_vi) {
+        setPracticeNotice(res.notice_vi)
+        return
+      }
+      if (res.notice_vi) setPracticeNotice(res.notice_vi)
+      const nextTopic = practiceTopic || res.exercises[0]?.document_id
+      navigate(nextTopic ? `/learn?topic=${encodeURIComponent(nextTopic)}` : '/learn')
+    } catch {
+      if (practiceTopic) navigate(`/learn?topic=${encodeURIComponent(practiceTopic)}`)
+    }
+  }
 
   const load = useCallback(async () => {
     setLoadError(null)
@@ -40,6 +62,11 @@ export function ErrorsPage() {
       </header>
 
       {loadError && <ErrorState error={loadError} onRetry={load} />}
+      {practiceNotice && (
+        <div role="status" className="rounded-xl border border-[var(--base-border)] bg-[var(--chat-soft)] px-4 py-3 text-sm font-medium text-[var(--base-text)]">
+          {practiceNotice}
+        </div>
+      )}
       {!loadError && !groups && <LoadingState />}
       {groups && groups.length === 0 && (
         <EmptyState title="Chưa có lỗi nào" action={<button type="button" className="feature-button" onClick={() => navigate('/learn')}>Làm bài ngay</button>}>
@@ -67,12 +94,27 @@ export function ErrorsPage() {
               ))}
             </ul>
           )}
-          {g.practiceTopic && (
-            <button type="button" className="feature-button mt-4" onClick={() => navigate(`/learn?topic=${encodeURIComponent(g.practiceTopic!)}`)}>
-              <RefreshCw size={15} aria-hidden="true" />Luyện lại loại lỗi này
-              <span className="sr-only"> ({lessonTitle(lessons, g.practiceTopic)})</span>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {g.practiceTopic && (
+              <button
+                type="button"
+                className="feature-button"
+                onClick={() => startPractice5(g.id, g.practiceTopic)}
+              >
+                <RefreshCw size={15} aria-hidden="true" />
+                {COPY.PRACTICE_5_FOR_ERROR}
+                <span className="sr-only"> ({lessonTitle(lessons, g.practiceTopic)})</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="secondary-button inline-flex items-center gap-1.5 text-sm"
+              onClick={() => navigate(`/chat?mode=explain`)}
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              {COPY.ASK_TUTOR_ABOUT_ERROR}
             </button>
-          )}
+          </div>
         </section>
       ))}
     </div>

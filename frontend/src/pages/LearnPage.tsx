@@ -6,10 +6,12 @@ import { api } from '../api/client'
 import { DictationPanel } from '../components/DictationPanel'
 import { ExerciseRunner } from '../components/ExerciseRunner'
 import { MascotSlot } from '../components/MascotSlot'
+import { QuickLessonCard } from '../components/QuickLessonCard'
 import { ResultPanel } from '../components/ResultPanel'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { TodayCard } from '../components/TodayCard'
-import { BrickCard } from '../components/ui'
+import { BrickBadge, BrickButton, BrickCard } from '../components/ui'
+import { COPY } from '../copy/vi'
 import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { useBuddy } from '../lib/buddy'
@@ -17,7 +19,7 @@ import { isTypingTarget, reasonText } from '../lib/exercises'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { useIdle } from '../hooks/useIdle'
 import { lessonTitle } from '../lib/progress'
-import type { Dashboard, Exercise } from '../types'
+import type { Dashboard, Exercise, LessonRecommendationItem, QuickLessonCard as QuickLessonCardData } from '../types'
 
 export function LearnPage() {
   const [params, setParams] = useSearchParams()
@@ -27,6 +29,8 @@ export function LearnPage() {
   const { errorNames, lessons } = useLanguageInfo()
   const [exercise, setExercise] = useState<Exercise | null>(null)
   const [masteryList, setMasteryList] = useState<Dashboard['mastery']>([])
+  const [recommendations, setRecommendations] = useState<LessonRecommendationItem[]>([])
+  const [lessonCard, setLessonCard] = useState<QuickLessonCardData | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading')
   const [loadError, setLoadError] = useState<UiError | null>(null)
   const buddy = useBuddy()
@@ -38,8 +42,20 @@ export function LearnPage() {
     Promise.resolve(api.dashboard?.()).then((d) => {
       if (active && Array.isArray(d?.mastery)) setMasteryList(d.mastery)
     }).catch(() => { /* bỏ qua nếu chưa tải được đường xếp khối */ })
+    Promise.resolve(api.learnRecommendations?.()).then((res) => {
+      if (active && Array.isArray(res?.recommendations)) setRecommendations(res.recommendations)
+    }).catch(() => { /* gợi ý bài học là bổ sung */ })
     return () => { active = false }
   }, [])
+
+  async function openQuickCard(lessonId: string) {
+    try {
+      const card = await api.getLessonCard(lessonId)
+      setLessonCard(card)
+    } catch {
+      setLessonCard(null)
+    }
+  }
 
   const load = useCallback(async () => {
     reset()
@@ -95,6 +111,36 @@ export function LearnPage() {
           setParams(next)
         }}
       />
+
+      {recommendations.length > 0 && (
+        <BrickCard as="section" aria-label={COPY.RECOMMENDED_HEADING} className="space-y-3 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">{COPY.RECOMMENDED_HEADING}</h2>
+            <BrickBadge variant="blue">{recommendations[0].level}</BrickBadge>
+          </div>
+          <p className="text-sm font-semibold text-[var(--base-text)]">{recommendations[0].title}</p>
+          <p className="text-sm text-[var(--base-muted)]">{recommendations[0].reason_vi}</p>
+          <div className="flex flex-wrap gap-2">
+            <BrickButton variant="blue" onClick={() => openQuickCard(recommendations[0].lesson_id)}>
+              {COPY.QUICK_CARD_OPEN}
+            </BrickButton>
+            <BrickButton variant="green" onClick={() => setParams({ topic: recommendations[0].lesson_id })}>
+              {COPY.QUICK_CARD_START_PRACTICE}
+            </BrickButton>
+          </div>
+        </BrickCard>
+      )}
+
+      {lessonCard && (
+        <QuickLessonCard
+          card={lessonCard}
+          onStartPractice={() => {
+            setParams({ topic: lessonCard.lesson_id })
+            setLessonCard(null)
+          }}
+          onClose={() => setLessonCard(null)}
+        />
+      )}
 
       {masteryList.length > 0 && (
         <BrickCard studs as="section" aria-label="Đường xếp khối của mình" className="p-5">
