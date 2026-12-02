@@ -1,0 +1,8 @@
+{
+  "week": 12,
+  "budget_cap_calls": 40,
+  "actual_real_gemini_calls": 0,
+  "remaining_budget_calls": 40,
+  "batches": [],
+  "note": "Tuần 12 vận hành 100% tất định (0 lời gọi Gemini thật) theo quy tắc mặc định chạy không cần LLM; tách riêng khỏi ngân sách các tuần trước."
+}

@@ -120,31 +120,42 @@ def test_csv_review_tool_dry_run_validation_and_no_bulk_approve(db_session):
     ex1 = _make_ex("csv1", val="validated", rev="unreviewed")
     ex2 = _make_ex("csv2", val="validated", rev="unreviewed")
     ex3 = _make_ex("csv3", val="validated", rev="unreviewed")
-    db_session.add_all([ex1, ex2, ex3])
+    ex_rej_val = _make_ex("csv_rejval", val="rejected", rev="unreviewed")
+    db_session.add_all([ex1, ex2, ex3, ex_rej_val])
     db_session.commit()
 
-    rows = [
+    # 1) CSV có dòng lỗi (ID lạ + UUID sai + bài validation_status!=validated) → KHÔNG ghi bất kỳ dòng nào (atomic abort)
+    bad_rows = [
+        {"exercise_id": str(ex1.exercise_id), "quyet_dinh": "Giữ"},
+        {"exercise_id": str(ex_rej_val.exercise_id), "quyet_dinh": "Giữ"},  # (a) từ chối bài chưa validated
+        {"exercise_id": str(uuid.uuid4()), "quyet_dinh": "Giữ"},            # ID lạ
+        {"exercise_id": "not-a-uuid", "quyet_dinh": "Giữ"},                 # UUID sai
+    ]
+    aborted = csv_tool.apply_review_rows(db_session, bad_rows, reviewer="owner@example.com", dry_run=False)
+    assert aborted["aborted_on_errors"] is True
+    assert aborted["approved"] == 0 and aborted["rejected"] == 0
+    assert len(aborted["errors"]) == 3
+    db_session.refresh(ex1)
+    db_session.refresh(ex_rej_val)
+    assert ex1.review_status == "unreviewed"  # (b) không ghi gì khi CSV có lỗi
+    assert ex_rej_val.review_status == "unreviewed"
+
+    # 2) CSV sạch: --dry-run KHÔNG ghi DB, đếm đúng needs_edit cho "Sửa"
+    good_rows = [
         {"exercise_id": str(ex1.exercise_id), "quyet_dinh": "Giữ"},
         {"exercise_id": str(ex2.exercise_id), "quyet_dinh": "Bỏ"},
         {"exercise_id": str(ex3.exercise_id), "quyet_dinh": "Sửa"},
-        {"exercise_id": str(uuid.uuid4()), "quyet_dinh": "Giữ"},  # ID lạ -> báo lỗi
-        {"exercise_id": "not-a-uuid", "quyet_dinh": "Giữ"},       # UUID sai -> báo lỗi
     ]
-
-    # 1) --dry-run KHÔNG ghi vào DB
-    dry = csv_tool.apply_review_rows(db_session, rows, reviewer="owner@example.com", dry_run=True)
-    assert dry["dry_run"] is True
-    assert dry["approved"] == 1 and dry["rejected"] == 1 and dry["skipped"] == 1
-    assert len(dry["errors"]) == 2
+    dry = csv_tool.apply_review_rows(db_session, good_rows, reviewer="owner@example.com", dry_run=True)
+    assert dry["dry_run"] is True and dry["aborted_on_errors"] is False
+    assert dry["approved"] == 1 and dry["rejected"] == 1 and dry["needs_edit"] == 1 and dry["errors"] == []
     db_session.refresh(ex1)
-    db_session.refresh(ex2)
     assert ex1.review_status == "unreviewed"
-    assert ex2.review_status == "unreviewed"
 
-    # 2) Ghi thật: chỉ đổi ex1->approved, ex2->rejected_by_human; ex3 giữ nguyên unreviewed
-    real = csv_tool.apply_review_rows(db_session, rows, reviewer="owner@example.com", dry_run=False)
-    assert real["approved"] == 1 and real["rejected"] == 1 and real["skipped"] == 1
-    assert len(real["errors"]) == 2
+    # 3) Ghi thật CSV sạch: chỉ đổi ex1->approved, ex2->rejected_by_human; ex3 giữ nguyên unreviewed và đếm needs_edit=1
+    real = csv_tool.apply_review_rows(db_session, good_rows, reviewer="owner@example.com", dry_run=False)
+    assert real["aborted_on_errors"] is False
+    assert real["approved"] == 1 and real["rejected"] == 1 and real["needs_edit"] == 1 and real["errors"] == []
     db_session.refresh(ex1)
     db_session.refresh(ex2)
     db_session.refresh(ex3)
@@ -152,6 +163,6 @@ def test_csv_review_tool_dry_run_validation_and_no_bulk_approve(db_session):
     assert ex2.review_status == "rejected_by_human" and ex2.reviewer == "owner@example.com"
     assert ex3.review_status == "unreviewed"
 
-    # 3) Không có cờ/lệnh duyệt tất cả trong script
+    # 4) Không có cờ/lệnh duyệt tất cả trong script
     src = (csv_tool.ROOT / "scripts" / "review_exercises_csv.py").read_text(encoding="utf-8").lower()
     assert "--approve-all" not in src and "approve_all" not in src

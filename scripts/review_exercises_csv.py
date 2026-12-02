@@ -106,12 +106,17 @@ def apply_review_rows(
 ) -> dict:
     """Áp dụng quyết định duyệt từng dòng từ CSV. Không có đường duyệt hàng loạt.
 
-    Trả về dict báo cáo: approved, rejected, skipped, errors, dry_run.
+    Quy tắc an toàn (Tuần 12 Mục 0):
+    - (a) Từ chối đổi trạng thái bài có validation_status != 'validated'.
+    - (b) Nếu CSV có BẤT KỲ dòng lỗi nào → KHÔNG ghi gì (dừng toàn bộ, trả danh sách lỗi).
+    - (c) 'Sửa' được đếm riêng trong trường `needs_edit`, không đổi trạng thái.
     """
     approved = 0
     rejected = 0
+    needs_edit = 0
     skipped = 0
     errors: list[str] = []
+    planned: list[tuple[Exercise, str]] = []
     now = datetime.now(timezone.utc)
 
     for idx, row in enumerate(rows, start=2):  # dòng 1 là header
@@ -119,7 +124,12 @@ def apply_review_rows(
         raw_dec = (row.get("quyet_dinh") or "").strip()
         norm_dec = raw_dec.lower()
 
-        if norm_dec in SKIP_DECISIONS:
+        if norm_dec in ("sửa", "sua"):
+            needs_edit += 1
+            skipped += 1
+            continue
+
+        if norm_dec == "":
             skipped += 1
             continue
 
@@ -138,25 +148,38 @@ def apply_review_rows(
             errors.append(f"Dòng {idx}: không tìm thấy exercise_id={raw_id} trong DB.")
             continue
 
+        if ex.validation_status != "validated":
+            errors.append(
+                f"Dòng {idx}: từ chối đổi trạng thái exercise_id={raw_id} vì validation_status={ex.validation_status!r} != 'validated'."
+            )
+            continue
+
         target_status = DECISION_MAP[norm_dec]
         if target_status == "approved":
             approved += 1
         else:
             rejected += 1
+        planned.append((ex, target_status))
 
-        logger.info("review_csv dry_run=%s id=%s %s->%s reviewer=%s", dry_run, raw_id, ex.review_status, target_status, reviewer)
-        if not dry_run:
+    # (b) Có BẤT KỲ dòng lỗi nào → KHÔNG ghi gì (atomic all-or-nothing)
+    aborted_on_errors = len(errors) > 0
+    if not dry_run and not aborted_on_errors and planned:
+        for ex, target_status in planned:
+            logger.info("review_csv id=%s %s->%s reviewer=%s", ex.exercise_id, ex.review_status, target_status, reviewer)
             ex.review_status = target_status
             ex.reviewer = reviewer
             ex.reviewed_at = now
-
-    if not dry_run and (approved > 0 or rejected > 0):
         session.commit()
+    elif dry_run and not aborted_on_errors:
+        for ex, target_status in planned:
+            logger.info("review_csv dry_run=True id=%s %s->%s reviewer=%s", ex.exercise_id, ex.review_status, target_status, reviewer)
 
     return {
         "dry_run": dry_run,
-        "approved": approved,
-        "rejected": rejected,
+        "aborted_on_errors": aborted_on_errors,
+        "approved": approved if not aborted_on_errors else 0,
+        "rejected": rejected if not aborted_on_errors else 0,
+        "needs_edit": needs_edit,
         "skipped": skipped,
         "errors": errors,
     }
