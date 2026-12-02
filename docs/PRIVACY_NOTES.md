@@ -59,3 +59,6 @@ Trang duyệt bài cần cờ `EXERCISE_ADMIN_ENABLED` **và** email nằm trong
 - **Bổ sung Tuần 10 (An toàn trẻ em & âm thanh):**
   - **Không thu âm, không xin quyền micro**: chế độ Chép chính tả chỉ phát âm thanh một chiều qua `window.speechSynthesis` của trình duyệt (ưu tiên giọng cục bộ `voice.localService === true`), không lưu tệp âm thanh nào trên máy chủ.
   - **Xuất & xóa đầy đủ**: toàn bộ 5 bảng mới của Tuần 10 (`vocab_progress`, `dictation_attempts`, `dictation_flags`, `story_pack_attempts`, `daily_plan_completions`) đều được đưa vào `GET /api/v1/account/export` và xóa sạch khi người dùng gọi `POST /api/v1/account/delete`.
+- **Bổ sung Tuần 12 (Nhóm tuổi & che PII khi làm bài):**
+  - **Nhóm tuổi tự chọn (`learner_profiles.age_group`: `child | teen | adult`, mặc định `adult`)**: chỉ dùng để điều chỉnh giọng điệu gia sư AI (`prompts/en/tutor_child.md` cho `child`). **Không hỏi, không lưu ngày sinh/tuổi cụ thể**; được đưa vào `GET /api/v1/account/export` và xóa theo tài khoản. Tên bạn đồng hành (`buddy_name`) không bao giờ được chèn vào prompt LLM.
+  - **Che PII trong câu trả lời bài tập**: `redact_answer_pii` tự động che email, số điện thoại, số định danh trước khi lưu `exercise_attempts.answer` vào cơ sở dữ liệu.

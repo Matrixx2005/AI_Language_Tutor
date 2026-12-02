@@ -38,3 +38,4 @@ Phần trên do `scripts/check_env.py` tự ghi đè. Nhật ký kiểm chứng 
 - [Tuần 9](tuan-09/NHAT_KY.md) — Gia sư phân tích sâu, kho mở rộng
 - [Tuần 10](tuan-10/NHAT_KY.md) — Bài hôm nay, chép chính tả, từ vựng
 - [Tuần 11](tuan-11/NHAT_KY.md) — Giao diện khối xếp đồ chơi & Chọn bạn đồng hành
+- [Tuần 12](tuan-12/WEEK12_ACCEPTANCE.md) — Hoàn thiện chức năng học (gợi ý bài, 5 dạng trẻ em, sửa lỗi 2 lần thử lại, bộ luyện tập 5 câu, gia sư nhóm tuổi)
