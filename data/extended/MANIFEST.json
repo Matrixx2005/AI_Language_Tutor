@@ -28,6 +28,41 @@
         "B1": 2010
       },
       "review_status": "unreviewed"
+    },
+    {
+      "name": "NGSL VI Glosses (Week 10)",
+      "license": "CC BY-SA 4.0 (derived from NGSL 1.2 + AI-authored glosses)",
+      "output_file": "data/extended/vocab_glosses_vi.json",
+      "output_sha256": "ae6b7ca66e1dbe30a5fb06ebb7e06f1d0d2ee1e0424135f700c7277958ad7015",
+      "entry_count": 0,
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "name": "StoryPacks (Week 10)",
+      "license": "CC BY-SA 4.0 (AI-authored, unreviewed)",
+      "output_dir": "data/extended/packs",
+      "pack_count": 4,
+      "packs": [
+        {
+          "file": "data/extended/packs/pack-a2-02.json",
+          "sha256": "73cf38b09638775884f584a198d28b92d330e998ef1471c7f790b27ad988e189"
+        },
+        {
+          "file": "data/extended/packs/pack-b1-01.json",
+          "sha256": "075ee3e5de23ff9e89ae30f3cf02724a6210368ddecb773333e76f7b998172c4"
+        },
+        {
+          "file": "data/extended/packs/pack-b1-02.json",
+          "sha256": "642a0cf29dcd1c5626a1f72f5eddd89660218337857b755175b4378564d92a1b"
+        },
+        {
+          "file": "data/extended/packs/pack-b1-03.json",
+          "sha256": "373db2743cf4d8d808ee6280a1e93ae253c400a9c9ae7e29e0566090a8eedda2"
+        }
+      ],
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
     }
   ]
 }

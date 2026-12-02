@@ -1,0 +1,97 @@
+{
+  "provider": "gemini",
+  "real_calls": 12,
+  "stopped_early_3_errors": false,
+  "target_packs": 12,
+  "accepted_packs": 4,
+  "pass_rate": 0.3333,
+  "accepted_details": [
+    {
+      "id": "pack-a2-02",
+      "level": "A2",
+      "title": "Helping a New Classmate",
+      "word_count": 76,
+      "ngsl_coverage": 0.9342
+    },
+    {
+      "id": "pack-b1-01",
+      "level": "B1",
+      "title": "Joining a School Science Club",
+      "word_count": 75,
+      "ngsl_coverage": 0.9467
+    },
+    {
+      "id": "pack-b1-02",
+      "level": "B1",
+      "title": "Keeping Our Neighborhood Clean",
+      "word_count": 73,
+      "ngsl_coverage": 0.9315
+    },
+    {
+      "id": "pack-b1-03",
+      "level": "B1",
+      "title": "Learning to Manage Study Time",
+      "word_count": 73,
+      "ngsl_coverage": 0.9452
+    }
+  ],
+  "rejected_log": [
+    {
+      "pack_id": "pack-a1-01",
+      "attempt": 1,
+      "reasons": [
+        "word_count_out_of_range:55"
+      ]
+    },
+    {
+      "pack_id": "pack-a1-02",
+      "attempt": 1,
+      "reasons": [
+        "ngsl_coverage_below_90:0.7971"
+      ]
+    },
+    {
+      "pack_id": "pack-a1-03",
+      "attempt": 1,
+      "reasons": [
+        "ngsl_coverage_below_90:0.8333"
+      ]
+    },
+    {
+      "pack_id": "pack-a1-04",
+      "attempt": 1,
+      "reasons": [
+        "ngsl_coverage_below_90:0.8194"
+      ]
+    },
+    {
+      "pack_id": "pack-a2-01",
+      "attempt": 1,
+      "reasons": [
+        "word_count_out_of_range:59"
+      ]
+    },
+    {
+      "pack_id": "pack-a2-03",
+      "attempt": 1,
+      "reasons": [
+        "word_count_out_of_range:42"
+      ]
+    },
+    {
+      "pack_id": "pack-a2-04",
+      "attempt": 1,
+      "reasons": [
+        "contains_sensitive_word",
+        "ngsl_coverage_below_90:0.8861"
+      ]
+    },
+    {
+      "pack_id": "pack-b1-04",
+      "attempt": 1,
+      "reasons": [
+        "word_count_out_of_range:54"
+      ]
+    }
+  ]
+}

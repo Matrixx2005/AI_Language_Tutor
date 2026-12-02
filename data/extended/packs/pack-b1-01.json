@@ -1,0 +1,96 @@
+{
+  "id": "pack-b1-01",
+  "level": "B1",
+  "title": "Joining a School Science Club",
+  "sentences": [
+    {
+      "en": "Yesterday, my friend and I decided to join the school science club.",
+      "vi": "Hôm qua, người bạn của tôi và tôi quyết định tham gia câu lạc bộ khoa học của trường."
+    },
+    {
+      "en": "Our teacher welcomed us with a big smile and showed us the laboratory.",
+      "vi": "Giáo viên của chúng tôi chào đón chúng tôi với một nụ cười tươi và cho chúng tôi xem phòng thí nghiệm."
+    },
+    {
+      "en": "We saw many interesting tools like microscopes and glass tubes on the desk.",
+      "vi": "Chúng tôi đã thấy nhiều dụng cụ thú vị như kính hiển vi và ống thủy tinh trên bàn."
+    },
+    {
+      "en": "Next week, we will do a fun experiment about plants and water.",
+      "vi": "Tuần tới, chúng tôi sẽ thực hiện một thí nghiệm vui nhộn về thực vật và nước."
+    },
+    {
+      "en": "Science is very exciting because we can discover how nature works every day.",
+      "vi": "Khoa học rất thú vị vì chúng tôi có thể khám phá cách thiên nhiên hoạt động mỗi ngày."
+    },
+    {
+      "en": "I am very happy to learn new things with my good friends.",
+      "vi": "Tôi rất vui khi được học những điều mới với những người bạn tốt của mình."
+    }
+  ],
+  "new_words": [
+    {
+      "word": "laboratory",
+      "meaning_vi": "phòng thí nghiệm"
+    },
+    {
+      "word": "microscope",
+      "meaning_vi": "kính hiển vi"
+    },
+    {
+      "word": "experiment",
+      "meaning_vi": "thí nghiệm"
+    },
+    {
+      "word": "discover",
+      "meaning_vi": "khám phá"
+    },
+    {
+      "word": "exciting",
+      "meaning_vi": "thú vị"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q1",
+      "question": "What did the teacher show the students?",
+      "options": [
+        "The laboratory",
+        "A playground",
+        "A music room",
+        "The cafeteria"
+      ],
+      "answer": "The laboratory",
+      "explanation_vi": "Giáo viên đã cho học sinh xem phòng thí nghiệm.",
+      "error_type": "reading_comprehension"
+    },
+    {
+      "id": "q2",
+      "question": "What will the students do next week?",
+      "options": [
+        "Play football",
+        "Do an experiment",
+        "Sing a song",
+        "Draw a picture"
+      ],
+      "answer": "Do an experiment",
+      "explanation_vi": "Tuần tới họ sẽ làm một thí nghiệm về thực vật và nước.",
+      "error_type": "reading_comprehension"
+    },
+    {
+      "id": "q3",
+      "question": "Why is science exciting according to the story?",
+      "options": [
+        "Because it is hard",
+        "Because of tests",
+        "Because they discover nature",
+        "Because it is loud"
+      ],
+      "answer": "Because they discover nature",
+      "explanation_vi": "Khoa học rất thú vị vì họ có thể khám phá cách thiên nhiên hoạt động.",
+      "error_type": "reading_comprehension"
+    }
+  ],
+  "review_status": "unreviewed",
+  "label": "AI soạn, chưa duyệt"
+}

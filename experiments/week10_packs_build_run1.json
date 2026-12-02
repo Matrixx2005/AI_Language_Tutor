@@ -1,0 +1,193 @@
+{
+  "provider": "gemini",
+  "real_calls": 24,
+  "stopped_early_3_errors": false,
+  "target_packs": 12,
+  "accepted_packs": 0,
+  "pass_rate": 0.0,
+  "accepted_details": [],
+  "rejected_log": [
+    {
+      "pack_id": "pack-a1-01",
+      "attempt": 1,
+      "reasons": [
+        "ngsl_coverage_below_90:0.7949"
+      ]
+    },
+    {
+      "pack_id": "pack-a1-01",
+      "attempt": 2,
+      "reasons": [
+        "ngsl_coverage_below_90:0.7917"
+      ]
+    },
+    {
+      "pack_id": "pack-a1-02",
+      "attempt": 1,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-a1-02\",\n  \"level\": \"A1\",\n  \"title\": \"My Family Dinner\",\n  \"sentences\": [\n    {\n      \"en\": \"It is time for dinner now.\",\n      \"vi\": \"Đã đến giờ ăn tối rồi.\"\n    },\n    {\n      \"en\": \"The happy family sits at the big table.\",\n      \"vi\": \"Gia đình hạnh phúc ngồi ở chiếc bàn lớn.\"\n    },\n    {\n      \"en\": \"Mom makes hot soup and delicious rice.\",\n      \"vi\": \"Mẹ nấu canh nóng và cơm"
+    },
+    {
+      "pack_id": "pack-a1-02",
+      "attempt": 2,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-a1-02\",\n  \"level\": \"A1\",\n  \"title\": \"My Family Dinner\",\n  \"sentences\": [\n    {\n      \"en\": \"It is evening and time for dinner.\",\n      \"vi\": \"Đã đến buổi tối và là giờ ăn tối.\"\n    },\n    {\n      \"en\": \"Our family sits together at the big wooden table.\",\n      \"vi\": \"Gia đình chúng tôi ngồi quây quần bên chiếc bàn gỗ lớn.\"\n    },\n    {\n      \"en\": \"Mother brings a hot bowl of veget"
+    },
+    {
+      "pack_id": "pack-a1-03",
+      "attempt": 1,
+      "reasons": [
+        "ngsl_coverage_below_90:0.7887"
+      ]
+    },
+    {
+      "pack_id": "pack-a1-03",
+      "attempt": 2,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-a1-03\",\n  \"level\": \"A1\",\n  \"title\": \"At the Local Market\",\n  \"sentences\": [\n    {\n      \"en\": \"Welcome to the colorful local market today.\",\n      \"vi\": \"Chào mừng đến với chợ địa phương đầy màu sắc hôm nay.\"\n    },\n    {\n      \"en\": \"It is very busy and loud here.\",\n      \"vi\": \"Nơi này rất đông đúc và ồn ào.\"\n    },\n    {\n      \"en\": \"Look at the fresh red apples there.\",\n      \""
+    },
+    {
+      "pack_id": "pack-a1-04",
+      "attempt": 1,
+      "reasons": [
+        "ngsl_coverage_below_90:0.825"
+      ]
+    },
+    {
+      "pack_id": "pack-a1-04",
+      "attempt": 2,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-a1-04\",\n  \"level\": \"A1\",\n  \"title\": \"A Friendly Cat at Home\",\n  \"sentences\": [\n    {\n      \"en\": \"Look right at the cute cat sitting on the soft sofa.\",\n      \"vi\": \"Hãy nhìn thẳng vào con mèo dễ thương đang ngồi"
+    },
+    {
+      "pack_id": "pack-a2-01",
+      "attempt": 1,
+      "reasons": [
+        "contains_brand_or_celebrity",
+        "ngsl_coverage_below_90:0.7681"
+      ]
+    },
+    {
+      "pack_id": "pack-a2-01",
+      "attempt": 2,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-a2-01\",\n  \"level\": \"A2\",\n  \"title\": \"Planning a Weekend Picnic\",\n  \"sentences\": [\n    {\n      \"en\": \"Anna and Tom want to go on a fun picnic this Saturday.\",\n      \"vi\": \"Anna và Tom muốn đi dã ngoại vui vẻ vào thứ Bảy này.\"\n    },\n    {\n      \"en\": \"They check the weather forecast and see it will be sunny.\",\n      \"vi\": \"Họ kiểm tra dự báo thời tiết và thấy trời sẽ có nắng.\"\n    }"
+    },
+    {
+      "pack_id": "pack-a2-02",
+      "attempt": 1,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-a2-02\",\n  \"level\": \"A2\",\n  \"title\": \"Helping a New Classmate\",\n  \"sentences\": [\n    {\n      \"en\": \"Today, a new student comes to our busy English class.\",\n      \"vi\": \"Hôm nay, một học sinh mới đến lớp học tiếng Anh bận rộn của chúng tôi.\"\n    },\n    {\n      \"en\": \"Her name is Mai, and she looks a bit shy today.\",\n      \"vi\": \"Tên cô ấy là Mai, và cô ấy trông hơi rụt rè hôm nay.\"\n "
+    },
+    {
+      "pack_id": "pack-a2-02",
+      "attempt": 2,
+      "reasons": [
+        "ngsl_coverage_below_90:0.8611"
+      ]
+    },
+    {
+      "pack_id": "pack-a2-03",
+      "attempt": 1,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-a2-03\",\n  \"level\": \"A2\",\n  \"title\": \"A Rainy Afternoon in the Library\",\n  \"sentences\": [\n    {\n      \"en\": \"It is raining heavily outside the big library.\",\n      \"vi\": \"Trời đang mưa lớn bên ngoài thư viện lớn.\"\n    },\n    {\n      \"en\": \"Mai and Linh walk inside to stay dry.\",\n      \"vi\": \"Mai và Linh bước vào trong để giữ khô ráo.\"\n    },\n    {\n      \"en\": \"They want to find some"
+    },
+    {
+      "pack_id": "pack-a2-03",
+      "attempt": 2,
+      "reasons": [
+        "contains_brand_or_celebrity",
+        "ngsl_coverage_below_90:0.8986"
+      ]
+    },
+    {
+      "pack_id": "pack-a2-04",
+      "attempt": 1,
+      "reasons": [
+        "contains_sensitive_word",
+        "ngsl_coverage_below_90:0.7867"
+      ]
+    },
+    {
+      "pack_id": "pack-a2-04",
+      "attempt": 2,
+      "reasons": [
+        "ngsl_coverage_below_90:0.7857"
+      ]
+    },
+    {
+      "pack_id": "pack-b1-01",
+      "attempt": 1,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-b1-01\",\n  \"level\": \"B1\",\n  \"title\": \"Joining a School Science Club\",\n  \"sentences\": [\n    {\n      \"en\": \"Nam excitedly asks Anna if she is planning to join the school science club today.\",\n      \"vi\": \"Nam hào hứng hỏi Anna xem"
+    },
+    {
+      "pack_id": "pack-b1-01",
+      "attempt": 2,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-b1-01\",\n  \"level\": \"B1\",\n  \"title\": \"Joining a School Science Club\",\n  \"sentences\": [\n    {\n      \"en\": \"Hello teacher, I really want to join the school science club.\",\n      \"vi\": \"Chào thầy cô, em rất muốn tham gia câu lạc bộ khoa học của trường.\"\n    },\n    {\n      \"en\": \"Welcome! We do exciting experiments together every Tuesday afternoon.\",\n      \"vi\": \"Chào mừng em! Chúng ta "
+    },
+    {
+      "pack_id": "pack-b1-02",
+      "attempt": 1,
+      "reasons": [
+        "ngsl_coverage_below_90:0.8611"
+      ]
+    },
+    {
+      "pack_id": "pack-b1-02",
+      "attempt": 2,
+      "reasons": [
+        "ngsl_coverage_below_90:0.8052"
+      ]
+    },
+    {
+      "pack_id": "pack-b1-03",
+      "attempt": 1,
+      "reasons": [
+        "ngsl_coverage_below_90:0.8472"
+      ]
+    },
+    {
+      "pack_id": "pack-b1-03",
+      "attempt": 2,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-b1-03\",\n  \"level\": \"B1\",\n  \"title\": \"Learning to Manage Study Time\",\n  \"sentences\": [\n    {\n      \"en\": \"Tom had too much homework and felt very stressed every single evening.\",\n      \"vi\": \"Tom có quá nhiều bài tập về nhà và cảm thấy rất căng thẳng mỗi tối.\"\n    },\n    {\n      \"en\": \"His wise older sister suggested making a clear weekly schedule to plan his tasks.\",\n      \"vi\": \"N"
+    },
+    {
+      "pack_id": "pack-b1-04",
+      "attempt": 1,
+      "reasons": [
+        "json_error:JSONDecodeError"
+      ],
+      "raw": "{\n  \"id\": \"pack-b1-04\",\n  \"level\": \"B1\",\n  \"title\": \"Preparing for a Music Show\",\n  \"sentences\": [\n    {\n      \"en\": \"Mai and Linh are excitedly preparing for the big school music show tomorrow evening together.\",\n      \"vi\": \"Mai và Linh đang hào hứng chuẩn bị cho buổi biểu diễn âm nhạc lớn của trường vào tối mai cùng nhau.\"\n    },\n    {\n      \"en\": \"Mai plays her acoustic guitar carefully while "
+    },
+    {
+      "pack_id": "pack-b1-04",
+      "attempt": 2,
+      "reasons": [
+        "ngsl_coverage_below_90:0.8788"
+      ]
+    }
+  ]
+}

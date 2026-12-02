@@ -1,0 +1,5108 @@
+{
+  "provider": "gemini",
+  "review_status": "unreviewed",
+  "label": "AI soạn, chưa duyệt",
+  "count": 510,
+  "items": [
+    {
+      "word": "the",
+      "ngsl_rank": 1,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "dùng trước danh từ chỉ người hoặc vật đã biết",
+      "common_mistake_vi": "Không dùng 'the' trước tên riêng hoặc danh từ số nhiều chung chung.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "be",
+      "ngsl_rank": 2,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "là, thì, ở",
+      "common_mistake_vi": "Nhớ đổi thành is/am/are ở thì hiện tại tùy theo chủ ngữ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "and",
+      "ngsl_rank": 3,
+      "level": "A1",
+      "pos": "conj",
+      "meaning_vi": "và",
+      "common_mistake_vi": "Dùng để nối các từ hoặc câu cùng loại.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "of",
+      "ngsl_rank": 4,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "của",
+      "common_mistake_vi": "Thường dịch ngược nghĩa (ví dụ: the cover of the book = bìa của quyển sách).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "to",
+      "ngsl_rank": 5,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "đến, tới",
+      "common_mistake_vi": "Thường đi kèm với động từ nguyên mẫu (to do, to go).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "in",
+      "ngsl_rank": 7,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "ở trong",
+      "common_mistake_vi": "Dùng cho không gian lớn, tháng, năm (in the room, in 2024).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "have",
+      "ngsl_rank": 8,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "có",
+      "common_mistake_vi": "Dùng 'has' cho ngôi thứ ba số ít (he, she, it).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "it",
+      "ngsl_rank": 9,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "nó",
+      "common_mistake_vi": "Chỉ dùng cho vật hoặc động vật, không dùng cho người.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "you",
+      "ngsl_rank": 10,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "bạn, các bạn",
+      "common_mistake_vi": "Dùng được cho cả số ít và số nhiều.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "he",
+      "ngsl_rank": 11,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "anh ấy, ông ấy",
+      "common_mistake_vi": "Chỉ dùng cho nam giới.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "for",
+      "ngsl_rank": 12,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "cho, vì",
+      "common_mistake_vi": "Dùng để chỉ mục đích hoặc người nhận.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "they",
+      "ngsl_rank": 13,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "họ, chúng",
+      "common_mistake_vi": "Dùng cho số nhiều (cả người, vật và sự việc).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "not",
+      "ngsl_rank": 14,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "không",
+      "common_mistake_vi": "Dùng để tạo câu phủ định, thường đứng sau động từ 'be' hoặc trợ động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "that",
+      "ngsl_rank": 15,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "đó, kia",
+      "common_mistake_vi": "Dùng cho vật hoặc người ở xa.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "we",
+      "ngsl_rank": 16,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "chúng tôi, chúng ta",
+      "common_mistake_vi": "Bao gồm cả người nói và người nghe (hoặc nhóm người nói).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "on",
+      "ngsl_rank": 17,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "ở trên",
+      "common_mistake_vi": "Dùng cho bề mặt tiếp xúc hoặc ngày trong tuần (on the table, on Monday).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "with",
+      "ngsl_rank": 18,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "với",
+      "common_mistake_vi": "Chỉ sự đi cùng hoặc có kèm theo cái gì.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "this",
+      "ngsl_rank": 19,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "này",
+      "common_mistake_vi": "Dùng cho vật hoặc người ở gần.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "do",
+      "ngsl_rank": 21,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "làm",
+      "common_mistake_vi": "Cũng dùng làm trợ động từ trong câu hỏi và phủ định ở thì hiện tại.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "as",
+      "ngsl_rank": 22,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "như là",
+      "common_mistake_vi": "Dùng để chỉ vai trò hoặc sự so sánh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "at",
+      "ngsl_rank": 23,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "tại, ở",
+      "common_mistake_vi": "Dùng cho một địa điểm cụ thể hoặc thời gian chính xác (at 5 o'clock).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "she",
+      "ngsl_rank": 24,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "cô ấy, bà ấy",
+      "common_mistake_vi": "Chỉ dùng cho nữ giới.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "but",
+      "ngsl_rank": 25,
+      "level": "A1",
+      "pos": "conj",
+      "meaning_vi": "nhưng",
+      "common_mistake_vi": "Dùng để nối hai ý trái ngược nhau.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "from",
+      "ngsl_rank": 26,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "từ (đâu đó)",
+      "common_mistake_vi": "Thường đi cặp với 'to' (from... to...).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "by",
+      "ngsl_rank": 27,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "bởi, bằng (cách)",
+      "common_mistake_vi": "Chỉ phương tiện hoặc người thực hiện hành động.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "will",
+      "ngsl_rank": 28,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "sẽ",
+      "common_mistake_vi": "Dùng để chỉ thì tương lai, sau 'will' là động từ nguyên mẫu không 'to'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "or",
+      "ngsl_rank": 29,
+      "level": "A1",
+      "pos": "conj",
+      "meaning_vi": "hoặc",
+      "common_mistake_vi": "Dùng để đưa ra lựa chọn.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "say",
+      "ngsl_rank": 30,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nói",
+      "common_mistake_vi": "Nhấn mạnh vào lời nói ra, khác với 'tell' (phải có người nghe).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "go",
+      "ngsl_rank": 31,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đi",
+      "common_mistake_vi": "Quá khứ là 'went', không phải 'goed'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "so",
+      "ngsl_rank": 32,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "vì vậy, rất",
+      "common_mistake_vi": "Có thể dùng để chỉ nguyên nhân kết quả hoặc mức độ (so happy).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "all",
+      "ngsl_rank": 33,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "tất cả, hết thảy",
+      "common_mistake_vi": "Nhầm với 'every' (dùng cho từng người/vật riêng lẻ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "if",
+      "ngsl_rank": 34,
+      "level": "A1",
+      "pos": "conj",
+      "meaning_vi": "nếu, nếu như",
+      "common_mistake_vi": "Hay quên dùng trong câu điều kiện.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "one",
+      "ngsl_rank": 35,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "một, một người, một cái",
+      "common_mistake_vi": "Cẩn thận nhầm lẫn với số đếm thuần túy khi làm đại từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "would",
+      "ngsl_rank": 36,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "sẽ (thì quá khứ của will, dùng trong giả định)",
+      "common_mistake_vi": "Không dùng 'would' với động từ nguyên mẫu có 'to'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "about",
+      "ngsl_rank": 37,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "về, khoảng chừng",
+      "common_mistake_vi": "Thường quên nghĩa 'khoảng chừng' khi nói về số lượng hoặc thời gian.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "can",
+      "ngsl_rank": 38,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "có thể",
+      "common_mistake_vi": "Sau 'can' luôn là động từ nguyên mẫu không 'to'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "which",
+      "ngsl_rank": 39,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "nào, cái nào, điều mà",
+      "common_mistake_vi": "Dùng 'who' cho người, 'which' cho vật.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "there",
+      "ngsl_rank": 40,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "ở đó, ở đấy; có (there is/are)",
+      "common_mistake_vi": "Nhầm lẫn cách viết với 'their' (của họ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "know",
+      "ngsl_rank": 41,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "biết, quen biết",
+      "common_mistake_vi": "Không dùng 'know' ở thì tiếp diễn với nghĩa hiểu biết.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "more",
+      "ngsl_rank": 42,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "nhiều hơn nữa",
+      "common_mistake_vi": "Dùng trước danh từ đếm được và không đếm được.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "get",
+      "ngsl_rank": 43,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "lấy, nhận được, trở nên",
+      "common_mistake_vi": "Có quá nhiều nghĩa, cần chú ý ngữ cảnh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "who",
+      "ngsl_rank": 44,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "ai, người mà",
+      "common_mistake_vi": "Chỉ dùng cho người, không dùng cho vật.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "like",
+      "ngsl_rank": 45,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "thích, giống như",
+      "common_mistake_vi": "Phân biệt động từ 'like' (thích) và giới từ 'like' (giống như).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "when",
+      "ngsl_rank": 46,
+      "level": "A1",
+      "pos": "conj",
+      "meaning_vi": "khi, vào lúc nào",
+      "common_mistake_vi": "Hay nhầm với 'where' (ở đâu) và 'what' (cái gì).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "think",
+      "ngsl_rank": 47,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nghĩ, suy nghĩ, cho rằng",
+      "common_mistake_vi": "Quá khứ là 'thought', không phải 'thinked'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "make",
+      "ngsl_rank": 48,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "làm, chế tạo, tạo ra",
+      "common_mistake_vi": "Quá khứ là 'made', hay nhầm với 'do'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "time",
+      "ngsl_rank": 49,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "thời gian, thì giờ, lần",
+      "common_mistake_vi": "Khi chỉ số lần thì có 's' (times), chỉ thời gian chung thì không.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "see",
+      "ngsl_rank": 50,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nhìn thấy, hiểu",
+      "common_mistake_vi": "Quá khứ là 'saw', phân biệt với 'look' và 'watch'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "what",
+      "ngsl_rank": 51,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "gì, cái gì",
+      "common_mistake_vi": "Dùng để hỏi thông tin về sự vật, sự việc.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "up",
+      "ngsl_rank": 52,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "lên, lên phía trên",
+      "common_mistake_vi": "Thường đi kèm với động từ (phrasal verbs) như 'stand up', 'wake up'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "some",
+      "ngsl_rank": 53,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "một vài, một ít",
+      "common_mistake_vi": "Thường dùng trong câu khẳng định, dùng 'any' cho câu phủ định và nghi vấn.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "other",
+      "ngsl_rank": 54,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "khác, cái khác",
+      "common_mistake_vi": "Theo sau thường là danh từ số nhiều hoặc danh từ không đếm được.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "out",
+      "ngsl_rank": 55,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "ra, ở ngoài, ra ngoài",
+      "common_mistake_vi": "Trái nghĩa với 'in'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "good",
+      "ngsl_rank": 56,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "tốt, hay, giỏi",
+      "common_mistake_vi": "Trạng từ của 'good' là 'well', không phải 'goodly'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "people",
+      "ngsl_rank": 57,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "người, con người, dân tộc",
+      "common_mistake_vi": "Bản thân từ này mang nghĩa số nhiều dù không có 's'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "year",
+      "ngsl_rank": 58,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "năm",
+      "common_mistake_vi": "Số nhiều thêm 's' thành 'years'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "take",
+      "ngsl_rank": 59,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cầm, lấy, đưa đi, mất (thời gian)",
+      "common_mistake_vi": "Quá khứ là 'took', phân biệt với 'bring'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "no",
+      "ngsl_rank": 60,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "không, không có",
+      "common_mistake_vi": "Đứng trước danh từ để chỉ sự phủ định, khác với từ 'no' trả lời yes/no.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "well",
+      "ngsl_rank": 61,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "tốt, giỏi",
+      "common_mistake_vi": "Là trạng từ của 'good', dùng để bổ nghĩa cho động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "because",
+      "ngsl_rank": 62,
+      "level": "A1",
+      "pos": "conj",
+      "meaning_vi": "bởi vì",
+      "common_mistake_vi": "Không dùng cả 'because' và 'so' trong cùng một câu đơn.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "very",
+      "ngsl_rank": 63,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "rất, lắm",
+      "common_mistake_vi": "Dùng trước tính từ hoặc trạng từ, không đứng trước động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "just",
+      "ngsl_rank": 64,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "vừa mới, chỉ",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "come",
+      "ngsl_rank": 65,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đến, đi đến",
+      "common_mistake_vi": "Quá khứ là 'came', không phải 'comed'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "could",
+      "ngsl_rank": 66,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "có thể (quá khứ của can)",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "work",
+      "ngsl_rank": 67,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "làm việc, hoạt động",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "use",
+      "ngsl_rank": 68,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "sử dụng, dùng",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "than",
+      "ngsl_rank": 69,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "hơn (dùng trong so sánh)",
+      "common_mistake_vi": "Nhầm với 'then' (sau đó).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "now",
+      "ngsl_rank": 70,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "bây giờ, hiện tại",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "then",
+      "ngsl_rank": 71,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "sau đó, khi đó",
+      "common_mistake_vi": "Nhầm với 'than' (hơn).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "also",
+      "ngsl_rank": 72,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "cũng",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "into",
+      "ngsl_rank": 73,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "vào trong",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "only",
+      "ngsl_rank": 74,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "chỉ, duy nhất",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "look",
+      "ngsl_rank": 75,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nhìn, trông có vẻ",
+      "common_mistake_vi": "Thêm 'at' khi nhìn vào một vật cụ thể (look at).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "want",
+      "ngsl_rank": 76,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "muốn",
+      "common_mistake_vi": "Theo sau bởi 'to + động từ' (want to go).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "give",
+      "ngsl_rank": 77,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cho, tặng",
+      "common_mistake_vi": "Quá khứ là 'gave', phân từ là 'given'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "first",
+      "ngsl_rank": 78,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "đầu tiên, thứ nhất",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "new",
+      "ngsl_rank": 79,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "mới",
+      "common_mistake_vi": "Trái nghĩa với 'old' (cũ/già).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "way",
+      "ngsl_rank": 80,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cách, con đường",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "find",
+      "ngsl_rank": 81,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "tìm thấy, tìm kiếm",
+      "common_mistake_vi": "Quá khứ là 'found'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "over",
+      "ngsl_rank": 82,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "ở trên, vượt quá",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "any",
+      "ngsl_rank": 83,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "bất cứ, một vài (dùng trong phủ định/câu hỏi)",
+      "common_mistake_vi": "Thường dùng trong câu hỏi và phủ định thay cho 'some'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "after",
+      "ngsl_rank": 84,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "sau, sau khi",
+      "common_mistake_vi": "Trái nghĩa với 'before' (trước).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "day",
+      "ngsl_rank": 85,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "ngày",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "where",
+      "ngsl_rank": 86,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "đâu, ở đâu",
+      "common_mistake_vi": "Nhầm cách phát âm với 'were'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "thing",
+      "ngsl_rank": 87,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "vật, thứ, điều",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "most",
+      "ngsl_rank": 88,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "hầu hết, nhất",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "should",
+      "ngsl_rank": 89,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nên (làm gì)",
+      "common_mistake_vi": "Không chia động từ theo ngôi khi dùng với should.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "need",
+      "ngsl_rank": 90,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cần",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "much",
+      "ngsl_rank": 91,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "nhiều (dùng với danh từ không đếm được)",
+      "common_mistake_vi": "Dùng 'many' cho danh từ đếm được, 'much' cho không đếm được.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "right",
+      "ngsl_rank": 92,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "đúng, phải, bên phải",
+      "common_mistake_vi": "Có nhiều nghĩa khác nhau tùy ngữ cảnh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "how",
+      "ngsl_rank": 93,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "như thế nào, cách nào",
+      "common_mistake_vi": "Nhầm với 'what' khi hỏi về phương thức.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "back",
+      "ngsl_rank": 94,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "trở lại, phía sau",
+      "common_mistake_vi": "Có thể là danh từ chỉ lưng hoặc phó từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "mean",
+      "ngsl_rank": 95,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "có nghĩa là, ý định",
+      "common_mistake_vi": "Nhầm là tính từ có nghĩa là keo kiệt.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "even",
+      "ngsl_rank": 96,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "ngay cả, thậm chí",
+      "common_mistake_vi": "Nhầm với tính từ 'even' là chẵn.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "may",
+      "ngsl_rank": 97,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "có thể (xin phép hoặc khả năng)",
+      "common_mistake_vi": "Không thêm 's' ở ngôi thứ 3 số ít.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "here",
+      "ngsl_rank": 98,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "ở đây, tại đây",
+      "common_mistake_vi": "Nhầm với 'hear' (nghe).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "many",
+      "ngsl_rank": 99,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "nhiều (dùng cho danh từ đếm được)",
+      "common_mistake_vi": "Dùng lẫn với 'much' (không đếm được).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "such",
+      "ngsl_rank": 100,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "như vậy, như thế",
+      "common_mistake_vi": "Thường đứng trước mạo từ a/an.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "last",
+      "ngsl_rank": 101,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "cuối cùng, vừa qua",
+      "common_mistake_vi": "Có thể là động từ kéo dài.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "child",
+      "ngsl_rank": 102,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "đứa trẻ, con",
+      "common_mistake_vi": "Số nhiều là 'children', không thêm 's'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "tell",
+      "ngsl_rank": 103,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "kể, bảo, nói với ai",
+      "common_mistake_vi": "Thường đi thẳng với tân ngữ, không cần 'to'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "really",
+      "ngsl_rank": 104,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "thực sự, thật sự",
+      "common_mistake_vi": "Viết sai chính tả thành 'realy'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "call",
+      "ngsl_rank": 105,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "gọi điện, gọi tên",
+      "common_mistake_vi": "Cẩn thận khi dùng với tên gọi.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "before",
+      "ngsl_rank": 106,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "trước, trước khi",
+      "common_mistake_vi": "Có thể làm giới từ, liên từ hoặc phó từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "company",
+      "ngsl_rank": 107,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "công ty, hội",
+      "common_mistake_vi": "Số nhiều đổi 'y' thành 'ies' (companies).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "through",
+      "ngsl_rank": 108,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "qua, xuyên qua",
+      "common_mistake_vi": "Phát âm khác với 'though'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "down",
+      "ngsl_rank": 109,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "xuống, ở dưới",
+      "common_mistake_vi": "Trái nghĩa với 'up'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "show",
+      "ngsl_rank": 110,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cho thấy, trưng bày, chỉ",
+      "common_mistake_vi": "Quá khứ là 'showed', quá khứ phân từ có thể là 'shown'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "life",
+      "ngsl_rank": 111,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cuộc sống, đời sống",
+      "common_mistake_vi": "Số nhiều là 'lives', không phải 'lifes'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "man",
+      "ngsl_rank": 112,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "người đàn ông",
+      "common_mistake_vi": "Số nhiều là 'men', không phải 'mans'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "change",
+      "ngsl_rank": 113,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "thay đổi, đổi",
+      "common_mistake_vi": "Cũng là danh từ chỉ tiền lẻ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "place",
+      "ngsl_rank": 114,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "nơi, địa điểm, chỗ",
+      "common_mistake_vi": "Cũng có thể là động từ đặt, để.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "long",
+      "ngsl_rank": 115,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "dài, lâu",
+      "common_mistake_vi": "Trái nghĩa với 'short'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "between",
+      "ngsl_rank": 116,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "ở giữa (hai vật/người)",
+      "common_mistake_vi": "Khác với 'among' (giữa nhiều vật/người).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "feel",
+      "ngsl_rank": 117,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cảm thấy",
+      "common_mistake_vi": "Quá khứ là 'felt'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "too",
+      "ngsl_rank": 118,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "quá, cũng vậy",
+      "common_mistake_vi": "Nhầm với 'to' hoặc số 'two'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "still",
+      "ngsl_rank": 119,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "vẫn, vẫn còn",
+      "common_mistake_vi": "Cũng là tính từ chỉ sự yên lặng.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "problem",
+      "ngsl_rank": 120,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "vấn đề, bài toán",
+      "common_mistake_vi": "Thường dùng trong 'no problem' (không có gì).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "write",
+      "ngsl_rank": 121,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "viết",
+      "common_mistake_vi": "Quá khứ là 'wrote', quá khứ phân từ là 'written'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "same",
+      "ngsl_rank": 122,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "giống nhau, cùng một",
+      "common_mistake_vi": "Thường đi kèm mạo từ 'the' (the same).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "lot",
+      "ngsl_rank": 123,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "số lượng nhiều, rất nhiều",
+      "common_mistake_vi": "Nhớ dùng 'a lot of' thay vì chỉ 'lot of'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "great",
+      "ngsl_rank": 124,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "tuyệt vời, rất tốt, lớn",
+      "common_mistake_vi": "Đừng nhầm với 'tall' khi nói về chiều cao.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "try",
+      "ngsl_rank": 125,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cố gắng, thử làm gì đó",
+      "common_mistake_vi": "Thêm 'es' thành 'tries' khi ở ngôi thứ 3 số ít.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "leave",
+      "ngsl_rank": 126,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "rời đi, để lại",
+      "common_mistake_vi": "Quá khứ là 'left', không phải 'leaved'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "number",
+      "ngsl_rank": 127,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "số, con số",
+      "common_mistake_vi": "Viết tắt là 'No.' hoặc 'no'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "both",
+      "ngsl_rank": 128,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "cả hai",
+      "common_mistake_vi": "Dùng cho hai người hoặc hai vật.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "own",
+      "ngsl_rank": 129,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "của riêng mình, tự mình",
+      "common_mistake_vi": "Thường đứng sau tính từ sở hữu như 'my own'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "part",
+      "ngsl_rank": 130,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "phần, bộ phận",
+      "common_mistake_vi": "Khác với 'party' (tiệc tùng).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "point",
+      "ngsl_rank": 131,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "điểm, mũi nhọn",
+      "common_mistake_vi": "Có thể là danh từ hoặc động từ (chỉ tay).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "little",
+      "ngsl_rank": 132,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "nhỏ, bé, ít",
+      "common_mistake_vi": "'A little' là có một ít (đủ dùng), 'little' là rất ít (gần như không có).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "help",
+      "ngsl_rank": 133,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "giúp đỡ",
+      "common_mistake_vi": "Sau 'help' có thể dùng động từ có hoặc không có 'to'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "ask",
+      "ngsl_rank": 134,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "hỏi, yêu cầu",
+      "common_mistake_vi": "'Ask for' có nghĩa là xin cái gì đó.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "meet",
+      "ngsl_rank": 135,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "gặp gỡ",
+      "common_mistake_vi": "Quá khứ là 'met', không phải 'meeted'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "start",
+      "ngsl_rank": 136,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "bắt đầu",
+      "common_mistake_vi": "Đồng nghĩa với từ 'begin'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "talk",
+      "ngsl_rank": 137,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nói chuyện",
+      "common_mistake_vi": "'Talk to someone' là nói chuyện với ai đó.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "something",
+      "ngsl_rank": 138,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "thứ gì đó, điều gì đó",
+      "common_mistake_vi": "Dùng trong câu khẳng định, câu hỏi dùng 'anything'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "put",
+      "ngsl_rank": 139,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đặt, để",
+      "common_mistake_vi": "3 dạng của từ này giống hệt nhau: put - put - put.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "another",
+      "ngsl_rank": 140,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "một cái khác, người khác nữa",
+      "common_mistake_vi": "Chỉ đi với danh từ số ít đếm được.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "become",
+      "ngsl_rank": 141,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "trở thành, trở nên",
+      "common_mistake_vi": "Quá khứ là 'became', phân từ hai là 'become'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "country",
+      "ngsl_rank": 143,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "đất nước, quốc gia",
+      "common_mistake_vi": "Số nhiều đổi 'y' thành 'ies' (countries).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "old",
+      "ngsl_rank": 144,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "cũ, già, tuổi",
+      "common_mistake_vi": "Hỏi tuổi dùng 'How old are you?'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "each",
+      "ngsl_rank": 145,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "mỗi",
+      "common_mistake_vi": "Đi với danh từ số ít đếm được.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "school",
+      "ngsl_rank": 146,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "trường học",
+      "common_mistake_vi": "Không dùng mạo từ trước 'school' trong cụm 'at school'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "late",
+      "ngsl_rank": 147,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "muộn, trễ",
+      "common_mistake_vi": "Trái nghĩa với từ 'early' (sớm).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "high",
+      "ngsl_rank": 148,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "cao",
+      "common_mistake_vi": "Dùng cho vật, chiều cao con người dùng 'tall'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "different",
+      "ngsl_rank": 149,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "khác, khác biệt",
+      "common_mistake_vi": "Thường đi với giới từ 'from' (different from).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "off",
+      "ngsl_rank": 150,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "tắt, rời khỏi, cách xa",
+      "common_mistake_vi": "Trái nghĩa với 'on' (bật, ở trên).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "next",
+      "ngsl_rank": 151,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "tiếp theo, kế tiếp",
+      "common_mistake_vi": "'Next to' có nghĩa là bên cạnh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "end",
+      "ngsl_rank": 152,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "kết thúc, phần cuối",
+      "common_mistake_vi": "Trái nghĩa với từ 'beginning' hoặc 'start'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "live",
+      "ngsl_rank": 153,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "sống, ở",
+      "common_mistake_vi": "Phát âm khác nhau tùy theo từ loại (động từ hay tính từ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "why",
+      "ngsl_rank": 154,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "tại sao, vì sao",
+      "common_mistake_vi": "Dùng để hỏi nguyên nhân.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "while",
+      "ngsl_rank": 155,
+      "level": "A1",
+      "pos": "conj",
+      "meaning_vi": "trong khi, trong lúc",
+      "common_mistake_vi": "Chỉ hai việc diễn ra cùng lúc.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "world",
+      "ngsl_rank": 156,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "thế giới, trái đất",
+      "common_mistake_vi": "Chỉ hành tinh chúng ta đang sống.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "week",
+      "ngsl_rank": 157,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "tuần (7 ngày)",
+      "common_mistake_vi": "Khác với 'weak' (yếu).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "play",
+      "ngsl_rank": 158,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "chơi, chơi đùa",
+      "common_mistake_vi": "Dùng cho cả thể thao và trò chơi.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "might",
+      "ngsl_rank": 159,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "có lẽ, có thể",
+      "common_mistake_vi": "Chỉ khả năng thấp hơn 'can' hoặc 'may'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "must",
+      "ngsl_rank": 160,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "phải, bắt buộc phải",
+      "common_mistake_vi": "Chỉ quy định hoặc trách nhiệm quan trọng.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "home",
+      "ngsl_rank": 161,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "nhà, mái ấm",
+      "common_mistake_vi": "Chỉ nơi mình sinh sống và cảm thấy ấm cúng.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "never",
+      "ngsl_rank": 162,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "không bao giờ",
+      "common_mistake_vi": "Biểu thị tần suất bằng 0.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "course",
+      "ngsl_rank": 164,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "khóa học, sân (thể thao)",
+      "common_mistake_vi": "Có nhiều nghĩa tùy ngữ cảnh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "house",
+      "ngsl_rank": 165,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "ngôi nhà, căn nhà",
+      "common_mistake_vi": "Chỉ công trình xây dựng để ở.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "report",
+      "ngsl_rank": 166,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "bản báo cáo, tường thuật",
+      "common_mistake_vi": "Có thể là danh từ hoặc động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "group",
+      "ngsl_rank": 167,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "nhóm, đoàn",
+      "common_mistake_vi": "Tập hợp nhiều người hoặc vật.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "case",
+      "ngsl_rank": 168,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "vụ, trường hợp, chiếc vali",
+      "common_mistake_vi": "Nghĩa rất đa dạng theo ngữ cảnh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "woman",
+      "ngsl_rank": 169,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "người phụ nữ",
+      "common_mistake_vi": "Số nhiều là 'women'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "around",
+      "ngsl_rank": 170,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "xung quanh, vòng quanh",
+      "common_mistake_vi": "Dùng chỉ vị trí hoặc ước lượng.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "book",
+      "ngsl_rank": 171,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "quyển sách, cuốn sách",
+      "common_mistake_vi": "Động từ có nghĩa là đặt chỗ trước.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "family",
+      "ngsl_rank": 172,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "gia đình",
+      "common_mistake_vi": "Gồm những người thân sống cùng nhau.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "seem",
+      "ngsl_rank": 173,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "dường như, có vẻ như",
+      "common_mistake_vi": "Dùng để phỏng đoán bề ngoài.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "let",
+      "ngsl_rank": 174,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "để cho, cho phép",
+      "common_mistake_vi": "Thường dùng trong cấu trúc 'Let's...' (Chúng ta hãy...).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "again",
+      "ngsl_rank": 175,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "lại, nữa, lần nữa",
+      "common_mistake_vi": "Chỉ hành động lặp lại.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "kind",
+      "ngsl_rank": 176,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "loại, loài; tốt bụng",
+      "common_mistake_vi": "Vừa là danh từ vừa là tính từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "keep",
+      "ngsl_rank": 177,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "giữ, giữ lại",
+      "common_mistake_vi": "Quá khứ là 'kept'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "hear",
+      "ngsl_rank": 178,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nghe, nghe thấy",
+      "common_mistake_vi": "Khác với 'listen' (lắng nghe có chủ ý).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "system",
+      "ngsl_rank": 179,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "hệ thống",
+      "common_mistake_vi": "Tập hợp các bộ phận hoạt động cùng nhau.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "every",
+      "ngsl_rank": 180,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "mỗi, mọi",
+      "common_mistake_vi": "Theo sau luôn là danh từ số ít.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "question",
+      "ngsl_rank": 181,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "câu hỏi",
+      "common_mistake_vi": "Trái nghĩa với 'answer' (câu trả lời).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "during",
+      "ngsl_rank": 182,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "trong suốt (khoảng thời gian)",
+      "common_mistake_vi": "Theo sau là một danh từ, không phải mệnh đề.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "always",
+      "ngsl_rank": 183,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "luôn luôn",
+      "common_mistake_vi": "Biểu thị tần suất 100%.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "big",
+      "ngsl_rank": 184,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "lớn, to lớn",
+      "common_mistake_vi": "Trái nghĩa với 'small' (nhỏ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "set",
+      "ngsl_rank": 185,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đặt, để cái gì đó vào một vị trí",
+      "common_mistake_vi": "Nhầm với 'sit' (ngồi). 'Set' là đặt đồ vật, 'sit' là hành động ngồi của người.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "small",
+      "ngsl_rank": 186,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "nhỏ, bé",
+      "common_mistake_vi": "Dùng 'small' cho kích thước, tránh nhầm với 'little' (mang sắc thái cảm xúc nhiều hơn).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "study",
+      "ngsl_rank": 187,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "học tập, nghiên cứu",
+      "common_mistake_vi": "Thường quên thêm 'es' khi dùng với chủ ngữ số ít ngôi thứ ba (he, she, it) -> studies.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "follow",
+      "ngsl_rank": 188,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "theo sau, đi theo, tuân theo",
+      "common_mistake_vi": "Không dùng 'to' sau follow (ví dụ: follow me, không nói follow to me).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "begin",
+      "ngsl_rank": 189,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "bắt đầu",
+      "common_mistake_vi": "Quá khứ là 'began', phân từ hai là 'begun'. Tránh nhầm lẫn các dạng này.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "important",
+      "ngsl_rank": 190,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "quan trọng",
+      "common_mistake_vi": "Thường viết sai chính tả thành 'important' nhưng đọc thiếu âm hoặc nhầm với 'import' (nhập khẩu).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "since",
+      "ngsl_rank": 191,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "từ mốc thời gian nào đó",
+      "common_mistake_vi": "Thường nhầm 'since' (từ mốc thời gian) với 'for' (trong khoảng thời gian).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "run",
+      "ngsl_rank": 192,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "chạy",
+      "common_mistake_vi": "Quá khứ là 'ran', không phải 'runned'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "under",
+      "ngsl_rank": 193,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "ở dưới, bên dưới",
+      "common_mistake_vi": "Tránh nhầm với 'below'. 'Under' thường chỉ vị trí thấp hơn và bị che khuất.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "turn",
+      "ngsl_rank": 194,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "quay, xoay, rẽ",
+      "common_mistake_vi": "Khi chỉ hướng rẽ, dùng 'turn left/right', không dùng 'go left/right'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "few",
+      "ngsl_rank": 195,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "ít, một vài (dùng với danh từ đếm được)",
+      "common_mistake_vi": "Nhầm với 'little' (dùng cho danh từ không đếm được).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "bring",
+      "ngsl_rank": 196,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "mang lại, cầm lại đây",
+      "common_mistake_vi": "Quá khứ là 'brought', chú ý cách phát âm và chính tả.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "early",
+      "ngsl_rank": 197,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "sớm",
+      "common_mistake_vi": "Trạng từ của 'early' vẫn là 'early', không thêm '-ly'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "hand",
+      "ngsl_rank": 198,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "bàn tay",
+      "common_mistake_vi": "Số nhiều là 'hands', chú ý thêm 's' vào cuối.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "state",
+      "ngsl_rank": 199,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "bang, tiểu bang, trạng thái",
+      "common_mistake_vi": "Có nhiều nghĩa khác nhau (bang, trạng thái, phát biểu), cần dịch theo ngữ cảnh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "move",
+      "ngsl_rank": 200,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "di chuyển, chuyển động",
+      "common_mistake_vi": "Khi thêm đuôi '-ing', nhớ bỏ chữ 'e' tận cùng thành 'moving'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "money",
+      "ngsl_rank": 201,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "tiền",
+      "common_mistake_vi": "'Money' là danh từ không đếm được, không dùng số nhiều 'moneys'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "fact",
+      "ngsl_rank": 202,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sự thật, việc có thật",
+      "common_mistake_vi": "Cụm từ 'in fact' có nghĩa là 'thực ra là'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "area",
+      "ngsl_rank": 204,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "vòng vực, khu vực, diện tích",
+      "common_mistake_vi": "Chú ý phát âm nguyên âm đôi ở đầu từ /'eəriə/.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "name",
+      "ngsl_rank": 206,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "tên",
+      "common_mistake_vi": "Khi hỏi tên dùng 'What is your name?', tránh dịch sát nghĩa từ tiếng Việt.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "read",
+      "ngsl_rank": 207,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đọc",
+      "common_mistake_vi": "Dù viết giống nhau ở hiện tại và quá khứ, nhưng thì quá khứ đọc là /red/ (đỏ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "friend",
+      "ngsl_rank": 208,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "bạn bè",
+      "common_mistake_vi": "Viết sai chính tả hay nhầm vị trí chữ i và e ('feind' hoặc 'freind'). Đúng là 'friend'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "month",
+      "ngsl_rank": 209,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "tháng (trong năm)",
+      "common_mistake_vi": "Số nhiều là 'months', khó phát âm âm /θs/ cuối từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "large",
+      "ngsl_rank": 210,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "lớn, rộng lớn",
+      "common_mistake_vi": "Thường chỉ kích thước vật lý lớn, rộng, nhầm lẫn với 'big'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "business",
+      "ngsl_rank": 211,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "kinh doanh, việc buôn bán",
+      "common_mistake_vi": "Từ này có cách viết và phát âm khá khó, chú ý âm 'i' ở giữa.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "without",
+      "ngsl_rank": 212,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "không, không có",
+      "common_mistake_vi": "Trái nghĩa với 'with' (có, cùng với).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "information",
+      "ngsl_rank": 213,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "thông tin",
+      "common_mistake_vi": "Là danh từ không đếm được, không bao giờ dùng 'informations'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "open",
+      "ngsl_rank": 214,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "mở, mở cửa",
+      "common_mistake_vi": "Vừa là tính từ (mở) vừa là động từ (mở ra).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "order",
+      "ngsl_rank": 215,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đặt hàng, gọi món, thứ tự",
+      "common_mistake_vi": "Có nhiều nghĩa: gọi món ăn trong nhà hàng hoặc ra lệnh, sắp xếp.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "government",
+      "ngsl_rank": 216,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "chính phủ",
+      "common_mistake_vi": "Thường viết thiếu chữ 'n' ở giữa từ (viết sai thành 'goverment').",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "issue",
+      "ngsl_rank": 217,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Vấn đề, câu chuyện đang được bàn tán.",
+      "common_mistake_vi": "Đừng nhầm 'issue' với 'paper' (tờ báo giấy).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "market",
+      "ngsl_rank": 218,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Chợ, thị trường mua bán hàng hóa.",
+      "common_mistake_vi": "Nhớ phát âm âm /k/ ở cuối từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "pay",
+      "ngsl_rank": 219,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Trả tiền, thanh toán.",
+      "common_mistake_vi": "Quá khứ là 'paid', không phải 'payed'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "build",
+      "ngsl_rank": 220,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Xây dựng, làm ra nhà cửa hoặc công trình.",
+      "common_mistake_vi": "Quá khứ là 'built', chú ý âm /t/ cuối.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "hold",
+      "ngsl_rank": 221,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Cầm, nắm, giữ cái gì trong tay.",
+      "common_mistake_vi": "Quá khứ là 'held'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "service",
+      "ngsl_rank": 222,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Dịch vụ, sự phục vụ.",
+      "common_mistake_vi": "Đọc là /ˈsɜːrvɪs/, chú ý âm 'ce' phát âm là /s/.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "against",
+      "ngsl_rank": 223,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "Chống lại, trái với, dựa vào.",
+      "common_mistake_vi": "Thường dùng khi nói về đấu tranh hoặc tựa người vào tường.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "believe",
+      "ngsl_rank": 224,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Tin tưởng, tin là đúng.",
+      "common_mistake_vi": "Khác với 'belief' (niềm tin - danh từ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "second",
+      "ngsl_rank": 225,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "Thứ hai (vị trí hoặc thời gian).",
+      "common_mistake_vi": "Cũng có nghĩa là 'giây' (đơn vị thời gian).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "though",
+      "ngsl_rank": 226,
+      "level": "A1",
+      "pos": "conj",
+      "meaning_vi": "Mặc dù, dẫu cho.",
+      "common_mistake_vi": "Phát âm giống 'tho', không đọc âm 'gh'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "yes",
+      "ngsl_rank": 227,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "Vâng, dạ, có (dùng để đồng ý).",
+      "common_mistake_vi": "Từ trái nghĩa là 'no'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "love",
+      "ngsl_rank": 228,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Yêu, thương mến rất nhiều.",
+      "common_mistake_vi": "Có thể dùng làm cả danh từ (tình yêu).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "job",
+      "ngsl_rank": 230,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Công việc, nghề nghiệp.",
+      "common_mistake_vi": "Thường chỉ công việc làm để kiếm tiền.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "plan",
+      "ngsl_rank": 231,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Kế hoạch, dự định làm gì đó.",
+      "common_mistake_vi": "Khi chia thì quá khứ thêm 'n' thành 'planned'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "result",
+      "ngsl_rank": 232,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Kết quả của một việc gì đó.",
+      "common_mistake_vi": "Trọng âm rơi vào âm tiết thứ hai: re-SULT.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "away",
+      "ngsl_rank": 233,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "Ở xa, rời xa, cách xa.",
+      "common_mistake_vi": "Thường đi với động từ như 'go away' (đi đi).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "example",
+      "ngsl_rank": 234,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Ví dụ, mẫu.",
+      "common_mistake_vi": "Hay viết tắt là 'e.g.' trong tiếng Anh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "happen",
+      "ngsl_rank": 235,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Xảy ra, diễn ra.",
+      "common_mistake_vi": "Thường dùng cho sự việc diễn ra tự nhiên.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "offer",
+      "ngsl_rank": 236,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Đề nghị, biếu, tặng cái gì cho ai.",
+      "common_mistake_vi": "Có thể là động từ lẫn danh từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "young",
+      "ngsl_rank": 237,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "Trẻ tuổi, trẻ trung.",
+      "common_mistake_vi": "Trái nghĩa với 'old' (già, cũ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "close",
+      "ngsl_rank": 238,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Đóng lại (cửa, sách...).",
+      "common_mistake_vi": "Tính từ 'close' có nghĩa là gần gũi.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "lead",
+      "ngsl_rank": 240,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Dẫn dắt, lãnh đạo, dẫn đầu.",
+      "common_mistake_vi": "Quá khứ là 'led' (viết là l-e-d).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "buy",
+      "ngsl_rank": 241,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Mua hàng hóa bằng tiền.",
+      "common_mistake_vi": "Quá khứ là 'bought' (b-o-u-g-h-t).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "understand",
+      "ngsl_rank": 242,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Hiểu, nắm được ý.",
+      "common_mistake_vi": "Quá khứ là 'understood'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "thank",
+      "ngsl_rank": 243,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "Cảm ơn ai đó.",
+      "common_mistake_vi": "Thường nói 'Thank you' hoặc 'Thanks'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "far",
+      "ngsl_rank": 244,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "Xa (về khoảng cách).",
+      "common_mistake_vi": "Hỏi khoảng cách dùng 'How far?'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "today",
+      "ngsl_rank": 245,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Hôm nay.",
+      "common_mistake_vi": "Vừa là danh từ vừa là trạng từ chỉ thời gian.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "hour",
+      "ngsl_rank": 246,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Giờ, tiếng (60 phút).",
+      "common_mistake_vi": "Chữ 'h' là câm, đọc là /aʊər/.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "student",
+      "ngsl_rank": 247,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Học sinh, sinh viên.",
+      "common_mistake_vi": "Chỉ người đang đi học ở trường.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "face",
+      "ngsl_rank": 248,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "Khuôn mặt.",
+      "common_mistake_vi": "Cũng có thể là động từ có nghĩa là đối mặt.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "hope",
+      "ngsl_rank": 249,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "hi vọng, mong ước điều tốt đẹp",
+      "common_mistake_vi": "Nhầm với 'wait' (chờ đợi). 'Hope' là mong muốn, không phải đứng đợi.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "idea",
+      "ngsl_rank": 250,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "ý tưởng, ý kiến",
+      "common_mistake_vi": "Phát âm sai trọng âm, nhấn vào âm đầu tiên (AI-đi-ờ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "cost",
+      "ngsl_rank": 251,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "giá tiền, chi phí",
+      "common_mistake_vi": "Đừng nhầm với 'price' (giá bán lẻ của cửa hàng).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "less",
+      "ngsl_rank": 252,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "ít hơn",
+      "common_mistake_vi": "Dùng cho danh từ không đếm được (less water), không dùng cho từ đếm được.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "room",
+      "ngsl_rank": 253,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "căn phòng; chỗ trống",
+      "common_mistake_vi": "Có nghĩa là 'không gian/chỗ trống' khi không đếm được.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "until",
+      "ngsl_rank": 254,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "cho đến khi",
+      "common_mistake_vi": "Chỉ có một chữ 'l' ở cuối từ này.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "reason",
+      "ngsl_rank": 255,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "lý do, nguyên nhân",
+      "common_mistake_vi": "Thường đi với giới từ 'for' (reason for something).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "form",
+      "ngsl_rank": 256,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "mẫu đơn; hình thức",
+      "common_mistake_vi": "Có thể là danh từ lẫn động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "spend",
+      "ngsl_rank": 257,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "tiêu tiền; dành thời gian",
+      "common_mistake_vi": "Quá khứ là 'spent', không phải 'spended'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "head",
+      "ngsl_rank": 258,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cái đầu",
+      "common_mistake_vi": "Cẩn thận nhầm chính tả với 'dead' hay 'bread'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "car",
+      "ngsl_rank": 259,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "xe hơi, ô tô",
+      "common_mistake_vi": "Chỉ phương tiện đường bộ 4 bánh chở người.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "learn",
+      "ngsl_rank": 260,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "học, tiếp thu kiến thức",
+      "common_mistake_vi": "Quá khứ có thể là 'learned' hoặc 'learnt'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "person",
+      "ngsl_rank": 262,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "người, con người",
+      "common_mistake_vi": "Số nhiều là 'people', không dùng 'persons' trong văn phong thông thường.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "experience",
+      "ngsl_rank": 263,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "kinh nghiệm, trải nghiệm",
+      "common_mistake_vi": "Là danh từ không đếm được khi chỉ kinh nghiệm nói chung.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "once",
+      "ngsl_rank": 264,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "một lần; ngày xưa",
+      "common_mistake_vi": "Viết là 'once' nhưng phát âm giống chữ 'wants'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "enough",
+      "ngsl_rank": 266,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "đủ",
+      "common_mistake_vi": "Đặt TRƯỚC danh từ (enough money) nhưng SAU tính từ (good enough).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "bad",
+      "ngsl_rank": 267,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "tệ, xấu, dở",
+      "common_mistake_vi": "Trái nghĩa với 'good'. So sánh hơn là 'worse'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "city",
+      "ngsl_rank": 268,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "thành phố lớn",
+      "common_mistake_vi": "Khác với 'town' ( thị trấn nhỏ hơn).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "night",
+      "ngsl_rank": 269,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "ban đêm",
+      "common_mistake_vi": "Dùng giới từ 'at' (at night), không dùng 'in'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "able",
+      "ngsl_rank": 270,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "có thể, có năng lực",
+      "common_mistake_vi": "Thường dùng trong cấu trúc 'be able to' làm gì đó.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "support",
+      "ngsl_rank": 271,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "hỗ trợ, ủng hộ",
+      "common_mistake_vi": "Vừa là danh từ vừa là động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "whether",
+      "ngsl_rank": 272,
+      "level": "A1",
+      "pos": "conj",
+      "meaning_vi": "liệu rằng",
+      "common_mistake_vi": "Dễ nhầm cách viết với 'weather' (thời tiết).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "line",
+      "ngsl_rank": 273,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "đường thẳng, dòng kẻ",
+      "common_mistake_vi": "Có nhiều nghĩa tùy ngữ cảnh (dòng chữ, hàng lối, đường dây).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "present",
+      "ngsl_rank": 274,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "món quà; hiện tại",
+      "common_mistake_vi": "Trọng âm đổi khác tùy theo từ loại (danh/tính hay động từ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "side",
+      "ngsl_rank": 275,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "bên, phía, mặt",
+      "common_mistake_vi": "Chỉ một phía hoặc một bên của vật gì đó.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "quite",
+      "ngsl_rank": 276,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "khá là",
+      "common_mistake_vi": "Đừng nhầm lẫn vị trí chữ 'e' với từ 'quiet' (yên tĩnh).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "although",
+      "ngsl_rank": 277,
+      "level": "A1",
+      "pos": "conj",
+      "meaning_vi": "mặc dù",
+      "common_mistake_vi": "Bằng nghĩa với 'though', theo sau là một mệnh đề (có chủ ngữ + động từ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "sure",
+      "ngsl_rank": 278,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "chắc chắn",
+      "common_mistake_vi": "Thường dùng trong cụm 'Make sure' (Hãy chắc chắn rằng).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "term",
+      "ngsl_rank": 279,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "học kỳ; thuật ngữ; thời hạn",
+      "common_mistake_vi": "Từ này có nhiều nghĩa khác nhau tùy vào môn học hoặcữ cảnh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "least",
+      "ngsl_rank": 280,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "ít nhất",
+      "common_mistake_vi": "Thường gặp trong cụm từ 'at least' (ít nhất là).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "age",
+      "ngsl_rank": 281,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "tuổi, lứa tuổi",
+      "common_mistake_vi": "Nhầm với 'old' (tính từ chỉ già/cũ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "low",
+      "ngsl_rank": 282,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "thấp",
+      "common_mistake_vi": "Trái nghĩa với 'high' (cao).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "speak",
+      "ngsl_rank": 283,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nói, nói chuyện",
+      "common_mistake_vi": "Dùng 'speak' khi nói một ngôn ngữ hoặc phát biểu trước đám đông.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "within",
+      "ngsl_rank": 284,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "trong vòng, bên trong",
+      "common_mistake_vi": "Thường đi kèm với thời gian hoặc khoảng cách.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "public",
+      "ngsl_rank": 286,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "công cộng, chung",
+      "common_mistake_vi": "Trái nghĩa với 'private' (riêng tư).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "often",
+      "ngsl_rank": 287,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "thường xuyên",
+      "common_mistake_vi": "Đặt trước động từ thường và sau động từ 'to be'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "train",
+      "ngsl_rank": 288,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "xe lửa, tàu hỏa",
+      "common_mistake_vi": "Cũng có thể là động từ có nghĩa là tập luyện, huấn luyện.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "possible",
+      "ngsl_rank": 289,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "có thể xảy ra, có thể",
+      "common_mistake_vi": "Thường dùng trong cụm từ 'as soon as possible' (sớm nhất có thể).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "actually",
+      "ngsl_rank": 290,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "thực sự, thực tế là",
+      "common_mistake_vi": "Không dịch là 'hiện tại' (hiện tại là 'currently').",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "rather",
+      "ngsl_rank": 291,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "hơi, khá là",
+      "common_mistake_vi": "Dùng để diễn tả mức độ vừa phải.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "view",
+      "ngsl_rank": 292,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cảnh quan, quan điểm",
+      "common_mistake_vi": "Có thể là danh từ hoặc động từ (nhìn ngắm).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "together",
+      "ngsl_rank": 293,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "cùng nhau",
+      "common_mistake_vi": "Thường đứng ở cuối câu.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "consider",
+      "ngsl_rank": 294,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cân nhắc, xem xét",
+      "common_mistake_vi": "Theo sau thường là một động từ thêm -ing.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "price",
+      "ngsl_rank": 295,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "giá tiền, giá cả",
+      "common_mistake_vi": "Nhầm với 'prize' (giải thưởng).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "hard",
+      "ngsl_rank": 297,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "cứng, khó khăn, chăm chỉ",
+      "common_mistake_vi": "'Hardly' có nghĩa khác hẳn (hầu như không).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "party",
+      "ngsl_rank": 298,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "tiệc, bữa tiệc, đảng phái",
+      "common_mistake_vi": "Từ quen thuộc dùng khi tổ chức sinh nhật hay lễ hội.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "local",
+      "ngsl_rank": 299,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "địa phương, thuộc về vùng",
+      "common_mistake_vi": "Chỉ những thứ ở gần nơi bạn sống.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "control",
+      "ngsl_rank": 300,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "kiểm soát, điều khiển",
+      "common_mistake_vi": "Có thể dùng như cả danh từ và động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "already",
+      "ngsl_rank": 301,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "đã, đã... rồi",
+      "common_mistake_vi": "Thường dùng trong câu khẳng định ở thì hiện tại hoàn thành.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "concern",
+      "ngsl_rank": 302,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sự lo lắng, mối quan tâm",
+      "common_mistake_vi": "Cũng là động từ có nghĩa là liên quan đến ai đó.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "lose",
+      "ngsl_rank": 304,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "mất, thua cuộc",
+      "common_mistake_vi": "Quá khứ là 'lost', tránh nhầm với tính từ 'loose' (lỏng lẻo).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "story",
+      "ngsl_rank": 305,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "câu chuyện",
+      "common_mistake_vi": "Nhầm cách viết với 'store' (cửa hàng).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "almost",
+      "ngsl_rank": 306,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "hầu như, suýt",
+      "common_mistake_vi": "Không có nghĩa là 'tất cả'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "continue",
+      "ngsl_rank": 307,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "tiếp tục",
+      "common_mistake_vi": "Có thể theo sau bằng to-v hoặc v-ing.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "stand",
+      "ngsl_rank": 308,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đứng, chịu đựng",
+      "common_mistake_vi": "Quá khứ của từ này là 'stood'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "whole",
+      "ngsl_rank": 309,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "toàn bộ, tất cả",
+      "common_mistake_vi": "Thường đứng sau mạo từ 'the' (the whole day).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "yet",
+      "ngsl_rank": 310,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "chưa (dùng trong câu phủ định/nghi vấn)",
+      "common_mistake_vi": "Thường đứng ở cuối câu hoàn thành.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "rate",
+      "ngsl_rank": 311,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "tỷ lệ, mức giá",
+      "common_mistake_vi": "Mang nhiều nghĩa tùy theo ngữ cảnh kinh tế hoặc toán học.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "care",
+      "ngsl_rank": 312,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sự chăm sóc, sự quan tâm",
+      "common_mistake_vi": "Đi với giới từ 'for' để chỉ sự chăm sóc ai đó.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "expect",
+      "ngsl_rank": 313,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "mong đợi, kỳ vọng",
+      "common_mistake_vi": "Nghĩ rằng một việc gì đó sẽ xảy ra trong tương lai.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "sort",
+      "ngsl_rank": 315,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "loại, hạng, kiểu",
+      "common_mistake_vi": "Nhầm 'sort of' với 'a kind of'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "ever",
+      "ngsl_rank": 316,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "từng, đã từng bao giờ",
+      "common_mistake_vi": "Thường dùng trong câu hỏi và phủ định.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "anything",
+      "ngsl_rank": 317,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "thứ gì, điều gì, bất cứ cái gì",
+      "common_mistake_vi": "Thường dùng trong câu phủ định và nghi vấn.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "cause",
+      "ngsl_rank": 318,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "gây ra, nguyên nhân",
+      "common_mistake_vi": "Phân biệt 'cause' (động từ) và 'reason' (danh từ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "fall",
+      "ngsl_rank": 319,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "rơi, ngã",
+      "common_mistake_vi": "Quá khứ là 'fell', phân từ hai là 'fallen'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "deal",
+      "ngsl_rank": 320,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "thỏa thuận, giao dịch",
+      "common_mistake_vi": "Có thể là động từ có nghĩa là đối phó.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "water",
+      "ngsl_rank": 321,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "nước",
+      "common_mistake_vi": "Là danh từ không đếm được.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "send",
+      "ngsl_rank": 322,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "gửi",
+      "common_mistake_vi": "Quá khứ và phân từ hai là 'sent'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "allow",
+      "ngsl_rank": 323,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cho phép",
+      "common_mistake_vi": "Theo sau thường là động từ thêm -ing hoặc to-V.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "soon",
+      "ngsl_rank": 324,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "chẳng mấy chốc, sớm",
+      "common_mistake_vi": "Dùng để chỉ thời gian trong tương lai gần.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "watch",
+      "ngsl_rank": 325,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "xem, theo dõi, đồng hồ đeo tay",
+      "common_mistake_vi": "Khác với 'see' (nhìn thấy tự nhiên).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "probably",
+      "ngsl_rank": 327,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "có lẽ, có thể là",
+      "common_mistake_vi": "Chỉ mức độ chắc chắn cao hơn 'maybe'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "past",
+      "ngsl_rank": 329,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "quá khứ, qua, vượt qua",
+      "common_mistake_vi": "Có thể là tính từ, danh từ hoặc giới từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "power",
+      "ngsl_rank": 330,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sức mạnh, quyền lực, điện",
+      "common_mistake_vi": "Chỉ năng lượng hoặc sức mạnh thể chất/tinh thần.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "test",
+      "ngsl_rank": 331,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "bài kiểm tra, thử nghiệm",
+      "common_mistake_vi": "Cũng là động từ có nghĩa là kiểm tra.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "visit",
+      "ngsl_rank": 332,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "thăm, viếng thăm",
+      "common_mistake_vi": "Không dùng giới từ 'to' sau 'visit'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "center",
+      "ngsl_rank": 333,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "trung tâm",
+      "common_mistake_vi": "Cách viết khác là 'centre' (Anh-Anh).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "grow",
+      "ngsl_rank": 334,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "lớn lên, trồng trọt, phát triển",
+      "common_mistake_vi": "Quá khứ là 'grew', phân từ hai là 'grown'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "nothing",
+      "ngsl_rank": 335,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "không gì, không điều gì",
+      "common_mistake_vi": "Đã mang nghĩa phủ định, không dùng với 'not'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "return",
+      "ngsl_rank": 336,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "trở lại, trở về, trả lại",
+      "common_mistake_vi": "Không dùng 'back' sau 'return' vì thừa nghĩa.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "mother",
+      "ngsl_rank": 337,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "mẹ",
+      "common_mistake_vi": "Từ thân mật là 'mum' hoặc 'mom'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "walk",
+      "ngsl_rank": 338,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đi bộ",
+      "common_mistake_vi": "Âm 'l' bị câm khi phát âm.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "matter",
+      "ngsl_rank": 339,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "vấn đề, sự việc",
+      "common_mistake_vi": "Cũng là động từ có nghĩa là có tầm quan trọng.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "mind",
+      "ngsl_rank": 340,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "tâm trí, trí tuệ",
+      "common_mistake_vi": "Động từ 'mind' có nghĩa là phiền, ngại.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "office",
+      "ngsl_rank": 342,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "văn phòng",
+      "common_mistake_vi": "Nhấn trọng âm vào âm tiết đầu tiên.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "stay",
+      "ngsl_rank": 344,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "ở lại, lưu lại",
+      "common_mistake_vi": "Thường dùng để chỉ việc ở một nơi tạm thời.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "force",
+      "ngsl_rank": 345,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sực mạnh, lực lượng",
+      "common_mistake_vi": "Cũng là động từ có nghĩa là ép buộc.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "stop",
+      "ngsl_rank": 346,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "dừng lại",
+      "common_mistake_vi": "Gấp đôi chữ 'p' khi thêm -ed hoặc -ing (stopped, stopping).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "several",
+      "ngsl_rank": 347,
+      "level": "A1",
+      "pos": "det",
+      "meaning_vi": "vài, một vài",
+      "common_mistake_vi": "Dùng với danh từ đếm được số nhiều.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "light",
+      "ngsl_rank": 348,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "ánh sáng, đèn, nhẹ",
+      "common_mistake_vi": "Có nhiều nghĩa là danh từ, tính từ hoặc động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "remember",
+      "ngsl_rank": 350,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nhớ, ghi nhớ",
+      "common_mistake_vi": "Nhớ làm gì dùng remember to do, đã làm rồi dùng remembering.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "bit",
+      "ngsl_rank": 351,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "một chút, một mảnh nhỏ",
+      "common_mistake_vi": "Thường dùng trong cụm 'a bit' nghĩa là 'hơi, một chút'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "share",
+      "ngsl_rank": 352,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "chia sẻ, dùng chung",
+      "common_mistake_vi": "Chia sẻ cái gì với ai thì dùng share something WITH someone.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "real",
+      "ngsl_rank": 353,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "thật, thực tế",
+      "common_mistake_vi": "Phân biệt với 'really' (trạng từ - thực sự).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "answer",
+      "ngsl_rank": 354,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "câu trả lời, đáp án",
+      "common_mistake_vi": "Danh từ đi với giới từ 'to' (the answer to the question).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "sit",
+      "ngsl_rank": 355,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "ngồi",
+      "common_mistake_vi": "Quá khứ là 'sat', không phải 'sited'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "figure",
+      "ngsl_rank": 356,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "con số, nhân vật, hình dáng",
+      "common_mistake_vi": "Cũng có thể làm động từ chỉ việc đoán ra (figure out).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "letter",
+      "ngsl_rank": 357,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "bức thư, chữ cái",
+      "common_mistake_vi": "Tùy ngữ cảnh mà dịch là thư tay hay chữ cái trong bảng chữ cái.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "decide",
+      "ngsl_rank": 358,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "quyết định",
+      "common_mistake_vi": "Theo sau decide thường là động từ nguyên mẫu có to (decide to do).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "language",
+      "ngsl_rank": 359,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "ngôn ngữ",
+      "common_mistake_vi": "Chú ý cách phát âm đuôi /-gwedʒ/.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "subject",
+      "ngsl_rank": 360,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "môn học, đề tài, chủ ngữ",
+      "common_mistake_vi": "Có nhiều nghĩa khác nhau tùy theo ngữ cảnh trường học hay ngữ pháp.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "class",
+      "ngsl_rank": 361,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "lớp học, tiết học",
+      "common_mistake_vi": "Chỉ nhóm học sinh hoặc phòng học đều được.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "town",
+      "ngsl_rank": 363,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "thị trấn, thị tứ",
+      "common_mistake_vi": "Nhỏ hơn city (thành phố).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "half",
+      "ngsl_rank": 364,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "một nửa",
+      "common_mistake_vi": "Số nhiều là halves, không phải halfs.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "minute",
+      "ngsl_rank": 365,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "phút (thời gian)",
+      "common_mistake_vi": "Đọc là /ˈmɪn.ɪt/, cẩn thận nhầm với từ khác.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "food",
+      "ngsl_rank": 366,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "thức ăn, đồ ăn",
+      "common_mistake_vi": "Là danh từ không đếm được trong tiếng Anh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "break",
+      "ngsl_rank": 367,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "làm vỡ, gãy, giờ nghỉ",
+      "common_mistake_vi": "Quá khứ là 'broke', phân từ hai là 'broken'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "clear",
+      "ngsl_rank": 368,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "rõ ràng, trong suốt",
+      "common_mistake_vi": "Cũng có thể là động từ nghĩa là dọn dẹp.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "future",
+      "ngsl_rank": 369,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "tương lai",
+      "common_mistake_vi": "Thường dùng với giới từ 'in' (in the future).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "either",
+      "ngsl_rank": 370,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "cũng không (dùng trong câu phủ định)",
+      "common_mistake_vi": "Đặt ở cuối câu phủ định để đồng tình với ý trước.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "ago",
+      "ngsl_rank": 371,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "trước đây (trong quá khứ)",
+      "common_mistake_vi": "Thường đứng sau khoảng thời gian (two years ago) và đi với thì quá khứ đơn.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "per",
+      "ngsl_rank": 372,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "mỗi (dùng cho tỉ lệ, đơn vị)",
+      "common_mistake_vi": "Thường viết tắt hoặc đi kèm các đơn vị như km per hour.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "remain",
+      "ngsl_rank": 373,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "vẫn giữ nguyên, còn lại",
+      "common_mistake_vi": "Chỉ trạng thái tiếp tục duy trì.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "top",
+      "ngsl_rank": 374,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "chóp, đỉnh, phần trên cùng",
+      "common_mistake_vi": "Trái nghĩa với 'bottom'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "win",
+      "ngsl_rank": 376,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "chiến thắng, đạt được",
+      "common_mistake_vi": "Quá khứ là 'won' (phát âm giống 'one').",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "color",
+      "ngsl_rank": 377,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "màu sắc",
+      "common_mistake_vi": "Cách viết Mỹ là 'color', Anh-Anh là 'colour'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "involve",
+      "ngsl_rank": 378,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "bao gồm, liên quan đến",
+      "common_mistake_vi": "Thường đi kèm với giới từ 'in' (involved in).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "reach",
+      "ngsl_rank": 379,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "với tới, đạt đến, đến nơi",
+      "common_mistake_vi": "Không dùng giới từ 'to' sau reach (reach school, không nói reach to school).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "social",
+      "ngsl_rank": 380,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "thuộc về xã hội",
+      "common_mistake_vi": "Liên quan đến cộng đồng hoặc mạng xã hội (social media).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "period",
+      "ngsl_rank": 381,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "giai đoạn, tiết học, dấu chấm",
+      "common_mistake_vi": "Có nhiều nghĩa tùy theo môn học (toán, lịch sử, ngữ pháp).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "finally",
+      "ngsl_rank": 498,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "cuối cùng",
+      "common_mistake_vi": "Dùng 'at last' hoặc 'finally' khi nói về việc gì đó xảy ra sau một thời gian dài chờ đợi.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "sign",
+      "ngsl_rank": 499,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "ký tên, ra dấu",
+      "common_mistake_vi": "Nhớ phân biệt danh từ 'sign' (biển báo) và động từ 'sign' (ký tên).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "travel",
+      "ngsl_rank": 502,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đi du lịch, di chuyển",
+      "common_mistake_vi": "Thường dùng 'travel to' một địa điểm, không dùng 'travel' không khi chỉ đích đến cụ thể.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "enjoy",
+      "ngsl_rank": 503,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "thích thú, tận hưởng",
+      "common_mistake_vi": "Sau 'enjoy' phải là một danh từ hoặc động từ thêm -ing (VD: enjoy reading).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "nice",
+      "ngsl_rank": 505,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "đẹp, tốt, dễ thương",
+      "common_mistake_vi": "Từ này rất chung chung, nên dùng các từ cụ thể hơn như 'kind' hoặc 'beautiful' khi có thể.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "amount",
+      "ngsl_rank": 506,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "số lượng",
+      "common_mistake_vi": "Dùng 'amount of' cho danh từ không đếm được, và 'number of' cho danh từ đếm được.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "picture",
+      "ngsl_rank": 508,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "bức tranh, bức ảnh",
+      "common_mistake_vi": "Dùng 'take a picture' (chụp ảnh), không dùng 'make a picture'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "boy",
+      "ngsl_rank": 509,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cậu bé",
+      "common_mistake_vi": "Số nhiều là 'boys', không thêm -es.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "happy",
+      "ngsl_rank": 512,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "vui vẻ, hạnh phúc",
+      "common_mistake_vi": "Trái nghĩa với 'happy' là 'sad', không phải 'unhappy' trong mọi ngữ cảnh trẻ em.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "couple",
+      "ngsl_rank": 513,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cặp đôi, đôi vợ chồng",
+      "common_mistake_vi": "Chỉ hai người hoặc hai vật đi với nhau.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "act",
+      "ngsl_rank": 514,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "hành động, diễn xuất",
+      "common_mistake_vi": "Có thể là danh từ (hành động, màn kịch) hoặc động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "project",
+      "ngsl_rank": 517,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "dự án, đề án",
+      "common_mistake_vi": "Nhớ trọng âm: danh từ nhấn âm đầu (PRO-ject), động từ nhấn âm sau (pro-JECT).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "round",
+      "ngsl_rank": 518,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "tròn",
+      "common_mistake_vi": "Có thể làm tính từ, trạng từ hoặc giới từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "opportunity",
+      "ngsl_rank": 519,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cơ hội",
+      "common_mistake_vi": "Đồng nghĩa với 'chance', nhưng mang sắc thái trang trọng hơn một chút.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "road",
+      "ngsl_rank": 520,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "con đường, đường cái",
+      "common_mistake_vi": "Khác với 'street' (đường phố có nhà hai bên), 'road' nối cácL địa điểm với nhau.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "list",
+      "ngsl_rank": 522,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "danh sách",
+      "common_mistake_vi": "Có thể dùng làm động từ có nghĩa là 'lập danh sách'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "wish",
+      "ngsl_rank": 523,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "ước, mong muốn",
+      "common_mistake_vi": "Thường dùng để diễn tả mong ước về điều không có thật ở hiện tại.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "wear",
+      "ngsl_rank": 525,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "mặc, đeo, đội",
+      "common_mistake_vi": "Quá khứ là 'wore', quá khứ phân từ là 'worn'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "fund",
+      "ngsl_rank": 526,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "quỹ tiền, tiền quỹ",
+      "common_mistake_vi": "Cũng có thể dùng làm động từ chỉ việc tài trợ tiền.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "rest",
+      "ngsl_rank": 527,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nghỉ ngơi",
+      "common_mistake_vi": "Cũng có nghĩa là 'phần còn lại' khi làm danh từ (the rest).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "kid",
+      "ngsl_rank": 528,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "trẻ con, đứa trẻ",
+      "common_mistake_vi": "Từ thân mật thay cho 'child', rất hay dùng trong văn nói hàng ngày.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "industry",
+      "ngsl_rank": 529,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "ngành công nghiệp",
+      "common_mistake_vi": "Đừng nhầm lẫn với 'industrious' (cần cù, chăm chỉ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "education",
+      "ngsl_rank": 530,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "giáo dục",
+      "common_mistake_vi": "Trọng âm rơi vào âm tiết thứ ba: ed-u-CA-tion.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "serve",
+      "ngsl_rank": 533,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "phục vụ",
+      "common_mistake_vi": "Danh từ chỉ người phục vụ là 'servant' hoặc 'waiter'/'waitress'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "likely",
+      "ngsl_rank": 534,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "có khả năng xảy ra",
+      "common_mistake_vi": "Thường dùng trong cấu trúc 'be likely to' (có nhiều khả năng làm gì).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "national",
+      "ngsl_rank": 536,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "thuộc về quốc gia, quốc gia",
+      "common_mistake_vi": "Tính từ xuất phát từ danh từ 'nation' (quốc gia).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "teach",
+      "ngsl_rank": 538,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "dạy học",
+      "common_mistake_vi": "Quá khứ của 'teach' là 'taught' (không quy tắc).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "field",
+      "ngsl_rank": 539,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cánh đồng, lĩnh vực",
+      "common_mistake_vi": "Có nghĩa là cánh đồng nông nghiệp hoặc lĩnh vực công việc (field of study).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "security",
+      "ngsl_rank": 540,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "an ninh, sự an toàn",
+      "common_mistake_vi": "Xuất phát từ tính từ 'secure' (an toàn, chắc chắn).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "air",
+      "ngsl_rank": 541,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "không khí, bầu trời",
+      "common_mistake_vi": "Dùng 'by air' khi nói về việc di chuyển bằng máy bay.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "risk",
+      "ngsl_rank": 544,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sự rủi ro, nguy hiểm",
+      "common_mistake_vi": "Đừng nhầm lẫn 'risk' (rủi ro) với 'danger' (nguy hiểm chung).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "news",
+      "ngsl_rank": 545,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "tin tức",
+      "common_mistake_vi": "Từ 'news' có chữ 's' ở cuối nhưng là danh từ số ít.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "percent",
+      "ngsl_rank": 548,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "phần trăm",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "space",
+      "ngsl_rank": 551,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "không gian, khoảng trống",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "instead",
+      "ngsl_rank": 552,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "thay vì, thay thế",
+      "common_mistake_vi": "Thường dùng là 'instead of' trước một danh từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "realize",
+      "ngsl_rank": 553,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nhận ra, thực hiện",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "usually",
+      "ngsl_rank": 554,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "thường xuyên, thông thường",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "data",
+      "ngsl_rank": 555,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "dữ liệu",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "single",
+      "ngsl_rank": 556,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "đơn, độc thân, một cái duy nhất",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "address",
+      "ngsl_rank": 557,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "địa chỉ",
+      "common_mistake_vi": "Cũng có thể là động từ có nghĩa là giải quyết vấn đề.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "chance",
+      "ngsl_rank": 559,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cơ hội",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "accept",
+      "ngsl_rank": 560,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "chấp nhận",
+      "common_mistake_vi": "Đừng nhầm với 'except' (ngoại trừ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "mention",
+      "ngsl_rank": 563,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đề cập đến, nhắc đến",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "choice",
+      "ngsl_rank": 564,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sự lựa chọn",
+      "common_mistake_vi": "Động từ của nó là 'choose'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "save",
+      "ngsl_rank": 565,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cứu, tiết kiệm, lưu (file)",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "common",
+      "ngsl_rank": 566,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "chung, phổ biến",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "culture",
+      "ngsl_rank": 567,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "văn hóa",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "total",
+      "ngsl_rank": 568,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "tổng cộng, toàn bộ",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "material",
+      "ngsl_rank": 570,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "chất liệu, tài liệu",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "limit",
+      "ngsl_rank": 571,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "giới hạn",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "listen",
+      "ngsl_rank": 572,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "lắng nghe",
+      "common_mistake_vi": "Nhớ phải dùng 'listen to' khi có tân ngữ theo sau.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "wrong",
+      "ngsl_rank": 574,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "sai trái",
+      "common_mistake_vi": "Chữ 'w' ở đầu bị câm, không phát âm.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "foot",
+      "ngsl_rank": 575,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "bàn chân",
+      "common_mistake_vi": "Số nhiều của 'foot' là 'feet', không phải 'foots'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "effort",
+      "ngsl_rank": 576,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "nỗ lực",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "attention",
+      "ngsl_rank": 577,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sự chú ý",
+      "common_mistake_vi": "Cụm từ hay gặp: 'pay attention' (chú ý).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "check",
+      "ngsl_rank": 579,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "kiểm tra",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "complete",
+      "ngsl_rank": 580,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "hoàn thành, đầy đủ",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "lie",
+      "ngsl_rank": 581,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nằm, nói dối",
+      "common_mistake_vi": "Từ này có hai nghĩa rất khác nhau tùy ngữ cảnh.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "pick",
+      "ngsl_rank": 582,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nhặt, chọn",
+      "common_mistake_vi": "'Pick up' thường dùng để nhặt đồ vật lên.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "reduce",
+      "ngsl_rank": 583,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "giảm bớt",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "personal",
+      "ngsl_rank": 584,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "thuộc về cá nhân, riêng tư",
+      "common_mistake_vi": "Đừng nhầm với 'person' (người) hay 'personally'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "ground",
+      "ngsl_rank": 585,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "mặt đất, đất",
+      "common_mistake_vi": "Khác với 'floor' là sàn nhà ở trong phòng.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "animal",
+      "ngsl_rank": 586,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "động vật, thú vật",
+      "common_mistake_vi": "Nhớ phát âm đúng trọng âm ở âm tiết đầu tiên.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "arrive",
+      "ngsl_rank": 587,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đến nơi",
+      "common_mistake_vi": "Đi với giới từ 'at' (nơi nhỏ như sân bay, ga tàu) hoặc 'in' (thành phố, quốc gia).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "patient",
+      "ngsl_rank": 588,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "kiên nhẫn (danh từ là bệnh nhân)",
+      "common_mistake_vi": "Từ này có hai nghĩa rất khác nhau: tính từ là kiên nhẫn, danh từ là bệnh nhân.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "current",
+      "ngsl_rank": 589,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "hiện tại, đang diễn ra",
+      "common_mistake_vi": "Đừng nhầm lẫn với 'currently' (hiện nay).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "century",
+      "ngsl_rank": 590,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "thế kỷ (100 năm)",
+      "common_mistake_vi": "Một thế kỷ gồm 100 năm, không phải 10 năm.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "exist",
+      "ngsl_rank": 592,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "tồn tại, có thật",
+      "common_mistake_vi": "Không dùng ở thì tiếp diễn (như is existing).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "similar",
+      "ngsl_rank": 593,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "tương tự, giống nhau",
+      "common_mistake_vi": "Thường đi với giới từ 'to' (similar to).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "fight",
+      "ngsl_rank": 594,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đấu tranh, chiến đấu, đánh nhau",
+      "common_mistake_vi": "Quá khứ là 'fought'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "fine",
+      "ngsl_rank": 596,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "tốt, ổn, khỏe",
+      "common_mistake_vi": "Cũng có nghĩa là tiền phạt khi dùng làm danh từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "street",
+      "ngsl_rank": 597,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "đường phố",
+      "common_mistake_vi": "Thường dùng 'on the street'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "contact",
+      "ngsl_rank": 599,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "liên lạc, tiếp xúc",
+      "common_mistake_vi": "Không cần dùng giới từ 'with' sau từ này khi làm động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "wife",
+      "ngsl_rank": 601,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "vợ",
+      "common_mistake_vi": "Số nhiều là 'wives', đổi f thành ve.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "sport",
+      "ngsl_rank": 602,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "thể thao",
+      "common_mistake_vi": "Thường dùng động từ 'play' trước tên các môn thể thao.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "prepare",
+      "ngsl_rank": 603,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "chuẩn bị",
+      "common_mistake_vi": "Thường đi với giới từ 'for' (prepare for an exam).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "discuss",
+      "ngsl_rank": 604,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "thảo luận, bàn bạc",
+      "common_mistake_vi": "Không dùng 'discuss about', chỉ nói 'discuss something'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "response",
+      "ngsl_rank": 605,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sự trả lời, câu trả lời, phản hồi",
+      "common_mistake_vi": "Động từ của nó là 'respond'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "voice",
+      "ngsl_rank": 606,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "giọng nói",
+      "common_mistake_vi": "Khác với 'sound' là âm thanh nói chung.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "piece",
+      "ngsl_rank": 607,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "miếng, mảnh, mẩu",
+      "common_mistake_vi": "Phát âm giống từ 'peace' ( hòa bình).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "finish",
+      "ngsl_rank": 608,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "hoàn thành, kết thúc",
+      "common_mistake_vi": "Sau 'finish' là một động từ thêm -ing (ví dụ: finish doing).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "suppose",
+      "ngsl_rank": 609,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cho là, tin rằng, giả sử",
+      "common_mistake_vi": "Thường gặp cấu trúc 'be supposed to'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "fire",
+      "ngsl_rank": 612,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "ngọn lửa, đám cháy",
+      "common_mistake_vi": "Cũng có nghĩa là sa thải nhân viên.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "compare",
+      "ngsl_rank": 613,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "so sánh",
+      "common_mistake_vi": "Thường đi với giới từ 'with' hoặc 'to'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "store",
+      "ngsl_rank": 616,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cửa hàng, tiệm",
+      "common_mistake_vi": "Từ đồng nghĩa phổ biến là 'shop'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "poor",
+      "ngsl_rank": 617,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "nghèo, kém, đáng thương",
+      "common_mistake_vi": "Trái nghĩa với 'rich' (giàu).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "laugh",
+      "ngsl_rank": 619,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "cười lớn",
+      "common_mistake_vi": "Thường đi với giới từ 'at' khi cười ai đó.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "arm",
+      "ngsl_rank": 620,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cánh tay",
+      "common_mistake_vi": "Khác với 'hand' là bàn tay.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "heart",
+      "ngsl_rank": 621,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "trái tim",
+      "common_mistake_vi": "Chú ý cách phát âm âm /h/ và vần /ɑːt/.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "source",
+      "ngsl_rank": 622,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "nguồn, nguồn gốc",
+      "common_mistake_vi": "Thường dùng trong 'source of information' (nguồn thông tin).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "bank",
+      "ngsl_rank": 626,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "ngân hàng (nơi giữ tiền)",
+      "common_mistake_vi": "Đừng nhầm với bờ sông (cũng là bank).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "fast",
+      "ngsl_rank": 630,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "nhanh",
+      "common_mistake_vi": "Trạng từ của fast vẫn là fast, không thêm -ly.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "foreign",
+      "ngsl_rank": 632,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "thuộc về nước ngoài",
+      "common_mistake_vi": "Nhớ phát âm âm /f/ và /n/ cuối rõ ràng.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "surprise",
+      "ngsl_rank": 633,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sự ngạc nhiên, điều bất ngờ",
+      "common_mistake_vi": "Có thể là danh từ hoặc động từ.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "pretty",
+      "ngsl_rank": 636,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "đẹp, xinh xắn",
+      "common_mistake_vi": "Cũng có thể dùng như 'khá là' (pretty good).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "recently",
+      "ngsl_rank": 637,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "gần đây",
+      "common_mistake_vi": "Thường dùng trong thì hiện tại hoàn thành.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "affect",
+      "ngsl_rank": 638,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "ảnh hưởng đến",
+      "common_mistake_vi": "Khác với effect (danh từ sự ảnh hưởng).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "drop",
+      "ngsl_rank": 639,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "làm rơi, thả rơi, giảm xuống",
+      "common_mistake_vi": "Quá khứ là dropped (đúp chữ p).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "recent",
+      "ngsl_rank": 640,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "gần đây, mới đây",
+      "common_mistake_vi": "Khác với recently (trạng từ).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "miss",
+      "ngsl_rank": 644,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "nhớ, bỏ lỡ",
+      "common_mistake_vi": "Dùng khi lỡ xe buýt hoặc nhớ ai đó.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "art",
+      "ngsl_rank": 645,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "nghệ thuật, mỹ thuật",
+      "common_mistake_vi": "Môn học vẽ ở trường gọi là art.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "private",
+      "ngsl_rank": 647,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "riêng tư, cá nhân",
+      "common_mistake_vi": "Trái nghĩa với public (công cộng).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "everyone",
+      "ngsl_rank": 649,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "mọi người, ai nấy",
+      "common_mistake_vi": "Đi với động từ số ít (Everyone is...).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "forget",
+      "ngsl_rank": 650,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "quên",
+      "common_mistake_vi": "Quá khứ là forgot, phân từ là forgotten.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "page",
+      "ngsl_rank": 651,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "trang sách, trang giấy",
+      "common_mistake_vi": "Đừng nhầm với sheet.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "worry",
+      "ngsl_rank": 652,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "lo lắng",
+      "common_mistake_vi": "Tính từ là worried hoặc worrying.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "summer",
+      "ngsl_rank": 653,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "mùa hè",
+      "common_mistake_vi": "Mùa trong năm không viết hoa chữ cái đầu.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "drink",
+      "ngsl_rank": 654,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "uống",
+      "common_mistake_vi": "Quá khứ là drank, phân từ là drunk.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "opinion",
+      "ngsl_rank": 655,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "ý kiến, quan điểm",
+      "common_mistake_vi": "Thường dùng với 'in my opinion' (theo tôi).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "park",
+      "ngsl_rank": 656,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "công viên",
+      "common_mistake_vi": "Cũng là động từ có nghĩa là đỗ xe.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "key",
+      "ngsl_rank": 658,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "chìa khóa, điều quan trọng",
+      "common_mistake_vi": "Số nhiều là keys (thêm s).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "inside",
+      "ngsl_rank": 659,
+      "level": "A1",
+      "pos": "prep",
+      "meaning_vi": "ở bên trong",
+      "common_mistake_vi": "Trái nghĩa với outside.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "manager",
+      "ngsl_rank": 660,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "người quản lý, giám đốc",
+      "common_mistake_vi": "Xuất phát từ động từ manage (quản lý).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "notice",
+      "ngsl_rank": 663,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "chú ý, nhận ra",
+      "common_mistake_vi": "Cũng có thể là danh từ (tờ thông báo).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "wonder",
+      "ngsl_rank": 664,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "tự hỏi, băn khoăn",
+      "common_mistake_vi": "Khác với wonderful (tuyệt vời).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "myself",
+      "ngsl_rank": 668,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "chính tôi, tự tôi",
+      "common_mistake_vi": "Đại từ phản thân của I.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "exactly",
+      "ngsl_rank": 669,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "chính xác, đúng vậy",
+      "common_mistake_vi": "Dùng để đồng ý mạnh mẽ với ai đó.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "paint",
+      "ngsl_rank": 671,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "sơn, vẽ (bằng màu nước/dầu)",
+      "common_mistake_vi": "Khác với draw (vẽ bằng bút chì).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "press",
+      "ngsl_rank": 673,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "ấn, nhấn, bấm",
+      "common_mistake_vi": "Thường thấy trên các nút bấm (Press here).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "whatever",
+      "ngsl_rank": 674,
+      "level": "A1",
+      "pos": "pron",
+      "meaning_vi": "bất cứ điều gì, dù thế nào",
+      "common_mistake_vi": "Dùng khi không quan tâm hoặc tùy ý lựa chọn.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "necessary",
+      "ngsl_rank": 675,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "cần thiết, không thể thiếu",
+      "common_mistake_vi": "Đừng nhầm lẫn với unnecessary (không cần thiết).",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "evening",
+      "ngsl_rank": 678,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "buổi tối, chiều tối",
+      "common_mistake_vi": "Dùng 'in the evening', không dùng 'at the evening'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "respect",
+      "ngsl_rank": 680,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sự tôn trọng, lòng kính trọng",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "various",
+      "ngsl_rank": 681,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "khác nhau, đa dạng, nhiều loại",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "catch",
+      "ngsl_rank": 682,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "bắt lấy, tóm lấy, bắt (xe buýt)",
+      "common_mistake_vi": "Quá khứ là 'caught', không phải 'catched'.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "skill",
+      "ngsl_rank": 684,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "kỹ năng, kỹ xảo",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "attempt",
+      "ngsl_rank": 685,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "sự cố gắng, nỗ lực",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "son",
+      "ngsl_rank": 686,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "con trai",
+      "common_mistake_vi": "Đọc và viết khác với 'sun' (mặt trời) dù phát âm giống nhau.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "simple",
+      "ngsl_rank": 687,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "đơn giản, dễ dàng",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "stock",
+      "ngsl_rank": 690,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "hàng dự trữ, cổ phiếu",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "bed",
+      "ngsl_rank": 693,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "cái giường",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "hit",
+      "ngsl_rank": 694,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đánh, đấm, đụng phải",
+      "common_mistake_vi": "Thể quá khứ vẫn là 'hit', không thêm -ed.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "indeed",
+      "ngsl_rank": 696,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "thực sự, quả thật",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "final",
+      "ngsl_rank": 697,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "cuối cùng, chung cuộc",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "economy",
+      "ngsl_rank": 698,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "nền kinh tế",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "fit",
+      "ngsl_rank": 699,
+      "level": "A1",
+      "pos": "adj",
+      "meaning_vi": "vừa vặn, mạnh khỏe, sung sức",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "guy",
+      "ngsl_rank": 700,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "anh chàng, tên đàn ông",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "function",
+      "ngsl_rank": 701,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "chức năng, hoạt động",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "yesterday",
+      "ngsl_rank": 702,
+      "level": "A1",
+      "pos": "adv",
+      "meaning_vi": "ngày hôm qua",
+      "common_mistake_vi": "Thường dùng với thì quá khứ đơn.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "image",
+      "ngsl_rank": 703,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "hình ảnh, bức ảnh",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "size",
+      "ngsl_rank": 704,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "kích cỡ, kích thước",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "behavior",
+      "ngsl_rank": 705,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "hành vi, cách cư xử",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "station",
+      "ngsl_rank": 708,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "trạm, ga (xe lửa, cảnh sát...)",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "population",
+      "ngsl_rank": 709,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "dân số, số dân",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "fail",
+      "ngsl_rank": 710,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "thất bại, hỏng (thi cử)",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "environment",
+      "ngsl_rank": 711,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "môi trường sống",
+      "common_mistake_vi": "Chú ý phát âm và chính tả ở âm 'ron' ở giữa.",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "contract",
+      "ngsl_rank": 713,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "hợp đồng",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "player",
+      "ngsl_rank": 714,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "người chơi, cầu thủ",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "comment",
+      "ngsl_rank": 715,
+      "level": "A1",
+      "pos": "noun",
+      "meaning_vi": "lời bình luận, ý kiến nhận xét",
+      "common_mistake_vi": "",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    },
+    {
+      "word": "enter",
+      "ngsl_rank": 716,
+      "level": "A1",
+      "pos": "verb",
+      "meaning_vi": "đi vào, bước vào, nhập (dữ liệu)",
+      "common_mistake_vi": "Không dùng 'enter into' khi nói vào một phòng (chỉ cần 'enter the room').",
+      "review_status": "unreviewed",
+      "label": "AI soạn, chưa duyệt"
+    }
+  ]
+}

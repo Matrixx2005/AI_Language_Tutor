@@ -1,0 +1,92 @@
+{
+  "id": "pack-a2-02",
+  "level": "A2",
+  "title": "Helping a New Classmate",
+  "sentences": [
+    {
+      "en": "Today, a new boy comes into our bright classroom with our teacher.",
+      "vi": "Hôm nay, một cậu bé mới bước vào lớp học sáng sủa của chúng tôi cùng giáo viên."
+    },
+    {
+      "en": "He looks a bit shy because everything here is very new to him.",
+      "vi": "Cậu ấy trông hơi rụt rè vì mọi thứ ở đây rất mới mẻ đối với cậu ấy."
+    },
+    {
+      "en": "Our kind teacher asks me to sit next to him and show him around.",
+      "vi": "Giáo viên tốt bụng của chúng tôi bảo tôi ngồi cạnh cậu ấy và dẫn cậu ấy đi tham quan."
+    },
+    {
+      "en": "I walk to his desk, smile warmly, and say a friendly hello.",
+      "vi": "Tôi bước đến bàn của cậu ấy, nở nụ cười ấm áp và chào một cách thân thiện."
+    },
+    {
+      "en": "We share my school books and eat delicious lunch together outside today.",
+      "vi": "Chúng tôi dùng chung sách vở và ăn bữa trưa ngon miệng cùng nhau bên ngoài hôm nay."
+    },
+    {
+      "en": "Now he feels very happy and quickly becomes my good friend at school.",
+      "vi": "Bây giờ cậu ấy cảm thấy rất vui và nhanh chóng trở thành bạn tốt của tôi ở trường."
+    }
+  ],
+  "new_words": [
+    {
+      "word": "classroom",
+      "meaning_vi": "lớp học"
+    },
+    {
+      "word": "shy",
+      "meaning_vi": "rụt rè"
+    },
+    {
+      "word": "desk",
+      "meaning_vi": "bàn học"
+    },
+    {
+      "word": "friendly",
+      "meaning_vi": "thân thiện"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q1",
+      "question": "Why does the new boy look a bit shy?",
+      "options": [
+        "Because he is tired",
+        "Because everything here is very new to him",
+        "Because he lost his bag",
+        "Because it is raining"
+      ],
+      "answer": "Because everything here is very new to him",
+      "explanation_vi": "Câu chuyện đề cập rằng cậu bé trông hơi rụt rè vì mọi thứ ở đây rất mới mẻ đối với cậu ấy.",
+      "error_type": "other"
+    },
+    {
+      "id": "q2",
+      "question": "Who asks the narrator to help the new boy?",
+      "options": [
+        "Our kind teacher",
+        "My mother",
+        "The school principal",
+        "My older brother"
+      ],
+      "answer": "Our kind teacher",
+      "explanation_vi": "Giáo viên tốt bụng của chúng tôi là người đã nhờ nhân vật kể chuyện giúp đỡ cậu bé mới.",
+      "error_type": "other"
+    },
+    {
+      "id": "q3",
+      "question": "What do they share and do together?",
+      "options": [
+        "Share school books and eat lunch",
+        "Share toys and play games",
+        "Share pencils and draw pictures",
+        "Share bicycles and ride home"
+      ],
+      "answer": "Share school books and eat lunch",
+      "explanation_vi": "Họ dùng chung sách vở ở trường và ăn trưa cùng nhau.",
+      "error_type": "other"
+    }
+  ],
+  "review_status": "unreviewed",
+  "label": "AI soạn, chưa duyệt"
+}

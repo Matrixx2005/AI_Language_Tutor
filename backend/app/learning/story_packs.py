@@ -17,7 +17,7 @@ from app.llm.safety import redact_pii_checked
 PACKS_DIR = PROJECT_ROOT / "data" / "extended" / "packs"
 _WORD_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 _BRAND_OR_CELEB = frozenset({
-    "google", "facebook", "instagram", "tiktok", "youtube", "apple", "iphone", "microsoft",
+    "google", "facebook", "instagram", "tiktok", "youtube", "iphone", "ipad", "macbook", "microsoft",
     "amazon", "nike", "adidas", "coca", "pepsi", "mcdonalds", "starbucks", "disney", "netflix",
     "taylor", "swift", "messi", "ronaldo", "trump", "biden", "elon", "musk",
 })

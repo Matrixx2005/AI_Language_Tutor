@@ -1,0 +1,96 @@
+{
+  "id": "pack-b1-03",
+  "level": "B1",
+  "title": "Learning to Manage Study Time",
+  "sentences": [
+    {
+      "en": "I had too much homework and felt very tired every single evening.",
+      "vi": "Tôi có quá nhiều bài tập về nhà và cảm thấy rất mệt mỏi vào mỗi buổi tối."
+    },
+    {
+      "en": "My teacher told me to make a daily plan for my study time.",
+      "vi": "Giáo viên của tôi bảo tôi hãy lập một kế hoạch hàng ngày cho thời gian học tập."
+    },
+    {
+      "en": "I wrote down all my tasks on a small piece of paper.",
+      "vi": "Tôi viết tất cả các nhiệm vụ của mình ra một mảnh giấy nhỏ."
+    },
+    {
+      "en": "Then I put away my phone and started to work without stopping.",
+      "vi": "Sau đó, tôi cất điện thoại đi và bắt đầu làm việc mà không dừng lại."
+    },
+    {
+      "en": "Soon I finished everything early and had time to play outside games.",
+      "vi": "Chẳng mấy chốc tôi đã hoàn thành mọi thứ sớm và có thời gian chơi trò chơi ngoài trời."
+    },
+    {
+      "en": "Good habits help us feel happy and keep our minds very calm.",
+      "vi": "Những thói quen tốt giúp chúng ta cảm thấy vui vẻ và giữ tâm trí rất bình tĩnh."
+    }
+  ],
+  "new_words": [
+    {
+      "word": "plan",
+      "meaning_vi": "kế hoạch"
+    },
+    {
+      "word": "tasks",
+      "meaning_vi": "nhiệm vụ"
+    },
+    {
+      "word": "finished",
+      "meaning_vi": "hoàn thành"
+    },
+    {
+      "word": "habits",
+      "meaning_vi": "thói quen"
+    },
+    {
+      "word": "calm",
+      "meaning_vi": "bình tĩnh"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q1",
+      "question": "What did the teacher tell the student to do?",
+      "options": [
+        "Make a daily plan",
+        "Play outside games",
+        "Use the phone",
+        "Sleep early"
+      ],
+      "answer": "Make a daily plan",
+      "explanation_vi": "Giáo viên đã khuyên học sinh lập kế hoạch hàng ngày cho thời gian học.",
+      "error_type": "other"
+    },
+    {
+      "id": "q2",
+      "question": "What did the student put away before working?",
+      "options": [
+        "The paper",
+        "The phone",
+        "The homework",
+        "The desk"
+      ],
+      "answer": "The phone",
+      "explanation_vi": "Học sinh đã cất chiếc điện thoại đi trước khi bắt đầu làm việc.",
+      "error_type": "other"
+    },
+    {
+      "id": "q3",
+      "question": "How do good habits help us?",
+      "options": [
+        "Feel tired",
+        "Feel happy and calm",
+        "Waste time",
+        "Stop working"
+      ],
+      "answer": "Feel happy and calm",
+      "explanation_vi": "Những thói quen tốt giúp chúng ta cảm thấy vui vẻ và giữ tâm trí bình tĩnh.",
+      "error_type": "other"
+    }
+  ],
+  "review_status": "unreviewed",
+  "label": "AI soạn, chưa duyệt"
+}

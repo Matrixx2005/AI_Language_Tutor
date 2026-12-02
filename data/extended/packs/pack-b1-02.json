@@ -1,0 +1,96 @@
+{
+  "id": "pack-b1-02",
+  "level": "B1",
+  "title": "Keeping Our Neighborhood Clean",
+  "sentences": [
+    {
+      "en": "Last weekend, our family and good neighbors decided to clean our local park.",
+      "vi": "Cuối tuần trước, gia đình và những người hàng xóm tốt bụng của chúng tôi quyết định dọn dẹp công viên địa phương."
+    },
+    {
+      "en": "The green grass was full of plastic bottles and old paper trash.",
+      "vi": "Bãi cỏ xanh đầy chai nhựa và rác giấy cũ."
+    },
+    {
+      "en": "My mother brought big plastic bags to collect all the dirty waste.",
+      "vi": "Mẹ tôi mang những chiếc túi nhựa lớn để thu gom tất cả rác bẩn."
+    },
+    {
+      "en": "I worked hard with my young friend to pick up dry leaves.",
+      "vi": "Tôi đã làm việc chăm chỉ với người bạn trẻ của mình để nhặt lá khô."
+    },
+    {
+      "en": "After two hours of hard work, the public playground looked very clean.",
+      "vi": "Sau hai giờ làm việc vất vả, khu vui chơi công cộng trông rất sạch sẽ."
+    },
+    {
+      "en": "We all felt extremely happy to make our neighborhood a better place.",
+      "vi": "Tất cả chúng tôi cảm thấy vô cùng hạnh phúc vì đã làm cho khu phố của mình trở nên tốt đẹp hơn."
+    }
+  ],
+  "new_words": [
+    {
+      "word": "neighborhood",
+      "meaning_vi": "khu phố / vùng lân cận"
+    },
+    {
+      "word": "collect",
+      "meaning_vi": "thu gom"
+    },
+    {
+      "word": "trash",
+      "meaning_vi": "rác"
+    },
+    {
+      "word": "public",
+      "meaning_vi": "công cộng"
+    },
+    {
+      "word": "extremely",
+      "meaning_vi": "vô cùng / cực kỳ"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q1",
+      "question": "What was full of plastic bottles and old paper trash?",
+      "options": [
+        "The green grass",
+        "The tall trees",
+        "The blue sky",
+        "The quiet street"
+      ],
+      "answer": "The green grass",
+      "explanation_vi": "Câu thứ hai cho biết bãi cỏ xanh đầy chai nhựa và rác giấy cũ.",
+      "error_type": "comprehension"
+    },
+    {
+      "id": "q2",
+      "question": "Who brought big plastic bags to collect the waste?",
+      "options": [
+        "My mother",
+        "Our teacher",
+        "The young boy",
+        "My friend"
+      ],
+      "answer": "My mother",
+      "explanation_vi": "Mẹ tôi đã mang những chiếc túi nhựa lớn để thu gom rác.",
+      "error_type": "detail"
+    },
+    {
+      "id": "q3",
+      "question": "How long did they work to clean the playground?",
+      "options": [
+        "One hour",
+        "Two hours",
+        "Three hours",
+        "Four hours"
+      ],
+      "answer": "Two hours",
+      "explanation_vi": "Họ đã làm việc trong hai giờ để dọn sạch khu vui chơi.",
+      "error_type": "detail"
+    }
+  ],
+  "review_status": "unreviewed",
+  "label": "AI soạn, chưa duyệt"
+}
