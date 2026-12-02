@@ -10,6 +10,7 @@ from app.api.deps import CurrentUser, DbSession
 from app.core.errors import AppError
 from app.core.limits import get_limits, log_rejection, rate_limit_error
 from app.learning.lesson_cards import build_quick_lesson_card
+from app.llm import tutor_week12 as tutor_w12
 from app.services import week12 as svc
 
 router = APIRouter(tags=["week12"])
@@ -29,6 +30,14 @@ class PracticeSetIn(BaseModel):
     target_lesson_id: str | None = Field(default=None, max_length=64)
     missed_exercise_type: str | None = Field(default=None, max_length=64)
     size: int = Field(default=5, ge=1, le=10)
+
+
+class NotUnderstoodIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    tier: int = Field(default=1, ge=1, le=3)
+    lesson_id: str | None = Field(default=None, max_length=64)
+    error_type: str | None = Field(default=None, max_length=64)
 
 
 @router.get("/learn/recommendations")
@@ -83,4 +92,26 @@ def post_practice_set(
         target_lesson_id=body.target_lesson_id,
         missed_exercise_type=body.missed_exercise_type,
         size=body.size,
+    )
+
+
+@router.get("/chat/quick-replies")
+def get_chat_quick_replies(user: CurrentUser, tutor_mode: str = "free_chat") -> dict:
+    """2–3 nút trả lời nhanh tất định (0 LLM), không bao giờ chèn chữ người dùng."""
+    return {
+        "tutor_mode": tutor_mode,
+        "quick_replies": tutor_w12.build_quick_replies(tutor_mode),
+    }
+
+
+@router.post("/chat/not-understood")
+def post_chat_not_understood(body: NotUnderstoodIn, user: CurrentUser) -> dict:
+    """Nút 'Chưa hiểu' 3 tầng — luôn có phương án rơi về thẻ học nhanh tất định (0 LLM)."""
+    lang = user.profile.language_code if user.profile else "en"
+    return tutor_w12.explain_not_understood(
+        body.tier,
+        lesson_id=body.lesson_id,
+        error_type=body.error_type,
+        llm_available=False,
+        lang=lang,
     )
