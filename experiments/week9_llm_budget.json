@@ -5,13 +5,13 @@
   "breakdown": {
     "aborted_unpaced_run_429_503": 31,
     "single_probe": 1,
-    "stratified_62_case_eval": 62
+    "eval_62_of_80_cases": 62
   },
   "remaining_budget_calls": 6,
   "preregistration_commit": "f71ce1f403e65b8f6e318d5ceb5f04d5167bef8c",
   "preregistration_at": "2026-12-01T22:49:05+07:00",
   "updated_at": "2026-12-01T23:14:30+07:00",
-  "last_run_provider": "gemini (stratified 62/62 cases, delay=4.5s, 0 failed calls)",
+  "last_run_provider": "gemini (62/80 ca — xem mục Sai lệch so với đăng ký, delay=4.5s, 0 lỗi gọi API)",
   "result_file": "experiments/week9_tutor_v2_gemini.json",
-  "note": "Tách riêng khỏi ngân sách Tuần 8 (0/40, không cộng dồn). Tổng 94/100 <= 100."
+  "note": "Tách riêng khỏi ngân sách Tuần 8 (0/40, không cộng dồn). Tổng 94/100 <= 100. 6 lời gọi còn lại cố ý KHÔNG dùng vì 6 < 18 ca còn thiếu (xem mục Sai lệch so với đăng ký)."
 }
