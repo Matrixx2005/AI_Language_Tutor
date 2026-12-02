@@ -77,6 +77,9 @@ class LoginRequest(BaseModel):
 
 
 class TokenResponse(BaseModel):
-    access_token: str
+    access_token: str | None = Field(
+        default=None,
+        description="JWT cho Swagger/dev; bị ẩn (không trả trong body) khi ENVIRONMENT=production (chỉ dùng cookie HttpOnly)",
+    )
     token_type: Literal["bearer"] = "bearer"
     expires_in: int = Field(description="Số giây đến khi token hết hạn")

@@ -15,7 +15,9 @@ Kiến trúc 0 đồng cho đồ án:
    ```powershell
    Copy-Item .env.production.example .env.production
    ```
-   Điền `POSTGRES_PASSWORD`, `JWT_SECRET` (≥ 48 ký tự), `INVITE_CODES`, `CORS_ORIGINS` (tên miền Vercel), `NGROK_DOMAIN` (nếu dùng ngrok cố định), và `GEMINI_API_KEY` (chỉ khi bật `-RealLlm`).
+   Điền `POSTGRES_PASSWORD`, `JWT_SECRET` (≥ 48 ký tự), `INVITE_CODES` (hỗ trợ `MA:SO_LUOT`, ví dụ `DEMO2026:10`), `CORS_ORIGINS` (tên miền Vercel), `NGROK_DOMAIN` (nếu dùng ngrok cố định), `LLM_GLOBAL_PER_DAY` (bắt buộc `> 0`, ví dụ `180`, nếu dùng `LLM_PROVIDER=gemini` — backend production và `start_public.ps1` sẽ **từ chối chạy** nếu bằng `0`), và `GEMINI_API_KEY` (chỉ khi bật `-RealLlm`).
+   - **Kiểm tra trước khi deploy Vercel:** bắt buộc thay `REPLACE_WITH_YOUR_TUNNEL_DOMAIN` trong `frontend/vercel.json` bằng tên miền tunnel thật (`scripts/smoke_prod.py --check-vercel-json` sẽ báo **FAIL** nếu còn placeholder).
+   - **Cookie-only ở production:** khi `ENVIRONMENT=production`, `/api/v1/auth/login` chỉ đặt cookie `HttpOnly` (`alt_session`) + `alt_csrf` và **không** trả `access_token` trong JSON body (chỉ giữ `access_token` cho dev/Swagger).
 
 2. **Chạy migration và nạp dữ liệu:**
    ```powershell

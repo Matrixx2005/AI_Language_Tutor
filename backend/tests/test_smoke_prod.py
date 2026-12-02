@@ -70,3 +70,17 @@ def test_smoke_prod_detects_missing_httponly_cookie():
 def test_parse_csrf_from_set_cookies():
     ok, token = parse_csrf_from_set_cookies(["alt_session=abc; HttpOnly; Path=/", "alt_csrf=xyz; Path=/"])
     assert ok is True and token == "xyz"
+
+
+def test_smoke_prod_fails_when_vercel_json_still_has_placeholder(tmp_path):
+    from scripts.smoke_prod import VERCEL_PLACEHOLDER, check_vercel_rewrite_placeholder
+
+    bad = tmp_path / "vercel.json"
+    bad.write_text(f'{{"rewrites":[{{"destination":"https://{VERCEL_PLACEHOLDER}/api/:path*"}}]}}', encoding="utf-8")
+    ok, detail = check_vercel_rewrite_placeholder(bad)
+    assert ok is False and VERCEL_PLACEHOLDER in detail
+
+    good = tmp_path / "vercel_ok.json"
+    good.write_text('{"rewrites":[{"destination":"https://my-tutor.ngrok-free.app/api/:path*"}]}', encoding="utf-8")
+    ok2, _ = check_vercel_rewrite_placeholder(good)
+    assert ok2 is True

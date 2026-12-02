@@ -64,3 +64,13 @@ def check_multi_worker_guard(
                 "nếu đã có bộ giới hạn tập trung (Redis/proxy)."
             )
     return workers
+
+
+def check_production_llm_cap(settings: Settings) -> None:
+    """Tuần 9 (vá sau 3): ở production, cấm chạy LLM_PROVIDER=gemini nếu LLM_GLOBAL_PER_DAY <= 0 hoặc thiếu."""
+    if settings.environment == "production" and settings.llm_provider.strip().lower() == "gemini":
+        if not settings.llm_global_per_day or settings.llm_global_per_day <= 0:
+            raise RuntimeError(
+                "Từ chối khởi động production với LLM_PROVIDER=gemini khi LLM_GLOBAL_PER_DAY=0 hoặc chưa đặt. "
+                "Hãy đặt hạn mức ngày thấp (ví dụ LLM_GLOBAL_PER_DAY=180) trong .env.production để tránh cháy hạn mức."
+            )

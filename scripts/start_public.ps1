@@ -20,16 +20,37 @@ if (-not (Test-Path ".env.production")) {
   Write-Error "Thiếu .env.production. Hãy sao chép từ .env.production.example và điền cấu hình."
 }
 
-function Get-NgrokDomainFromEnvFile {
-  param([string]$Path)
+function Get-EnvKeyFromFile {
+  param([string]$Path, [string]$Key)
   foreach ($line in Get-Content $Path) {
     $trimmed = $line.Trim()
     if ($trimmed.StartsWith("#") -or [string]::IsNullOrWhiteSpace($trimmed)) { continue }
-    if ($trimmed -match "^NGROK_DOMAIN=(.*)$") {
+    if ($trimmed -match "^$([regex]::Escape($Key))=(.*)$") {
       return $Matches[1].Trim().Trim('"').Trim("'")
     }
   }
   return ""
+}
+
+$effectiveProvider = if ($RealLlm) { "gemini" } else { (Get-EnvKeyFromFile ".env.production" "LLM_PROVIDER") }
+if ([string]::IsNullOrWhiteSpace($effectiveProvider)) { $effectiveProvider = "fake" }
+if ($effectiveProvider.ToLower() -eq "gemini") {
+  $rawDayCap = Get-EnvKeyFromFile ".env.production" "LLM_GLOBAL_PER_DAY"
+  $dayCap = 0
+  [void][int]::TryParse($rawDayCap, [ref]$dayCap)
+  if ($dayCap -le 0) {
+    Write-Error "TỪ CHỐI KHỞI ĐỘNG: LLM_PROVIDER=gemini nhưng LLM_GLOBAL_PER_DAY chưa đặt hoặc bằng 0 trong .env.production. Hãy đặt hạn mức ngày thấp (ví dụ LLM_GLOBAL_PER_DAY=180) trước khi mở demo công khai."
+  }
+}
+
+$vercelJson = Join-Path $Root "frontend\vercel.json"
+if ((Test-Path $vercelJson) -and ((Get-Content $vercelJson -Raw) -match "REPLACE_WITH_YOUR_TUNNEL_DOMAIN")) {
+  Write-Warning "LƯU Ý TRƯỚC KHI DEPLOY VERCEL: frontend/vercel.json vẫn còn placeholder REPLACE_WITH_YOUR_TUNNEL_DOMAIN — hãy thay bằng tên miền tunnel thật rồi mới deploy."
+}
+
+function Get-NgrokDomainFromEnvFile {
+  param([string]$Path)
+  return Get-EnvKeyFromFile -Path $Path -Key "NGROK_DOMAIN"
 }
 
 function Test-HealthUrl {

@@ -20,7 +20,20 @@ import sys
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable
+
+VERCEL_PLACEHOLDER = "REPLACE_WITH_YOUR_TUNNEL_DOMAIN"
+
+
+def check_vercel_rewrite_placeholder(vercel_json_path: Path) -> tuple[bool, str]:
+    """Tuần 9 (vá sau 3): báo FAIL nếu frontend/vercel.json vẫn còn placeholder tunnel."""
+    if not vercel_json_path.is_file():
+        return False, f"Không tìm thấy {vercel_json_path}"
+    raw = vercel_json_path.read_text(encoding="utf-8")
+    if VERCEL_PLACEHOLDER in raw:
+        return False, f"Còn placeholder {VERCEL_PLACEHOLDER} trong {vercel_json_path.name} — hãy thay bằng tên miền tunnel thật!"
+    return True, "vercel.json không còn placeholder"
 
 
 @dataclass
@@ -82,6 +95,7 @@ def run_smoke(
     *,
     invite_code: str | None = None,
     real_llm: bool = False,
+    vercel_json_path: Path | None = None,
     transport: Callable[[str, str, dict[str, str] | None, Any], HttpResponse] | None = None,
 ) -> list[tuple[str, bool, str]]:
     base = base_url.rstrip("/")
@@ -97,6 +111,11 @@ def run_smoke(
     def record(name: str, ok: bool, detail: str) -> bool:
         results.append((name, ok, detail))
         return ok
+
+    # 0) Kiểm tra vercel.json không còn placeholder nếu được yêu cầu
+    if vercel_json_path is not None:
+        v_ok, v_detail = check_vercel_rewrite_placeholder(vercel_json_path)
+        record("Vercel rewrite config (no placeholder)", v_ok, v_detail)
 
     # 1) /health + security headers
     r_health = send("GET", f"{base}/health", None, None)
@@ -190,8 +209,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--base-url", default="http://127.0.0.1:8000")
     parser.add_argument("--invite-code", default=None)
     parser.add_argument("--real-llm", action="store_true", help="Cho phép gửi 1 tin chat kể cả khi backend dùng Gemini thật.")
+    parser.add_argument("--check-vercel-json", action="store_true", help="Báo FAIL nếu frontend/vercel.json vẫn còn placeholder tunnel.")
     args = parser.parse_args(argv)
-    checks = run_smoke(args.base_url, invite_code=args.invite_code, real_llm=args.real_llm)
+    vercel_path = (
+        Path(__file__).resolve().parents[1] / "frontend" / "vercel.json"
+        if args.check_vercel_json or ("vercel.app" in args.base_url)
+        else None
+    )
+    checks = run_smoke(args.base_url, invite_code=args.invite_code, real_llm=args.real_llm, vercel_json_path=vercel_path)
     failed = 0
     for name, ok, detail in checks:
         print(f"[{'PASS' if ok else 'FAIL'}] {name} ({detail})")

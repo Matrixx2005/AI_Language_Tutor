@@ -73,7 +73,7 @@ def register(
     return to_profile_read(auth_service.register_user(session, data, invite_match=invite_match))
 
 
-@router.post("/login", response_model=TokenResponse)
+@router.post("/login", response_model=TokenResponse, response_model_exclude_none=True)
 def login(
     data: Annotated[LoginRequest, Body(openapi_examples=LOGIN_EXAMPLES)],
     request: Request,
@@ -81,8 +81,9 @@ def login(
     session: DbSession,
     limits: Limits,
 ) -> TokenResponse:
-    """Đăng nhập: đặt cookie HttpOnly `alt_session` + cookie `alt_csrf` (A4) và trả `access_token` (cho Swagger/API).
-    Khóa sai theo cặp email+IP (A6) và theo IP → 429 `auth_rate_limited` kèm Retry-After."""
+    """Đăng nhập: đặt cookie HttpOnly `alt_session` + cookie `alt_csrf` (A4).
+    Khi `ENVIRONMENT=production`: KHÔNG trả `access_token` trong JSON body (chỉ dùng cookie HttpOnly);
+    giữ `access_token` cho dev/Swagger. Khóa sai theo cặp email+IP (A6) và theo IP → 429 `auth_rate_limited`."""
     settings = get_settings()
     ip = client_ip(request, settings.trusted_proxy_count)
     email_ip_key = f"login-email-ip:{normalize_email(data.email)}:{ip}"
@@ -110,7 +111,8 @@ def login(
     response.set_cookie(
         CSRF_COOKIE, new_csrf_token(), max_age=expires_in, httponly=False, samesite="lax", secure=secure, path="/"
     )
-    return TokenResponse(access_token=token, expires_in=expires_in)
+    body_token = None if settings.environment == "production" else token
+    return TokenResponse(access_token=body_token, expires_in=expires_in)
 
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
