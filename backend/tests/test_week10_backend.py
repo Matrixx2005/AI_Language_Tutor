@@ -191,3 +191,54 @@ def test_week10_api_vocab_dictation_flags_today_and_export_delete_isolation(clie
     assert db_session.scalar(select(func.count()).select_from(DictationAttempt)) == 0
     assert db_session.scalar(select(func.count()).select_from(DailyPlanCompletion)) == 0
     assert db_session.scalar(select(func.count()).select_from(DictationFlag)) == 1  # cờ của B còn nguyên
+
+
+def test_daily_plan_respects_budget_and_deduplicates():
+    """DailyPlan không bao giờ vượt max_minutes và loại bỏ hoàn toàn mục trùng lặp."""
+    reviews = [{"id": "r1", "title": "R1"}, {"id": "r1", "title": "R1 dup"}, {"id": "r2", "title": "R2"}, {"id": "r3", "title": "R3"}]
+    dictations = [{"id": "d1", "title": "D1"}, {"id": "d1", "title": "D1 dup"}, {"id": "d2", "title": "D2"}, {"id": "d3", "title": "D3"}]
+    vocabs = [{"id": "v1", "title": "V1"}, {"id": "v1", "title": "V1 dup"}, {"id": "v2", "title": "V2"}, {"id": "v3", "title": "V3"}]
+    exercises = [{"id": "e1", "title": "E1"}, {"id": "e1", "title": "E1 dup"}, {"id": "e2", "title": "E2"}]
+
+    plan = build_daily_plan(
+        seed=42,
+        due_reviews=reviews,
+        dictation_pool=dictations,
+        new_vocab_pool=vocabs,
+        error_exercises=exercises,
+        fallback_exercises=exercises,
+        max_minutes=5,
+    )
+    assert plan.estimated_minutes <= 5.0
+    keys = [(s.kind, s.ref_id) for s in plan.steps]
+    assert len(keys) == len(set(keys))
+
+    plan_full = build_daily_plan(
+        seed=42,
+        due_reviews=[{"id": "r1", "title": "R1"}, {"id": "r1", "title": "R1 dup"}],
+        dictation_pool=[],
+        new_vocab_pool=[],
+        error_exercises=[],
+        fallback_exercises=[],
+        max_minutes=10,
+    )
+    full_keys = [(s.kind, s.ref_id) for s in plan_full.steps]
+    assert len(full_keys) == len(set(full_keys)) == 1
+
+
+def test_flagged_dictation_is_excluded_from_safe_pool(client, register_and_login, db_session):
+    """Câu đã bị báo xấu phải bị loại ngay khỏi safe_dictation_pool của người báo."""
+    from app.models.user import User
+    from app.services.week10 import safe_dictation_pool
+
+    headers_a = register_and_login("flagpool@example.com")
+    user_a = db_session.scalar(select(User).where(User.email == "flagpool@example.com"))
+    pool_before = safe_dictation_pool(db_session, user_a)
+    assert len(pool_before) > 0
+    target_id = pool_before[0].pair_id
+
+    resp = client.post("/api/v1/dictation/flag", headers=headers_a, json={"pair_id": target_id, "reason": "không phù hợp"})
+    assert resp.status_code == 201
+    pool_after = safe_dictation_pool(db_session, user_a)
+    assert target_id not in {p.pair_id for p in pool_after}
+

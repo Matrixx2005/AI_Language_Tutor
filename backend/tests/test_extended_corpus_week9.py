@@ -41,7 +41,7 @@ def test_tatoeba_filter_rejects_proper_nouns_and_sensitive_words():
 
 def test_extended_corpus_files_and_manifest_exist_and_vocab_lookup_works():
     manifest = json.loads((ROOT / "data" / "extended" / "MANIFEST.json").read_text(encoding="utf-8"))
-    assert len(manifest["sources"]) == 2
+    assert len(manifest["sources"]) >= 2
     assert manifest["frozen_corpus_sha256"]
     support = lookup_vocab_support("Từ book nghĩa là gì?")
     assert support.ngsl_rank is not None

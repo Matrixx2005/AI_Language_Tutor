@@ -56,3 +56,6 @@ Trang duyệt bài cần cờ `EXERCISE_ADMIN_ENABLED` **và** email nằm trong
   - Cookie `HttpOnly` + CSRF thay cho `sessionStorage`.
   - HTTPS (HSTS) ở reverse proxy.
   - Chuyển sang gói Gemini trả phí (cổng bắt buộc trước pilot).
+- **Bổ sung Tuần 10 (An toàn trẻ em & âm thanh):**
+  - **Không thu âm, không xin quyền micro**: chế độ Chép chính tả chỉ phát âm thanh một chiều qua `window.speechSynthesis` của trình duyệt (ưu tiên giọng cục bộ `voice.localService === true`), không lưu tệp âm thanh nào trên máy chủ.
+  - **Xuất & xóa đầy đủ**: toàn bộ 5 bảng mới của Tuần 10 (`vocab_progress`, `dictation_attempts`, `dictation_flags`, `story_pack_attempts`, `daily_plan_completions`) đều được đưa vào `GET /api/v1/account/export` và xóa sạch khi người dùng gọi `POST /api/v1/account/delete`.

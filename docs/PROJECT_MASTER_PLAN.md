@@ -102,3 +102,9 @@ Không cài dependencies, tải dataset, commit hay push, dùng dịch vụ tr�
 | Bài đọc | 15 | 0 | Cắt phạm vi |
 
 Các mục bị cắt phải được ghi rõ là **ngoài phạm vi đã thực hiện** trong luận văn, không trình bày như đã có.
+
+## Cập nhật sau đăng ký — Tuần 10 (2026-12-02)
+
+- **Phạm vi hoàn thành (tách khỏi corpus đóng băng Tuần 7):** Bài hôm nay (`DailyPlan` 5–10 phút), Thẻ từ vựng NGSL + ví dụ Tatoeba (`vocab_progress`, lặp lại ngắt quãng), Chép chính tả an toàn trẻ em (Web Speech API, không thu âm, chấm tất định, báo xấu ẩn câu), Gói bài ngắn (`StoryPack` + phiếu in `@media print`), Khu vực phụ huynh tối giản, và tích hợp đủ 5 bảng mới vào Export/Delete tài khoản.
+- **Nội dung mở rộng (`data/extended/`, mặc định `unreviewed`):** 510/600 nghĩa Việt NGSL và 4/12 gói bài ngắn đạt kiểm tất định (56/60 lời gọi Gemini thật; đã xóa 8 gói giả, chưa sinh bù 8 gói còn thiếu).
+- **Còn chờ chủ dự án duyệt/kiểm chứng:** duyệt 3 phiếu (`VOCAB_REVIEW.md`, `PACKS_REVIEW.md`, `DICTATION_REVIEW.md`) và kiểm tra trình duyệt/giọng đọc/360 px/máy in thật theo `docs/WEEK10_ACCEPTANCE.md`.

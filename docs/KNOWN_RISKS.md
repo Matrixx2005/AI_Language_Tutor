@@ -42,3 +42,10 @@ Thang mức độ:
 - `npm audit`: 0.
 - CORS: chỉ cho origin cụ thể, không chấp nhận `*`, không gửi credentials (`tests/test_cors.py`).
 - Giới hạn đăng nhập/đăng ký: đã có từ Tuần 3, có test.
+
+## Rủi ro phát sinh ở Tuần 10 (mở rộng sau đăng ký)
+
+- **Nội dung AI soạn chưa qua người duyệt (`vocab_glosses_vi.json`, `data/extended/packs/*.json`)**: 510 nghĩa Việt NGSL và 4/12 gói bài ngắn đều gắn nhãn `AI soạn, chưa duyệt` (`review_status="unreviewed"`). Có thể chứa diễn đạt tiếng Việt chưa tự nhiên hoặc sắc thái chưa tối ưu cho trẻ em cho tới khi chủ dự án duyệt các phiếu `docs/VOCAB_REVIEW.md` và `docs/PACKS_REVIEW.md`.
+- **Câu chép chính tả từ cộng đồng Tatoeba (CC BY 2.0 FR)**: dù đã qua bộ lọc an toàn trẻ em tự động (4–14 từ, chặn bạo lực/người lớn/tôn giáo/chính trị/thương hiệu/tên riêng) và cơ chế báo xấu ẩn ngay + ẩn toàn cục (≥ 2 lượt báo), vẫn cần người lớn duyệt mẫu (`docs/DICTATION_REVIEW.md`) trước khi dùng với trẻ nhỏ.
+- **Giọng đọc trình duyệt (`window.speechSynthesis`)**: ứng dụng ưu tiên `voice.localService === true`, nhưng trên một số trình duyệt/HĐH không có giọng tiếng Anh cục bộ, trình duyệt có thể tự chuyển sang giọng đám mây của nhà cung cấp HĐH/trình duyệt (ngoài tầm kiểm soát của ứng dụng).
+- **Văn bản đích chép chính tả gửi xuống phía client**: để trình duyệt tự đọc bằng `Web Speech API` mà không lưu hay gọi dịch vụ TTS trả phí, câu tiếng Anh đích nằm trong phản hồi API `/dictation/next`; người học am hiểu kỹ thuật có thể mở DevTools xem trước. Chấp nhận được cho mục tiêu luyện tập tự giác, không dùng làm bài thi kiểm soát gian lận.
