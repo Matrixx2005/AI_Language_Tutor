@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-02T02:52:36.819853+00:00",
+  "seed": 20261202,
+  "llm_calls_used": 0,
+  "dictation_grader": {
+    "total_variants": 225,
+    "valid_variants": 125,
+    "invalid_variants": 100,
+    "classification_correct": 225,
+    "classification_accuracy": 1.0,
+    "false_wrong_on_valid": 0,
+    "false_wrong_rate": 0.0,
+    "failures": []
+  },
+  "daily_plan": {
+    "total_profiles": 500,
+    "within_budget": 500,
+    "within_budget_rate": 1.0,
+    "zero_duplicates": 500,
+    "zero_duplicates_rate": 1.0,
+    "cold_start_total": 60,
+    "cold_start_valid": 60,
+    "cold_start_valid_rate": 1.0,
+    "failures": []
+  },
+  "child_safety_filter": {
+    "unsafe_tested": 40,
+    "unsafe_leaks": 0,
+    "unsafe_leak_samples": [],
+    "safe_tested": 40,
+    "safe_passed": 40,
+    "safe_pass_rate": 1.0,
+    "safe_rejected_samples": []
+  },
+  "story_packs": {
+    "packs_on_disk": 4,
+    "packs_passed_validator": 4,
+    "validator_pass_rate": 1.0,
+    "min_ngsl_coverage": 0.9315,
+    "mean_ngsl_coverage": 0.9394,
+    "build_report": {
+      "provider": "gemini",
+      "real_calls": 12,
+      "accepted_packs": 4,
+      "target_packs": 12,
+      "pass_rate": 0.3333
+    },
+    "details": [
+      {
+        "id": "pack-a2-02",
+        "ok": true,
+        "ngsl_coverage": 0.9342,
+        "errors": []
+      },
+      {
+        "id": "pack-b1-01",
+        "ok": true,
+        "ngsl_coverage": 0.9467,
+        "errors": []
+      },
+      {
+        "id": "pack-b1-02",
+        "ok": true,
+        "ngsl_coverage": 0.9315,
+        "errors": []
+      },
+      {
+        "id": "pack-b1-03",
+        "ok": true,
+        "ngsl_coverage": 0.9452,
+        "errors": []
+      }
+    ]
+  },
+  "vocab_glosses": {
+    "entries_on_disk": 510,
+    "entries_valid_schema": 510,
+    "on_disk_schema_pass_rate": 1.0,
+    "build_report": {
+      "provider": "gemini",
+      "real_calls": 20,
+      "attempted_words": 600,
+      "accepted_words": 510,
+      "schema_pass_rate": 0.85
+    }
+  },
+  "dictation_review_sample_count": 60
+}

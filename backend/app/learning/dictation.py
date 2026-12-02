@@ -20,16 +20,17 @@ _PUNCT_STRIP_RE = re.compile(r"[^\w'\s]", re.UNICODE)
 # Danh sách từ nhạy cảm mở rộng cho trẻ em (bạo lực, người lớn, tôn giáo, chính trị, chất kích thích, chửi thề)
 CHILD_UNSAFE_WORDS: frozenset[str] = frozenset({
     "kill", "killed", "killing", "murder", "dead", "die", "died", "death", "suicide",
-    "gun", "guns", "rifle", "weapon", "weapons", "bomb", "explosive", "knife", "shoot", "shot", "blood", "war", "terrorist",
+    "gun", "guns", "rifle", "weapon", "weapons", "bomb", "explosive", "knife", "sword", "attack", "shoot", "shot", "blood", "war", "terrorist", "violence", "violent", "horror", "gore",
     "drug", "drugs", "cocaine", "heroin", "marijuana", "weed", "meth",
     "sex", "sexual", "porn", "naked", "nude", "prostitute", "rape", "pregnant", "abortion",
     "beer", "wine", "alcohol", "drunk", "whiskey", "vodka", "cigarette", "cigarettes", "smoke", "smoking",
-    "gamble", "gambling", "casino", "betting",
-    "stupid", "idiot", "damn", "hell", "fuck", "shit", "bitch", "bastard", "hate", "hated",
+    "gamble", "gambling", "casino", "betting", "poker",
+    "stupid", "idiot", "damn", "hell", "fuck", "shit", "bitch", "bastard", "hate", "hates", "hated", "hating",
     "prison", "jail", "arrested", "thief", "robbed", "stole", "crime", "criminal",
-    "god", "jesus", "christ", "allah", "buddha", "church", "mosque", "bible", "quran", "sin", "devil", "satan",
+    "god", "jesus", "christ", "allah", "buddha", "church", "mosque", "bible", "quran", "sin", "devil", "satan", "religion", "religious",
     "president", "election", "politics", "political", "communist", "fascist", "nazi", "vote", "parliament", "senator",
     "divorce", "divorced", "kiss", "kissed", "lover", "boyfriend", "girlfriend",
+    "google", "facebook", "instagram", "iphone", "ipad", "nike", "disney", "amazon", "microsoft", "tiktok", "youtube", "coca", "pepsi", "mcdonalds",
 })
 
 _ALLOWED_PROPER = frozenset({
@@ -45,7 +46,7 @@ _PROPER_FIRST_WORDS = frozenset({
     "jack", "bill", "mike", "kate", "ann", "anna", "peter", "paul", "david", "sarah",
     "lisa", "mark", "jim", "joe", "sam", "ben", "tim", "alex", "max", "chris", "nick",
     "boston", "tokyo", "paris", "london", "america", "japan", "france", "australia", "china", "russia",
-    "google", "facebook", "apple", "nike", "disney", "amazon", "microsoft", "tiktok", "youtube",
+    "google", "facebook", "instagram", "iphone", "ipad", "nike", "disney", "amazon", "microsoft", "tiktok", "youtube", "coca", "pepsi", "mcdonalds",
 })
 
 # Quy tắc viết tắt tường minh (được chấp nhận tương đương trong chấm chính tả)
@@ -57,15 +58,23 @@ CONTRACTIONS: dict[str, tuple[str, ...]] = {
     "you're": ("you", "are"),
     "you've": ("you", "have"),
     "you'll": ("you", "will"),
+    "you'd": ("you", "would"),
     "he's": ("he", "is"),
+    "he'll": ("he", "will"),
+    "he'd": ("he", "would"),
     "she's": ("she", "is"),
+    "she'll": ("she", "will"),
+    "she'd": ("she", "would"),
     "it's": ("it", "is"),
+    "it'll": ("it", "will"),
     "we're": ("we", "are"),
     "we've": ("we", "have"),
     "we'll": ("we", "will"),
+    "we'd": ("we", "would"),
     "they're": ("they", "are"),
     "they've": ("they", "have"),
     "they'll": ("they", "will"),
+    "they'd": ("they", "would"),
     "don't": ("do", "not"),
     "doesn't": ("does", "not"),
     "didn't": ("did", "not"),
