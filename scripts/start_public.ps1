@@ -53,10 +53,20 @@ function Test-HealthUrl {
 }
 
 Write-Host "1) Khởi động hạ tầng Docker (docker-compose.prod.yml)..."
-if ($UseDockerBackend) {
-  docker compose -f docker-compose.prod.yml --env-file .env.production up -d --wait
-} else {
-  docker compose -f docker-compose.prod.yml --env-file .env.production up -d --wait db qdrant
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+try {
+  if ($UseDockerBackend) {
+    docker compose -f docker-compose.prod.yml --env-file .env.production up -d --wait
+  } else {
+    docker compose -f docker-compose.prod.yml --env-file .env.production up -d --wait db qdrant
+  }
+  $composeExit = $LASTEXITCODE
+} finally {
+  $ErrorActionPreference = $prevEap
+}
+if ($composeExit -ne 0) { Write-Error "docker compose up thất bại (mã thoát $composeExit)." }
+if (-not $UseDockerBackend) {
   $provider = if ($RealLlm) { "gemini" } else { "fake" }
   Write-Host "2) Mở backend FastAPI 1 worker (127.0.0.1:8000, LLM_PROVIDER=$provider)..."
   $backendCmd = "Set-Location '$Root'; `$env:LLM_PROVIDER='$provider'; .\.venv\Scripts\uvicorn.exe app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --workers 1"

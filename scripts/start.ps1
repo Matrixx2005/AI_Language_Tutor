@@ -30,24 +30,35 @@ function Start-ServiceWindow([string]$Title, [string]$WorkDir, [string]$Command)
 if (-not (Test-Path $Python)) { throw "Chưa có .venv ở $Root. Làm bước 1 trong README (py -3.13 -m venv .venv; pip install ...)." }
 if (-not (Test-Path (Join-Path $Root '.env'))) { throw "Chưa có file .env (xem bước 2 trong README)." }
 
+function Invoke-Docker([string[]]$DockerArgs) {
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        & docker @DockerArgs
+        return $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prev
+    }
+}
+
 # 1) Docker Desktop
 Write-Step 'Kiểm tra Docker'
-docker info *> $null
-if ($LASTEXITCODE -ne 0) {
+$dockerCode = Invoke-Docker @('info') *> $null; $dockerCode = $LASTEXITCODE
+if ($dockerCode -ne 0) {
     $dockerExe = @("$env:LOCALAPPDATA\Programs\DockerDesktop\Docker Desktop.exe", "$env:ProgramFiles\Docker\Docker\Docker Desktop.exe") |
         Where-Object { Test-Path $_ } | Select-Object -First 1
     if (-not $dockerExe) { throw 'Docker chưa chạy và không tìm thấy Docker Desktop. Hãy mở Docker Desktop rồi chạy lại.' }
     Write-Step 'Đang mở Docker Desktop (tối đa ~2 phút)...'
     Start-Process $dockerExe | Out-Null
     $deadline = (Get-Date).AddMinutes(2)
-    do { Start-Sleep -Seconds 3; docker info *> $null } while ($LASTEXITCODE -ne 0 -and (Get-Date) -lt $deadline)
+    do { Start-Sleep -Seconds 3; Invoke-Docker @('info') *> $null } while ($LASTEXITCODE -ne 0 -and (Get-Date) -lt $deadline)
     if ($LASTEXITCODE -ne 0) { throw 'Docker chưa sẵn sàng sau 2 phút. Mở Docker Desktop, đợi chạy xong rồi thử lại.' }
 }
 
 # 2) PostgreSQL + Qdrant
 Write-Step 'Khởi động PostgreSQL + Qdrant (docker compose)'
-docker compose up -d --wait
-if ($LASTEXITCODE -ne 0) { throw 'docker compose up thất bại (xem thông báo ở trên).' }
+$composeCode = Invoke-Docker @('compose', 'up', '-d', '--wait')
+if ($composeCode -ne 0) { throw 'docker compose up thất bại (xem thông báo ở trên).' }
 
 # 3) Backend
 if (Test-Port 8000) { Write-Step 'Backend đã chạy ở cổng 8000 — bỏ qua' }

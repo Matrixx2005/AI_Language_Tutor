@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Tuần 8 (B6'): Sao lưu và khôi phục PostgreSQL bằng pg_dump/psql qua Docker Compose.
   Ví dụ:
