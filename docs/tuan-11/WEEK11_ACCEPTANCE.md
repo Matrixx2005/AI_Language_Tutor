@@ -19,7 +19,7 @@
 | **11.6** | Backend `buddy_kind`/`buddy_color`/`buddy_name`, migration có `downgrade`, `GET /me`, `PATCH /me/buddy` (PII, CSRF, rate limit 20/h) | **Làm (ĐẠT)** | Migration `e6c1a9f04b12` (`upgrade → downgrade → upgrade` sạch), `test_buddy_week11.py` (5/5 pass) |
 | **11B.A** | Bỏ `DemoBanner` phía trên, giữ `DemoNotice` ở Đăng nhập và thêm dòng + link Chính sách riêng tư cuối Hồ sơ | **Làm (ĐẠT)** | `Bars.tsx`, `AppLayout.tsx`, `ProfilePage.tsx`, `nav.test.tsx` |
 | **11B.B** | Ẩn nội dung AI soạn sẵn chưa duyệt (`SHOW_UNREVIEWED_CONTENT=false`), xóa nhãn "chưa duyệt"/"AI soạn", rỗng thân thiện | **Làm (ĐẠT)** | `week10.py`, `exercises.py`, `test_week11b_unreviewed.py` (2/2 pass), `static.test.ts` (0 nhãn cấm) |
-| **11B.C** | Xóa sạch `[#hex]`, hợp nhất luật tắt chuyển động (`lib/motion.ts`), bộ câu chữ `copy/vi.ts` | **Làm (ĐẠT; chờ phép xóa file mascot cũ)** | 0 `[#hex]` còn sót; danh sách file mascot cũ liệt kê để chủ dự án duyệt trước khi xóa |
+| **11B.C** | Xóa sạch `[#hex]`, hợp nhất luật tắt chuyển động (`lib/motion.ts`), bộ câu chữ `copy/vi.ts`, xóa file mascot cũ | **Làm (ĐẠT)** | 0 `[#hex]` còn sót; đã xóa toàn bộ `components/mascot/`, `useMotionGate.ts`, `MascotLabPage.tsx`, `mascot.test.tsx` sau khi được chủ dự án cho phép |
 
 ## 2. Danh mục CHƯA KIỂM CHỨNG (cần mở trình duyệt / thiết bị thật)
 

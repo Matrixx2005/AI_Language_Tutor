@@ -17,8 +17,6 @@ import { ReviewPage } from './pages/ReviewPage'
 
 // Tách chunk riêng cho trang đăng nhập/đăng ký để đo dung lượng và tải nhanh khi chưa đăng nhập.
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })))
-// /mascot-lab chỉ có trong bản dev (import.meta.env.DEV) — bản build không chứa trang này.
-const MascotLabPage = import.meta.env.DEV ? lazy(() => import('./pages/MascotLabPage').then((m) => ({ default: m.MascotLabPage }))) : null
 
 export default function App() {
   return <AppLayout><Routes>
@@ -38,7 +36,6 @@ export default function App() {
     <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
     <Route path="/errors" element={<ProtectedRoute><ErrorsPage /></ProtectedRoute>} />
     <Route path="/account/delete" element={<ProtectedRoute><AccountDeletePage /></ProtectedRoute>} />
-    {MascotLabPage && <Route path="/mascot-lab" element={<Suspense fallback={null}><MascotLabPage /></Suspense>} />}
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes></AppLayout>
 }

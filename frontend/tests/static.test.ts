@@ -45,40 +45,25 @@ test('các trang tính năng gắn data-feature và MascotSlot', () => {
   }
 })
 
-// ---------- Tuần 8 UI: nhân vật nhẹ ----------
+// ---------- Tuần 11/11B: nhân vật Buddy SVG 2D nhẹ ----------
 
-const MASCOT_FILES = sources.filter((f) => {
+const BUDDY_FILES = sources.filter((f) => {
   const r = f.path.replace(/\\/g, '/').split('/src/')[1] ?? ''
-  return /(components\/mascot\/|lib\/mascot\.ts|MascotSlot\.tsx|useMotionGate\.ts)/.test(r)
+  return /(components\/buddy\/|lib\/buddy\.ts|lib\/motion\.ts|MascotSlot\.tsx)/.test(r)
 })
 
-test('mã nhân vật không dùng requestAnimationFrame, WebGL hay canvas', () => {
-  assert.ok(MASCOT_FILES.length >= 5)
-  const code = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1') // bỏ chú thích
-  const bad = MASCOT_FILES.filter((f) => /requestAnimationFrame|getContext\(|WebGL|<canvas/.test(code(f.text)))
+test('mã nhân vật Buddy không dùng requestAnimationFrame, WebGL hay canvas', () => {
+  assert.ok(BUDDY_FILES.length >= 4)
+  const code = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
+  const bad = BUDDY_FILES.filter((f) => /requestAnimationFrame|getContext\(|WebGL|<canvas/.test(code(f.text)))
   assert.deepEqual(bad.map((f) => f.path), [])
 })
 
-test('CSS nhân vật chỉ animate transform/opacity; will-change ≤ 3 nhóm và chỉ là transform', () => {
-  const css = readFileSync(join(SRC, 'components', 'mascot', 'mascot.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
-  const keyframes = [...css.matchAll(/@keyframes\s+[\w-]+\s*\{([\s\S]*?\})\s*\}/g)].map((m) => m[1])
-  assert.ok(keyframes.length >= 5)
-  for (const body of keyframes) {
-    const props = [...body.matchAll(/([a-z-]+)\s*:/g)].map((m) => m[1])
-    assert.deepEqual([...new Set(props)].filter((p) => !['transform', 'opacity'].includes(p)), [], body)
-  }
-  for (const m of css.matchAll(/transition(?:-property)?\s*:\s*([^;]+);/g)) {
-    assert.match(m[1].trim(), /^(transform|opacity)\b/)
-  }
-  const willChange = [...css.matchAll(/will-change\s*:\s*([^;]+);/g)].map((m) => m[1].trim())
-  assert.ok(willChange.every((v) => v === 'transform'))
-  const groups = (css.match(/\.mascot\.is-animated ([^{]+)\{\s*will-change/)?.[1] ?? '').split(',').length
-  assert.ok(groups <= 3, `will-change trên ${groups} nhóm`)
-  assert.match(css, /prefers-reduced-motion: reduce/)
-  // Thời lượng phản ứng 400–700 ms; lặp duy nhất là thở.
-  const durations = [...css.matchAll(/animation:\s*[\w-]+\s+(\d+)ms/g)].map((m) => Number(m[1]))
-  assert.ok(durations.every((d) => d >= 400 && d <= 700), String(durations))
-  assert.equal((css.match(/infinite/g) ?? []).length, 1)
+test('CSS nhân vật Buddy chỉ có 1 vòng lặp thở bằng transform và tôn trọng prefers-reduced-motion', () => {
+  const css = readFileSync(join(SRC, 'styles', 'tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.match(css, /@keyframes\s+buddy-breathe\s*\{[\s\S]*transform:\s*scale/)
+  assert.match(css, /prefers-reduced-motion:\s*reduce/)
+  assert.equal((css.match(/buddy-breathe\s+3\.4s\s+ease-in-out\s+infinite/g) ?? []).length, 1)
 })
 
 test('nút khối xếp: bóng đáy tĩnh, không filter/blur trong CSS dùng chung', () => {
