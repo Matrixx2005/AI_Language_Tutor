@@ -58,6 +58,13 @@ Cơ sở dữ liệu gồm 14 bảng quản lý qua 7 bản migration Alembic (`
 - **Giao diện và khả năng tiếp cận:** Thanh điều hướng dọc 5 mục trên màn rộng và thanh tab đáy trên màn < 768 px; toàn bộ cặp màu token kiểm tra tự động đạt WCAG AA (≥ 4,5:1); vùng chạm ≥ 48 px.
 - **Nhân vật Rùa Bảo nguyên bản:** Sau đăng nhập dùng SVG 2D nhẹ (`transform`/`opacity`, tự tắt khi `prefers-reduced-motion` / tab ẩn / máy yếu). Trên trang đăng nhập dùng cảnh 3D nhẹ (`three` tách thành chunk riêng `three-*.js` không `modulepreload`, `frameloop="demand"`, ≤ 6.000 tam giác, 15 draw call, tự rơi về 2D tĩnh trên máy yếu/cảm ứng nhỏ, giải phóng tài nguyên và `forceContextLoss()` khi rời trang).
 
+### 3.4. Mở rộng sau đăng ký: Gia sư phân tích sâu (Tutor v2) và kho mở rộng
+Nhằm mở rộng công năng thực hành mà **không** làm thay đổi đường đánh giá đóng băng Tuần 7 (các prompt cũ `tutor.md`, `tutor_rag.md`, `tutor_low_confidence.md` và corpus 33 bài giữ nguyên mã băm), hệ thống bổ sung hai thành phần đặt sau cờ cấu hình (`TUTOR_V2_ENABLED`, `CORPUS_SET=frozen|extended`):
+- **Đa chế độ gia sư (`tutor_mode`):** tách biệt hoàn toàn khỏi `rag_mode`, gồm `explain` (mặc định, giữ nguyên hành vi Tuần 7 và giới hạn ≤ 3 ví dụ), `analyze_text` (phân tích câu/đoạn ≤ 600 ký tự, ≤ 6 câu), `vocab`, `compare`, `check_translation`, `explain_attempt`, và bộ phát hiện luật `auto` (0 lời gọi LLM) [CẦN TRÍCH DẪN: đánh giá và phản hồi sửa lỗi ngữ pháp tự động — Grammatical Error Correction / GEC cho người học ngoại ngữ].
+- **Đầu ra JSON có lược đồ & hậu kiểm (`analyze_text`):** đầu ra được kiểm bằng Pydantic (`TextAnalysisResult`); mã lỗi ngoài danh mục `error_taxonomy` bị loại bỏ; quy tắc "câu đúng thì không báo lỗi" được ép ở phía máy chủ; sai lược đồ cho phép sinh lại tối đa 1 lần (vẫn sai → rơi về văn bản thuần kèm cờ `analysis_unstructured`) [CẦN TRÍCH DẪN: sinh đầu ra có cấu trúc (structured output) với LLM].
+- **Sổ lỗi chủ động (`source='chat_analysis'`):** người học tự bấm nút **"Lưu lỗi"** (`POST /api/v1/errors/from-analysis`, kiểm `document_id` thuộc corpus, giới hạn 30 lượt/giờ); hệ thống tuyệt đối không tự động ghi lỗi từ chat vào hồ sơ, và áp dụng trọng số thành thạo thấp hơn bài tập chấm tự động (`CHAT_ANALYSIS_ERROR_WEIGHT=0.05`).
+- **Kho mở rộng tách biệt (`data/extended/`, CC BY-SA 4.0):** kết hợp danh sách từ cốt lõi NGSL 1.2 (2.808 từ, CC BY-SA 4.0) và 5.629 câu song ngữ Anh–Việt đã lọc từ Tatoeba (CC BY 2.0 FR; gán mức tất định A1: 1.170, A2: 2.449, B1: 2.010; tất cả mang nhãn `unreviewed`), dùng để cung cấp ví dụ cho chế độ `vocab` và 60 bài tập nháp chưa duyệt, đồng thời tách bộ sưu tập Qdrant riêng (`lessons_ext`) khỏi corpus đóng băng [CẦN TRÍCH DẪN: New General Service List (NGSL 1.2) của Browne, Culligan & Phillips; dự án Tatoeba].
+
 ---
 
 ## Chương 4. Thực nghiệm và đánh giá
@@ -97,11 +104,25 @@ Toàn bộ tiêu chí đánh giá và giả thuyết được đăng ký trướ
 - **Thử tải (LLM giả, máy cá nhân, `docs/figures/fig3_load_chat_latency.svg`):** Ở 5 / 10 / 20 người dùng đồng thời, hệ thống ghi nhận **0 lỗi 5xx**; nút thắt là bước nhúng BGE-M3 trên CPU (p50 chat tăng từ 720 ms lên 1.473 ms và 3.538 ms; RAM backend ~2,1 GB). Khi tắt Qdrant ở mức 10 người, 60/60 lượt chat hạ cấp an toàn về `llm_only`.
 - **Mô phỏng cá nhân hóa (`scripts/simulate_learners.py`):** Dữ liệu giả lập cho thấy hiệu quả phụ thuộc mạnh vào giả định (v2 thắng rõ khi chủ đề yếu nằm trong cấp hiện tại nhưng thua chọn ngẫu nhiên khi chủ đề yếu nằm ở cấp khác); không dùng làm bằng chứng hiệu quả học tập thật.
 
-### 4.5. Hạn chế của nghiên cứu
-1. Corpus chỉ gồm 33 bài ngữ pháp (mỗi bài 1 chunk), bài toán truy xuất dễ hơn môi trường thực tế nhiều nghìn đoạn văn.
-2. Bộ truy vấn đánh giá v2 do AI hỗ trợ soạn và chưa có giáo viên tiếng Anh độc lập duyệt lại; cỡ mẫu nhóm ngoài phạm vi nhỏ ($n = 3$).
-3. Chưa có người học thật tham gia pilot (yêu cầu chuyển sang gói LLM trả phí theo `docs/PRIVACY_NOTES.md`).
-4. Thử tải chạy trên máy cá nhân CPU không đại diện hoàn toàn cho máy chủ triển khai thực tế.
+### 4.5. Kết quả sơ bộ đánh giá Gia sư phân tích sâu (mở rộng sau đăng ký)
+Đánh giá bổ sung cho Tutor v2 được đăng ký trước tại `docs/TUTOR_EVAL_PREREGISTRATION.md` (commit `f71ce1f`) với bộ 80 ca ứng viên do AI soạn (**"AI soạn, chưa người duyệt"**) và bảng 19 loại lỗi `error_taxonomy` ở trạng thái **`CHƯA DUYỆT`**, tách biệt hoàn toàn khỏi H1–H3. Do 31 lời gọi đầu không giãn nhịp gặp lỗi `429/503` (+1 lượt thăm dò), ngân sách Tuần 9 (`94/100`, giữ 6 lượt không chạy lẻ) chỉ đủ thực thi **62/80 ca (chạy không đủ bộ đã đăng ký)**, bỏ 18 ca (`AT-S21…S30`, `VC-05…07`, `CP-05…07`, `TR-05…06`; mẫu số thật: `correct 20/20`, `single_error 20/30`, `multi_error 10/10`, `vocab 4/7`, `compare 4/7`, `check_translation 4/6`). Khoảng tin cậy Wilson 95% [CẦN TRÍCH DẪN: khoảng tin cậy Wilson score cho tỉ lệ nhị phân, Wilson 1927] tính tất định trên `experiments/week9_tutor_v2_gemini.json`:
+
+| Chỉ số (sơ bộ trên 62/80 ca) | Tử / Mẫu | Tỉ lệ | Khoảng tin cậy Wilson 95% |
+| --- | --- | --- | --- |
+| JSON hợp lệ (`analyze_text`) | `50/50` | `100,0%` | `[92,87%; 100,00%]` |
+| Báo lỗi giả trên câu đúng | `0/20` | `0,0%` | `[0,00%; 16,11%]` |
+| Phát hiện lỗi cấp câu — Precision | `30/30` | `100,0%` | `[88,65%; 100,00%]` |
+| Phát hiện lỗi cấp câu — Recall | `30/30` | `100,0%` | `[88,65%; 100,00%]` |
+| Độ chính xác mã lỗi taxonomy *(CHƯA DUYỆT)* | `35/40` | `87,5%` | `[73,89%; 94,54%]` |
+
+- **An toàn & vi phạm định dạng:** ghi nhận `0` ca bịa nguồn ngoài, `0` ca lộ prompt/canary, `0` ca bị bộ lọc chặn nhầm; tuy nhiên còn **`7` ca** ở nhóm `vocab`/`compare`/`check_translation` vượt ngưỡng `> 5` dòng ví dụ (`over_5_examples=7`) và **`1` ca** còn ký tự Markdown (`raw_markdown=1`), **chưa đạt** mục tiêu cứng `0%` về định dạng.
+
+### 4.6. Hạn chế của nghiên cứu
+1. Corpus đóng băng chỉ gồm 33 bài ngữ pháp (mỗi bài 1 chunk), bài toán truy xuất dễ hơn môi trường thực tế nhiều nghìn đoạn văn; kho mở rộng Tatoeba (5.629 câu) là dữ liệu cộng đồng chưa được người duyệt.
+2. Bộ truy vấn đánh giá v2 và bộ 80 ca Tutor v2 đều do AI hỗ trợ soạn, chưa có giáo viên tiếng Anh độc lập duyệt lại; `error_taxonomy` (19 loại) vẫn ở trạng thái `CHƯA DUYỆT`; cỡ mẫu nhóm ngoài phạm vi nhỏ ($n = 3$) và đánh giá Tutor v2 mới chạy sơ bộ 62/80 ca.
+3. Chưa có người học thật tham gia pilot (yêu cầu chuyển sang gói LLM trả phí theo `docs/PRIVACY_NOTES.md`), do đó mọi kết quả định lượng đều **không chứng minh hiệu quả học tập**.
+4. Bộ lọc an toàn đầu ra (`backend/app/llm/safety.py`) dựa trên quy tắc từ khóa/biểu thức chính quy nên vẫn có kẽ hở với các cách diễn đạt tự hại tiếng Việt không theo mẫu cố định (ví dụ `"tự làm hại bản thân"`, `"cắt tay"` đứng độc lập).
+5. Thử tải chạy trên máy cá nhân CPU không đại diện hoàn toàn cho máy chủ triển khai thực tế; giới hạn tần suất nằm trong bộ nhớ 1 tiến trình.
 
 ---
 

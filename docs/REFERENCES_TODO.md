@@ -15,3 +15,7 @@ Mọi vị trí `[CẦN TRÍCH DẪN: …]` trong `docs/THESIS_DRAFT.md` đều 
 | 9 | Chương 2.3 | Hệ thống hộp ôn tập Leitner (1972) và hiệu ứng giãn cách (spacing effect) trong học ngoại ngữ |
 | 10 | Chương 3.3 | CEFR-J Grammar Profile (Tono Laboratory, TUFS — dùng trong `scripts/coverage_audit.py`) |
 | 11 | Chương 3.3 | Tiêu chuẩn tương phản WCAG 2.1 mức AA (W3C) |
+| 12 | Chương 3.4 | Sửa lỗi ngữ pháp tự động (Grammatical Error Correction — GEC) và phản hồi sư phạm cho người học ngoại ngữ |
+| 13 | Chương 3.4 | Sinh đầu ra có cấu trúc (Structured Outputs / JSON schema) với LLM |
+| 14 | Chương 3.4 | New General Service List (NGSL 1.2 — Browne, Culligan & Phillips) và dự án Tatoeba |
+| 15 | Chương 4.5 | Khoảng tin cậy Wilson score cho tỉ lệ nhị phân (Wilson, 1927) |
