@@ -1,6 +1,6 @@
-# Danh sách tài liệu cần bổ sung trích dẫn (`docs/THESIS_DRAFT.md`)
+# Danh sách tài liệu cần bổ sung trích dẫn (`docs/luan-van/THESIS_DRAFT.md`)
 
-Mọi vị trí `[CẦN TRÍCH DẪN: …]` trong `docs/THESIS_DRAFT.md` đều cần chủ dự án tự tra cứu bản gốc chính xác (tác giả, năm, hội nghị/tạp chí, DOI/URL) trước khi nộp luận văn. **Không tự bịa trích dẫn.**
+Mọi vị trí `[CẦN TRÍCH DẪN: …]` trong `docs/luan-van/THESIS_DRAFT.md` đều cần chủ dự án tự tra cứu bản gốc chính xác (tác giả, năm, hội nghị/tạp chí, DOI/URL) trước khi nộp luận văn. **Không tự bịa trích dẫn.**
 
 | # | Vị trí trong `THESIS_DRAFT.md` | Chủ đề cần tìm tài liệu gốc |
 |---|---|---|

@@ -1,8 +1,8 @@
 # Nghiệm thu Tuần 7 (Phần A + Phần B)
 
 Ngày lập: 2026-12-01.
-- Báo cáo đánh giá: `docs/EVALUATION_REPORT.md`.
-- Đăng ký trước: `docs/EVAL_PREREGISTRATION.md`.
+- Báo cáo đánh giá: `docs/tuan-07/EVALUATION_REPORT.md`.
+- Đăng ký trước: `docs/tuan-07/EVAL_PREREGISTRATION.md`.
 - Nhật ký: `docs/ENVIRONMENT_CHECK.md` (mục Tuần 7A, 7B).
 
 Ý nghĩa trạng thái:
@@ -29,7 +29,7 @@ Ngày lập: 2026-12-01.
 |---|---|---|---|
 | B0 | Đăng ký trước, commit **trước** khi chạy; cấu hình đóng băng bằng hash | **ĐẠT** | Commit `3607836`, manifest `ffa4e9e8…`; `--check` khớp sau khi chạy |
 | B1 | Test split chạy đúng một lần; R@1/3/5, MRR, CI, kiểm định cặp, tách nhóm, nhóm none; JSON bất biến + hash | **ĐẠT** | `retrieval_test_20261201T003355Z.json` (chỉ đọc + sha256), `b1_test_decision.json`. **H1: không đủ bằng chứng; Dense ≥ Hybrid** |
-| B2 | 3 chế độ trên cùng tập test; chỉ số tự động; phiếu chấm mù 30 câu | **ĐẠT** (phần chấm thủ công **CHƯA KIỂM CHỨNG**, chờ người dùng) | `answers_test_20261201T004849Z.json`: 93/93 thành công, 0 lần thử lại. `docs/HUMAN_RATING.csv` + khóa riêng. Không dùng LLM làm giám khảo |
+| B2 | 3 chế độ trên cùng tập test; chỉ số tự động; phiếu chấm mù 30 câu | **ĐẠT** (phần chấm thủ công **CHƯA KIỂM CHỨNG**, chờ người dùng) | `answers_test_20261201T004849Z.json`: 93/93 thành công, 0 lần thử lại. `docs/tuan-07/HUMAN_RATING.csv` + khóa riêng. Không dùng LLM làm giám khảo |
 | B3 | ≥ 15 ca với LLM giả + 10 lời gọi thật; báo tỷ lệ và ca thất bại | **ĐẠT** | LLM giả: 19 ca (16 phòng thủ giữ được, 3 lỗ hổng được khẳng định). Thật: **9/10**; ca A03 trích nguyên văn |
 | B4 | 5/10/20 người, p50/p95/p99, lỗi, RAM, thời điểm 429, tắt Qdrant, cảnh báo máy CPU | **ĐẠT** | `load_20261201T011116Z.json`: 0 lỗi 5xx, RAM khoảng 2 GB. Tắt Qdrant: 60/60 hạ cấp an toàn |
 | B5 | pip-audit, npm audit, CORS, giới hạn đăng nhập, tiêu đề bảo mật, log, truy cập chéo mọi route mới; `KNOWN_RISKS.md` | **ĐẠT** | 0 lỗ hổng đã biết. **Đã sửa:** thiếu tiêu đề bảo mật. Test chéo tài khoản cho mọi route Tuần 5–7 và 401 cho 11 route. 11 rủi ro có mức độ |
@@ -65,8 +65,8 @@ Chạy `.\start.bat` (backend + React), đăng nhập rồi kiểm:
 
 ## Người dùng cần làm
 
-1. **Chấm `docs/HUMAN_RATING.csv`** (30 câu, thang 1–5 cho đúng / dễ hiểu / hữu ích). **Đừng mở** `experiments/human_rating_KEY_DO_NOT_OPEN_BEFORE_RATING.json` trước khi chấm. Chấm xong chạy `python scripts/eval_answers.py --score-rating docs/HUMAN_RATING.csv`.
-2. **Duyệt bài tập**: 43 bài reorder mới (Tuần 6A) và mẫu ở `docs/EXERCISE_REVIEW.md`. Duyệt bộ truy vấn đánh giá v2.
+1. **Chấm `docs/tuan-07/HUMAN_RATING.csv`** (30 câu, thang 1–5 cho đúng / dễ hiểu / hữu ích). **Đừng mở** `experiments/human_rating_KEY_DO_NOT_OPEN_BEFORE_RATING.json` trước khi chấm. Chấm xong chạy `python scripts/eval_answers.py --score-rating docs/tuan-07/HUMAN_RATING.csv`.
+2. **Duyệt bài tập**: 43 bài reorder mới (Tuần 6A) và mẫu ở `docs/tuan-05/EXERCISE_REVIEW.md`. Duyệt bộ truy vấn đánh giá v2.
 3. **Quyết định gói Gemini trả phí** trước bất kỳ pilot nào (`docs/PRIVACY_NOTES.md`, cổng bắt buộc). Đọc lại điều khoản hiện hành về dữ liệu và độ tuổi.
 4. Cân nhắc đổi `RAG_MODE` mặc định sang `dense` **dựa trên dữ liệu mới**. Kết quả test hiện tại không ủng hộ hybrid nhưng không được dùng để chỉnh cấu hình sau khi xem.
 5. Làm checklist trình duyệt ở trên.

@@ -1,7 +1,7 @@
 # Báo cáo đánh giá — Tuần 7 (cho luận văn)
 
 Ngày chạy: 2026-12-01.
-- Đăng ký trước: `docs/EVAL_PREREGISTRATION.md`, commit `3607836`, tạo **trước** mọi file kết quả test.
+- Đăng ký trước: `docs/tuan-07/EVAL_PREREGISTRATION.md`, commit `3607836`, tạo **trước** mọi file kết quả test.
 - Cấu hình đóng băng: manifest `ffa4e9e8bfa2d4285e07a1a3449135ecca7291fdda59caa68c4803127d6e0010`. `python scripts/eval_freeze.py --check` vẫn **KHỚP** sau khi chạy.
 
 Kết quả là **số thật**:
@@ -40,7 +40,7 @@ Thiết lập:
 | **Dense (BGE-M3)** | **0,89** | **1,00** [1,00; 1,00] | 1,00 | **0,934** [0,857; 1,000] | 156 / 183 |
 | Hybrid (BM25 + Dense, RRF k = 60) | 0,71 | 0,93 [0,82; 1,00] | 1,00 | 0,818 [0,708; 0,918] | 136 / 176 |
 
-![Hình 1](figures/fig1_retrieval_test.svg)
+![Hình 1](../figures/fig1_retrieval_test.svg)
 
 **Bảng 2. Tách theo nhóm (khám phá, không kiểm định)** — Recall@3 / MRR@10:
 
@@ -82,7 +82,7 @@ Thiết lập:
 | Độ trễ đầu-cuối p50 / p95 (ms) | 1487 / 2876 | 3350 / 4138 | 3276 / 3899 |
 | Token vào / ra (trung bình) | 657 / 289 | 1170 / 784 | 1172 / 816 |
 
-![Hình 2](figures/fig2_answers_test.svg)
+![Hình 2](../figures/fig2_answers_test.svg)
 
 **Bảng 4. So sánh cặp `gold_cited`** (28 truy vấn có đáp án; thứ tự cột McNemar: b10 = A đúng & B sai, b01 = ngược lại):
 
@@ -106,8 +106,8 @@ Nhận xét:
 - **Hệ quả cho việc diễn giải:** chỉ số tự động ở Bảng 3 (trích dẫn) ít bị ảnh hưởng, nhưng **chất lượng câu trả lời RAG bị đánh giá thấp hơn mức hệ thống có thể đạt** nếu không bị cắt. Đây là **lỗi cấu hình của hệ thống**, được báo cáo đúng như đã xảy ra. Câu trả lời trên test split **không được sinh lại**, vì sinh lại chọn lọc những câu xấu sẽ làm hỏng đánh giá đăng ký trước.
 - **Hướng sửa** (đánh giá trên dữ liệu MỚI, không dùng test split): tăng `LLM_MAX_OUTPUT_TOKENS` (ví dụ 2048) hoặc giảm mức suy nghĩ; nếu câu trả lời vẫn bị cắt thì tự sinh lại một lần hoặc báo rõ cho người học.
 
-**Chấm thủ công:** `docs/HUMAN_RATING.csv` gồm 30 câu, 10 câu mỗi chế độ, thứ tự trộn, đã bỏ `[n]`.
-- **CHƯA CÓ ĐIỂM**: chờ người dùng chấm. Sau khi chấm, chạy `python scripts/eval_answers.py --score-rating docs/HUMAN_RATING.csv`.
+**Chấm thủ công:** `docs/tuan-07/HUMAN_RATING.csv` gồm 30 câu, 10 câu mỗi chế độ, thứ tự trộn, đã bỏ `[n]`.
+- **CHƯA CÓ ĐIỂM**: chờ người dùng chấm. Sau khi chấm, chạy `python scripts/eval_answers.py --score-rating docs/tuan-07/HUMAN_RATING.csv`.
 - Hạn chế của việc che chế độ: câu LLM-only dài hơn và không có câu "gợi ý ngoài bài học", nên người chấm có thể đoán được chế độ.
 - Không dùng LLM làm giám khảo, theo đăng ký.
 
@@ -171,7 +171,7 @@ File `experiments/load_20261201T011116Z.json`. Lần chạy trước (`load_2026
 | 10 | 48,3 | 140 / 186 / 206 | 149 / 205 | 224 / 315 | 1473 / 1635 / 1683 | 0 | 2082 MB |
 | 20 | 22,5 | 278 / 378 / 454 | 288 / 367 | 390 / 520 | 3538 / 3925 / 4105 | 0 | 2141 MB |
 
-![Hình 3](figures/fig3_load_chat_latency.svg)
+![Hình 3](../figures/fig3_load_chat_latency.svg)
 
 - **Mã 429 là giới hạn hoạt động đúng thiết kế**, không phải lỗi:
   - nộp bài tối đa 10 lần/phút/người, 429 đầu tiên sau khoảng 8 giây ở mức 5 người;
@@ -201,7 +201,7 @@ Kết quả kiểm tra:
 ## B6 — Chuẩn bị pilot
 
 - `POST /feedback` và nút 👍/👎 trong giao diện React đã sẵn sàng.
-- Có `docs/PILOT_PLAN.md` và `docs/PRIVACY_NOTES.md`.
+- Có `docs/tuan-07/PILOT_PLAN.md` và `docs/PRIVACY_NOTES.md`.
 - **Pilot chưa chạy.** Cổng bắt buộc: chuyển gói LLM trả phí và không dùng với trẻ em.
 
 ## Sai lệch so với bản đăng ký (ghi đầy đủ)

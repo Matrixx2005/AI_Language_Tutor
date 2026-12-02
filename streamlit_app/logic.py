@@ -139,7 +139,7 @@ def plain_markdown(text: str) -> str:
 
 
 def parse_review_status(markdown: str) -> dict[str, str]:
-    """Đọc cột trạng thái trong docs/CORPUS_REVIEW.md: document_id → trạng thái."""
+    """Đọc cột trạng thái trong docs/tuan-04/CORPUS_REVIEW.md: document_id → trạng thái."""
     status = {}
     for line in markdown.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]

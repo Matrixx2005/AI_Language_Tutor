@@ -81,7 +81,6 @@ Dùng **2D tĩnh (`MascotStatic`)** và không tải `three` khi có bất kỳ 
 ### Bộ điều tiết hiệu năng & tiết kiệm tài nguyên
 - Tạm dừng vòng vẽ khi tab ẩn, ngoài khung nhìn, đang gõ form liên tục, hoặc rảnh > 3 giây (chỉ thức dậy khi có sự kiện).
 - Hạ bậc có độ trễ (≥ 2 mẫu FPS thấp liên tiếp + thời gian trễ 2 s): `dpr 1,25` → `dpr 1,0` → tắt nhìn theo con trỏ (`±20°` ngang, `±10°` dọc) → `15 FPS` → rơi về 2D tĩnh.
-- Nếu sau này thuê họa sĩ làm tệp `.glb`, xem yêu cầu tại [`docs/MASCOT_ARTIST_BRIEF.md`](MASCOT_ARTIST_BRIEF.md).
 
 7. **Ẩn nhân vật:** Hồ sơ → "Ẩn nhân vật Rùa Bảo" (có ghi nhớ) thì chỉ còn biểu tượng tĩnh 56 px như Tuần 7A.
 8. **Không làm hỏng trang:** mọi lỗi của nhân vật bị `MascotBoundary` chặn và thay bằng biểu tượng.

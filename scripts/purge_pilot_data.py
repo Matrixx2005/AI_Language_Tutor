@@ -1,4 +1,4 @@
-"""Tuần 8 (R9, docs/PILOT_PLAN.md mục 6): xóa dữ liệu tài khoản pilot sau tối đa 30 ngày.
+"""Tuần 8 (R9, docs/tuan-07/PILOT_PLAN.md mục 6): xóa dữ liệu tài khoản pilot sau tối đa 30 ngày.
 
 Mặc định chạy ở chế độ `--dry-run` (chỉ liệt kê, KHÔNG xóa) và nhắm vào DB TEST (`--target test`).
 Để xóa thật trên DB chính phải truyền TƯỜNG MINH `--target main --execute`.

@@ -61,7 +61,7 @@ Ngày lập: 2026-12-01.
 ## Phần 2 — Trang Đăng nhập / Đăng ký có Rùa Bảo 3D nhẹ (chưa đăng nhập)
 
 Ngày lập: 2026-12-01.
-- Tài liệu: `docs/UI_NAV.md` (mục Luồng đăng nhập), `docs/MASCOT.md` (kiến trúc 3D/2D, ngân sách), `docs/MASCOT_ARTIST_BRIEF.md`.
+- Tài liệu: `docs/UI_NAV.md` (mục Luồng đăng nhập), `docs/MASCOT.md` (kiến trúc 3D/2D, ngân sách).
 - Nhật ký kiểm chứng: `docs/ENVIRONMENT_CHECK.md`, mục "Tuần 8 — UI: Trang đăng nhập / đăng ký 3D nhẹ".
 - **Ghi chú Bước 0 (backend chưa có — không tự sửa backend):**
   - Cookie `HttpOnly` + CSRF (A4) chưa có ở backend; `frontend/src/api/client.ts` giữ nguyên cơ chế hiện hành (`sessionStorage`), còn mã trang đăng nhập không đọc/ghi storage cho mật khẩu/token và không log ra console.

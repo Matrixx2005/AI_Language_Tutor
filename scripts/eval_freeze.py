@@ -1,4 +1,4 @@
-"""Tuần 7B — ĐÓNG BĂNG cấu hình đánh giá bằng hash (đăng ký trước, docs/EVAL_PREREGISTRATION.md).
+"""Tuần 7B — ĐÓNG BĂNG cấu hình đánh giá bằng hash (đăng ký trước, docs/tuan-07/EVAL_PREREGISTRATION.md).
 
   python scripts/eval_freeze.py --write     # ghi experiments/eval_freeze_manifest.json (làm MỘT lần, trước khi chạy test split)
   python scripts/eval_freeze.py --check     # so khớp trạng thái hiện tại với manifest; lệch → exit 1

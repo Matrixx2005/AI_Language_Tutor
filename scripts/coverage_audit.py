@@ -1,4 +1,4 @@
-"""Đối chiếu độ phủ chủ đề corpus (33 bài) với CEFR-J Grammar Profile (A1–B1) → docs/COVERAGE_AUDIT.md.
+"""Đối chiếu độ phủ chủ đề corpus (33 bài) với CEFR-J Grammar Profile (A1–B1) → docs/tuan-05/COVERAGE_AUDIT.md.
 
 Nguồn: CEFR-J Grammar Profile ver. 20180315 (Tono Laboratory, TUFS), qua Open Language Profiles
 (github.com/openlanguageprofiles/olp-en-cefrj). Điều khoản: dùng miễn phí cho nghiên cứu và thương mại, phải trích dẫn.
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "data" / "external" / "cefrj" / "cefrj-grammar-profile-20180315.csv"
 LESSONS = ROOT / "data" / "processed" / "grammar_lessons_v1.json"
-OUT = ROOT / "docs" / "COVERAGE_AUDIT.md"
+OUT = ROOT / "docs" / "tuan-05" / "COVERAGE_AUDIT.md"
 
 # (mẫu regex trên "mã | mục ngữ pháp" viết hoa, document_id). Mục đầu tiên khớp được dùng.
 RULES = [

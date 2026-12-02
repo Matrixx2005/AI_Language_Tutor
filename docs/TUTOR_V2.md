@@ -65,7 +65,7 @@ Trường `tutor_mode` trong `ChatMessageCreate` độc lập với `rag_mode` (
 - **Không lưu nội dung phân tích vào log:** chỉ ghi metadata (`tutor_mode`, `analysis_unstructured`, độ dài, độ trễ, mã lỗi).
 - **Hiển thị an toàn phía Frontend:** dựng hoàn toàn bằng phần tử React (gạch chân đoạn sai bằng `splitHighlightSpan`), không dùng `dangerouslySetInnerHTML`.
 
-## 4. Sai lệch so với đăng ký đánh giá (`docs/TUTOR_EVAL_PREREGISTRATION.md`)
+## 4. Sai lệch so với đăng ký đánh giá (`docs/tuan-09/TUTOR_EVAL_PREREGISTRATION.md`)
 
 - **Phạm vi đã đăng ký vs thực tế:** Đăng ký trước (`f71ce1f`) chốt **80 ca cố định** (`data/evaluation/tutor_v2_eval_v1.json`), nhưng thực tế chỉ chạy được **62/80 ca (chạy không đủ bộ đã đăng ký)**.
 - **18 ca bị bỏ (chưa chạy):** `AT-S21…AT-S30` (10 ca `single_error` mức B1), `VC-05…VC-07` (3 ca `vocab`), `CP-05…CP-07` (3 ca `compare`), và `TR-05…TR-06` (2 ca `check_translation`).

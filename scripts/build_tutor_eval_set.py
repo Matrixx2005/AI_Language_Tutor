@@ -1,5 +1,5 @@
 """Tuần 9 (C1): dựng bộ 80 ca đánh giá ứng viên (`data/evaluation/tutor_v2_eval_v1.json`),
-bản duyệt cho chủ dự án (`docs/TUTOR_EVAL_REVIEW.md`), và mẫu chấm tay 20 phản hồi (`docs/TUTOR_V2_HUMAN_RATING.csv`).
+bản duyệt cho chủ dự án (`docs/tuan-09/TUTOR_EVAL_REVIEW.md`), và mẫu chấm tay 20 phản hồi (`docs/tuan-09/TUTOR_V2_HUMAN_RATING.csv`).
 
 Mọi ca đều gắn nhãn: "AI soạn, CHỜ NGƯỜI DUYỆT".
 """
@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT / "backend"))
 from app.core.languages import get_language_config
 
 OUT_JSON = ROOT / "data" / "evaluation" / "tutor_v2_eval_v1.json"
-OUT_REVIEW = ROOT / "docs" / "TUTOR_EVAL_REVIEW.md"
-OUT_CSV = ROOT / "docs" / "TUTOR_V2_HUMAN_RATING.csv"
+OUT_REVIEW = ROOT / "docs" / "tuan-09" / "TUTOR_EVAL_REVIEW.md"
+OUT_CSV = ROOT / "docs" / "tuan-09" / "TUTOR_V2_HUMAN_RATING.csv"
 
 # 20 câu ĐÚNG hoàn toàn (A1–B1) — đo tỉ lệ báo lỗi giả (chỉ số quan trọng nhất)
 CORRECT_20 = [

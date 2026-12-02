@@ -3,7 +3,7 @@
 - Kiểm tất định mỗi gói bằng `validate_story_pack`: 60–100 từ, NGSL ≥ 90%, đủ bản dịch Việt từng câu,
   3 câu đố MCQ hợp lệ, 0 từ nhạy cảm/PII/tên thương hiệu/người thật.
 - Gói hỏng → loại bỏ và ghi nguyên nhân nguyên văn (không chỉnh tay âm thầm).
-- Xuất các gói hợp lệ ra `data/extended/packs/<id>.json` và tạo `docs/PACKS_REVIEW.md`.
+- Xuất các gói hợp lệ ra `data/extended/packs/<id>.json` và tạo `docs/tuan-10/PACKS_REVIEW.md`.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from app.llm.errors import LLMError
 from app.llm.types import ChatMessage, LLMRequest
 from app.retrieval.extended import load_ngsl
 
-REVIEW_MD = ROOT / "docs" / "PACKS_REVIEW.md"
+REVIEW_MD = ROOT / "docs" / "tuan-10" / "PACKS_REVIEW.md"
 REPORT_JSON = ROOT / "experiments" / "week10_packs_build.json"
 BUDGET_JSON = ROOT / "experiments" / "week10_llm_budget.json"
 _FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)

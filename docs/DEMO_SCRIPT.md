@@ -38,7 +38,7 @@ python scripts/seed_demo.py --target main         # CHỈ khi chủ dự án đ�
 | 9:00–9:30 | **Lỗi của tôi** | Chỉ một loại lỗi, bấm "Luyện lại loại lỗi này" | Phân loại theo bảng lỗi `docs/ERROR_TAXONOMY.md`. |
 | 9:30–10:00 | Xem thêm → **Xóa tài khoản** (tài khoản mới) | Nhập mật khẩu, xác nhận | Xóa toàn bộ dữ liệu học tập; chỉ giữ sổ `llm_usage` đã bỏ liên kết người dùng để đếm hạn mức. Token cũ không dùng được nữa. |
 
-**Phần phụ (nếu được hỏi về nghiên cứu):** Streamlit → **Retrieval Lab**: chạy song song BM25 / Dense / Hybrid với một truy vấn tiếng Việt và một truy vấn tiếng Anh. Cho thấy BM25 gần như không tìm được bài tiếng Anh cho câu hỏi tiếng Việt, giải thích vì sao Hybrid không hơn Dense trên test (`docs/EVALUATION_REPORT.md`).
+**Phần phụ (nếu được hỏi về nghiên cứu):** Streamlit → **Retrieval Lab**: chạy song song BM25 / Dense / Hybrid với một truy vấn tiếng Việt và một truy vấn tiếng Anh. Cho thấy BM25 gần như không tìm được bài tiếng Anh cho câu hỏi tiếng Việt, giải thích vì sao Hybrid không hơn Dense trên test (`docs/tuan-07/EVALUATION_REPORT.md`).
 
 ## Câu hỏi hay gặp khi bảo vệ — trả lời trung thực
 

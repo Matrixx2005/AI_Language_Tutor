@@ -4,7 +4,7 @@
 - Nguồn:
   1. NGSL 1.2 (CC BY-SA 4.0): https://www.newgeneralservicelist.com/s/NGSL_12_stats.csv
   2. Tatoeba EN–VI (CC BY 2.0 FR, xuất qua ManyThings): https://www.manythings.org/anki/vie-eng.zip
-- Mọi câu được gắn `review_status: "unreviewed"` và xuất 60 câu mẫu có hạt giống vào `docs/EXTENDED_REVIEW.md`.
+- Mọi câu được gắn `review_status: "unreviewed"` và xuất 60 câu mẫu có hạt giống vào `docs/tuan-09/EXTENDED_REVIEW.md`.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ NGSL_URL = "https://www.newgeneralservicelist.com/s/NGSL_12_stats.csv"
 TATOEBA_URL = "https://www.manythings.org/anki/vie-eng.zip"
 EXTENDED_DIR = ROOT / "data" / "extended"
 FROZEN_CORPUS = ROOT / "data" / "processed" / "grammar_lessons_v1.json"
-REVIEW_MD = ROOT / "docs" / "EXTENDED_REVIEW.md"
+REVIEW_MD = ROOT / "docs" / "tuan-09" / "EXTENDED_REVIEW.md"
 SAMPLE_SEED = 20261201
 
 _WORD_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")

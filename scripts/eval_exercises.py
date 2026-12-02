@@ -1,5 +1,5 @@
 """B7.1: thống kê chất lượng ngân hàng bài tập (đọc DB) → experiments/exercises_<thời gian>.json,
-và tạo docs/EXERCISE_REVIEW.md (mẫu ngẫu nhiên có seed ≥ 40 bài validated) để NGƯỜI duyệt. Không gọi LLM.
+và tạo docs/tuan-05/EXERCISE_REVIEW.md (mẫu ngẫu nhiên có seed ≥ 40 bài validated) để NGƯỜI duyệt. Không gọi LLM.
 
   python scripts/eval_exercises.py [--target main|test] [--sample 40] [--seed 20261128]
 """
@@ -93,7 +93,7 @@ def main() -> int:
         result = stats(rows)
         validated = [r for r in rows if r.validation_status == "validated"]
         sample = random.Random(args.seed).sample(validated, min(args.sample, len(validated)))
-        (ROOT / "docs" / "EXERCISE_REVIEW.md").write_text(review_doc(sample, args.seed), encoding="utf-8")
+        (ROOT / "docs" / "tuan-05" / "EXERCISE_REVIEW.md").write_text(review_doc(sample, args.seed), encoding="utf-8")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     (ROOT / "experiments" / f"exercises_{stamp}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))

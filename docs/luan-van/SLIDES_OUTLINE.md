@@ -1,6 +1,5 @@
 # Đề cương Slide bảo vệ (15 slide) + Kịch bản nói 10 phút + 10 câu hỏi hội đồng
 
-*(Hợp nhất và mở rộng từ `docs/DEFENSE_SLIDES.md` theo yêu cầu mục C2.)*
 
 ## Phần 1 — Đề cương 15 slide & Kịch bản nói 10 phút
 

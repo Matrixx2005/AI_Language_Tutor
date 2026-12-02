@@ -44,14 +44,14 @@ Baseline: LLM-only, Dense RAG. Đề xuất: Hybrid. Ablation: bật/tắt spars
 
 | Tuần | Nội dung | Nghiệm thu | Trạng thái |
 | --- | --- | --- | --- |
-| 1 | Thiết kế, repo, môi trường, dataset v1, bộ đánh giá nháp | Repo chạy được; schema DB có `language_code`; ≥ 15 bài ngữ pháp đủ metadata; 30 truy vấn đánh giá nháp | Hoàn thành (2026-11-18): đạt 6/6 tiêu chí nghiệm thu; ERD đã duyệt; 15 bài chốt CC BY 4.0; bộ đánh giá đã rà soát (`docs/EVALUATION_REVIEW.md`); 9 test pass, validator 0 lỗi. Git khởi tạo cuối Tuần 1; Docker chuyển sang điều kiện của Tuần 2. |
+| 1 | Thiết kế, repo, môi trường, dataset v1, bộ đánh giá nháp | Repo chạy được; schema DB có `language_code`; ≥ 15 bài ngữ pháp đủ metadata; 30 truy vấn đánh giá nháp | Hoàn thành (2026-11-18): đạt 6/6 tiêu chí nghiệm thu; ERD đã duyệt; 15 bài chốt CC BY 4.0; bộ đánh giá đã rà soát (`docs/tuan-01/EVALUATION_REVIEW.md`); 9 test pass, validator 0 lỗi. Git khởi tạo cuối Tuần 1; Docker chuyển sang điều kiện của Tuần 2. |
 | 2 | Auth, REST API, PostgreSQL, giao diện nền | Đăng ký/đăng nhập từ UI; có test API | Hoàn thành (nghiệm thu 2026-11-21): đạt 5/5 tiêu chí. PostgreSQL 18 (Docker), migration đầu tiên, JWT + Argon2id, frontend React; 86 test pass, build pass; README đã thử trên bản sạch; luồng giao diện do người dùng tự kiểm chứng. Hoãn sang Tuần 3: test frontend (vitest), httpx → httpx2. Chi tiết: `docs/ENVIRONMENT_CHECK.md` |
-| 3 | Gemini, chat API, placement test | Chat LLM-only lưu lịch sử; placement ra A1–B1 | Hoàn thành: `docs/WEEK3_ACCEPTANCE.md` |
-| 4 | RAG | 3 chế độ truy xuất; trích dẫn đúng tài liệu đã truy xuất; test retrieval | Hoàn thành: `docs/WEEK4_ACCEPTANCE.md`; corpus mở rộng lên 33 bài |
-| 5 | Bài tập, phân tích lỗi | Sinh → validate → làm → chấm → giải thích → lưu lỗi | Hoàn thành: 5A Streamlit console + bộ đánh giá v2 (`docs/WEEK5A_ACCEPTANCE.md`); 5B bài tập, chấm, lỗi (`docs/WEEK5B_ACCEPTANCE.md`) |
-| 6 | Cá nhân hóa, dashboard, E2E | MVP chạy liền mạch | Hoàn thành: `docs/WEEK6A_ACCEPTANCE.md` (mastery, Leitner, `/next` v2, dashboard; mô phỏng là giả lập) |
-| 7 | Thí nghiệm | Bảng số thật, biểu đồ, phân tích lỗi | Hoàn thành: `docs/WEEK7_ACCEPTANCE.md`, `docs/EVALUATION_REPORT.md`. H1 không đủ bằng chứng (Dense ≥ Hybrid). Còn chờ người chấm `docs/HUMAN_RATING.csv` |
-| 8 | Triển khai, báo cáo | Demo chạy, README, báo cáo, slide | Hoàn thành phần mã & tài liệu (`docs/WEEK8_ACCEPTANCE.md`): UI 2D/3D nhẹ, xóa tài khoản đầu-cuối, lọc đầu ra/PII, script xóa pilot, khung báo cáo (`docs/THESIS_OUTLINE.md`), 15 slide (`docs/DEFENSE_SLIDES.md`). Còn việc của chủ dự án: chấm `HUMAN_RATING.csv`, checklist trình duyệt, quyết định triển khai online (P2) |
+| 3 | Gemini, chat API, placement test | Chat LLM-only lưu lịch sử; placement ra A1–B1 | Hoàn thành: `docs/tuan-03/WEEK3_ACCEPTANCE.md` |
+| 4 | RAG | 3 chế độ truy xuất; trích dẫn đúng tài liệu đã truy xuất; test retrieval | Hoàn thành: `docs/tuan-04/WEEK4_ACCEPTANCE.md`; corpus mở rộng lên 33 bài |
+| 5 | Bài tập, phân tích lỗi | Sinh → validate → làm → chấm → giải thích → lưu lỗi | Hoàn thành: 5A Streamlit console + bộ đánh giá v2; 5B bài tập, chấm, lỗi (`docs/tuan-05/WEEK5_ACCEPTANCE.md`) |
+| 6 | Cá nhân hóa, dashboard, E2E | MVP chạy liền mạch | Hoàn thành: `docs/tuan-06/WEEK6A_ACCEPTANCE.md` (mastery, Leitner, `/next` v2, dashboard; mô phỏng là giả lập) |
+| 7 | Thí nghiệm | Bảng số thật, biểu đồ, phân tích lỗi | Hoàn thành: `docs/tuan-07/WEEK7_ACCEPTANCE.md`, `docs/tuan-07/EVALUATION_REPORT.md`. H1 không đủ bằng chứng (Dense ≥ Hybrid). Còn chờ người chấm `docs/tuan-07/HUMAN_RATING.csv` |
+| 8 | Triển khai, báo cáo | Demo chạy, README, báo cáo, slide | Hoàn thành phần mã & tài liệu (`docs/tuan-08/WEEK8_ACCEPTANCE.md`): UI 2D/3D nhẹ, xóa tài khoản đầu-cuối, lọc đầu ra/PII, script xóa pilot, khung báo cáo (`docs/luan-van/THESIS_DRAFT.md`), 15 slide (`docs/luan-van/SLIDES_OUTLINE.md`). Còn việc của chủ dự án: chấm `HUMAN_RATING.csv`, checklist trình duyệt, quyết định triển khai online (P2) |
 
 Nếu trễ quá 2 ngày: cắt tính năng mở rộng trước, không cắt thí nghiệm.
 
@@ -81,7 +81,7 @@ Không cài dependencies, tải dataset, commit hay push, dùng dịch vụ tr�
 - Môi trường: Python 3.13.11 trên Windows 11; `.venv` dùng Python 3.13.11; pytest 9.2.0 được cài sau khi người dùng cho phép; thêm `pytest.ini` để lệnh `pytest` trực tiếp import được `scripts.*`. Node v24.15.0 và npm 11.12.1 có (lần kiểm tra đầu báo sai npm do lỗi script, đã sửa); Docker và Docker Compose không tìm thấy. Thư mục workspace chưa phải Git repository.
 - Thiết kế: tài liệu kiến trúc và schema logic 12 bảng đã tạo; người dùng đã duyệt ERD logic. Chưa tạo/chạy migration. `language_code` và `level_code` được thiết kế dạng chuỗi; không dùng enum CEFR.
 - Dataset: 15 bài ngữ pháp A1–B1 (nội dung soạn mới, mức nháp). License **CC BY 4.0 đã được người quản lý dự án chốt ngày 2026-11-18**. Sửa 2 lỗi nội dung (plurals-004, relative-clauses-015 → `v1.1-draft`).
-- Đánh giá: 30 câu placement và 30 truy vấn RAG, truy vấn khóa theo ID ở tỷ lệ 20 dev / 10 test. Đã rà soát chất lượng ngày 2026-11-18 (Claude rà soát theo yêu cầu người dùng, chưa phải giáo viên bản ngữ): cân bằng vị trí đáp án placement, thay 1 câu sai cấp độ, viết lại 10 truy vấn trùng ý; chi tiết trong `docs/EVALUATION_REVIEW.md`.
+- Đánh giá: 30 câu placement và 30 truy vấn RAG, truy vấn khóa theo ID ở tỷ lệ 20 dev / 10 test. Đã rà soát chất lượng ngày 2026-11-18 (Claude rà soát theo yêu cầu người dùng, chưa phải giáo viên bản ngữ): cân bằng vị trí đáp án placement, thay 1 câu sai cấp độ, viết lại 10 truy vấn trùng ý; chi tiết trong `docs/tuan-01/EVALUATION_REVIEW.md`.
 - Kiểm chứng lần cuối: `pytest` — 9 passed; dataset validator — 15 records, 0 errors; evaluation validator — 30 câu placement, 30 truy vấn, 20 dev / 10 test.
 - Chưa xác nhận nghiệm thu toàn bộ Tuần 1: thiếu sơ đồ thư mục chi tiết của Master Prompt trong workspace; repo chưa có frontend/manifests và không ở trong Git; Docker chưa cài; ngưỡng placement 40%/70% chỉ là tạm thời, cần hiệu chuẩn bằng pilot. Không có số liệu nghiên cứu hay hiệu năng nào được tạo/khẳng định.
 
@@ -107,4 +107,4 @@ Các mục bị cắt phải được ghi rõ là **ngoài phạm vi đã thực
 
 - **Phạm vi hoàn thành (tách khỏi corpus đóng băng Tuần 7):** Bài hôm nay (`DailyPlan` 5–10 phút), Thẻ từ vựng NGSL + ví dụ Tatoeba (`vocab_progress`, lặp lại ngắt quãng), Chép chính tả an toàn trẻ em (Web Speech API, không thu âm, chấm tất định, báo xấu ẩn câu), Gói bài ngắn (`StoryPack` + phiếu in `@media print`), Khu vực phụ huynh tối giản, và tích hợp đủ 5 bảng mới vào Export/Delete tài khoản.
 - **Nội dung mở rộng (`data/extended/`, mặc định `unreviewed`):** 510/600 nghĩa Việt NGSL và 4/12 gói bài ngắn đạt kiểm tất định (56/60 lời gọi Gemini thật; đã xóa 8 gói giả, chưa sinh bù 8 gói còn thiếu).
-- **Còn chờ chủ dự án duyệt/kiểm chứng:** duyệt 3 phiếu (`VOCAB_REVIEW.md`, `PACKS_REVIEW.md`, `DICTATION_REVIEW.md`) và kiểm tra trình duyệt/giọng đọc/360 px/máy in thật theo `docs/WEEK10_ACCEPTANCE.md`.
+- **Còn chờ chủ dự án duyệt/kiểm chứng:** duyệt 3 phiếu (`VOCAB_REVIEW.md`, `PACKS_REVIEW.md`, `DICTATION_REVIEW.md`) và kiểm tra trình duyệt/giọng đọc/360 px/máy in thật theo `docs/tuan-10/WEEK10_ACCEPTANCE.md`.

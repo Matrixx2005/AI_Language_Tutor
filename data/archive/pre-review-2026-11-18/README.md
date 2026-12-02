@@ -9,4 +9,4 @@ Bản sao nguyên trạng của 4 file dữ liệu **trước** đợt rà soát
 | rag_queries_v1.json | `data/evaluation/` | 83918eeed81802c6cfed6c27e4f1f02070dfe889c53541abbf1105bc0c50a777 |
 | split_manifest.json | `data/evaluation/` | d88ebc17114f22e8dcc05f734c9836717261ff9308d2d7ea4094ec1156e05b06 |
 
-Những gì đã thay đổi và lý do: `docs/EVALUATION_REVIEW.md`.
+Những gì đã thay đổi và lý do: `docs/tuan-01/EVALUATION_REVIEW.md`.

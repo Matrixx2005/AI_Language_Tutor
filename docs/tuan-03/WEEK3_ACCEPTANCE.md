@@ -1,6 +1,6 @@
 # Nghiệm thu Tuần 3
 
-Ngày lập: 2026-11-25 (Buổi 7). Tiêu chí lấy từ `docs/PROMPT_WEEK3.md`, mục "Tiêu chí nghiệm thu Tuần 3". Nhật ký chi tiết (lệnh, kết quả thật, phần chưa kiểm chứng) ở `docs/ENVIRONMENT_CHECK.md`, mục "Tuần 3 — Buổi 7" và các buổi trước.
+Ngày lập: 2026-11-25 (Buổi 7). Tiêu chí lấy từ `docs/tuan-03/PROMPT_WEEK3.md`, mục "Tiêu chí nghiệm thu Tuần 3". Nhật ký chi tiết (lệnh, kết quả thật, phần chưa kiểm chứng) ở `docs/ENVIRONMENT_CHECK.md`, mục "Tuần 3 — Buổi 7" và các buổi trước.
 
 **Ý nghĩa trạng thái:**
 - **ĐẠT**: Claude đã chạy và có bằng chứng.
@@ -25,7 +25,7 @@ Ngày lập: 2026-11-25 (Buổi 7). Tiêu chí lấy từ `docs/PROMPT_WEEK3.md`
 | 1c | Prompt theo đúng ngôn ngữ và trình độ của hồ sơ | **ĐẠT** | System prompt dựng từ `prompts/<language_code>/tutor.md` với `level_code` của hồ sơ. Test e2e kiểm prompt chứa A1; sau khi áp dụng placement, phiên mới mang B1 (`test_placement_flow_…`); `test_prompts.py` |
 | 1d | Model thật trả lời bằng tiếng Việt, theo trình độ | **ĐẠT một phần** | Bằng tiếng Việt: ĐẠT. Smoke `text` Buổi 7 (200, `gemini-3.5-flash-lite`, 42/93 token) và chat thật Buổi 3 (3072 ms, 393/295 token) đều trả lời tiếng Việt kèm ví dụ tiếng Anh. **Điều chỉnh theo trình độ: CHƯA KIỂM CHỨNG** (chưa so A1 với B1 trên model thật; đánh giá ở Tuần 7) |
 | 2 | LLM lỗi, hết giờ hoặc bị giới hạn: frontend nhận mã lỗi ổn định, không lộ chi tiết nội bộ, không treo | **ĐẠT** (phía API) | `test_e2e_week3.py::test_llm_failure_…` gồm 3 ca: timeout 504 `llm_timeout`, rate limit 429 `llm_rate_limited` + `Retry-After`, content blocked 422 `llm_content_blocked`. Không lộ thông điệp nội bộ; lượt lỗi lưu `status='error'`; lượt sau trả 200. `test_chat_api.py` phủ đủ 7 mã. Timeout cho mỗi lời gọi: `LLM_TIMEOUT_SECONDS`. Lỗi thật Buổi 7: Google trả 503 → chuẩn hóa đúng thành `llm_provider_error`. Hiển thị trên giao diện: xem mục trình duyệt |
-| 3 | Placement chấm đúng đáp án đã duyệt, không lộ đáp án trước khi nộp, ra trình độ đề xuất và chủ đề yếu | **ĐẠT** | `test_e2e_week3.py::test_placement_flow_…`: không có khóa đáp án khi `start`/`get`; 12/30 → A2 (ranh giới 40%); 30/30 → B1; có review, nhóm yếu, chủ đề sai, disclaimer; nộp lại → 409; áp dụng lượt cũ → 409 `placement_superseded`; hồ sơ đổi đúng. `test_placement_scoring.py`, `test_placement_api.py`, `test_placement_lifecycle.py`. Làm hỏng có chủ đích (lộ `correct_answer`; ngưỡng A2 40 → 41) → test đỏ. Bộ câu hỏi đã được Claude rà soát (`docs/EVALUATION_REVIEW.md`), chưa có giáo viên duyệt; ngưỡng là *tạm thời* |
+| 3 | Placement chấm đúng đáp án đã duyệt, không lộ đáp án trước khi nộp, ra trình độ đề xuất và chủ đề yếu | **ĐẠT** | `test_e2e_week3.py::test_placement_flow_…`: không có khóa đáp án khi `start`/`get`; 12/30 → A2 (ranh giới 40%); 30/30 → B1; có review, nhóm yếu, chủ đề sai, disclaimer; nộp lại → 409; áp dụng lượt cũ → 409 `placement_superseded`; hồ sơ đổi đúng. `test_placement_scoring.py`, `test_placement_api.py`, `test_placement_lifecycle.py`. Làm hỏng có chủ đích (lộ `correct_answer`; ngưỡng A2 40 → 41) → test đỏ. Bộ câu hỏi đã được Claude rà soát (`docs/tuan-01/EVALUATION_REVIEW.md`), chưa có giáo viên duyệt; ngưỡng là *tạm thời* |
 | 4 | Giới hạn đăng nhập sai và giới hạn chat hoạt động, có test | **ĐẠT** | `test_e2e_week3.py`: tin thứ 7 trong phút → 429 `chat_rate_limited` + `Retry-After` (không lưu, không gọi LLM); sai 5 lần → 429 `auth_rate_limited`. `test_auth_limits.py`, `test_chat_limits.py`, `test_rate_limit.py`. HTTP thật qua uvicorn ở Buổi 6: `Retry-After: 60` / `900`, được expose qua CORS |
 | 5 | Toàn bộ test chạy không cần mạng và không cần API key; smoke test thật tách riêng, mặc định tắt, đã chạy ít nhất một lần có báo cáo | **ĐẠT** | `GEMINI_API_KEY="" LLM_PROVIDER=fake HTTP(S)_PROXY=http://127.0.0.1:9 pytest` → **370 passed, 1 skipped** (mục skipped là smoke, không có cảnh báo). `npm test` 13/13. Smoke `test_llm_smoke.py` chỉ chạy khi `RUN_LLM_SMOKE=1`. Đã chạy thật có báo cáo: Buổi 2 (text + structured 200), Buổi 3 (chat thật qua API), Buổi 7 (text: lời gọi 200; structured: 503 từ Google) |
 | 6 | Không có secret trong mã, log hay lịch sử Git; log không chứa nội dung tin nhắn | **ĐẠT** | Buổi 7: giá trị thật của key Gemini, JWT secret, mật khẩu DB có 0 lần xuất hiện trong file sẽ commit, `frontend/dist` và 14 commit; 0 chuỗi `AIza…`; `.env` chưa từng được commit. Đã đọc 13 lời gọi `logger.*`: chỉ ghi metadata. `caplog` mức DEBUG trong test e2e: không có nội dung tin |
@@ -61,7 +61,7 @@ Claude không quan sát được trình duyệt, nên không tự điền "đạ
 
 ## Giới hạn đã biết khi nghiệm thu
 
-- Ngưỡng placement 40%/70% là *tạm thời*. Bộ câu hỏi do Claude soạn và rà soát, chưa có giáo viên duyệt (`docs/EVALUATION_REVIEW.md`).
+- Ngưỡng placement 40%/70% là *tạm thời*. Bộ câu hỏi do Claude soạn và rà soát, chưa có giáo viên duyệt (`docs/tuan-01/EVALUATION_REVIEW.md`).
 - Bộ đếm giới hạn phút, IP và đồng thời nằm trong bộ nhớ của một tiến trình (`docs/ARCHITECTURE.md`, "Giới hạn đã biết").
 - Chat là LLM-only, chưa có tài liệu tham khảo hay citation. RAG là Tuần 4; điểm nối đã ghi trong `docs/ARCHITECTURE.md`.
 - Gói Gemini miễn phí: Google có thể dùng nội dung gửi lên; giao diện có thông báo.

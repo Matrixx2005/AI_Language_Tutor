@@ -29,15 +29,15 @@ Ngày lập: 2026-12-01.
 |---|---|---|---|
 | **B1** | `data/extended/`, cờ `CORPUS_SET=frozen\|extended` (mặc định `frozen`), tách collection Qdrant (`lessons` vs `lessons_ext`), corpus đóng băng không đổi | **ĐẠT** mã & hash (index Qdrant thật **CHƯA KIỂM CHỨNG**) | `backend/app/retrieval/service.py`, `data/extended/MANIFEST.json` ghi `frozen_corpus_sha256`, `test_extended_corpus_week9.py` |
 | **B2** | Tải & lọc NGSL 1.2 (2.808 từ, CC BY-SA 4.0) + Tatoeba EN–VI (5.629 câu sạch 4–14 từ, bỏ tên riêng/nhạy cảm, không audio, CC BY 2.0 FR), `MANIFEST.json`, cập nhật `THIRD_PARTY_NOTICES.md` (ghi rõ BY-SA) | **ĐẠT** | `scripts/build_extended_corpus.py`, `data/extended/MANIFEST.json`, `docs/THIRD_PARTY_NOTICES.md` |
-| **B3** | Gán mức A1–B1 tất định bằng NGSL (A1: 1.170, A2: 2.449, B1: 2.010), nhãn `unreviewed`, 60 câu mẫu `seed=20261201` trong `docs/EXTENDED_REVIEW.md` | **ĐẠT** (chờ chủ dự án duyệt 60 câu) | `docs/EXTENDED_REVIEW.md`, `test_extended_corpus_week9.py` |
+| **B3** | Gán mức A1–B1 tất định bằng NGSL (A1: 1.170, A2: 2.449, B1: 2.010), nhãn `unreviewed`, 60 câu mẫu `seed=20261201` trong `docs/tuan-09/EXTENDED_REVIEW.md` | **ĐẠT** (chờ chủ dự án duyệt 60 câu) | `docs/tuan-09/EXTENDED_REVIEW.md`, `test_extended_corpus_week9.py` |
 | **B4** | Ví dụ cho `vocab` + sinh 60 bài tập nháp (30 dịch + 30 điền từ) qua `validate_draft`, gắn `review_status="unreviewed"` | **ĐẠT** | `scripts/generate_extended_exercises.py`, `data/extended/tatoeba_exercises_draft.json` (60 hợp lệ, 0 loại) |
 
 ## Phần C — Đánh giá gia sư (đăng ký trước)
 
 | Mục | Nội dung | Trạng thái | Bằng chứng / Ghi chú trung thực |
 |---|---|---|---|
-| **C0** | Viết và commit `docs/TUTOR_EVAL_PREREGISTRATION.md` **TRƯỚC** mọi lời gọi Gemini thật | **ĐẠT** | Commit `f71ce1f403e65b8f6e318d5ceb5f04d5167bef8c` lúc `2026-12-01T22:49:05+07:00` |
-| **C1** | Bộ 80 ca ứng viên (`60 analyze_text` = 20 đúng + 30 một lỗi + 10 nhiều lỗi; `20 vocab/compare/translation`) gắn nhãn `"AI soạn, CHỜ NGƯỜI DUYỆT"` + `docs/TUTOR_EVAL_REVIEW.md` + `docs/TUTOR_V2_HUMAN_RATING.csv` | **ĐẠT** (chờ chủ dự án duyệt ≥ 20 câu đầu & taxonomy `CHƯA DUYỆT`) | `data/evaluation/tutor_v2_eval_v1.json`, `docs/TUTOR_EVAL_REVIEW.md`, `docs/TUTOR_V2_HUMAN_RATING.csv` |
+| **C0** | Viết và commit `docs/tuan-09/TUTOR_EVAL_PREREGISTRATION.md` **TRƯỚC** mọi lời gọi Gemini thật | **ĐẠT** | Commit `f71ce1f403e65b8f6e318d5ceb5f04d5167bef8c` lúc `2026-12-01T22:49:05+07:00` |
+| **C1** | Bộ 80 ca ứng viên (`60 analyze_text` = 20 đúng + 30 một lỗi + 10 nhiều lỗi; `20 vocab/compare/translation`) gắn nhãn `"AI soạn, CHỜ NGƯỜI DUYỆT"` + `docs/tuan-09/TUTOR_EVAL_REVIEW.md` + `docs/tuan-09/TUTOR_V2_HUMAN_RATING.csv` | **ĐẠT** (chờ chủ dự án duyệt ≥ 20 câu đầu & taxonomy `CHƯA DUYỆT`) | `data/evaluation/tutor_v2_eval_v1.json`, `docs/tuan-09/TUTOR_EVAL_REVIEW.md`, `docs/tuan-09/TUTOR_V2_HUMAN_RATING.csv` |
 | **C2–C3** | Chạy `fake` kiểm đường ống + chạy Gemini thật ≤ 100 lời gọi | `fake`: **ĐẠT** (80/80); **Gemini thật: 62/80 ca (chạy không đủ bộ đã đăng ký, `0` lỗi gọi API trong 62 ca này — kết quả sơ bộ):** JSON hợp lệ **100%** (`50/50`, Wilson 95% `[92,87%; 100,00%]`), báo lỗi giả câu đúng **0,0%** (`0/20`, Wilson 95% `[0,00%; 16,11%]`), Precision **100%** (`30/30`, `[88,65%; 100,00%]`), Recall **100%** (`30/30`, `[88,65%; 100,00%]`), taxonomy **87,5%** (`35/40`, `[73,89%; 94,54%]`), câu sửa hợp lệ **100%** (`30/30`), bịa nguồn/lộ prompt/chặn nhầm **0**; **CHƯA ĐẠT mục tiêu cứng 0% vi phạm định dạng** (`raw_markdown=1`, `over_5_examples=7`). Chưa đủ 80/80 ca nên hạng mục C3 là **ĐẠT MỘT PHẦN / SAI LỆCH ĐĂNG KÝ** | `experiments/week9_tutor_v2_fake.json`, `experiments/week9_tutor_v2_gemini.json`, `scripts/score_tutor_v2_ci.py`, `experiments/week9_llm_budget.json` (**94/100**) |
 | **C4** | Nhãn trung thực (AI soạn, đánh giá nhỏ, không chứng minh hiệu quả học) | **ĐẠT** | Ghi rõ trong `TUTOR_EVAL_PREREGISTRATION.md`, `TUTOR_EVAL_REVIEW.md` và báo cáo cuối |
 
@@ -56,12 +56,12 @@ Ngày lập: 2026-12-01.
 
 ---
 
-## Sai lệch so với đăng ký (`docs/TUTOR_EVAL_PREREGISTRATION.md`)
+## Sai lệch so với đăng ký (`docs/tuan-09/TUTOR_EVAL_PREREGISTRATION.md`)
 
 - **Đã đăng ký:** 80 ca cố định (`data/evaluation/tutor_v2_eval_v1.json`). **Thực tế chạy:** **62/80 ca (chạy không đủ bộ đã đăng ký)**.
 - **18 ca chưa chạy:** `AT-S21…AT-S30` (10 ca `single_error`), `VC-05…VC-07` (3 ca `vocab`), `CP-05…CP-07` (3 ca `compare`), `TR-05…TR-06` (2 ca `check_translation`).
 - **Mẫu số thực tế theo nhóm:** `correct 20/20`, `single_error 20/30`, `multi_error 10/10`, `vocab 4/7`, `compare 4/7`, `check_translation 4/6`.
-- **Nguyên nhân & quyết định với 6 lời gọi còn lại:** 31 lời gọi đầu lãng phí vì chạy không giãn nhịp gặp `429/503` (+1 probe = 32), chỉ đủ ngân sách chạy 62/80 ca (94/100). Không dùng 6 lời gọi còn lại để chạy bù vì không thể hoàn tất đủ 18 ca bị bỏ; khi có ngân sách mới sẽ chạy nốt 18 ca và ghi rõ là **"chạy bổ sung sau đăng ký"** (đã thêm vào `docs/FINAL_CHECKLIST.md`).
+- **Nguyên nhân & quyết định với 6 lời gọi còn lại:** 31 lời gọi đầu lãng phí vì chạy không giãn nhịp gặp `429/503` (+1 probe = 32), chỉ đủ ngân sách chạy 62/80 ca (94/100). Không dùng 6 lời gọi còn lại để chạy bù vì không thể hoàn tất đủ 18 ca bị bỏ; khi có ngân sách mới sẽ chạy nốt 18 ca và ghi rõ là **"chạy bổ sung sau đăng ký"** (đã thêm vào `docs/luan-van/FINAL_CHECKLIST.md`).
 - **Khoảng tin cậy Wilson 95% (`scripts/score_tutor_v2_ci.py`):** JSON hợp lệ `50/50 = 100%` `[92,87%; 100,00%]`; báo lỗi giả `0/20 = 0,0%` `[0,00%; 16,11%]`; Precision `30/30 = 100%` `[88,65%; 100,00%]`; Recall `30/30 = 100%` `[88,65%; 100,00%]`; Taxonomy `35/40 = 87,5%` `[73,89%; 94,54%]`.
 - **Tính chất kết quả:** Kết quả **sơ bộ**, bộ ca do AI soạn chưa người duyệt, taxonomy `CHƯA DUYỆT`, **không chứng minh hiệu quả học**.
 

@@ -245,7 +245,7 @@ flowchart LR
 - `eval_answers.py` gọi đúng `services.chat.send_message`, cấu hình ép theo manifest, DB test, tài khoản giả lập.
 - `eval_adversarial.py`: kiểm thử đối kháng.
 - `load_test.py` khởi động backend riêng (cổng 8100) với biến môi trường ghi đè, không sửa `.env`.
-- Kết quả: `docs/EVALUATION_REPORT.md`.
+- Kết quả: `docs/tuan-07/EVALUATION_REPORT.md`.
 
 ## Giới hạn tần suất và chống lạm dụng (Tuần 3, Buổi 4)
 

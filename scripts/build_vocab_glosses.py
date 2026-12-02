@@ -5,7 +5,7 @@ Quy tắc an toàn ngân sách:
 - Khi `--provider gemini`: ghi sổ `experiments/week10_llm_budget.json` TRƯỚC đợt, giãn nhịp ≥ 4.5s,
   dừng NGAY sau 3 lỗi liên tiếp (429/503), không chạy bù hàng loạt.
 - Mọi mục gắn nhãn `review_status="unreviewed"` ("AI soạn, chưa duyệt") và xuất 60 từ mẫu (`seed=20261202`)
-  ra `docs/VOCAB_REVIEW.md`.
+  ra `docs/tuan-10/VOCAB_REVIEW.md`.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from app.retrieval.extended import load_ngsl
 from app.services.week10 import _vocab_example_index, ngsl_approx_level
 
 OUT_JSON = ROOT / "data" / "extended" / "vocab_glosses_vi.json"
-REVIEW_MD = ROOT / "docs" / "VOCAB_REVIEW.md"
+REVIEW_MD = ROOT / "docs" / "tuan-10" / "VOCAB_REVIEW.md"
 REPORT_JSON = ROOT / "experiments" / "week10_vocab_build.json"
 BUDGET_JSON = ROOT / "experiments" / "week10_llm_budget.json"
 

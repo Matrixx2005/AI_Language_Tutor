@@ -13,7 +13,7 @@ Ngày lập: 2026-12-01 (đã cập nhật sau bản vá 7 chỗ cuối Tuần 8
 
 | Mục | Nội dung | Trạng thái | Bằng chứng / Ghi chú trung thực |
 |---|---|---|---|
-| **A1** | Giao diện thanh dọc + Rùa Bảo 2D/3D nhẹ + trang đăng nhập | **ĐẠT** (trình duyệt **CHƯA KIỂM CHỨNG**) | `docs/WEEK8_UI_ACCEPTANCE.md`; `node:test` 60/60, `vitest` 47/47, `npm run build` sạch; `three` tách chunk riêng không preload |
+| **A1** | Giao diện thanh dọc + Rùa Bảo 2D/3D nhẹ + trang đăng nhập | **ĐẠT** (trình duyệt **CHƯA KIỂM CHỨNG**) | `docs/tuan-08/WEEK8_UI_ACCEPTANCE.md`; `node:test` 60/60, `vitest` 47/47, `npm run build` sạch; `three` tách chunk riêng không preload |
 | **A2** | Chống cắt câu trả lời / sinh lại tối đa 1 lần khi bị cắt hoặc RAG thiếu trích dẫn | **ĐẠT** (DB/E2E **CHƯA KIỂM CHỨNG**) | `should_regenerate` trong `backend/app/llm/safety.py` + vòng lặp giới hạn trong `chat.py`; `test_week8_security.py` pass + đột biến đỏ |
 | **A3** | Sửa lỗi `redact_pii` (không che nhầm ngày/số thập phân/dãy đếm/giờ/điểm) & `filter_output` (chặn hướng dẫn + cổ vũ tự hại kèm gợi ý hỗ trợ 111/người thân, chặn vũ khí/chất nổ nhiều biến thể + canary, giữ nguyên ≥ 16 câu dạy tiếng Anh lành tính gồm `"The bomb exploded"`, `"He was shot"`) + log + thông báo UI | **ĐẠT** | `test_safety_week8.py` **52/52 pass**; `ChatPage.tsx` hiển thị thông báo gọn `pii_redacted`/`output_filtered`; 2 đột biến mới (tắt nhánh tự hại `6 failed`, nới `_LONG_ID` `4 failed`) đều đỏ và khôi phục khớp SHA-256 |
 | **A4** | Cookie `HttpOnly` (`alt_session`) + CSRF Double-Submit (`alt_csrf` + `X-CSRF-Token`) + frontend bỏ `sessionStorage`, `/api/v1` tương đối, `credentials: 'include'` | **ĐẠT** (trình duyệt + rewrite Vercel→tunnel **CHƯA KIỂM CHỨNG**) | `backend/app/core/csrf.py`, `auth.py`, `deps.py`, `main.py`, `frontend/src/api/client.ts`, `vite.config.ts`; `test_week8_security.py`, `static.test.ts` (0 token trong storage), đột biến đỏ |
@@ -36,11 +36,11 @@ Ngày lập: 2026-12-01 (đã cập nhật sau bản vá 7 chỗ cuối Tuần 8
 
 | Mục | Nội dung | Trạng thái | Bằng chứng / Ghi chú trung thực |
 |---|---|---|---|
-| **C1** | `docs/THESIS_DRAFT.md` đầy đủ 5 chương + `[CẦN TRÍCH DẪN: …]` + `docs/REFERENCES_TODO.md` | **ĐẠT** (còn chờ điểm chấm mù `HUMAN_RATING.csv` và `[ĐIỀN]`/`[CẦN TRÍCH DẪN]`) | Đã viết đầy đủ 5 chương với số liệu thật từ `EVALUATION_REPORT.md`, 11 mục trong `REFERENCES_TODO.md` |
-| **C2** | `docs/SLIDES_OUTLINE.md` (15 slide + kịch bản nói 10 phút + 10 câu hỏi hội đồng) | **ĐẠT** | Đã tạo hoàn chỉnh |
+| **C1** | `docs/luan-van/THESIS_DRAFT.md` đầy đủ 5 chương + `[CẦN TRÍCH DẪN: …]` + `docs/luan-van/REFERENCES_TODO.md` | **ĐẠT** (còn chờ điểm chấm mù `HUMAN_RATING.csv` và `[ĐIỀN]`/`[CẦN TRÍCH DẪN]`) | Đã viết đầy đủ 5 chương với số liệu thật từ `EVALUATION_REPORT.md`, 11 mục trong `REFERENCES_TODO.md` |
+| **C2** | `docs/luan-van/SLIDES_OUTLINE.md` (15 slide + kịch bản nói 10 phút + 10 câu hỏi hội đồng) | **ĐẠT** | Đã tạo hoàn chỉnh |
 | **C3** | Thử chạy `README.md` từ bản sao sạch (clone thư mục tạm) | **CHƯA KIỂM CHỨNG** | Chưa chạy được bản sao sạch đầy đủ vì sandbox không có Docker |
 | **C4** | `LICENSE` + `docs/THIRD_PARTY_NOTICES.md` + cập nhật `PROJECT_MASTER_PLAN.md` | **ĐẠT** | Đã tạo MIT + lưu ý CC BY 4.0 cho dataset |
-| **C5** | `docs/FINAL_CHECKLIST.md` | **ĐẠT** | Đã tạo |
+| **C5** | `docs/luan-van/FINAL_CHECKLIST.md` | **ĐẠT** | Đã tạo |
 
 ## Phần D — Cổng chất lượng cuối
 

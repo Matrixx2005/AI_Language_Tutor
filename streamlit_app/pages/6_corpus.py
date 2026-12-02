@@ -1,4 +1,4 @@
-"""Corpus: 33 bài, cấp độ, chủ đề, trạng thái duyệt (docs/CORPUS_REVIEW.md); lọc và tìm kiếm."""
+"""Corpus: 33 bài, cấp độ, chủ đề, trạng thái duyệt (docs/tuan-04/CORPUS_REVIEW.md); lọc và tìm kiếm."""
 import json
 from pathlib import Path
 
@@ -11,7 +11,7 @@ from ui import plain
 ROOT = Path(__file__).resolve().parents[2]
 st.title("Corpus bài ngữ pháp")
 lessons = json.loads((ROOT / "data/processed/grammar_lessons_v1.json").read_text(encoding="utf-8"))
-review = ROOT / "docs/CORPUS_REVIEW.md"
+review = ROOT / "docs/tuan-04/CORPUS_REVIEW.md"
 status = parse_review_status(review.read_text(encoding="utf-8")) if review.exists() else {}
 
 levels = st.multiselect("Cấp độ", sorted({x["level"] for x in lessons}), default=sorted({x["level"] for x in lessons}))

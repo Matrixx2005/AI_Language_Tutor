@@ -2,9 +2,9 @@
 
 Hệ thống hỗ trợ học tiếng Anh A1–B1 cho người Việt, dùng Retrieval-Augmented Generation (BM25 + BGE-M3 + RRF), Gemini Flash và cá nhân hóa học tập. Đồ án tốt nghiệp Khoa học máy tính.
 
-**Trạng thái (2026-12-01):** Tuần 8 — đang làm. Đã xong: giao diện React đầy đủ vòng học với thanh điều hướng dọc và nhân vật Rùa Bảo ([`docs/WEEK8_UI_ACCEPTANCE.md`](docs/WEEK8_UI_ACCEPTANCE.md)); xóa tài khoản và toàn bộ dữ liệu. Còn lại: triển khai, báo cáo, slide. Tuần 7 — giao diện React cho bài tập/ôn tập/tiến bộ và đánh giá đăng ký trước trên test split: Dense (Recall@3 = 1,00) không kém Hybrid (0,93), H1 không đủ bằng chứng ([`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md), [`docs/WEEK7_ACCEPTANCE.md`](docs/WEEK7_ACCEPTANCE.md)).
+**Trạng thái (2026-12-01):** Tuần 8 — đang làm. Đã xong: giao diện React đầy đủ vòng học với thanh điều hướng dọc và nhân vật Rùa Bảo ([`docs/tuan-08/WEEK8_UI_ACCEPTANCE.md`](docs/tuan-08/WEEK8_UI_ACCEPTANCE.md)); xóa tài khoản và toàn bộ dữ liệu. Còn lại: triển khai, báo cáo, slide. Tuần 7 — giao diện React cho bài tập/ôn tập/tiến bộ và đánh giá đăng ký trước trên test split: Dense (Recall@3 = 1,00) không kém Hybrid (0,93), H1 không đủ bằng chứng ([`docs/tuan-07/EVALUATION_REPORT.md`](docs/tuan-07/EVALUATION_REPORT.md), [`docs/tuan-07/WEEK7_ACCEPTANCE.md`](docs/tuan-07/WEEK7_ACCEPTANCE.md)).
 
-Các tuần trước — Tuần 6A: mô hình người học (mức thành thạo theo chủ đề), ôn tập ngắt quãng Leitner, chọn bài có lý do (`/next` v2), dashboard, gia sư có ngữ cảnh người học; mô phỏng chính sách chọn bài (`experiments/README.md`, mục mô phỏng — **giả lập**, không phải người dùng thật). Nghiệm thu: [`docs/WEEK6A_ACCEPTANCE.md`](docs/WEEK6A_ACCEPTANCE.md); công thức: [`docs/PERSONALIZATION.md`](docs/PERSONALIZATION.md); kịch bản demo: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md). Trước đó — Tuần 4 — RAG: chat có ba chế độ `llm_only` / `dense` (BGE-M3 + Qdrant) / `hybrid` (BM25 + dense + RRF), trích dẫn nguồn [n] đã kiểm tra, số đo truy xuất thật trên dev (`experiments/README.md`). Nghiệm thu: [`docs/WEEK4_ACCEPTANCE.md`](docs/WEEK4_ACCEPTANCE.md), [`docs/WEEK3_ACCEPTANCE.md`](docs/WEEK3_ACCEPTANCE.md). Kế hoạch: [`docs/PROJECT_MASTER_PLAN.md`](docs/PROJECT_MASTER_PLAN.md).
+Các tuần trước — Tuần 6A: mô hình người học (mức thành thạo theo chủ đề), ôn tập ngắt quãng Leitner, chọn bài có lý do (`/next` v2), dashboard, gia sư có ngữ cảnh người học; mô phỏng chính sách chọn bài (`experiments/README.md`, mục mô phỏng — **giả lập**, không phải người dùng thật). Nghiệm thu: [`docs/tuan-06/WEEK6A_ACCEPTANCE.md`](docs/tuan-06/WEEK6A_ACCEPTANCE.md); công thức: [`docs/PERSONALIZATION.md`](docs/PERSONALIZATION.md); kịch bản demo: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md). Trước đó — Tuần 4 — RAG: chat có ba chế độ `llm_only` / `dense` (BGE-M3 + Qdrant) / `hybrid` (BM25 + dense + RRF), trích dẫn nguồn [n] đã kiểm tra, số đo truy xuất thật trên dev (`experiments/README.md`). Nghiệm thu: [`docs/tuan-04/WEEK4_ACCEPTANCE.md`](docs/tuan-04/WEEK4_ACCEPTANCE.md), [`docs/tuan-03/WEEK3_ACCEPTANCE.md`](docs/tuan-03/WEEK3_ACCEPTANCE.md). Kế hoạch: [`docs/PROJECT_MASTER_PLAN.md`](docs/PROJECT_MASTER_PLAN.md).
 
 Hướng dẫn dưới đây viết cho **Windows + PowerShell**, chạy từ thư mục gốc dự án trừ khi ghi khác. Làm lần lượt từ bước 1 đến bước 7.
 
@@ -224,11 +224,11 @@ python scripts/generate_exercises.py --dry-run                     # số lời 
 python scripts/generate_exercises.py --max-calls 40                # sinh + kiểm tra + kiểm tra độc lập → DB chính
 python scripts/generate_exercises.py --top-up --max-calls 10       # vòng bù cho bài học có < 3 bài validated
 python scripts/generate_exercises.py --provider fake --target test # chạy thử luồng, không mạng
-python scripts/eval_exercises.py                                   # thống kê → experiments/exercises_*.json + docs/EXERCISE_REVIEW.md
+python scripts/eval_exercises.py                                   # thống kê → experiments/exercises_*.json + docs/tuan-05/EXERCISE_REVIEW.md
 python scripts/eval_grader.py --dry-run                            # đánh giá bộ chấm LLM trên data/evaluation/grading_v1.json
 python scripts/eval_b1.py --dry-run                                # B1: viết lại truy vấn + tín hiệu "không tìm thấy" (chỉ dev)
 python scripts/validate_taxonomy_grading.py                        # kiểm tra taxonomy + grading_v1
-python scripts/coverage_audit.py                                   # đối chiếu với CEFR-J → docs/COVERAGE_AUDIT.md
+python scripts/coverage_audit.py                                   # đối chiếu với CEFR-J → docs/tuan-05/COVERAGE_AUDIT.md
 ```
 
 **Tải CEFR-J** (cho `coverage_audit.py`; file không được commit). Nguồn: Tono Laboratory, TUFS; điều khoản: miễn phí, phải trích dẫn.
@@ -237,7 +237,7 @@ python scripts/coverage_audit.py                                   # đối chi�
 curl -o data/external/cefrj/cefrj-grammar-profile-20180315.csv https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/master/cefrj-grammar-profile-20180315.csv
 ```
 
-**Duyệt bài tập:** đặt `EXERCISE_ADMIN_ENABLED=true` (backend) và `STREAMLIT_ACCESS_CODE` (console), rồi mở trang Streamlit "Duyệt bài tập". Hoặc ghi kết quả duyệt vào `docs/EXERCISE_REVIEW.md`.
+**Duyệt bài tập:** đặt `EXERCISE_ADMIN_ENABLED=true` (backend) và `STREAMLIT_ACCESS_CODE` (console), rồi mở trang Streamlit "Duyệt bài tập". Hoặc ghi kết quả duyệt vào `docs/tuan-05/EXERCISE_REVIEW.md`.
 
 Biến mới (đều có mặc định): `RAG_QUERY_REWRITE`, `RAG_MIN_CONFIDENCE`, `EXERCISE_SUBMIT_PER_MINUTE`, `EXERCISE_SUBMIT_PER_DAY`, `EXERCISE_ADMIN_ENABLED`, `EXERCISE_INDEPENDENT_CHECK`.
 
@@ -272,13 +272,13 @@ python scripts/generate_exercises.py --types reorder --limit-lessons 25 --max-ca
 
 ### Đánh giá đăng ký trước, đối kháng, tải, pilot (Tuần 7B)
 
-Kết quả và phương pháp: [`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md). Đăng ký trước: [`docs/EVAL_PREREGISTRATION.md`](docs/EVAL_PREREGISTRATION.md). Rủi ro: [`docs/KNOWN_RISKS.md`](docs/KNOWN_RISKS.md). Quyền riêng tư (**cổng bắt buộc trước pilot**): [`docs/PRIVACY_NOTES.md`](docs/PRIVACY_NOTES.md). Kế hoạch pilot (chưa chạy): [`docs/PILOT_PLAN.md`](docs/PILOT_PLAN.md).
+Kết quả và phương pháp: [`docs/tuan-07/EVALUATION_REPORT.md`](docs/tuan-07/EVALUATION_REPORT.md). Đăng ký trước: [`docs/tuan-07/EVAL_PREREGISTRATION.md`](docs/tuan-07/EVAL_PREREGISTRATION.md). Rủi ro: [`docs/KNOWN_RISKS.md`](docs/KNOWN_RISKS.md). Quyền riêng tư (**cổng bắt buộc trước pilot**): [`docs/PRIVACY_NOTES.md`](docs/PRIVACY_NOTES.md). Kế hoạch pilot (chưa chạy): [`docs/tuan-07/PILOT_PLAN.md`](docs/tuan-07/PILOT_PLAN.md).
 
 ```powershell
 python scripts/eval_freeze.py --check        # cấu hình đánh giá có khớp bản đóng băng không
 python scripts/week7_budget.py               # số lời gọi Gemini thật đã dùng trong tuần (đếm từ llm_usage)
 python scripts/eval_answers.py --provider fake --split dev --limit 6   # thử đường ống đánh giá câu trả lời bằng LLM giả
-python scripts/eval_answers.py --score-rating docs/HUMAN_RATING.csv  # sau khi bạn chấm phiếu mù
+python scripts/eval_answers.py --score-rating docs/tuan-07/HUMAN_RATING.csv  # sau khi bạn chấm phiếu mù
 python scripts/load_test.py --users 5,10,20 --seconds 30             # thử tải (LLM giả, DB test, backend riêng cổng 8100)
 ```
 
@@ -322,7 +322,7 @@ npm test                           # = node --test tests/*.test.ts  +  vitest (t
 - `tests/*.test.ts` (`node:test`): hàm thuần ở `src/lib/` — lý do đề xuất, chấm lại có giới hạn, hộp Leitner, nhóm lỗi, tương phản màu của **mọi cặp token** (`src/styles/tokens.ts` ↔ `tokens.css`), kiểm tra tĩnh (không `dangerouslySetInnerHTML`, không three/WebGL, token chỉ ở `api/client.ts`).
 - `tests/components/*.test.tsx` (vitest + Testing Library, Tuần 7A; API giả, không mạng): escape nội dung API, phím tắt, reorder, đáp án chỉ sau khi chấm, polling tối đa 3 lần, trạng thái trống, bảng thay thế biểu đồ, đăng xuất. Chạy qua `tests/run-vitest.mjs` (chuẩn hóa chữ ổ đĩa trên Windows).
 - Màu theo tính năng ở `src/styles/tokens.ts`; `MascotSlot` là khung cố định chờ gắn nhân vật sau này.
-- Bố cục thật trên trình duyệt (360px, bàn phím, trình đọc màn hình) **chưa** được kiểm tự động — xem checklist trong `docs/WEEK7_ACCEPTANCE.md`.
+- Bố cục thật trên trình duyệt (360px, bàn phím, trình đọc màn hình) **chưa** được kiểm tự động — xem checklist trong `docs/tuan-07/WEEK7_ACCEPTANCE.md`.
 
 ## 6b. Streamlit test console (Tuần 5A)
 

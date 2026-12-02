@@ -3,7 +3,7 @@
 Chạy: python scripts/eval_week10_d1.py
 Xuất:
   - experiments/week10_d1_metrics.json (toàn bộ chỉ số D1 + mọi ca lỗi nguyên văn nếu có)
-  - docs/DICTATION_REVIEW.md (60 câu mẫu chép chính tả seed=20261202 chờ chủ dự án duyệt)
+  - docs/tuan-10/DICTATION_REVIEW.md (60 câu mẫu chép chính tả seed=20261202 chờ chủ dự án duyệt)
 """
 from __future__ import annotations
 
@@ -408,7 +408,7 @@ def eval_story_packs_and_vocab() -> tuple[dict, dict]:
 
 
 def generate_dictation_review_doc() -> int:
-    """D2: Chọn ngẫu nhiên 60 câu chép chính tả (seed=20261202) ra docs/DICTATION_REVIEW.md."""
+    """D2: Chọn ngẫu nhiên 60 câu chép chính tả (seed=20261202) ra docs/tuan-10/DICTATION_REVIEW.md."""
     pairs = []
     for idx, it in enumerate(load_tatoeba(), 1):
         en = (it.en or "").strip()
@@ -436,7 +436,7 @@ def generate_dictation_review_doc() -> int:
         vi_safe = row["vi"].replace("|", "\\|")
         lines.append(f"| {idx} | `{row['id']}` | {en_safe} | {vi_safe} | `[ ] ĐẠT / [ ] SỬA / [ ] LOẠI` | |")
 
-    out_path = ROOT / "docs" / "DICTATION_REVIEW.md"
+    out_path = ROOT / "docs" / "tuan-10" / "DICTATION_REVIEW.md"
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return len(sample)
 

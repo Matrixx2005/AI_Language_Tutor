@@ -75,7 +75,7 @@ def test_console_source_never_enables_html_or_contains_secrets():
 
 
 def test_parse_review_status_reads_corpus_table():
-    status = logic.parse_review_status((ROOT / "docs" / "CORPUS_REVIEW.md").read_text(encoding="utf-8"))
+    status = logic.parse_review_status((ROOT / "docs" / "tuan-04" / "CORPUS_REVIEW.md").read_text(encoding="utf-8"))
     assert len(status) == 33 and status["gram-en-b1-zero-conditional-033"].startswith("Đã duyệt")
 
 

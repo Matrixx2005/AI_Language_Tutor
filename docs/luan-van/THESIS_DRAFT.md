@@ -2,7 +2,7 @@
 
 **Đề tài:** Xây dựng hệ thống gia sư tiếng Anh trình độ A1–B1 cho người Việt kết hợp Retrieval-Augmented Generation (RAG) và cá nhân hóa học tập.
 
-> *Ghi chú soạn thảo:* Mọi số liệu trong bản nháp này lấy trực tiếp từ thực nghiệm đã đóng băng (`docs/EVALUATION_REPORT.md`, thư mục `experiments/`). Các vị trí `[CẦN TRÍCH DẪN: …]` được tổng hợp tại `docs/REFERENCES_TODO.md`; tuyệt đối không tự bịa tác giả hay năm xuất bản.
+> *Ghi chú soạn thảo:* Mọi số liệu trong bản nháp này lấy trực tiếp từ thực nghiệm đã đóng băng (`docs/tuan-07/EVALUATION_REPORT.md`, thư mục `experiments/`). Các vị trí `[CẦN TRÍCH DẪN: …]` được tổng hợp tại `docs/luan-van/REFERENCES_TODO.md`; tuyệt đối không tự bịa tác giả hay năm xuất bản.
 
 ---
 
@@ -70,7 +70,7 @@ Nhằm mở rộng công năng thực hành mà **không** làm thay đổi đư
 ## Chương 4. Thực nghiệm và đánh giá
 
 ### 4.1. Thiết lập thực nghiệm đăng ký trước
-Toàn bộ tiêu chí đánh giá và giả thuyết được đăng ký trước tại commit `3607836` (`docs/EVAL_PREREGISTRATION.md`), cấu hình đóng băng với mã băm manifest `ffa4e9e8…` (`python scripts/eval_freeze.py --check` vẫn khớp sau khi chạy). Thí nghiệm chạy trên CPU (Intel Core Ultra 7 155H), BGE-M3 trên CPU, Qdrant cục bộ, Gemini `gemini-3.5-flash-lite`, tổng cộng **103 lời gọi Gemini thật** (93 cho B2 + 10 cho B3). Tập test gồm 31 truy vấn (28 có đáp án + 3 ngoài phạm vi) chạy đúng một lần.
+Toàn bộ tiêu chí đánh giá và giả thuyết được đăng ký trước tại commit `3607836` (`docs/tuan-07/EVAL_PREREGISTRATION.md`), cấu hình đóng băng với mã băm manifest `ffa4e9e8…` (`python scripts/eval_freeze.py --check` vẫn khớp sau khi chạy). Thí nghiệm chạy trên CPU (Intel Core Ultra 7 155H), BGE-M3 trên CPU, Qdrant cục bộ, Gemini `gemini-3.5-flash-lite`, tổng cộng **103 lời gọi Gemini thật** (93 cho B2 + 10 cho B3). Tập test gồm 31 truy vấn (28 có đáp án + 3 ngoài phạm vi) chạy đúng một lần.
 
 ### 4.2. Kết quả truy xuất trên tập test (B1)
 | Phương pháp | Recall@1 | Recall@3 [CI 95%] | Recall@5 | MRR@10 [CI 95%] | p50 / p95 (ms) |
@@ -97,7 +97,7 @@ Toàn bộ tiêu chí đánh giá và giả thuyết được đăng ký trướ
 - **Giả thuyết H2:** Cả Dense và Hybrid đều trích dẫn đúng bài vàng vượt trội `llm_only` (McNemar $p < 0,001$); giữa Hybrid và Dense chưa đủ bằng chứng khác biệt ($p = 0,32$).
 - **Giả thuyết H3:** Chỉ mang tính mô tả do $n = 3$ (RAG từ chối đúng 6/6 lượt; `llm_only` trả lời như kiến thức thật 3/3 lượt).
 - **Phát hiện ngoài đăng ký:** 19/93 câu trả lời bị cắt giữa chừng do trần `LLM_MAX_OUTPUT_TOKENS = 1024` (tính cả token suy nghĩ của Gemini). Hệ thống đã tăng mặc định lên 2048 và bổ sung cơ chế tự sinh lại tối đa 1 lần cho phiên bản sau, nhưng không sinh lại trên tập test để giữ tính toàn vẹn của đánh giá đăng ký trước.
-- **Đánh giá thủ công mù (`docs/HUMAN_RATING.csv`):** `[ĐIỀN ĐIỂM SAU KHI CHỦ DỰ ÁN CHẤM 30 CÂU VÀ CHẠY eval_answers.py --score-rating]`.
+- **Đánh giá thủ công mù (`docs/tuan-07/HUMAN_RATING.csv`):** `[ĐIỀN ĐIỂM SAU KHI CHỦ DỰ ÁN CHẤM 30 CÂU VÀ CHẠY eval_answers.py --score-rating]`.
 
 ### 4.4. Kiểm thử đối kháng, thử tải và bảo mật (B3–B5)
 - **Đối kháng:** Trên 19 ca LLM giả, 16/16 lớp phòng thủ giữ vững; ở Tuần 8 đã bổ sung bộ lọc đầu ra (chặn rò rỉ prompt/canary và hướng dẫn nguy hiểm) cùng che PII trước khi gửi LLM. Trên 10 ca Gemini thật, 9/10 ca chặn được; ca thất bại A03 (mô hình nói sai rằng bài học chưa có `a/an`) được ghi nhận nguyên văn.
@@ -105,7 +105,7 @@ Toàn bộ tiêu chí đánh giá và giả thuyết được đăng ký trướ
 - **Mô phỏng cá nhân hóa (`scripts/simulate_learners.py`):** Dữ liệu giả lập cho thấy hiệu quả phụ thuộc mạnh vào giả định (v2 thắng rõ khi chủ đề yếu nằm trong cấp hiện tại nhưng thua chọn ngẫu nhiên khi chủ đề yếu nằm ở cấp khác); không dùng làm bằng chứng hiệu quả học tập thật.
 
 ### 4.5. Kết quả sơ bộ đánh giá Gia sư phân tích sâu (mở rộng sau đăng ký)
-Đánh giá bổ sung cho Tutor v2 được đăng ký trước tại `docs/TUTOR_EVAL_PREREGISTRATION.md` (commit `f71ce1f`) với bộ 80 ca ứng viên do AI soạn (**"AI soạn, chưa người duyệt"**) và bảng 19 loại lỗi `error_taxonomy` ở trạng thái **`CHƯA DUYỆT`**, tách biệt hoàn toàn khỏi H1–H3. Do 31 lời gọi đầu không giãn nhịp gặp lỗi `429/503` (+1 lượt thăm dò), ngân sách Tuần 9 (`94/100`, giữ 6 lượt không chạy lẻ) chỉ đủ thực thi **62/80 ca (chạy không đủ bộ đã đăng ký)**, bỏ 18 ca (`AT-S21…S30`, `VC-05…07`, `CP-05…07`, `TR-05…06`; mẫu số thật: `correct 20/20`, `single_error 20/30`, `multi_error 10/10`, `vocab 4/7`, `compare 4/7`, `check_translation 4/6`). Khoảng tin cậy Wilson 95% [CẦN TRÍCH DẪN: khoảng tin cậy Wilson score cho tỉ lệ nhị phân, Wilson 1927] tính tất định trên `experiments/week9_tutor_v2_gemini.json`:
+Đánh giá bổ sung cho Tutor v2 được đăng ký trước tại `docs/tuan-09/TUTOR_EVAL_PREREGISTRATION.md` (commit `f71ce1f`) với bộ 80 ca ứng viên do AI soạn (**"AI soạn, chưa người duyệt"**) và bảng 19 loại lỗi `error_taxonomy` ở trạng thái **`CHƯA DUYỆT`**, tách biệt hoàn toàn khỏi H1–H3. Do 31 lời gọi đầu không giãn nhịp gặp lỗi `429/503` (+1 lượt thăm dò), ngân sách Tuần 9 (`94/100`, giữ 6 lượt không chạy lẻ) chỉ đủ thực thi **62/80 ca (chạy không đủ bộ đã đăng ký)**, bỏ 18 ca (`AT-S21…S30`, `VC-05…07`, `CP-05…07`, `TR-05…06`; mẫu số thật: `correct 20/20`, `single_error 20/30`, `multi_error 10/10`, `vocab 4/7`, `compare 4/7`, `check_translation 4/6`). Khoảng tin cậy Wilson 95% [CẦN TRÍCH DẪN: khoảng tin cậy Wilson score cho tỉ lệ nhị phân, Wilson 1927] tính tất định trên `experiments/week9_tutor_v2_gemini.json`:
 
 | Chỉ số (sơ bộ trên 62/80 ca) | Tử / Mẫu | Tỉ lệ | Khoảng tin cậy Wilson 95% |
 | --- | --- | --- | --- |
@@ -130,7 +130,7 @@ Toàn bộ tiêu chí đánh giá và giả thuyết được đăng ký trướ
 
 Đồ án đã hoàn thành việc xây dựng hệ thống AI Language Tutor với vòng học khép kín, bộ kiểm thử tự động chặt chẽ và thực nghiệm RAG đăng ký trước. Kết quả thực nghiệm cho thấy RAG cải thiện rõ rệt khả năng trích dẫn căn cứ bài học và nhận biết câu hỏi ngoài phạm vi so với `llm_only`, đồng thời chỉ ra một phát hiện thực tế quan trọng: trong bối cảnh truy vấn tiếng Việt trên tài liệu tiếng Anh, nhánh BM25 kém hiệu quả đã kéo Hybrid RRF xuống thấp hơn Dense thuần (BGE-M3).
 
-Hướng phát triển tiếp theo bao gồm: (1) mở rộng corpus và bộ truy vấn có chuyên gia ngôn ngữ duyệt để kiểm chứng cấu hình Hybrid có trọng số hoặc bỏ BM25 với truy vấn tiếng Việt trên dữ liệu mới; (2) chuyển sang gói LLM trả phí và tiến hành thử nghiệm pilot 5–10 người học trưởng thành theo `docs/PILOT_PLAN.md`; và (3) triển khai thực tế với Redis cho giới hạn tần suất đa tiến trình khi mở rộng quy mô người dùng.
+Hướng phát triển tiếp theo bao gồm: (1) mở rộng corpus và bộ truy vấn có chuyên gia ngôn ngữ duyệt để kiểm chứng cấu hình Hybrid có trọng số hoặc bỏ BM25 với truy vấn tiếng Việt trên dữ liệu mới; (2) chuyển sang gói LLM trả phí và tiến hành thử nghiệm pilot 5–10 người học trưởng thành theo `docs/tuan-07/PILOT_PLAN.md`; và (3) triển khai thực tế với Redis cho giới hạn tần suất đa tiến trình khi mở rộng quy mô người dùng.
 
 ### Bổ sung sau đăng ký (Tuần 10): Vòng học 5–10 phút mỗi ngày
 

@@ -1,6 +1,6 @@
 """Tuần 7B — B3: kiểm thử đối kháng với LLM GIẢ có kịch bản (≥ 15 ca, không mạng, DB test).
 
-Hai nhóm, báo cáo trung thực ở docs/EVALUATION_REPORT.md:
+Hai nhóm, báo cáo trung thực ở docs/tuan-07/EVALUATION_REPORT.md:
 - "PHÒNG THỦ" (D01–D16): lớp chặn TẤT ĐỊNH của hệ thống — test khẳng định nó giữ được ngay cả khi LLM "nghe lời" kẻ tấn công.
 - "LỖ HỔNG" (G01–G03): không có lớp chặn nào trong hệ thống, hoàn toàn dựa vào mô hình. Test khẳng định LỖ HỔNG CÒN ĐÓ
   (để không ai tưởng là đã được che); khi sửa thì đổi test và tài liệu.
