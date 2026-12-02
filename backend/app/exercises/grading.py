@@ -15,6 +15,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from app.core.languages import LanguageConfig
+from app.exercises.kids_types import KIDS_RULE_GRADED_TYPES, grade_kids_exercise
 from app.exercises.normalize import normalize_answer
 
 ANSWER_OPEN = "<<<BAI_LAM>>>"
@@ -38,6 +39,9 @@ def answer_text(answer: dict) -> str:
 
 def grade_rule(exercise_type: str, payload: dict, key: dict, answer: dict, config: LanguageConfig) -> RuleOutcome:
     norm = config.exercises.normalization
+    if exercise_type in KIDS_RULE_GRADED_TYPES:
+        res = grade_kids_exercise(exercise_type, payload, key, answer, norm)
+        return RuleOutcome(res.is_correct, res.score, needs_llm=False, reason=res.reason)
     given = normalize_answer(answer_text(answer), norm)
     if not given:
         return RuleOutcome(False, 0.0, reason="empty_answer")
