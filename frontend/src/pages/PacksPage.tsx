@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { BookOpen, Eye, EyeOff, Printer, Volume2 } from 'lucide-react'
 import { api } from '../api/client'
+import { COPY } from '../copy/vi'
 import { speakEnglish } from '../lib/speech'
 import type { StoryPackDetail, StoryPackSummary, StoryQuizResult } from '../types'
 
@@ -31,16 +32,17 @@ export function PacksListPage() {
       {loading && <p className="text-sm muted-text">Đang tải gói bài…</p>}
       {error && <p role="alert" className="text-sm text-[#a14f3d]">{error}</p>}
       {!loading && packs.length === 0 && (
-        <p className="card p-6 text-sm muted-text">Chưa có gói bài ngắn nào được nạp trong `data/extended/packs/`.</p>
+        <div className="brick-card p-6 text-center">
+          <p className="font-display text-lg font-extrabold text-[var(--base-text)]">{COPY.CONTENT_PREPARING}</p>
+        </div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
         {packs.map((p) => (
-          <article key={p.id} className="card flex flex-col justify-between gap-3 p-5">
+          <article key={p.id} className="brick-card flex flex-col justify-between gap-3 p-5">
             <div>
               <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="rounded-full bg-[#e8f5ec] px-2.5 py-0.5 font-semibold text-[#28765c]">{p.level}</span>
-                <span className="rounded-full bg-[#fdf4df] px-2.5 py-0.5 text-[#8a6d2f]">{p.label}</span>
+                <span className="rounded-full bg-[var(--chat-soft)] px-2.5 py-0.5 font-extrabold text-[var(--chat-strong)]">{p.level}</span>
               </div>
               <h2 className="mt-2 text-lg font-semibold strong-text">{p.title}</h2>
               <p className="mt-1 text-xs muted-text">{p.word_count} từ · {p.new_words_count} từ mới</p>

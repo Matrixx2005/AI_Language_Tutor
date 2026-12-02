@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { RotateCw, Volume2 } from 'lucide-react'
 import { api } from '../api/client'
+import { COPY } from '../copy/vi'
 import { speakEnglish } from '../lib/speech'
 import type { VocabCard, VocabSummary } from '../types'
 
@@ -89,15 +90,16 @@ export function VocabDeck() {
       {notice && <p role="alert" className="text-sm text-[#a14f3d]">{notice}</p>}
 
       {!current ? (
-        <div className="card space-y-3 p-6 text-center">
-          <p className="font-semibold strong-text">Bạn đã học hết thẻ từ vựng trong phiên này!</p>
-          <button type="button" onClick={load} className="feature-button min-h-12">Tải lại danh sách</button>
+        <div className="brick-card space-y-3 p-6 text-center">
+          <p className="font-display text-lg font-extrabold text-[var(--base-text)]">
+            {cards.length === 0 ? COPY.CONTENT_PREPARING : 'Bạn đã học hết thẻ từ vựng trong phiên này!'}
+          </p>
+          <button type="button" onClick={load} className="brick-btn brick-btn--blue">Tải lại danh sách</button>
         </div>
       ) : (
         <div className="card space-y-5 p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs muted-text">
             <span>Thẻ {index + 1}/{cards.length} · Mức {current.level} (xấp xỉ NGSL #{current.ngsl_rank})</span>
-            <span>{current.review_status === 'unreviewed' ? 'AI soạn, chưa duyệt' : 'Đã duyệt'}</span>
           </div>
 
           <div className="rounded-2xl border border-[#dfe7e0] bg-[#f8fbf8] p-6 text-center">
@@ -121,9 +123,8 @@ export function VocabDeck() {
                     <p className="text-xs font-semibold text-[#28765c]">Ví dụ (nguồn: Tatoeba):</p>
                     <ul className="space-y-1 text-xs">
                       {current.examples.map((ex) => (
-                        <li key={ex.id} className="rounded-lg bg-white p-2">
-                          <span className="font-medium">{ex.en}</span> — <span className="text-[#5f736b]">{ex.vi}</span>
-                          {ex.review_status === 'unreviewed' && <span className="ml-1.5 rounded bg-[#fdf4df] px-1.5 py-0.5 text-[10px] text-[#8a6d2f]">chưa duyệt</span>}
+                        <li key={ex.id} className="rounded-lg bg-[var(--base-surface)] p-2">
+                          <span className="font-medium">{ex.en}</span> — <span className="text-[var(--base-muted)]">{ex.vi}</span>
                         </li>
                       ))}
                     </ul>

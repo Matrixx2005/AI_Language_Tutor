@@ -179,7 +179,7 @@ def bank(db_session):
     for t, d in GOOD.items():
         ex = Exercise(language_code="en", level_code="A1", exercise_type=t, document_id=d.document_id, topic="articles",
                       error_type=d.error_type, prompt_payload=d.payload, answer_key=d.answer_key, explanation=d.explanation,
-                      content_hash=content_hash("en", t, d.payload, CFG), validation_status="validated")
+                      content_hash=content_hash("en", t, d.payload, CFG), validation_status="validated", review_status="approved")
         db_session.add(ex)
         rows[t] = ex
     hidden = Exercise(language_code="en", level_code="A1", exercise_type="mcq", document_id="gram-en-a1-articles-003", topic="x",

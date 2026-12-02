@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Flag, Turtle, Volume2 } from 'lucide-react'
 import { api } from '../api/client'
+import { COPY } from '../copy/vi'
 import { isSpeechSupported, speakEnglish } from '../lib/speech'
 import type { DictationItem, DictationResult } from '../types'
 
@@ -69,7 +70,14 @@ export function DictationPanel() {
   }
 
   if (loading) return <p className="py-6 text-sm muted-text">Đang chọn câu chép chính tả…</p>
-  if (!item) return <p className="py-6 text-sm text-[#a14f3d]">{notice || 'Chưa có câu chép chính tả.'}</p>
+  if (!item) {
+    return (
+      <div className="brick-card p-6 text-center space-y-2">
+        <p className="font-display text-lg font-extrabold text-[var(--base-text)]">{COPY.CONTENT_PREPARING}</p>
+        {notice && <p className="text-sm text-[var(--base-muted)]">{notice}</p>}
+      </div>
+    )
+  }
 
   const noSpeech = !isSpeechSupported() || speechFallback
 
@@ -80,7 +88,6 @@ export function DictationPanel() {
           <h2 className="text-lg font-semibold strong-text">Nghe và chép lại câu tiếng Anh</h2>
           <p className="text-xs muted-text">
             Mức {item.level} · {item.word_count} từ · Nguồn: {item.source}
-            {item.review_status === 'unreviewed' && ' (chưa duyệt)'}
           </p>
         </div>
         <button type="button" onClick={reportStrange} disabled={busy} className="ghost-button min-h-12 text-xs">

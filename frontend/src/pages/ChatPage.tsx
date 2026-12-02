@@ -469,9 +469,8 @@ function MessageBubble({
           <ul className="space-y-1">
             {meta.vocabExamples.map((ex) => (
               <li key={ex.id}>
-                <span>{ex.en}</span> — <span className="text-[#5f736b]">{ex.vi}</span>{' '}
-                <span className="rounded bg-[#edf5ef] px-1.5 py-0.5 text-[11px]">{ex.level}</span>{' '}
-                {ex.review_status === 'unreviewed' && <span className="rounded bg-[#fdf4df] px-1.5 py-0.5 text-[11px] text-[#8a6d2f]">chưa duyệt</span>}
+                <span>{ex.en}</span> — <span className="text-[var(--base-muted)]">{ex.vi}</span>{' '}
+                <span className="rounded bg-[var(--chat-soft)] px-1.5 py-0.5 text-[11px]">{ex.level}</span>
               </li>
             ))}
           </ul>

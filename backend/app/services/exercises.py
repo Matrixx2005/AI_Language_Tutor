@@ -39,10 +39,13 @@ def _language(user: User) -> str:
 
 
 def _visible_query(language_code: str):
-    return select(Exercise).where(
+    q = select(Exercise).where(
         Exercise.language_code == language_code, Exercise.validation_status.in_(VISIBLE),
         Exercise.review_status != "rejected_by_human",
     )
+    if not get_settings().show_unreviewed_content:
+        q = q.where(Exercise.review_status == "approved")
+    return q
 
 
 def public_exercise(ex: Exercise) -> dict:

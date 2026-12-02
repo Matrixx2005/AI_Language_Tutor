@@ -122,6 +122,8 @@ class Settings(BaseSettings):
     daily_plan_min_minutes: int = Field(default=5, ge=3, le=15)
     daily_plan_max_minutes: int = Field(default=10, ge=5, le=20)
     week10_action_per_minute: int = Field(default=30, ge=0, le=1000)
+    # Tuần 11B: mặc định KHÔNG hiển thị nội dung soạn sẵn chưa được người duyệt (chỉ bật true trên máy dev).
+    show_unreviewed_content: bool = False
     exercise_admin_enabled: bool = False  # bật API duyệt bài tập (chỉ dùng trong console)
     # C0.3: email được duyệt bài, cách nhau dấu phẩy. Rỗng = không ai (kể cả khi cờ bật).
     exercise_admin_emails: str = ""

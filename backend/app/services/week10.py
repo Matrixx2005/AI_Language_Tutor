@@ -89,7 +89,21 @@ def _vocab_example_index() -> dict[str, list[TatoebaPair]]:
     return idx
 
 
-def _build_vocab_card(word: str, rank: int, examples: list[TatoebaPair], gloss: dict | None, progress: VocabProgress | None = None) -> dict:
+def _is_content_approved(status: str | None, show_unreviewed: bool) -> bool:
+    """Tuần 11B: khi show_unreviewed=False, CHỈ phục vụ nội dung review_status == 'approved'."""
+    return show_unreviewed or status == "approved"
+
+
+def _build_vocab_card(
+    word: str,
+    rank: int,
+    examples: list[TatoebaPair],
+    gloss: dict | None,
+    progress: VocabProgress | None = None,
+    *,
+    show_unreviewed: bool = False,
+) -> dict:
+    visible_examples = [ex for ex in examples if _is_content_approved(ex.review_status, show_unreviewed)]
     return {
         "word": word,
         "ngsl_rank": rank,
@@ -100,7 +114,7 @@ def _build_vocab_card(word: str, rank: int, examples: list[TatoebaPair], gloss: 
         "common_mistake_vi": (gloss or {}).get("common_mistake_vi", ""),
         "examples": [
             {"id": ex.pair_id, "en": ex.en, "vi": ex.vi, "source": "Tatoeba", "review_status": ex.review_status}
-            for ex in examples[:2]
+            for ex in visible_examples[:2]
         ],
         "review_status": (gloss or {}).get("review_status", "unreviewed"),
         "box": progress.box if progress else 0,
@@ -143,6 +157,7 @@ def get_new_vocab_cards(db: Session, user: User, limit: int | None = None) -> li
     glosses = load_vocab_glosses()
     ex_idx = _vocab_example_index()
     target_level = _level(user)
+    show_unreviewed = settings.show_unreviewed_content
 
     # Ưu tiên từ đã có nghĩa tiếng Việt và cùng mức xấp xỉ
     ordered_words = sorted(ngsl.items(), key=lambda kv: (0 if kv[0] in glosses else 1, 0 if ngsl_approx_level(kv[1]) == target_level else 1, kv[1]))
@@ -150,10 +165,13 @@ def get_new_vocab_cards(db: Session, user: User, limit: int | None = None) -> li
     for word, rank in ordered_words:
         if word in known:
             continue
-        examples = ex_idx.get(word)
+        gloss = glosses.get(word)
+        if not show_unreviewed and (gloss is None or not _is_content_approved(gloss.get("review_status"), False)):
+            continue
+        examples = [ex for ex in ex_idx.get(word, []) if _is_content_approved(ex.review_status, show_unreviewed)]
         if not examples:
-            continue  # A1: mỗi từ mới CHỈ xuất hiện khi có ≥ 1 câu ví dụ đã lọc
-        cards.append(_build_vocab_card(word, rank, examples, glosses.get(word)))
+            continue  # A1 & Tuần 11B: mỗi từ mới CHỈ xuất hiện khi có ≥ 1 câu ví dụ đã lọc (và đã duyệt khi flag=false)
+        cards.append(_build_vocab_card(word, rank, examples, gloss, show_unreviewed=show_unreviewed))
         if len(cards) >= remaining:
             break
     return cards
@@ -162,6 +180,7 @@ def get_new_vocab_cards(db: Session, user: User, limit: int | None = None) -> li
 def get_due_vocab_cards(db: Session, user: User, limit: int = 20) -> list[dict]:
     lang = _lang(user)
     settings = get_settings()
+    show_unreviewed = settings.show_unreviewed_content
     now = limits_module.utcnow()
     _, tomorrow = local_day_bounds(now, settings.user_timezone)
     rows = list(
@@ -180,10 +199,13 @@ def get_due_vocab_cards(db: Session, user: User, limit: int = 20) -> list[dict]:
     ngsl = load_ngsl()
     glosses = load_vocab_glosses()
     ex_idx = _vocab_example_index()
-    return [
-        _build_vocab_card(r.word, ngsl.get(r.word, 1500), ex_idx.get(r.word, []), glosses.get(r.word), r)
-        for r in rows
-    ]
+    out: list[dict] = []
+    for r in rows:
+        gloss = glosses.get(r.word)
+        if not show_unreviewed and (gloss is None or not _is_content_approved(gloss.get("review_status"), False)):
+            continue
+        out.append(_build_vocab_card(r.word, ngsl.get(r.word, 1500), ex_idx.get(r.word, []), gloss, r, show_unreviewed=show_unreviewed))
+    return out
 
 
 def submit_vocab_review(db: Session, user: User, *, word: str, remembered: bool, submission_key: str | None = None) -> dict:
@@ -292,9 +314,12 @@ def _hidden_dictation_ids(db: Session, user: User) -> set[str]:
 def safe_dictation_pool(db: Session, user: User, level: str | None = None) -> list[TatoebaPair]:
     hidden = _hidden_dictation_ids(db, user)
     target = level or _level(user)
+    show_unreviewed = get_settings().show_unreviewed_content
     out: list[TatoebaPair] = []
     for pair in load_tatoeba():
         if pair.pair_id in hidden:
+            continue
+        if not _is_content_approved(pair.review_status, show_unreviewed):
             continue
         if not dict_fn.is_child_safe_dictation(pair.en, pair.vi):
             continue
@@ -304,7 +329,9 @@ def safe_dictation_pool(db: Session, user: User, level: str | None = None) -> li
     if not out:
         out = [
             p for p in load_tatoeba()
-            if p.pair_id not in hidden and dict_fn.is_child_safe_dictation(p.en, p.vi)
+            if p.pair_id not in hidden
+            and _is_content_approved(p.review_status, show_unreviewed)
+            and dict_fn.is_child_safe_dictation(p.en, p.vi)
         ]
     return out
 
@@ -424,17 +451,14 @@ def get_today_plan(db: Session, user: User) -> dict:
         db.scalars(select(ErrorEvent.error_type).where(ErrorEvent.user_id == user.user_id, ErrorEvent.created_at >= week_ago))
     )
     top_err = recent_errs.most_common(1)[0][0] if recent_errs else None
-    ex_rows = list(
-        db.scalars(
-            select(Exercise)
-            .where(
-                Exercise.language_code == lang,
-                Exercise.validation_status == "validated",
-                Exercise.review_status != "rejected_by_human",
-            )
-            .limit(40)
-        )
+    ex_query = select(Exercise).where(
+        Exercise.language_code == lang,
+        Exercise.validation_status == "validated",
+        Exercise.review_status != "rejected_by_human",
     )
+    if not settings.show_unreviewed_content:
+        ex_query = ex_query.where(Exercise.review_status == "approved")
+    ex_rows = list(db.scalars(ex_query.limit(40)))
     error_exercises = [
         {"id": str(e.exercise_id), "title": f"Luyện lỗi: {e.topic}"}
         for e in ex_rows
@@ -523,9 +547,12 @@ def complete_today_plan(db: Session, user: User) -> dict:
 
 
 def list_story_packs(level: str | None = None) -> list[dict]:
+    show_unreviewed = get_settings().show_unreviewed_content
     packs = pack_fn.load_story_packs()
     out = []
     for p in packs:
+        if not _is_content_approved(p.get("review_status", "unreviewed"), show_unreviewed):
+            continue
         if level and p.get("level") != level:
             continue
         out.append({
@@ -535,14 +562,21 @@ def list_story_packs(level: str | None = None) -> list[dict]:
             "word_count": sum(len(s.get("en", "").split()) for s in p.get("sentences", [])),
             "new_words_count": len(p.get("new_words", [])),
             "review_status": p.get("review_status", "unreviewed"),
-            "label": "AI soạn, chưa duyệt" if p.get("review_status", "unreviewed") != "approved" else "Đã duyệt",
+            "label": "Đã duyệt" if p.get("review_status") == "approved" else "",
         })
     return out
 
 
 def get_story_pack_public(pack_id: str) -> dict:
     """Chi tiết gói bài ngắn (KHÔNG trả đáp án quiz trước khi nộp)."""
-    pack = next((p for p in pack_fn.load_story_packs() if p["id"] == pack_id), None)
+    show_unreviewed = get_settings().show_unreviewed_content
+    pack = next(
+        (
+            p for p in pack_fn.load_story_packs()
+            if p["id"] == pack_id and _is_content_approved(p.get("review_status", "unreviewed"), show_unreviewed)
+        ),
+        None,
+    )
     if pack is None:
         raise AppError(404, "pack_not_found", "Không tìm thấy gói bài ngắn này.")
     public_quizzes = [
@@ -557,12 +591,19 @@ def get_story_pack_public(pack_id: str) -> dict:
         "new_words": pack["new_words"],
         "quizzes": public_quizzes,
         "review_status": pack.get("review_status", "unreviewed"),
-        "label": "AI soạn, chưa duyệt" if pack.get("review_status", "unreviewed") != "approved" else "Đã duyệt",
+        "label": "Đã duyệt" if pack.get("review_status") == "approved" else "",
     }
 
 
 def submit_story_pack_quiz(db: Session, user: User, pack_id: str, answers: dict[str, str]) -> dict:
-    pack = next((p for p in pack_fn.load_story_packs() if p["id"] == pack_id), None)
+    show_unreviewed = get_settings().show_unreviewed_content
+    pack = next(
+        (
+            p for p in pack_fn.load_story_packs()
+            if p["id"] == pack_id and _is_content_approved(p.get("review_status", "unreviewed"), show_unreviewed)
+        ),
+        None,
+    )
     if pack is None:
         raise AppError(404, "pack_not_found", "Không tìm thấy gói bài ngắn này.")
     graded = pack_fn.grade_story_quiz(pack, answers)

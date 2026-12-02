@@ -114,3 +114,10 @@ test('vercel.json có CSP chặt (script-src self, frame-ancestors none) và ind
   const html = readFileSync(join(SRC, '..', 'index.html'), 'utf8')
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i)
 })
+
+test('Tuần 11B: không còn nhãn "chưa duyệt" hay "AI soạn" trong toàn bộ frontend/src', () => {
+  const strip = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
+  const rel = (p: string) => p.replace(/\\/g, '/').split('/src/')[1] ?? p
+  const bad = sources.filter((f) => /chưa duyệt|ai soạn|bản tự động/i.test(strip(f.text)))
+  assert.deepEqual(bad.map((f) => rel(f.path)), [])
+})

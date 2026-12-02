@@ -130,7 +130,11 @@ def test_story_pack_validator_checks_ngsl_and_safety():
     assert any(r.startswith("ngsl_coverage_below_90") for r in validate_story_pack(bad_ngsl, ngsl))
 
 
-def test_week10_api_vocab_dictation_flags_today_and_export_delete_isolation(client, register_and_login, db_session):
+def test_week10_api_vocab_dictation_flags_today_and_export_delete_isolation(client, register_and_login, db_session, monkeypatch):
+    from app.core.config import get_settings
+    dev_settings = get_settings().model_copy(update={"show_unreviewed_content": True})
+    monkeypatch.setattr("app.services.week10.get_settings", lambda: dev_settings)
+
     headers_a = register_and_login("w10_user_a@example.com")
     headers_b = register_and_login("w10_user_b@example.com")
 
@@ -226,10 +230,14 @@ def test_daily_plan_respects_budget_and_deduplicates():
     assert len(full_keys) == len(set(full_keys)) == 1
 
 
-def test_flagged_dictation_is_excluded_from_safe_pool(client, register_and_login, db_session):
+def test_flagged_dictation_is_excluded_from_safe_pool(client, register_and_login, db_session, monkeypatch):
     """Câu đã bị báo xấu phải bị loại ngay khỏi safe_dictation_pool của người báo."""
+    from app.core.config import get_settings
     from app.models.user import User
     from app.services.week10 import safe_dictation_pool
+
+    dev_settings = get_settings().model_copy(update={"show_unreviewed_content": True})
+    monkeypatch.setattr("app.services.week10.get_settings", lambda: dev_settings)
 
     headers_a = register_and_login("flagpool@example.com")
     user_a = db_session.scalar(select(User).where(User.email == "flagpool@example.com"))
