@@ -1,15 +1,14 @@
 /**
- * Design tokens (Tuần 7A). Nguồn sự thật cho màu; `tokens.css` khai báo đúng các giá trị này dưới dạng CSS variable
- * (test `tokens.test.ts` so khớp hai file và kiểm tra tương phản mọi cặp chữ/nền trong CONTRAST_PAIRS).
- *
- * Màu theo tính năng: Chat xanh lá, Bài tập cam, Ôn tập xanh lam, Tiến bộ (dashboard) trung tính ấm.
+ * Design tokens — Phong cách "Khối xếp đồ chơi" (Tuần 11).
+ * Nguồn sự thật duy nhất cho màu; `tokens.css` khai báo đúng các giá trị này dưới dạng CSS variable
+ * (test `tokens.test.ts` so khớp hai file và kiểm tra tương phản WCAG AA mọi cặp chữ/nền).
  */
 export type Feature = 'chat' | 'learn' | 'review' | 'progress'
 
 export interface FeaturePalette {
   /** Màu chủ đạo: chữ/biểu tượng trên nền trắng hoặc nền nhạt; nền của nút chính (chữ trắng). */
   accent: string
-  /** Đậm hơn accent: hover của nút, chữ tiêu đề trên nền nhạt. */
+  /** Đậm hơn accent: hover của nút, bóng khối, chữ tiêu đề trên nền nhạt. */
   strong: string
   /** Nền nhạt của khối/thẻ thuộc tính năng. */
   soft: string
@@ -18,46 +17,70 @@ export interface FeaturePalette {
 }
 
 export const FEATURES: Record<Feature, FeaturePalette> = {
-  chat: { accent: '#1f6f50', strong: '#155a40', soft: '#e8f5ee', border: '#c6e3d3' },
-  learn: { accent: '#b4530a', strong: '#8a3f07', soft: '#fff3e6', border: '#f6d3ad' },
-  review: { accent: '#1d5fa8', strong: '#164a84', soft: '#e9f1fb', border: '#c3d8f1' },
-  progress: { accent: '#6b4f3a', strong: '#523b2b', soft: '#f6f0e9', border: '#e4d6c7' },
+  chat: { accent: '#17803a', strong: '#0e5a28', soft: '#e8faee', border: '#9bdab0' },
+  learn: { accent: '#9c4a00', strong: '#7a3800', soft: '#ffe3bf', border: '#f0b870' },
+  review: { accent: '#1b54b8', strong: '#133e8a', soft: '#cfe2ff', border: '#99c0ff' },
+  progress: { accent: '#7a5200', strong: '#5c3d00', soft: '#fff0b0', border: '#ebd06b' },
 }
 
 export const BASE = {
-  page: '#f5f7f2',
+  page: '#fff3dc',
   surface: '#ffffff',
-  text: '#19342d',
-  muted: '#55675f',
-  border: '#dfe7e0',
+  text: '#2b2a33',
+  muted: '#5b5866',
+  border: '#e5dbc7',
   onAccent: '#ffffff',
 } as const
 
+export const BRICK = {
+  cream: '#fff3dc',
+  sky: '#bfe3ff',
+  grass: '#2e9f4b',
+  grassShadow: '#1e7334',
+  green: '#17803a',
+  greenShadow: '#0e5a28',
+  blue: '#2e8cff',
+  blueShadow: '#1b54b8',
+  orange: '#ffa024',
+  orangeShadow: '#c47410',
+  yellow: '#ffc800',
+  yellowShadow: '#c79a00',
+  red: '#f0483e',
+  redShadow: '#b72e26',
+  locked: '#d9d5cb',
+  lockedShadow: '#a8a398',
+  demoBg: '#ffe08a',
+  demoBorder: '#c79a00',
+  errorsSoft: '#ffd6dc',
+  errorsBorder: '#f2a4b0',
+  errorsText: '#9e1b2e',
+} as const
+
 export const STATUS = {
-  correct: { text: '#166534', soft: '#e3f6e8', border: '#a7dcb6' },
-  wrong: { text: '#9f1239', soft: '#fdeaee', border: '#f3b9c6' },
-  warning: { text: '#8a4b06', soft: '#fdf3d7', border: '#efd38c' },
-  info: { text: '#1d5fa8', soft: '#e9f1fb', border: '#c3d8f1' },
+  correct: { text: '#0e5a28', soft: '#dcf5e4', border: '#8fd4a4' },
+  wrong: { text: '#b72e26', soft: '#ffd6dc', border: '#f2a4b0' },
+  warning: { text: '#7a4500', soft: '#ffe08a', border: '#c79a00' },
+  info: { text: '#1b54b8', soft: '#cfe2ff', border: '#99c0ff' },
 } as const
 
-/** Màu của Rùa Bảo (Tuần 8 UI) — nhân vật nguyên bản; chỉ phần bong bóng thoại có chữ (có kiểm tra tương phản). */
+/** Màu của nhân vật / bong bóng thoại — giữ tên biến để tương thích ngược, cập nhật theo bảng khối xếp. */
 export const MASCOT = {
-  skin: '#8fcf9f',
-  skinDark: '#3d7a52',
-  shell: '#d9a24e',
-  shellDark: '#8a5a1c',
-  belly: '#f6e7c1',
-  scarf: '#3f7fc7',
-  ink: '#2b3b33',
-  cheek: '#f2a3a0',
-  bubbleBg: '#fffaf0',
-  bubbleText: '#19342d',
-  bubbleBorder: '#e8c98f',
+  skin: '#4cc46b',
+  skinDark: '#17803a',
+  shell: '#ffa024',
+  shellDark: '#c47410',
+  belly: '#ffe8c2',
+  scarf: '#2e8cff',
+  ink: '#2b2a33',
+  cheek: '#ffb3c1',
+  bubbleBg: '#ffffff',
+  bubbleText: '#2b2a33',
+  bubbleBorder: '#e5dbc7',
 } as const
 
-export const TYPE_SCALE = { xs: '0.75rem', sm: '0.875rem', base: '1rem', lg: '1.125rem', xl: '1.375rem', '2xl': '1.75rem' } as const
-export const RADIUS = { sm: '0.5rem', md: '0.85rem', lg: '1.25rem', pill: '9999px' } as const
-export const SHADOW = { card: '0 1px 2px rgb(25 52 45 / 6%), 0 4px 16px rgb(25 52 45 / 5%)' } as const
+export const TYPE_SCALE = { xs: '0.85rem', sm: '0.95rem', base: '1.0625rem', lg: '1.25rem', xl: '1.75rem', '2xl': '2.5rem' } as const
+export const RADIUS = { sm: '0.875rem', md: '1.125rem', lg: '1.5rem', pill: '9999px' } as const
+export const SHADOW = { card: '0 6px 0 #e5dbc7' } as const
 
 export interface ContrastPair {
   name: string
@@ -82,6 +105,13 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
     { name: `${f}.onAccent/accent`, fg: BASE.onAccent, bg: p.accent },
     { name: `${f}.onAccent/strong`, fg: BASE.onAccent, bg: p.strong },
   ]),
+  { name: 'brick.onGreen/green', fg: BASE.onAccent, bg: BRICK.green },
+  { name: 'brick.onBlue/blue (nút chữ lớn >=20px đậm)', fg: BASE.onAccent, bg: BRICK.blue, large: true },
+  { name: 'brick.text/orange', fg: BASE.text, bg: BRICK.orange },
+  { name: 'brick.text/yellow', fg: BASE.text, bg: BRICK.yellow },
+  { name: 'brick.onRed/red (nút chữ lớn >=20px đậm)', fg: BASE.onAccent, bg: BRICK.red, large: true },
+  { name: 'brick.text/demoBg', fg: BASE.text, bg: BRICK.demoBg },
+  { name: 'brick.errorsText/errorsSoft', fg: BRICK.errorsText, bg: BRICK.errorsSoft },
   { name: 'mascot.bubbleText/bubbleBg', fg: MASCOT.bubbleText, bg: MASCOT.bubbleBg },
   { name: 'mascot.zText/skin (chữ lớn "z")', fg: MASCOT.skinDark, bg: BASE.surface, large: true },
   ...Object.entries(STATUS).flatMap(([s, c]) => [

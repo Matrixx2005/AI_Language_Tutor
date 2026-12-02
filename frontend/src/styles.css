@@ -1,22 +1,49 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
-:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-synthesis: none; text-rendering: optimizeLegibility; }
+:root {
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
-button, input, textarea { font: inherit; }
-button:disabled { cursor: not-allowed; opacity: .68; }
-/* Viền focus rõ ràng khi dùng bàn phím (không hiện khi bấm chuột). */
-:focus-visible { outline: 2px solid #28765c; outline-offset: 2px; }
-.field-input:focus-visible { outline: none; }
-summary:focus-visible { border-radius: .5rem; }
-.secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.6rem; border: 1px solid #dfe7e0; border-radius: 9999px; background: white; padding: .55rem 1.1rem; color: #28765c; font-size: .875rem; font-weight: 600; transition: background .15s, border-color .15s; }
-.secondary-button:hover:not(:disabled) { background: #f5f7f2; border-color: #c9ddd1; }
-.nav-link { display: inline-flex; align-items: center; gap: .45rem; border-radius: 9999px; padding: .65rem .85rem; transition: color .15s, background .15s; }
-.nav-link-active { color: #28765c; background: #edf5ef; }
-.field-label { display: block; color: #304b42; font-size: .875rem; font-weight: 600; }
-.field-input { display: block; width: 100%; margin-top: .5rem; border: 1px solid #dfe7e0; border-radius: .85rem; background: #fbfcfa; padding: .8rem .95rem; color: #19342d; outline: none; font-weight: 400; transition: border .15s, box-shadow .15s, background .15s; }
-.field-input::placeholder { color: #a6b1ab; }
-.field-input:focus { border-color: #6da98c; background: white; box-shadow: 0 0 0 3px rgb(109 169 140 / 14%); }
-.primary-button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; border: 0; border-radius: 9999px; background: #28765c; padding: .75rem 1.35rem; color: white; font-size: .9rem; font-weight: 600; transition: background .15s, transform .15s; }
-.primary-button:hover:not(:disabled) { transform: translateY(-1px); background: #205e49; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--base-page); color: var(--base-text); }
+button, input, textarea, select { font: inherit; }
+button:disabled { cursor: not-allowed; opacity: .65; }
+
+/* Viền focus đậm 4px rõ ràng khi dùng bàn phím (Section 3) */
+:focus-visible { outline: 4px solid var(--brick-blue-shadow); outline-offset: 2px; }
+summary:focus-visible { border-radius: .75rem; }
+
+.secondary-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 48px; border: 2px solid var(--base-border); border-radius: 16px;
+  background: var(--base-surface); padding: .55rem 1.15rem; color: var(--base-text);
+  font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+  box-shadow: 0 4px 0 var(--base-border);
+  transition: transform 90ms ease, box-shadow 90ms ease, background 90ms ease;
+}
+.secondary-button:hover:not(:disabled) { background: var(--base-page); }
+.secondary-button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--base-border); }
+
+.nav-link { display: inline-flex; align-items: center; gap: .45rem; border-radius: 16px; padding: .65rem .85rem; }
+.nav-link-active { color: var(--brick-green); background: var(--chat-soft); }
+
+.field-label { display: block; color: var(--base-text); font-size: .95rem; font-weight: 700; }
+.field-input {
+  display: block; width: 100%; min-height: 50px; margin-top: .45rem;
+  border: 2px solid var(--base-border); border-radius: 16px; background: #fffdf8;
+  padding: .75rem 1rem; color: var(--base-text); font-weight: 600;
+}
+.field-input::placeholder { color: var(--base-muted); opacity: .7; }
+.field-input:focus { border-color: var(--brick-blue); background: var(--base-surface); }
+
+.primary-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 52px; border: 0; border-radius: 18px; background: var(--brick-green);
+  padding: .75rem 1.4rem; color: #ffffff; font-family: var(--font-display);
+  font-size: 1.15rem; font-weight: 800; box-shadow: 0 6px 0 var(--brick-green-shadow);
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+.primary-button:hover:not(:disabled) { filter: brightness(1.04); }
+.primary-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 3px 0 var(--brick-green-shadow); }
