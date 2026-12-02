@@ -126,9 +126,8 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
   background: var(--btn-bg, var(--brick-green));
   color: var(--btn-fg, #ffffff);
   box-shadow: 0 6px 0 var(--btn-shadow, var(--brick-green-shadow));
-  transition: transform 90ms ease, box-shadow 90ms ease, filter 90ms ease;
+  transition: transform 90ms ease;
 }
-.brick-btn:hover:not(:disabled) { filter: brightness(1.04); }
 .brick-btn:active:not(:disabled) {
   transform: translateY(3px);
   box-shadow: 0 3px 0 var(--btn-shadow, var(--brick-green-shadow));
@@ -180,9 +179,8 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
   background: var(--accent); padding: .65rem 1.25rem; color: var(--base-on-accent);
   font-family: var(--font-display); font-weight: 800; font-size: 1.1rem;
   box-shadow: 0 6px 0 var(--strong);
-  transition: transform 90ms ease, box-shadow 90ms ease;
+  transition: transform 90ms ease;
 }
-.feature-button:hover:not(:disabled) { filter: brightness(1.04); }
 .feature-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 3px 0 var(--strong); }
 
 .ghost-button {
@@ -191,7 +189,7 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
   border-radius: 16px; background: var(--base-surface); padding: .6rem 1.1rem;
   color: var(--strong, var(--base-text)); font-family: var(--font-display); font-weight: 700; font-size: 1rem;
   box-shadow: 0 4px 0 var(--fborder, var(--base-border));
-  transition: transform 90ms ease, box-shadow 90ms ease;
+  transition: transform 90ms ease;
 }
 .ghost-button:hover:not(:disabled) { background: var(--soft, var(--base-page)); }
 .ghost-button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--fborder, var(--base-border)); }
@@ -207,7 +205,7 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
   border: 2px solid var(--base-border); border-radius: 16px; background: var(--base-surface);
   padding: .75rem 1rem; text-align: left; color: var(--base-text);
   box-shadow: 0 4px 0 var(--base-border);
-  transition: transform 90ms ease, box-shadow 90ms ease;
+  transition: transform 90ms ease;
 }
 .option-button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--base-border); }
 .option-button[aria-pressed="true"], .option-button[aria-checked="true"] {
@@ -306,7 +304,7 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
   padding: .7rem 1.4rem; color: var(--base-on-accent); font-family: var(--font-display);
   font-size: 1.15rem; font-weight: 800;
   box-shadow: 0 6px 0 var(--strong, var(--brick-green-shadow));
-  transition: transform 90ms ease, box-shadow 90ms ease;
+  transition: transform 90ms ease;
 }
 .pill-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 3px 0 var(--strong, var(--brick-green-shadow)); }
 

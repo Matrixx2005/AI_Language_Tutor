@@ -219,14 +219,12 @@ describe('Trang đăng nhập / tạo tài khoản', () => {
     expect(screen.getByTestId('mascot-static').getAttribute('data-expression')).toBe('oops')
   })
 
-  it('nút Tắt/Bật nhân vật 3D dùng được và nhớ lựa chọn', async () => {
+  it('hiển thị nhân vật Buddy 2D SVG và hộp cảnh báo demo, không còn nút 3D', async () => {
     renderAuth('/login')
     await act(async () => { await Promise.resolve() })
-    const btn = screen.getByRole('button', { name: 'Tắt nhân vật 3D' })
-    expect(btn.getAttribute('aria-pressed')).toBe('false')
-    fireEvent.click(btn)
-    expect(screen.getByRole('button', { name: 'Bật nhân vật 3D' }).getAttribute('aria-pressed')).toBe('true')
-    expect(localStorage.getItem('alt_pref_disable_3d')).toBe('1')
+    expect(screen.getByRole('img', { name: /Bạn đồng hành/i })).toBeTruthy()
+    expect(screen.getByRole('note').textContent).toContain('Bản demo')
+    expect(screen.queryByRole('button', { name: /3D/i })).toBeNull()
   })
 
   it('máy chủ tắt: hiện "Máy chủ demo đang tắt, thử lại sau" và nút "Thử lại" gọi lại /health', async () => {

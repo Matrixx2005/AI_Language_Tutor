@@ -21,21 +21,16 @@ test('không có dangerouslySetInnerHTML / innerHTML / eval trong src (mọi n�
   assert.deepEqual(bad.map((f) => f.path), [])
 })
 
-test('mã sau đăng nhập KHÔNG import three/@react-three/* hay dùng WebGL; 3D chỉ có ở components/mascot3d', () => {
+test('toàn bộ mã nguồn KHÔNG import three/@react-three/*, không WebGL, không tải Google Fonts', () => {
   const rel = (p: string) => p.replace(/\\/g, '/').split('/src/')[1] ?? p
-  const badImports = sources.filter((f) => {
-    const r = rel(f.path)
-    if (r.startsWith('components/mascot3d/')) return false
-    return /from ['"](three|@react-three)/.test(f.text)
-  })
+  const badImports = sources.filter((f) => /from ['"](three|@react-three)/.test(f.text))
   assert.deepEqual(badImports.map((f) => rel(f.path)), [])
 
-  const badWebgl = sources.filter((f) => {
-    const r = rel(f.path)
-    if (r.startsWith('components/mascot3d/') || r === 'lib/mascot3d.ts') return false
-    return /getContext\(['"]webgl/.test(f.text)
-  })
+  const badWebgl = sources.filter((f) => /getContext\(['"]webgl/.test(f.text))
   assert.deepEqual(badWebgl.map((f) => rel(f.path)), [])
+
+  const badFonts = sources.filter((f) => /fonts\.googleapis|fonts\.gstatic/i.test(f.text))
+  assert.deepEqual(badFonts.map((f) => rel(f.path)), [])
 })
 
 test('KHÔNG lưu token ở localStorage hay sessionStorage trong toàn bộ src (Tuần 8 A4: chỉ cookie HttpOnly)', () => {
@@ -86,11 +81,11 @@ test('CSS nhân vật chỉ animate transform/opacity; will-change ≤ 3 nhóm v
   assert.equal((css.match(/infinite/g) ?? []).length, 1)
 })
 
-test('nút viên thuốc: bóng đáy tĩnh, không filter/blur trong CSS dùng chung', () => {
+test('nút khối xếp: bóng đáy tĩnh, không filter/blur trong CSS dùng chung', () => {
   const css = readFileSync(join(SRC, 'styles', 'tokens.css'), 'utf8')
   assert.doesNotMatch(css, /filter\s*:|backdrop-filter|blur\(/)
   assert.doesNotMatch(css, /transition[^;]*box-shadow/)
-  assert.match(css, /\.pill-button \{[^}]*box-shadow: 0 4px 0/)
+  assert.match(css, /\.pill-button \{[^}]*box-shadow: 0 6px 0/)
 })
 
 // ---------- Tuần 8 UI: trang đăng nhập / đăng ký ----------
