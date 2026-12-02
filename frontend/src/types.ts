@@ -233,7 +233,17 @@ export interface ApiError {
 
 // ---------- Bài tập, ôn tập, tiến bộ (khớp backend/app/schemas/exercise.py, services/learning.py) ----------
 
-export type ExerciseType = 'mcq' | 'cloze' | 'error_correction' | 'reorder' | 'translate_vi_en'
+export type ExerciseType =
+  | 'mcq'
+  | 'cloze'
+  | 'error_correction'
+  | 'reorder'
+  | 'translate_vi_en'
+  | 'true_false'
+  | 'match_pairs'
+  | 'listen_choose'
+  | 'word_order_kids'
+  | 'fix_the_sentence'
 export type ReasonCode = 'review_due' | 'weak_topic' | 'new_topic' | 'practice'
 
 /** Đề bài: KHÔNG có đáp án. Trường có mặt tùy dạng bài. */
@@ -509,4 +519,33 @@ export interface NotUnderstoodResponse {
   message_vi: string
   examples: { en: string; vi: string }[]
   lesson_card: QuickLessonCard | null
+}
+
+export interface RetryAttemptResponse {
+  attempt_id: string
+  exercise_id: string
+  document_id?: string
+  topic?: string
+  attempt_index: number
+  max_retries?: number
+  retries_left?: number
+  is_correct: boolean
+  score: number
+  is_final: boolean
+  can_retry: boolean
+  hint_level: number
+  hint_vi: string
+  explain_vi: string
+  error_type: string | null
+  lesson_card_path: string
+  solution: Solution | null
+}
+
+export interface KidsTopicItem {
+  id: string
+  slug: string
+  title_vi: string
+  title_en: string
+  level: string
+  words: { word: string; meaning_vi: string; example_en: string; icon_key?: string }[]
 }

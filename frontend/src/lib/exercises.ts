@@ -7,6 +7,11 @@ export const TYPE_LABELS: Record<ExerciseType, string> = {
   error_correction: 'Sửa lỗi sai',
   reorder: 'Sắp xếp câu',
   translate_vi_en: 'Dịch sang tiếng Anh',
+  true_false: 'Đúng hay Sai',
+  match_pairs: 'Nối cặp từ',
+  listen_choose: 'Nghe và chọn',
+  word_order_kids: 'Xếp khối thành câu',
+  fix_the_sentence: 'Bấm từ cần sửa',
 }
 
 export const TYPE_HINTS: Record<ExerciseType, string> = {
@@ -15,6 +20,11 @@ export const TYPE_HINTS: Record<ExerciseType, string> = {
   error_correction: 'Viết lại cả câu sau khi đã sửa lỗi.',
   reorder: 'Bấm lần lượt các từ để ghép thành câu đúng.',
   translate_vi_en: 'Dịch câu sang tiếng Anh. Bài này do AI chấm nên có thể mất vài giây.',
+  true_false: 'Đọc câu và chọn Đúng hoặc Sai.',
+  match_pairs: 'Bấm một từ tiếng Anh rồi bấm nghĩa tiếng Việt tương ứng để nối cặp.',
+  listen_choose: 'Bấm nghe rồi chọn đáp án đúng. Nếu máy chưa có giọng đọc, hệ thống sẽ hiện chữ.',
+  word_order_kids: 'Bấm từng khối từ theo đúng thứ tự để ghép thành câu hoàn chỉnh.',
+  fix_the_sentence: 'Bấm vào từ chưa đúng trong câu và chọn từ thay thế phù hợp.',
 }
 
 /** Dạng bài có thể cần AI chấm (translate luôn; error_correction khi câu "gần đúng"). */

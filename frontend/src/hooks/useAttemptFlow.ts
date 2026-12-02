@@ -1,5 +1,5 @@
 /**
- * Nộp bài + xử lý bài "pending" (AI chưa chấm được) với số lần TỰ ĐỘNG chấm lại có giới hạn (Tuần 7A).
+ * Nộp bài + luồng sửa lỗi 2 lần thử lại (Tuần 12B) + xử lý bài "pending" (Tuần 7A).
  * Không spam: tối đa MAX_AUTO_REGRADES lần, lùi 5 → 10 → 20 giây, tôn trọng Retry-After; sau đó chỉ chấm lại khi người học bấm.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -7,13 +7,41 @@ import { ApiRequestError, api } from '../api/client'
 import { toUiError, type UiError } from '../components/States'
 import type { PendingInfo } from '../components/ResultPanel'
 import { isRegradeRetryable, MAX_AUTO_REGRADES, nextRegradeDelay, pendingAttemptId } from '../lib/exercises'
-import type { Attempt } from '../types'
+import type { Attempt, RetryAttemptResponse } from '../types'
 
 interface PendingState { attemptId: string; tries: number; nextIn: number | null; checking: boolean; retryable: boolean; message?: string }
 
+export interface RetryHintState {
+  attemptIndex: number
+  hintLevel: number
+  hintVi: string
+  retriesLeft: number
+  errorType: string | null
+  lessonCardPath: string
+}
+
 function pendingPlaceholder(attemptId: string, exerciseId: string, text: string): Attempt {
-  return { attempt_id: attemptId, exercise_id: exerciseId, grading_status: 'pending', graded_by: 'pending', is_correct: null, score: null,
-    feedback: {}, error_types: [], answer: { text }, created_at: new Date().toISOString(), solution: null }
+  return {
+    attempt_id: attemptId, exercise_id: exerciseId, grading_status: 'pending', graded_by: 'pending',
+    is_correct: null, score: null, feedback: {}, error_types: [], answer: { text },
+    created_at: new Date().toISOString(), solution: null,
+  }
+}
+
+function retryResponseToAttempt(res: RetryAttemptResponse, answerLabel: string): Attempt {
+  return {
+    attempt_id: res.attempt_id,
+    exercise_id: res.exercise_id,
+    grading_status: 'graded',
+    graded_by: 'rule',
+    is_correct: res.is_correct,
+    score: res.score,
+    feedback: res.explain_vi ? { feedback_vi: res.explain_vi } : {},
+    error_types: res.error_type ? [res.error_type] : [],
+    answer: answerLabel ? { text: answerLabel } : {},
+    created_at: new Date().toISOString(),
+    solution: res.solution,
+  }
 }
 
 export function useAttemptFlow() {
@@ -21,6 +49,9 @@ export function useAttemptFlow() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<UiError | null>(null)
   const [pending, setPending] = useState<PendingState | null>(null)
+  const [attemptIndex, setAttemptIndex] = useState(1)
+  const [retryHint, setRetryHint] = useState<RetryHintState | null>(null)
+  const [focusTick, setFocusTick] = useState(0)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const alive = useRef(true)
 
@@ -81,7 +112,6 @@ export function useAttemptFlow() {
       const ui = toUiError(caught)
       const attemptId = caught instanceof ApiRequestError ? pendingAttemptId(caught.details) : null
       if (attemptId) {
-        // AI chưa chấm được nhưng bài làm ĐÃ được lưu: hiện "đang chờ chấm", không hiện đáp án.
         setResult(pendingPlaceholder(attemptId, exerciseId, text))
         schedule(attemptId, 0, caught instanceof ApiRequestError ? caught.retryAfterSeconds : undefined, isRegradeRetryable(ui.code), ui.message)
       } else {
@@ -92,11 +122,49 @@ export function useAttemptFlow() {
     }
   }, [])
 
+  const submitRetry = useCallback(
+    async (exerciseId: string, answerPayload: Record<string, unknown>, answerLabel = '') => {
+      setSubmitting(true)
+      setError(null)
+      try {
+        const res = await api.submitRetryAttempt(exerciseId, answerPayload, attemptIndex)
+        if (!alive.current) return
+        if (!res.is_final && res.can_retry) {
+          const left = res.retries_left ?? Math.max(0, 3 - res.attempt_index)
+          setRetryHint({
+            attemptIndex: res.attempt_index,
+            hintLevel: res.hint_level,
+            hintVi: res.hint_vi,
+            retriesLeft: left,
+            errorType: res.error_type,
+            lessonCardPath: res.lesson_card_path,
+          })
+          setAttemptIndex(res.attempt_index + 1)
+        } else {
+          setRetryHint(null)
+          setResult(retryResponseToAttempt(res, answerLabel))
+        }
+      } catch (caught) {
+        if (!alive.current) return
+        setError(toUiError(caught))
+      } finally {
+        if (alive.current) setSubmitting(false)
+      }
+    },
+    [attemptIndex],
+  )
+
+  const triggerRetryFocus = useCallback(() => {
+    setFocusTick((n) => n + 1)
+  }, [])
+
   const reset = useCallback(() => {
     clearTimer()
     setResult(null)
     setPending(null)
     setError(null)
+    setAttemptIndex(1)
+    setRetryHint(null)
   }, [])
 
   const pendingInfo: PendingInfo | null = pending
@@ -105,7 +173,8 @@ export function useAttemptFlow() {
 
   return {
     result, submitting, error, pending: pendingInfo,
-    submit, reset,
+    attemptIndex, retryHint, focusTick,
+    submit, submitRetry, triggerRetryFocus, reset,
     regradeNow: pending ? () => regrade(pending.attemptId, pending.tries) : undefined,
   }
 }

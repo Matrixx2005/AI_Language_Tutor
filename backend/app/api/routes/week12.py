@@ -60,10 +60,21 @@ def get_lesson_card(lesson_id: str, user: CurrentUser) -> dict:
 def retry_exercise_attempt(
     exercise_id: uuid.UUID,
     body: RetryAttemptIn,
+    request: Request,
     user: CurrentUser,
     db: DbSession,
 ) -> dict:
     """Nộp bài theo luồng sửa lỗi 2 lần thử lại (attempt_index 1..3), che PII trước khi lưu."""
+    limits = get_limits(request)
+    decision = limits.exercise_submit_minute.hit(str(user.user_id))
+    if not decision.allowed:
+        log_rejection("exercise_submit_minute", user_id=user.user_id, retry_after=decision.retry_after)
+        raise rate_limit_error(
+            429,
+            "exercise_rate_limited",
+            "Bạn nộp bài hơi nhanh quá rồi. Nghỉ một chút rồi thử lại nhé.",
+            decision.retry_after,
+        )
     return svc.submit_retry_attempt(db, user, exercise_id, answer=body.answer, attempt_index=body.attempt_index)
 
 

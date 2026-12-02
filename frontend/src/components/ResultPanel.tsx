@@ -2,8 +2,9 @@
  * Kết quả sau khi nộp (Tuần 7A). Đáp án, giải thích và bài học nguồn CHỈ hiển thị khi bài đã chấm xong (visibleSolution).
  * Câu trả lời của người học và giải thích hiển thị dạng chữ thuần (React escape).
  */
-import { ArrowRight, CheckCircle2, Clock, MessageCircleQuestion, RotateCcw, Star, XCircle } from 'lucide-react'
+import { ArrowRight, BookOpen, CheckCircle2, Clock, MessageCircleQuestion, RotateCcw, Star, XCircle } from 'lucide-react'
 import { boxChangeText, RESULT_TITLES, resultTone, starsText, visibleSolution } from '../lib/exercises'
+import { COPY } from '../copy/vi'
 import type { Attempt } from '../types'
 import { FeedbackButtons } from './FeedbackButtons'
 import { MascotSlot } from './MascotSlot'
@@ -24,6 +25,7 @@ interface Props {
   onNext?: () => void
   onAskTutor?: () => void
   onRegrade?: () => void
+  onOpenLessonCard?: () => void
   nextLabel?: string
   /** Hiện Rùa Bảo phản ứng với kết quả (trang chỉ bật ở MỘT chỗ). */
   withMascot?: boolean
@@ -32,7 +34,7 @@ interface Props {
 const TONE_CLASS = { correct: 'status-correct', partial: 'status-warning', wrong: 'status-wrong', pending: 'status-info' } as const
 const TONE_ICON = { correct: CheckCircle2, partial: CheckCircle2, wrong: XCircle, pending: Clock } as const
 
-export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTutor, onRegrade, nextLabel = 'Bài tiếp theo', withMascot = false }: Props) {
+export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTutor, onRegrade, onOpenLessonCard, nextLabel = 'Bài tiếp theo', withMascot = false }: Props) {
   const tone = resultTone(attempt)
   const Icon = TONE_ICON[tone]
   const solution = visibleSolution(attempt)
@@ -78,6 +80,12 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
               {attempt.error_types.map((t) => <span key={t} className="chip status-warning">{errorNames[t] ?? t}</span>)}</p>
           )}
           {solution.source?.title && <p className="muted-text">Bài học liên quan: {solution.source.title}</p>}
+          {onOpenLessonCard && (
+            <button type="button" className="ghost-button mt-1 inline-flex items-center gap-1.5 text-xs font-semibold" onClick={onOpenLessonCard}>
+              <BookOpen size={14} aria-hidden="true" />
+              {COPY.QUICK_CARD_OPEN}
+            </button>
+          )}
         </div>
       )}
 

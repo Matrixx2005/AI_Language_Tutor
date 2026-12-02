@@ -247,7 +247,11 @@ def submit_retry_attempt(
     return {
         "attempt_id": str(attempt.attempt_id),
         "exercise_id": str(ex.exercise_id),
+        "document_id": ex.document_id,
+        "topic": ex.topic,
         "attempt_index": decision.attempt_index,
+        "max_retries": err_fn.MAX_RETRIES,
+        "retries_left": max(0, (err_fn.MAX_RETRIES + 1) - decision.attempt_index) if decision.can_retry else 0,
         "is_correct": decision.is_correct,
         "score": attempt.score,
         "is_final": decision.is_final,

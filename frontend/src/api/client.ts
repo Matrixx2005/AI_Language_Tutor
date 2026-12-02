@@ -398,6 +398,20 @@ class ApiClient {
       body: JSON.stringify(data),
     })
   }
+
+  submitRetryAttempt(exerciseId: string, answer: Record<string, unknown>, attemptIndex: number) {
+    return this.request<import('../types').RetryAttemptResponse>(
+      `/exercises/${encodeURIComponent(exerciseId)}/retry-attempt`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ answer, attempt_index: attemptIndex }),
+      },
+    )
+  }
+
+  listKidsTopics() {
+    return this.request<{ items: import('../types').KidsTopicItem[] }>('/kids-topics')
+  }
 }
 
 export const api = new ApiClient()

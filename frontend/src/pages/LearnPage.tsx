@@ -15,7 +15,7 @@ import { COPY } from '../copy/vi'
 import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { useBuddy } from '../lib/buddy'
-import { isTypingTarget, reasonText } from '../lib/exercises'
+import { isTypingTarget, mayNeedAi, reasonText } from '../lib/exercises'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { useIdle } from '../hooks/useIdle'
 import { lessonTitle } from '../lib/progress'
@@ -258,10 +258,23 @@ export function LearnPage() {
                 {flow.result ? (
                   <ResultPanel attempt={flow.result} errorNames={errorNames} pending={flow.pending} withMascot
                     onNext={load} onRegrade={flow.regradeNow}
+                    onOpenLessonCard={() => openQuickCard(exercise.document_id)}
                     onAskTutor={() => navigate(`/chat?attempt=${encodeURIComponent(flow.result!.attempt_id)}`)} />
                 ) : (
-                  <ExerciseRunner key={exercise.exercise_id} exercise={exercise} submitting={flow.submitting}
-                    onSubmit={(answer) => flow.submit(exercise.exercise_id, answer)} />
+                  <ExerciseRunner
+                    key={exercise.exercise_id}
+                    exercise={exercise}
+                    submitting={flow.submitting}
+                    retryHint={flow.retryHint}
+                    focusSignal={flow.focusTick}
+                    onRetryClick={flow.triggerRetryFocus}
+                    onSubmit={(answer) => flow.submit(exercise.exercise_id, answer)}
+                    onSubmitPayload={
+                      !mayNeedAi(exercise.exercise_type) && typeof api.submitRetryAttempt === 'function'
+                        ? (payload, label) => flow.submitRetry(exercise.exercise_id, payload, label)
+                        : undefined
+                    }
+                  />
                 )}
                 {flow.error && <div className="mt-4"><ErrorState error={flow.error} compact /></div>}
               </section>

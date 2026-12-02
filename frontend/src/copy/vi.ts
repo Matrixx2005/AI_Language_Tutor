@@ -24,4 +24,18 @@ export const COPY = {
   AGE_GROUP_CHILD: 'Trẻ em (câu ngắn, nhẹ nhàng)',
   AGE_GROUP_TEEN: 'Thiếu niên',
   AGE_GROUP_ADULT: 'Người lớn',
+  // Tuần 12B — Luồng thử lại, 5 dạng bài mới & phiên luyện 5 câu
+  RETRY_HINT_L1_BADGE: 'Gợi ý nhỏ (lần 1)',
+  RETRY_HINT_L2_BADGE: 'Gợi ý rõ hơn (lần 2)',
+  RETRY_LEFT: (n: number) => `Còn ${n} lần thử lại`,
+  RETRY_BTN: 'Thử lại',
+  PRACTICE_SESSION_TITLE: 'Phiên luyện tập tập trung',
+  PRACTICE_PROGRESS: (current: number, total: number) => `Câu ${current}/${total}`,
+  PRACTICE_SUMMARY_TITLE: 'Hoàn thành phiên luyện tập!',
+  PRACTICE_SUMMARY_SCORE: (correct: number, total: number) => `Bạn làm đúng ${correct}/${total} câu.`,
+  PRACTICE_BACK_ERRORS: 'Quay lại Sổ lỗi',
+  PRACTICE_BACK_LEARN: 'Tiếp tục Học hôm nay',
+  LISTEN_PLAY: 'Nghe câu tiếng Anh',
+  LISTEN_NO_VOICE: 'Trình duyệt chưa có giọng đọc tiếng Anh — mình hiện chữ để bạn chọn nhé:',
+  KIDS_TOPICS_HEADING: 'Chủ đề khám phá',
 } as const

@@ -3,28 +3,57 @@
  * Mọi nội dung đề hiển thị dưới dạng chữ (React tự escape) — không dùng HTML.
  * Phím tắt: 1–9 chọn phương án trắc nghiệm; Enter nộp bài (trong ô nhập dùng Enter của form).
  */
-import { useEffect, useState, type FormEvent } from 'react'
-import { Send, Undo2 } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { RotateCcw, Send, Undo2 } from 'lucide-react'
+import { COPY } from '../copy/vi'
+import type { RetryHintState } from '../hooks/useAttemptFlow'
 import { answerText, isTypingTarget, optionIndexForKey, remainingTokens, TYPE_HINTS, TYPE_LABELS } from '../lib/exercises'
+import { BrickBadge } from './ui'
 import type { Exercise } from '../types'
 
 interface Props {
   exercise: Exercise
   disabled?: boolean
   submitting?: boolean
+  retryHint?: RetryHintState | null
+  focusSignal?: number
+  onRetryClick?: () => void
   onSubmit: (answer: string) => void
+  onSubmitPayload?: (payload: Record<string, unknown>, label: string) => void
 }
 
-export function ExerciseRunner({ exercise, disabled = false, submitting = false, onSubmit }: Props) {
+export function ExerciseRunner({
+  exercise,
+  disabled = false,
+  submitting = false,
+  retryHint = null,
+  focusSignal = 0,
+  onRetryClick,
+  onSubmit,
+  onSubmitPayload,
+}: Props) {
   const { exercise_type: type, prompt } = exercise
   const [text, setText] = useState('')
   const [choice, setChoice] = useState<string | null>(null)
   const [picked, setPicked] = useState<number[]>([])
+  const formRef = useRef<HTMLFormElement | null>(null)
+  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null)
   const options = prompt.options ?? []
   const tokens = prompt.tokens ?? []
   const answer = answerText(type, { text, choice, order: picked.map((i) => tokens[i]) })
   const ready = answer.length > 0 && (type !== 'reorder' || picked.length === tokens.length)
   const inputId = `answer-${exercise.exercise_id}`
+
+  // Khi người học bấm "Thử lại", đưa focus về ô nhập / nút chọn đầu tiên
+  useEffect(() => {
+    if (!focusSignal) return
+    if (inputRef.current) {
+      inputRef.current.focus()
+    } else {
+      const firstControl = formRef.current?.querySelector<HTMLElement>('button[role="radio"], button.token-button, input, textarea')
+      firstControl?.focus()
+    }
+  }, [focusSignal])
 
   useEffect(() => {
     if (type !== 'mcq' || disabled) return
@@ -42,11 +71,47 @@ export function ExerciseRunner({ exercise, disabled = false, submitting = false,
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    if (ready && !disabled && !submitting) onSubmit(answer)
+    if (!ready || disabled || submitting) return
+    if (onSubmitPayload) {
+      onSubmitPayload({ text: answer }, answer)
+    } else {
+      onSubmit(answer)
+    }
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5" aria-describedby={`hint-${exercise.exercise_id}`}>
+    <form ref={formRef} onSubmit={submit} className="space-y-5" aria-describedby={`hint-${exercise.exercise_id}`}>
+      {retryHint && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="retry-hint-banner"
+          className="space-y-2 rounded-2xl border-2 border-[var(--brick-yellow-shadow)] bg-[var(--chat-soft)] px-4 py-3 text-sm"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-bold text-[var(--base-text)]">{COPY.TRY_AGAIN_GENTLE}</p>
+            <div className="flex items-center gap-2">
+              <BrickBadge variant="yellow">
+                {retryHint.hintLevel >= 2 ? COPY.RETRY_HINT_L2_BADGE : COPY.RETRY_HINT_L1_BADGE}
+              </BrickBadge>
+              <span className="text-xs font-bold text-[var(--base-muted)]">
+                {COPY.RETRY_LEFT(retryHint.retriesLeft)}
+              </span>
+            </div>
+          </div>
+          {retryHint.hintVi && <p className="text-[var(--base-text)]">{retryHint.hintVi}</p>}
+          {onRetryClick && (
+            <button
+              type="button"
+              onClick={onRetryClick}
+              className="ghost-button inline-flex items-center gap-1.5 text-xs font-semibold"
+            >
+              <RotateCcw size={14} aria-hidden="true" />
+              {COPY.RETRY_BTN}
+            </button>
+          )}
+        </div>
+      )}
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide accent-text">{TYPE_LABELS[type] ?? type}</p>
         <p id={`hint-${exercise.exercise_id}`} className="mt-1 text-sm muted-text">{TYPE_HINTS[type]}</p>
@@ -73,9 +138,9 @@ export function ExerciseRunner({ exercise, disabled = false, submitting = false,
             {type === 'cloze' ? 'Từ còn thiếu' : type === 'error_correction' ? 'Câu đã sửa' : 'Bản dịch tiếng Anh'}
           </label>
           {type === 'cloze'
-            ? <input id={inputId} className="field-input" value={text} disabled={disabled} maxLength={500} autoComplete="off" autoCapitalize="off" spellCheck={false}
+            ? <input ref={(el) => { inputRef.current = el }} id={inputId} className="field-input" value={text} disabled={disabled} maxLength={500} autoComplete="off" autoCapitalize="off" spellCheck={false}
                 onChange={(e) => setText(e.target.value)} />
-            : <textarea id={inputId} className="field-input min-h-24" value={text} disabled={disabled} maxLength={500} spellCheck={false}
+            : <textarea ref={(el) => { inputRef.current = el }} id={inputId} className="field-input min-h-24" value={text} disabled={disabled} maxLength={500} spellCheck={false}
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit() }
