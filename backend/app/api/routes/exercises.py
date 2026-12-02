@@ -5,10 +5,19 @@ from typing import Annotated
 from fastapi import APIRouter, Body, Depends, Query, status
 
 from app.api.deps import CurrentUser, DbSession, Limits
+from app.core.limits import log_rejection, rate_limit_error
 from app.llm import get_llm_service
 from app.llm.errors import LLMConfigError
 from app.llm.service import LLMService
-from app.schemas.exercise import AdminExerciseRead, AttemptCreate, AttemptRead, ExerciseRead, ReviewIn
+from app.schemas.exercise import (
+    AdminExerciseRead,
+    AnalysisErrorCreate,
+    AnalysisErrorRead,
+    AttemptCreate,
+    AttemptRead,
+    ExerciseRead,
+    ReviewIn,
+)
 from app.learning.selection import REASONS
 from app.services import exercises as service
 from app.services import learning
@@ -97,25 +106,53 @@ def error_summary(user: CurrentUser, db: DbSession) -> dict:
     return service.error_summary(db, user)
 
 
-@router.post("/errors/from-analysis", status_code=status.HTTP_201_CREATED)
+ANALYSIS_ERROR_EXAMPLES = {
+    "co_bai_hoc": {
+        "summary": "Lưu lỗi mạo từ kèm bài học nguồn",
+        "value": {"error_type": "article", "document_id": "gram-en-a1-articles-003"},
+    },
+    "khong_bai_hoc": {
+        "summary": "Lưu lỗi không gắn bài học",
+        "value": {"error_type": "tense_form", "document_id": None},
+    },
+}
+
+
+@router.post(
+    "/errors/from-analysis",
+    response_model=AnalysisErrorRead,
+    status_code=status.HTTP_201_CREATED,
+)
 def save_error_from_analysis(
-    data: Annotated[dict, Body()],
+    data: Annotated[AnalysisErrorCreate, Body(openapi_examples=ANALYSIS_ERROR_EXAMPLES)],
     user: CurrentUser,
     db: DbSession,
-) -> dict:
-    """Tuần 9 (A5): người học CHỦ ĐỘNG lưu lỗi từ phân tích chat vào sổ lỗi (`source='chat_analysis'`)."""
-    error_type = str(data.get("error_type") or "").strip()
-    document_id = data.get("document_id")
-    if document_id is not None:
-        document_id = str(document_id).strip() or None
-    event = learning.save_error_from_chat_analysis(db, user, error_type=error_type, document_id=document_id)
-    return {
-        "event_id": str(event.event_id),
-        "error_type": event.error_type,
-        "source": event.source,
-        "document_id": event.document_id,
-        "created_at": event.created_at,
-    }
+    limits: Limits,
+) -> AnalysisErrorRead:
+    """Tuần 9 (A5 + sửa nhanh 2): người học CHỦ ĐỘNG lưu lỗi từ phân tích chat vào sổ lỗi (`source='chat_analysis'`).
+
+    - Chấp nhận `error_type` (≤ 64 ký tự, phải thuộc `error_taxonomy`) và `document_id` (tùy chọn, ≤ 80 ký tự, phải tồn tại trong corpus ngôn ngữ); thừa trường → 422.
+    - Giới hạn tần suất theo người dùng (`CHAT_ANALYSIS_SAVE_PER_HOUR`, mặc định 30 lượt/giờ) → 429 `analysis_error_rate_limited`.
+    """
+    decision = limits.analysis_error_hour.hit(str(user.user_id))
+    if not decision.allowed:
+        log_rejection("analysis_error_hour", user_id=user.user_id, retry_after=decision.retry_after)
+        raise rate_limit_error(
+            429,
+            "analysis_error_rate_limited",
+            "Bạn đã lưu quá nhiều lỗi từ phân tích trong giờ này. Vui lòng thử lại sau.",
+            decision.retry_after,
+        )
+    event = learning.save_error_from_chat_analysis(
+        db, user, error_type=data.error_type, document_id=data.document_id
+    )
+    return AnalysisErrorRead(
+        event_id=event.event_id,
+        error_type=event.error_type,
+        source=event.source,
+        document_id=event.document_id,
+        created_at=event.created_at,
+    )
 
 
 @router.get("/exercises/admin/queue", response_model=list[AdminExerciseRead], include_in_schema=False)

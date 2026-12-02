@@ -260,6 +260,8 @@ def save_error_from_chat_analysis(
     config = get_language_config(lang)
     if error_type not in config.error_type_ids:
         raise AppError(422, "invalid_error_type", f"Mã lỗi không thuộc danh mục hợp lệ: {error_type!r}")
+    if document_id is not None and document_id not in _lessons(lang):
+        raise AppError(422, "invalid_document_id", f"Mã bài học không tồn tại trong chương trình của ngôn ngữ {lang!r}.")
 
     event = ErrorEvent(
         user_id=user.user_id,

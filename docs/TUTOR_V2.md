@@ -88,3 +88,12 @@ Trường `tutor_mode` trong `ChatMessageCreate` độc lập với `rag_mode` (
 | Độ chính xác mã lỗi taxonomy | `35/40` | `87,5%` | `[73,89%; 94,54%]` |
 
 > **Cảnh báo trung thực:** Đây là **kết quả sơ bộ** trên **62/80 ca (chạy không đủ bộ đã đăng ký)**; bộ ca do AI soạn chưa được người duyệt, bảng phân loại 19 lỗi `error_taxonomy` trong `languages/en.yaml` đang ở trạng thái **`CHƯA DUYỆT`**, và kết quả này **không chứng minh hiệu quả học tập**.
+
+## 5. Tài liệu API lưu lỗi từ phân tích (`POST /api/v1/errors/from-analysis`)
+
+- **Xác thực & CSRF:** yêu cầu người dùng đã đăng nhập (cookie `HttpOnly` + header `X-CSRF-Token` hoặc Bearer token).
+- **Request body (`AnalysisErrorCreate`, `extra="forbid"`):**
+  - `error_type`: chuỗi 1–64 ký tự, bắt buộc nằm trong `languages/<code>.yaml` → `error_taxonomy` (lạ → `422 invalid_error_type`).
+  - `document_id`: chuỗi tối đa 80 ký tự hoặc `null`; nếu khác `null` phải tồn tại trong corpus bài học của ngôn ngữ hiện tại (lạ → `422 invalid_document_id`, KHÔNG tạo `ErrorEvent` hay `TopicMastery`).
+- **Giới hạn tần suất:** `CHAT_ANALYSIS_SAVE_PER_HOUR` (mặc định **30 lượt/giờ** mỗi người dùng) → vượt ngưỡng trả `429 analysis_error_rate_limited` kèm header `Retry-After`.
+- **Response (`201 Created`, `AnalysisErrorRead`):** `{event_id, error_type, source: "chat_analysis", document_id, created_at}`.

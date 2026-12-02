@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class ExerciseRead(BaseModel):
@@ -85,3 +85,33 @@ class AdminExerciseRead(BaseModel):
     review_status: str
     reviewer: str | None
     reviewed_at: datetime | None
+
+
+class AnalysisErrorCreate(BaseModel):
+    """Tuần 9 (A5 + sửa nhanh 2): lưu lỗi chủ động từ phân tích chat (extra='forbid', giới hạn độ dài)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    error_type: str = Field(min_length=1, max_length=64)
+    document_id: str | None = Field(default=None, max_length=80)
+
+    @field_validator("error_type", mode="before")
+    @classmethod
+    def _strip_error_type(cls, value: object) -> object:
+        return value.strip() if isinstance(value, str) else value
+
+    @field_validator("document_id", mode="before")
+    @classmethod
+    def _strip_document_id(cls, value: object) -> object:
+        if isinstance(value, str):
+            cleaned = value.strip()
+            return cleaned or None
+        return value
+
+
+class AnalysisErrorRead(BaseModel):
+    event_id: uuid.UUID
+    error_type: str
+    source: str
+    document_id: str | None
+    created_at: datetime
