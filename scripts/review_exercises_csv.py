@@ -59,6 +59,8 @@ SKIP_DECISIONS = {"", "sửa", "sua"}
 def _format_source(meta: dict | None) -> str:
     if not isinstance(meta, dict) or not meta:
         return "khong_ro"
+    if meta.get("generator") == "template_v1":
+        return "template_v1"
     model = meta.get("model_id") or meta.get("model") or ""
     pv = meta.get("prompt_version") or ""
     mode = meta.get("rag_mode") or ""

@@ -291,7 +291,11 @@ def create_practice_set(
     if target_lesson_id:
         q = q.where(Exercise.document_id == target_lesson_id)
 
-    rows = list(db.scalars(q))
+    rows = [
+        ex
+        for ex in db.scalars(q)
+        if ex_svc.is_kids_topic_exercise_allowed(ex, show_unreviewed_content=settings.show_unreviewed_content)
+    ]
     ex_by_id = {str(ex.exercise_id): ex for ex in rows}
 
     since_24h = now - timedelta(hours=24)

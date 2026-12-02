@@ -150,12 +150,25 @@ def review_summary(db: Session, user: User) -> dict:
 def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: str | None) -> tuple[Exercise, str]:
     lang, settings, now = _lang(user), get_settings(), limits_module.utcnow()
     cfg = get_language_config(lang).learning
-    q = select(Exercise.exercise_id, Exercise.document_id, Exercise.exercise_type, Exercise.level_code).where(
+    q = select(Exercise).where(
         Exercise.language_code == lang, Exercise.validation_status == "validated", Exercise.review_status != "rejected_by_human")
     if not settings.show_unreviewed_exercises:
         q = q.where(Exercise.review_status == "approved")
-    rows = db.execute(q).all()
-    candidates = [selection.Item(str(r[0]), r[1], r[2], r[3]) for r in rows]
+    from app.exercises.kids_types import arrange_diverse_session
+    from app.services.exercises import is_kids_topic_exercise_allowed
+
+    raw_rows = [
+        ex for ex in db.scalars(q)
+        if is_kids_topic_exercise_allowed(ex, show_unreviewed_content=settings.show_unreviewed_content)
+    ]
+    # Sắp xếp đa dạng dạng bài (Tuần 12B Mục 2c: tránh 2 bài cùng dạng liên tiếp, phủ >= 3 dạng khi kho đủ)
+    arranged_dicts = arrange_diverse_session(
+        [{"exercise_type": ex.exercise_type, "_ex": ex} for ex in raw_rows]
+    )
+    candidates = [
+        selection.Item(str(d["_ex"].exercise_id), d["_ex"].document_id, d["_ex"].exercise_type, d["_ex"].level_code)
+        for d in arranged_dicts
+    ]
     recent_attempts = db.execute(select(ExerciseAttempt.exercise_id, Exercise.exercise_type, Exercise.document_id).join(Exercise, Exercise.exercise_id == ExerciseAttempt.exercise_id)
                                  .where(ExerciseAttempt.user_id == user.user_id).order_by(ExerciseAttempt.created_at.desc()).limit(10)).all()
     week_ago = now - timedelta(days=7)

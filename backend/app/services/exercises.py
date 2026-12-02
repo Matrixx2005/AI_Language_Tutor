@@ -65,12 +65,31 @@ def _lesson_title(language_code: str, document_id: str) -> str:
         return document_id
 
 
+def is_kids_topic_exercise_allowed(ex: Exercise, *, show_unreviewed_content: bool) -> bool:
+    """Tuần 12B (Mục 2a & 4): bài tạo từ kids_topics chỉ hiển thị khi đã approved hoặc SHOW_UNREVIEWED_CONTENT=true."""
+    payload = ex.prompt_payload or {}
+    if payload.get("source_kind") != "kids_topics":
+        return True
+    if show_unreviewed_content:
+        return True
+    return str(payload.get("source_review_status", "unreviewed")) == "approved"
+
+
 def solution(ex: Exercise) -> dict:
     """Đáp án + giải thích + bài học nguồn — CHỈ dùng sau khi người học đã nộp."""
     key = ex.answer_key or {}
-    shown = {"mcq": lambda: [key.get("answer")], "translate_vi_en": lambda: [key.get("reference")]}.get(
-        ex.exercise_type, lambda: list(key.get("accepted", [])))()
-    return {"correct_answers": [a for a in shown if a], "explanation": ex.explanation,
+    if ex.exercise_type == "true_false":
+        shown = ["Đúng" if str(key.get("answer", "")).lower() == "true" else "Sai"]
+    elif ex.exercise_type == "listen_choose":
+        shown = [key.get("answer")]
+    elif ex.exercise_type == "match_pairs":
+        shown = [f"{k} = {v}" for k, v in (key.get("pairs") or {}).items()]
+    elif ex.exercise_type == "fix_the_sentence":
+        shown = list(key.get("accepted_replacements", []))
+    else:
+        shown = {"mcq": lambda: [key.get("answer")], "translate_vi_en": lambda: [key.get("reference")]}.get(
+            ex.exercise_type, lambda: list(key.get("accepted", [])))()
+    return {"correct_answers": [str(a) for a in shown if a], "explanation": ex.explanation,
             "source": {"document_id": ex.document_id, "title": _lesson_title(ex.language_code, ex.document_id)}}
 
 
@@ -88,7 +107,7 @@ def attempt_view(attempt: ExerciseAttempt, ex: Exercise) -> dict:
 
 def get_exercise(db: Session, user: User, exercise_id: uuid.UUID) -> Exercise:
     ex = db.scalar(_visible_query(_language(user)).where(Exercise.exercise_id == exercise_id))
-    if ex is None:
+    if ex is None or not is_kids_topic_exercise_allowed(ex, show_unreviewed_content=get_settings().show_unreviewed_content):
         raise AppError(404, "exercise_not_found", "Không tìm thấy bài tập.")
     return ex
 
