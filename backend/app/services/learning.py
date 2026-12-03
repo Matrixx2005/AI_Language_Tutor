@@ -161,10 +161,33 @@ def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: 
         ex for ex in db.scalars(q)
         if is_kids_topic_exercise_allowed(ex, show_unreviewed_content=settings.show_unreviewed_content)
     ]
-    # Sắp xếp đa dạng dạng bài (Tuần 12B Mục 2c: tránh 2 bài cùng dạng liên tiếp, phủ >= 3 dạng khi kho đủ)
+    since_24h = now - timedelta(hours=24)
+    recent_24h_sources = {
+        str(meta["source_key"])
+        for meta in db.scalars(
+            select(Exercise.generation_meta)
+            .join(ExerciseAttempt, ExerciseAttempt.exercise_id == Exercise.exercise_id)
+            .where(ExerciseAttempt.user_id == user.user_id, ExerciseAttempt.created_at >= since_24h)
+        )
+        if isinstance(meta, dict) and meta.get("source_key")
+    }
+    # Sắp xếp đa dạng dạng bài và chống cặp cùng nguồn câu (source_key) trong 24h (Tuần 12C Mục 3)
+    filtered_rows = [
+        ex for ex in raw_rows
+        if not (isinstance(ex.generation_meta, dict) and ex.generation_meta.get("source_key") in recent_24h_sources)
+    ] or raw_rows
     arranged_dicts = arrange_diverse_session(
-        [{"exercise_type": ex.exercise_type, "_ex": ex} for ex in raw_rows]
-    )
+        [
+            {
+                "exercise_type": ex.exercise_type,
+                "source_key": (ex.generation_meta or {}).get("source_key") if isinstance(ex.generation_meta, dict) else None,
+                "_ex": ex,
+            }
+            for ex in filtered_rows
+        ],
+        size=max(6, len(filtered_rows)),
+        recent_source_keys=recent_24h_sources,
+    ) or [{"_ex": ex} for ex in filtered_rows]
     candidates = [
         selection.Item(str(d["_ex"].exercise_id), d["_ex"].document_id, d["_ex"].exercise_type, d["_ex"].level_code)
         for d in arranged_dicts

@@ -301,14 +301,19 @@ def create_practice_set(
     ex_by_id = {str(ex.exercise_id): ex for ex in rows}
 
     since_24h = now - timedelta(hours=24)
-    recent_24h_ids = {
-        str(eid)
-        for eid in db.scalars(
-            select(ExerciseAttempt.exercise_id).where(
-                ExerciseAttempt.user_id == user.user_id,
-                ExerciseAttempt.created_at >= since_24h,
-            )
+    recent_rows = db.execute(
+        select(ExerciseAttempt.exercise_id, Exercise.generation_meta)
+        .join(Exercise, Exercise.exercise_id == ExerciseAttempt.exercise_id)
+        .where(
+            ExerciseAttempt.user_id == user.user_id,
+            ExerciseAttempt.created_at >= since_24h,
         )
+    ).all()
+    recent_24h_ids = {str(r[0]) for r in recent_rows}
+    recent_24h_source_keys = {
+        str(r[1]["source_key"])
+        for r in recent_rows
+        if isinstance(r[1], dict) and r[1].get("source_key")
     }
 
     candidates = [
@@ -318,6 +323,7 @@ def create_practice_set(
             exercise_type=ex.exercise_type,
             error_type=ex.error_type,
             level_code=ex.level_code,
+            source_key=(ex.generation_meta or {}).get("source_key") if isinstance(ex.generation_meta, dict) else None,
         )
         for ex in rows
     ]
@@ -328,6 +334,7 @@ def create_practice_set(
         target_lesson_id=target_lesson_id,
         missed_exercise_type=missed_exercise_type,
         recent_24h_ids=recent_24h_ids,
+        recent_24h_source_keys=recent_24h_source_keys,
         size=size,
         seed=seed,
     )

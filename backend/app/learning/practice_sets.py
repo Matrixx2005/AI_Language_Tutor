@@ -26,6 +26,7 @@ class PracticeCandidate:
     exercise_type: str
     error_type: str
     level_code: str = "A1"
+    source_key: str | None = None
 
 
 @dataclass(frozen=True)
@@ -46,17 +47,21 @@ def build_practice_set(
     target_lesson_id: str | None = None,
     missed_exercise_type: str | None = None,
     recent_24h_ids: Collection[str] = (),
+    recent_24h_source_keys: Collection[str] = (),
     size: int = 5,
     seed: int = 0,
 ) -> PracticeSetResult:
-    """Tạo bộ luyện tập tất định (0 LLM), không lặp bài trong 24h."""
+    """Tạo bộ luyện tập tất định (0 LLM), không lặp bài hoặc cặp cùng nguồn câu trong 24h."""
     target_size = max(1, min(int(size), 10))
     recent = set(recent_24h_ids)
+    recent_sources = {str(k) for k in recent_24h_source_keys if k}
 
     pool: list[PracticeCandidate] = []
     seen_ids: set[str] = set()
     for c in candidates:
         if c.exercise_id in seen_ids or c.exercise_id in recent:
+            continue
+        if c.source_key and c.source_key in recent_sources:
             continue
         if target_error_type and c.error_type != target_error_type:
             continue
@@ -69,6 +74,7 @@ def build_practice_set(
 
     chosen: list[PracticeCandidate] = []
     used_ids: set[str] = set()
+    used_sources: set[str] = set(recent_sources)
 
     def _pick(predicate, count: int) -> None:
         for c in pool:
@@ -76,9 +82,13 @@ def build_practice_set(
                 break
             if c.exercise_id in used_ids:
                 continue
+            if c.source_key and c.source_key in used_sources:
+                continue
             if predicate(c):
                 chosen.append(c)
                 used_ids.add(c.exercise_id)
+                if c.source_key:
+                    used_sources.add(c.source_key)
                 count -= 1
 
     # 1) 2 câu dễ: ưu tiên cùng dạng vừa sai, sau đó dạng dễ chấm quy tắc
@@ -105,9 +115,11 @@ def build_practice_set(
     if still_need > 0:
         _pick(lambda _c: True, still_need)
 
-    # Sắp xếp để tránh 2 dạng giống nhau liền kề nếu có phương án thay thế
+    # Sắp xếp để tránh 2 dạng giống nhau liền kề và chống trùng source_key trong cùng phiên
     arranged_dicts = arrange_diverse_session(
-        [{"exercise_type": c.exercise_type, "_item": c} for c in chosen]
+        [{"exercise_type": c.exercise_type, "source_key": c.source_key, "_item": c} for c in chosen],
+        size=len(chosen),
+        recent_source_keys=recent_sources,
     )
     arranged = [d["_item"] for d in arranged_dicts]
 
