@@ -270,14 +270,24 @@ def test_5_rebuild_never_touches_gemini_approved_or_attempted(client, register_a
 
     real = bke.rebuild_template_exercises(db_session, specs, dry_run=False)
     assert real["eligible_old_template_v1_to_retire"] == 1
-    db_session.refresh(ex_gemini)
-    db_session.refresh(ex_approved)
-    db_session.refresh(ex_attempted)
-    db_session.refresh(ex_retire)
-    assert ex_gemini.review_status == "unreviewed"
-    assert ex_approved.review_status == "approved"
-    assert ex_attempted.review_status == "unreviewed"
-    assert ex_retire.review_status == "rejected_by_human"
+    retire_id = ex_retire.exercise_id
+    gem_id = ex_gemini.exercise_id
+    app_id = ex_approved.exercise_id
+    att_id = ex_attempted.exercise_id
+
+    # Đọc lại từ DB thật sau expire_all để chắc chắn cột reviewer và reviewed_at được ghi xuống PostgreSQL
+    db_session.expire_all()
+    gem_db = db_session.get(Exercise, gem_id)
+    app_db = db_session.get(Exercise, app_id)
+    att_db = db_session.get(Exercise, att_id)
+    retire_db = db_session.get(Exercise, retire_id)
+    assert gem_db is not None and gem_db.review_status == "unreviewed"
+    assert app_db is not None and app_db.review_status == "approved"
+    assert att_db is not None and att_db.review_status == "unreviewed"
+    assert retire_db is not None
+    assert retire_db.review_status == "rejected_by_human"
+    assert retire_db.reviewer == "rebuild_template_v1"
+    assert retire_db.reviewed_at is not None
 
 
 def test_6_csv_export_columns_and_empty_quyet_dinh(db_session, tmp_path: Path) -> None:
@@ -294,3 +304,18 @@ def test_6_csv_export_columns_and_empty_quyet_dinh(db_session, tmp_path: Path) -
         assert len(rows) == count
         assert any(r["nguon_goc"] == "template_v1" for r in rows)
         assert all(r["quyet_dinh"] == "" for r in rows)
+
+    # Nếu dòng cũ đã có quyet_dinh và bài còn hiệu lực -> xuất lại phải giữ nguyên quyet_dinh đó
+    kept_id = rows[0]["exercise_id"]
+    rows[0]["quyet_dinh"] = "Giữ"
+    with out_csv.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=recsv.CSV_COLUMNS)
+        w.writeheader()
+        w.writerows(rows)
+
+    recsv.export_unreviewed_csv(db_session, out_csv)
+    with out_csv.open("r", encoding="utf-8-sig", newline="") as fh:
+        rows2 = list(csv.DictReader(fh))
+    by_id = {r["exercise_id"]: r["quyet_dinh"] for r in rows2}
+    assert by_id[kept_id] == "Giữ"
+    assert all(v == "" for k, v in by_id.items() if k != kept_id)

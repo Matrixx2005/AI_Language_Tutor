@@ -69,7 +69,23 @@ def _format_source(meta: dict | None) -> str:
 
 
 def export_unreviewed_csv(session: Session, out_path: Path) -> int:
-    """Xuất toàn bộ bài (validation_status='validated', review_status='unreviewed') ra CSV."""
+    """Xuất toàn bộ bài (validation_status='validated', review_status='unreviewed') ra CSV.
+
+    Nếu `out_path` đã tồn tại, giữ nguyên giá trị cột `quyet_dinh` của các dòng cũ
+    có `exercise_id` vẫn còn hiệu lực; dòng mới luôn để trống `quyet_dinh`.
+    """
+    existing_decisions: dict[str, str] = {}
+    if out_path.exists():
+        try:
+            with out_path.open("r", encoding="utf-8-sig", newline="") as old_fh:
+                for old_row in csv.DictReader(old_fh):
+                    eid = (old_row.get("exercise_id") or "").strip()
+                    dec = (old_row.get("quyet_dinh") or "").strip()
+                    if eid and dec:
+                        existing_decisions[eid] = dec
+        except Exception:
+            existing_decisions = {}
+
     rows = list(
         session.scalars(
             select(Exercise)
@@ -85,8 +101,9 @@ def export_unreviewed_csv(session: Session, out_path: Path) -> int:
         writer = csv.DictWriter(fh, fieldnames=CSV_COLUMNS)
         writer.writeheader()
         for ex in rows:
+            eid_str = str(ex.exercise_id)
             writer.writerow({
-                "exercise_id": str(ex.exercise_id),
+                "exercise_id": eid_str,
                 "level": ex.level_code,
                 "loai": ex.exercise_type,
                 "chu_diem": ex.topic,
@@ -94,7 +111,7 @@ def export_unreviewed_csv(session: Session, out_path: Path) -> int:
                 "dap_an": json.dumps(ex.answer_key, ensure_ascii=False),
                 "giai_thich": ex.explanation or "",
                 "nguon_goc": _format_source(ex.generation_meta),
-                "quyet_dinh": "",  # Để trống cho chủ dự án điền Giữ / Bỏ / Sửa
+                "quyet_dinh": existing_decisions.get(eid_str, ""),
             })
     return len(rows)
 

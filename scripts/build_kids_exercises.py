@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from datetime import datetime, timezone
 import hashlib
 import json
 import re
@@ -479,9 +480,11 @@ def rebuild_template_exercises(
     retire_by_type = Counter(f"{ex.exercise_type}:{ex.level_code}" for ex in eligible_to_retire)
 
     if not dry_run:
+        now = datetime.now(timezone.utc)
         for ex in eligible_to_retire:
             ex.review_status = "rejected_by_human"
-            ex.reviewed_by = "rebuild_template_v1"
+            ex.reviewer = "rebuild_template_v1"
+            ex.reviewed_at = now
         for ex in kept_valid_old:
             # Bổ sung source_key vào generation_meta cho các bài hợp lệ được giữ lại
             ex.generation_meta = new_by_hash[ex.content_hash]["generation_meta"]
