@@ -53,7 +53,9 @@ def sha256_file(path: Path) -> str:
 def eval_settings():
     from app.core.config import get_settings
 
-    return get_settings().model_copy(update=EVAL_OVERRIDES)
+    # Luôn ép tutor_prompt_version="v1" (prompt gốc đóng băng) dù .env bật product_v2;
+    # không thêm vào EVAL_OVERRIDES/SNAPSHOT_KEYS để giữ nguyên manifest_sha256 đã đóng băng.
+    return get_settings().model_copy(update={**EVAL_OVERRIDES, "tutor_prompt_version": "v1"})
 
 
 def config_snapshot() -> dict:

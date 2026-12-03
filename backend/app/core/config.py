@@ -127,6 +127,9 @@ class Settings(BaseSettings):
     # Tuần 11B (Hướng 2): tách cờ riêng cho ngân hàng bài tập cốt lõi đã qua validator.
     # Mặc định true trong giai đoạn chưa duyệt hết 162 bài; đặt false khi đã duyệt xong để chỉ phục vụ bài approved.
     show_unreviewed_exercises: bool = True
+    # Sau đăng ký (Giai đoạn 2 – thay đổi sản phẩm, không thuộc thí nghiệm):
+    # v1 = prompt gốc đóng băng (mặc định an toàn, luôn dùng cho eval); product_v2 = prompt trả lời tập trung.
+    tutor_prompt_version: Literal["v1", "product_v2"] = "v1"
     exercise_admin_enabled: bool = False  # bật API duyệt bài tập (chỉ dùng trong console)
     # C0.3: email được duyệt bài, cách nhau dấu phẩy. Rỗng = không ai (kể cả khi cờ bật).
     exercise_admin_emails: str = ""

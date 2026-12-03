@@ -143,15 +143,54 @@ def _recent_messages(db: Session, session_id: uuid.UUID) -> list[StoredMessage]:
     return [StoredMessage(role, content, status) for role, content, status in reversed(rows)]
 
 
-def _system_prompt(language_code: str, level_code: str, docs: list[RetrievedDoc] | None = None) -> str:
+def select_tutor_prompt_name(
+    *,
+    prompt_version: str = "v1",
+    age_group: str = "adult",
+    has_rag_docs: bool = False,
+    is_eval: bool = False,
+) -> str:
+    """Chọn tên file prompt gia sư thuần túy (0 LLM). Eval và mặc định v1 luôn dùng prompt gốc đóng băng."""
+    if is_eval or prompt_version != "product_v2":
+        return "tutor_rag" if has_rag_docs else "tutor"
+    if age_group == "child":
+        return "tutor_child_product_v2"
+    return "tutor_product_v2"
+
+
+def _system_prompt(
+    language_code: str,
+    level_code: str,
+    docs: list[RetrievedDoc] | None = None,
+    *,
+    prompt_version: str = "v1",
+    age_group: str = "adult",
+    is_eval: bool = False,
+) -> str:
     language = get_language_config(language_code)
     level = next((lv for lv in language.levels if lv.code == level_code), None)
     level_name = level.display_name_vi if level else level_code
-    if docs is None:
+    has_rag_docs = docs is not None
+    prompt_name = select_tutor_prompt_name(
+        prompt_version=prompt_version,
+        age_group=age_group,
+        has_rag_docs=has_rag_docs,
+        is_eval=is_eval,
+    )
+    if prompt_name == "tutor":
         return render_prompt(language_code, "tutor", level_code=level_code, level_name=level_name)
-    # Ngữ cảnh truy xuất là DỮ LIỆU trong khối phân cách; nội dung người dùng vẫn chỉ ở danh sách tin.
-    return render_prompt(language_code, "tutor_rag", level_code=level_code, level_name=level_name,
-                         context=format_context(docs))
+    if prompt_name == "tutor_rag":
+        # Ngữ cảnh truy xuất là DỮ LIỆU trong khối phân cách; nội dung người dùng vẫn chỉ ở danh sách tin.
+        return render_prompt(language_code, "tutor_rag", level_code=level_code, level_name=level_name,
+                             context=format_context(docs or []))
+    context_block = f"\n<<<TAI_LIEU>>>\n{format_context(docs)}\n<<<HET_TAI_LIEU>>>" if docs else ""
+    return render_prompt(
+        language_code,
+        prompt_name,
+        level_code=level_code,
+        level_name=level_name,
+        context_block=context_block,
+    )
 
 
 def _low_confidence_prompt(language_code: str, level_code: str) -> str:
@@ -425,6 +464,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     language_code = chat.language_code
     history = _strip_history_citations(build_history(_recent_messages(db, chat_id), settings.chat_history_turns))
     level_code = user.profile.current_level_code if user.profile else (chat.level_code or "")
+    age_group = user.profile.age_group if user.profile else "adult"
     user_id = user.user_id
     # C5: hồ sơ người học (chỉ dữ liệu của chính người này) + bài làm được hỏi (nếu có) — đọc trước khi commit.
     extra_context = learning.learner_context_text(db, user, language_code) if settings.learner_context_in_tutor else ""
@@ -487,7 +527,13 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
             system_prompt = _low_confidence_prompt(language_code, level_code)
             docs = []
         else:
-            system_prompt = _system_prompt(language_code, level_code, docs if effective_mode != "llm_only" else None)
+            system_prompt = _system_prompt(
+                language_code,
+                level_code,
+                docs if effective_mode != "llm_only" else None,
+                prompt_version=settings.tutor_prompt_version,
+                age_group=age_group,
+            )
     else:
         active_docs = None if (effective_mode == "llm_only" or low_confidence) else docs
         if low_confidence:

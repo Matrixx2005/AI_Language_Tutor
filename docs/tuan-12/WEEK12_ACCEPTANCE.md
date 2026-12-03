@@ -44,3 +44,21 @@
 - [ ] **CHƯA KIỂM CHỨNG** Web Speech TTS (`listen_choose`) trên trình duyệt có giọng tiếng Anh cục bộ và trình duyệt không có giọng tiếng Anh.
 - [ ] **CHƯA KIỂM CHỨNG** chế độ giảm chuyển động (`prefers-reduced-motion` / nút bật tắt trong Hồ sơ) trên thiết bị thật.
 - [ ] **CHƯA KIỂM CHỨNG** luồng học liên hoàn trực quan trên trình duyệt thật: làm sai lần 1 → gợi ý 1 → thử lại lần 2 → gợi ý 2 → lần 3 hiện đáp án & thẻ học nhanh → sang phiên Luyện 5 câu → tổng kết cuối phiên.
+
+---
+
+## 5. Giai đoạn 2 – Prompt sản phẩm trả lời tập trung (sau đăng ký – thay đổi sản phẩm, không thuộc thí nghiệm)
+
+> **Lưu ý học thuật:** Toàn bộ thay đổi trong mục này là **sau đăng ký – thay đổi sản phẩm, không thuộc thí nghiệm**. Các tệp prompt gốc đóng băng (`prompts/en/tutor.md`, `prompts/en/tutor_rag.md`, `prompts/en/tutor_low_confidence.md`) và manifest đánh giá Tuần 7 giữ nguyên 100% (`python scripts/eval_freeze.py --check` → **`KHỚP manifest`**).
+
+- **Prompt mới:** `prompts/en/tutor_product_v2.md` (người lớn/thiếu niên) và `prompts/en/tutor_child_product_v2.md` (`age_group = "child"`, câu ngắn, từ dễ, tối đa 3 mục). Cả hai đều giữ plain text (không Markdown), dùng nhãn mục tương thích `richText.ts`/`chatCards.ts`.
+- **Cờ chọn prompt:** `TUTOR_PROMPT_VERSION` (`v1` mặc định | `product_v2`) trong `backend/app/core/config.py` và `.env.example` (không đụng `.env`). Hàm thuần `select_tutor_prompt_name` trong `backend/app/services/chat.py` (0 lời gọi LLM phân loại). `scripts/eval_freeze.py` (`eval_settings()`) luôn ép `tutor_prompt_version="v1"` kể cả khi `.env` bật `product_v2`.
+- **Kiểm thử offline (0 LLM):**
+  - `backend/tests/test_chat_stage2_prompt.py`: **18 / 18 passed** (mặc định `v1`, chọn prompt theo cờ & `age_group`, `eval_settings()` luôn ép `v1`, render sạch không còn placeholder, hash prompt gốc khớp manifest).
+  - `frontend/tests/components/chat_stage2_parser.test.tsx`: **5 / 5 passed** (parser + `ChatTutorCards` đọc 4 dạng câu hỏi + chế độ trẻ em, không render thẻ rỗng).
+  - Build frontend (`tsc -b && vite build`): **0 lỗi** (6.77s).
+- **Kiểm tra thực tế Gemini (10 câu, giãn cách ≥ 4,5s, model `gemini-3.5-flash-lite`):**
+  - **10/10** trả lời trực tiếp ngay câu đầu, **0/10** rò rỉ Markdown (`*`, `#`, `` ` ``).
+  - **9/10** đúng số mục theo loại câu hỏi (riêng câu hỏi nhanh về ngữ pháp Q3 *"Sau enjoy dùng V-ing hay to-V?"* được model xếp vào nhóm khái niệm nên có thêm `Cấu trúc`, `Lỗi thường gặp`, `Tự kiểm tra`).
+- **Mutation testing Giai đoạn 2:** **6 / 6** đột biến KILLED (ĐỎ) — M1 (eval dùng `product_v2`), M2 (mặc định cờ `product_v2`), M3 (trẻ em bỏ qua `tutor_child_product_v2`), M4 (bỏ kiểm tra `is_eval`), M5 (prompt trẻ em bỏ giới hạn 3 mục), M6 (`ChatTutorCards` render thẻ rỗng) — khôi phục nguyên byte SHA-256 và chạy lại xanh 100%.
+- **CHƯA KIỂM CHỨNG:** trải nghiệm chat trực tiếp trên trình duyệt thật khi bật `TUTOR_PROMPT_VERSION=product_v2` với tài khoản `age_group = child` và `adult`.
