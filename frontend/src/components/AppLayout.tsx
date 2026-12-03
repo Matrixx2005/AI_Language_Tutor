@@ -3,7 +3,7 @@
  * cột phải tóm tắt (≥ 1100 px). Chưa đăng nhập: đầu trang đơn giản (đăng nhập / tạo tài khoản).
  */
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { clearLanguageCache } from '../hooks/useLanguageInfo'
 import { useLearnerStatus } from '../hooks/useLearnerStatus'
@@ -35,10 +35,12 @@ async function downloadMyData(): Promise<string> {
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate()
+  const location = useLocation()
   const loggedIn = api.hasToken
+  const isChatRoute = location.pathname === '/chat'
   const narrow = useMediaQuery(`(max-width: ${NARROW_MAX_PX}px)`)
   const wide = useMediaQuery(`(min-width: ${RIGHT_RAIL_MIN_PX}px)`)
-  const status = useLearnerStatus(loggedIn, loggedIn && wide)
+  const status = useLearnerStatus(loggedIn, loggedIn && wide && !isChatRoute)
   const [collapsed, setCollapsed] = useState(() => readFlag('navCollapsed'))
   const [notice, setNotice] = useState('')
   const [learnerName, setLearnerName] = useState('')
@@ -94,7 +96,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           {notice && <p role="status" className="mx-4 mt-2 text-sm muted-text">{notice}</p>}
           <div className="app-content">
             <main id="main" className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8">{children}</main>
-            {wide && <RightRail status={status} />}
+            {wide && !isChatRoute && <RightRail status={status} />}
           </div>
         </div>
       </div>

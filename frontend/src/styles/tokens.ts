@@ -54,6 +54,11 @@ export const BRICK = {
   errorsSoft: '#ffd6dc',
   errorsBorder: '#f2a4b0',
   errorsText: '#9e1b2e',
+  chatStructTitle: '#6b4e00',
+  chatExampleBg: '#dff5e3',
+  chatMistakeBg: '#ffe4e8',
+  chatMistakeTitle: '#8a1f36',
+  chatQuizTitle: '#7a3e00',
 } as const
 
 export const STATUS = {
@@ -112,6 +117,10 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   { name: 'brick.onRed/red (nút chữ lớn >=20px đậm)', fg: BASE.onAccent, bg: BRICK.red, large: true },
   { name: 'brick.text/demoBg', fg: BASE.text, bg: BRICK.demoBg },
   { name: 'brick.errorsText/errorsSoft', fg: BRICK.errorsText, bg: BRICK.errorsSoft },
+  { name: 'chat.structTitle/progressSoft', fg: BRICK.chatStructTitle, bg: FEATURES.progress.soft },
+  { name: 'chat.exampleTitle/exampleBg', fg: FEATURES.chat.strong, bg: BRICK.chatExampleBg },
+  { name: 'chat.mistakeTitle/mistakeBg', fg: BRICK.chatMistakeTitle, bg: BRICK.chatMistakeBg },
+  { name: 'chat.quizTitle/learnSoft', fg: BRICK.chatQuizTitle, bg: FEATURES.learn.soft },
   { name: 'mascot.bubbleText/bubbleBg', fg: MASCOT.bubbleText, bg: MASCOT.bubbleBg },
   { name: 'mascot.zText/skin (chữ lớn "z")', fg: MASCOT.skinDark, bg: BASE.surface, large: true },
   ...Object.entries(STATUS).flatMap(([s, c]) => [

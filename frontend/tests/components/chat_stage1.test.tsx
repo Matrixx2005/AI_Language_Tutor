@@ -1,0 +1,166 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { api } from '../../src/api/client'
+import { ChatTutorCards } from '../../src/components/ChatTutorCards'
+import { CHAT_SCALE_STORAGE_KEY, isSourceQuery, parseTutorResponseCards } from '../../src/lib/chatCards'
+import { ChatPage } from '../../src/pages/ChatPage'
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+  window.localStorage.clear()
+})
+
+const FULL_REPLY = `Quy tắc: Dùng thì hiện tại đơn cho thói quen hằng ngày.
+
+Cấu trúc: S + V(s/es) + O
+
+Ví dụ:
+- She **plays** football every day. — Cô ấy chơi bóng đá mỗi ngày.
+
+Lỗi thường gặp:
+- She play football -> She plays football (Chủ ngữ She cần thêm s)
+
+Tự kiểm tra:
+Chọn câu đúng:
+A. He go to school.
+B. He goes to school.
+Đáp án: B`
+
+describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc định', () => {
+  it('parser tách đủ 4 thẻ khi có dữ liệu và KHÔNG render thẻ rỗng khi thiếu mục', () => {
+    const parsed = parseTutorResponseCards(FULL_REPLY)
+    expect(parsed.lead.length).toBeGreaterThan(0)
+    expect(parsed.structure).toEqual(['S', 'V(s/es)', 'O'])
+    expect(parsed.examples).toHaveLength(1)
+    expect(parsed.mistakes).toHaveLength(1)
+    expect(parsed.quiz?.options).toHaveLength(2)
+
+    const { container, unmount } = render(
+      <ChatTutorCards
+        messageId="m1"
+        content={FULL_REPLY}
+        sources={[{ document_id: 'gram-en-a1-present-simple-002', title: 'Present simple', level: 'A1' }]}
+      />,
+    )
+    expect(screen.getByTestId('card-structure')).toBeTruthy()
+    expect(screen.getByTestId('card-examples')).toBeTruthy()
+    expect(screen.getByTestId('card-mistakes')).toBeTruthy()
+    expect(screen.getByTestId('card-quiz')).toBeTruthy()
+    // Từ khóa **plays** được tô nền <mark>
+    expect(container.querySelector('mark')?.textContent).toBe('plays')
+    // Tự kiểm tra: chọn sai -> phản hồi nhẹ nhàng, chọn đúng -> Chính xác
+    fireEvent.click(screen.getByRole('button', { name: 'He go to school.' }))
+    expect(screen.getByText(/Gần đúng rồi, thử lại nhé/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'He goes to school.' }))
+    expect(screen.getByText(/Chính xác!/)).toBeTruthy()
+    unmount()
+
+    // Câu trả lời ngắn chỉ có lead -> KHÔNG render bất kỳ thẻ rỗng nào
+    render(<ChatTutorCards messageId="m2" content="Chào bạn, mình sẵn sàng giúp!" sources={[]} />)
+    expect(screen.queryByTestId('card-structure')).toBeNull()
+    expect(screen.queryByTestId('card-examples')).toBeNull()
+    expect(screen.queryByTestId('card-mistakes')).toBeNull()
+    expect(screen.queryByTestId('card-quiz')).toBeNull()
+  })
+
+  it('nguồn ẩn mặc định, mở/đóng được với aria-expanded, và ẩn luôn nút khi không có nguồn', () => {
+    const { unmount } = render(
+      <ChatTutorCards
+        messageId="m-src"
+        content="Dùng 'an' trước âm nguyên âm."
+        sources={[{ document_id: 'gram-en-a1-articles-003', title: 'A, an, and the', level: 'A1' }]}
+      />,
+    )
+    // Mặc định ẩn khối nguồn
+    expect(screen.queryByTestId('sources-panel')).toBeNull()
+    const btn = screen.getByTestId('toggle-sources-btn')
+    expect(btn.getAttribute('aria-expanded')).toBe('false')
+    expect(btn.textContent).toContain('Xem nguồn')
+
+    // Bấm mở -> hiện khối nguồn + aria-expanded=true
+    fireEvent.click(btn)
+    expect(screen.getByTestId('sources-panel')).toBeTruthy()
+    expect(screen.getByText(/Mình lấy thông tin từ/)).toBeTruthy()
+    expect(screen.getByText(/A, an, and the · A1/)).toBeTruthy()
+    expect(btn.getAttribute('aria-expanded')).toBe('true')
+    expect(btn.textContent).toContain('Ẩn nguồn')
+
+    // Bấm lại -> ẩn
+    fireEvent.click(btn)
+    expect(screen.queryByTestId('sources-panel')).toBeNull()
+    expect(btn.getAttribute('aria-expanded')).toBe('false')
+    unmount()
+
+    // Không có nguồn -> ẩn luôn nút Xem nguồn
+    render(<ChatTutorCards messageId="m-nosrc" content="Chào bạn!" sources={[]} />)
+    expect(screen.queryByTestId('toggle-sources-btn')).toBeNull()
+    expect(screen.queryByTestId('sources-panel')).toBeNull()
+  })
+
+  it('ChatPage: đổi cỡ chữ A-/A+ lưu localStorage, chọn chế độ ánh xạ đúng tutor_mode, hỏi nguồn không gọi LLM và dedupe gửi', async () => {
+    expect(isSourceQuery('nguồn ở đâu?')).toBe(true)
+    expect(isSourceQuery('sao bạn biết')).toBe(true)
+    expect(isSourceQuery('Khi nào dùng present perfect?')).toBe(false)
+
+    vi.spyOn(api, 'getMyProfile').mockResolvedValue({ current_level_code: 'A2' } as never)
+    vi.spyOn(api, 'getRagConfig').mockResolvedValue({ default_mode: 'hybrid', modes: ['hybrid', 'dense'] } as never)
+    vi.spyOn(api, 'chatQuickReplies').mockResolvedValue({ tutor_mode: 'free_chat', quick_replies: [] })
+    vi.spyOn(api, 'listChatSessions').mockResolvedValue([{ session_id: 's1', title: 'Phiên 1', created_at: '', updated_at: '' }])
+    vi.spyOn(api, 'listChatMessages').mockResolvedValue([
+      {
+        message_id: 'a1',
+        role: 'assistant',
+        status: 'ok',
+        content: 'Dùng "an" trước âm nguyên âm.',
+        sources: [{ document_id: 'gram-en-a1-articles-003', title: 'A, an, and the', level: 'A1' }],
+        created_at: '',
+      } as never,
+    ])
+
+    let resolveSend: ((v: unknown) => void) | null = null
+    const sendSpy = vi.spyOn(api, 'sendChatMessage').mockImplementation(
+      () => new Promise((resolve) => { resolveSend = resolve }) as never,
+    )
+
+    render(
+      <MemoryRouter initialEntries={['/chat']}>
+        <ChatPage />
+      </MemoryRouter>,
+    )
+
+    await screen.findByText(/Gia sư tiếng Anh · trình độ A2/)
+
+    // 1) Đổi cỡ chữ A+ -> lưu 1.1 vào localStorage & cập nhật --chat-scale
+    fireEvent.click(screen.getByRole('button', { name: 'Tăng cỡ chữ' }))
+    expect(window.localStorage.getItem(CHAT_SCALE_STORAGE_KEY)).toBe('1.1')
+
+    // 2) Hỏi "nguồn ở đâu" -> tự mở nguồn sẵn có, KHÔNG gọi LLM
+    const textarea = screen.getByLabelText(/Hỏi quy tắc ngữ pháp/)
+    fireEvent.change(textarea, { target: { value: 'nguồn ở đâu?' } })
+    fireEvent.submit(textarea.closest('form')!)
+    await waitFor(() => expect(screen.getByTestId('sources-panel')).toBeTruthy())
+    expect(sendSpy).toHaveBeenCalledTimes(0)
+
+    // 3) Chọn chip chế độ "Kiểm tra câu của mình" -> aria-pressed=true, gửi đúng tutor_mode="analyze_text" + dedupe
+    const analyzeBtn = screen.getByRole('button', { name: 'Kiểm tra câu của mình' })
+    fireEvent.click(analyzeBtn)
+    expect(analyzeBtn.getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByText('Gõ câu tiếng Anh của bạn, mình sẽ xem giúp.')).toBeTruthy()
+
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'She go to school.' } })
+    const form = screen.getByRole('textbox').closest('form')!
+    fireEvent.submit(form)
+    // Gửi trùng ngay khi đang chờ -> phải bị chặn (chỉ gọi đúng 1 lần)
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'She go to school.' } })
+    fireEvent.submit(form)
+
+    await waitFor(() => expect(sendSpy).toHaveBeenCalledTimes(1))
+    expect(sendSpy).toHaveBeenCalledWith('s1', 'She go to school.', undefined, undefined, 'analyze_text')
+    resolveSend?.({
+      user_message: { message_id: 'u2', role: 'user', status: 'ok', content: 'She go to school.', created_at: '' },
+      assistant_message: { message_id: 'a2', role: 'assistant', status: 'ok', content: 'Sửa thành She goes to school.', sources: [], created_at: '' },
+    })
+  })
+})
