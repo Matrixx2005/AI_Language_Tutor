@@ -1,22 +1,15 @@
-"""Tuần 12B (Mục 2a — sau đăng ký): Sinh bài tập 5 dạng trẻ em TẤT ĐỊNH (0 LLM).
+"""Tuần 12B & 12C (sau đăng ký): Sinh bài tập 5 dạng trẻ em TẤT ĐỊNH (0 LLM, template_v1).
 
-Nguồn dữ liệu:
-1. 33 bài ngữ pháp đã chốt: data/processed/grammar_lessons_v1.json
-   → sinh true_false, word_order_kids, fix_the_sentence, listen_choose.
-2. 8 chủ đề trẻ em: data/extended/kids_topics_v1.json
-   → sinh match_pairs và listen_choose (có icon_key khớp TopicBlockSvg) CHỈ khi
-   review_status == "approved" hoặc SHOW_UNREVIEWED_CONTENT=true (hoặc --include-unreviewed-topics).
-
-Mọi bài đều qua:
-- validator của app.exercises.kids_types.validate_kids_exercise
-- bộ lọc an toàn trẻ em (không từ nặng nề/nhạy cảm/PII)
-- lưu vào bảng `exercises` với validation_status="validated", review_status="unreviewed",
-  generation_meta={"generator": "template_v1", ...} (idempotent theo content_hash).
-- KHÔNG tự động approved. Có --dry-run và --export-csv.
+Cập nhật Tuần 12C:
+- listen_choose CHỈ dùng CÂU HOÀN CHỈNH (is_complete_sentence), đáp án gây nhiễu cùng độ dài ±2 từ và cùng loại câu.
+- fix_the_sentence đặt wrong_index trong answer_key (KHÔNG đưa vào prompt_payload gửi xuống client).
+- Mọi bài gắn `source_key` trong `generation_meta` để chống cặp Đúng/Sai hoặc bài cùng câu gốc trong phiên/24h.
+- Thêm `--rebuild`: chỉ đánh dấu `rejected_by_human` các bài `generator=template_v1` đang `review_status=unreviewed`
+  và CHƯA có lượt làm bài (`exercise_attempts`), tuyệt đối KHÔNG đụng bài Gemini, bài `approved` hay bài đã có attempt.
 
 Cách dùng:
-  python scripts/build_kids_exercises.py --dry-run
-  python scripts/build_kids_exercises.py --export-csv docs/tuan-11/EXERCISES_REVIEW.csv
+  python scripts/build_kids_exercises.py --rebuild --dry-run
+  python scripts/build_kids_exercises.py --rebuild --export-csv docs/tuan-11/EXERCISES_REVIEW.csv
 """
 from __future__ import annotations
 
@@ -31,13 +24,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from sqlalchemy import select  # noqa: E402
+from sqlalchemy import func, select  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
 from app.core.config import get_settings  # noqa: E402
 from app.db.session import get_sessionmaker  # noqa: E402
-from app.exercises.kids_types import validate_kids_exercise  # noqa: E402
-from app.models.exercise import Exercise  # noqa: E402
+from app.exercises.kids_types import (  # noqa: E402
+    is_complete_sentence,
+    sentence_kind,
+    sentence_word_tokens,
+    validate_kids_exercise,
+)
+from app.models.exercise import Exercise, ExerciseAttempt  # noqa: E402
 
 GRAMMAR_PATH = ROOT / "data" / "processed" / "grammar_lessons_v1.json"
 KIDS_TOPICS_PATH = ROOT / "data" / "extended" / "kids_topics_v1.json"
@@ -87,6 +85,11 @@ def is_child_safe_text(text: str) -> bool:
     return True
 
 
+def _source_key(document_id: str, canonical_sentence: str) -> str:
+    norm = re.sub(r"\s+", " ", (canonical_sentence or "").strip().lower()).rstrip(".?!")
+    return hashlib.sha256(f"{document_id}:{norm}".encode("utf-8")).hexdigest()[:16]
+
+
 def _content_hash(exercise_type: str, document_id: str, payload: dict, key: dict) -> str:
     raw = json.dumps(
         {"t": exercise_type, "d": document_id, "p": payload, "k": key, "g": "template_v1"},
@@ -115,23 +118,41 @@ def _extract_mistake_pair(content: str) -> tuple[str | None, str | None]:
     return wrong or None, right or None
 
 
+def _extract_example_sentences(content: str) -> list[str]:
+    """Tách các câu ví dụ tiếng Anh hoàn chỉnh xuất hiện sau dấu ':' trong bài ngữ pháp."""
+    out: list[str] = []
+    # Cắt bỏ đoạn Common mistake để tránh lấy câu sai làm ví dụ nghe
+    clean_content = re.split(r"Common mistake:", content, maxsplit=1)[0]
+    for seg in re.findall(r":\s*([^.?!]+[.?!])", clean_content):
+        for piece in seg.split(";"):
+            cand = piece.strip()
+            if not cand.endswith((".", "?", "!")):
+                cand = f"{cand}."
+            if is_complete_sentence(cand) and len(sentence_word_tokens(cand)) <= 12:
+                out.append(cand)
+    return out
+
+
 def _tokenize_simple(sentence: str) -> list[str]:
     return [w for w in re.split(r"\s+", sentence.strip()) if w]
 
 
-def build_candidate_specs(
+def build_candidate_specs_with_stats(
     *,
     include_kids_topics: bool,
     grammar_path: Path = GRAMMAR_PATH,
     kids_topics_path: Path = KIDS_TOPICS_PATH,
-) -> list[dict]:
-    """Sinh danh sách bài tập 5 dạng trẻ em tất định (chưa ghi DB), đã qua validator + lọc an toàn."""
+) -> tuple[list[dict], dict]:
+    """Sinh bài tập 5 dạng trẻ em tất định (chưa ghi DB), trả (valid_specs, stats)."""
     lessons = json.loads(grammar_path.read_text(encoding="utf-8"))
     if isinstance(lessons, dict):
         lessons = lessons.get("lessons", lessons.get("items", []))
 
     specs: list[dict] = []
-    correct_sentences_by_level: dict[str, list[tuple[str, str, str]]] = {"A1": [], "A2": [], "B1": []}
+    rejected_by_rule: Counter[str] = Counter()
+    # Tập câu hoàn chỉnh cho listen_choose: (doc_id, level, topic, sentence_with_punct)
+    listen_pool: list[tuple[str, str, str, str]] = []
+    seen_listen_sentences: set[str] = set()
 
     for doc in lessons:
         doc_id = str(doc["document_id"])
@@ -141,63 +162,79 @@ def build_candidate_specs(
         content = str(doc.get("content", ""))
         wrong, right = _extract_mistake_pair(content)
 
+        # Thu thập câu hoàn chỉnh từ Correct: và ví dụ sau dấu ':'
+        candidate_listen_sents: list[str] = []
         if right:
-            correct_sentences_by_level.setdefault(level, []).append((doc_id, topic, right))
+            r_sent = right if right.endswith((".", "?", "!")) else f"{right}."
+            if is_complete_sentence(r_sent):
+                candidate_listen_sents.append(r_sent)
+            else:
+                rejected_by_rule["listen_choose_phrase_rejected"] += 1
+        candidate_listen_sents.extend(_extract_example_sentences(content))
+        for s in candidate_listen_sents:
+            low_s = s.lower()
+            if low_s not in seen_listen_sentences:
+                seen_listen_sentences.add(low_s)
+                listen_pool.append((doc_id, level, topic, s))
 
-        # 1) true_false từ cặp Common mistake (false) và Correct (true)
+        # 1) true_false từ cặp Common mistake (false) và Correct (true) — chỉ lấy khi là câu hoàn chỉnh >= 3 từ
         if wrong and right:
-            tf_false_payload = {
-                "statement": f'Câu "{wrong}." viết đúng ngữ pháp tiếng Anh.',
-                "sentence": wrong,
-                "source_kind": "grammar_lessons",
-                "generator": "template_v1",
-            }
-            tf_false_key = {"answer": "false"}
-            specs.append({
-                "language_code": "en",
-                "level_code": level,
-                "exercise_type": "true_false",
-                "document_id": doc_id,
-                "topic": topic,
-                "error_type": err_type,
-                "prompt_payload": tf_false_payload,
-                "answer_key": tf_false_key,
-                "explanation": f'Câu đúng là: "{right}." (chủ điểm {topic}).',
-                "generation_meta": {"generator": "template_v1", "source_kind": "grammar_lessons"},
-            })
+            r_sent = right if right.endswith((".", "?", "!")) else f"{right}."
+            w_sent = wrong if wrong.endswith((".", "?", "!")) else f"{wrong}."
+            if is_complete_sentence(r_sent):
+                sk = _source_key(doc_id, right)
+                specs.append({
+                    "language_code": "en",
+                    "level_code": level,
+                    "exercise_type": "true_false",
+                    "document_id": doc_id,
+                    "topic": topic,
+                    "error_type": err_type,
+                    "prompt_payload": {
+                        "statement": f'Câu "{w_sent}" viết đúng ngữ pháp tiếng Anh.',
+                        "sentence": w_sent,
+                        "source_kind": "grammar_lessons",
+                        "generator": "template_v1",
+                    },
+                    "answer_key": {"answer": "false"},
+                    "explanation": f'Câu đúng là: "{r_sent}" (chủ điểm {topic}).',
+                    "generation_meta": {
+                        "generator": "template_v1",
+                        "source_kind": "grammar_lessons",
+                        "source_key": sk,
+                    },
+                })
+                specs.append({
+                    "language_code": "en",
+                    "level_code": level,
+                    "exercise_type": "true_false",
+                    "document_id": doc_id,
+                    "topic": topic,
+                    "error_type": err_type,
+                    "prompt_payload": {
+                        "statement": f'Câu "{r_sent}" viết đúng ngữ pháp tiếng Anh.',
+                        "sentence": r_sent,
+                        "source_kind": "grammar_lessons",
+                        "generator": "template_v1",
+                    },
+                    "answer_key": {"answer": "true"},
+                    "explanation": f'Đúng rồi! "{r_sent}" là câu chuẩn cho chủ điểm {topic}.',
+                    "generation_meta": {
+                        "generator": "template_v1",
+                        "source_kind": "grammar_lessons",
+                        "source_key": sk,
+                    },
+                })
+            else:
+                rejected_by_rule["true_false_phrase_rejected"] += 2
 
-            tf_true_payload = {
-                "statement": f'Câu "{right}." viết đúng ngữ pháp tiếng Anh.',
-                "sentence": right,
-                "source_kind": "grammar_lessons",
-                "generator": "template_v1",
-            }
-            tf_true_key = {"answer": "true"}
-            specs.append({
-                "language_code": "en",
-                "level_code": level,
-                "exercise_type": "true_false",
-                "document_id": doc_id,
-                "topic": topic,
-                "error_type": err_type,
-                "prompt_payload": tf_true_payload,
-                "answer_key": tf_true_key,
-                "explanation": f'Đúng rồi! "{right}." là câu chuẩn cho chủ điểm {topic}.',
-                "generation_meta": {"generator": "template_v1", "source_kind": "grammar_lessons"},
-            })
-
-        # 2) word_order_kids từ câu Correct có >= 3 từ (và <= 10 từ để vừa trẻ em)
+        # 2) word_order_kids từ câu Correct hoàn chỉnh (3–10 từ)
         if right:
+            r_sent = right if right.endswith((".", "?", "!")) else f"{right}."
             toks = _tokenize_simple(right)
-            if 3 <= len(toks) <= 10:
+            if is_complete_sentence(r_sent) and 3 <= len(toks) <= 10:
+                sk = _source_key(doc_id, right)
                 shuffled = _deterministic_shuffle(toks, doc_id)
-                wo_payload = {
-                    "tokens": shuffled,
-                    "hint_vi": f"Xếp thành câu đúng cho chủ điểm {topic}.",
-                    "source_kind": "grammar_lessons",
-                    "generator": "template_v1",
-                }
-                wo_key = {"accepted": [right, f"{right}."]}
                 specs.append({
                     "language_code": "en",
                     "level_code": level,
@@ -205,29 +242,34 @@ def build_candidate_specs(
                     "document_id": doc_id,
                     "topic": topic,
                     "error_type": err_type,
-                    "prompt_payload": wo_payload,
-                    "answer_key": wo_key,
-                    "explanation": f'Thứ tự đúng: "{right}."',
-                    "generation_meta": {"generator": "template_v1", "source_kind": "grammar_lessons"},
+                    "prompt_payload": {
+                        "tokens": shuffled,
+                        "hint_vi": f"Xếp thành câu đúng cho chủ điểm {topic}.",
+                        "source_kind": "grammar_lessons",
+                        "generator": "template_v1",
+                    },
+                    "answer_key": {"accepted": [right, f"{right}."]},
+                    "explanation": f'Thứ tự đúng: "{r_sent}"',
+                    "generation_meta": {
+                        "generator": "template_v1",
+                        "source_kind": "grammar_lessons",
+                        "source_key": sk,
+                    },
                 })
+            else:
+                rejected_by_rule["word_order_kids_phrase_rejected"] += 1
 
-        # 3) fix_the_sentence khi câu sai và câu đúng cùng số từ và chỉ khác đúng 1 vị trí
+        # 3) fix_the_sentence: wrong_index lưu CHỈ trong answer_key (KHÔNG gửi xuống client!)
         if wrong and right:
+            r_sent = right if right.endswith((".", "?", "!")) else f"{right}."
             w_toks = _tokenize_simple(wrong)
             r_toks = _tokenize_simple(right)
-            if len(w_toks) == len(r_toks) and len(w_toks) >= 3:
+            if is_complete_sentence(r_sent) and len(w_toks) == len(r_toks) and len(w_toks) >= 3:
                 diffs = [i for i, (a, b) in enumerate(zip(w_toks, r_toks)) if a.lower() != b.lower()]
                 if len(diffs) == 1:
                     idx = diffs[0]
-                    choices = list(dict.fromkeys([r_toks[idx], w_toks[idx]]))
-                    fix_payload = {
-                        "tokens": w_toks,
-                        "wrong_index": idx,
-                        "choices": choices,
-                        "source_kind": "grammar_lessons",
-                        "generator": "template_v1",
-                    }
-                    fix_key = {"accepted_replacements": [r_toks[idx]]}
+                    sk = _source_key(doc_id, right)
+                    choices = _deterministic_shuffle(list(dict.fromkeys([r_toks[idx], w_toks[idx]])), f"fx:{doc_id}")
                     specs.append({
                         "language_code": "en",
                         "level_code": level,
@@ -235,53 +277,85 @@ def build_candidate_specs(
                         "document_id": doc_id,
                         "topic": topic,
                         "error_type": err_type,
-                        "prompt_payload": fix_payload,
-                        "answer_key": fix_key,
-                        "explanation": f'Đổi "{w_toks[idx]}" thành "{r_toks[idx]}" → "{right}."',
-                        "generation_meta": {"generator": "template_v1", "source_kind": "grammar_lessons"},
+                        "prompt_payload": {
+                            "tokens": w_toks,
+                            "choices": choices,
+                            "source_kind": "grammar_lessons",
+                            "generator": "template_v1",
+                        },
+                        "answer_key": {
+                            "wrong_index": idx,
+                            "accepted_replacements": [r_toks[idx]],
+                        },
+                        "explanation": f'Đổi "{w_toks[idx]}" thành "{r_toks[idx]}" → "{r_sent}"',
+                        "generation_meta": {
+                            "generator": "template_v1",
+                            "source_kind": "grammar_lessons",
+                            "source_key": sk,
+                        },
                     })
 
-    # 4) listen_choose từ câu mẫu của 33 bài ngữ pháp (lấy 4 phương án cùng cấp độ)
-    for level, items in correct_sentences_by_level.items():
-        if len(items) < 4:
+    # 4) listen_choose: CHỈ câu hoàn chỉnh, distractor cùng độ dài ±2 từ và cùng loại câu
+    listen_per_doc: Counter[str] = Counter()
+    for doc_id, level, topic, sent in listen_pool:
+        if listen_per_doc[doc_id] >= 1:
             continue
-        for i, (doc_id, topic, right) in enumerate(items[:6]):
-            distractors = [items[(i + step) % len(items)][2] for step in (1, 2, 3)]
-            opts = list(dict.fromkeys([right, *distractors]))
-            if len(opts) < 3:
-                continue
-            opts = _deterministic_shuffle(opts[:4], f"lc:{doc_id}")
-            lc_payload = {
-                "speak_text": right,
+        target_len = len(sentence_word_tokens(sent))
+        target_kind = sentence_kind(sent)
+        same_level_distractors = [
+            s for (d, lv, _t, s) in listen_pool
+            if s.lower() != sent.lower()
+            and lv == level
+            and sentence_kind(s) == target_kind
+            and abs(len(sentence_word_tokens(s)) - target_len) <= 2
+        ]
+        if len(same_level_distractors) < 3:
+            # Bổ sung từ các cấp gần kề nhưng VẪN giữ nghiêm cùng độ dài ±2 từ và cùng loại câu
+            extra_distractors = [
+                s for (_d, _lv, _t, s) in listen_pool
+                if s.lower() != sent.lower()
+                and s not in same_level_distractors
+                and sentence_kind(s) == target_kind
+                and abs(len(sentence_word_tokens(s)) - target_len) <= 2
+            ]
+            same_level_distractors.extend(extra_distractors)
+
+        if len(same_level_distractors) < 3:
+            rejected_by_rule["listen_choose_insufficient_matched_distractors"] += 1
+            continue
+
+        chosen_distractors = _deterministic_shuffle(same_level_distractors, f"lcd:{doc_id}:{sent}")[:3]
+        opts = _deterministic_shuffle([sent, *chosen_distractors], f"lco:{doc_id}:{sent}")
+        sk = _source_key(doc_id, sent)
+        listen_per_doc[doc_id] += 1
+        specs.append({
+            "language_code": "en",
+            "level_code": level,
+            "exercise_type": "listen_choose",
+            "document_id": doc_id,
+            "topic": topic,
+            "error_type": _guess_error_type(topic),
+            "prompt_payload": {
+                "speak_text": sent,
                 "options": opts,
                 "question": "Nghe câu tiếng Anh và chọn đúng câu bạn nghe được.",
                 "source_kind": "grammar_lessons",
                 "generator": "template_v1",
-            }
-            lc_key = {"answer": right}
-            specs.append({
-                "language_code": "en",
-                "level_code": level,
-                "exercise_type": "listen_choose",
-                "document_id": doc_id,
-                "topic": topic,
-                "error_type": _guess_error_type(topic),
-                "prompt_payload": lc_payload,
-                "answer_key": lc_key,
-                "explanation": f'Câu vừa nghe là: "{right}."',
-                "generation_meta": {"generator": "template_v1", "source_kind": "grammar_lessons"},
-            })
+            },
+            "answer_key": {"answer": sent},
+            "explanation": f'Câu vừa nghe là: "{sent}"',
+            "generation_meta": {
+                "generator": "template_v1",
+                "source_kind": "grammar_lessons",
+                "source_key": sk,
+            },
+        })
 
-    # 5) match_pairs & listen_choose từ kids_topics_v1.json (CHỈ khi cờ/trạng thái duyệt cho phép)
+    # 5) match_pairs & listen_choose (câu ví dụ đầy đủ) từ kids_topics_v1.json (CHỈ khi cờ/duyệt cho phép)
     if include_kids_topics and kids_topics_path.exists():
         kt_data = json.loads(kids_topics_path.read_text(encoding="utf-8"))
         kt_status = str(kt_data.get("review_status", "unreviewed"))
         topics = kt_data.get("topics") or []
-        all_words = [
-            (t["id"], t["name_vi"], w)
-            for t in topics
-            for w in (t.get("words") or [])
-        ]
         for t in topics:
             words = list(t.get("words") or [])[:4]
             if len(words) < 4:
@@ -290,16 +364,6 @@ def build_candidate_specs(
             left_items = [str(w["word"]) for w in words]
             right_items = _deterministic_shuffle([str(w["meaning_vi"]) for w in words], f"mp:{t['id']}")
             icons = {str(w["word"]): str(w["svg_icon"]) for w in words if w.get("svg_icon")}
-            mp_payload = {
-                "left": left_items,
-                "right": right_items,
-                "icons": icons,
-                "topic_id": t["id"],
-                "source_kind": "kids_topics",
-                "source_review_status": kt_status,
-                "generator": "template_v1",
-            }
-            mp_key = {"pairs": pairs}
             specs.append({
                 "language_code": "en",
                 "level_code": "A1",
@@ -307,42 +371,22 @@ def build_candidate_specs(
                 "document_id": "gram-en-a1-articles-003",
                 "topic": f"Từ vựng: {t['name_vi']}",
                 "error_type": "vocabulary",
-                "prompt_payload": mp_payload,
-                "answer_key": mp_key,
+                "prompt_payload": {
+                    "left": left_items,
+                    "right": right_items,
+                    "icons": icons,
+                    "topic_id": t["id"],
+                    "source_kind": "kids_topics",
+                    "source_review_status": kt_status,
+                    "generator": "template_v1",
+                },
+                "answer_key": {"pairs": pairs},
                 "explanation": "Nối đúng mỗi từ tiếng Anh với nghĩa tiếng Việt tương ứng.",
-                "generation_meta": {"generator": "template_v1", "source_kind": "kids_topics"},
-            })
-
-            # listen_choose cho từ đầu tiên có svg_icon của chủ đề
-            w0 = words[0]
-            distractor_words = [
-                str(other_w["word"])
-                for other_tid, _, other_w in all_words
-                if str(other_w["word"]).lower() != str(w0["word"]).lower()
-            ][:3]
-            opts = _deterministic_shuffle([str(w0["word"]), *distractor_words], f"ktlc:{t['id']}")
-            ktlc_payload = {
-                "speak_text": str(w0["word"]),
-                "options": opts,
-                "question": f'Nghe từ tiếng Anh (nghĩa: "{w0["meaning_vi"]}") và chọn đáp án đúng.',
-                "svg_icon": w0.get("svg_icon"),
-                "topic_id": t["id"],
-                "source_kind": "kids_topics",
-                "source_review_status": kt_status,
-                "generator": "template_v1",
-            }
-            ktlc_key = {"answer": str(w0["word"])}
-            specs.append({
-                "language_code": "en",
-                "level_code": "A1",
-                "exercise_type": "listen_choose",
-                "document_id": "gram-en-a1-articles-003",
-                "topic": f"Từ vựng: {t['name_vi']}",
-                "error_type": "vocabulary",
-                "prompt_payload": ktlc_payload,
-                "answer_key": ktlc_key,
-                "explanation": f'{w0["word"]} có nghĩa là "{w0["meaning_vi"]}".',
-                "generation_meta": {"generator": "template_v1", "source_kind": "kids_topics"},
+                "generation_meta": {
+                    "generator": "template_v1",
+                    "source_kind": "kids_topics",
+                    "source_key": _source_key(f"kids:{t['id']}", ",".join(left_items)),
+                },
             })
 
     # Lọc qua validator + bộ lọc an toàn trẻ em + gắn content_hash
@@ -351,12 +395,15 @@ def build_candidate_specs(
     for spec in specs:
         errs = validate_kids_exercise(spec["exercise_type"], spec["prompt_payload"], spec["answer_key"])
         if errs:
+            for e in errs:
+                rejected_by_rule[f"validator:{e}"] += 1
             continue
         blob = json.dumps(
             [spec["prompt_payload"], spec["answer_key"], spec["explanation"]],
             ensure_ascii=False,
         )
         if not is_child_safe_text(blob):
+            rejected_by_rule["child_safety_rejected"] += 1
             continue
         ch = _content_hash(spec["exercise_type"], spec["document_id"], spec["prompt_payload"], spec["answer_key"])
         if ch in seen_hashes:
@@ -364,7 +411,101 @@ def build_candidate_specs(
         seen_hashes.add(ch)
         spec["content_hash"] = ch
         valid_specs.append(spec)
-    return valid_specs
+
+    stats = {
+        "rejected_by_rule": dict(sorted(rejected_by_rule.items())),
+        "total_rejected": sum(rejected_by_rule.values()),
+    }
+    return valid_specs, stats
+
+
+def build_candidate_specs(
+    *,
+    include_kids_topics: bool,
+    grammar_path: Path = GRAMMAR_PATH,
+    kids_topics_path: Path = KIDS_TOPICS_PATH,
+) -> list[dict]:
+    specs, _ = build_candidate_specs_with_stats(
+        include_kids_topics=include_kids_topics,
+        grammar_path=grammar_path,
+        kids_topics_path=kids_topics_path,
+    )
+    return specs
+
+
+def rebuild_template_exercises(
+    session: Session,
+    specs: list[dict],
+    *,
+    dry_run: bool,
+) -> dict:
+    """Tuần 12C (Mục 4): Sinh lại an toàn các bài `generator=template_v1`.
+
+    Chỉ đánh dấu `rejected_by_human` các bài `template_v1` đang `review_status="unreviewed"`
+    và CHƯA có lượt làm bài (`exercise_attempts`). Tuyệt đối KHÔNG đụng bài Gemini, bài `approved`,
+    hay bài đã có lượt làm.
+    """
+    attempted_ids = set(session.scalars(select(ExerciseAttempt.exercise_id).distinct()))
+    all_exercises = list(session.scalars(select(Exercise)))
+    new_by_hash = {s["content_hash"]: s for s in specs}
+
+    eligible_to_retire: list[Exercise] = []
+    kept_valid_old: list[Exercise] = []
+    protected_gemini = 0
+    protected_approved = 0
+    protected_attempted = 0
+    already_rejected = 0
+
+    for ex in all_exercises:
+        meta = ex.generation_meta if isinstance(ex.generation_meta, dict) else {}
+        if meta.get("generator") != "template_v1":
+            protected_gemini += 1
+            continue
+        if ex.review_status == "approved":
+            protected_approved += 1
+            continue
+        if ex.review_status == "rejected_by_human":
+            already_rejected += 1
+            continue
+        if ex.exercise_id in attempted_ids:
+            protected_attempted += 1
+            continue
+        if ex.review_status == "unreviewed":
+            if ex.content_hash in new_by_hash:
+                kept_valid_old.append(ex)
+            else:
+                eligible_to_retire.append(ex)
+
+    retire_by_type = Counter(f"{ex.exercise_type}:{ex.level_code}" for ex in eligible_to_retire)
+
+    if not dry_run:
+        for ex in eligible_to_retire:
+            ex.review_status = "rejected_by_human"
+            ex.reviewed_by = "rebuild_template_v1"
+        for ex in kept_valid_old:
+            # Bổ sung source_key vào generation_meta cho các bài hợp lệ được giữ lại
+            ex.generation_meta = new_by_hash[ex.content_hash]["generation_meta"]
+        session.flush()
+
+    insert_res = insert_specs(session, specs, dry_run=dry_run)
+    listen_count = sum(1 for s in specs if s["exercise_type"] == "listen_choose")
+
+    return {
+        "mode": "rebuild",
+        "dry_run": dry_run,
+        "eligible_old_template_v1_to_retire": len(eligible_to_retire),
+        "kept_valid_template_v1_updated_meta": len(kept_valid_old),
+        "retire_by_type_level": dict(sorted(retire_by_type.items())),
+        "protected": {
+            "non_template_or_gemini": protected_gemini,
+            "approved_template_v1": protected_approved,
+            "attempted_template_v1": protected_attempted,
+            "already_rejected_template_v1": already_rejected,
+        },
+        "new_specs": insert_res,
+        "listen_choose_count": listen_count,
+        "listen_choose_below_8_warning": listen_count < 8,
+    }
 
 
 def insert_specs(session: Session, specs: list[dict], *, dry_run: bool) -> dict:
@@ -414,9 +555,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Sinh 5 dạng bài tập trẻ em tất định (0 LLM, template_v1).")
     parser.add_argument("--dry-run", action="store_true", help="Chỉ kiểm tra và đếm, không ghi DB.")
     parser.add_argument(
+        "--rebuild",
+        action="store_true",
+        help="Đánh dấu rejected_by_human các bài template_v1 unreviewed chưa có attempt rồi sinh lại bộ mới.",
+    )
+    parser.add_argument(
         "--include-unreviewed-topics",
         action="store_true",
-        help="Sinh thêm match_pairs/listen_choose từ kids_topics_v1.json dù đang unreviewed (mặc định theo SHOW_UNREVIEWED_CONTENT).",
+        help="Sinh thêm match_pairs từ kids_topics_v1.json dù đang unreviewed (mặc định theo SHOW_UNREVIEWED_CONTENT).",
     )
     parser.add_argument(
         "--export-csv",
@@ -433,11 +579,15 @@ def main() -> None:
         kt_approved = str(kt_data.get("review_status", "unreviewed")) == "approved"
 
     include_topics = kt_approved or settings.show_unreviewed_content or args.include_unreviewed_topics
-    specs = build_candidate_specs(include_kids_topics=include_topics)
+    specs, stats = build_candidate_specs_with_stats(include_kids_topics=include_topics)
 
     SessionLocal = get_sessionmaker()
     with SessionLocal() as db:
-        summary = insert_specs(db, specs, dry_run=args.dry_run)
+        if args.rebuild:
+            summary = rebuild_template_exercises(db, specs, dry_run=args.dry_run)
+        else:
+            summary = insert_specs(db, specs, dry_run=args.dry_run)
+        summary["filter_stats"] = stats
         if args.export_csv and not args.dry_run:
             from review_exercises_csv import export_unreviewed_csv  # type: ignore
 
