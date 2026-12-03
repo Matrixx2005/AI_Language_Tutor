@@ -340,7 +340,7 @@ def create_practice_set(
             "document_id": ex_by_id[item.exercise_id].document_id,
             "exercise_type": ex_by_id[item.exercise_id].exercise_type,
             "error_type": ex_by_id[item.exercise_id].error_type,
-            "prompt": ex_by_id[item.exercise_id].prompt_payload,
+            "prompt": ex_svc.sanitize_public_prompt(ex_by_id[item.exercise_id].prompt_payload),
         }
         for item in result.items
         if item.exercise_id in ex_by_id

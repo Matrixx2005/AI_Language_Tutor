@@ -49,12 +49,34 @@ def _visible_query(language_code: str):
     return q
 
 
+# Tuần 12C (Mục 2): Khóa đáp án tuyệt đối không được gửi xuống client trong prompt công khai.
+FORBIDDEN_PUBLIC_PROMPT_KEYS: frozenset[str] = frozenset({
+    "answer",
+    "accepted",
+    "accepted_replacements",
+    "accepted_sentences",
+    "wrong_index",
+    "explanation",
+    "correct_answers",
+    "answer_key",
+    "reference",
+    "pairs",
+})
+
+
+def sanitize_public_prompt(payload: dict | None) -> dict:
+    """Lọc sạch mọi khóa đáp án/giải thích khỏi prompt_payload trước khi trả về trình duyệt."""
+    if not isinstance(payload, dict):
+        return {}
+    return {k: v for k, v in payload.items() if k not in FORBIDDEN_PUBLIC_PROMPT_KEYS}
+
+
 def public_exercise(ex: Exercise) -> dict:
-    """Phần công khai của bài tập — tuyệt đối không có answer_key/explanation."""
+    """Phần công khai của bài tập — tuyệt đối không có answer_key/explanation/wrong_index."""
     return {
         "exercise_id": ex.exercise_id, "language_code": ex.language_code, "level_code": ex.level_code,
         "exercise_type": ex.exercise_type, "document_id": ex.document_id, "topic": ex.topic,
-        "prompt": ex.prompt_payload, "review_status": ex.review_status,
+        "prompt": sanitize_public_prompt(ex.prompt_payload), "review_status": ex.review_status,
     }
 
 
@@ -99,7 +121,7 @@ def attempt_view(attempt: ExerciseAttempt, ex: Exercise) -> dict:
         "graded_by": attempt.graded_by, "is_correct": attempt.is_correct, "score": attempt.score,
         "feedback": attempt.feedback or {}, "error_types": attempt.error_types or [], "created_at": attempt.created_at,
         "answer": attempt.answer,
-        "exercise_type": ex.exercise_type, "document_id": ex.document_id, "prompt": ex.prompt_payload,
+        "exercise_type": ex.exercise_type, "document_id": ex.document_id, "prompt": sanitize_public_prompt(ex.prompt_payload),
         # C0.2: đáp án/giải thích CHỈ khi đã chấm xong (bài 'pending' có thể còn đang chờ AI chấm).
         "solution": solution(ex) if attempt.grading_status == "graded" else None,
     }
