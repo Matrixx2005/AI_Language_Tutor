@@ -31,9 +31,11 @@ from app.llm.errors import LLMError
 from app.llm.safety import filter_output, make_session_canary, redact_pii, redact_pii_checked, should_regenerate
 from app.llm.service import LLMService
 from app.llm.tutor_v2 import (
+    ANALYZE_FALLBACK_VI,
     ANALYZE_MAX_CHARS,
     ANALYZE_MAX_SENTENCES,
     detect_tutor_mode,
+    looks_like_raw_json,
     parse_and_validate_analysis,
     render_analysis_plain_text,
     split_sentences_for_analysis,
@@ -464,7 +466,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     language_code = chat.language_code
     history = _strip_history_citations(build_history(_recent_messages(db, chat_id), settings.chat_history_turns))
     level_code = user.profile.current_level_code if user.profile else (chat.level_code or "")
-    age_group = user.profile.age_group if user.profile else "adult"
+    age_group = getattr(user.profile, "age_group", "adult") if user.profile else "adult"
     user_id = user.user_id
     # C5: hồ sơ người học (chỉ dữ liệu của chính người này) + bài làm được hỏi (nếu có) — đọc trước khi commit.
     extra_context = learning.learner_context_text(db, user, language_code) if settings.learner_context_in_tutor else ""
@@ -553,7 +555,10 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     safe_content, pii_redacted = redact_pii_checked(content)
     if pii_redacted:
         logger.info("chat pii_redacted session=%s", chat_id)
-    request = LLMRequest(system_prompt=system_prompt, messages=(*safe_history, ChatMessage("user", safe_content)))
+    request = LLMRequest(
+        system_prompt=system_prompt,
+        messages=(*safe_history, ChatMessage("user", safe_content)),
+    )
     try:
         result: LLMResult = llm.generate(request)
     except LLMError as error:
@@ -600,7 +605,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
                     retry_req = LLMRequest(
                         system_prompt=(
                             f"{system_prompt}\n"
-                            "Đầu ra trước không đúng lược đồ JSON. Chỉ trả về MỘT đối tượng JSON hợp lệ đúng khóa đã yêu cầu, không kèm giải thích ngoài JSON."
+                            "Đầu ra trước không đúng lược đồ JSON. Chỉ trả về MỘT đối tượng JSON hợp lệ, gọn (không xuống dòng thừa, không kèm giải thích ngoài JSON)."
                         ),
                         messages=request.messages,
                     )
@@ -610,7 +615,11 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
                     except LLMError:
                         pass
                 analysis_unstructured = True
-                candidate_text = result.text
+                candidate_text = (
+                    ANALYZE_FALLBACK_VI
+                    if (result.truncated or looks_like_raw_json(result.text))
+                    else result.text
+                )
             else:
                 analysis_dict = parsed_analysis.model_dump()
                 candidate_text = render_analysis_plain_text(parsed_analysis, level_code=level_code)

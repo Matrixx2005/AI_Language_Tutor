@@ -179,6 +179,23 @@ def test_process_turn_analyze_text_regenerates_once_then_falls_back_and_never_au
     assert not any(isinstance(obj, ErrorEvent) for obj in added)
 
 
+def test_process_turn_analyze_text_never_leaks_truncated_raw_json():
+    from app.llm.tutor_v2 import ANALYZE_FALLBACK_VI
+
+    db, user, chat, _added = _fake_db_and_user()
+    broken_json = '{\n"sentences": [\n{\n"sentence": "i will play football tomorrow",\n"is_correct": false,\n"errors": [\n{'
+    fake = FakeLLM(steps=[Reply(broken_json, truncated=True), Reply(broken_json, truncated=True)])
+    llm = LLMService(fake, model="fake-model")
+    settings = Settings(chat_max_regenerations=1, learner_context_in_tutor=False, tutor_v2_enabled=True)
+    rag = chat_service._RagRequest("llm_only", None, tutor_mode="analyze_text")
+
+    _, assistant = chat_service._process_turn(db, llm, user, chat, "i will play football tomorrow", settings, None, rag)
+    assert assistant._analysis is None
+    assert assistant._analysis_unstructured is True
+    assert assistant.content == ANALYZE_FALLBACK_VI
+    assert '"sentences"' not in assistant.content
+
+
 def test_process_turn_analyze_text_redacts_pii_and_filters_output_with_canary():
     db, user, chat, added = _fake_db_and_user()
     unsafe_json = json.loads(_valid_analysis_json(is_correct=False))

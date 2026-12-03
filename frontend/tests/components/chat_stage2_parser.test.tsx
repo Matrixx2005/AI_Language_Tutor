@@ -121,4 +121,15 @@ describe('Giai đoạn 2 — Parser đọc mẫu trả lời plain-text 4 loại
     expect(screen.queryByTestId('card-structure')).toBeNull()
     expect(screen.queryByTestId('card-mistakes')).toBeNull()
   })
+
+  it('chặn không hiển thị JSON thô bị cắt dở từ analyze_text ra bong bóng chat', () => {
+    const brokenJson = '{\n"sentences": [\n{\n"sentence": "i will play football tomorrow",\n"is_correct": false,\n"errors": [\n{'
+    const parsed = parseTutorResponseCards(brokenJson)
+    expect(parsed.lead).toHaveLength(1)
+    expect(parsed.lead[0].map((x) => x.text).join('')).toContain('gián đoạn')
+
+    render(<ChatTutorCards messageId="m6" content={brokenJson} sources={[]} />)
+    expect(screen.getByText(/bị gián đoạn/i)).toBeTruthy()
+    expect(screen.queryByText(/"sentences"/)).toBeNull()
+  })
 })

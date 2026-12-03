@@ -31,6 +31,17 @@ ANALYZE_MAX_CHARS = 600
 ANALYZE_MAX_SENTENCES = 6
 MAX_EXAMPLES_EXPLAIN = 3
 MAX_EXAMPLES_V2 = 5
+ANALYZE_FALLBACK_VI = (
+    "Mình chưa thể phân tích trọn vẹn câu này lúc này. "
+    "Bạn hãy bấm gửi lại hoặc tách ngắn câu hơn để mình kiểm tra giúp nhé!"
+)
+
+_RAW_JSON_HINT_RE = re.compile(r'^\s*(?:\{|```(?:json)?\s*\{)|"(?:sentences|is_correct|errors|corrected_sentence)"\s*:', re.IGNORECASE)
+
+
+def looks_like_raw_json(text: str) -> bool:
+    """Phát hiện văn bản JSON thô hoặc JSON bị cắt dở để KHÔNG bao giờ đổ thẳng ra bong bóng chat."""
+    return bool(_RAW_JSON_HINT_RE.search(text or ""))
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
 _FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)

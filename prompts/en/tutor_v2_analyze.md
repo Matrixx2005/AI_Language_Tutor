@@ -15,7 +15,7 @@ STRICT RULES:
 8. Give a rough CEFR estimate ("A1", "A2", "B1", "B2", or "unknown") with confidence ("low", "medium", or "high") and clearly state in "disclaimer_vi" that this is only a rough estimate.
 9. ONLY include integers in "related_lesson_citations" if a <<<TAI_LIEU>>> block is provided below and the citation number matches a provided document [n]. Otherwise leave "related_lesson_citations": [].
 10. Do NOT cite external books, websites, or dictionaries. Do NOT use Markdown (*, #, backticks) inside any string field.
-11. Return ONLY a valid JSON object (no surrounding prose, no code fences) with this exact schema:
+11. Return ONLY one complete, compact, valid JSON object (no surrounding prose, no code fences, no unnecessary whitespace/newlines) with this exact schema:
 {
   "sentences": [
     {

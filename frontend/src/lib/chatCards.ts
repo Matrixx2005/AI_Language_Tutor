@@ -142,6 +142,9 @@ function splitMistakeLine(raw: string): ParsedMistake | null {
   return { wrong, right, reason }
 }
 
+const RAW_ANALYSIS_JSON_RE =
+  /^\s*(?:\{|```(?:json)?\s*\{)[\s\S]*"(?:sentences|is_correct|errors|corrected_sentence)"/i
+
 /**
  * Tách câu trả lời văn bản thuần/Markdown từ backend thành các thẻ tập trung.
  * Không bịa nội dung; mục nào không có dữ liệu thì để rỗng/null.
@@ -150,6 +153,16 @@ export function parseTutorResponseCards(content: string): TutorCardSections {
   const text = (content || '').replace(/\r\n?/g, '\n').trim()
   if (!text) {
     return { lead: [], structure: [], examples: [], mistakes: [], quiz: null, extra: [] }
+  }
+  if (RAW_ANALYSIS_JSON_RE.test(text)) {
+    return {
+      lead: [parseInline('Nội dung phân tích này bị gián đoạn. Bạn hãy gửi lại câu để mình kiểm tra giúp nhé!')],
+      structure: [],
+      examples: [],
+      mistakes: [],
+      quiz: null,
+      extra: [],
+    }
   }
 
   const buckets: Record<SectionKey, string[]> = {
