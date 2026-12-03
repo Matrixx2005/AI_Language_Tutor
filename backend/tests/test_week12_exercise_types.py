@@ -29,12 +29,20 @@ def test_all_5_kids_types_validate_and_grade_by_rules():
     assert grade_rule("true_false", tf_p, tf_k, {"text": "true"}, cfg).is_correct is True
     assert grade_rule("true_false", tf_p, tf_k, {"text": "false"}, cfg).is_correct is False
 
-    # 3) listen_choose
-    lc_p = {"speak_text": "I have a blue bag.", "options": ["blue bag", "red hat", "green pen", "yellow cup"]}
-    lc_k = {"answer": "blue bag"}
+    # 3) listen_choose (câu hoàn chỉnh + cùng độ dài ±2 từ)
+    lc_p = {
+        "speak_text": "I have a blue bag.",
+        "options": [
+            "I have a blue bag.",
+            "She has a red hat.",
+            "He has a green pen.",
+            "We have a yellow cup.",
+        ],
+    }
+    lc_k = {"answer": "I have a blue bag."}
     assert validate_kids_exercise("listen_choose", lc_p, lc_k) == []
-    assert grade_rule("listen_choose", lc_p, lc_k, {"text": "Blue bag!"}, cfg).is_correct is True
-    assert grade_rule("listen_choose", lc_p, lc_k, {"text": "red hat"}, cfg).is_correct is False
+    assert grade_rule("listen_choose", lc_p, lc_k, {"text": "I have a blue bag!"}, cfg).is_correct is True
+    assert grade_rule("listen_choose", lc_p, lc_k, {"text": "She has a red hat."}, cfg).is_correct is False
 
     # 4) word_order_kids
     wo_p = {"tokens": ["like", "I", "apples", "red"]}
