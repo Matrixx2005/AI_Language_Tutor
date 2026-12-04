@@ -78,7 +78,7 @@ class ExerciseAttempt(Base):
 class ErrorEvent(Base):
     __tablename__ = "error_events"
     __table_args__ = (
-        CheckConstraint("source IN ('exercise', 'chat_analysis')", name="error_event_source_valid"),
+        CheckConstraint("source IN ('exercise', 'chat_analysis', 'teacher')", name="error_event_source_valid"),
         Index("ix_error_events_user_created", "user_id", "created_at"),
     )
 

@@ -47,3 +47,10 @@ export function badgeText(count: number | null | undefined): string | null {
   if (count == null || count <= 0 || !Number.isFinite(count)) return null
   return count > 9 ? '9+' : String(Math.floor(count))
 }
+
+/** Tuần 13 (sau đăng ký): mục "Giáo viên ảo" chỉ xuất hiện trong "Xem thêm" khi máy chủ bật TEACHER_ENABLED. */
+export const TEACHER_NAV: MoreAction = { kind: 'link', to: '/teacher', label: 'Giáo viên ảo (nói chuyện)' }
+
+export function moreNavItems(teacherEnabled: boolean): MoreAction[] {
+  return teacherEnabled ? [TEACHER_NAV, ...MORE_NAV] : MORE_NAV
+}

@@ -57,6 +57,7 @@ class AppLimits:
     week10_minute: SlidingWindowLimiter = field(init=False)
     buddy_update_hour: SlidingWindowLimiter = field(init=False)
     practice_set_hour: SlidingWindowLimiter = field(init=False)
+    teacher_minute: SlidingWindowLimiter = field(init=False)
     llm_global_minute: SlidingWindowLimiter = field(init=False)
     login_email: SlidingWindowLimiter = field(init=False)
     login_ip: SlidingWindowLimiter = field(init=False)
@@ -74,6 +75,7 @@ class AppLimits:
         self.week10_minute = SlidingWindowLimiter(s.week10_action_per_minute, 60, clock=c)
         self.buddy_update_hour = SlidingWindowLimiter(20, 3600, clock=c)
         self.practice_set_hour = SlidingWindowLimiter(20, 3600, clock=c)
+        self.teacher_minute = SlidingWindowLimiter(s.teacher_per_minute, 60, clock=c)  # Tuần 13
         self.llm_global_minute = SlidingWindowLimiter(s.llm_global_per_minute, 60, clock=c)
         self.login_email = SlidingWindowLimiter(s.auth_login_fails_per_email, s.auth_login_window_seconds, clock=c)
         self.login_ip = SlidingWindowLimiter(s.auth_login_fails_per_ip, s.auth_login_window_seconds, clock=c)

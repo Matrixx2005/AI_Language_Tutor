@@ -6,7 +6,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AlertTriangle, BookOpenCheck, ChevronsLeft, ChevronsRight, Ellipsis, MessagesSquare, Repeat, Sprout } from 'lucide-react'
-import { activeMainNav, badgeText, MAIN_NAV, MORE_NAV, type NavItem } from '../../lib/nav'
+import { activeMainNav, badgeText, MAIN_NAV, moreNavItems, type NavItem } from '../../lib/nav'
+import { useTeacherFeature } from '../../hooks/useFeatures'
 import { useBuddy } from '../../lib/buddy'
 import { Buddy } from '../buddy/Buddy'
 
@@ -34,6 +35,7 @@ export function MoreMenu({ onAction, compact = false, placement = 'up' }: { onAc
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const location = useLocation()
+  const teacherEnabled = useTeacherFeature()
   useEffect(() => setOpen(false), [location.pathname])
   useEffect(() => {
     if (!open) return
@@ -52,7 +54,7 @@ export function MoreMenu({ onAction, compact = false, placement = 'up' }: { onAc
       </button>
       {open && (
         <ul id="more-menu" className={`more-menu ${placement === 'up' ? 'more-menu-up' : 'more-menu-down'}`}>
-          {MORE_NAV.map((m) => (
+          {moreNavItems(teacherEnabled).map((m) => (
             <li key={m.label}>
               {m.kind === 'link'
                 ? <Link to={m.to} className="more-item">{m.label}</Link>

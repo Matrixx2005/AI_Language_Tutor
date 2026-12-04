@@ -6,6 +6,7 @@ from app.models.invite import InviteCodeUsage
 from app.models.learning import LlmUsage, ReviewItem, TopicMastery
 from app.models.learner_profile import LearnerProfile
 from app.models.placement import PlacementResult, Question
+from app.models.teacher import TeacherSession, TeacherTurn
 from app.models.user import User
 from app.models.week10 import (
     DailyPlanCompletion,
@@ -19,5 +20,5 @@ __all__ = [
     "ChatMessageRow", "ChatSession", "DailyPlanCompletion", "DictationAttempt", "DictationFlag",
     "ErrorEvent", "Exercise", "ExerciseAttempt", "Feedback", "InviteCodeUsage", "LlmUsage",
     "ReviewItem", "StoryPackAttempt", "TopicMastery", "LearnerProfile", "PlacementResult",
-    "Question", "User", "VocabProgress",
+    "Question", "TeacherSession", "TeacherTurn", "User", "VocabProgress",
 ]

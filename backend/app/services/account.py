@@ -1,7 +1,8 @@
 """Tuần 8: xóa tài khoản và toàn bộ dữ liệu học tập của chính người dùng (KNOWN_RISKS R9, PRIVACY_NOTES mục 4).
 
 Xóa trong MỘT transaction, theo thứ tự khóa ngoại (các FK tới users phần lớn là RESTRICT):
-feedback → error_events → review_items → topic_mastery → chat_messages → chat_sessions → exercise_attempts →
+feedback → error_events → review_items → topic_mastery → chat_messages → chat_sessions → teacher_turns →
+teacher_sessions (Tuần 13) → exercise_attempts →
 placement_results → learner_profiles → users.
 
 `llm_usage` là sổ hạn mức/ngân sách và KHÔNG chứa nội dung: giữ lại, chỉ bỏ liên kết (`user_id = NULL`), giống
@@ -31,6 +32,8 @@ from app.models import (
     PlacementResult,
     ReviewItem,
     StoryPackAttempt,
+    TeacherSession,
+    TeacherTurn,
     TopicMastery,
     User,
     VocabProgress,
@@ -59,6 +62,9 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
     own_sessions = select(ChatSession.session_id).where(ChatSession.user_id == uid)
     _delete("chat_messages", delete(ChatMessageRow).where(ChatMessageRow.session_id.in_(own_sessions)))
     _delete("chat_sessions", delete(ChatSession).where(ChatSession.user_id == uid))
+    own_teacher = select(TeacherSession.session_id).where(TeacherSession.user_id == uid)
+    _delete("teacher_turns", delete(TeacherTurn).where(TeacherTurn.session_id.in_(own_teacher)))
+    _delete("teacher_sessions", delete(TeacherSession).where(TeacherSession.user_id == uid))
     _delete("exercise_attempts", delete(ExerciseAttempt).where(ExerciseAttempt.user_id == uid))
     _delete("placement_results", delete(PlacementResult).where(PlacementResult.user_id == uid))
     counts["llm_usage_unlinked"] = session.execute(
@@ -105,6 +111,16 @@ def export_account_data(session: Session, user: User) -> dict:
     dictation_rows = list(session.scalars(select(DictationAttempt).where(DictationAttempt.user_id == uid).order_by(DictationAttempt.created_at.asc())))
     dictation_flag_rows = list(session.scalars(select(DictationFlag).where(DictationFlag.user_id == uid).order_by(DictationFlag.created_at.asc())))
     pack_rows = list(session.scalars(select(StoryPackAttempt).where(StoryPackAttempt.user_id == uid).order_by(StoryPackAttempt.created_at.asc())))
+    teacher_rows = list(session.scalars(select(TeacherSession).where(TeacherSession.user_id == uid).order_by(TeacherSession.created_at.asc())))
+    teacher_sessions = []
+    for ts in teacher_rows:
+        turns = list(session.scalars(select(TeacherTurn).where(TeacherTurn.session_id == ts.session_id).order_by(TeacherTurn.turn_index.asc(), TeacherTurn.created_at.asc())))
+        teacher_sessions.append({
+            "session_id": str(ts.session_id), "scenario_id": ts.scenario_id, "status": ts.status, "goals": ts.goals,
+            "turn_count": ts.turn_count, "created_at": _iso(ts.created_at), "ended_at": _iso(ts.ended_at), "summary": ts.summary,
+            "turns": [{"turn_index": t.turn_index, "role": t.role, "content": t.content, "corrections": t.corrections,
+                       "created_at": _iso(t.created_at)} for t in turns],
+        })
     daily_rows = list(session.scalars(select(DailyPlanCompletion).where(DailyPlanCompletion.user_id == uid).order_by(DailyPlanCompletion.completed_at.asc())))
 
     return {
@@ -170,6 +186,7 @@ def export_account_data(session: Session, user: User) -> dict:
             {"pack_id": p.pack_id, "score": p.score, "correct_count": p.correct_count, "total_questions": p.total_questions, "created_at": _iso(p.created_at)}
             for p in pack_rows
         ],
+        "teacher_sessions": teacher_sessions,
         "daily_plan_completions": [
             {"plan_date": dp.plan_date, "steps_completed": dp.steps_completed, "steps_total": dp.steps_total, "completed_at": _iso(dp.completed_at)}
             for dp in daily_rows

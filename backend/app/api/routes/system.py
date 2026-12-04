@@ -46,6 +46,8 @@ def system_status(db: DbSession) -> dict:
         "qdrant": "ok" if _qdrant_ok(settings.qdrant_url) else ("error" if rag_used else "unavailable"),
         "invite_required": settings.invite_required,
         "data_retention_days": settings.data_retention_days,
+        # Tuần 13 (sau đăng ký): cờ tính năng công khai để giao diện hiện/ẩn mục menu (không chứa bí mật).
+        "features": {"teacher": settings.teacher_enabled},
         "limits": {
             "chat_max_message_chars": settings.chat_max_message_chars,
             "chat_user_per_minute": settings.chat_user_per_minute,

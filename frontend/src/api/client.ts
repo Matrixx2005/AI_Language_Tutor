@@ -386,6 +386,42 @@ class ApiClient {
     })
   }
 
+  // ---- Tuần 13 (sau đăng ký): Giáo viên ảo bản chữ ----
+  async getFeatures(): Promise<{ teacher: boolean }> {
+    try {
+      const response = await fetch(`${API_BASE_URL}/system/status`, { headers: { Accept: 'application/json' } })
+      if (!response.ok) return { teacher: false }
+      const data = (await response.json()) as { features?: { teacher?: boolean } }
+      return { teacher: data.features?.teacher === true }
+    } catch {
+      return { teacher: false }
+    }
+  }
+
+  teacherScenarios() {
+    return this.request<import('../lib/teacher').TeacherScenarioList>('/teacher/scenarios')
+  }
+
+  createTeacherSession(scenarioId: string) {
+    return this.request<import('../lib/teacher').TeacherSessionState>('/teacher/sessions', {
+      method: 'POST',
+      body: JSON.stringify({ scenario_id: scenarioId }),
+    })
+  }
+
+  sendTeacherTurn(sessionId: string, content: string) {
+    return this.request<import('../lib/teacher').TeacherTurnResult>(`/teacher/sessions/${encodeURIComponent(sessionId)}/turn`, {
+      method: 'POST',
+      body: JSON.stringify({ content }),
+    })
+  }
+
+  endTeacherSession(sessionId: string) {
+    return this.request<import('../lib/teacher').TeacherSessionState>(`/teacher/sessions/${encodeURIComponent(sessionId)}/end`, {
+      method: 'POST',
+    })
+  }
+
   chatQuickReplies(tutorMode: string = 'free_chat') {
     return this.request<{ tutor_mode: string; quick_replies: import('../types').QuickReplyItem[] }>(
       `/chat/quick-replies?tutor_mode=${encodeURIComponent(tutorMode)}`,

@@ -18,6 +18,8 @@ import { ReviewPage } from './pages/ReviewPage'
 
 // Tách chunk riêng cho trang đăng nhập/đăng ký để đo dung lượng và tải nhanh khi chưa đăng nhập.
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })))
+// Tuần 13 (sau đăng ký): Giáo viên ảo tách chunk riêng, chỉ tải khi mở /teacher.
+const TeacherPage = lazy(() => import('./pages/TeacherPage').then((m) => ({ default: m.TeacherPage })))
 
 export default function App() {
   return <AppLayout><Routes>
@@ -37,6 +39,7 @@ export default function App() {
     <Route path="/packs/:packId/print" element={<ProtectedRoute><PackPrintPage /></ProtectedRoute>} />
     <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
     <Route path="/errors" element={<ProtectedRoute><ErrorsPage /></ProtectedRoute>} />
+    <Route path="/teacher" element={<ProtectedRoute><Suspense fallback={null}><TeacherPage /></Suspense></ProtectedRoute>} />
     <Route path="/account/delete" element={<ProtectedRoute><AccountDeletePage /></ProtectedRoute>} />
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes></AppLayout>

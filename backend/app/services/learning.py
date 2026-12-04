@@ -288,6 +288,8 @@ def save_error_from_chat_analysis(
     error_type: str,
     document_id: str | None = None,
     language_code: str | None = None,
+    source: str = "chat_analysis",
+    commit: bool = True,
 ) -> ErrorEvent:
     """Người học CHỦ ĐỘNG bấm 'Lưu lỗi vào sổ lỗi' sau khi xem phân tích.
 
@@ -306,7 +308,7 @@ def save_error_from_chat_analysis(
         user_id=user.user_id,
         language_code=lang,
         error_type=error_type,
-        source="chat_analysis",
+        source=source,  # Tuần 13: 'teacher' khi đến từ giáo viên ảo (mặc định giữ 'chat_analysis')
         document_id=document_id,
     )
     db.add(event)
@@ -334,8 +336,9 @@ def save_error_from_chat_analysis(
         current = mastery_fn.decayed(row.mastery, row.last_attempt_at, now, config.learning)
         row.mastery = mastery_fn.update_from_chat_analysis(current, settings.chat_analysis_error_weight, config.learning)
 
-    db.commit()
-    db.refresh(event)
+    if commit:
+        db.commit()
+        db.refresh(event)
     return event
 
 

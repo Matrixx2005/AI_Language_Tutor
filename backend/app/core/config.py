@@ -143,6 +143,7 @@ class Settings(BaseSettings):
     # B2: giáo viên ảo (hội thoại nhiều lượt, bản chữ); B1: nói chuyện tự do (luôn tắt với nhóm tuổi child).
     teacher_enabled: bool = False
     teacher_free_topic: bool = False
+    teacher_per_minute: int = Field(default=10, ge=0, le=1000)  # tạo phiên + gửi lượt, mỗi người mỗi phút (0 = tắt)
     exercise_independent_check: bool = True  # script sinh: LLM giải bài không kèm đáp án để đối chiếu
     qdrant_timeout_seconds: int = Field(default=5, ge=1, le=60)
 
