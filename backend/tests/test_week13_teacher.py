@@ -382,7 +382,7 @@ def test_child_prompt_selected_and_word_limits(client, db_session, register_and_
     s = new_session(client, h)
     turn(client, h, s["session_id"], "I like cats")
     prompt = fake.calls[-1].request.system_prompt
-    assert "friendly English conversation teacher" in prompt and "at most 40 words" in prompt
+    assert "English conversation teacher" in prompt and "at most 40 words" in prompt
     for name in ("Mickey", "Doraemon", "Pikachu", "Elsa"):
         assert name not in prompt
 
@@ -398,3 +398,47 @@ def test_account_delete_removes_teacher_data(client, db_session, register_and_lo
     r = client.post("/api/v1/account/delete", headers=h, json={"password": "mat-khau-an-toan"})
     assert r.status_code in (200, 204), r.text
     assert db_session.scalar(select(func.count()).select_from(TeacherSession)) == 0
+
+
+# ---------- Tuần 13 (phản hồi dùng thử): sửa lỗi kèm giải thích, không hỏi lặp, vai cố định ----------
+
+def test_parser_keeps_explanation_and_rejects_json_in_it():
+    good = json.dumps({"reply": "Oh, an apple juice! Do you want ice?", "corrections": [
+        {"wrong": "a apple", "right": "an apple", "code": "article", "explain_vi": "Dùng an trước từ bắt đầu bằng nguyên âm như apple."},
+        {"wrong": "he go", "right": "he goes", "code": "subject_verb_agreement", "explain_vi": '{"x": 1}'}]})
+    out = logic.parse_teacher_output(good, CODES)
+    assert out.corrections[0].explain_vi.startswith("Dùng an trước")
+    assert out.corrections[1].explain_vi == ""  # JSON trong giải thích bị bỏ, service bù bằng gợi ý có sẵn
+
+
+def test_correction_has_explanation_with_fallback(client, register_and_login, fake, teacher_on):
+    from app.learning.error_hints import get_error_hint
+
+    teacher_on()
+    h = register_and_login("t-explain@example.com")
+    s = new_session(client, h)
+    fake.queue(jr("Oh, an apple juice! Do you want ice?", [
+        {"wrong": "a apple", "right": "an apple", "code": "article", "explain_vi": "Dùng an trước từ bắt đầu bằng nguyên âm."}]))
+    c = turn(client, h, s["session_id"], "I want a apple juice").json()["corrections"][0]
+    assert c["explain_vi"] == "Dùng an trước từ bắt đầu bằng nguyên âm."
+    fake.queue(jr("She likes rice. What else?", [{"wrong": "she like", "right": "she likes", "code": "subject_verb_agreement"}]))
+    c = turn(client, h, s["session_id"], "she like rice").json()["corrections"][0]
+    assert c["explain_vi"] == get_error_hint("subject_verb_agreement").hint_l2_vi and c["explain_vi"]
+    summary = client.post(f"{API}/sessions/{s['session_id']}/end", headers=h).json()["summary"]
+    assert summary["top_errors"][0]["example"]["explain_vi"]
+
+
+def test_prompt_lists_asked_questions_and_fixed_roles(client, db_session, register_and_login, fake, teacher_on):
+    teacher_on()
+    email = "t-asked@example.com"
+    h = register_and_login(email)
+    set_age(db_session, email, "adult")
+    s = new_session(client, h, "asking_directions")
+    fake.queue(jr("The library is near the park. Go straight. How far is it from here, do you think?"))
+    turn(client, h, s["session_id"], "Where is the library?")
+    turn(client, h, s["session_id"], "Is it far?")
+    prompt = fake.calls[-1].request.system_prompt
+    assert "Where do you want to go?" in prompt  # câu hỏi mở đầu đã hỏi → không được hỏi lại
+    assert "How far is it from here, do you think?" in prompt
+    assert "never ask the learner for directions" in prompt and "Conversation steps" in prompt
+    assert logic.asked_questions(["Hi! What is it? Ok.", "what is it?", "Nice. Where now?"]) == ["What is it?", "Where now?"]

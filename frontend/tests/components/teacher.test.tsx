@@ -82,7 +82,7 @@ describe('Tuần 13 — TeacherPage', () => {
     const create = vi.spyOn(api, 'createTeacherSession').mockResolvedValue(session())
     const turn = vi.spyOn(api, 'sendTeacherTurn').mockResolvedValue({
       reply: 'You would like rice. What drink do you want?', turn_count: 1, max_turns: 12, locked: false,
-      corrections: [{ wrong: 'I want rice', right: 'I would like rice', code: 'word_choice_literal' }], pii_redacted: false, structured: true,
+      corrections: [{ wrong: 'I want rice', right: 'I would like rice', code: 'word_choice_literal', explain_vi: 'Khi gọi món, dùng I would like cho lịch sự.' }], pii_redacted: false, structured: true,
     })
     renderPage()
     fireEvent.click(await screen.findByTestId('scenario-ordering_food'))
@@ -94,6 +94,29 @@ describe('Tuần 13 — TeacherPage', () => {
     await waitFor(() => expect(turn).toHaveBeenCalledWith('s1', 'I want rice'))
     expect((await screen.findByTestId('correction-chip')).textContent).toBe('Nói tự nhiên hơn: “I would like rice”')
     expect(screen.getByTestId('turn-counter').textContent).toContain('1/12')
+    expect(screen.getByTestId('correction-explain').textContent).toContain('Khi gọi món, dùng I would like cho lịch sự.')
+    expect(screen.getByTestId('correction-card').textContent).toContain('I want rice')
+  })
+
+  it('A-/A+ đổi --chat-scale, lưu lại, và chữ hội thoại dùng cỡ theo thang (tscale-*)', async () => {
+    window.localStorage.removeItem('ai_tutor_chat_scale')
+    vi.spyOn(api, 'teacherScenarios').mockResolvedValue(LIST)
+    vi.spyOn(api, 'createTeacherSession').mockResolvedValue(session())
+    const { container } = renderPage()
+    fireEvent.click(await screen.findByTestId('scenario-ordering_food'))
+    await screen.findByTestId('turn-counter')
+    const root = container.querySelector('.chat-scaled') as HTMLElement
+    expect(root.style.getPropertyValue('--chat-scale')).toBe('1')
+    fireEvent.click(screen.getByRole('button', { name: 'Tăng cỡ chữ' }))
+    expect(root.style.getPropertyValue('--chat-scale')).toBe('1.1')
+    expect(window.localStorage.getItem('ai_tutor_chat_scale')).toBe('1.1')
+    fireEvent.click(screen.getByRole('button', { name: 'Giảm cỡ chữ' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Giảm cỡ chữ' }))
+    expect(root.style.getPropertyValue('--chat-scale')).toBe('0.9')
+    const bubble = screen.getByText('Hello! What would you like to eat today?')
+    expect(bubble.closest('[class*="tscale-"]')).not.toBeNull()
+    // không còn cỡ chữ cố định theo rem (text-sm/xs/...) trong trang giáo viên → A-/A+ luôn có tác dụng
+    expect(container.innerHTML).not.toMatch(/(^|[^\w-])text-(xs|sm|base|lg|xl|2xl|3xl)(?![\w-])/)
   })
 
   it('hết lượt → khóa ô nhập và các nút gửi', async () => {
