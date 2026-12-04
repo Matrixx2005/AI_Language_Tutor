@@ -360,3 +360,28 @@ def learner_context_text(db: Session, user: User, lang: str) -> str:
                          weak_topics=", ".join(getattr(lessons.get(d), "title", d) for _, d in weak) or "none yet",
                          recent_errors=", ".join(names.get(t, t) for t, _ in errors.most_common(3)) or "none yet")
     return text[:LEARNER_CONTEXT_MAX_CHARS]
+
+
+# ---------- Tuần 13 (A1/A2 — sau đăng ký): thẻ ngữ cảnh người học ----------
+
+CONTEXT_CARD_MAX_CHARS = 600
+
+
+def context_card_for(db: Session, user: User, lang: str, now: datetime | None = None, session_hint=None):
+    """Đọc dữ liệu của CHÍNH `user` rồi gọi hàm thuần build_context_card. Chỉ đọc mã lỗi + thời điểm, không đọc câu trả lời."""
+    from app.learning.context_card import ErrorInput, MasteryInput, build_context_card
+    from app.models.week10 import VocabProgress
+
+    config = get_language_config(lang)
+    now = now or limits_module.utcnow()
+    lessons = _lessons(lang)
+    rows = [MasteryInput(d, m, str(getattr(lessons.get(d), "title", "") or ""))
+            for d, m in sorted(decayed_mastery(db, user, lang, now).items())]
+    since = now - timedelta(days=14)
+    events = [ErrorInput(t, c) for t, c in db.execute(
+        select(ErrorEvent.error_type, ErrorEvent.created_at)
+        .where(ErrorEvent.user_id == user.user_id, ErrorEvent.language_code == lang, ErrorEvent.created_at >= since))]
+    reviewing = db.scalar(select(func.count()).select_from(VocabProgress).where(
+        VocabProgress.user_id == user.user_id, VocabProgress.language_code == lang, VocabProgress.due_at.is_not(None))) or 0
+    return build_context_card(user.profile, rows, events, int(reviewing), session_hint, now,
+                              valid_error_codes=config.error_type_ids)

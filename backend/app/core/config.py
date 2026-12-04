@@ -137,6 +137,12 @@ class Settings(BaseSettings):
     exercise_prefer_rule_graded: Literal["auto", "true", "false"] = "auto"
     review_daily_cap: int = Field(default=15, ge=1, le=200)  # C2: số bài ôn tối đa mỗi ngày
     learner_context_in_tutor: bool = True  # C5: thêm hồ sơ người học ngắn vào prompt gia sư
+    # Tuần 13 (sau đăng ký – sản phẩm, KHÔNG thuộc thí nghiệm). Mặc định TẮT; đường eval luôn ép tắt (scripts/eval_freeze.py).
+    # A2: thẻ ngữ cảnh người học THAY khối C5 trong prompt gia sư khi bật.
+    personalized_context: bool = False
+    # B2: giáo viên ảo (hội thoại nhiều lượt, bản chữ); B1: nói chuyện tự do (luôn tắt với nhóm tuổi child).
+    teacher_enabled: bool = False
+    teacher_free_topic: bool = False
     exercise_independent_check: bool = True  # script sinh: LLM giải bài không kèm đáp án để đối chiếu
     qdrant_timeout_seconds: int = Field(default=5, ge=1, le=60)
 

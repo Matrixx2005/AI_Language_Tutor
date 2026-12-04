@@ -41,6 +41,9 @@ EVAL_OVERRIDES = {
     "rag_query_rewrite": False, "rag_min_confidence": None, "rag_filter_level": False, "rag_index_keywords_vi": False,
     "learner_context_in_tutor": False, "chat_history_turns": 0,
 }
+# Cờ sản phẩm sau đăng ký: KHÔNG nằm trong manifest; eval_settings() luôn ép về giá trị dưới đây.
+POST_REGISTRATION_OFF = {"tutor_prompt_version": "v1", "personalized_context": False,
+                         "teacher_enabled": False, "teacher_free_topic": False}
 SNAPSHOT_KEYS = ["llm_model_id", "llm_max_output_tokens", "llm_timeout_seconds", "rag_top_k", "rag_rrf_k", "rag_candidates",
                  "embedding_model", "embedding_model_revision", *EVAL_OVERRIDES]
 
@@ -55,7 +58,8 @@ def eval_settings():
 
     # Luôn ép tutor_prompt_version="v1" (prompt gốc đóng băng) dù .env bật product_v2;
     # không thêm vào EVAL_OVERRIDES/SNAPSHOT_KEYS để giữ nguyên manifest_sha256 đã đóng băng.
-    return get_settings().model_copy(update={**EVAL_OVERRIDES, "tutor_prompt_version": "v1"})
+    # Tuần 13: ép tắt luôn các cờ sản phẩm sau đăng ký (thẻ ngữ cảnh, giáo viên ảo) — cùng cách, không đổi manifest.
+    return get_settings().model_copy(update={**EVAL_OVERRIDES, **POST_REGISTRATION_OFF})
 
 
 def config_snapshot() -> dict:

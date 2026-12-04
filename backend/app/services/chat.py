@@ -457,6 +457,21 @@ def _retrieve(rag: _RagRequest, query: str, language_code: str, level_code: str,
     return retriever.search(query, language_code, settings.rag_top_k, level)
 
 
+def _learner_context_block(db: Session, user: User, language_code: str, settings) -> tuple[str, bool]:
+    """Khối mô tả người học nối sau system prompt. Đúng MỘT trong hai, không bao giờ cả hai:
+    - PERSONALIZED_CONTEXT=true (Tuần 13, sau đăng ký): thẻ ngữ cảnh THAY khối C5 (không gọi learner_context_text).
+    - PERSONALIZED_CONTEXT=false: hành vi C5 giữ nguyên từng ký tự (golden test).
+    Đường eval ép cả personalized_context lẫn learner_context_in_tutor về False (scripts/eval_freeze.py)."""
+    if settings.personalized_context:
+        from app.learning.context_card import render_card_text
+
+        card = learning.context_card_for(db, user, language_code)
+        return "\n\n" + render_card_text(card, learning.CONTEXT_CARD_MAX_CHARS), True
+    if settings.learner_context_in_tutor:
+        return learning.learner_context_text(db, user, language_code), False
+    return "", False
+
+
 def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, content: str, settings, limits,
                   rag: _RagRequest | None = None):
     rag = rag or _RagRequest("llm_only", None)
@@ -469,7 +484,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     age_group = getattr(user.profile, "age_group", "adult") if user.profile else "adult"
     user_id = user.user_id
     # C5: hồ sơ người học (chỉ dữ liệu của chính người này) + bài làm được hỏi (nếu có) — đọc trước khi commit.
-    extra_context = learning.learner_context_text(db, user, language_code) if settings.learner_context_in_tutor else ""
+    extra_context, card_used = _learner_context_block(db, user, language_code, settings)
     attempt_docs = []
     if rag.attempt is not None:
         attempt_text, attempt_docs = _attempt_context(*rag.attempt)
@@ -544,6 +559,8 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
             tutor_mode, language_code, level_code, active_docs, vocab_block=vocab_block
         )
     system_prompt += extra_context
+    # Chỉ ghi CÓ/KHÔNG dùng thẻ — không bao giờ ghi nội dung thẻ.
+    logger.info("chat context_card session=%s used=%s", chat_id, card_used)
 
     # 2) Gọi LLM khi không có transaction nào mở. Nội dung người dùng chỉ nằm trong danh sách tin
     #    nhắn, không bao giờ được ghép vào system prompt; che PII trước khi gửi (R3) và gắn canary phiên (R2).
