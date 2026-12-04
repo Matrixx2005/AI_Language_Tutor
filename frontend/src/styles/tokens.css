@@ -376,6 +376,14 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
 /* Giao diện Chat Khối xếp (Giai đoạn 1) */
 .font-example { font-family: var(--font-example); }
 .chat-scaled { font-size: calc(1rem * var(--chat-scale, 1)); }
+/* Tuần 13: cỡ chữ đi theo thang A-/A+ (rem × --chat-scale), không cộng dồn khi lồng nhau */
+.tscale-xs { font-size: calc(0.75rem * var(--chat-scale, 1)); line-height: calc(1.0rem * var(--chat-scale, 1)); }
+.tscale-sm { font-size: calc(0.875rem * var(--chat-scale, 1)); line-height: calc(1.25rem * var(--chat-scale, 1)); }
+.tscale-base { font-size: calc(1rem * var(--chat-scale, 1)); line-height: calc(1.5rem * var(--chat-scale, 1)); }
+.tscale-lg { font-size: calc(1.125rem * var(--chat-scale, 1)); line-height: calc(1.75rem * var(--chat-scale, 1)); }
+.tscale-xl { font-size: calc(1.25rem * var(--chat-scale, 1)); line-height: calc(1.75rem * var(--chat-scale, 1)); }
+.tscale-2xl { font-size: calc(1.5rem * var(--chat-scale, 1)); line-height: calc(2rem * var(--chat-scale, 1)); }
+.tscale-3xl { font-size: calc(1.875rem * var(--chat-scale, 1)); line-height: calc(2.25rem * var(--chat-scale, 1)); }
 .chat-bubble-user {
   background: var(--brick-blue);
   color: var(--base-on-accent);

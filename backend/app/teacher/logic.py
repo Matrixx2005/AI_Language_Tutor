@@ -30,6 +30,8 @@ MAX_ERROR_EVENTS_PER_SESSION = 3
 IDLE_TIMEOUT = timedelta(minutes=30)
 REPLY_MAX_CHARS = 400
 CORRECTION_FIELD_MAX = 120
+EXPLAIN_MAX_CHARS = 220  # giải thích cách dùng (tiếng Việt), không tính vào giới hạn từ của câu trả lời
+ASKED_QUESTIONS_KEEP = 6
 SILENCE_TOKEN = "(no answer)"  # người học bấm "Mình bí rồi" (gửi rỗng)
 
 FALLBACK_REPLY = "Sorry, can you say that again? (Bạn nói lại giúp mình nhé!)"
@@ -63,9 +65,10 @@ class Correction:
     wrong: str
     right: str
     code: str
+    explain_vi: str = ""  # giải thích cách dùng; rỗng → service bù bằng gợi ý có sẵn theo mã lỗi
 
     def to_dict(self) -> dict:
-        return {"wrong": self.wrong, "right": self.right, "code": self.code}
+        return {"wrong": self.wrong, "right": self.right, "code": self.code, "explain_vi": self.explain_vi}
 
 
 @dataclass(frozen=True)
@@ -90,9 +93,12 @@ def _safe_plain(text: str, fallback: str) -> str:
 
 
 def _valid_correction(item: object, valid_codes: set[str]) -> Correction | None:
-    if not isinstance(item, dict) or set(item) - {"wrong", "right", "code"}:
+    if not isinstance(item, dict) or set(item) - {"wrong", "right", "code", "explain_vi"}:
         return None
     wrong, right, code = item.get("wrong"), item.get("right"), item.get("code")
+    explain = item.get("explain_vi", "")
+    if not isinstance(explain, str):
+        explain = ""
     if not all(isinstance(v, str) for v in (wrong, right, code)):
         return None
     wrong, right, code = " ".join(wrong.split()), " ".join(right.split()), code.strip()
@@ -102,7 +108,10 @@ def _valid_correction(item: object, valid_codes: set[str]) -> Correction | None:
         return None
     if _JSONISH.search(wrong) or _JSONISH.search(right):
         return None
-    return Correction(_clean_reply(wrong), _clean_reply(right), code)
+    explain = _clean_reply(explain)[:EXPLAIN_MAX_CHARS]
+    if _JSONISH.search(explain) or looks_like_raw_json(explain):
+        explain = ""
+    return Correction(_clean_reply(wrong), _clean_reply(right), code, explain)
 
 
 def parse_teacher_output(text: str, valid_codes: Iterable[str], *, truncated: bool = False, age_group: str = "adult") -> ParsedTurn:
@@ -161,7 +170,8 @@ def build_summary(*, turn_count: int, max_turn: int, user_texts: list[str], corr
     top = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
     examples = {}
     for c in corrections:
-        examples.setdefault(c.get("code"), {"wrong": c.get("wrong", ""), "right": c.get("right", "")})
+        examples.setdefault(c.get("code"), {"wrong": c.get("wrong", ""), "right": c.get("right", ""),
+                                            "explain_vi": c.get("explain_vi", "")})
     goal_rows = []
     for g in goals:
         words = list(g.get("words") or [])
@@ -173,6 +183,17 @@ def build_summary(*, turn_count: int, max_turn: int, user_texts: list[str], corr
                 for code, n in top]
     return {"turns": turn_count, "max_turns": max_turn, "status": status, "top_errors": practice, "goals": goal_rows,
             "taxonomy_note": "Nhãn lỗi là gợi ý (danh mục lỗi chưa duyệt)."}
+
+
+def asked_questions(teacher_texts: list[str], keep: int = ASKED_QUESTIONS_KEEP) -> list[str]:
+    """Các câu hỏi giáo viên đã hỏi (tách theo dấu '?'), giữ thứ tự, bỏ trùng — đưa vào prompt để KHÔNG hỏi lặp."""
+    found: list[str] = []
+    for text in teacher_texts:
+        for q in re.findall(r"[^.!?]*\?", text or ""):
+            q = " ".join(q.split())
+            if len(q) > 3 and q.casefold() not in {x.casefold() for x in found}:
+                found.append(q[:120])
+    return found[-keep:]
 
 
 def recent_history(turns: list[tuple[str, str]], keep_turns: int = HISTORY_TURNS) -> list[tuple[str, str]]:

@@ -112,6 +112,30 @@ FREE_TOPIC = Scenario(
 
 BY_ID = {s.scenario_id: s for s in SCENARIOS}
 
+# Vai cố định (chống đảo vai) + các bước tiến của hội thoại (giáo viên đi tiếp từng bước, không hỏi lặp).
+GUIDES: dict[str, tuple[str, tuple[str, ...]]] = {
+    "introduce_yourself": ("You are a friendly new classmate. The learner introduces themself to you (a nickname is fine).",
+                           ("hobbies after school", "favourite food or colour", "a favourite animal or game", "what they do at weekends",
+                            "something they want to learn")),
+    "ordering_food": ("You are the waiter. The learner is the customer who orders. You never order food yourself.",
+                      ("main dish", "drink", "size or taste (spicy, big, small)", "dessert or anything else", "the bill and paying")),
+    "at_school": ("You are a kind teacher. The learner is a student talking about their school day.",
+                  ("favourite subject and why", "what they do in that class", "school timetable or break time",
+                   "friends at school", "homework or a test")),
+    "asking_directions": ("You are a local person in the town. The learner is the visitor who asks YOU the way. You give directions; "
+                          "you never ask the learner for directions.",
+                          ("which place the learner wants", "give simple directions (straight, left, right)",
+                           "how far or how many minutes", "a landmark near the place", "check the learner understood the way")),
+    "family": ("You are a friendly teacher. The learner talks about a family (real or imaginary).",
+               ("who lives with them", "what one family member looks like or likes", "what the family does together",
+                "jobs or daily activities", "a weekend or holiday with the family")),
+    FREE_TOPIC_ID: ("You are a friendly conversation partner.", ("the learner's chosen topic", "details", "opinions", "experiences")),
+}
+
+
+def guide_for(scenario_id: str) -> tuple[str, tuple[str, ...]]:
+    return GUIDES.get(scenario_id, GUIDES[FREE_TOPIC_ID])
+
 
 def available_scenarios(*, free_topic_enabled: bool, age_group: str) -> tuple[Scenario, ...]:
     """Chế độ tự do chỉ khi cờ TEACHER_FREE_TOPIC bật VÀ người học không thuộc nhóm child."""

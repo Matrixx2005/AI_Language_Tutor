@@ -27,7 +27,8 @@ from app.llm.usage import TrackedLLM, llm_calls_between
 from app.models import TeacherSession, TeacherTurn, User
 from app.services import learning
 from app.teacher import logic
-from app.teacher.scenarios import BY_ID, FREE_TOPIC, available_scenarios, get_scenario
+from app.learning.error_hints import get_error_hint
+from app.teacher.scenarios import BY_ID, FREE_TOPIC, available_scenarios, get_scenario, guide_for
 
 logger = logging.getLogger("app.teacher")
 SERVICE_BUSY_MESSAGE = "Hệ thống đang bận. Vui lòng thử lại sau ít phút."
@@ -205,13 +206,16 @@ def get_session(db: Session, user: User, session_id: uuid.UUID) -> dict:
     return session_state(db, row)
 
 
-def _system_prompt(row: TeacherSession, scenario, codes: tuple[str, ...]) -> str:
+def _system_prompt(row: TeacherSession, scenario, codes: tuple[str, ...], asked: list[str] | None = None) -> str:
     name = "teacher_child_v1" if row.age_group == "child" else "teacher_v1"
+    roles, steps = guide_for(scenario.scenario_id)
+    asked_text = " | ".join(asked or []) or "none yet"
     goals = "; ".join(g.get("label_vi", "") + (f" [{', '.join(g['words'])}]" if g.get("words") else "") for g in (row.goals or []))
     return render_prompt(row.language_code, name, level_code=row.level_code, scenario_title=scenario.title_vi,
                          scenario_brief=scenario.brief_en, goals=goals or "keep the conversation going",
                          allowed_words=", ".join(scenario.words_for(row.level_code)),
-                         max_words=str(logic.max_reply_words(row.age_group)), allowed_error_codes=", ".join(codes))
+                         max_words=str(logic.max_reply_words(row.age_group)), allowed_error_codes=", ".join(codes),
+                         roles=roles, steps=" -> ".join(steps), asked_questions=asked_text)
 
 
 def _history(turns: list[TeacherTurn]) -> list[ChatMessage]:
@@ -267,7 +271,8 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     codes = config.error_type_ids
     turns = _turns(db, row.session_id)
     history = _history(turns)
-    system_prompt = _system_prompt(row, scenario, codes)
+    asked = logic.asked_questions([t.content for t in turns if t.role == "teacher" and t.status == "ok"])
+    system_prompt = _system_prompt(row, scenario, codes, asked)
     canary = make_session_canary(row.session_id)
     system_prompt += f"\n<!-- internal:{canary} -->"
     effective = (content or "").strip() or logic.SILENCE_TOKEN
@@ -298,7 +303,10 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     parsed = logic.parse_teacher_output(result.text, codes, truncated=result.truncated, age_group=row.age_group)
     reply, blocked = filter_output(parsed.reply, canary=canary)
     corrections = [] if blocked else [
-        {"wrong": redact_pii(c.wrong), "right": redact_pii(c.right), "code": c.code} for c in parsed.corrections]
+        {"wrong": redact_pii(c.wrong), "right": redact_pii(c.right), "code": c.code,
+         # LLM không giải thích → dùng gợi ý cách dùng có sẵn theo mã lỗi (languages/en_week12_ext.yaml, chưa duyệt)
+         "explain_vi": redact_pii(c.explain_vi) or get_error_hint(c.code).hint_l2_vi}
+        for c in parsed.corrections]
     fake_prefix = "" if consumes_quota else FAKE_MODEL_PREFIX
     db.add(TeacherTurn(session_id=session_id, turn_index=next_index, role="teacher", content=reply, corrections=corrections,
                        model_id=f"{fake_prefix}{result.model}"[:100]))

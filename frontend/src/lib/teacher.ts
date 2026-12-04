@@ -15,13 +15,13 @@ export interface TeacherScenarioList {
   sessions_today: number
   max_message_chars: number
 }
-export interface TeacherCorrection { wrong: string; right: string; code: string }
+export interface TeacherCorrection { wrong: string; right: string; code: string; explain_vi?: string }
 export interface TeacherTurnView { role: 'user' | 'teacher'; content: string; corrections: TeacherCorrection[] }
 export interface TeacherSummaryError {
   code: string
   count: number
   label: string
-  example: { wrong: string; right: string } | null
+  example: { wrong: string; right: string; explain_vi?: string } | null
   practice: { method: 'POST'; path: string; body: { target_error_type: string; size: number } }
 }
 export interface TeacherSummary {
