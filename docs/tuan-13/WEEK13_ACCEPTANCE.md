@@ -142,3 +142,107 @@ trong báo cáo cuối của lượt làm việc này.
 ## 6. Rủi ro còn lại
 
 Xem `docs/KNOWN_RISKS.md` mục "Tuần 13" và `docs/PRIVACY_NOTES.md` mục "Bổ sung Tuần 13".
+
+---
+
+# Tuần 13 – Lượt 2: Báo cáo điểm cần luyện + thư tuần + bài học nhỏ + placement thích ứng (mô phỏng) + thống kê band
+
+Tất cả là **sau đăng ký – sản phẩm, KHÔNG thuộc thí nghiệm**, mặc định TẮT, đường eval ép tắt. Không migration, không gọi LLM
+(C, D). Commit: `9c3e7f1`, `5f27b57` (E) · `c874f00`, `bc929fa`, `cae65c4` (C) · `03e54fc`, `5ae2d2c` (D) · commit nghiệm thu này.
+
+## L2-1. Các bước dùng thử
+
+1. Trong `.env` (bạn tự sửa): `WEAKNESS_REPORT_ENABLED=true`, `WEEKLY_LETTER_ENABLED=true`. Giữ `ADAPTIVE_PLACEMENT=false`
+   (chưa có endpoint/giao diện). Khởi động lại backend.
+2. Tạo/làm mới tài khoản demo (dữ liệu giả lập, `is_synthetic = true`), chạy được nhiều lần cho cùng kết quả:
+   ```powershell
+   $env:PYTHONIOENCODING = "utf-8"
+   $env:SEED_DEMO_LEARNER_PASSWORD = "<mật khẩu bạn tự đặt, ≥ 8 ký tự>"
+   python scripts/seed_demo_learner.py --dry-run --target main   # xem kế hoạch, không ghi
+   python scripts/seed_demo_learner.py --target main             # người lớn
+   python scripts/seed_demo_learner.py --target main --age child # đổi sang nhóm child (chạy lại không --age để về adult)
+   ```
+   Dữ liệu mẫu: 5 dòng mastery, 16 lỗi (7 trong 14 ngày gần nhất, 9 trong 14 ngày trước đó), 5 từ đang ôn,
+   5 lượt làm bài mẫu trong 4 ngày (đánh dấu `answer.seed_demo = true`, chỉ những lượt này bị xóa khi chạy lại).
+3. Đăng nhập `demo.tuan13@example.com`.
+4. **Người lớn — kết quả mong đợi** (đã kiểm bằng cách gọi service trên DB bản sao, xem L2-4):
+   - `/dashboard` (Tiến bộ): thẻ "Điểm cần luyện" 5 dòng, mỗi dòng có chữ trạng thái + nhãn "gợi ý"; dòng 1 là
+     "Mạo từ a/an/the thiếu hoặc thừa — Gặp 4 lần trong 14 ngày · mức nắm bài 22%"; biểu đồ 5 trục có bảng chữ thay thế,
+     trục không có dữ liệu ghi "Chưa có dữ liệu" (không phải 0). Nút "Luyện 5 câu" → `/practice?error=article&size=5`;
+     "Xem bài học nhỏ" mở quy tắc ngắn + 2 ví dụ sai → đúng (gợi ý).
+   - `/learn` (Học): thẻ "Thư tuần từ Bé Mèo" — "… duy trì 4 ngày học và làm 5 bài luyện … giảm và tiến bộ rõ rệt …" (59 từ),
+     nút → `/practice?error=article&size=5`. Bấm đóng → tải lại trang trong ngày không hiện lại.
+   - `/profile` → "Khu vực phụ huynh": khối "Tóm tắt tuần (2026-W49 · chỉ đọc)".
+5. **Child — kết quả mong đợi:** thẻ chỉ 3 dòng, đều "Cần luyện thêm", nút cao ≥ 48 px; thư ngắn (50 từ), chỉ điều tích cực
+   + 1 việc tiếp theo (`/learn?topic=gram-en-a1-be-001`), không nhắc điểm cần luyện.
+6. Tắt cờ → thẻ biến mất, API trả 404 thân thiện ("… chưa mở."), không lỗi giao diện.
+7. Chủ dự án: `python scripts/band_stats.py` (DB chính, chỉ đọc) hoặc `--demo-sim 90` (in thử trên dữ liệu giả lập), `--csv` để xuất.
+
+## L2-2. Bảng nghiệm thu
+
+| Mục | Nội dung | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| E1 | Test chập chờn `chat_stage1.test.tsx` sửa nguyên nhân gốc | ĐẠT | 20/20 lần liên tiếp (L2-4) |
+| E2 | KNOWN_RISKS, WEEK13_ACCEPTANCE cập nhật; ghi `npm run lint` không tồn tại | ĐẠT | `9c3e7f1`, mục 4b, 5 |
+| E3 | Gemini thật 8/8 lượt, tự chấm | ĐẠT (có lượt chưa đạt, ghi trung thực ở 4b) | mục 4b |
+| C1 | Báo cáo điểm cần luyện (hàm thuần, 5 nhóm, ngưỡng, xu hướng, radar null, người mới) | ĐẠT | pytest `test_week13_reports.py` 13 test |
+| C2 | Thư tuần (mẫu xoay vòng tất định, ≤ 80 từ, số thật, tuần không hoạt động, child) + khối phụ huynh | ĐẠT | pytest + Vitest; demo L2-1 |
+| C3 | Bài học nhỏ từ lỗi; mã lạ → 404 sạch | ĐẠT | pytest |
+| C4 | Frontend: thẻ điểm cần luyện, radar SVG + bảng chữ, thư đóng được, child 3 dòng, cờ tắt | ĐẠT (test tự động) | Vitest `reports_week13.test.tsx` 4 test |
+| C4 | Xem bằng mắt ở 360 px, bàn phím, reduced motion, trình đọc màn hình thật | **CHƯA KIỂM CHỨNG** | — |
+| D1 | `adaptive_placement.py` thuần, tất định, ≤ 12 câu, giáp ranh, cờ tắt | ĐẠT | pytest `test_week13_placement_band.py` |
+| D2 | Mô phỏng 2400 người học giả lập, quy tắc quyết định | ĐẠT — kết luận **CHƯA ĐÁNG LÀM** | L2-4 |
+| D3 | `band_stats.py` CLI chỉ đọc, k-ẩn danh, Wilson, loại synthetic, `--csv` | ĐẠT | pytest + chạy thật L2-4 |
+| D4 | `PLACEMENT_BAND_NOTES.md` (CEFR ↔ IELTS gần đúng, kế hoạch neo cut score) | ĐẠT | tài liệu |
+| N | Seed demo (idempotent, `--dry-run`, `--age child`), `.env.example`, KNOWN_RISKS, PRIVACY_NOTES | ĐẠT | chạy 2 lần trên DB bản sao cùng số dòng |
+| — | Taxonomy lỗi và phân nhóm | **CHƯA DUYỆT** (hiển thị "gợi ý") | — |
+| — | Độ khó câu placement / kết quả mô phỏng với người thật | **CHƯA KIỂM CHỨNG** | — |
+
+## L2-3. Mutation có chủ đích (mỗi cái: đột biến → test đỏ → khôi phục từ bản sao → `cmp` giống → chạy lại xanh)
+
+| # | Mutation | Bị bắt bởi | Kết quả |
+|---|---|---|---|
+| MC1 | `WINDOW_DAYS` 14 → 28 | `test_weakness_report_deterministic_and_thresholds`, `test_trend_14d_requires_at_least_3_events_each_window` | 2 đỏ → cmp giống → xanh |
+| MC2 | Bỏ điều kiện ≥ 3 sự kiện (`MIN_EVENTS_FOR_TREND = 0`) | `test_trend_14d_requires_at_least_3_events_each_window` | 2 đỏ → xanh |
+| MC3 | Radar: nhóm không dữ liệu → 0 thay vì null | `test_radar_axes_null_never_becomes_zero` | 2 đỏ → xanh |
+| MC4 | Thư: `{days + 1}` (số bịa) | `test_weekly_letter_no_invented_numbers_and_word_limit` | 1 đỏ → xanh |
+| MC5 | Bỏ lọc `ErrorEvent.user_id` (bỏ kiểm quyền) | `test_endpoints_require_auth_isolate_user_data…` | 1 đỏ → xanh |
+| MC6 | Bật `weakness_report_enabled` ở đường eval | `test_flags_default_off_and_eval_forces_off` | 1 đỏ → xanh |
+| MC7 | Nhóm sai mã lỗi (`preposition` vào nhóm Mạo từ) | `test_error_groups_cover_exact_18_codes…` | 1 đỏ → xanh |
+| MC8 | Ngưỡng lặp ≥ 2 → ≥ 3 | `test_weakness_report_deterministic_and_thresholds` | 3 đỏ → xanh |
+| MC9 | Ngưỡng mastery 0,50 → 0,30 | **lần đầu SỐNG SÓT** → thêm `test_weakness_mastery_threshold_is_exactly_half` (`cae65c4`) | sau bổ sung: 1 đỏ → xanh |
+| MC9b | `<` → `<=` ở ngưỡng mastery | như trên | 2 đỏ → xanh |
+| MC10 | Child hiện 5 dòng | Vitest `reports_week13.test.tsx` | 1 đỏ → cmp giống → 4 xanh |
+| MC11 | Thư không lưu trạng thái đã đóng | Vitest `reports_week13.test.tsx` | 1 đỏ → xanh |
+| MD1 | Bỏ k-ẩn danh | `test_band_stats_k_anonymity…` | 1 đỏ → cmp giống → 7 xanh |
+| MD2 | Wilson bỏ hạng `z²/4n` | `test_wilson_ci_95_matches_hand_calculated_values` | 1 đỏ → xanh |
+| MD3 | Bỏ giới hạn 12 câu | `test_adaptive_never_repeats…` | 1 đỏ → xanh |
+| MD4 | Cho chọn câu đã dùng | 3 test adaptive | 3 đỏ → xanh |
+| MD5 | Không loại synthetic | `test_band_stats_k_anonymity…` | 1 đỏ → xanh |
+| MD6 | `adaptive_placement` mặc định `True` | `test_adaptive_flag_defaults_off…` | 1 đỏ → xanh |
+| MD7 | Bỏ ép tắt `adaptive_placement` ở eval | `test_adaptive_flag_defaults_off…` | 1 đỏ → xanh |
+| MD8 | Bỏ nhãn "giáp ranh A2/B1" | `test_adaptive_borderline_labels_and_confidence` | 1 đỏ → xanh |
+
+Sau tất cả mutation: `git status` không ghi nhận thay đổi ở các file nguồn đã đột biến.
+
+## L2-4. Kiểm tra đã chạy (output thật, 2026-12-05, máy này)
+
+- `pytest` cả bộ (trước khi thêm test MC9): **925 passed, 8 skipped in 248.44s**; sau đó `test_week13_reports.py` 13 passed.
+- `npm test`: Vitest **14 files, 71 tests passed** (cùng node:test). `npx tsc -b`: exit 0. `npm run build`: `✓ built in 8.76s`
+  (chỉ cảnh báo chunk > 500 kB có từ trước).
+- `python scripts/eval_freeze.py --check`: **KHỚP manifest**. `git diff --stat 9c3e7f1~1` trên mọi file trong manifest,
+  `experiments/`, `data/evaluation/`, `backend/alembic/versions/`: **rỗng** (không migration mới).
+- `chat_stage1.test.tsx` chạy riêng 20 lần qua `node tests/run-vitest.mjs`: **20/20 lần đạt**.
+- `seed_demo_learner.py --db ai_language_tutor_mig_copy` chạy 2 lần: cả hai `{'topic_mastery': 5, 'error_events': 16, 'vocab_progress': 5, 'exercise_attempts': 5}`.
+- `sim_adaptive_placement.py` (mặc định N = 2400, seed 20261205) — **MÔ PHỎNG TRÊN NGƯỜI HỌC GIẢ LẬP**:
+  ```
+  1) Placement cố định 30 câu : acc = 77.04% (1849/2400, Wilson 95%=[0.7532, 0.7868]) | số câu TB = 30.00 | giáp ranh = 55.83%
+  2) Placement thích ứng (<=12): acc = 68.71% (1649/2400, Wilson 95%=[0.6682, 0.7053]) | số câu TB = 8.74 (29.1% đề gốc) | giáp ranh = 47.22% (gắn nhãn giáp ranh 33.1%)
+  KẾT LUẬN: CHƯA ĐÁNG LÀM ENDPOINT THẬT
+  ```
+- `band_stats.py --demo-sim 90` in đủ bảng có Wilson + cảnh báo "n < 30"; `band_stats.py --db ai_language_tutor_mig_copy`
+  (đã loại synthetic) in toàn "<5" / "ẩn (k<5)" — đúng kỳ vọng vì DB bản sao gần như không có người thật.
+
+## L2-5. Rủi ro còn lại
+
+Xem `docs/KNOWN_RISKS.md` mục "Tuần 13 – Lượt 2" và `docs/PRIVACY_NOTES.md` mục "Bổ sung Tuần 13 – Lượt 2".
