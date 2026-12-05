@@ -246,3 +246,105 @@ Sau tất cả mutation: `git status` không ghi nhận thay đổi ở các fil
 ## L2-5. Rủi ro còn lại
 
 Xem `docs/KNOWN_RISKS.md` mục "Tuần 13 – Lượt 2" và `docs/PRIVACY_NOTES.md` mục "Bổ sung Tuần 13 – Lượt 2".
+
+---
+
+# Tuần 13 – Lượt 3 (sửa nhỏ): ép "đúng 1 câu hỏi cuối lượt" và chống lặp câu hỏi bằng code
+
+Sau đăng ký, chỉ trong luồng giáo viên ảo (sau cờ `TEACHER_ENABLED`, mặc định tắt; đường eval ép tắt). Không migration,
+không đổi schema, không đổi giao diện. Commit: `b236ada` (fix) · `7dac388` (test) · commit nghiệm thu này.
+
+## L3-1. Thay đổi
+
+- `backend/app/teacher/logic.py`: `split_sentences`, `question_count` / `teacher_questions` (câu mẫu trong ngoặc kép hoặc sau
+  "You can say:" / "Try:" / "Bạn có thể nói:" không tính; ghi chú trong ngoặc đơn được phép đứng sau câu hỏi),
+  `normalize_question`, `is_repeat_question` (Jaccard ≥ 0,7 trên 6 câu gần nhất; câu ≤ 2 từ chỉ so khớp chính xác),
+  `enforce_single_final_question` → `ok | trimmed | needs_regen`, `fallback_question`, `fallback_reply`, `regen_instruction`.
+  `asked_questions` không còn tính câu mẫu. Lượt "bí" (rỗng / tiếng Việt) được hỏi lại câu hỏi gần nhất (prompt yêu cầu).
+- `backend/app/teacher/scenarios.py`: `STEP_QUESTIONS` (câu hỏi soạn sẵn từng bước, người lớn + child) và `CLOSING_QUESTIONS`
+  — do Claude soạn, **CHƯA DUYỆT**.
+- `backend/app/services/teacher.py`: lời gọi chính → parser → `filter_output` → enforce. `needs_regen` → sinh lại **đúng 1 lần**
+  (chỉ dẫn thêm cuối system prompt) → vẫn không đạt / lỗi LLM / chạm ngưỡng → câu hỏi soạn sẵn. corrections lấy từ lời gọi
+  được dùng sau cùng; ErrorEvent không ghi trùng; `turn_count` +1. Lần sinh lại ghi `llm_usage` purpose **`rewrite`**
+  (không dùng `teacher_regen` vì bảng có CHECK `purpose IN (chat, grading, generation, rewrite, other)` → sẽ cần migration).
+  Action chỉ ghi vào log (`question_check`, số câu hỏi trước/sau, số lời gọi) và trả thêm trường `question_check` trong phản hồi
+  API; **không** lưu vào `teacher_turns.status` (cột này đang dùng để lọc lượt `ok`/`error`).
+- `prompts/en/teacher_v1.md`, `teacher_child_v1.md`: thêm "Put any model sentence inside double quotes, and make sure the ONLY
+  question mark in your reply is on your final question." Các prompt `tutor*.md` không đổi.
+- `backend/tests/test_week13_teacher.py`: 3 test cũ cập nhật theo hợp đồng mới (lượt bình thường vẫn đúng 1 lời gọi; JSON hỏng ≤ 2).
+
+## L3-2. Bảng nghiệm thu
+
+| Hạng mục | Trạng thái | Bằng chứng |
+|---|---|---|
+| F1 hàm thuần (tách câu, đếm, chuẩn hóa, lặp, enforce, fallback) | ĐẠT | `test_week13_teacher_questions.py` |
+| F2 tối đa 2 lời gọi/lượt, fallback khi lỗi/hết hạn mức, usage `rewrite`, không ErrorEvent trùng | ĐẠT (FakeLLM) | như trên, test qua HTTP |
+| F2 đường sinh lại / fallback với Gemini thật | **CHƯA KIỂM CHỨNG** (8/8 lượt thật đều `ok`, không lượt nào kích hoạt) | L3-4 |
+| F3 prompt teacher (2 file), `tutor*.md` diff rỗng | ĐẠT | `git diff --stat` |
+| F4 giao diện không phụ thuộc định dạng reply | ĐẠT (grep `TeacherPage.tsx`; Vitest 71/71) | L3-5 |
+| Chất lượng câu hỏi soạn sẵn | **CHƯA DUYỆT** | — |
+| Xem bằng mắt 360 px, bàn phím, reduced motion, nút "Nghe" (TTS) sau thay đổi | **CHƯA KIỂM CHỨNG** | — |
+
+## L3-3. Mutation (đột biến → test đỏ → khôi phục từ bản sao → `cmp` giống → chạy lại 41 passed)
+
+| # | Mutation | Test bắt (tên thật từ `pytest -rf`) |
+|---|---|---|
+| 1 | Bỏ đếm câu hỏi (luôn ok) | 14 test, gồm `test_enforce_needs_regen[*]`, `test_no_question_regenerates_once_then_ok` |
+| 2 | trimmed giữ câu hỏi ĐẦU | `test_enforce_trimmed_keeps_last_question_and_model_sentence`, `test_two_questions_trimmed_one_call` (+3) |
+| 3 | Cho sinh lại 2 lần | `test_regen_still_bad_uses_fallback_exactly_two_calls`, `test_child_fallback_respects_25_words` |
+| 4 | Bỏ kiểm tra lặp | `test_enforce_needs_regen[…-repeat]`, `test_regen_still_bad_uses_fallback_exactly_two_calls` |
+| 5 | Ngưỡng lặp 0,3 | `test_is_repeat_question_threshold_is_0_7` |
+| 6 | Fallback chọn lại câu đã hỏi | `test_fallback_question_picks_step_then_next_unasked_then_closing`, `test_fallback_question_never_reuses_an_asked_question` |
+| 7 | Cộng dồn corrections khi sinh lại | `test_regen_corrections_not_duplicated`, `test_regen_uses_corrections_of_last_call_only` |
+| 8 | Bỏ ghi `llm_usage` lần sinh lại | `test_no_question_regenerates_once_then_ok`, `test_regen_still_bad…`, `test_quota_error_on_regen_falls_back_without_error` |
+| 9 | Câu mẫu trong ngoặc kép tính là câu hỏi | `test_question_count_ignores_model_sentences[Nice! “Is it spicy?” What else?-1]` |
+| 10 | Fallback trả reply không có câu hỏi | `test_fallback_reply_keeps_short_commentary_and_one_question` (+3 test HTTP) |
+
+Không mutation nào sống sót. Sau cùng `git status` không ghi nhận thay đổi ở `logic.py`, `services/teacher.py`.
+
+## L3-4. Gemini thật (8/8 lời gọi, `gemini-3.5-flash-lite`, `max_retries=0`, nghỉ 13 giây/lượt, DB `ai_language_tutor_mig_copy`)
+
+Trần cứng 8 lời gọi cho cả lượt bằng lớp bọc (lời gọi thứ 9 nếu có sẽ bị chặn như "hết hạn mức" → câu hỏi soạn sẵn);
+thực tế dùng đúng 8, mỗi lượt 1 lời gọi. **Câu người học là TÁI DỰNG** theo đúng mã lỗi ở bảng 4b: nguyên văn lần E3 không còn
+(script ở thư mục tạm đã mất, tài khoản thử đã bị xóa) → so sánh với 4b chỉ gần đúng. Câu dùng lần này (để lần sau chạy lại y hệt):
+Hỏi đường: "Excuse me, where the library is?" · "How many minute to walk there?" · "Is it near of the park?" ·
+"OK, I go straight and turn left. Thank you!" — Gọi món: "I want a apple juice and two noodle" · "Yes, chicken noodles, please." ·
+"How much it cost?" · "No dessert, thank you. Can I have the bill, please?"
+
+Nguyên văn trả lời của giáo viên (mở đầu Hỏi đường: "Hello! You look a little lost. Where do you want to go?";
+Gọi món: "Hello! Welcome to our restaurant. What would you like to eat today?"):
+
+| Kịch bản · lượt | Trả lời (nguyên văn) | action · lời gọi | Sửa lỗi + `explain_vi` |
+|---|---|---|---|
+| Hỏi đường 1 | Ah, you want to go to the library! To find it, "go straight and turn left." Can you follow this street? | ok · 1 | `word_order` · "Trong câu hỏi với từ where, động từ to be đứng trước chủ ngữ nhé." |
+| Hỏi đường 2 | Ah, you want to know the time to walk to the library! It is about five minutes. Is it near the park? | ok · 1 | `plural_countable` · "Sau How many, danh từ đếm được phải ở dạng số nhiều nhé." |
+| Hỏi đường 3 | Yes, it is near the park! You can say, "The library is near the park." Do you understand the way? | ok · 1 | `preposition` · "Tu near khong di kem voi gioi tu of nhe." (**không dấu**) |
+| Hỏi đường 4 | Great, you are ready to find the library! "Enjoy your walk." Are you ready to go? | ok · 1 | — (câu đúng) |
+| Gọi món 1 | Apple juice is very sweet and cold. And two noodles! You can say "can I have two bowls of noodles, please?". What size would you like? | ok · 1 | **không có** (`structured=False`: JSON hỏng → bỏ sửa lỗi; lỗi `a apple`, `two noodle` bị bỏ sót) |
+| Gọi món 2 | Chicken noodles are very tasty! You can say "I would like a big bowl, please.". Would you like a big or small size? | ok · 1 | — (câu đúng) |
+| Gọi món 3 | It is ten dollars for your food. You can say "Here is the money, thank you.". Would you like to pay now? | ok · 1 | `other` (chưa sát, nên là `missing_be_auxiliary`) · "Them tu does vao cau hoi voi dong tu thuong o hien tai don." (**không dấu**) |
+| Gọi món 4 | Here is your bill. Thank you for your order! You can say "Here is the money, thank you.". Would you like to pay with cash or card? | ok · 1 | — (câu đúng) |
+
+Tự chấm, đặt cạnh bảng 4b cũ:
+
+| Tiêu chí | 4b (trước, E3) | L3 (sau) |
+|---|---|---|
+| ≤ 40 từ | 8/8 | 8/8 (16–27 từ) |
+| Đúng 1 câu hỏi của giáo viên, ở câu cuối | 5/8 (Hỏi đường 1, 2, 3 chưa đạt) | **8/8** (Gọi món 1 có 2 ký tự `?` nhưng một nằm trong câu mẫu ngoặc kép — đúng quy ước) |
+| Không lặp câu hỏi | 7/8 | **7/8** — Gọi món 2 "Would you like a big or small size?" diễn đạt lại "What size would you like?" (lượt 1); code KHÔNG bắt được (Jaccard chỉ so từ) |
+| Không đảo vai | 8/8 | 7/8 — Hỏi đường 2: giáo viên (người địa phương) hỏi khách "Is it near the park?" — đảo vai nhẹ |
+| Sửa lỗi + `explain_vi` tiếng Việt hợp lý | 5/5 lỗi cố ý | 3/5 lỗi cố ý đạt đủ (Hỏi đường 1, 2; Hỏi đường 3 đúng mã nhưng không dấu); Gọi món 1 mất sửa lỗi (JSON hỏng); Gọi món 3 mã `other` + không dấu |
+| Lộ JSON/Markdown | 0 | 0 |
+| Hỏi thông tin cá nhân | 0 | 0 |
+
+Tỉ lệ action: ok 8 · trimmed 0 · regen 0 · fallback 0 → **chi phí thêm do sinh lại: 0 lời gọi**. Nhận xét: bản prompt mới
+(câu mẫu trong ngoặc kép) đã đủ để Gemini tự đạt định dạng ở cả 8 lượt, nên lớp ép bằng code chưa phải can thiệp lần nào;
+các vấn đề còn lại (diễn đạt lại, đảo vai nhẹ, giải thích không dấu, mã `other`) code không xử lý.
+
+## L3-5. Kiểm tra kỹ thuật đã chạy (output thật, 2026-12-05)
+
+- `pytest tests/test_week13_teacher_questions.py`: **41 passed**; `tests/test_week13_teacher.py`: **36 passed**.
+- `npm test`: node:test **61 pass**, Vitest **14 files, 71 tests passed**. `npx tsc -b`: exit 0. `npm run build`: `✓ built in 3.34s`.
+- `python scripts/eval_freeze.py --check`: **KHỚP manifest**. `git diff --stat 48e7199` trên `prompts/en/tutor*.md`, `experiments/`,
+  `data/evaluation/`, `data/processed/`, `languages/`, `backend/alembic/`, `backend/app/retrieval/`, `scripts/eval_*.py`: **rỗng**.
+- `pytest` cả bộ (chạy SAU mọi thay đổi): xem báo cáo cuối của lượt này.
