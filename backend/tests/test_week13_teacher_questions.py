@@ -328,3 +328,77 @@ def test_flag_off_no_route(client, register_and_login, fake):
     r = client.get(f"{API}/scenarios", headers=h)
     assert r.status_code == 404 and r.json()["error"]["code"] == "teacher_disabled"
     assert fake.calls == []
+
+
+# ---------- Bước 1 (sau Lượt 3): giải thích không dấu + script kiểm Gemini ----------
+
+@pytest.mark.parametrize(("text", "usable"), [
+    ("Sau How many, danh từ đếm được ở số nhiều nhé.", True),
+    ("Dùng an trước apple.", True),
+    ("Đ", True),
+    ("Tu near khong di kem voi gioi tu of nhe.", False),
+    ("Them tu does vao cau hoi.", False),
+    ("", False),
+    ("   ", False),
+])
+def test_usable_explain_vi_requires_diacritics(text, usable):
+    assert logic.usable_explain_vi(text) == (text.strip() if usable else "")
+
+
+def test_unaccented_explain_replaced_by_canned_hint(client, db_session, register_and_login, fake, teacher_on):
+    from app.learning.error_hints import get_error_hint
+
+    h, sid, _ = _start(client, db_session, register_and_login, teacher_on, "q-unaccent@example.com",
+                       scenario="asking_directions")
+    bad = {"wrong": "near of the park", "right": "near the park", "code": "preposition",
+           "explain_vi": "Tu near khong di kem voi gioi tu of nhe."}
+    good = {"wrong": "How many minute", "right": "How many minutes", "code": "plural_countable",
+            "explain_vi": "Sau How many, danh từ đếm được phải ở dạng số nhiều nhé."}
+    fake.queue(jr("Yes, it is near the park. How far is it on foot?", [bad, good]))
+    body = _turn(client, h, sid, "Is it near of the park? How many minute?")
+    explains = {c["code"]: c["explain_vi"] for c in body["corrections"]}
+    assert explains["preposition"] == get_error_hint("preposition").hint_l2_vi  # không dấu → gợi ý soạn sẵn
+    assert explains["plural_countable"] == good["explain_vi"]  # có dấu → giữ nguyên lời giải thích của LLM
+
+
+def _script():
+    import importlib
+    import sys as _sys
+
+    from app.core.config import PROJECT_ROOT
+
+    _sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+    return importlib.import_module("check_teacher_gemini")
+
+
+def test_check_script_refuses_main_db_and_large_budget(capsys):
+    mod = _script()
+    # LUÔN kèm --dry-run: nếu chốt chặn bị phá (mutation), hàm trả 0 thay vì 2 → test đỏ, nhưng KHÔNG bao giờ chạm DB
+    # hay gọi LLM thật (sự cố 2026-12-05: gọi không kèm --dry-run đã chạy thật 8 lời gọi trên DB chính).
+    assert mod.main(["--db", "ai_language_tutor", "--dry-run"]) == 2
+    assert mod.main(["--db", "copy", "--budget", "9", "--dry-run"]) == 2
+    assert mod.main(["--db", "copy", "--budget", "0", "--dry-run"]) == 2
+    assert mod.main(["--db", "copy", "--pause", "5", "--dry-run"]) == 2
+    assert mod.main(["--db", "copy", "--dry-run"]) == 0
+    assert "8 lượt, trần 8 lời gọi thật" in capsys.readouterr().out
+
+
+def test_check_script_budget_blocks_extra_calls():
+    mod = _script()
+
+    class Inner:
+        model = "m"
+
+        def __init__(self):
+            self.calls = 0
+
+        def generate(self, request):
+            self.calls += 1
+            return "ok"
+
+    inner = Inner()
+    llm = mod.BudgetLLM(inner, 2)
+    assert llm.generate(None) == "ok" and llm.generate(None) == "ok"
+    with pytest.raises(LLMQuotaExhaustedError):
+        llm.generate(None)
+    assert inner.calls == 2 and llm.used == 2 and llm.model == "m"
