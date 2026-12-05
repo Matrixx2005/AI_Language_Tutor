@@ -131,6 +131,7 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
     )
 
     await screen.findByText(/Gia sư tiếng Anh · trình độ A2/)
+    await screen.findByText(/Dùng "an" trước âm nguyên âm\./)
 
     // 1) Đổi cỡ chữ A+ -> lưu 1.1 vào localStorage & cập nhật --chat-scale
     fireEvent.click(screen.getByRole('button', { name: 'Tăng cỡ chữ' }))
@@ -162,5 +163,6 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
       user_message: { message_id: 'u2', role: 'user', status: 'ok', content: 'She go to school.', created_at: '' },
       assistant_message: { message_id: 'a2', role: 'assistant', status: 'ok', content: 'Sửa thành She goes to school.', sources: [], created_at: '' },
     })
+    await screen.findByText('Sửa thành She goes to school.')
   })
 })
