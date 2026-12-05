@@ -160,7 +160,7 @@ export function PlacementPage() {
     const unanswered = questions.length - answered
     return <div className="mx-auto max-w-3xl">{header}{messages}
       <div className="sticky top-0 z-10 -mx-2 mb-5 rounded-2xl bg-[var(--base-page)]/95 px-2 py-3 backdrop-blur">
-        <div className="flex items-center justify-between text-sm font-medium"><span>Đã trả lời {answered}/{questions.length}</span><span className="text-[var(--base-muted)]">Bỏ trống tính là sai</span></div>
+        <div className="flex items-center justify-between text-sm font-medium"><span>Đã trả lời {answered}/{questions.length}</span><span className="text-[var(--base-muted)]">Bỏ trống tính là chưa đúng</span></div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--base-border)]" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answered} aria-label="Tiến độ làm bài">
           <div className="h-full rounded-full bg-[var(--chat-accent)] transition-all" style={{ width: `${(answered / questions.length) * 100}%` }} />
         </div>
@@ -185,7 +185,7 @@ export function PlacementPage() {
         </li>)}
       </ol>
       <div className="mt-6 rounded-[1.25rem] bg-white p-5">
-        {confirmBlank && unanswered > 0 && <div className="mb-4"><FormMessage>Bạn còn {unanswered} câu bỏ trống (tính là sai). Vẫn nộp bài?</FormMessage></div>}
+        {confirmBlank && unanswered > 0 && <div className="mb-4"><FormMessage>Bạn còn {unanswered} câu bỏ trống (tính là chưa đúng). Vẫn nộp bài?</FormMessage></div>}
         <div className="flex flex-wrap gap-3">
           <button type="button" className="primary-button" onClick={submit} disabled={busy}>
             {busy ? 'Đang chấm…' : confirmBlank && unanswered > 0 ? 'Vẫn nộp bài' : 'Nộp bài'}
@@ -230,7 +230,7 @@ export function PlacementPage() {
           {result.review.map((item, index) => <li key={item.question_id}>
             <details className="rounded-xl border border-[var(--base-border)] px-4 py-3">
               <summary className="flex cursor-pointer items-start gap-2 text-sm">
-                {item.is_correct ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[var(--chat-accent)]" aria-label="Đúng" /> : <XCircle size={17} className="mt-0.5 shrink-0 text-[var(--wrong-text)]" aria-label="Sai" />}
+                {item.is_correct ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[var(--chat-accent)]" aria-label="Đúng" /> : <XCircle size={17} className="mt-0.5 shrink-0 text-[var(--wrong-text)]" aria-label="Chưa đúng" />}
                 <span>Câu {index + 1}: {item.prompt}</span>
               </summary>
               <dl className="mt-3 space-y-1 pl-6 text-sm">

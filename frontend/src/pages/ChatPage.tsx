@@ -84,7 +84,7 @@ export function ChatPage() {
   const skipNextSelectLoadRef = useRef<string | null>(null)
 
   useEffect(() => {
-    if (attemptId) setText((t) => t || 'Vì sao mình làm sai bài này? Giải thích giúp mình nhé.')
+    if (attemptId) setText((t) => t || 'Vì sao bài này mình chưa đúng? Giải thích giúp mình nhé.')
   }, [attemptId])
 
   useEffect(() => {

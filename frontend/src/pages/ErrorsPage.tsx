@@ -7,6 +7,7 @@ import { MascotSlot } from '../components/MascotSlot'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { COPY } from '../copy/vi'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
+import { softenFeedbackVi } from '../lib/exercises'
 import { groupErrors, lessonTitle, type ErrorGroup } from '../lib/progress'
 
 export function ErrorsPage() {
@@ -42,7 +43,7 @@ export function ErrorsPage() {
         <MascotSlot feature="learn" mood="think" />
         <div>
           <h1 className="text-2xl font-semibold tracking-tight strong-text">Lỗi của tôi</h1>
-          <p className="text-sm muted-text">Sai là một phần của học. Đây là những lỗi bạn hay gặp và cách luyện lại.</p>
+          <p className="text-sm muted-text">Vấp là một phần của học. Đây là những lỗi bạn hay gặp và cách luyện lại.</p>
         </div>
       </header>
 
@@ -50,7 +51,7 @@ export function ErrorsPage() {
       {!loadError && !groups && <LoadingState />}
       {groups && groups.length === 0 && (
         <EmptyState title="Chưa có lỗi nào" action={<button type="button" className="feature-button" onClick={() => navigate('/learn')}>Làm bài ngay</button>}>
-          Khi bạn làm sai một bài đã chấm, lỗi sẽ được ghi lại ở đây kèm ví dụ của chính bạn.
+          Khi bạn vấp ở một bài đã chấm, lỗi sẽ được ghi lại ở đây kèm ví dụ của chính bạn.
         </EmptyState>
       )}
 
@@ -59,7 +60,7 @@ export function ErrorsPage() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 id={`err-${g.id}`} className="text-lg font-semibold">{g.name}</h2>
-              {g.description && <p className="mt-1 text-sm muted-text">{g.description}</p>}
+              {g.description && <p className="mt-1 text-sm muted-text">{softenFeedbackVi(g.description)}</p>}
             </div>
             <span className="chip status-warning">{g.count} lần</span>
           </div>

@@ -77,9 +77,9 @@ export function DashboardPage() {
 
   return (
     <div data-feature="progress" className="mx-auto max-w-4xl space-y-6">
-      <header className="flex items-center gap-4">
+      <header className="flex flex-wrap items-center gap-4">
         <MascotSlot feature="progress" character state={directMascot(data.level_suggestion ? 'level_up' : data.review.due_today ? 'review_due' : 'idle', { dueCount: data.review.due_today })} reactKey={data.level_suggestion ? 1 : 0} showBubble />
-        <div>
+        <div className="min-w-0 flex-1 basis-56">
           <h1 className="text-2xl font-semibold tracking-tight strong-text">Tiến bộ của bạn</h1>
           <p className="text-sm muted-text">Số liệu chỉ tính lần làm đầu của mỗi bài, nên làm lại bài cũ không làm "đẹp" kết quả.</p>
         </div>

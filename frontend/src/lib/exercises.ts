@@ -4,7 +4,7 @@ import type { Attempt, ExerciseType, ReasonCode, ReviewResult } from '../types'
 export const TYPE_LABELS: Record<ExerciseType, string> = {
   mcq: 'Trắc nghiệm',
   cloze: 'Điền vào chỗ trống',
-  error_correction: 'Sửa lỗi sai',
+  error_correction: 'Sửa lỗi',
   reorder: 'Sắp xếp câu',
   translate_vi_en: 'Dịch sang tiếng Anh',
   true_false: 'Đúng hay Sai',
@@ -33,8 +33,9 @@ export function mayNeedAi(type: ExerciseType): boolean {
 }
 
 const REASONS: Record<ReasonCode, { title: string; detail: string }> = {
-  review_due: { title: 'Đến hạn ôn lại', detail: 'Bạn từng làm sai bài này. Ôn đúng lúc giúp nhớ lâu hơn.' },
-  weak_topic: { title: 'Chủ đề bạn còn yếu', detail: 'Gần đây bạn hay sai ở chủ đề này, mình luyện thêm một chút nhé.' },
+  // Không dùng 'sai/kém/yếu' với người học (quy tắc cho trẻ em; dùng chung cho mọi nhóm tuổi).
+  review_due: { title: 'Đến hạn ôn lại', detail: 'Bạn từng vấp ở bài này. Ôn đúng lúc giúp nhớ lâu hơn.' },
+  weak_topic: { title: 'Chủ đề cần luyện thêm', detail: 'Gần đây bạn còn vấp ở chủ đề này, mình luyện thêm một chút nhé.' },
   new_topic: { title: 'Chủ đề mới', detail: 'Một chủ đề mới đúng trình độ của bạn.' },
   practice: { title: 'Luyện thêm', detail: 'Luyện thêm để giữ phong độ.' },
 }
@@ -139,4 +140,15 @@ export function isTypingTarget(target: EventTarget | null): boolean {
   const el = target as { tagName?: string; isContentEditable?: boolean } | null
   if (!el) return false
   return el.isContentEditable === true || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName ?? '')
+}
+
+const SOFTEN: Record<string, string> = { sai: 'chưa đúng', kém: 'chưa vững', yếu: 'cần luyện thêm' }
+
+/** Văn bản có sẵn (ví dụ mô tả taxonomy trong languages/en.yaml — file đóng băng, không sửa được) khi HIỂN THỊ cho người học:
+ *  thay nguyên từ 'sai/kém/yếu' bằng cách nói "cần luyện thêm"; giữ chữ hoa đầu. Không đụng từ chứa chúng (ví dụ "sailor"). */
+export function softenFeedbackVi(text: string): string {
+  return text.replace(/(^|[^\p{L}])(sai|kém|yếu)(?![\p{L}])/giu, (_m, pre: string, word: string) => {
+    const soft = SOFTEN[word.toLowerCase()]
+    return pre + (word[0] === word[0].toUpperCase() ? soft[0].toUpperCase() + soft.slice(1) : soft)
+  })
 }

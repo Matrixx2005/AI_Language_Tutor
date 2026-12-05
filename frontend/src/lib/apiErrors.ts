@@ -10,6 +10,8 @@ export const LIMIT_CODES = [
   'placement_rate_limited',
   'exercise_rate_limited',
   'exercise_daily_limit_reached',
+  'teacher_rate_limited',
+  'teacher_daily_limit',
 ] as const
 
 /** Lỗi phía gia sư AI (nhà cung cấp LLM). */
@@ -53,6 +55,9 @@ const MESSAGES: Record<string, string> = {
   // Bài tập, ôn tập (Tuần 7A)
   exercise_rate_limited: 'Bạn nộp bài hơi nhanh, nghỉ một chút rồi làm tiếp nhé.',
   exercise_daily_limit_reached: 'Bạn đã làm rất nhiều bài hôm nay! Hẹn gặp lại vào ngày mai.',
+  // Giáo viên ảo (Tuần 13): giới hạn của ứng dụng, KHÔNG phải "gia sư AI đang bận".
+  teacher_rate_limited: 'Bạn đang gửi hơi nhanh. Đợi một chút nhé.',
+  teacher_daily_limit: 'Hôm nay bạn đã luyện đủ số phiên với giáo viên rồi. Mai mình nói tiếp nhé!',
   exercise_not_available: 'Chưa có bài phù hợp lúc này.',
   exercise_not_found: 'Không tìm thấy bài tập.',
   exercise_attempt_not_found: 'Không tìm thấy bài làm.',
@@ -68,8 +73,8 @@ const MESSAGES: Record<string, string> = {
  */
 export function busyMessage(status: number, code: string): string | null {
   if (status !== 429 && status !== 503 && !isLlmCode(code)) return null
-  if (code === 'exercise_rate_limited' || code === 'chat_rate_limited') return MESSAGES[code]
-  if (code === 'exercise_daily_limit_reached' || code === 'chat_daily_limit_reached') return MESSAGES[code]
+  if (code === 'exercise_rate_limited' || code === 'chat_rate_limited' || code === 'teacher_rate_limited') return MESSAGES[code]
+  if (code === 'exercise_daily_limit_reached' || code === 'chat_daily_limit_reached' || code === 'teacher_daily_limit') return MESSAGES[code]
   return 'Gia sư AI đang bận hoặc tạm nghỉ — không phải lỗi của bạn. Bài làm của bạn vẫn được giữ lại.'
 }
 

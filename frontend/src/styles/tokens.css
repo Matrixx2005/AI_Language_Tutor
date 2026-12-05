@@ -151,13 +151,16 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
   border: 2px solid var(--base-border);
 }
 
-/* Thẻ khối xếp (BrickCard) */
-.brick-card {
-  position: relative;
-  background: var(--base-surface);
-  border: 2px solid var(--base-border);
-  border-radius: 22px;
-  box-shadow: 0 6px 0 var(--base-border);
+/* Thẻ khối xếp (BrickCard). Đặt trong @layer components để lớp tiện ích Tailwind (bg-*, border-*, shadow-*) truyền qua
+   className ghi đè được: CSS ngoài layer luôn thắng @layer utilities, khiến thẻ "Bài hôm nay" chữ trắng trên nền trắng. */
+@layer components {
+  .brick-card {
+    position: relative;
+    background: var(--base-surface);
+    border: 2px solid var(--base-border);
+    border-radius: 22px;
+    box-shadow: 0 6px 0 var(--base-border);
+  }
 }
 
 /* Chuyển động thở duy nhất của nhân vật Buddy (chỉ CSS transform, chu kỳ 3.4s) */
@@ -237,6 +240,8 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
 .app-main { display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .app-content { display: flex; flex: 1; gap: 1.25rem; }
 .app-shell.is-narrow .app-content { padding-bottom: 6rem; }
+/* Tab đáy cố định: khi focus bằng bàn phím, trình duyệt cuộn chừa chỗ để phần tử không nằm dưới tab đáy (WCAG 2.4.11). */
+html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
 
 .side-nav {
   position: sticky; top: 0; display: flex; height: 100vh; width: 232px; flex-shrink: 0;

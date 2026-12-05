@@ -41,6 +41,8 @@ export function TeacherPage() {
   const endRef = useRef<HTMLDivElement>(null)
   const age = list?.age_group
   const touch = touchClass(age)
+  // Đã dùng hết số phiên trong ngày: khóa thẻ kịch bản và nói rõ lý do (trước đây bấm vào mới báo "gia sư AI đang bận").
+  const dayFull = !!list && list.sessions_today >= list.max_sessions_per_day
   const speech = isSpeechSupported()
 
   useEffect(() => {
@@ -161,10 +163,15 @@ export function TeacherPage() {
             {scaleControls}
           </header>
           {error && <ErrorState error={error} compact />}
+          {dayFull && !error && (
+            <p role="status" className="status-info rounded-2xl px-4 py-3 tscale-sm font-semibold" data-testid="teacher-day-full">
+              Hôm nay bạn đã luyện đủ {list.max_sessions_per_day} phiên rồi. Mai mình nói tiếp nhé!
+            </p>
+          )}
           <ul className="grid gap-3 sm:grid-cols-2">
             {list.scenarios.map((s) => (
               <li key={s.scenario_id}>
-                <button type="button" onClick={() => void start(s.scenario_id)} data-testid={`scenario-${s.scenario_id}`}
+                <button type="button" onClick={() => void start(s.scenario_id)} data-testid={`scenario-${s.scenario_id}`} disabled={dayFull}
                   className={`brick-card w-full p-4 text-left ${touch}`} aria-label={`Bắt đầu kịch bản ${s.title_vi}`}>
                   <span className="flex items-center gap-3">
                     <span className="tscale-3xl" aria-hidden="true">{s.emoji}</span>

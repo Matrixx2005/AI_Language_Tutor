@@ -24,7 +24,7 @@ export function PrivacyPage() {
 
       <section className="card space-y-3 p-5 text-sm">
         <h2 className="text-lg font-bold">1. Dữ liệu gửi tới dịch vụ AI</h2>
-        <p>Khi hỏi gia sư AI hoặc nộp bài dịch/sửa lỗi, máy chủ gửi câu hỏi, câu trả lời bài tập và ngữ cảnh học tập tóm tắt (trình độ, tên chủ đề yếu) tới Gemini. Máy chủ <strong>không</strong> gửi email, mật khẩu hay tên hiển thị của bạn.</p>
+        <p>Khi hỏi gia sư AI hoặc nộp bài dịch/sửa lỗi, máy chủ gửi câu hỏi, câu trả lời bài tập và ngữ cảnh học tập tóm tắt (trình độ, tên chủ đề cần luyện thêm) tới Gemini. Máy chủ <strong>không</strong> gửi email, mật khẩu hay tên hiển thị của bạn.</p>
       </section>
 
       <section className="card space-y-3 p-5 text-sm">

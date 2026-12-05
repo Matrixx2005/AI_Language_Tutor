@@ -73,7 +73,7 @@ export function ReviewPage() {
         <MascotSlot feature="review" />
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold tracking-tight strong-text">Ôn tập hôm nay</h1>
-          <p className="text-sm muted-text">Ôn lại những bài từng sai và thẻ từ vựng, đúng lúc sắp quên.</p>
+          <p className="text-sm muted-text">Ôn lại những bài từng vấp và thẻ từ vựng, đúng lúc sắp quên.</p>
         </div>
       </header>
 
@@ -126,13 +126,13 @@ export function ReviewPage() {
 
           {state === 'ready' && queue.length === 0 && (
             <EmptyState title="Hôm nay không có bài ôn" action={<Link to="/learn" className="feature-button">Học bài mới</Link>}>
-              {summary && summary.due_tomorrow > 0 ? `Ngày mai có ${summary.due_tomorrow} bài đến hạn.` : 'Khi bạn làm sai một bài, nó sẽ quay lại đây đúng lúc để ôn.'}
+              {summary && summary.due_tomorrow > 0 ? `Ngày mai có ${summary.due_tomorrow} bài đến hạn.` : 'Khi bạn vấp ở một bài, nó sẽ quay lại đây đúng lúc để ôn.'}
             </EmptyState>
           )}
 
           {finished && (
             <EmptyState title="Xong bài ôn hôm nay! 🎉" action={<button type="button" className="feature-button" onClick={load}>Tải lại danh sách</button>}>
-              Bạn ôn đúng {done.correct}/{done.total} bài. Bài đúng sẽ quay lại thưa hơn; bài sai sẽ gặp lại sớm.
+              Bạn ôn đúng {done.correct}/{done.total} bài. Bài đúng sẽ quay lại thưa hơn; bài chưa đúng sẽ gặp lại sớm.
             </EmptyState>
           )}
 

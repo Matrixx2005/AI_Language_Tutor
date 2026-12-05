@@ -11,6 +11,9 @@ import type { DailyPlan } from '../types'
 import { Buddy } from './buddy/Buddy'
 import { BrickButton, BrickCard, ProgressBar } from './ui'
 
+// Vùng chạm 44px (lề âm giữ nguyên độ cao dòng) + tên đầy đủ cho trình đọc màn hình (4 nút "Mở" cạnh nhau).
+const OPEN_STEP_CLASS = '-my-2.5 -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl px-2 font-extrabold text-[var(--brick-blue-shadow)] underline-offset-2 hover:underline'
+
 export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'dictation') => void }) {
   const [plan, setPlan] = useState<DailyPlan | null>(null)
   const [busy, setBusy] = useState(false)
@@ -77,7 +80,7 @@ export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'd
         <ProgressBar value={plan.completed_steps} max={Math.max(1, plan.total_steps)} label="Tiến độ Bài hôm nay" />
 
         {/* 4 ô tiến độ chính */}
-        <ul className="grid gap-2.5 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {plan.steps.slice(0, 4).map((step) => (
             <li
               key={step.step_id}
@@ -94,11 +97,11 @@ export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'd
                 </span>
               </span>
               {step.kind === 'dictation' && onSelectTab ? (
-                <button type="button" onClick={() => onSelectTab('dictation')} className="shrink-0 font-extrabold text-[var(--brick-blue-shadow)] underline-offset-2 hover:underline">
+                <button type="button" onClick={() => onSelectTab('dictation')} aria-label={`Mở: ${step.title}`} className={OPEN_STEP_CLASS}>
                   Mở
                 </button>
               ) : (
-                <Link to={step.target_path} className="shrink-0 font-extrabold text-[var(--brick-blue-shadow)] underline-offset-2 hover:underline">
+                <Link to={step.target_path} aria-label={`Mở: ${step.title}`} className={OPEN_STEP_CLASS}>
                   Mở
                 </Link>
               )}

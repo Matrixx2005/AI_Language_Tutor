@@ -105,9 +105,9 @@ export function LearnPage() {
 
   return (
     <div data-feature="learn" className="mx-auto max-w-3xl space-y-6">
-      <header className="flex items-center gap-4">
+      <header className="flex flex-wrap items-center gap-4">
         <MascotSlot feature="learn" character={!flow.result} state={headerMascot} reactKey={flow.submitting ? 1 : 0} showBubble />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1 basis-56">
           <h1 className="text-2xl font-semibold tracking-tight strong-text">Bài tập hôm nay</h1>
           <p className="text-sm muted-text">Mỗi bài một chút, hệ thống chọn bài phù hợp với bạn.</p>
         </div>
@@ -184,7 +184,7 @@ export function LearnPage() {
               Đã xong {masteryList.filter((m) => m.mastery >= 0.75).length}/{masteryList.length} chủ điểm
             </span>
           </div>
-          <ol className="grid gap-3 sm:grid-cols-2">
+          <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {masteryList.slice(0, 8).map((item, idx) => {
               const done = item.mastery >= 0.75
               const isCurrent = !done && idx === (activeStepIdx === -1 ? 0 : activeStepIdx)
