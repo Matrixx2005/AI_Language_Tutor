@@ -42,8 +42,14 @@ EVAL_OVERRIDES = {
     "learner_context_in_tutor": False, "chat_history_turns": 0,
 }
 # Cờ sản phẩm sau đăng ký: KHÔNG nằm trong manifest; eval_settings() luôn ép về giá trị dưới đây.
-POST_REGISTRATION_OFF = {"tutor_prompt_version": "v1", "personalized_context": False,
-                         "teacher_enabled": False, "teacher_free_topic": False}
+POST_REGISTRATION_OFF = {
+    "tutor_prompt_version": "v1",
+    "personalized_context": False,
+    "teacher_enabled": False,
+    "teacher_free_topic": False,
+    "weakness_report_enabled": False,
+    "weekly_letter_enabled": False,
+}
 SNAPSHOT_KEYS = ["llm_model_id", "llm_max_output_tokens", "llm_timeout_seconds", "rag_top_k", "rag_rrf_k", "rag_candidates",
                  "embedding_model", "embedding_model_revision", *EVAL_OVERRIDES]
 

@@ -8,7 +8,7 @@ import { Loading } from '../components/Loading'
 import { BrickCard } from '../components/ui'
 import { COPY } from '../copy/vi'
 import { useBuddy } from '../lib/buddy'
-import type { Dashboard, LevelOption, Profile, VocabSummary } from '../types'
+import type { Dashboard, LevelOption, Profile, VocabSummary, WeeklyLetterResponse } from '../types'
 import { readFlag, writeFlag } from '../lib/prefs'
 
 function PrefToggle({ flag, label, hint }: { flag: 'reducedMotion' | 'hideMascot'; label: string; hint: string }) {
@@ -31,6 +31,7 @@ export function ProfilePage() {
   const [levelsError, setLevelsError] = useState(false)
   const [dashSummary, setDashSummary] = useState<Dashboard | null>(null)
   const [vocabSummary, setVocabSummary] = useState<VocabSummary | null>(null)
+  const [weeklySummary, setWeeklySummary] = useState<WeeklyLetterResponse | null>(null)
   const [busy, setBusy] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -44,9 +45,14 @@ export function ProfilePage() {
       // Trình độ hợp lệ lấy từ cấu hình ngôn ngữ của chính hồ sơ (languages/<code>.yaml).
       try { setLevels((await api.getLanguage(data.language_code)).levels) } catch { setLevelsError(true) }
       try {
-        const [dRes, vRes] = await Promise.allSettled([api.dashboard(), api.vocabSummary()])
+        const [dRes, vRes, wRes] = await Promise.allSettled([
+          api.dashboard(),
+          api.vocabSummary(),
+          Promise.resolve(api.weeklyLetter?.() ?? null),
+        ])
         if (dRes.status === 'fulfilled') setDashSummary(dRes.value)
         if (vRes.status === 'fulfilled') setVocabSummary(vRes.value)
+        if (wRes.status === 'fulfilled' && wRes.value) setWeeklySummary(wRes.value)
       } catch { /* phụ huynh tóm tắt là tùy chọn */ }
     }).catch((caught: unknown) => {
       if (!(caught instanceof ApiRequestError && caught.status === 401)) setError(caught instanceof Error ? caught.message : 'Không tải được hồ sơ.')
@@ -124,6 +130,21 @@ export function ProfilePage() {
             <dd className="text-lg font-semibold">{vocabSummary ? vocabSummary.mastered : '—'}</dd>
           </div>
         </dl>
+      )}
+      {weeklySummary && (
+        <div
+          data-testid="parent-weekly-summary"
+          className="rounded-2xl border border-[var(--base-border)] bg-[var(--base-page)] p-3.5 space-y-1 text-sm"
+        >
+          <p className="font-semibold text-[var(--base-text)]">
+            Tóm tắt tuần ({weeklySummary.iso_week_key} · chỉ đọc)
+          </p>
+          <p className="text-[var(--base-muted)]">
+            Đã học <strong>{weeklySummary.active_days_7d}/7</strong> ngày · Hoàn thành{' '}
+            <strong>{weeklySummary.total_exercises_7d}</strong> bài · Xu hướng 14 ngày:{' '}
+            <strong>{weeklySummary.trend_label_vi}</strong>.
+          </p>
+        </div>
       )}
       <div className="flex flex-wrap gap-3 pt-1">
         <Link to="/privacy" className="secondary-button text-sm">Quyền riêng tư &amp; an toàn trẻ em</Link>

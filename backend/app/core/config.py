@@ -144,6 +144,10 @@ class Settings(BaseSettings):
     teacher_enabled: bool = False
     teacher_free_topic: bool = False
     teacher_per_minute: int = Field(default=10, ge=0, le=1000)  # tạo phiên + gửi lượt, mỗi người mỗi phút (0 = tắt)
+    # Tuần 13 – Lượt 2 (sau đăng ký – sản phẩm, KHÔNG thuộc thí nghiệm). Mặc định TẮT; đường eval luôn ép tắt.
+    weakness_report_enabled: bool = False
+    weekly_letter_enabled: bool = False
+    report_per_minute: int = Field(default=30, ge=0, le=1000)
     exercise_independent_check: bool = True  # script sinh: LLM giải bài không kèm đáp án để đối chiếu
     qdrant_timeout_seconds: int = Field(default=5, ge=1, le=60)
 

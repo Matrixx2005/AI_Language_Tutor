@@ -47,7 +47,11 @@ def system_status(db: DbSession) -> dict:
         "invite_required": settings.invite_required,
         "data_retention_days": settings.data_retention_days,
         # Tuần 13 (sau đăng ký): cờ tính năng công khai để giao diện hiện/ẩn mục menu (không chứa bí mật).
-        "features": {"teacher": settings.teacher_enabled},
+        "features": {
+            "teacher": settings.teacher_enabled,
+            "weakness_report": settings.weakness_report_enabled,
+            "weekly_letter": settings.weekly_letter_enabled,
+        },
         "limits": {
             "chat_max_message_chars": settings.chat_max_message_chars,
             "chat_user_per_minute": settings.chat_user_per_minute,

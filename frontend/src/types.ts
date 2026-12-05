@@ -549,3 +549,89 @@ export interface KidsTopicItem {
   level: string
   words: { word: string; meaning_vi: string; example_en: string; icon_key?: string }[]
 }
+
+// ---------- Tuần 13 – Lượt 2: Báo cáo điểm cần luyện, Thư tuần, Bài học nhỏ (sau đăng ký) ----------
+
+export interface WeaknessItem {
+  error_code: string
+  name_vi: string
+  group_id: string
+  group_name_vi: string
+  label_tag: string
+  status_vi: string
+  reason_vi: string
+  count_14d: number
+  related_mastery: number | null
+  progress_percent: number
+  related_lesson_ids: string[]
+  primary_lesson_id: string | null
+  practice_path: string
+  minilesson_path: string
+}
+
+export interface RadarAxisItem {
+  group_id: string
+  group_name_vi: string
+  label_tag: string
+  score: number | null
+  covered_lessons: number
+  total_lessons: number
+}
+
+export interface WeaknessReportResponse {
+  age_group: 'child' | 'teen' | 'adult'
+  level_code: string
+  is_empty: boolean
+  empty_message_vi: string | null
+  taxonomy_note: string
+  weaknesses: WeaknessItem[]
+  strengths: { document_id: string; title: string; mastery: number; reason_vi: string }[]
+  trend_14d: {
+    status: 'improving' | 'steady' | 'needs_attention' | 'insufficient_data'
+    label_vi: string
+    recent_14d_events: number
+    previous_14d_events: number
+  }
+  radar_axes: RadarAxisItem[]
+}
+
+export interface WeeklyLetterResponse {
+  buddy_kind: 'dino' | 'turtle' | 'bunny'
+  buddy_name: string
+  age_group: 'child' | 'teen' | 'adult'
+  iso_year: number
+  iso_week: number
+  iso_week_key: string
+  local_date: string
+  template_index: number
+  has_activity: boolean
+  active_days_7d: number
+  total_exercises_7d: number
+  trend_status: string
+  trend_label_vi: string
+  title_vi: string
+  body_vi: string
+  word_count: number
+  next_label_vi: string
+  next_path: string
+}
+
+export interface ErrorMiniLessonResponse {
+  error_code: string
+  title_vi: string
+  group_id: string
+  group_name_vi: string
+  label_tag: string
+  taxonomy_note: string
+  age_group: 'child' | 'teen' | 'adult'
+  rule_vi: string
+  lesson_card: {
+    lesson_id: string
+    title: string
+    level: string
+    explanation: string
+  } | null
+  tip_vi: string
+  examples: { wrong: string; right: string; label_tag: string }[]
+  practice_path: string
+}

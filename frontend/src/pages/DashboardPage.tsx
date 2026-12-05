@@ -6,17 +6,19 @@ import { Flame, Star, Target, TrendingUp } from 'lucide-react'
 import { api } from '../api/client'
 import { ActivityChart, MasteryList } from '../components/Charts'
 import { MascotSlot } from '../components/MascotSlot'
+import { WeaknessReportPanel } from '../components/WeaknessReportPanel'
 import { directMascot } from '../lib/mascot'
 import { ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { TYPE_LABELS } from '../lib/exercises'
 import { clampGoal, goalText, percent, streakText } from '../lib/progress'
-import type { Dashboard, ErrorSummary, ExerciseType } from '../types'
+import type { Dashboard, ErrorSummary, ExerciseType, WeaknessReportResponse } from '../types'
 
 export function DashboardPage() {
   const { errorNames } = useLanguageInfo()
   const [data, setData] = useState<Dashboard | null>(null)
   const [errors, setErrors] = useState<ErrorSummary | null>(null)
+  const [weaknessReport, setWeaknessReport] = useState<WeaknessReportResponse | null>(null)
   const [loadError, setLoadError] = useState<UiError | null>(null)
   const [goal, setGoal] = useState('')
   const [goalMsg, setGoalMsg] = useState('')
@@ -31,6 +33,9 @@ export function DashboardPage() {
       setData(d)
       setErrors(e)
       setGoal(String(d.daily_goal))
+      if (typeof api.weaknessReport === 'function') {
+        api.weaknessReport().then((rep) => setWeaknessReport(rep)).catch(() => setWeaknessReport(null))
+      }
     } catch (caught) {
       setLoadError(toUiError(caught))
     }
@@ -110,6 +115,8 @@ export function DashboardPage() {
         <h2 id="activity-title" className="mb-3 text-lg font-semibold">Hoạt động</h2>
         <ActivityChart data={data.activity_14d} />
       </section>
+
+      {weaknessReport && <WeaknessReportPanel report={weaknessReport} />}
 
       <div className="grid gap-6 md:grid-cols-2">
         <section className="card px-5 py-5" aria-labelledby="mastery-title">

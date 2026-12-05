@@ -386,16 +386,36 @@ class ApiClient {
     })
   }
 
-  // ---- Tuần 13 (sau đăng ký): Giáo viên ảo bản chữ ----
-  async getFeatures(): Promise<{ teacher: boolean }> {
+  // ---- Tuần 13 (sau đăng ký): Giáo viên ảo + Báo cáo điểm cần luyện + Thư tuần ----
+  async getFeatures(): Promise<{ teacher: boolean; weakness_report?: boolean; weekly_letter?: boolean }> {
     try {
       const response = await fetch(`${API_BASE_URL}/system/status`, { headers: { Accept: 'application/json' } })
-      if (!response.ok) return { teacher: false }
-      const data = (await response.json()) as { features?: { teacher?: boolean } }
-      return { teacher: data.features?.teacher === true }
+      if (!response.ok) return { teacher: false, weakness_report: false, weekly_letter: false }
+      const data = (await response.json()) as {
+        features?: { teacher?: boolean; weakness_report?: boolean; weekly_letter?: boolean }
+      }
+      return {
+        teacher: data.features?.teacher === true,
+        weakness_report: data.features?.weakness_report === true,
+        weekly_letter: data.features?.weekly_letter === true,
+      }
     } catch {
-      return { teacher: false }
+      return { teacher: false, weakness_report: false, weekly_letter: false }
     }
+  }
+
+  weaknessReport() {
+    return this.request<import('../types').WeaknessReportResponse>('/learn/weakness-report')
+  }
+
+  weeklyLetter() {
+    return this.request<import('../types').WeeklyLetterResponse>('/learn/weekly-letter')
+  }
+
+  errorMiniLesson(errorCode: string) {
+    return this.request<import('../types').ErrorMiniLessonResponse>(
+      `/learn/error-minilesson?error=${encodeURIComponent(errorCode)}`,
+    )
   }
 
   teacherScenarios() {

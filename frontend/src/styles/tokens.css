@@ -400,7 +400,9 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
 [data-feature="chat"] button:focus-visible,
 [data-feature="chat"] textarea:focus-visible,
 [data-feature="chat"] select:focus-visible,
-[data-feature="chat"] a:focus-visible {
+[data-feature="chat"] a:focus-visible,
+.focus-ring-zone button:focus-visible,
+.focus-ring-zone a:focus-visible {
   outline: 4px solid var(--base-text);
   outline-offset: 3px;
 }

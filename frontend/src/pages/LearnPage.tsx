@@ -10,6 +10,7 @@ import { QuickLessonCard } from '../components/QuickLessonCard'
 import { ResultPanel } from '../components/ResultPanel'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { TodayCard } from '../components/TodayCard'
+import { WeeklyLetterCard } from '../components/WeeklyLetterCard'
 import { isTopicIconName, TopicBlockSvg } from '../components/buddy/TopicBlockSvg'
 import { BrickBadge, BrickButton, BrickCard } from '../components/ui'
 import { COPY } from '../copy/vi'
@@ -20,7 +21,7 @@ import { isTypingTarget, mayNeedAi, reasonText } from '../lib/exercises'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { useIdle } from '../hooks/useIdle'
 import { lessonTitle } from '../lib/progress'
-import type { Dashboard, Exercise, KidsTopicItem, LessonRecommendationItem, QuickLessonCard as QuickLessonCardData } from '../types'
+import type { Dashboard, Exercise, KidsTopicItem, LessonRecommendationItem, QuickLessonCard as QuickLessonCardData, WeeklyLetterResponse } from '../types'
 
 export function LearnPage() {
   const [params, setParams] = useSearchParams()
@@ -32,6 +33,7 @@ export function LearnPage() {
   const [masteryList, setMasteryList] = useState<Dashboard['mastery']>([])
   const [recommendations, setRecommendations] = useState<LessonRecommendationItem[]>([])
   const [kidsTopics, setKidsTopics] = useState<KidsTopicItem[]>([])
+  const [weeklyLetter, setWeeklyLetter] = useState<WeeklyLetterResponse | null>(null)
   const [lessonCard, setLessonCard] = useState<QuickLessonCardData | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading')
   const [loadError, setLoadError] = useState<UiError | null>(null)
@@ -50,6 +52,9 @@ export function LearnPage() {
     Promise.resolve(api.listKidsTopics?.()).then((res) => {
       if (active && Array.isArray(res?.items)) setKidsTopics(res.items)
     }).catch(() => { /* chủ đề trẻ em tự rút gọn khi ẩn */ })
+    Promise.resolve(api.weeklyLetter?.()).then((letter) => {
+      if (active && letter) setWeeklyLetter(letter)
+    }).catch(() => { /* cờ tắt -> không hiện, không lỗi */ })
     return () => { active = false }
   }, [])
 
@@ -107,6 +112,8 @@ export function LearnPage() {
           <p className="text-sm muted-text">Mỗi bài một chút, hệ thống chọn bài phù hợp với bạn.</p>
         </div>
       </header>
+
+      {weeklyLetter && <WeeklyLetterCard letter={weeklyLetter} />}
 
       <TodayCard
         onSelectTab={(tab) => {
