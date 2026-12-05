@@ -348,3 +348,18 @@ các vấn đề còn lại (diễn đạt lại, đảo vai nhẹ, giải thíc
 - `python scripts/eval_freeze.py --check`: **KHỚP manifest**. `git diff --stat 48e7199` trên `prompts/en/tutor*.md`, `experiments/`,
   `data/evaluation/`, `data/processed/`, `languages/`, `backend/alembic/`, `backend/app/retrieval/`, `scripts/eval_*.py`: **rỗng**.
 - `pytest` cả bộ (chạy SAU mọi thay đổi, sau commit `bbf55ae`): **967 passed, 8 skipped in 85.49s**.
+
+## L3-6. Bổ sung sau Lượt 3 (bước 1 của đề xuất)
+
+- `569c5c2` (fix): `logic.usable_explain_vi` — `explain_vi` không có chữ có dấu → thay bằng gợi ý soạn sẵn theo mã lỗi
+  (đánh đổi: gợi ý chung chung hơn). `scripts/check_teacher_gemini.py` — đưa kịch bản kiểm Gemini L3-4 vào repo (câu người học
+  cố định, trần cứng ≤ 8 lời gọi kể cả sinh lại, nghỉ ≥ 13 giây, từ chối DB chính / provider khác gemini, `--dry-run`).
+- `ff148d1` (test): 10 test mới (51 passed trong file). 6 mutation đều đỏ → khôi phục `cmp` giống → xanh: bỏ kiểm có dấu; service bỏ qua
+  kiểm tra; đảo điều kiện; script bỏ trần lời gọi; script cho chạy DB chính; script cho budget > 8.
+- **KHÔNG làm** phát hiện lặp theo từ khóa chủ đề: áp thử lên 8 lượt thật ở L3-4 thì báo nhầm ca hợp lệ ("pay now?" →
+  "cash or card?"). **Phân loại lại** Gọi món lượt 2 ở L3-4: người học chưa trả lời câu hỏi về cỡ nên giáo viên hỏi lại là hợp lý
+  → coi là "hỏi lại có lý do", không phải lỗi lặp (bảng L3-4 giữ nguyên số liệu gốc để đối chiếu).
+- **Sự cố:** lần chạy mutation đầu tiên gọi script KHÔNG kèm `--dry-run`, nên khi chốt chặn DB chính bị bỏ, script đã chạy thật:
+  **8 lời gọi Gemini thật trên DB chính** (vượt ngân sách 8 lời gọi của Lượt 3; tổng Lượt 3 thực tế là 16), tạo rồi xóa 1 tài khoản
+  giả lập, còn lại 9 dòng `llm_usage` (user_id rỗng). pytest cả bộ sau sửa: **977 passed, 8 skipped**; `eval_freeze --check` KHỚP. Chưa xóa các dòng này (cần chủ dự án quyết định). Test đã sửa: mọi kiểm tra
+  từ chối đều kèm `--dry-run`; chạy lại 6 mutation, đếm `llm_usage`/`users` ở DB chính và bản sao trước/sau: không đổi (77/2 và 85/2).
