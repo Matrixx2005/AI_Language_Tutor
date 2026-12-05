@@ -214,6 +214,8 @@ def test_collect_reads_cohort_only_and_writes_nothing(db_session):
         LlmUsage(purpose="chat", status="ok", user_id=other.user_id, calls=5),  # ngoài nhóm: không tính
         *[ErrorEvent(user_id=users[0].user_id, language_code="en", error_type="article", source="teacher",
                      created_at=now - timedelta(days=d)) for d in (1, 2, 3)],
+        *[ErrorEvent(user_id=users[1].user_id, language_code="en", error_type="preposition", source="teacher",
+                     created_at=now - timedelta(days=d)) for d in (1, 2)],  # đúng 2 lần: đạt "lặp ≥ 2", không đạt "lặp ≥ 3"
     ])
     db_session.flush()
     before = {m: db_session.scalar(select(func.count()).select_from(m)) for m in (User, TeacherTurn, LlmUsage, ErrorEvent)}
@@ -228,6 +230,7 @@ def test_collect_reads_cohort_only_and_writes_nothing(db_session):
     assert len(data.weak_items) == 2 and data.weak_items[0] >= 1  # 3 lỗi mạo từ trong 14 ngày → có điểm cần luyện
     assert set(data.sensitivity) == set(pr.SENSITIVITY) and all(len(v) == 2 for v in data.sensitivity.values())
     assert data.sensitivity[(3, 0.5)][0] >= 1 and data.weak_triggers  # lặp 3 lần vẫn đạt ngưỡng "lặp ≥ 3"
+    assert data.sensitivity[(2, 0.5)][1] == 1 and data.sensitivity[(3, 0.5)][1] == 0  # bảng độ nhạy thật sự đổi ngưỡng
     assert data.placement_done == 0
     after = {m: db_session.scalar(select(func.count()).select_from(m)) for m in (User, TeacherTurn, LlmUsage, ErrorEvent)}
     assert before == after
