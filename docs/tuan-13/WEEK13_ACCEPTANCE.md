@@ -361,5 +361,55 @@ các vấn đề còn lại (diễn đạt lại, đảo vai nhẹ, giải thíc
   → coi là "hỏi lại có lý do", không phải lỗi lặp (bảng L3-4 giữ nguyên số liệu gốc để đối chiếu).
 - **Sự cố:** lần chạy mutation đầu tiên gọi script KHÔNG kèm `--dry-run`, nên khi chốt chặn DB chính bị bỏ, script đã chạy thật:
   **8 lời gọi Gemini thật trên DB chính** (vượt ngân sách 8 lời gọi của Lượt 3; tổng Lượt 3 thực tế là 16), tạo rồi xóa 1 tài khoản
-  giả lập, còn lại 9 dòng `llm_usage` (user_id rỗng). pytest cả bộ sau sửa: **977 passed, 8 skipped**; `eval_freeze --check` KHỚP. Chưa xóa các dòng này (cần chủ dự án quyết định). Test đã sửa: mọi kiểm tra
+  giả lập, còn lại 9 dòng `llm_usage` (user_id rỗng). pytest cả bộ sau sửa: **977 passed, 8 skipped**; `eval_freeze --check` KHỚP. Chủ dự án quyết định **giữ lại** 9 dòng này trong DB chính (không xóa). Test đã sửa: mọi kiểm tra
   từ chối đều kèm `--dry-run`; chạy lại 6 mutation, đếm `llm_usage`/`users` ở DB chính và bản sao trước/sau: không đổi (77/2 và 85/2).
+
+## L3-7. Bước 3 của đề xuất: bộ hồ sơ duyệt nội dung (CHƯA DUYỆT — chờ người duyệt)
+
+Claude không tự duyệt được nội dung sư phạm, nên bước này chỉ **chuẩn bị** hồ sơ để người duyệt (chủ dự án / giáo viên tiếng Anh) điền.
+
+- Script `scripts/export_content_review.py` (chỉ đọc code/YAML, 0 DB, 0 LLM, không cần gói mới) xuất
+  `docs/tuan-13/DUYET_NOI_DUNG_TUAN13.xlsx`: tổng **238 mục**, kèm cảnh báo tự động. Chạy lại cho ra file giống từng byte.
+  `--summary` chỉ in số liệu, không ghi file.
+
+| Sheet | Nội dung | Số mục | Có cảnh báo |
+|---|---|---:|---:|
+| `1_Taxonomy` | 19 mã lỗi: tên, mô tả, ví dụ sai → đúng, bài học gắn kèm, nhóm (5 nhóm) | 19 | 16 |
+| `2_Goi_y_loi` | gợi ý lỗi tiếng Việt (các mức gợi ý theo mã lỗi) | 57 | 0 |
+| `3_Cau_hoi_GV` | câu mở đầu, câu hỏi soạn sẵn theo bước (người lớn / trẻ em), câu hỏi kết | 73 | 7 |
+| `4_Kich_ban` | vai, các bước, mục tiêu, danh sách từ theo cấp độ của kịch bản | 35 | 0 |
+| `5_Thu_tuan` | thư tuần dựng sẵn: 3 nhân vật × 2 nhóm tuổi × 3 tình huống (tiến bộ / chưa đủ dữ liệu / không học) × 3 mẫu | 54 | 0 |
+
+- Cảnh báo tự động chỉ để **gợi ý chỗ cần nhìn**, không phải kết luận:
+  - 16 mô tả taxonomy có chữ "sai". Chỉ cần sửa nếu mô tả đó hiển thị cho trẻ em.
+  - `spelling_capitalization` và `word_choice_literal` chưa gắn bài học.
+  - 7 câu hỏi GV dùng từ ngoài danh sách từ của kịch bản:
+    - `favourite`/`colour`/`practise`: chính tả Anh–Anh, trong khi danh sách từ dùng `favorite`/`color`.
+    - `restaurant`, `waiter`, `bowl`, `tall`.
+- Cách điền:
+  - Cột "Quyết định": chọn **Đạt / Sửa / Bỏ** (danh sách thả xuống).
+  - Khi chọn "Sửa": ghi nội dung mới vào cột "Nội dung sửa".
+  - **Không đổi cột "Mã mục"**: đó là khóa dùng để áp quyết định về code.
+- `read_review_xlsx()` đã đọc được file sau khi Excel lưu lại (sharedStrings). Script **áp quyết định vào code/YAML chưa viết**: đó là bước sau, khi đã có file duyệt.
+  Tới lúc đó, mọi nội dung ở đây vẫn là **CHƯA DUYỆT** và nhãn "gợi ý" giữ nguyên.
+- Test: `backend/tests/test_week13_content_review.py`, **17 passed**. Test này kiểm:
+  - từng loại cảnh báo;
+  - độ phủ: đủ 19 mã lỗi, mọi câu `STEP_QUESTIONS`/`CLOSING_QUESTIONS` và 54 thư;
+  - khóa là ASCII và duy nhất;
+  - ghi/đọc .xlsx, file ra giống từng byte, danh sách thả xuống;
+  - file trong repo vẫn khớp nội dung hiện tại.
+- Mutation (đột biến → test đỏ → khôi phục từ bản sao → `cmp` giống → chạy lại xanh):
+
+| # | Đột biến | Test đỏ |
+|---|---|---|
+| R1 | bỏ ranh giới từ quanh "sai/kém/yếu" | `test_vi_text_flags[...sailor...]` (lần đầu sống sót → thêm ca này) |
+| R2 | coi mọi "school" là thông tin cá nhân | `test_question_flags`, `test_committed_workbook_matches_current_content` |
+| R3 | `question_count != 1` → `> 1` | `test_question_flags` |
+| R4 | không bỏ tên nhân vật khi tách từ | `test_words_outside_ignores_buddy_names_and_basic_words`, `test_committed_workbook...` |
+| R5 | đảo điều kiện "chưa gắn bài học" | `test_known_findings_are_flagged`, `test_committed_workbook...` |
+| R6 | so ví dụ sai/đúng không phân biệt hoa thường | `test_known_findings_are_flagged`, `test_committed_workbook...` |
+| R7 | thời gian trong zip ngẫu nhiên | `test_xlsx_round_trip_and_deterministic` |
+| R8 | đọc ô sharedStrings như số | `test_read_review_xlsx_sees_reviewer_decisions` |
+| R9 | danh sách thả xuống thiếu "Bỏ" | `test_xlsx_round_trip_and_deterministic` |
+
+- Kiểm tra đã chạy (2026-12-05, máy này): pytest cả bộ **994 passed, 8 skipped in 81.13s**; `eval_freeze --check`: **KHỚP manifest**; 0 lời gọi LLM, 0 migration.

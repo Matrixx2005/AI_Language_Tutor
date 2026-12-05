@@ -80,6 +80,15 @@ Thang mức độ:
 - **Lệch tài liệu:** `PRIVACY_NOTES.md` (Tuần 12) ghi `age_group` mặc định `adult`, nhưng model/migration Tuần 12 đặt mặc định `child` (tài khoản mới vào giáo viên ảo với giới hạn của trẻ em). Chưa sửa — cần chủ dự án quyết định giá trị đúng.
 - **~~Một test Vitest cũ chập chờn (`tests/components/chat_stage1.test.tsx`)~~ — ĐÃ SỬA (Lượt 2, E1):** nguyên nhân gốc là điều kiện tranh chấp (race condition) khi `ChatPage` tải song song `getMyProfile` và chuỗi 2 bước `listChatSessions` → `useEffect([selectedId])` → `listChatMessages`: test gửi `"nguồn ở đâu?"` ngay sau khi tiêu đề trình độ hiển thị nhưng `messages` chưa kịp nạp xong nên `lastWithSources` rỗng. Đã khóa gửi khi lịch sử đang nạp và tải ngay tin nhắn phiên khởi tạo tại `ChatPage.tsx`, đồng thời chờ tin nhắn khởi tạo và phản hồi gửi trong `chat_stage1.test.tsx` (chạy kiểm chứng **20/20 lần liên tiếp đạt**). Lưu ý khi tự chạy lặp: phải gọi qua `node tests/run-vitest.mjs <file>` (hoặc `npm test`); gọi thẳng `npx vitest run` từ thư mục `f:\...` (chữ ổ đĩa thường) làm vitest nạp hai bản module → "No test suite found", trông như test đỏ 100% dù code không lỗi.
 
+- **Nội dung Tuần 13 vẫn CHƯA DUYỆT, đã có hồ sơ chờ duyệt:**
+  - Hồ sơ `docs/tuan-13/DUYET_NOI_DUNG_TUAN13.xlsx` gồm 238 mục: taxonomy, gợi ý lỗi, câu hỏi soạn sẵn, kịch bản, thư tuần. Cảnh báo tự động mới chỉ là gợi ý, chưa có người duyệt.
+  - Các điểm đáng chú ý:
+    - Chính tả Anh–Anh (`favourite`/`colour`/`practise`) lệch với danh sách từ Anh–Mỹ.
+    - 2 mã lỗi chưa gắn bài học.
+    - Mô tả taxonomy có chữ "sai". Cần kiểm xem mô tả nào hiển thị cho trẻ em.
+  - Chưa có script áp quyết định duyệt về code.
+- **9 dòng `llm_usage` do sự cố mutation Lượt 3** (8 lời gọi Gemini thật trên DB chính) được **giữ lại** theo quyết định của chủ dự án. Thống kê chi phí/lời gọi của ngày 2026-12-05 trên DB chính vì thế có thêm 8 lời gọi kiểm thử.
+
 ## Rủi ro phát sinh ở Tuần 13 – Lượt 2 (sau đăng ký — báo cáo điểm cần luyện, thư tuần, bài học nhỏ, placement thích ứng mô phỏng, thống kê band)
 
 - **Cờ mặc định TẮT, đường eval ép tắt:** `WEAKNESS_REPORT_ENABLED`, `WEEKLY_LETTER_ENABLED`, `ADAPTIVE_PLACEMENT` mặc định `false`, đã thêm vào `POST_REGISTRATION_OFF` trong `scripts/eval_freeze.py`; `eval_freeze.py --check` = KHỚP. Không có migration mới, không gọi LLM.
