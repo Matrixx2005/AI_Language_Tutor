@@ -411,3 +411,11 @@ def is_stuck_message(text: str) -> bool:
 def asked_for_check(asked: list[str], learner_text: str) -> list[str]:
     """Danh sách dùng để kiểm tra lặp: lượt bí được phép hỏi lại câu hỏi GẦN NHẤT (theo prompt), các câu cũ hơn thì không."""
     return asked[:-1] if is_stuck_message(learner_text) else asked
+
+
+def usable_explain_vi(text: str) -> str:
+    """Giải thích tiếng Việt chỉ dùng được khi CÓ DẤU (có ít nhất một chữ cái tiếng Việt có dấu / đ).
+    LLM đôi khi viết không dấu ("Tu near khong di kem voi gioi tu of nhe") → trả "" để service bù bằng gợi ý soạn sẵn
+    theo mã lỗi. Câu tiếng Việt thật gần như luôn có dấu, nên quy tắc này hiếm khi loại nhầm."""
+    t = (text or "").strip()
+    return t if any(ch in _VI_CHARS for ch in t.casefold()) else ""
