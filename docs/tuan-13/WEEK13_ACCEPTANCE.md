@@ -31,10 +31,10 @@
 5. **Giáo viên ảo:** mở **Xem thêm → "Giáo viên ảo (nói chuyện)"** (mục này chỉ hiện khi `TEACHER_ENABLED=true`).
    - Chọn thẻ **"Gọi món"**. Kỳ vọng: ở trên có khung **Mục tiêu**. Nếu `PERSONALIZED_CONTEXT=true` thì mục tiêu đầu là
      "Chú ý: Mạo từ a/an/the thiếu hoặc thừa (gợi ý)". Bộ đếm **"Lượt 0/12"** (child: 0/8). Câu mở đầu của giáo viên hiện ngay (0 lời gọi LLM).
-   - Gõ `I want a apple juice` → Gửi. Kỳ vọng: giáo viên trả lời ≤ 40 từ (child ≤ 25), hỏi 1 câu. Nếu có sửa lỗi
-     thì dưới bong bóng hiện chip nền dịu **"Nói tự nhiên hơn: “…”"**. Bộ đếm tăng 1.
+   - Gõ `I want a apple juice` → Gửi. Kỳ vọng: giáo viên trả lời ≤ 40 từ (child ≤ 25), hỏi 1 câu, giữ vai bồi bàn và không lặp lại câu hỏi đã hỏi. Nếu có sửa lỗi
+     thì dưới bong bóng hiện thẻ nền dịu **"Bạn viết “…” → “…”"** kèm dòng giải thích cách dùng bằng tiếng Việt (**💡 `explain_vi`**; nếu LLM bỏ trống thì tự bù từ `en_week12_ext.yaml`). Bộ đếm tăng 1.
    - Bấm **Nghe** để nghe câu giáo viên (nếu trình duyệt có giọng tiếng Anh). Bấm **Bí rồi** → giáo viên gợi ý 1 câu tiếng Việt.
-   - Thử **A- / A+** (dùng chung thang cỡ chữ với trang Học).
+   - Thử **A- / A+** (dùng các lớp `tscale-*` nhân trực tiếp với `--chat-scale`, đổi cỡ chữ thật trên toàn màn giáo viên và dùng chung thang với trang Chat).
    - Bấm **Kết thúc**. Kỳ vọng: màn tóm tắt có số lượt, tối đa 3 lỗi (nhãn "gợi ý"), từ mục tiêu đã dùng, nút
      **"Luyện 5 câu"** → mở `/practice?error=<mã>&size=5` (phiên luyện đã có).
    - Hết lượt (12, child 8): ô nhập và nút Gửi/Bí rồi bị khóa, kèm dòng nhắc bấm Kết thúc.
@@ -56,11 +56,11 @@
 | A3 | ≥ 6 mutation giai đoạn A bị bắt, khôi phục bằng cmp | ĐẠT (8/8) | mục 3 |
 | B1 | 5 kịch bản; chế độ tự do sau cờ, luôn tắt với child; ≤ 3 mục tiêu | ĐẠT | `test_free_topic_flag_and_child_block`, `test_goals_from_context_card_when_flag_on` |
 | B2 | API scenarios/sessions/turn/end. Giới hạn lượt 12/8, phiên/ngày 5/3, 300 ký tự, rate limit, CSRF, chủ phiên | ĐẠT | `test_week13_teacher.py` (33 test) |
-| B2 | Che PII → 1 lời gọi LLM → parser nghiêm → filter_output. JSON hỏng không lộ. Mã lạ bị bỏ. 6 lượt gần nhất | ĐẠT | test + smoke e2e |
+| B2 | Che PII → 1 lời gọi LLM → parser nghiêm → filter_output + `explain_vi` (có fallback `error_hints`). JSON hỏng không lộ. Mã lạ bị bỏ. 6 lượt gần nhất + `asked_questions` chống lặp | ĐẠT | test (`test_week13_teacher.py` 36 test) + smoke e2e |
 | B2 | ErrorEvent `source='teacher'` trọng số nhỏ, tối đa 3/phiên | ĐẠT | test + smoke (4 sửa lỗi hợp lệ → 3 ErrorEvent) |
 | B2 | Tóm tắt tất định + gợi ý POST /practice/sets; tự đóng sau 30 phút | ĐẠT | test + smoke (`/practice/sets` → 201) |
-| B3 | Prompt `teacher_v1.md`, `teacher_child_v1.md`; không đụng prompt cũ | ĐẠT | diff prompt cũ rỗng |
-| B4 | Route /teacher, menu theo cờ, màn chọn/hội thoại/tóm tắt, chip, bộ đếm, khóa nhập, cờ tắt | ĐẠT (tự động) | Vitest `teacher.test.tsx` (8 test) |
+| B3 | Prompt `teacher_v1.md`, `teacher_child_v1.md` (vai/bước cố định `GUIDES`, danh sách câu đã hỏi, `explain_vi`); không đụng prompt cũ | ĐẠT | diff prompt cũ rỗng |
+| B4 | Route /teacher, menu theo cờ, màn chọn/hội thoại/tóm tắt, thẻ sửa lỗi + `explain_vi`, cỡ chữ A-/A+ (`tscale-*`), bộ đếm, khóa nhập, cờ tắt | ĐẠT (tự động) | Vitest `teacher.test.tsx` (10 test) |
 | B4 | Hiển thị thật ở 360 px, điều hướng bàn phím, focus ring, reduced motion, đọc bằng trình đọc màn hình | **CHƯA KIỂM CHỨNG** | chưa xem bằng mắt trên trình duyệt |
 | B4 | Nút "Nghe" (TTS) phát đúng | **CHƯA KIỂM CHỨNG** | phụ thuộc giọng trình duyệt |
 | B5 | ≥ 8 mutation giai đoạn B bị bắt, khôi phục bằng cmp | ĐẠT (11/11) | mục 3 |
@@ -117,14 +117,27 @@ Nhận xét: 12/12 lượt đúng định dạng JSON (`structured=True`), khôn
 lặp lại cùng một câu hỏi qua nhiều lượt và có lúc đảo vai (đã ghi trong KNOWN_RISKS). Nguyên văn đầy đủ các lượt nằm
 trong báo cáo cuối của lượt làm việc này.
 
+### 4b. Kiểm lại sau `bcace01`/`d14d211` (Lượt 2 – E3: 8/8 lần Gemini thật, nghỉ 13 giây/lượt, DB `ai_language_tutor_mig_copy`)
+
+| Kịch bản | Lượt | ≤ 40 từ | Đúng 1 `?` | Không lặp câu hỏi | Không đảo vai | Sửa lỗi + `explain_vi` tiếng Việt | Lộ JSON/MD | Hỏi TT cá nhân |
+|---|---|---|---|---|---|---|---|---|
+| Gọi món (adult) | 1 | 22 ✓ | ✓ | ✓ (nhưng hỏi lại đồ uống dù học viên vừa gọi nước táo; mẫu thiếu `-s` ở `noodle`) | ✓ | ✓ (`article` + `plural_countable`, giải thích rõ) | không | không |
+| | 2 | 26 ✓ | ✓ | **✗** (diễn đạt lại câu hỏi đồ uống ở lượt 1) | ✓ | — (câu đúng, `[]`) | không | không |
+| | 3 | 22 ✓ | ✓ | ✓ (sang bước tráng miệng) | ✓ | ✓ (`missing_be_auxiliary`, giải thích đúng trợ động từ `does`) | không | không |
+| | 4 | 27 ✓ | ✓ | ✓ (sang bước thanh toán) | ✓ | — (câu đúng, `[]`) | không | không |
+| Hỏi đường (adult) | 1 | 25 ✓ | **✗** (`?` nằm ở câu mẫu, thiếu câu hỏi cuối lượt) | ✓ | ✓ | ✓ (`word_order`, giải thích đảo `is` trước chủ ngữ) | không | không |
+| | 2 | 15 ✓ | **✗** (0 dấu `?`, chỉ trả lời khoảng cách) | ✓ | ✓ (hết lỗi đảo vai cũ) | ✓ (`plural_countable`, giải thích sau `How many`) | không | không |
+| | 3 | 32 ✓ | **✗** (2 dấu `?`: 1 ở câu mẫu + 1 câu hỏi cuối lượt) | ✓ | ✓ | ✓ (`preposition`, giải thích `near` không đi với `of`) | không | không |
+| | 4 | 20 ✓ | ✓ | ✓ | ✓ | — (câu đúng, `[]`) | không | không |
+
 ## 5. Kiểm tra kỹ thuật đã chạy
 
 - Migration trên bản sao: upgrade → downgrade → upgrade đều thành công. `alembic check`: "No new upgrade operations detected".
   Downgrade bị từ chối đúng khi có `error_events.source='teacher'`. DB chính vẫn ở `f7d2b4e81c09`.
-- `pytest` toàn bộ: **903 passed, 8 skipped**.
-- `npm test`: node:test 61 pass / 0 fail; Vitest 66/66 pass. Có 1 test cũ chập chờn: `chat_stage1.test.tsx`, khoảng 1/6 lần.
+- `pytest` toàn bộ: **903 passed, 8 skipped** (sau `d14d211` thêm 3 test giáo viên → 906 passed).
+- `npm test`: node:test 61 pass / 0 fail; Vitest pass toàn bộ. Test `chat_stage1.test.tsx` đã sửa gốc điều kiện tranh chấp ở E1, chạy riêng **20/20 lần đạt**.
 - `npx tsc -b`: 0 lỗi. `npm run build`: thành công; chunk chính 494 kB, TeacherPage tách riêng 11 kB.
-- `npm run lint`: **không có script lint** trong `package.json` (không chạy được).
+- `npm run lint`: **không tồn tại** trong `frontend/package.json` (**không tự thêm**).
 
 ## 6. Rủi ro còn lại
 

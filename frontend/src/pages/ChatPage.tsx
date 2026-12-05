@@ -81,6 +81,7 @@ export function ChatPage() {
   const clearAttempt = useCallback(() => setSearchParams({}, { replace: true }), [setSearchParams])
   const endRef = useRef<HTMLDivElement>(null)
   const createdWhileSendingRef = useRef<string | null>(null)
+  const skipNextSelectLoadRef = useRef<string | null>(null)
 
   useEffect(() => {
     if (attemptId) setText((t) => t || 'Vì sao mình làm sai bài này? Giải thích giúp mình nhé.')
@@ -143,16 +144,35 @@ export function ChatPage() {
   }, [])
 
   useEffect(() => {
-    loadSessions(null).then((id) => setSelectedId(id))
-  }, [loadSessions, setSelectedId])
+    let active = true
+    setMessagesState('loading')
+    loadSessions(null).then((id) => {
+      if (!active || selectedIdRef.current) return
+      if (id) {
+        skipNextSelectLoadRef.current = id
+        setSelectedId(id)
+        void loadMessages(id)
+      } else {
+        setMessagesState('ready')
+        setSelectedId(null)
+      }
+    })
+    return () => { active = false }
+  }, [loadSessions, loadMessages, setSelectedId])
 
   useEffect(() => {
-    api.getRagConfig().then(setRagConfig).catch(() => setRagConfig(null))
+    let active = true
+    api.getRagConfig().then((cfg) => { if (active) setRagConfig(cfg) }).catch(() => { if (active) setRagConfig(null) })
+    return () => { active = false }
   }, [])
 
   useEffect(() => {
     if (selectedId && selectedId === createdWhileSendingRef.current) {
       createdWhileSendingRef.current = null
+      return
+    }
+    if (selectedId && selectedId === skipNextSelectLoadRef.current) {
+      skipNextSelectLoadRef.current = null
       return
     }
     setPending(null)
@@ -182,7 +202,7 @@ export function ChatPage() {
 
   async function send(content: string, retryOfMessageId: string | null = null) {
     const trimmed = content.trim()
-    if (!trimmed || sendingRef.current) return
+    if (!trimmed || sendingRef.current || sessionsState === 'loading' || messagesState === 'loading') return
 
     // Mục 2.5: Nếu người dùng hỏi "nguồn ở đâu / lấy từ đâu / sao bạn biết" và đã có nguồn ở phản hồi trước → mở nguồn, KHÔNG gọi lại LLM
     if (!retryOfMessageId && isSourceQuery(trimmed)) {
@@ -292,7 +312,8 @@ export function ChatPage() {
   const quickMode = getQuickMode(tutorMode)
   const activeChip = CHAT_MODE_CHIPS.find((c) => c.id === tutorMode) ?? CHAT_MODE_CHIPS[0]
   const effectiveMaxChars = quickMode.maxChars || MAX_CHARS
-  const sendBlocked = sending || waiting || !text.trim()
+  const historyLoading = sessionsState === 'loading' || messagesState === 'loading'
+  const sendBlocked = sending || waiting || historyLoading || !text.trim()
   const blockedReason = sending ? `${buddy.name} đang nghĩ…` : waiting ? `Đợi ${waitText}` : ''
   const counter = charCount(text.length, effectiveMaxChars)
 
