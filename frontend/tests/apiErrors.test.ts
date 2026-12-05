@@ -1,7 +1,7 @@
 // Ánh xạ mã lỗi máy chủ (src/lib/apiErrors.ts).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { LIMIT_CODES, LLM_CODES, canRetry, isLimitCode, isLlmCode, messageForCode } from '../src/lib/apiErrors.ts'
+import { LIMIT_CODES, LLM_CODES, busyMessage, canRetry, isLimitCode, isLlmCode, messageForCode } from '../src/lib/apiErrors.ts'
 
 test('phân nhóm mã: giới hạn ứng dụng và lỗi gia sư AI tách biệt', () => {
   for (const code of LIMIT_CODES) { assert.ok(isLimitCode(code), code); assert.ok(!isLlmCode(code), code) }
@@ -28,4 +28,11 @@ test('messageForCode: ưu tiên bản dịch, rồi thông điệp máy chủ, r
   assert.equal(messageForCode('ma_la'), 'Yêu cầu chưa thành công. Vui lòng thử lại.')
   // Mọi mã giới hạn và mã gia sư AI đều có bản dịch tiếng Việt.
   for (const code of [...LIMIT_CODES, ...LLM_CODES]) assert.notEqual(messageForCode(code, 'SERVER'), 'SERVER', code)
+})
+
+test('Tuần 13 bước 4: giới hạn của giáo viên ảo có câu riêng, không rơi vào "Gia sư AI đang bận"', () => {
+  assert.equal(busyMessage(429, 'teacher_daily_limit'), 'Hôm nay bạn đã luyện đủ số phiên với giáo viên rồi. Mai mình nói tiếp nhé!')
+  assert.equal(busyMessage(429, 'teacher_rate_limited'), 'Bạn đang gửi hơi nhanh. Đợi một chút nhé.')
+  assert.ok(isLimitCode('teacher_daily_limit') && isLimitCode('teacher_rate_limited'))
+  assert.match(busyMessage(503, 'service_busy') ?? '', /đang bận/)
 })

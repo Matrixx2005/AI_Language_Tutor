@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   answerText, boxChangeText, isRegradeRetryable, isTypingTarget, MAX_AUTO_REGRADES, mayNeedAi, nextRegradeDelay, optionIndexForKey,
-  pendingAttemptId, reasonText, remainingTokens, resultTone, starsText, visibleSolution,
+  pendingAttemptId, reasonText, remainingTokens, resultTone, softenFeedbackVi, starsText, TYPE_LABELS, visibleSolution,
 } from '../src/lib/exercises.ts'
 import { badgeText } from '../src/lib/nav.ts'
 import { busyMessage } from '../src/lib/apiErrors.ts'
@@ -97,4 +97,24 @@ test('huy hiệu ôn tập và thông điệp khi AI bận không đổ lỗi ch
   assert.match(busyMessage(502, 'llm_timeout')!, /không phải lỗi của bạn/)
   assert.match(busyMessage(429, 'exercise_rate_limited')!, /nghỉ một chút/)
   assert.equal(busyMessage(404, 'exercise_not_found'), null)
+})
+
+const FORBIDDEN = /(^|[^\p{L}])(sai|kém|yếu)(?![\p{L}])/iu
+
+test('Tuần 13 bước 4: lý do đề xuất và tên dạng bài KHÔNG dùng "sai/kém/yếu" (hiện cho cả trẻ em)', () => {
+  for (const code of ['review_due', 'weak_topic', 'new_topic', 'practice']) {
+    const r = reasonText({ code })
+    assert.doesNotMatch(`${r.title} ${r.detail}`, FORBIDDEN, code)
+  }
+  assert.equal(reasonText({ code: 'weak_topic' }).title, 'Chủ đề cần luyện thêm')
+  assert.equal(TYPE_LABELS.error_correction, 'Sửa lỗi')
+})
+
+test('softenFeedbackVi: thay nguyên từ, giữ chữ hoa đầu, không đụng từ chứa chúng', () => {
+  assert.equal(softenFeedbackVi('Bỏ mạo từ, chọn sai a/an.'), 'Bỏ mạo từ, chọn chưa đúng a/an.')
+  assert.equal(softenFeedbackVi('Sai vị trí trạng từ.'), 'Chưa đúng vị trí trạng từ.')
+  assert.equal(softenFeedbackVi('Chủ đề còn yếu, kỹ năng kém.'), 'Chủ đề còn cần luyện thêm, kỹ năng chưa vững.')
+  assert.equal(softenFeedbackVi('sailor, Sài Gòn, kèm'), 'sailor, Sài Gòn, kèm')
+  assert.equal(softenFeedbackVi(''), '')
+  for (const t of ['chia be sai với chủ ngữ', 'SAI thì', 'Kém', '(yếu)']) assert.doesNotMatch(softenFeedbackVi(t), FORBIDDEN, t)
 })

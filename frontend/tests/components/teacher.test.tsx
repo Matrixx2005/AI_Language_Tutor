@@ -176,4 +176,26 @@ describe('Tuần 13 — TeacherPage', () => {
     expect(card.className).toContain('min-h-12')
     expect(screen.getByRole('button', { name: 'Tăng cỡ chữ' }).className).toContain('min-h-12')
   })
+
+  it('Tuần 13 bước 4: hết phiên trong ngày → thẻ kịch bản bị khóa, báo rõ lý do (không phải "gia sư AI đang bận")', async () => {
+    vi.spyOn(api, 'teacherScenarios').mockResolvedValue({ ...LIST, sessions_today: 5, max_sessions_per_day: 5 })
+    const create = vi.spyOn(api, 'createTeacherSession')
+    renderPage()
+    const card = await screen.findByTestId('scenario-family')
+    expect((card as HTMLButtonElement).disabled).toBe(true)
+    expect(screen.getByTestId('teacher-day-full').getAttribute('role')).toBe('status')
+    expect(screen.getByTestId('teacher-day-full').textContent).toContain('Hôm nay bạn đã luyện đủ 5 phiên rồi')
+    fireEvent.click(card)
+    expect(create).not.toHaveBeenCalled()
+  })
+
+  it('Tuần 13 bước 4: 429 teacher_daily_limit giữa chừng → câu báo đúng lý do, kèm thời gian chờ', async () => {
+    vi.spyOn(api, 'teacherScenarios').mockResolvedValue(LIST)
+    vi.spyOn(api, 'createTeacherSession').mockRejectedValue(new ApiRequestError('x', 429, 'teacher_daily_limit', undefined, 600))
+    renderPage()
+    fireEvent.click(await screen.findByTestId('scenario-family'))
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain('Hôm nay bạn đã luyện đủ số phiên với giáo viên rồi')
+    expect(alert.textContent).not.toContain('đang bận')
+  })
 })

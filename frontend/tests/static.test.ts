@@ -117,3 +117,56 @@ test('Tuần 11B: không còn màu cứng [#hex] trong frontend/src/pages/ và f
   })
   assert.deepEqual(bad.map((f) => rel(f.path)), [])
 })
+
+// ---- Tuần 13 bước 4: lỗi tìm ra khi xem bằng mắt ở 360 px (Chrome headless qua CDP) ----
+const read = (rel: string) => readFileSync(join(SRC, rel), 'utf8')
+
+test('.brick-card nằm trong @layer components để bg-*/border-*/shadow-* truyền qua className ghi đè được', () => {
+  const css = read('styles/tokens.css')
+  const layer = css.match(/@layer components\s*\{([\s\S]*?)\n\}/)
+  assert.ok(layer && /\.brick-card\s*\{[^}]*background:/.test(layer[1]), 'thiếu .brick-card trong @layer components')
+  const outside = css.replace(/@layer components\s*\{[\s\S]*?\n\}/, '')
+  assert.doesNotMatch(outside, /(^|\n)\s*\.brick-card\s*\{/, '.brick-card còn khai báo ngoài layer (sẽ thắng lớp tiện ích)')
+})
+
+test('tab đáy cố định: html có scroll-padding-bottom để phần tử được focus không bị che (WCAG 2.4.11)', () => {
+  assert.match(read('styles/tokens.css'), /html:has\(\.app-shell\.is-narrow\)\s*\{\s*scroll-padding-bottom:/)
+})
+
+test('lưới chứa dòng truncate có grid-cols-1 (minmax(0,1fr)) để không nở quá thẻ ở 360 px', () => {
+  assert.match(read('components/TodayCard.tsx'), /<ul className="grid grid-cols-1 gap-2\.5 sm:grid-cols-2">/)
+  assert.match(read('pages/LearnPage.tsx'), /<ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">/)
+})
+
+test('header có bạn đồng hành + bong bóng được xuống dòng (không ép bong bóng còn 1 chữ/dòng)', () => {
+  for (const rel of ['pages/LearnPage.tsx', 'pages/DashboardPage.tsx']) {
+    const t = read(rel)
+    assert.match(t, /<header className="flex flex-wrap items-center gap-4">\s*<MascotSlot[^>]*showBubble \/>\s*<div className="min-w-0 flex-1 basis-56">/, rel)
+  }
+})
+
+test('nút "Mở" của Bài hôm nay: vùng chạm >= 44px và tên riêng cho trình đọc màn hình', () => {
+  const t = read('components/TodayCard.tsx')
+  assert.match(t, /const OPEN_STEP_CLASS = '[^']*\bmin-h-11\b[^']*\bmin-w-11\b/)
+  assert.equal((t.match(/aria-label=\{`Mở: \$\{step\.title\}`\} className=\{OPEN_STEP_CLASS\}/g) || []).length, 2)
+})
+
+test('chữ hiển thị cho người học KHÔNG có "sai/kém/yếu" (trừ đáp án Đúng/Sai và "máy yếu" nói về thiết bị)', () => {
+  const ALLOWED = [
+    /'Đúng hay Sai'/, /Đúng hoặc Sai/, /choice === 'false' \? 'Sai'/, /\{ value: 'false', text: 'Sai' \}/, // nhãn đáp án bài Đúng/Sai
+    /máy yếu/, // nói về thiết bị
+    /const SOFTEN/, /\(sai\|kém\|yếu\)/, /\(\?:sai\|chưa/, // chính bộ thay chữ / bộ tách câu sửa lỗi
+  ]
+  const bad: string[] = []
+  for (const f of sources.filter((x) => /\.tsx?$/.test(x.path))) {
+    const code = f.text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' ')).replace(/(^|[^:'"`])\/\/.*$/gm, '$1')
+    code.split('\n').forEach((line, i) => {
+      if (/(^|[^\p{L}])(sai|kém|yếu)(?![\p{L}])/iu.test(line) && !ALLOWED.some((re) => re.test(line))) bad.push(`${f.path.replace(/\\/g, '/').split('/src/')[1]}:${i + 1}: ${line.trim().slice(0, 80)}`)
+    })
+  }
+  assert.deepEqual(bad, [])
+})
+
+test('trang Lỗi làm dịu mô tả taxonomy (languages/en.yaml đóng băng, không sửa được) trước khi hiển thị', () => {
+  assert.match(read('pages/ErrorsPage.tsx'), /softenFeedbackVi\(g\.description\)/)
+})
