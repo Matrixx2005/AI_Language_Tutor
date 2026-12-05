@@ -4,7 +4,7 @@ Mặc định chạy ở chế độ `--dry-run` (chỉ liệt kê, KHÔNG xóa)
 Để xóa thật trên DB chính phải truyền TƯỜNG MINH `--target main --execute`.
 
 Ví dụ:
-  python scripts/purge_pilot_data.py --emails-file pilot_emails.txt --dry-run
+  python scripts/purge_pilot_data.py --emails-file pilot_emails.txt              # không có --execute = chỉ liệt kê
   python scripts/purge_pilot_data.py --emails pilot1@example.com pilot2@example.com --older-than-days 30 --target main --execute
 """
 from __future__ import annotations
