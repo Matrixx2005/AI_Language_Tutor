@@ -112,6 +112,16 @@ def test_weakness_report_deterministic_and_thresholds():
     assert len(r1.strengths) == 1 and r1.strengths[0].document_id == "gram-en-a2-past-simple-006"
 
 
+def test_weakness_mastery_threshold_is_exactly_half():
+    """Mastery 0,45 (không có lỗi nào) vẫn là điểm cần luyện; 0,50 thì không — chốt đúng ngưỡng < 0,5."""
+    prof = DummyProfile(current_level_code="A2", age_group="adult")
+    just_below = build_weakness_report(prof, [MasteryRowInput("gram-en-a1-articles-003", 0.45, "Articles")], [], NOW)
+    at_cut = build_weakness_report(prof, [MasteryRowInput("gram-en-a1-articles-003", 0.50, "Articles")], [], NOW)
+    below = next(w for w in just_below.weaknesses if w.error_code == "article")
+    assert below.count_14d == 0 and "45%" in below.reason_vi
+    assert "article" not in [w.error_code for w in at_cut.weaknesses]
+
+
 def test_trend_14d_requires_at_least_3_events_each_window():
     prof = DummyProfile()
     # Chỉ 2 sự kiện gần đây và 4 sự kiện kỳ trước -> chưa đủ dữ liệu
