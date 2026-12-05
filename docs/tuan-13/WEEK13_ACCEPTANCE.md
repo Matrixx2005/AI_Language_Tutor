@@ -347,4 +347,4 @@ các vấn đề còn lại (diễn đạt lại, đảo vai nhẹ, giải thíc
 - `npm test`: node:test **61 pass**, Vitest **14 files, 71 tests passed**. `npx tsc -b`: exit 0. `npm run build`: `✓ built in 3.34s`.
 - `python scripts/eval_freeze.py --check`: **KHỚP manifest**. `git diff --stat 48e7199` trên `prompts/en/tutor*.md`, `experiments/`,
   `data/evaluation/`, `data/processed/`, `languages/`, `backend/alembic/`, `backend/app/retrieval/`, `scripts/eval_*.py`: **rỗng**.
-- `pytest` cả bộ (chạy SAU mọi thay đổi): xem báo cáo cuối của lượt này.
+- `pytest` cả bộ (chạy SAU mọi thay đổi, sau commit `bbf55ae`): **967 passed, 8 skipped in 85.49s**.
