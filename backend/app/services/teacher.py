@@ -2,7 +2,8 @@
 
 Cờ TEACHER_ENABLED (mặc định false) → tắt thì mọi endpoint trả 404 `teacher_disabled` ("Tính năng chưa mở").
 Mỗi lượt: chủ phiên (404) → phiên còn mở (409) → độ dài (422) → hết lượt (409) → đồng thời/tần suất/ngưỡng hệ thống
-→ che PII đầu vào → lưu tin → gọi LLM ĐÚNG 1 lần (không sinh lại, không tóm tắt bằng LLM) → parser nghiêm → filter_output.
+→ che PII đầu vào → lưu tin → gọi LLM → parser nghiêm → filter_output → ép đúng 1 câu hỏi cuối lượt, không lặp
+(Lượt 3: tối đa 1 lần sinh lại, purpose `rewrite`; vẫn không đạt → câu hỏi soạn sẵn; TỐI ĐA 2 lời gọi/lượt, không tóm tắt bằng LLM).
 Log chỉ ghi metadata (độ dài, cờ, số sửa lỗi) — không ghi nội dung.
 """
 from __future__ import annotations
@@ -265,6 +266,12 @@ def send_turn(db: Session, llm, user: User, session_id: uuid.UUID, content: str,
             limits.chat_in_flight.release(key)
 
 
+def _parse_and_filter(result, codes, age_group: str, canary: str):
+    parsed = logic.parse_teacher_output(result.text, codes, truncated=result.truncated, age_group=age_group)
+    reply, blocked = filter_output(parsed.reply, canary=canary)
+    return parsed, reply, blocked
+
+
 def _process_turn(db, llm, user, row, scenario, content, limits, settings, consumes_quota) -> dict:
     lang = row.language_code
     config = get_language_config(lang)
@@ -286,7 +293,7 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     tracked = TrackedLLM(llm, db, purpose="chat", user_id=user_id, language_code=lang)
     request = LLMRequest(system_prompt=system_prompt, messages=(*history, ChatMessage("user", safe_content)))
     try:
-        result = tracked.generate(request)  # ĐÚNG 1 lần: không sinh lại, không gọi thêm để tóm tắt
+        result = tracked.generate(request)  # lời gọi chính; sinh lại (nếu cần) tối đa 1 lần bên dưới
     except LLMError as error:
         cooldown = llm_cooldown_seconds(error.code, error.retry_after, settings.llm_quota_cooldown_seconds)
         if limits is not None and cooldown is not None:
@@ -300,8 +307,37 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
 
         raise llm_error_to_app_error(error) from None
 
-    parsed = logic.parse_teacher_output(result.text, codes, truncated=result.truncated, age_group=row.age_group)
-    reply, blocked = filter_output(parsed.reply, canary=canary)
+    max_words = logic.max_reply_words(row.age_group)
+    parsed, reply, blocked = _parse_and_filter(result, codes, row.age_group, canary)
+    check_asked = logic.asked_for_check(asked, effective)
+    check = logic.enforce_single_final_question(reply, check_asked, max_words=max_words)
+    questions_before, regen_reason, llm_calls = check.questions_before, "", 1
+    if check.action == logic.ACTION_NEEDS_REGEN:
+        # Sinh lại ĐÚNG 1 lần (trần cứng: không có vòng lặp); lỗi/hết hạn mức ở lần này → dùng câu hỏi soạn sẵn ngay.
+        regen_reason = check.reason
+        try:
+            _enforce_llm_limits(db, user, limits, settings, consumes_quota)
+            llm_calls = 2
+            regen = TrackedLLM(llm, db, purpose="rewrite", user_id=user_id, language_code=lang)  # CHECK purpose: không migration
+            result2 = regen.generate(LLMRequest(system_prompt=system_prompt + logic.regen_instruction(check.reason, asked),
+                                                messages=request.messages))
+            # corrections/explain_vi lấy từ lời gọi được dùng SAU CÙNG (lần sinh lại) — không cộng dồn hai lần.
+            result, (parsed, reply, blocked) = result2, _parse_and_filter(result2, codes, row.age_group, canary)
+            check = logic.enforce_single_final_question(reply, check_asked, max_words=max_words)
+        except LLMError as error:
+            cooldown = llm_cooldown_seconds(error.code, error.retry_after, settings.llm_quota_cooldown_seconds)
+            if limits is not None and cooldown is not None:
+                limits.llm_cooldown.block(cooldown)
+            logger.warning("teacher regen_llm_error session=%s code=%s", session_id, error.code)
+        except AppError as error:  # ngưỡng hệ thống/tạm khóa → không gọi lần 2
+            logger.warning("teacher regen_skipped session=%s code=%s", session_id, error.code)
+        if check.action not in (logic.ACTION_OK, logic.ACTION_TRIMMED):
+            question = logic.fallback_question(scenario.scenario_id, row.turn_count + 1, asked, row.age_group)
+            check = logic.EnforceResult(logic.fallback_reply(reply, question, max_words), logic.ACTION_FALLBACK,
+                                        check.reason, check.questions_before, 1)
+        else:  # lần sinh lại đạt (ok hoặc trimmed) → ghi nhận là "regen"
+            check = logic.EnforceResult(check.reply, "regen", regen_reason, check.questions_before, 1)
+    reply = check.reply
     corrections = [] if blocked else [
         {"wrong": redact_pii(c.wrong), "right": redact_pii(c.right), "code": c.code,
          # LLM không giải thích → dùng gợi ý cách dùng có sẵn theo mã lỗi (languages/en_week12_ext.yaml, chưa duyệt)
@@ -325,11 +361,14 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     db.commit()
     limit = logic.max_turns(row.age_group)
     logger.info("teacher turn session=%s idx=%d message_chars=%d reply_chars=%d structured=%s corrections=%d dropped=%d "
-                "error_events=%d pii_redacted=%s output_filtered=%s truncated=%s",
+                "error_events=%d pii_redacted=%s output_filtered=%s truncated=%s question_check=%s reason=%s "
+                "questions_before=%d questions_after=%d llm_calls=%d",
                 session_id, next_index, len(content or ""), len(reply), parsed.structured, len(corrections), parsed.dropped,
-                added, pii_redacted, blocked is not None, result.truncated)
+                added, pii_redacted, blocked is not None, result.truncated, check.action, check.reason or regen_reason or "-",
+                questions_before, check.questions_after, llm_calls)
     return {"reply": reply, "corrections": corrections, "turn_count": row.turn_count, "max_turns": limit,
-            "locked": row.turn_count >= limit, "pii_redacted": pii_redacted, "structured": parsed.structured}
+            "locked": row.turn_count >= limit, "pii_redacted": pii_redacted, "structured": parsed.structured,
+            "question_check": check.action}
 
 
 def end_session(db: Session, user: User, session_id: uuid.UUID) -> dict:

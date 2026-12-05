@@ -60,6 +60,12 @@ def new_session(client, headers, scenario="ordering_food"):
     return r.json()
 
 
+# 12 câu hỏi khác hẳn nhau (Jaccard < 0,7) để lượt bình thường không bị coi là hỏi lặp.
+UNIQUE_QUESTIONS = ["Do you want rice?", "Which drink is good?", "Is the soup hot?", "How many people are here?",
+                    "Can you see the menu?", "Is the chicken spicy?", "Who cooks at home?", "Where is the bus stop?",
+                    "When is lunch?", "Why is milk nice?", "Which fruit is sweet?", "How big is the bowl?"]
+
+
 def turn(client, headers, sid, content="I want rice."):
     return client.post(f"{API}/sessions/{sid}/turn", headers=headers, json={"content": content})
 
@@ -153,6 +159,7 @@ def test_turn_limit_per_session(client, db_session, register_and_login, fake, te
     set_age(db_session, email, age)
     s = new_session(client, h)
     for i in range(limit):
+        fake.queue(jr(f"Nice. {UNIQUE_QUESTIONS[i]}"))  # câu hỏi mới mỗi lượt → không cần sinh lại
         r = turn(client, h, s["session_id"], f"Answer {i}")
         assert r.status_code == 200, r.text
     assert r.json()["locked"] is True and r.json()["turn_count"] == limit
@@ -190,8 +197,8 @@ def test_error_events_capped_at_three_per_session(client, db_session, register_a
     email = "t-cap@example.com"
     h = register_and_login(email)
     s = new_session(client, h)
-    for _ in range(5):
-        fake.queue(jr("I like it too. What else?", [{"wrong": "I likes", "right": "I like", "code": "subject_verb_agreement"}]))
+    for i in range(5):
+        fake.queue(jr(f"I like it too. {UNIQUE_QUESTIONS[i]}", [{"wrong": "I likes", "right": "I like", "code": "subject_verb_agreement"}]))
         assert turn(client, h, s["session_id"], "I likes it").json()["corrections"]
     n = db_session.scalar(select(func.count()).select_from(ErrorEvent).where(ErrorEvent.user_id == user_of(db_session, email).user_id))
     assert n == 3
@@ -220,8 +227,10 @@ def test_broken_json_never_reaches_screen(client, register_and_login, fake, teac
         fake.queue(step)
         before = len(fake.calls)
         body = turn(client, h, s["session_id"], "hello").json()
-        assert len(fake.calls) == before + 1  # đúng 1 lời gọi LLM mỗi lượt, kể cả khi JSON hỏng
+        # Lượt 3: tối đa 2 lời gọi (1 chính + tối đa 1 sinh lại khi câu dự phòng không có câu hỏi mới), không bao giờ 3.
+        assert before + 1 <= len(fake.calls) <= before + 2
         reply = body["reply"]
+        assert logic.question_count(reply) == 1, reply
         for bad in ("{", "}", "[", '"reply"', '"corrections"', '"wrong"', "```", "**"):
             assert bad not in reply, (step.text, reply)
         assert reply

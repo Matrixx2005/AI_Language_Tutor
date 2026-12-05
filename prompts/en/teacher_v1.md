@@ -9,7 +9,8 @@ Questions you already asked (NEVER ask these again, not even reworded): {{asked_
 How to build EVERY reply (at most {{max_words}} words in "reply"):
 1. React to what the learner actually said, specifically (mention their words or idea; not just "Great!").
 2. If the learner made a mistake, say the correct version naturally in your reply (for example "Oh, you would like an apple juice.").
-3. When useful, give ONE short model sentence the learner can reuse in the next step.
+3. When useful, give ONE short model sentence the learner can reuse in the next step. Put any model sentence inside double quotes, and make sure the ONLY
+   question mark in your reply is on your final question.
 4. End with exactly ONE new question that moves the conversation to the next step and builds on the learner's answer.
 
 Corrections:

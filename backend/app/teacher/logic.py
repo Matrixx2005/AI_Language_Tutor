@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from app.llm.tutor_v2 import looks_like_raw_json
-from app.teacher.scenarios import Goal, Scenario
+from app.teacher.scenarios import CLOSING_QUESTIONS, FREE_TOPIC_ID, STEP_QUESTIONS, Goal, Scenario
 
 MAX_TURNS_ADULT = 12
 MAX_TURNS_CHILD = 8
@@ -186,16 +186,228 @@ def build_summary(*, turn_count: int, max_turn: int, user_texts: list[str], corr
 
 
 def asked_questions(teacher_texts: list[str], keep: int = ASKED_QUESTIONS_KEEP) -> list[str]:
-    """Các câu hỏi giáo viên đã hỏi (tách theo dấu '?'), giữ thứ tự, bỏ trùng — đưa vào prompt để KHÔNG hỏi lặp."""
+    """Các câu hỏi CỦA GIÁO VIÊN đã hỏi (không tính câu mẫu, xem `teacher_questions`), giữ thứ tự, bỏ trùng
+    — đưa vào prompt và vào kiểm tra lặp để KHÔNG hỏi lặp."""
     found: list[str] = []
     for text in teacher_texts:
-        for q in re.findall(r"[^.!?]*\?", text or ""):
-            q = " ".join(q.split())
+        for q in teacher_questions(text or ""):
             if len(q) > 3 and q.casefold() not in {x.casefold() for x in found}:
                 found.append(q[:120])
     return found[-keep:]
 
 
+# ---------- Lượt 3: ép "đúng 1 câu hỏi cuối lượt" và chống lặp câu hỏi bằng code ----------
+
+_ABBREVIATIONS = {"mr", "mrs", "ms", "dr", "st", "e.g", "i.e", "etc", "vs", "p.m", "a.m"}
+_OPEN_QUOTES = {'"': '"', "“": "”"}
+_MODEL_PREFIXES = ("you can say:", "you can say", "try:", "try saying:", "bạn có thể nói:", "bé có thể nói:")
+_STOPWORDS = frozenset({"the", "a", "an", "do", "does", "did", "you", "your", "would", "like", "to"})
+_WORD_RE = re.compile(r"[a-z0-9']+")
+REPEAT_THRESHOLD = 0.7
+
+ACTION_OK, ACTION_TRIMMED, ACTION_NEEDS_REGEN, ACTION_FALLBACK = "ok", "trimmed", "needs_regen", "fallback"
+
+
+def split_sentences(reply: str) -> list[str]:
+    """Tách câu tại . ! ? (giữ nguyên dấu) khi theo sau là khoảng trắng hoặc hết chuỗi.
+
+    - KHÔNG tách bên trong cặp ngoặc kép ("..." hoặc “...”): câu mẫu trong ngoặc kép luôn nằm gọn trong một câu.
+    - Một dấu ngoặc kép/ngoặc đơn đóng ngay sau dấu câu thuộc về câu đó (ví dụ `Say "Hi!" now.` hoặc `(Gợi ý nhé!)`).
+    - Không tách sau từ viết tắt thường gặp (Mr. Dr. e.g. i.e.) — không nhận diện đầy đủ, chỉ đủ cho câu ngắn A1–B1.
+    """
+    text = " ".join(str(reply or "").split())
+    out: list[str] = []
+    buf: list[str] = []
+    closing: str | None = None
+    i, n = 0, len(text)
+    while i < n:
+        ch = text[i]
+        buf.append(ch)
+        if closing is not None:
+            if ch == closing:
+                closing = None
+                # `You can say: "Can I have rice?" What drink…` → câu mẫu kết thúc bằng dấu câu + đóng ngoặc,
+                # sau đó là chữ HOA → hết câu (còn `Say "Hi!" to her.` thì chưa).
+                nxt = text[i + 2] if i + 2 < n and text[i + 1] == " " else ""
+                if len(buf) >= 2 and buf[-2] in ".!?" and (i + 1 >= n or nxt.isupper()):
+                    out.append("".join(buf).strip())
+                    buf = []
+        elif ch in _OPEN_QUOTES:
+            closing = _OPEN_QUOTES[ch]
+        elif ch in ".!?":
+            while i + 1 < n and text[i + 1] in ".!?":  # "?!" hoặc "..." cùng thuộc một câu
+                i += 1
+                buf.append(text[i])
+            while i + 1 < n and text[i + 1] in ")”\"'":
+                i += 1
+                buf.append(text[i])
+            at_end = i + 1 >= n or text[i + 1] == " "
+            last_word = "".join(buf).rstrip(".!?)”\"'").split(" ")[-1].casefold()
+            if at_end and not (ch == "." and last_word in _ABBREVIATIONS):
+                out.append("".join(buf).strip())
+                buf = []
+        i += 1
+    tail = "".join(buf).strip()
+    if tail:
+        out.append(tail)
+    return [s for s in out if s]
+
+
+def _strip_quoted(sentence: str) -> str:
+    return re.sub(r'"[^"]*"|“[^”]*”', "", sentence)
+
+
+def is_model_sentence(sentence: str) -> bool:
+    """Câu mẫu cho người học dùng lại (KHÔNG phải câu hỏi của giáo viên). Quy ước:
+    - bắt đầu bằng "You can say:" / "Try:" / "Bạn có thể nói:" / "Bé có thể nói:", hoặc
+    - dấu "?" cuối câu nằm BÊN TRONG cặp ngoặc kép (sau khi bỏ các đoạn trong ngoặc kép thì câu không còn kết thúc bằng "?").
+    """
+    s = sentence.strip()
+    if s.casefold().startswith(_MODEL_PREFIXES):
+        return True
+    if not s.rstrip("”\"").endswith("?"):
+        return False
+    return not _strip_quoted(s).strip().endswith("?")
+
+
+def _is_note(sentence: str) -> bool:
+    """Ghi chú trong ngoặc đơn (thường là gợi ý tiếng Việt) — được phép đứng sau câu hỏi cuối."""
+    s = sentence.strip()
+    return s.startswith("(") and s.endswith(")")
+
+
+def _is_teacher_question(sentence: str) -> bool:
+    s = sentence.strip()
+    return s.endswith("?") and not is_model_sentence(s) and not _is_note(s)
+
+
+def teacher_questions(reply: str) -> list[str]:
+    return [s for s in split_sentences(reply) if _is_teacher_question(s)]
+
+
+def question_count(reply: str) -> int:
+    """Số câu hỏi CỦA GIÁO VIÊN: câu kết thúc bằng "?" và không phải câu mẫu (xem `is_model_sentence`)."""
+    return len(teacher_questions(reply))
+
+
+def normalize_question(q: str) -> str:
+    """Chữ thường, bỏ dấu câu, bỏ từ chức năng rất phổ biến (_STOPWORDS), rút gọn khoảng trắng."""
+    words = _WORD_RE.findall(str(q or "").casefold().replace("’", "'"))
+    return " ".join(w for w in words if w not in _STOPWORDS)
+
+
+def is_repeat_question(q: str, asked: Iterable[str], threshold: float = REPEAT_THRESHOLD) -> bool:
+    """Lặp nếu Jaccard trên tập từ đã chuẩn hóa ≥ threshold với một câu đã hỏi (6 câu gần nhất).
+    Câu rất ngắn (≤ 2 từ sau chuẩn hóa, ở một trong hai phía) chỉ so khớp chính xác.
+    Giới hạn: chỉ so từ, không hiểu nghĩa — "What would you like to drink?" ({what, drink}) và
+    "Which drink do you want?" ({which, drink, want}) KHÔNG bị coi là lặp."""
+    a = normalize_question(q)
+    sa = set(a.split())
+    for prev in list(asked)[-ASKED_QUESTIONS_KEEP:]:
+        b = normalize_question(prev)
+        sb = set(b.split())
+        if len(sa) <= 2 or len(sb) <= 2:
+            if a == b:
+                return True
+            continue
+        if len(sa & sb) / len(sa | sb) >= threshold:
+            return True
+    return False
+
+
+def _words(text: str) -> int:
+    return len(text.split())
+
+
+@dataclass(frozen=True)
+class EnforceResult:
+    reply: str
+    action: str  # ok | trimmed | needs_regen | fallback
+    reason: str = ""
+    questions_before: int = 0
+    questions_after: int = 0
+
+
+def _fit_words(keep: list[str], question: str, max_words: int) -> list[str] | None:
+    """Bỏ bớt câu nhận xét từ ĐẦU (giữ câu hỏi, ghi chú sau câu hỏi) cho tới khi ≤ max_words; không vừa → None."""
+    body = list(keep)
+    while body and _words(" ".join([*body, question])) > max_words:
+        body.pop(0)
+    return body if _words(" ".join([*body, question])) <= max_words else None
+
+
+def enforce_single_final_question(reply: str, asked: Iterable[str], *, max_words: int = 40) -> EnforceResult:
+    """Đúng 1 câu hỏi của giáo viên, ở cuối (sau nó chỉ được có ghi chú trong ngoặc đơn), không lặp.
+
+    - ok: đạt sẵn (không sửa gì, kể cả số từ — số từ vẫn do prompt quy định như trước).
+    - trimmed: ≥ 2 câu hỏi → giữ câu hỏi CUỐI, bỏ các câu hỏi khác (giữ nhận xét/câu mẫu); sau đó vượt max_words
+      thì bỏ câu nhận xét từ đầu, không bao giờ cắt câu hỏi.
+    - needs_regen: không có câu hỏi / câu hỏi cuối bị lặp / câu hỏi không nằm cuối / cắt rồi vẫn không vừa.
+    """
+    asked = list(asked)
+    sents = split_sentences(reply)
+    q_idx = [i for i, s in enumerate(sents) if _is_teacher_question(s)]
+    n = len(q_idx)
+    if n == 0:
+        return EnforceResult(reply, ACTION_NEEDS_REGEN, "no_question", 0)
+    last = q_idx[-1]
+    if any(not _is_note(s) for s in sents[last + 1:]):
+        return EnforceResult(reply, ACTION_NEEDS_REGEN, "question_not_last", n)
+    question = sents[last]
+    if is_repeat_question(question, asked):
+        return EnforceResult(reply, ACTION_NEEDS_REGEN, "repeat", n)
+    if n == 1:
+        return EnforceResult(reply, ACTION_OK, "", 1, 1)
+    before = [s for i, s in enumerate(sents[:last]) if i not in q_idx]
+    notes = sents[last + 1:]
+    body = _fit_words(before, " ".join([question, *notes]), max_words)
+    if body is None:
+        return EnforceResult(reply, ACTION_NEEDS_REGEN, "too_long", n)
+    return EnforceResult(" ".join([*body, question, *notes]), ACTION_TRIMMED, "multiple_questions", n, 1)
+
+
+def regen_instruction(reason: str, asked: Iterable[str]) -> str:
+    """Một dòng chỉ dẫn thêm vào cuối system prompt cho lần sinh lại DUY NHẤT."""
+    problem = {"no_question": "had no question", "repeat": "repeated a question you already asked",
+               "question_not_last": "did not end with your question", "too_long": "was too long"}.get(reason, "broke the rules")
+    asked_text = " | ".join(asked) or "none yet"
+    return (f"\nYour last reply {problem}. Rewrite it: react briefly, put any model sentence inside double quotes, then ask "
+            f"exactly ONE NEW question as the last sentence. Questions already asked (do not repeat): {asked_text}")
+
+
+def fallback_reply(reply: str, question: str, max_words: int) -> str:
+    """Giữ phần nhận xét ngắn (không phải câu hỏi của giáo viên) rồi ghép câu hỏi soạn sẵn; luôn đúng 1 câu hỏi ở cuối."""
+    keep = [s for s in split_sentences(reply) if not _is_teacher_question(s) and not _is_note(s)]
+    body = _fit_words(keep, question, max_words) or []
+    return " ".join([*body, question])
+
+
 def recent_history(turns: list[tuple[str, str]], keep_turns: int = HISTORY_TURNS) -> list[tuple[str, str]]:
     """Giữ đúng `keep_turns` lượt gần nhất (mỗi lượt = 1 tin người học + 1 tin giáo viên), nguyên văn."""
     return turns[-2 * keep_turns:] if keep_turns > 0 else []
+
+
+def fallback_question(scenario_id: str, step_index: int, asked: Iterable[str], age_group: str = "adult") -> str:
+    """Câu hỏi soạn sẵn (scenarios.STEP_QUESTIONS): bước hiện tại; nếu đã hỏi (kể cả diễn đạt gần giống) thì bước kế tiếp
+    chưa hỏi; hết bước thì câu kết thúc nhẹ (CLOSING_QUESTIONS) chưa hỏi; tất cả đã hỏi → câu kết thúc đầu tiên."""
+    asked = list(asked)
+    adult, child = STEP_QUESTIONS.get(scenario_id, STEP_QUESTIONS[FREE_TOPIC_ID])
+    steps = child if age_group == "child" else adult
+    for q in (*steps[max(0, step_index):], *CLOSING_QUESTIONS):
+        if not is_repeat_question(q, asked):
+            return q
+    return CLOSING_QUESTIONS[0]
+
+
+_VI_CHARS = set("ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ")
+
+
+def is_stuck_message(text: str) -> bool:
+    """Người học bí: bấm "Mình bí rồi" (SILENCE_TOKEN) hoặc viết tiếng Việt — prompt yêu cầu giáo viên hỏi lại câu trước."""
+    t = (text or "").strip()
+    return not t or t == SILENCE_TOKEN or any(ch in _VI_CHARS for ch in t.casefold())
+
+
+def asked_for_check(asked: list[str], learner_text: str) -> list[str]:
+    """Danh sách dùng để kiểm tra lặp: lượt bí được phép hỏi lại câu hỏi GẦN NHẤT (theo prompt), các câu cũ hơn thì không."""
+    return asked[:-1] if is_stuck_message(learner_text) else asked

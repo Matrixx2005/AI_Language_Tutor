@@ -133,6 +133,51 @@ GUIDES: dict[str, tuple[str, tuple[str, ...]]] = {
 }
 
 
+# Lượt 3: câu hỏi SOẠN SẴN cho từng bước (dùng khi LLM vẫn không có câu hỏi hợp lệ sau 1 lần sinh lại).
+# Phần tử 0 ứng với câu mở đầu; tiếng Anh đơn giản (A1–A2), không hỏi thông tin cá nhân. Do Claude soạn — CHƯA DUYỆT.
+# scenario_id -> (câu hỏi người lớn/teen, câu hỏi child)
+STEP_QUESTIONS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+    "introduce_yourself": (
+        ("What do you like to do after class?", "What is your favourite food or colour?", "Which animal or game do you like?",
+         "What do you usually do at the weekend?", "What do you want to learn next?"),
+        ("What do you like to do after class?", "What is your favourite colour?", "Which animal do you like?",
+         "What do you do at the weekend?", "What do you want to learn?"),
+    ),
+    "ordering_food": (
+        ("What would you like to eat today?", "What would you like to drink?", "Do you want it spicy or not spicy?",
+         "Would you like a dessert?", "Are you ready for the bill?"),
+        ("What would you like to eat?", "What do you want to drink?", "Do you want a big bowl or a small bowl?",
+         "Do you want some fruit after that?", "Are you happy with your food?"),
+    ),
+    "at_school": (
+        ("Which subject do you like best?", "What do you do in that class?", "What do you do at break time?",
+         "Who do you sit with in class?", "Do you have homework or a test this week?"),
+        ("Which subject do you like best?", "What do you do in that class?", "What do you play at break time?",
+         "Who is your friend in class?", "Do you like homework?"),
+    ),
+    "asking_directions": (
+        ("Where do you want to go?", "Can you see the big street on the map?", "Is ten minutes on foot OK for you?",
+         "Do you see the tall tree near the place?", "Can you tell me the way back in your own words?"),
+        ("Where do you want to go today?", "Can you see the big street?", "Do you want to walk there?",
+         "Do you see the big tree?", "Can you show me the way with your hand?"),
+    ),
+    "family": (
+        ("Who do you live with?", "What does one person in your family like?", "What does your family do together?",
+         "What does your family do every day?", "What do you do with your family at the weekend?"),
+        ("Who do you live with?", "What does your mother or father like?", "What do you play together?",
+         "Who cooks in your family?", "What do you do at the weekend?"),
+    ),
+    FREE_TOPIC_ID: (
+        ("What would you like to talk about today?", "Can you tell me more about it?", "What do you think about it?",
+         "Have you done it before?"),
+        ("What do you want to talk about?", "Can you tell me more?", "Do you like it?", "Is it fun?"),
+    ),
+}
+# Hết bước → câu kết thúc nhẹ (thử lần lượt câu chưa hỏi; nếu đều đã hỏi thì dùng câu đầu).
+CLOSING_QUESTIONS: tuple[str, ...] = ("Do you want to try again?", "Do you want to say one more sentence?",
+                                      "Shall we practise this one more time?")
+
+
 def guide_for(scenario_id: str) -> tuple[str, tuple[str, ...]]:
     return GUIDES.get(scenario_id, GUIDES[FREE_TOPIC_ID])
 
