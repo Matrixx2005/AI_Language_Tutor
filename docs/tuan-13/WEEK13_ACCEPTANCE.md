@@ -488,3 +488,51 @@ Claude không tự duyệt được nội dung sư phạm, nên bước này ch�
 - Chữ trục biểu đồ ở Tiến bộ là 11 px.
 - Liên kết "Lỗi của tôi" cao 20 px (liên kết trong dòng chữ).
 - Kế hoạch "Bài hôm nay" của tài khoản demo có 2 bước trùng "Luyện lỗi: articles" và một bài "present perfect" cho người A1. Đây là chuyện nội dung/thuật toán chọn bài, không phải giao diện, và có thể do dữ liệu mẫu.
+
+## L3-9. Bước 5 của đề xuất: chuẩn bị dùng thử với người thật — CHƯA CHẠY
+
+Claude không tuyển người, không chạy phiên và không bật cấu hình máy chủ thật được. Bước này chỉ **chuẩn bị** để chủ dự án chạy. Mọi kết quả về 4 câu hỏi còn mở vẫn **CHƯA KIỂM CHỨNG**.
+
+- **Quy trình:** `docs/tuan-07/PILOT_PLAN.md`, mục "Phụ lục Tuần 13". Gồm:
+  - 4 câu hỏi cần trả lời;
+  - cổng: chỉ người lớn, gói LLM có cam kết dữ liệu, bản có sửa ở bước 4;
+  - các cờ cần bật;
+  - cách lưu log;
+  - lịch 2 buổi có hướng dẫn và 5–7 ngày tự dùng (báo cáo điểm cần luyện cần 14 ngày lỗi, thư tuần cần 7 ngày);
+  - các cột của phiếu;
+  - **ngưỡng quyết định đặt trước** khi có dữ liệu;
+  - cách xóa dữ liệu trong 30 ngày.
+- **Script `scripts/pilot_report.py`:**
+  - chỉ đọc: transaction `READ ONLY` (đã thử: lệnh ghi bị Postgres chặn bằng `ReadOnlySqlTransaction`), 0 lời gọi LLM;
+  - nguồn dữ liệu: DB của nhóm dùng thử (lấy từ file email), log backend, phiếu CSV;
+  - đầu ra: báo cáo markdown chỉ có số tổng hợp, kèm khoảng tin cậy Wilson; không in email, user_id hay câu trả lời mở;
+  - bảng độ nhạy ngưỡng điểm cần luyện: tính lại với 6 tổ hợp ngưỡng ngay trong tiến trình báo cáo, không đổi app;
+  - `--make-survey` tạo phiếu nhập trống; `--demo` xem bố cục báo cáo với dữ liệu giả lập.
+- **Chạy thử đầu cuối** trên DB bản sao, với 2 tài khoản demo của bước 4, 1 email không tồn tại và log backend của bước 4:
+  - báo cáo cảnh báo đúng việc lẫn tài khoản giả lập và tài khoản trẻ em;
+  - log khớp đúng 7 lượt của nhóm (đều `fallback`, vì LLM fake không trả JSON; không đại diện cho Gemini);
+  - mọi câu hỏi đều ra "chưa đủ dữ liệu".
+- **Phát hiện khi chuẩn bị (đã đưa vào quy trình):**
+  - Hồ sơ mới mặc định `age_group = child`. Người lớn không đổi sang "Người lớn" sẽ dùng chế độ trẻ em (8 lượt/phiên, 3 phiên/ngày).
+  - Placement nộp sớm thì câu bỏ trống tính là chưa đúng, làm lệch thống kê từng câu, nên quy trình yêu cầu làm đủ 30 câu.
+  - Tự đánh giá trình độ phải hỏi **trước** bài kiểm tra.
+  - `purge_pilot_data.py` không có cờ `--dry-run`: không có `--execute` thì chỉ liệt kê. Ví dụ trong docstring của script viết sai, đã sửa. Script này cũng mặc định bỏ qua tài khoản tạo chưa đủ 30 ngày, nên quy trình ghi rõ phải dùng `--older-than-days 0`.
+  - `purpose = rewrite` trong `llm_usage` dùng chung cho giáo viên và cho bước viết lại câu hỏi RAG của gia sư chat. Vì vậy tỉ lệ sinh lại chính xác **phải lấy từ log**. DB chỉ cho cận trên.
+- **Test:** `backend/tests/test_week13_pilot_report.py` có **17 test, tất cả đạt**. Có kiểm SUS, phiếu tiếng Việt có dấu và lỗi nhập, lọc log theo phiên, các ngưỡng ở biên (đúng 10% thì giữ, 11% thì chỉnh). Có 1 test đọc DB test (rollback) để chắc chắn chỉ tính người trong nhóm, không ghi gì và không lộ email.
+- **Mutation** (đột biến → test đỏ → khôi phục → `cmp` giống → 17 passed):
+
+| # | Đột biến | Bắt bởi |
+|---|---|---|
+| P1 | đảo câu chẵn/lẻ trong điểm SUS | `test_sus_score_standard_scoring` |
+| P2 | `>` thành `>=` ở ngưỡng 10% | `test_regen_thresholds[…giữ nguyên prompt]` |
+| P3 | bỏ yêu cầu ≥ 20 lượt | `test_regen_thresholds[…Chưa đủ dữ liệu]` |
+| P4 | log không lọc theo phiên của nhóm | `test_parse_log_filters_cohort_sessions` |
+| P5 | `llm_usage` không lọc theo người | `test_collect_reads_cohort_only_and_writes_nothing` |
+| P6 | tính cả câu mở đầu vào số lượt | như trên |
+| P7 | bảng độ nhạy không đổi ngưỡng | như trên (lần đầu sống sót → thêm người có đúng 2 lỗi) |
+| P8 | không bỏ qua dòng phiếu chưa nhập | 2 test phiếu |
+| P9 | in mã kèm "@" trong phần câu hỏi mở | `test_demo_report_verdicts_and_no_personal_data` |
+| P10 | nới ngưỡng lệch placement | `test_weakness_letter_placement_thresholds` |
+| P11 | so email phân biệt hoa thường | `test_collect_reads_cohort_only_and_writes_nothing` |
+
+- Kiểm tra đã chạy (2026-12-05, máy này): pytest cả bộ **1011 passed, 8 skipped in 130.38s**; `eval_freeze --check` **KHỚP manifest**; 0 lời gọi Gemini, 0 migration, không gói mới.

@@ -94,6 +94,9 @@ Thang mức độ:
   - Trình đọc màn hình thật, tiếng TTS thật, điện thoại thật và Safari/Firefox **CHƯA KIỂM CHỨNG**.
   - Mô tả taxonomy trong `languages/en.yaml` (đóng băng) vẫn chứa chữ "sai". Giao diện chỉ làm dịu chữ ở trang Lỗi của tôi. Nếu thêm chỗ mới hiển thị mô tả này, phải dùng `softenFeedbackVi`.
 
+- **Dùng thử với người thật CHƯA CHẠY.** 4 câu hỏi còn mở vẫn chưa có câu trả lời: tỉ lệ sinh lại thật, ngưỡng điểm cần luyện, thư tuần, hiệu chuẩn placement. Quy trình và script báo cáo đã sẵn sàng (`docs/tuan-07/PILOT_PLAN.md`, Phụ lục Tuần 13; `scripts/pilot_report.py`). Với 5–10 người, số liệu chỉ phát hiện được vấn đề lớn; hiệu chuẩn placement thật cần ≥ 30 người mỗi câu.
+- **Hồ sơ mới mặc định nhóm tuổi "Trẻ em".** Người lớn không tự đổi sẽ nhận giới hạn và giọng của chế độ trẻ em. Quy trình dùng thử bắt buộc đổi; về lâu dài nên cân nhắc hỏi nhóm tuổi ngay lúc đăng ký (chưa làm: thay đổi sản phẩm, cần chủ dự án quyết định).
+
 ## Rủi ro phát sinh ở Tuần 13 – Lượt 2 (sau đăng ký — báo cáo điểm cần luyện, thư tuần, bài học nhỏ, placement thích ứng mô phỏng, thống kê band)
 
 - **Cờ mặc định TẮT, đường eval ép tắt:** `WEAKNESS_REPORT_ENABLED`, `WEEKLY_LETTER_ENABLED`, `ADAPTIVE_PLACEMENT` mặc định `false`, đã thêm vào `POST_REGISTRATION_OFF` trong `scripts/eval_freeze.py`; `eval_freeze.py --check` = KHỚP. Không có migration mới, không gọi LLM.
