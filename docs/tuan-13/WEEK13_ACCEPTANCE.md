@@ -61,8 +61,8 @@
 | B2 | Tóm tắt tất định + gợi ý POST /practice/sets; tự đóng sau 30 phút | ĐẠT | test + smoke (`/practice/sets` → 201) |
 | B3 | Prompt `teacher_v1.md`, `teacher_child_v1.md` (vai/bước cố định `GUIDES`, danh sách câu đã hỏi, `explain_vi`); không đụng prompt cũ | ĐẠT | diff prompt cũ rỗng |
 | B4 | Route /teacher, menu theo cờ, màn chọn/hội thoại/tóm tắt, thẻ sửa lỗi + `explain_vi`, cỡ chữ A-/A+ (`tscale-*`), bộ đếm, khóa nhập, cờ tắt | ĐẠT (tự động) | Vitest `teacher.test.tsx` (10 test) |
-| B4 | Hiển thị thật ở 360 px, điều hướng bàn phím, focus ring, reduced motion, đọc bằng trình đọc màn hình | **CHƯA KIỂM CHỨNG** | chưa xem bằng mắt trên trình duyệt |
-| B4 | Nút "Nghe" (TTS) phát đúng | **CHƯA KIỂM CHỨNG** | phụ thuộc giọng trình duyệt |
+| B4 | Hiển thị thật ở 360 px, điều hướng bàn phím, focus ring, reduced motion, đọc bằng trình đọc màn hình | **ĐẠT (Chrome headless, sau sửa)**; trình đọc màn hình thật **CHƯA KIỂM CHỨNG** | xem L3-8 |
+| B4 | Nút "Nghe" (TTS) phát đúng | Gọi `speechSynthesis.speak` đúng câu, `en-US`, tốc độ 0.9: **ĐẠT**; nghe tiếng thật trên máy/điện thoại **CHƯA KIỂM CHỨNG** | xem L3-8 |
 | B5 | ≥ 8 mutation giai đoạn B bị bắt, khôi phục bằng cmp | ĐẠT (11/11) | mục 3 |
 | B5 | Smoke e2e qua HTTP (FakeLLM) | ĐẠT | `scripts/smoke_teacher.py --db ai_language_tutor_mig_copy` |
 | 4 | Gemini thật ≤ 12 lần: 2 kịch bản người lớn + 1 child × 4 lượt | ĐẠT (12/12 lần) | mục 4 |
@@ -189,7 +189,7 @@ Tất cả là **sau đăng ký – sản phẩm, KHÔNG thuộc thí nghiệm**
 | C2 | Thư tuần (mẫu xoay vòng tất định, ≤ 80 từ, số thật, tuần không hoạt động, child) + khối phụ huynh | ĐẠT | pytest + Vitest; demo L2-1 |
 | C3 | Bài học nhỏ từ lỗi; mã lạ → 404 sạch | ĐẠT | pytest |
 | C4 | Frontend: thẻ điểm cần luyện, radar SVG + bảng chữ, thư đóng được, child 3 dòng, cờ tắt | ĐẠT (test tự động) | Vitest `reports_week13.test.tsx` 4 test |
-| C4 | Xem bằng mắt ở 360 px, bàn phím, reduced motion, trình đọc màn hình thật | **CHƯA KIỂM CHỨNG** | — |
+| C4 | Xem bằng mắt ở 360 px, bàn phím, reduced motion, trình đọc màn hình thật | **ĐẠT (Chrome headless, sau sửa)**; trình đọc màn hình thật **CHƯA KIỂM CHỨNG** | xem L3-8 |
 | D1 | `adaptive_placement.py` thuần, tất định, ≤ 12 câu, giáp ranh, cờ tắt | ĐẠT | pytest `test_week13_placement_band.py` |
 | D2 | Mô phỏng 2400 người học giả lập, quy tắc quyết định | ĐẠT — kết luận **CHƯA ĐÁNG LÀM** | L2-4 |
 | D3 | `band_stats.py` CLI chỉ đọc, k-ẩn danh, Wilson, loại synthetic, `--csv` | ĐẠT | pytest + chạy thật L2-4 |
@@ -283,7 +283,7 @@ không đổi schema, không đổi giao diện. Commit: `b236ada` (fix) · `7da
 | F3 prompt teacher (2 file), `tutor*.md` diff rỗng | ĐẠT | `git diff --stat` |
 | F4 giao diện không phụ thuộc định dạng reply | ĐẠT (grep `TeacherPage.tsx`; Vitest 71/71) | L3-5 |
 | Chất lượng câu hỏi soạn sẵn | **CHƯA DUYỆT** | — |
-| Xem bằng mắt 360 px, bàn phím, reduced motion, nút "Nghe" (TTS) sau thay đổi | **CHƯA KIỂM CHỨNG** | — |
+| Xem bằng mắt 360 px, bàn phím, reduced motion, nút "Nghe" (TTS) sau thay đổi | **ĐẠT (Chrome headless, sau sửa)**; tiếng thật / trình đọc màn hình **CHƯA KIỂM CHỨNG** | L3-8 |
 
 ## L3-3. Mutation (đột biến → test đỏ → khôi phục từ bản sao → `cmp` giống → chạy lại 41 passed)
 
@@ -413,3 +413,78 @@ Claude không tự duyệt được nội dung sư phạm, nên bước này ch�
 | R9 | danh sách thả xuống thiếu "Bỏ" | `test_xlsx_round_trip_and_deterministic` |
 
 - Kiểm tra đã chạy (2026-12-05, máy này): pytest cả bộ **994 passed, 8 skipped in 81.13s**; `eval_freeze --check`: **KHỚP manifest**; 0 lời gọi LLM, 0 migration.
+
+## L3-8. Bước 4 của đề xuất: kiểm giao diện bằng mắt (2026-12-05)
+
+**Cách làm.** Chrome (bản cài trên máy) chạy headless, điều khiển qua CDP bằng Node 24 có sẵn: không cài gói, không Playwright.
+
+- **Môi trường chạy:**
+  - Backend dùng DB bản sao `ai_language_tutor_mig_copy` và `LLM_PROVIDER=fake`, nên **0 lời gọi Gemini**.
+  - Các cờ `TEACHER_ENABLED`, `TEACHER_FREE_TOPIC`, `PERSONALIZED_CONTEXT`, `WEAKNESS_REPORT_ENABLED`, `WEEKLY_LETTER_ENABLED` được bật **bằng biến môi trường của tiến trình**, không sửa `.env`.
+  - Hai tài khoản demo giả lập (`is_synthetic`) được tạo bằng `seed_demo_learner.py --db ai_language_tutor_mig_copy`: một người lớn, một trẻ em.
+- **Thiết lập trình duyệt:** khung nhìn 360×780, mobile, chạm.
+- **Thao tác:** đăng nhập bằng form thật qua bàn phím. Sau đó đi qua Học, Tiến bộ, Lỗi của tôi, Giáo viên (chọn kịch bản bằng Enter, gửi 1 lượt, Kết thúc, Tóm tắt). Mỗi trang chạy ở chế độ thường và ở `prefers-reduced-motion: reduce`. Ôn tập, Chat, Luyện, Hồ sơ, Kiểm tra trình độ được quét thêm.
+- **Phép đo trên mỗi trang:**
+  - ảnh chụp từng màn hình (Claude xem từng ảnh);
+  - tràn ngang;
+  - nội dung bị khung `overflow` cắt;
+  - phần tử được focus bị tab đáy che (dùng `elementFromPoint`);
+  - vòng Tab và viền focus;
+  - nút không có tên;
+  - nút nhỏ hơn 24 px;
+  - hoạt ảnh đang chạy;
+  - chữ "sai/kém/yếu" hiển thị;
+  - lời gọi `speechSynthesis.speak`, qua một hàm gián điệp gắn trước khi trang tải.
+
+**Lỗi tìm ra và đã sửa** (commit `dd9c005`, test `d2af610`):
+
+| # | Lỗi thấy được | Nguyên nhân | Sửa |
+|---|---|---|---|
+| V1 | Thẻ "Bài hôm nay": tiêu đề và ngày **chữ trắng trên nền trắng**, không đọc được | `.brick-card` khai báo ngoài `@layer`, nên thắng `bg-*`/`border-*`/`shadow-*` của Tailwind v4 truyền qua `className` | đưa `.brick-card` vào `@layer components` |
+| V2 | Focus bằng bàn phím xuống cuối màn hình thì phần tử **bị tab đáy che**: 4 chỗ ở Học, 5 chỗ ở Tiến bộ | tab đáy `position: fixed`, trình duyệt không biết phải chừa chỗ | `html:has(.app-shell.is-narrow) { scroll-padding-bottom: … }`, sau sửa còn 0 chỗ |
+| V3 | Các dòng bước trong "Bài hôm nay" và "Đường xếp khối" **tràn quá thẻ, bị cắt chữ** | phần tử trong lưới có `min-width: auto` và chữ `truncate` nên nở tới 407 px trong cột 280 px | `grid-cols-1` (`minmax(0,1fr)`) |
+| V4 | Bong bóng của bạn đồng hành ở trang Học **chỉ còn 1 chữ/dòng**; ở Tiến bộ, bạn đồng hành **đè lên chữ** | header một hàng, khung bạn đồng hành `min-w-0` bị ép | header `flex-wrap`, khối chữ `flex-1 basis-56` |
+| V5 | 4 nút "Mở" chỉ 22×21 px; trình đọc màn hình đọc "Mở" 4 lần không rõ mở gì | — | vùng chạm 44 px (lề âm giữ nguyên độ cao dòng) và `aria-label="Mở: <tên bước>"` |
+| V6 | **Tài khoản trẻ em thấy "sai/kém/yếu"**: 6 chỗ ở Học, 5 chỗ ở Lỗi của tôi, kèm các câu tương tự ở Ôn tập, Chat, Kiểm tra trình độ | câu cố định trong mã; mô tả taxonomy lấy từ `languages/en.yaml` | đổi câu thành "cần luyện thêm / vấp / chưa đúng" cho mọi nhóm tuổi. `en.yaml` **đóng băng, không sửa**: trang Lỗi làm dịu mô tả khi hiển thị bằng `softenFeedbackVi`. Test tĩnh quét toàn bộ `src` |
+| V7 | Hết phiên giáo viên trong ngày: thẻ vẫn bấm được, bấm vào thì báo **"Gia sư AI đang bận"** (sai lý do) | `busyMessage` không biết `teacher_daily_limit` / `teacher_rate_limited` | câu riêng cho 2 mã này; khi hết phiên thì khóa thẻ và hiện `role="status"` báo đúng lý do |
+
+**Giữ nguyên có lý do:**
+- Nhãn đáp án "Đúng / Sai" của bài đúng–sai là nội dung đáp án, không phải lời nhận xét về người học.
+- "máy yếu" ở trang Hồ sơ nói về thiết bị.
+
+**Kết quả sau sửa** (người lớn và trẻ em, thường và reduced motion):
+- **Tràn và che:** 0 tràn ngang, 0 nội dung bị cắt, 0 phần tử focus bị che trên cả 9 trang.
+- **Bàn phím:** mọi điểm dừng Tab đều có viền focus nhìn thấy; liên kết "Bỏ qua điều hướng" nằm đầu vòng Tab.
+- **Reduced motion:** bạn đồng hành ngừng "thở" (0 hoạt ảnh đang chạy). Ở chế độ thường có 1–2 hoạt ảnh `buddy-breathe` 3,4 giây.
+- **Nút "Nghe":** bấm bằng Enter gọi `speak` đúng câu của giáo viên, `lang=en-US`, `rate=0.9`. Máy có giọng `en-US`.
+- **Chữ cấm với trẻ em:** chỉ còn 3 chỗ, đều là nhãn đáp án Đúng/Sai.
+
+**Test và mutation:**
+- Test: node:test **71/71**, Vitest **73/73** (trước đó 61 và 71); `tsc -b` thoát 0; `eval_freeze --check` **KHỚP manifest**.
+- Mutation (đột biến → test đỏ → khôi phục từ bản sao → `cmp` giống → chạy lại xanh):
+
+| # | Đột biến | Bắt bởi |
+|---|---|---|
+| U1 | `.brick-card` ra ngoài layer | static |
+| U2 | bỏ `scroll-padding-bottom` | static |
+| U3 | lưới "Bài hôm nay" mất `grid-cols-1` | static |
+| U4 | header Học không `flex-wrap` | static |
+| U5 | nút "Mở" bỏ `min-h-11 min-w-11` | static |
+| U6 | `weak_topic` quay lại "còn yếu" | exercises + static (2 test) |
+| U7 | `softenFeedbackVi` bỏ ranh giới từ | exercises |
+| U8 | trang Lỗi không làm dịu mô tả | static |
+| U9 | chữ "sai" quay lại trang Ôn tập | static |
+| U10 | giới hạn giáo viên rơi về "đang bận" | apiErrors + teacher (Vitest) |
+| U11 | `>=` thành `>`: không khóa thẻ khi vừa hết phiên | teacher (Vitest) |
+
+**Vẫn CHƯA KIỂM CHỨNG:**
+- trình đọc màn hình thật (NVDA, TalkBack, VoiceOver);
+- tiếng TTS phát ra loa thật;
+- điện thoại thật, Safari và Firefox;
+- màn hình rộng hơn 900 px (thanh bên).
+
+**Quan sát chưa sửa:**
+- Trang Chat ở 360 px: ô soạn tin chiếm gần nửa màn hình. Dải chế độ là dải cuộn ngang (cố ý).
+- Chữ trục biểu đồ ở Tiến bộ là 11 px.
+- Liên kết "Lỗi của tôi" cao 20 px (liên kết trong dòng chữ).
+- Kế hoạch "Bài hôm nay" của tài khoản demo có 2 bước trùng "Luyện lỗi: articles" và một bài "present perfect" cho người A1. Đây là chuyện nội dung/thuật toán chọn bài, không phải giao diện, và có thể do dữ liệu mẫu.

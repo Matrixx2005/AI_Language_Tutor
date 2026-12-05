@@ -89,6 +89,11 @@ Thang mức độ:
   - Chưa có script áp quyết định duyệt về code.
 - **9 dòng `llm_usage` do sự cố mutation Lượt 3** (8 lời gọi Gemini thật trên DB chính) được **giữ lại** theo quyết định của chủ dự án. Thống kê chi phí/lời gọi của ngày 2026-12-05 trên DB chính vì thế có thêm 8 lời gọi kiểm thử.
 
+- **Kiểm giao diện bước 4 mới chạy trên Chrome headless.**
+  - Đã sửa 7 lỗi nhìn thấy được ở 360 px (`docs/tuan-13/WEEK13_ACCEPTANCE.md` mục L3-8), trong đó có chữ trắng trên nền trắng và "sai/kém/yếu" hiển thị cho trẻ em.
+  - Trình đọc màn hình thật, tiếng TTS thật, điện thoại thật và Safari/Firefox **CHƯA KIỂM CHỨNG**.
+  - Mô tả taxonomy trong `languages/en.yaml` (đóng băng) vẫn chứa chữ "sai". Giao diện chỉ làm dịu chữ ở trang Lỗi của tôi. Nếu thêm chỗ mới hiển thị mô tả này, phải dùng `softenFeedbackVi`.
+
 ## Rủi ro phát sinh ở Tuần 13 – Lượt 2 (sau đăng ký — báo cáo điểm cần luyện, thư tuần, bài học nhỏ, placement thích ứng mô phỏng, thống kê band)
 
 - **Cờ mặc định TẮT, đường eval ép tắt:** `WEAKNESS_REPORT_ENABLED`, `WEEKLY_LETTER_ENABLED`, `ADAPTIVE_PLACEMENT` mặc định `false`, đã thêm vào `POST_REGISTRATION_OFF` trong `scripts/eval_freeze.py`; `eval_freeze.py --check` = KHỚP. Không có migration mới, không gọi LLM.
