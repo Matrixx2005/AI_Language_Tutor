@@ -371,15 +371,18 @@ def _script():
     return importlib.import_module("check_teacher_gemini")
 
 
-def test_check_script_refuses_main_db_and_large_budget(capsys):
+def test_check_script_refuses_main_db_and_large_budget(capsys, monkeypatch):
+    import app.llm as llm_pkg
+
     mod = _script()
-    # LUÔN kèm --dry-run: nếu chốt chặn bị phá (mutation), hàm trả 0 thay vì 2 → test đỏ, nhưng KHÔNG bao giờ chạm DB
-    # hay gọi LLM thật (sự cố 2026-12-05: gọi không kèm --dry-run đã chạy thật 8 lời gọi trên DB chính).
+    monkeypatch.setattr(llm_pkg, "build_llm_service", lambda *a, **k: (_ for _ in ()).throw(AssertionError("real LLM forbidden")))
+    monkeypatch.setattr(mod, "build_real_llm", lambda *a, **k: (_ for _ in ()).throw(AssertionError("real LLM forbidden")))
     assert mod.main(["--db", "ai_language_tutor", "--dry-run"]) == 2
-    assert mod.main(["--db", "copy", "--budget", "9", "--dry-run"]) == 2
-    assert mod.main(["--db", "copy", "--budget", "0", "--dry-run"]) == 2
-    assert mod.main(["--db", "copy", "--pause", "5", "--dry-run"]) == 2
-    assert mod.main(["--db", "copy", "--dry-run"]) == 0
+    assert mod.main(["--db", "copy", "--dry-run"]) == 2  # G1: DB chưa khai báo trong ALLOWED_COPY_DBS cũng bị chặn
+    assert mod.main(["--db", "ai_language_tutor_mig_copy", "--budget", "9", "--dry-run"]) == 2
+    assert mod.main(["--db", "ai_language_tutor_mig_copy", "--budget", "0", "--dry-run"]) == 2
+    assert mod.main(["--db", "ai_language_tutor_mig_copy", "--pause", "5", "--dry-run"]) == 2
+    assert mod.main(["--db", "ai_language_tutor_mig_copy", "--dry-run"]) == 0
     assert "8 lượt, trần 8 lời gọi thật" in capsys.readouterr().out
 
 
