@@ -156,7 +156,12 @@ def run_smoke(
         r_pstart = send("POST", f"{api}/placement/attempts", csrf_headers, None)
         p_id = r_pstart.json().get("attempt_id")
         if record("POST /placement/attempts", r_pstart.status in (200, 201) and bool(p_id), f"status={r_pstart.status}"):
-            r_psub = send("POST", f"{api}/placement/attempts/{p_id}/submit", csrf_headers, {"answers": {}})
+            full_answers = {
+                q["question_id"]: q["options"][0]
+                for q in (r_pstart.json().get("questions") or [])
+                if q.get("question_id") and q.get("options")
+            }
+            r_psub = send("POST", f"{api}/placement/attempts/{p_id}/submit", csrf_headers, {"answers": full_answers})
             record("POST /placement/attempts/{id}/submit", r_psub.status == 200, f"status={r_psub.status}")
             r_papp = send("POST", f"{api}/placement/attempts/{p_id}/apply", csrf_headers, None)
             record("POST /placement/attempts/{id}/apply", r_papp.status == 200, f"status={r_papp.status}")

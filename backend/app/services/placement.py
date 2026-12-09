@@ -180,9 +180,21 @@ def submit_attempt(
     try:
         outcome = score_placement(scoring, {str(qid): value for qid, value in answers.items()}, language.placement)
     except PlacementAnswerError as error:
-        db.rollback()  # nhả khóa dòng; lượt vẫn đang làm
-        message = "Có câu hỏi không thuộc bài này." if error.code == "unknown_question" else "Có lựa chọn không hợp lệ."
-        raise AppError(422, error.code, message) from None
+        db.rollback()  # nhả khóa dòng; lượt vẫn đang làm, không ghi điểm một phần
+        details: list[dict[str, object]] | None = None
+        if error.code == "unknown_question":
+            message = "Có câu hỏi không thuộc bài này."
+        elif error.code == "incomplete_answers":
+            pos_map = {str(q.question_id): idx for idx, q in enumerate(questions, start=1)}
+            details = [
+                {"question_id": qid, "position": pos_map[qid]}
+                for qid in error.question_ids
+                if qid in pos_map
+            ]
+            message = f"Còn {len(error.question_ids)} câu chưa trả lời. Vui lòng hoàn thành đủ trước khi nộp."
+        else:
+            message = "Có lựa chọn không hợp lệ."
+        raise AppError(422, error.code, message, details=details) from None
 
     attempt.status = COMPLETED
     attempt.completed_at = func.clock_timestamp()

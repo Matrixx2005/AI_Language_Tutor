@@ -11,6 +11,17 @@ export function countAnswered(answers: Readonly<Record<string, string | undefine
   return questionIds.filter((id) => Boolean(answers[id])).length
 }
 
+/** ID câu đầu tiên chưa được chọn đáp án (theo đúng thứ tự đề); null khi đã trả lời đủ. */
+export function firstUnansweredId(
+  answers: Readonly<Record<string, string | undefined>>,
+  questionIds: readonly string[],
+): string | null {
+  for (const id of questionIds) {
+    if (!answers[id]) return id
+  }
+  return null
+}
+
 export interface AttemptSummaryLike {
   attempt_id: string
   status: string

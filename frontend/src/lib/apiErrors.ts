@@ -52,6 +52,7 @@ const MESSAGES: Record<string, string> = {
   placement_not_completed: 'Hãy nộp bài trước khi cập nhật trình độ.',
   placement_not_found: 'Không tìm thấy bài kiểm tra.',
   placement_rate_limited: 'Bạn thao tác bài kiểm tra hơi nhanh, đợi một chút nhé.',
+  incomplete_answers: 'Bạn vui lòng trả lời đủ các câu trước khi nộp bài nhé.',
   // Bài tập, ôn tập (Tuần 7A)
   exercise_rate_limited: 'Bạn nộp bài hơi nhanh, nghỉ một chút rồi làm tiếp nhé.',
   exercise_daily_limit_reached: 'Bạn đã làm rất nhiều bài hôm nay! Hẹn gặp lại vào ngày mai.',

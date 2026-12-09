@@ -74,9 +74,15 @@ def _check_answers(questions: Sequence[ScoringQuestion], answers: Mapping[str, s
     unknown = [qid for qid in answers if qid not in known]
     if unknown:
         raise PlacementAnswerError("unknown_question", unknown)
+    missing = [
+        q.question_id for q in questions
+        if answers.get(q.question_id) is None or answers.get(q.question_id) == ""
+    ]
+    if missing:
+        raise PlacementAnswerError("incomplete_answers", missing)
     invalid = [
         qid for qid, value in answers.items()
-        if value not in (None, "") and value not in known[qid].options
+        if value not in known[qid].options
     ]
     if invalid:
         raise PlacementAnswerError("invalid_option", invalid)
@@ -98,7 +104,7 @@ def score_placement(
     *,
     weak_threshold_percent: float = WEAK_GROUP_THRESHOLD_PERCENT,
 ) -> PlacementOutcome:
-    """`answers`: question_id → lựa chọn; thiếu, None hoặc "" = bỏ trống (tính sai).
+    """`answers`: question_id → lựa chọn; thiếu, None hoặc "" → `incomplete_answers` (không chấm một phần).
     Câu hỏi lạ → `unknown_question`; lựa chọn không có trong đề → `invalid_option`."""
     _check_answers(questions, answers)
 

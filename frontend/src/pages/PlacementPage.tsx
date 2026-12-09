@@ -4,7 +4,7 @@ import { ApiRequestError, api } from '../api/client'
 import { FormMessage } from '../components/FormMessage'
 import { Loading } from '../components/Loading'
 import { messageForCode } from '../lib/apiErrors'
-import { canApply, categoryLabel, countAnswered, inProgressId, latestCompletedId } from '../lib/placement'
+import { canApply, categoryLabel, countAnswered, firstUnansweredId, inProgressId, latestCompletedId } from '../lib/placement'
 import type { PlacementAttempt, PlacementAttemptSummary } from '../types'
 
 /**
@@ -25,7 +25,6 @@ export function PlacementPage() {
   const [attempt, setAttempt] = useState<PlacementAttempt | null>(null)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(false)
-  const [confirmBlank, setConfirmBlank] = useState(false)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const [appliedLevel, setAppliedLevel] = useState('')
@@ -63,7 +62,6 @@ export function PlacementPage() {
       const started = await api.startPlacement()
       setAttempt(started)
       setAnswers({})
-      setConfirmBlank(false)
       setView('taking')
       window.scrollTo({ top: 0 })
       await refreshSummaries()
@@ -74,16 +72,26 @@ export function PlacementPage() {
     }
   }
 
+  function focusQuestion(questionId: string) {
+    const firstRadio = document.querySelector<HTMLInputElement>(`input[type="radio"][data-question-id="${questionId}"]`)
+    if (firstRadio) {
+      firstRadio.scrollIntoView?.({ block: 'center' })
+      firstRadio.focus()
+    }
+  }
+
   async function submit() {
     if (!attempt?.questions) return
-    const unanswered = attempt.questions.length - countAnswered(answers, attempt.questions.map((q) => q.question_id))
-    if (unanswered > 0 && !confirmBlank) { setConfirmBlank(true); return }
+    const missingId = firstUnansweredId(answers, attempt.questions.map((q) => q.question_id))
+    if (missingId) {
+      focusQuestion(missingId)
+      return
+    }
     setBusy(true); setError(''); setNotice('')
     try {
       const done = await api.submitPlacement(attempt.attempt_id, answers)
       setAttempt(done)
       setAnswers({})
-      setConfirmBlank(false)
       setView('result')
       window.scrollTo({ top: 0 })
       await refreshSummaries()
@@ -156,11 +164,16 @@ export function PlacementPage() {
 
   if (view === 'taking' && attempt?.questions) {
     const questions = attempt.questions
-    const answered = countAnswered(answers, questions.map((q) => q.question_id))
+    const questionIds = questions.map((q) => q.question_id)
+    const answered = countAnswered(answers, questionIds)
     const unanswered = questions.length - answered
+    const missingId = firstUnansweredId(answers, questionIds)
     return <div className="mx-auto max-w-3xl">{header}{messages}
       <div className="sticky top-0 z-10 -mx-2 mb-5 rounded-2xl bg-[var(--base-page)]/95 px-2 py-3 backdrop-blur">
-        <div className="flex items-center justify-between text-sm font-medium"><span>Đã trả lời {answered}/{questions.length}</span><span className="text-[var(--base-muted)]">Bỏ trống tính là chưa đúng</span></div>
+        <div className="flex items-center justify-between text-sm font-medium">
+          <span>Đã trả lời {answered}/{questions.length}</span>
+          <span className="text-[var(--base-muted)]">{unanswered > 0 ? `Còn ${unanswered} câu chưa trả lời` : 'Đã trả lời đủ câu'}</span>
+        </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--base-border)]" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answered} aria-label="Tiến độ làm bài">
           <div className="h-full rounded-full bg-[var(--chat-accent)] transition-all" style={{ width: `${(answered / questions.length) * 100}%` }} />
         </div>
@@ -173,24 +186,43 @@ export function PlacementPage() {
               <span className="mt-1.5 block font-medium">{q.prompt}</span>
             </legend>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {q.options.map((option) => <label key={option} className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm transition ${answers[q.question_id] === option ? 'border-[var(--chat-accent)] bg-[var(--chat-soft)]' : 'border-[var(--base-border)] hover:bg-[var(--base-surface)]'}`}>
-                <input type="radio" name={q.question_id} value={option} checked={answers[q.question_id] === option}
+              {q.options.map((option) => <label key={option} className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm transition ${answers[q.question_id] === option ? 'border-[var(--chat-accent)] bg-[var(--chat-soft)]' : 'border-[var(--base-border)] hover:bg-[var(--base-surface)]'}`}>
+                <input type="radio" name={q.question_id} data-question-id={q.question_id} value={option} checked={answers[q.question_id] === option}
                   onChange={() => setAnswers((current) => ({ ...current, [q.question_id]: option }))} className="accent-[var(--chat-accent)]" />
                 {option}
               </label>)}
             </div>
-            {answers[q.question_id] && <button type="button" className="mt-2 text-xs text-[var(--base-muted)] underline"
+            {answers[q.question_id] && <button type="button" className="mt-2 min-h-11 px-2 text-xs text-[var(--base-muted)] underline"
               onClick={() => setAnswers((current) => { const next = { ...current }; delete next[q.question_id]; return next })}>Bỏ chọn</button>}
           </fieldset>
         </li>)}
       </ol>
       <div className="mt-6 rounded-[1.25rem] bg-white p-5">
-        {confirmBlank && unanswered > 0 && <div className="mb-4"><FormMessage>Bạn còn {unanswered} câu bỏ trống (tính là chưa đúng). Vẫn nộp bài?</FormMessage></div>}
+        {unanswered > 0 && (
+          <p role="status" data-testid="placement-unanswered-status" className="mb-3 text-sm font-semibold text-[var(--warning-text)]">
+            Còn {unanswered} câu chưa trả lời
+          </p>
+        )}
         <div className="flex flex-wrap gap-3">
-          <button type="button" className="primary-button" onClick={submit} disabled={busy}>
-            {busy ? 'Đang chấm…' : confirmBlank && unanswered > 0 ? 'Vẫn nộp bài' : 'Nộp bài'}
+          <button
+            type="button"
+            data-testid="placement-submit-btn"
+            className="primary-button min-h-12 disabled:opacity-50"
+            onClick={submit}
+            disabled={busy || unanswered > 0}
+          >
+            {busy ? 'Đang chấm…' : 'Nộp bài'}
           </button>
-          {confirmBlank && unanswered > 0 && <button type="button" className="secondary-button" onClick={() => setConfirmBlank(false)}>Quay lại làm tiếp</button>}
+          {missingId && (
+            <button
+              type="button"
+              data-testid="placement-focus-missing"
+              className="secondary-button min-h-12"
+              onClick={() => focusQuestion(missingId)}
+            >
+              Đến câu đầu tiên còn thiếu
+            </button>
+          )}
         </div>
       </div>
     </div>
