@@ -21,6 +21,12 @@ from app.learning import daily_plan as plan_fn
 from app.learning import dictation as dict_fn
 from app.learning import scheduler
 from app.learning import story_packs as pack_fn
+from app.learning.recommendations import (
+    LEVEL_RANK,
+    LearnerRecommendationState,
+    load_lesson_graph,
+    recommend_lessons,
+)
 from app.models import (
     DailyPlanCompletion,
     DictationAttempt,
@@ -28,8 +34,10 @@ from app.models import (
     ErrorEvent,
     Exercise,
     ExerciseAttempt,
+    PlacementResult,
     ReviewItem,
     StoryPackAttempt,
+    TopicMastery,
     User,
     VocabProgress,
 )
@@ -327,11 +335,13 @@ def safe_dictation_pool(db: Session, user: User, level: str | None = None) -> li
             continue
         out.append(pair)
     if not out:
+        target_rank = LEVEL_RANK.get(target, 1) if target else 3
         out = [
             p for p in load_tatoeba()
             if p.pair_id not in hidden
             and _is_content_approved(p.review_status, show_unreviewed)
             and dict_fn.is_child_safe_dictation(p.en, p.vi)
+            and LEVEL_RANK.get(p.level, 1) <= target_rank
         ]
     return out
 
@@ -418,39 +428,90 @@ def flag_dictation(db: Session, user: User, *, pair_id: str, reason: str | None 
 
 def get_today_plan(db: Session, user: User) -> dict:
     lang = _lang(user)
+    user_level = _level(user)
+    user_rank = LEVEL_RANK.get(user_level, 1)
     settings = get_settings()
     now = limits_module.utcnow()
     start, _ = local_day_bounds(now, settings.user_timezone)
     plan_date = now.astimezone(limits_module.ZoneInfo(settings.user_timezone)).date().isoformat()
     seed = int(uuid.UUID(str(user.user_id)).int % 1_000_003) + int(plan_date.replace("-", ""))
 
-    # 1) Thẻ ôn đến hạn (bài tập + từ vựng)
+    mastery_rows = list(
+        db.scalars(
+            select(TopicMastery).where(TopicMastery.user_id == user.user_id, TopicMastery.language_code == lang)
+        )
+    )
+    mastery_map = {m.document_id: float(m.mastery) for m in mastery_rows}
+    has_placement = (
+        db.scalar(
+            select(PlacementResult.result_id)
+            .where(
+                PlacementResult.user_id == user.user_id,
+                PlacementResult.language_code == lang,
+                PlacementResult.status == "completed",
+            )
+            .limit(1)
+        )
+        is not None
+    )
+
+    # 1) Thẻ ôn đến hạn (bài tập + từ vựng) — sắp xếp tất định
     due_ex_rows = list(
         db.scalars(
             select(ReviewItem)
-            .where(ReviewItem.user_id == user.user_id, ReviewItem.language_code == lang, ReviewItem.due_at.is_not(None), ReviewItem.due_at < start + timedelta(days=1))
+            .where(
+                ReviewItem.user_id == user.user_id,
+                ReviewItem.language_code == lang,
+                ReviewItem.due_at.is_not(None),
+                ReviewItem.due_at < start + timedelta(days=1),
+            )
+            .order_by(ReviewItem.due_at, ReviewItem.exercise_id)
             .limit(5)
         )
     )
-    due_reviews = [{"id": str(r.exercise_id), "title": f"Ôn lại: {r.error_type}"} for r in due_ex_rows]
+    due_ex_map = (
+        {
+            e.exercise_id: e
+            for e in db.scalars(select(Exercise).where(Exercise.exercise_id.in_([r.exercise_id for r in due_ex_rows])))
+        }
+        if due_ex_rows
+        else {}
+    )
+    due_reviews = [
+        {
+            "id": str(r.exercise_id),
+            "title": f"Ôn lại: {r.error_type}",
+            "target_key": (due_ex_map[r.exercise_id].document_id if r.exercise_id in due_ex_map else None) or r.error_type,
+        }
+        for r in due_ex_rows
+    ]
     due_vocab = get_due_vocab_cards(db, user, limit=5)
-    due_reviews.extend({"id": f"v-{c['word']}", "title": f"Ôn từ: {c['word']}"} for c in due_vocab)
+    due_reviews.extend(
+        {"id": f"v-{c['word']}", "title": f"Ôn từ: {c['word']}", "target_key": f"vocab:{c['word']}"}
+        for c in due_vocab
+    )
 
-    # 2) Câu chép chính tả an toàn
+    # 2) Câu chép chính tả an toàn (không vượt trình độ hiện tại)
     dict_pool = [
-        {"id": p.pair_id, "title": f"Nghe chép ({p.level})"}
-        for p in safe_dictation_pool(db, user)[:15]
+        {"id": p.pair_id, "title": f"Nghe chép ({p.level})", "level": p.level, "target_key": p.pair_id}
+        for p in safe_dictation_pool(db, user)
+        if LEVEL_RANK.get(p.level, 1) <= user_rank
+    ][:15]
+
+    # 3) Từ mới (không vượt trình độ hiện tại)
+    vocab_pool = [
+        {"id": c["word"], "title": f"Từ mới: {c['word']}", "level": c["level"], "target_key": c["word"]}
+        for c in get_new_vocab_cards(db, user, limit=6)
+        if LEVEL_RANK.get(c.get("level", "A1"), 1) <= user_rank
     ]
 
-    # 3) Từ mới
-    vocab_pool = [{"id": c["word"], "title": f"Từ mới: {c['word']}"} for c in get_new_vocab_cards(db, user, limit=6)]
-
-    # 4) Bài luyện đúng lỗi hay mắc nhất 7 ngày gần nhất (thiếu thì fallback)
+    # 4) Bài luyện đúng lỗi hay mắc 7 ngày gần nhất (xếp theo tần suất giảm dần, tất định) + fallback theo recommend_lessons
     week_ago = now - timedelta(days=7)
     recent_errs = Counter(
         db.scalars(select(ErrorEvent.error_type).where(ErrorEvent.user_id == user.user_id, ErrorEvent.created_at >= week_ago))
     )
-    top_err = recent_errs.most_common(1)[0][0] if recent_errs else None
+    ranked_errs = [err for err, _cnt in sorted(recent_errs.items(), key=lambda kv: (-kv[1], kv[0]))]
+
     ex_query = select(Exercise).where(
         Exercise.language_code == lang,
         Exercise.validation_status == "validated",
@@ -458,13 +519,46 @@ def get_today_plan(db: Session, user: User) -> dict:
     )
     if not settings.show_unreviewed_exercises:
         ex_query = ex_query.where(Exercise.review_status == "approved")
-    ex_rows = list(db.scalars(ex_query.limit(40)))
-    error_exercises = [
-        {"id": str(e.exercise_id), "title": f"Luyện lỗi: {e.topic}"}
+    ex_rows = list(db.scalars(ex_query.order_by(Exercise.document_id, Exercise.exercise_id)))
+
+    error_exercises: list[dict] = []
+    for err_rank, err_code in enumerate(ranked_errs):
+        for e in ex_rows:
+            if e.error_type == err_code:
+                error_exercises.append(
+                    {
+                        "id": str(e.exercise_id),
+                        "title": f"Luyện lỗi: {e.topic}",
+                        "level": e.level_code,
+                        "document_id": e.document_id,
+                        "topic": e.topic,
+                        "error_type": e.error_type,
+                        "target_key": e.document_id or e.topic,
+                        "priority": err_rank,
+                    }
+                )
+
+    graph = load_lesson_graph()
+    recs = recommend_lessons(
+        LearnerRecommendationState(current_level=user_level, mastery=mastery_map),
+        graph,
+        seed=seed,
+        max_items=6,
+    )
+    rec_priority = {r.lesson_id: idx for idx, r in enumerate(recs)}
+    fallback_exercises = [
+        {
+            "id": str(e.exercise_id),
+            "title": f"Bài luyện: {e.topic}",
+            "level": e.level_code,
+            "document_id": e.document_id,
+            "topic": e.topic,
+            "error_type": e.error_type,
+            "target_key": e.document_id or e.topic,
+            "priority": rec_priority.get(e.document_id or "", 100),
+        }
         for e in ex_rows
-        if top_err and e.error_type == top_err
     ]
-    fallback_exercises = [{"id": str(e.exercise_id), "title": f"Bài luyện: {e.topic}"} for e in ex_rows]
 
     # Đếm các bước thực sự đã làm hôm nay phía máy chủ
     done_refs: set[str] = set()
@@ -493,6 +587,10 @@ def get_today_plan(db: Session, user: User) -> dict:
         completed_refs=done_refs,
         min_minutes=settings.daily_plan_min_minutes,
         max_minutes=settings.daily_plan_max_minutes,
+        current_level=user_level,
+        mastery=mastery_map,
+        has_completed_placement=has_placement,
+        lesson_graph=graph,
     )
     already = db.scalar(
         select(DailyPlanCompletion).where(

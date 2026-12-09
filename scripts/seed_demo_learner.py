@@ -33,13 +33,13 @@ DEFAULT_EMAIL = "demo.tuan13@example.com"
 PASSWORD_ENV = "SEED_DEMO_LEARNER_PASSWORD"
 WARNING = "DỮ LIỆU GIẢ LẬP — không dùng làm số liệu thật (users.is_synthetic = true)."
 
-# (document_id, mastery, số ngày trước lần làm cuối)
+# (document_id, mastery, số ngày trước lần làm cuối) — tất cả đều thuộc A1 để nhất quán với DEFAULT_LEVEL="A1"
 MASTERY = [
     ("gram-en-a1-articles-003", 0.22, 2),
     ("gram-en-a1-plurals-004", 0.18, 3),
     ("gram-en-a1-be-001", 0.45, 1),
     ("gram-en-a1-present-simple-002", 0.55, 4),
-    ("gram-en-a2-past-simple-006", 0.82, 6),
+    ("gram-en-a1-possessives-018", 0.84, 6),
 ]
 # (error_type, số ngày trước) — article lặp nhiều nhất & gần nhất. 14 ngày gần nhất: 7 sự kiện; 14 ngày trước đó: 9 sự kiện
 # (đều ≥ 3) → báo cáo so sánh được và ra "tiến bộ" (7 < 9) từ đúng dữ liệu này, không bịa số.
@@ -138,8 +138,23 @@ def main(argv: list[str] | None = None) -> int:
                                   created_at=now - timedelta(days=days)))
             for word, box, due in VOCAB:
                 db.add(VocabProgress(user_id=uid, language_code=lang, word=word, box=box, due_at=now + timedelta(days=due)))
-            ex_ids = list(db.scalars(select(Exercise.exercise_id).where(Exercise.language_code == lang)
-                                     .order_by(Exercise.exercise_id).limit(len(ATTEMPTS))))
+            ex_ids = list(
+                db.scalars(
+                    select(Exercise.exercise_id)
+                    .where(Exercise.language_code == lang, Exercise.level_code == args.level)
+                    .order_by(Exercise.exercise_id)
+                    .limit(len(ATTEMPTS))
+                )
+            )
+            if not ex_ids:
+                ex_ids = list(
+                    db.scalars(
+                        select(Exercise.exercise_id)
+                        .where(Exercise.language_code == lang)
+                        .order_by(Exercise.exercise_id)
+                        .limit(len(ATTEMPTS))
+                    )
+                )
             if not ex_ids:
                 print("Cảnh báo: DB chưa có bài tập nào → bỏ qua lượt làm bài mẫu (thư tuần sẽ đếm 0 bài).")
             for (days, ok), ex_id in zip(ATTEMPTS, ex_ids):
