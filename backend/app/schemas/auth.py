@@ -30,6 +30,8 @@ class RegisterRequest(BaseModel):
     email: EmailStr = Field(max_length=320)
     # SecretStr: không lộ mật khẩu khi log/repr đối tượng.
     password: SecretStr
+    # Tuần 13 – Lượt 4 (G2): bắt buộc chọn tường minh nhóm tuổi khi đăng ký, không mặc định ngầm.
+    age_group: Literal["adult", "child"]
     display_name: DisplayName | None = None
     # Tuần 8 (B3'): mã mời — chỉ bắt buộc khi INVITE_REQUIRED=true trên máy chủ.
     invite_code: str | None = Field(default=None, max_length=64)

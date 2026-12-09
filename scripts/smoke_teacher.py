@@ -93,7 +93,7 @@ def main() -> int:
         with httpx.Client(base_url=base, timeout=20) as http:
             print(f"Máy chủ: {base} · DB={args.db} · LLM=FakeLLM (kịch bản {len(script)} bước)")
             check(http.get("/system/status").json()["features"]["teacher"] is True, "GET /system/status features.teacher = true")
-            assert http.post("/auth/register", json={"email": email, "password": password}).status_code == 201
+            assert http.post("/auth/register", json={"email": email, "password": password, "age_group": "adult"}).status_code == 201
             with SessionLocal() as db:
                 db.scalar(select(User).where(User.email == email)).is_synthetic = True
                 db.commit()

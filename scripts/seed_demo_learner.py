@@ -111,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
                 from app.schemas.auth import RegisterRequest
                 from app.services.auth import register_user
 
-                register_user(db, RegisterRequest(email=email, password=password))
+                register_user(db, RegisterRequest(email=email, password=password, age_group=args.age))
                 user = db.scalar(select(User).where(User.email == email))
             elif password:
                 from app.core.security import hash_password

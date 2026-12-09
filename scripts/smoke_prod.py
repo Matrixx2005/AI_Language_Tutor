@@ -132,7 +132,7 @@ def run_smoke(
     # 3) Đăng ký tài khoản smoke tạm (kèm mã mời nếu có)
     email = f"smoke-{secrets.token_hex(6)}@example.com"
     password = f"Smoke!{secrets.token_hex(8)}"
-    reg_body: dict[str, Any] = {"email": email, "password": password}
+    reg_body: dict[str, Any] = {"email": email, "password": password, "age_group": "adult"}
     if invite_code:
         reg_body["invite_code"] = invite_code
 

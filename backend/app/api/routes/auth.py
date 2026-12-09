@@ -20,11 +20,11 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 REGISTER_EXAMPLES = {
     "day_du": {
         "summary": "Đăng ký có tên hiển thị",
-        "value": {"email": "minh@example.com", "password": "matkhau123", "display_name": "Minh"},
+        "value": {"email": "minh@example.com", "password": "matkhau123", "age_group": "adult", "display_name": "Minh"},
     },
     "toi_thieu": {
-        "summary": "Chỉ email và mật khẩu",
-        "value": {"email": "lan@example.com", "password": "matkhau123"},
+        "summary": "Đăng ký chế độ cho bé",
+        "value": {"email": "lan@example.com", "password": "matkhau123", "age_group": "child"},
     },
 }
 LOGIN_EXAMPLES = {

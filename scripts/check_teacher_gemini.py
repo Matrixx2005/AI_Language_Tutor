@@ -176,10 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         with Session(engine) as db:
             for k, (age, scenario, lines) in enumerate(selected_plan, 1):
                 email = f"check-teacher-{k}-{uuid.uuid4().hex[:8]}@example.com"
-                reg_kwargs: dict[str, object] = {"email": email, "password": uuid.uuid4().hex}
-                if "age_group" in RegisterRequest.model_fields:
-                    reg_kwargs["age_group"] = age
-                register_user(db, RegisterRequest(**reg_kwargs))
+                register_user(db, RegisterRequest(email=email, password=uuid.uuid4().hex, age_group=age))
                 user = db.scalar(select(User).where(User.email == email))
                 user.is_synthetic = True
                 db.get(LearnerProfile, user.user_id).age_group = age

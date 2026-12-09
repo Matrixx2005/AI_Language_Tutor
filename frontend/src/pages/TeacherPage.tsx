@@ -5,7 +5,7 @@
  * Không micro, không nhận giọng. Dùng lại thang cỡ chữ A-/A+ của chat.
  */
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Flag, Lightbulb, Send, Volume2 } from 'lucide-react'
 import { api, ApiRequestError } from '../api/client'
 import { Buddy } from '../components/buddy/Buddy'
@@ -150,6 +150,21 @@ export function TeacherPage() {
       )}
 
       {view === 'error' && error && <ErrorState error={error} />}
+
+      {age === 'child' && (view === 'pick' || view === 'talk') && (
+        <p
+          data-testid="teacher-child-mode-hint"
+          className="status-info flex flex-wrap items-center gap-1.5 rounded-2xl px-4 py-2 tscale-sm"
+        >
+          <span>Đang dùng chế độ cho bé. Muốn đổi sang người lớn?</span>
+          <Link
+            to="/profile"
+            className="inline-flex min-h-12 items-center rounded-xl px-2 font-extrabold underline underline-offset-2"
+          >
+            Vào Hồ sơ.
+          </Link>
+        </p>
+      )}
 
       {view === 'pick' && list && (
         <section aria-labelledby="teacher-pick-title" className="space-y-4">

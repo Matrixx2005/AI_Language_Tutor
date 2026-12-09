@@ -73,6 +73,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [ageGroup, setAgeGroup] = useState<'adult' | 'child' | ''>('')
   const [inviteCode, setInviteCode] = useState('')
   const [consent, setConsent] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
@@ -182,6 +183,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
     if (mode === 'register') {
       const localErrors: Record<string, string> = {}
       if (!passwordCheck.valid) localErrors.password = passwordCheck.label
+      if (!ageGroup) localErrors.age_group = 'Bạn chọn giúp mình chế độ Người lớn hay Bé để bắt đầu học phù hợp nhé.'
       if (inviteRequired && !inviteCode.trim()) localErrors.invite_code = GENERIC_INVITE_ERROR
       if (!consent) localErrors.consent = 'Bạn cần đồng ý với chính sách riêng tư để tạo tài khoản.'
       if (Object.keys(localErrors).length > 0) {
@@ -199,12 +201,15 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
         await api.login({ email, password })
         finishWithSuccess(redirectTarget)
       } else {
+        if (!ageGroup) return
         await api.register({
           email,
           password,
+          age_group: ageGroup,
           ...(inviteRequired ? { invite_code: inviteCode.trim() } : {}),
         })
         setPassword('')
+        setAgeGroup('')
         setInviteCode('')
         setStatusNotice('Tài khoản đã được tạo! Hãy đăng nhập để chọn bạn đồng hành và vào học.')
         switchMode('login', false, '/buddy?first=1')
@@ -232,6 +237,8 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
 
   const emailId = `${baseId}-email`
   const pwId = `${baseId}-pw`
+  const ageLabelId = `${baseId}-age-label`
+  const ageErrId = `${baseId}-age-err`
   const inviteId = `${baseId}-invite`
   const consentId = `${baseId}-consent`
 
@@ -397,6 +404,62 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                       </p>
                     )}
                   </div>
+
+                  {mode === 'register' && (
+                    <div
+                      role="radiogroup"
+                      aria-required="true"
+                      aria-labelledby={ageLabelId}
+                      aria-invalid={fieldErrors.age_group ? true : undefined}
+                      aria-describedby={fieldErrors.age_group ? ageErrId : undefined}
+                    >
+                      <p id={ageLabelId} className="block text-base font-extrabold text-[var(--base-text)]">
+                        Ai sẽ dùng tài khoản này?
+                      </p>
+                      <div className="mt-1.5 grid grid-cols-2 gap-2.5">
+                        {([
+                          { id: 'adult', label: 'Người lớn', testId: 'register-age-adult' },
+                          { id: 'child', label: 'Bé', testId: 'register-age-child' },
+                        ] as const).map((opt) => {
+                          const selected = ageGroup === opt.id
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              role="radio"
+                              aria-checked={selected}
+                              data-testid={opt.testId}
+                              onClick={() => {
+                                setAgeGroup(opt.id)
+                                setFieldErrors((prev) => {
+                                  if (!prev.age_group) return prev
+                                  const next = { ...prev }
+                                  delete next.age_group
+                                  return next
+                                })
+                              }}
+                              className={`min-h-12 rounded-2xl border-2 px-4 py-3 font-display text-base font-extrabold transition ${
+                                selected
+                                  ? 'border-[var(--brick-green)] bg-[var(--chat-soft)] text-[var(--chat-strong)] shadow-[0_4px_0_var(--brick-green)]'
+                                  : 'border-[var(--base-border)] bg-[var(--base-surface)] text-[var(--base-text)] shadow-[0_4px_0_var(--base-border)] hover:bg-[var(--base-page)]'
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          )
+                        })}
+                      </div>
+                      {fieldErrors.age_group && (
+                        <p
+                          id={ageErrId}
+                          role="alert"
+                          className="mt-2 rounded-xl border-2 border-[var(--warning-border)] bg-[var(--warning-soft)] px-3 py-2 text-sm font-bold text-[var(--warning-text)]"
+                        >
+                          {fieldErrors.age_group}
+                        </p>
+                      )}
+                    </div>
+                  )}
 
                   {mode === 'register' && inviteRequired && (
                     <div>

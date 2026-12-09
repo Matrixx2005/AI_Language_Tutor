@@ -103,7 +103,7 @@ class ApiClient {
     return (await response.json()) as T
   }
 
-  register(data: { email: string; password: string; display_name?: string; invite_code?: string }) {
+  register(data: { email: string; password: string; age_group: 'adult' | 'child'; display_name?: string; invite_code?: string }) {
     return this.request<Profile>('/auth/register', { method: 'POST', body: JSON.stringify(data) })
   }
 

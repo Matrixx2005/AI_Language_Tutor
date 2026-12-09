@@ -61,7 +61,7 @@ def seed(db: Session, email: str, password: str, days: int = 14, seed_value: int
 
     if db.scalar(select(User).where(User.email == email.lower())) is not None:
         raise SystemExit(f"{email} đã tồn tại — chạy --cleanup trước.")
-    register_user(db, RegisterRequest(email=email, password=password))
+    register_user(db, RegisterRequest(email=email, password=password, age_group="adult"))
     user = db.scalar(select(User).where(User.email == email.lower()))
     user.is_synthetic = True
     db.commit()

@@ -55,7 +55,7 @@ def prepare(n_users: int) -> None:
         for i in range(n_users):
             email = f"load{i:02d}@example.com"
             if db.scalar(select(User).where(User.email == email)) is None:
-                register_user(db, RegisterRequest(email=email, password=PASSWORD))
+                register_user(db, RegisterRequest(email=email, password=PASSWORD, age_group="adult"))
                 db.scalar(select(User).where(User.email == email)).is_synthetic = True
         for i, word in enumerate(("a", "an", "the", "is", "are", "am")):
             payload = {"sentence": f"Load test {i}: ___ ."}

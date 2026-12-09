@@ -42,16 +42,20 @@ def register_user(
             session.rollback()
             raise invite_exhausted()
 
+    if data.age_group not in ("adult", "child"):
+        raise AppError(422, "validation_error", "Vui lòng chọn nhóm tuổi hợp lệ (adult hoặc child).")
+
     language = get_language_config(get_settings().default_language_code)
     user = User(
         email=data.email,
         password_hash=hash_password(data.password.get_secret_value()),
         display_name=data.display_name,
     )
-    # Trình độ ban đầu lấy từ cấu hình ngôn ngữ, không dựa vào default 'A1' trong DB.
+    # Trình độ ban đầu lấy từ cấu hình ngôn ngữ; nhóm tuổi gán tường minh từ yêu cầu đăng ký (G2: không dựa default DB).
     user.profile = LearnerProfile(
         language_code=language.language_code,
         current_level_code=language.default_level_code,
+        age_group=data.age_group,
     )
     session.add(user)
     try:
