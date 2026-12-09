@@ -20,7 +20,10 @@ def start(client, headers):
 
 
 def submit(client, headers, attempt_id, answers=None):
-    return client.post(f"{ATTEMPTS}/{attempt_id}/submit", headers=headers, json={"answers": answers or {}})
+    if answers is None:
+        detail = client.get(f"{ATTEMPTS}/{attempt_id}", headers=headers).json()
+        answers = {q["question_id"]: q["options"][0] for q in detail["questions"]}
+    return client.post(f"{ATTEMPTS}/{attempt_id}/submit", headers=headers, json={"answers": answers})
 
 
 def statuses(db_session) -> dict[str, str]:

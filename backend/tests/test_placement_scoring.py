@@ -77,10 +77,11 @@ def test_all_wrong():
 
 
 @pytest.mark.parametrize("answers", [{}, {"A1-grammar-0": None}, {"A1-grammar-0": ""}])
-def test_blank_answers_count_as_wrong(answers):
-    outcome = score_placement(bank(), answers, EN)
-    assert outcome.correct == 0 and outcome.level_code == "A1"
-    assert outcome.results[0].selected is None and not outcome.results[0].is_correct
+def test_blank_answers_are_rejected_as_incomplete(answers):
+    with pytest.raises(PlacementAnswerError) as caught:
+        score_placement(bank(), answers, EN)
+    assert caught.value.code == "incomplete_answers"
+    assert "A1-grammar-0" in caught.value.question_ids
 
 
 # ---------- Nhóm yếu và chủ đề cần ôn (tính tay) ----------
@@ -127,8 +128,10 @@ def test_unknown_question_is_rejected():
 
 
 def test_option_not_in_question_is_rejected():
+    full = answer_first(30)
+    full["A1-grammar-0"] = "khong-co-trong-de"
     with pytest.raises(PlacementAnswerError) as caught:
-        score_placement(bank(), {"A1-grammar-0": "khong-co-trong-de"}, EN)
+        score_placement(bank(), full, EN)
     assert caught.value.code == "invalid_option"
 
 

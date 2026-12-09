@@ -136,14 +136,19 @@ def test_scores_and_levels_at_boundaries(client, register_and_login, bank, db_se
     assert "không phải chứng chỉ CEFR" in result["disclaimer"] and "tạm thời" in result["disclaimer"]
 
 
-def test_blank_submission(client, register_and_login, bank):
+def test_blank_submission_is_rejected_without_scoring(client, register_and_login, bank, db_session):
     headers = register_and_login()
     attempt = start(client, headers).json()
 
-    result = submit(client, headers, attempt["attempt_id"], {}).json()["result"]
+    r = submit(client, headers, attempt["attempt_id"], {})
 
-    assert (result["score"], result["suggested_level_code"]) == (0, "A1")
-    assert len(result["weak_groups"]) == 6 and all(item["selected"] is None for item in result["review"])
+    assert r.status_code == 422
+    err = r.json()["error"]
+    assert err["code"] == "incomplete_answers"
+    assert len(err["details"]) == 30
+    assert not keys_deep(r.json()) & FORBIDDEN_KEYS
+    row = db_session.get(PlacementResult, uuid.UUID(attempt["attempt_id"]))
+    assert row.status == "in_progress" and row.score is None and row.answer_summary is None
 
 
 def test_weak_groups_and_review_after_submit(client, register_and_login, bank, db_session):
@@ -183,13 +188,14 @@ def test_unknown_question_and_invalid_option_are_rejected_without_closing_attemp
     headers = register_and_login()
     attempt = start(client, headers).json()
     first_id = attempt["questions"][0]["question_id"]
+    full = answer_key(db_session, attempt, 15)
 
-    unknown = submit(client, headers, attempt["attempt_id"], {str(uuid.uuid4()): "is"})
-    invalid = submit(client, headers, attempt["attempt_id"], {first_id: "khong-co-trong-de"})
+    unknown = submit(client, headers, attempt["attempt_id"], {**full, str(uuid.uuid4()): "is"})
+    invalid = submit(client, headers, attempt["attempt_id"], {**full, first_id: "khong-co-trong-de"})
 
     assert unknown.status_code == 422 and unknown.json()["error"]["code"] == "unknown_question"
     assert invalid.status_code == 422 and invalid.json()["error"]["code"] == "invalid_option"
-    assert submit(client, headers, attempt["attempt_id"], {}).status_code == 200  # lượt vẫn mở
+    assert submit(client, headers, attempt["attempt_id"], full).status_code == 200  # lượt vẫn mở
 
 
 def test_concurrent_double_submit_only_one_succeeds(monkeypatch):
@@ -204,8 +210,9 @@ def test_concurrent_double_submit_only_one_succeeds(monkeypatch):
     user.profile = LearnerProfile(language_code="en", current_level_code="A1")
     setup.add(user)
     setup.commit()
-    attempt, _, _ = placement_service.start_attempt(setup, user)
+    attempt, qs, _ = placement_service.start_attempt(setup, user)
     attempt_id = attempt.result_id
+    full_answers = {q.question_id: q.options[0] for q in qs}
     setup.close()
 
     original = placement_service.score_placement
@@ -223,7 +230,7 @@ def test_concurrent_double_submit_only_one_succeeds(monkeypatch):
         try:
             me = db.scalar(select(User).where(User.email == email))
             barrier.wait(timeout=15)
-            placement_service.submit_attempt(db, me, attempt_id, {})
+            placement_service.submit_attempt(db, me, attempt_id, full_answers)
             results.append("ok")
         except AppError as error:
             results.append(error.code)
@@ -323,7 +330,12 @@ def test_apply_updates_profile_only_when_confirmed(client, register_and_login, b
 def test_retake_after_completion_creates_new_attempt(client, register_and_login, bank):
     headers = register_and_login()
     first = start(client, headers).json()
-    submit(client, headers, first["attempt_id"], {})
+    assert submit(
+        client,
+        headers,
+        first["attempt_id"],
+        {q["question_id"]: q["options"][0] for q in first["questions"]},
+    ).status_code == 200
 
     second = start(client, headers)
 

@@ -22,8 +22,11 @@ def _make_fake_transport(*, fail_dashboard: bool = False, missing_httponly: bool
             return HttpResponse(200, {}, [sess, "alt_csrf=csrf-abc; Path=/; SameSite=Lax"], '{"access_token":"jwt123"}')
         if url.endswith("/placement/attempts"):
             assert headers and headers.get("X-CSRF-Token") == "csrf-abc"
-            return HttpResponse(201, {}, [], '{"attempt_id":"p1"}')
-        if url.endswith("/placement/attempts/p1/submit") or url.endswith("/placement/attempts/p1/apply"):
+            return HttpResponse(201, {}, [], '{"attempt_id":"p1","questions":[{"question_id":"q1","options":["optA","optB"]}]}')
+        if url.endswith("/placement/attempts/p1/submit"):
+            assert body == {"answers": {"q1": "optA"}}
+            return HttpResponse(200, {}, [], '{"ok":true}')
+        if url.endswith("/placement/attempts/p1/apply"):
             return HttpResponse(200, {}, [], '{"ok":true}')
         if url.endswith("/exercises/next"):
             return HttpResponse(200, {}, [], '{"exercise_id":"ex1"}')
