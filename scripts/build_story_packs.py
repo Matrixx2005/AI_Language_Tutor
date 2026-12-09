@@ -100,13 +100,18 @@ def write_packs_review_md(accepted: list[dict], rejected: list[dict]) -> None:
     REVIEW_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--provider", choices=["fake", "gemini"], default="fake")
+    parser.add_argument("--i-know-real-gemini", action="store_true",
+                        help="bắt buộc khi --provider gemini (chốt chặn fail-closed)")
     parser.add_argument("--max-calls", type=int, default=12)
     parser.add_argument("--max-attempts", type=int, default=1)
     parser.add_argument("--delay", type=float, default=4.5)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.provider == "gemini" and not args.i_know_real_gemini:
+        print("TỪ CHỐI: cần --i-know-real-gemini khi dùng --provider gemini.", file=sys.stderr)
+        return 2
 
     ngsl = load_ngsl()
     PACKS_DIR.mkdir(parents=True, exist_ok=True)

@@ -87,7 +87,7 @@ Thang mức độ:
     - 2 mã lỗi chưa gắn bài học.
     - Mô tả taxonomy có chữ "sai". Cần kiểm xem mô tả nào hiển thị cho trẻ em.
   - Chưa có script áp quyết định duyệt về code.
-- **9 dòng `llm_usage` do sự cố mutation Lượt 3** (8 lời gọi Gemini thật trên DB chính) được **giữ lại** theo quyết định của chủ dự án. Thống kê chi phí/lời gọi của ngày 2026-12-05 trên DB chính vì thế có thêm 8 lời gọi kiểm thử.
+- **9 dòng `llm_usage` do sự cố mutation Lượt 3** (8 lời gọi Gemini thật trên DB chính) được **giữ lại** theo quyết định của chủ dự án. Thống kê chi phí/lời gọi của ngày 2026-12-05 trên DB chính vì thế có thêm 8 lời gọi kiểm thử. Đã ghi dòng kiểm toán minh bạch vào `data/cache/llm/ledger.jsonl` (không chạm `experiments/week*_llm_budget.json` thuộc đường dẫn đóng băng): *"Tuần 13 Lượt 3: 8 lời gọi trong kiểm thử + 8 lời gọi ngoài ý muốn trên DB chính (9 dòng llm_usage mồ côi, user_id rỗng, giữ lại theo quyết định chủ dự án)"*.
 
 - **Kiểm giao diện bước 4 mới chạy trên Chrome headless.**
   - Đã sửa 7 lỗi nhìn thấy được ở 360 px (`docs/tuan-13/WEEK13_ACCEPTANCE.md` mục L3-8), trong đó có chữ trắng trên nền trắng và "sai/kém/yếu" hiển thị cho trẻ em.

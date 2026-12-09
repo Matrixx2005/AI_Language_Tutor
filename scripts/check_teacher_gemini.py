@@ -1,19 +1,19 @@
-"""Tuần 13 – Lượt 3: kiểm giáo viên ảo bằng LLM THẬT với kịch bản người học CỐ ĐỊNH (chạy lại được, so sánh công bằng).
+"""Tuần 13 – Lượt 3 & Lượt 4 (G1): kiểm giáo viên ảo bằng LLM THẬT với kịch bản người học CỐ ĐỊNH.
 
-  python scripts/check_teacher_gemini.py --db ai_language_tutor_mig_copy             # tối đa 8 lời gọi, nghỉ 13 giây
-  python scripts/check_teacher_gemini.py --db ai_language_tutor_mig_copy --dry-run   # chỉ in kế hoạch, 0 lời gọi
+  python scripts/check_teacher_gemini.py --db ai_language_tutor_mig_copy --dry-run
+  python scripts/check_teacher_gemini.py --db ai_language_tutor_mig_copy --i-know-real-gemini
 
-An toàn:
-- TỪ CHỐI chạy trên DB chính; chỉ chạy khi LLM_PROVIDER=gemini (không có ý nghĩa với fake).
-- TRẦN CỨNG số lời gọi thật (mặc định 8, tối đa 8) cho CẢ lần chạy, kể cả lần sinh lại: lời gọi vượt trần bị chặn như
-  "hết hạn mức" (không gửi tới nhà cung cấp) → luồng dịch vụ tự dùng câu hỏi soạn sẵn.
-- Tạo tài khoản giả lập (is_synthetic), xóa sau khi chạy. Bật TEACHER_ENABLED chỉ trong tiến trình này.
-Câu người học: tái dựng theo mã lỗi ở bảng 4b (docs/tuan-13/WEEK13_ACCEPTANCE.md, mục L3-4).
+An toàn (fail-closed):
+- MẶC ĐỊNH TỪ CHỐI mọi lần chạy: bắt buộc `--db` thuộc danh sách DB bản sao đã khai báo (`ALLOWED_COPY_DBS`) và KHÁC DB chính
+  đọc từ cấu hình (`get_settings().postgres_db` lẫn `"ai_language_tutor"`), kiểm TRƯỚC KHI khởi tạo bất kỳ client LLM hay kết nối DB nào.
+- Chạy thật bắt buộc đồng thời có cờ tường minh `--i-know-real-gemini` VÀ `LLM_PROVIDER=gemini`. Không có cờ nào (kể cả `--dry-run`)
+  được phép tắt chốt chặn DB chính; `--dry-run` chỉ in kế hoạch khi `--db` đã là bản sao hợp lệ, không bao giờ gọi LLM.
+- TRẦN CỨNG số lời gọi thật (`1..8`, mặc định 8) áp ở lớp bọc `BudgetLLM` cho cả lần chạy, kể cả lần sinh lại.
+- Tạo tài khoản giả lập (`is_synthetic`), xóa sau khi chạy. Bật `TEACHER_ENABLED` chỉ trên bản sao cấu hình trong tiến trình.
 """
 from __future__ import annotations
 
 import argparse
-import os
 import re
 import sys
 import time
@@ -23,7 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 MAIN_DB = "ai_language_tutor"
+ALLOWED_COPY_DBS: frozenset[str] = frozenset({"ai_language_tutor_mig_copy", "ai_language_tutor_test"})
 MAX_BUDGET = 8
+MIN_PAUSE_SECONDS = 13.0
 
 PLAN: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("adult", "asking_directions", ("Excuse me, where the library is?", "How many minute to walk there?",
@@ -40,6 +42,8 @@ class BudgetLLM:
     consumes_quota = True
 
     def __init__(self, inner, budget: int):
+        if not 1 <= budget <= MAX_BUDGET:
+            raise ValueError(f"budget phải nằm trong 1..{MAX_BUDGET}")
         self.inner, self.budget, self.used = inner, budget, 0
 
     def __getattr__(self, name):
@@ -52,6 +56,39 @@ class BudgetLLM:
             raise LLMQuotaExhaustedError("local budget reached")
         self.used += 1
         return self.inner.generate(request)
+
+
+def configured_main_db(settings=None) -> str:
+    """Đọc tên DB chính thực tế từ `get_settings()` (không tự đọc `.env`)."""
+    if settings is None:
+        from app.core.config import get_settings
+
+        settings = get_settings()
+    return (getattr(settings, "postgres_db", "") or MAIN_DB).strip() or MAIN_DB
+
+
+def is_main_db(db_name: str | None, *, main_db: str | None = None) -> bool:
+    """Fail-closed: rỗng, trùng `MAIN_DB`, hoặc trùng `postgres_db` trong cấu hình đều coi là DB chính."""
+    cleaned = (db_name or "").strip()
+    if not cleaned:
+        return True
+    cfg_main = (main_db if main_db is not None else configured_main_db()).strip() or MAIN_DB
+    return cleaned in {MAIN_DB, cfg_main}
+
+
+def is_allowed_copy_db(db_name: str | None, *, main_db: str | None = None) -> bool:
+    """Chỉ chấp nhận DB nằm trong danh sách bản sao đã khai báo VÀ chắc chắn khác DB chính."""
+    cleaned = (db_name or "").strip()
+    if is_main_db(cleaned, main_db=main_db):
+        return False
+    return cleaned in ALLOWED_COPY_DBS
+
+
+def build_real_llm(settings, budget: int) -> BudgetLLM:
+    """Khởi tạo client LLM thật bọc trần cứng `BudgetLLM` — chỉ được gọi SAU khi qua mọi chốt chặn."""
+    from app.llm import build_llm_service
+
+    return BudgetLLM(build_llm_service(settings), budget)
 
 
 def self_check(reply: str, asked: list[str], limit: int) -> str:
@@ -68,29 +105,52 @@ def self_check(reply: str, asked: list[str], limit: int) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--db", required=True, help="DB bản sao (KHÔNG được là DB chính)")
+    parser.add_argument("--db", default=None, help="DB bản sao đã khai báo (KHÔNG được là DB chính)")
+    parser.add_argument("--i-know-real-gemini", action="store_true",
+                        help="Xác nhận tường minh rằng lần chạy này sẽ gọi Gemini thật trên DB bản sao")
     parser.add_argument("--budget", type=int, default=MAX_BUDGET, help=f"số lời gọi thật tối đa (1..{MAX_BUDGET})")
-    parser.add_argument("--pause", type=float, default=13.0, help="số giây nghỉ giữa các lượt (≥ 13)")
-    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--pause", type=float, default=MIN_PAUSE_SECONDS, help=f"số giây nghỉ giữa các lượt (≥ {MIN_PAUSE_SECONDS:g})")
+    parser.add_argument("--scenario", choices=["all", "asking_directions", "ordering_food"], default="all",
+                        help="chạy toàn bộ kế hoạch hoặc chỉ 1 kịch bản cố định")
+    parser.add_argument("--dry-run", action="store_true", help="chỉ in kế hoạch, không bao giờ khởi tạo hay gọi LLM")
     args = parser.parse_args(argv)
-    if args.db == MAIN_DB:
-        print("TỪ CHỐI: không chạy trên DB chính. Dùng DB bản sao.", file=sys.stderr)
+
+    from app.core.config import get_settings
+
+    base = get_settings()
+    main_db_name = configured_main_db(base)
+
+    # Chốt chặn 1 (fail-closed, KHÔNG cờ nào kể cả --dry-run hay --i-know-real-gemini được bỏ qua):
+    if not is_allowed_copy_db(args.db, main_db=main_db_name):
+        print(
+            f"TỪ CHỐI: --db={args.db!r} bị chặn. Phải dùng DB bản sao đã khai báo "
+            f"{sorted(ALLOWED_COPY_DBS)} và khác DB chính {main_db_name!r}.",
+            file=sys.stderr,
+        )
         return 2
-    if not 1 <= args.budget <= MAX_BUDGET or args.pause < 13:
-        print(f"TỪ CHỐI: --budget phải trong 1..{MAX_BUDGET} và --pause ≥ 13.", file=sys.stderr)
+    if not 1 <= args.budget <= MAX_BUDGET or args.pause < MIN_PAUSE_SECONDS:
+        print(f"TỪ CHỐI: --budget phải trong 1..{MAX_BUDGET} và --pause ≥ {MIN_PAUSE_SECONDS:g}.", file=sys.stderr)
         return 2
-    print(f"Kế hoạch: {sum(len(p[2]) for p in PLAN)} lượt, trần {args.budget} lời gọi thật, nghỉ {args.pause:g} giây, DB {args.db}")
-    for age, scenario, lines in PLAN:
+
+    selected_plan = tuple(p for p in PLAN if args.scenario == "all" or p[1] == args.scenario)
+    target_db = (args.db or "").strip()
+    print(f"Kế hoạch: {sum(len(p[2]) for p in selected_plan)} lượt, trần {args.budget} lời gọi thật, nghỉ {args.pause:g} giây, DB {target_db}")
+    for age, scenario, lines in selected_plan:
         print(f"  {scenario} ({age}): {list(lines)}")
     if args.dry_run:
         return 0
 
-    os.environ["POSTGRES_DB"] = args.db
+    # Chốt chặn 2 (chạy thật): bắt buộc có --i-know-real-gemini VÀ provider là gemini TRƯỚC KHI khởi tạo client LLM.
+    if not args.i_know_real_gemini:
+        print("TỪ CHỐI: thiếu cờ --i-know-real-gemini. Không khởi tạo client LLM thật.", file=sys.stderr)
+        return 2
+    if base.llm_provider != "gemini":
+        print("TỪ CHỐI: LLM_PROVIDER không phải gemini.", file=sys.stderr)
+        return 2
+
     from sqlalchemy import create_engine, select
     from sqlalchemy.orm import Session
 
-    from app.core.config import get_settings
-    from app.llm import build_llm_service
     from app.models import LearnerProfile, User
     from app.schemas.auth import RegisterRequest
     from app.services import teacher as svc
@@ -98,24 +158,28 @@ def main(argv: list[str] | None = None) -> int:
     from app.services.auth import register_user
     from app.teacher import logic
 
-    get_settings.cache_clear()
-    base = get_settings()
-    if base.llm_provider != "gemini":
-        print("TỪ CHỐI: LLM_PROVIDER không phải gemini.", file=sys.stderr)
-        return 2
-    settings = base.model_copy(update={"teacher_enabled": True, "llm_max_retries": 0, "llm_fallback_model_ids": "",
-                                       "personalized_context": False})
-    svc.get_settings = lambda: settings
-    llm = BudgetLLM(build_llm_service(settings), args.budget)
+    settings = base.model_copy(update={
+        "postgres_db": target_db,
+        "teacher_enabled": True,
+        "llm_max_retries": 0,
+        "llm_fallback_model_ids": "",
+        "personalized_context": False,
+    })
+    orig_get_settings = svc.get_settings
+    llm = build_real_llm(settings, args.budget)
     print(f"Model: {settings.llm_model_id}")
     stats: list[tuple[str, int]] = []
     engine = create_engine(settings.database_url(), connect_args={"connect_timeout": 5})
     last = 0.0
+    svc.get_settings = lambda: settings
     try:
         with Session(engine) as db:
-            for k, (age, scenario, lines) in enumerate(PLAN, 1):
+            for k, (age, scenario, lines) in enumerate(selected_plan, 1):
                 email = f"check-teacher-{k}-{uuid.uuid4().hex[:8]}@example.com"
-                register_user(db, RegisterRequest(email=email, password=uuid.uuid4().hex))
+                reg_kwargs: dict[str, object] = {"email": email, "password": uuid.uuid4().hex}
+                if "age_group" in RegisterRequest.model_fields:
+                    reg_kwargs["age_group"] = age
+                register_user(db, RegisterRequest(**reg_kwargs))
                 user = db.scalar(select(User).where(User.email == email))
                 user.is_synthetic = True
                 db.get(LearnerProfile, user.user_id).age_group = age
@@ -143,14 +207,18 @@ def main(argv: list[str] | None = None) -> int:
                         print(f"  Lượt {i} HỌC VIÊN: {line!r}\n  Lượt {i} GIÁO VIÊN: {r['reply']}")
                         for c in r["corrections"]:
                             print(f"     SỬA: {c['wrong']!r} -> {c['right']!r} [{c['code']}] · giải thích: {c.get('explain_vi')}")
-                        print(f"     action={r['question_check']} · lời gọi thật={calls} · structured={r['structured']}")
+                        regen_note = f" · regen_reason={r.get('regen_reason')}" if r.get("regen_reason") else ""
+                        print(f"     action={r['question_check']} · lời gọi thật={calls} · structured={r['structured']}{regen_note}")
                         limit = logic.max_reply_words(age)
                         print(f"     tự chấm (máy): {self_check(r['reply'], logic.asked_questions(history), limit)}")
                         history.append(r["reply"])
                     svc.end_session(db, user, uuid.UUID(s["session_id"]))
                 finally:
-                    delete_account(db, db.scalar(select(User).where(User.email == email)))
+                    found = db.scalar(select(User).where(User.email == email))
+                    if found is not None:
+                        delete_account(db, found)
     finally:
+        svc.get_settings = orig_get_settings
         engine.dispose()
     actions = {a: sum(1 for x, _ in stats if x == a) for a in sorted({x for x, _ in stats})}
     print(f"\nTổng lời gọi thật: {llm.used}/{args.budget} · action: {actions} · lời gọi/lượt: {[c for _, c in stats]}")

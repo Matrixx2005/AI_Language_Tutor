@@ -181,10 +181,12 @@ def run(*, target: str, provider: str, max_calls: int, check_max_calls: int, per
     return report
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--target", choices=["main", "test"], default="main")
-    parser.add_argument("--provider", choices=["gemini", "fake"], default="gemini")
+    parser.add_argument("--target", choices=["main", "test"], default="test")
+    parser.add_argument("--provider", choices=["gemini", "fake"], default="fake")
+    parser.add_argument("--i-know-real-gemini", action="store_true",
+                        help="bắt buộc khi dùng --provider gemini hoặc --target main (chốt chặn fail-closed)")
     parser.add_argument("--max-calls", type=int, default=40)
     parser.add_argument("--check-max-calls", type=int, default=40)
     parser.add_argument("--per-lesson", type=int, default=4)
@@ -195,7 +197,13 @@ def main() -> int:
     parser.add_argument("--types", nargs="*", choices=["mcq", "cloze", "error_correction", "reorder", "translate_vi_en"],
                         help="chỉ sinh các dạng này (C0.4: --types reorder)")
     parser.add_argument("--limit-lessons", type=int, help="số bài học tối đa (ưu tiên bài ít bài validated của dạng đã chọn)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.target == "main" and not args.i_know_real_gemini:
+        print("TỪ CHỐI: không chạy trên DB chính (--target main) khi thiếu --i-know-real-gemini.", file=sys.stderr)
+        return 2
+    if not args.dry_run and args.provider == "gemini" and not args.i_know_real_gemini:
+        print("TỪ CHỐI: không khởi tạo Gemini thật khi thiếu --i-know-real-gemini.", file=sys.stderr)
+        return 2
     independent = get_settings().exercise_independent_check and not args.no_independent_check
     report = run(target=args.target, provider=args.provider, max_calls=args.max_calls, check_max_calls=args.check_max_calls,
                  per_lesson=args.per_lesson, top_up=args.top_up, dry_run=args.dry_run, independent=independent, lessons_filter=args.lessons,

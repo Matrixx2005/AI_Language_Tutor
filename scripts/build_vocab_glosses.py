@@ -103,13 +103,18 @@ def write_vocab_review_md(items: list[dict], seed: int = 20261202) -> None:
     REVIEW_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--provider", choices=["fake", "gemini"], default="fake")
+    parser.add_argument("--i-know-real-gemini", action="store_true",
+                        help="bắt buộc khi --provider gemini (chốt chặn fail-closed)")
     parser.add_argument("--batch-size", type=int, default=30)
     parser.add_argument("--max-calls", type=int, default=20)
     parser.add_argument("--delay", type=float, default=4.5)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.provider == "gemini" and not args.i_know_real_gemini:
+        print("TỪ CHỐI: cần --i-know-real-gemini khi dùng --provider gemini.", file=sys.stderr)
+        return 2
 
     selected = select_600_ngsl_words()
     batches = [selected[i : i + args.batch_size] for i in range(0, len(selected), args.batch_size)][: args.max_calls]
