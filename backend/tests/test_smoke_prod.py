@@ -15,6 +15,7 @@ def _make_fake_transport(*, fail_dashboard: bool = False, missing_httponly: bool
             return HttpResponse(200, {}, [], json.dumps({"database": "ok", "llm_provider": "fake", "invite_required": True}))
         if url.endswith("/auth/register"):
             assert body.get("invite_code") == "DEMO-2026"
+            assert body.get("age_group") == "adult"
             return HttpResponse(201, {}, [], json.dumps({"user_id": "u1"}))
         if url.endswith("/auth/login"):
             sess = "alt_session=jwt123; Path=/; SameSite=Lax" + ("" if missing_httponly else "; HttpOnly")

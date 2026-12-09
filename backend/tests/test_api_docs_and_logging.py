@@ -46,7 +46,7 @@ def test_validation_rejection_is_logged_without_values(client, caplog):
     password = "ngan-1"  # 6 ký tự
     caplog.set_level(logging.INFO, logger="app")
 
-    client.post("/api/v1/auth/register", json={"email": "a@example.com", "password": password})
+    client.post("/api/v1/auth/register", json={"email": "a@example.com", "password": password, "age_group": "adult"})
 
     assert "422 POST /api/v1/auth/register -> password: value_error" in caplog.text
     assert password not in caplog.text

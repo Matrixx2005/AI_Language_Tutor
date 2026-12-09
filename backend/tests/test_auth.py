@@ -21,8 +21,8 @@ ME = "/api/v1/profile/me"
 PASSWORD = "mat-khau-an-toan"
 
 
-def register(client, email="learner@example.com", password=PASSWORD, **extra):
-    return client.post(REGISTER, json={"email": email, "password": password, **extra})
+def register(client, email="learner@example.com", password=PASSWORD, age_group="adult", **extra):
+    return client.post(REGISTER, json={"email": email, "password": password, "age_group": age_group, **extra})
 
 
 def bearer(token: str) -> dict[str, str]:
@@ -64,11 +64,13 @@ def test_register_duplicate_email_is_case_insensitive(client):
 @pytest.mark.parametrize(
     ("payload", "field"),
     [
-        ({"email": "khong-phai-email", "password": PASSWORD}, "email"),
-        ({"email": "a@example.com", "password": "ngan"}, "password"),
-        ({"email": "a@example.com", "password": "x" * 129}, "password"),
-        ({"email": "a@example.com"}, "password"),
-        ({"email": "a@example.com", "password": PASSWORD, "is_admin": True}, "is_admin"),
+        ({"email": "khong-phai-email", "password": PASSWORD, "age_group": "adult"}, "email"),
+        ({"email": "a@example.com", "password": "ngan", "age_group": "adult"}, "password"),
+        ({"email": "a@example.com", "password": "x" * 129, "age_group": "adult"}, "password"),
+        ({"email": "a@example.com", "age_group": "adult"}, "password"),
+        ({"email": "a@example.com", "password": PASSWORD}, "age_group"),
+        ({"email": "a@example.com", "password": PASSWORD, "age_group": "teen"}, "age_group"),
+        ({"email": "a@example.com", "password": PASSWORD, "age_group": "adult", "is_admin": True}, "is_admin"),
     ],
 )
 def test_register_rejects_invalid_input(client, payload, field):
@@ -92,16 +94,16 @@ def test_password_never_echoed_in_errors_or_logs(client, caplog):
     caplog.set_level(logging.DEBUG)
 
     responses = [
-        client.post(REGISTER, json={"email": "khong-hop-le", "password": secret}),
-        client.post(REGISTER, json={"email": "a@example.com", "password": secret, "extra": 1}),
+        client.post(REGISTER, json={"email": "khong-hop-le", "password": secret, "age_group": "adult"}),
+        client.post(REGISTER, json={"email": "a@example.com", "password": secret, "age_group": "adult", "extra": 1}),
         # Lỗi nằm chính ở ô mật khẩu: FastAPI mặc định trả lại giá trị này trong `input`.
-        client.post(REGISTER, json={"email": "a@example.com", "password": secret * 6}),
+        client.post(REGISTER, json={"email": "a@example.com", "password": secret * 6, "age_group": "adult"}),
         client.post(LOGIN, json={"email": "a@example.com", "password": secret * 6}),
         client.post(LOGIN, json={"email": "nobody@example.com", "password": secret}),
     ]
     # Lỗi cấp model (mật khẩu trùng email): `input` mặc định là cả body.
     same_as_email = "bi-mat.trung@example.com"
-    responses.append(client.post(REGISTER, json={"email": same_as_email, "password": same_as_email}))
+    responses.append(client.post(REGISTER, json={"email": same_as_email, "password": same_as_email, "age_group": "adult"}))
 
     assert [r.status_code for r in responses] == [422, 422, 422, 422, 401, 422]
     for response in responses[:-1]:

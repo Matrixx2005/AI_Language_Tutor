@@ -190,14 +190,12 @@ def test_collect_reads_cohort_only_and_writes_nothing(db_session):
     now = datetime.now(UTC)
     emails = [f"pilot-{uuid.uuid4().hex[:8]}@example.com" for _ in range(2)]
     users = []
-    for e in emails:
-        register_user(db_session, RegisterRequest(email=e, password=uuid.uuid4().hex))
+    for idx, e in enumerate(emails):
+        register_user(db_session, RegisterRequest(email=e, password=uuid.uuid4().hex, age_group="adult" if idx == 0 else "child"))
         users.append(db_session.scalar(select(User).where(User.email == e)))
     outsider = f"other-{uuid.uuid4().hex[:8]}@example.com"
-    register_user(db_session, RegisterRequest(email=outsider, password=uuid.uuid4().hex))
+    register_user(db_session, RegisterRequest(email=outsider, password=uuid.uuid4().hex, age_group="adult"))
     other = db_session.scalar(select(User).where(User.email == outsider))
-    db_session.get(LearnerProfile, users[0].user_id).age_group = "adult"  # mặc định của hồ sơ mới là "child"
-    db_session.get(LearnerProfile, users[1].user_id).age_group = "child"
 
     s = TeacherSession(user_id=users[0].user_id, scenario_id="family", level_code="A1", age_group="adult", status="ended")
     db_session.add(s)

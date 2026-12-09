@@ -12,7 +12,7 @@ PASSWORD = "mat-khau-an-toan"
 
 
 def register(client, email="learner@example.com", headers=None):
-    return client.post(REGISTER, json={"email": email, "password": PASSWORD}, headers=headers or {})
+    return client.post(REGISTER, json={"email": email, "password": PASSWORD, "age_group": "adult"}, headers=headers or {})
 
 
 def login(client, email="learner@example.com", password="sai-mat-khau-1", headers=None):

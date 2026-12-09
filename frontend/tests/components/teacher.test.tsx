@@ -198,4 +198,25 @@ describe('Tuần 13 — TeacherPage', () => {
     expect(alert.textContent).toContain('Hôm nay bạn đã luyện đủ số phiên với giáo viên rồi')
     expect(alert.textContent).not.toContain('đang bận')
   })
+
+  it('G2: hiển thị dòng nhắc nhẹ vào Hồ sơ khi age_group = child, ẩn khi adult và không chặn chọn kịch bản', async () => {
+    vi.spyOn(api, 'teacherScenarios').mockResolvedValueOnce({ ...LIST, age_group: 'child', max_turns: 8, max_sessions_per_day: 3 })
+    vi.spyOn(api, 'createTeacherSession').mockResolvedValueOnce(session({ max_turns: 8 }))
+    renderPage()
+    const hint = await screen.findByTestId('teacher-child-mode-hint')
+    expect(hint.textContent).toContain('Đang dùng chế độ cho bé. Muốn đổi sang người lớn?')
+    expect(hint.textContent).toContain('Vào Hồ sơ.')
+    const profileLink = screen.getByRole('link', { name: 'Vào Hồ sơ.' })
+    expect(profileLink.getAttribute('href')).toBe('/profile')
+    // Không chặn bắt đầu kịch bản
+    fireEvent.click(screen.getByTestId('scenario-ordering_food'))
+    expect(await screen.findByTestId('turn-counter')).toBeTruthy()
+    expect(screen.getByTestId('teacher-child-mode-hint')).toBeTruthy()
+
+    cleanup()
+    vi.spyOn(api, 'teacherScenarios').mockResolvedValueOnce(LIST)
+    renderPage()
+    await screen.findByTestId('scenario-ordering_food')
+    expect(screen.queryByTestId('teacher-child-mode-hint')).toBeNull()
+  })
 })

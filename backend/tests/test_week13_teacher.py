@@ -97,10 +97,10 @@ def test_eval_settings_disable_teacher(client, register_and_login, fake, monkeyp
 
 def test_session_lifecycle(client, db_session, register_and_login, fake, teacher_on):
     teacher_on()
-    h = register_and_login("t-life@example.com")
+    h = register_and_login("t-life@example.com", age_group="child")
     sc = client.get(f"{API}/scenarios", headers=h).json()
     assert [s["scenario_id"] for s in sc["scenarios"]] == [s.scenario_id for s in SCENARIOS]
-    assert len(sc["scenarios"]) == 5 and sc["max_turns"] == 8  # profile mặc định age_group=child
+    assert len(sc["scenarios"]) == 5 and sc["max_turns"] == 8  # đăng ký tường minh age_group=child
     set_age(db_session, "t-life@example.com", "adult")
     s = new_session(client, h)
     assert s["status"] == "open" and s["turn_count"] == 0 and s["max_turns"] == 12
@@ -295,7 +295,7 @@ def test_other_users_session_blocked(client, register_and_login, fake, teacher_o
 
 def test_csrf_required_with_cookie_session(client, fake, teacher_on):
     teacher_on()
-    assert client.post("/api/v1/auth/register", json={"email": "t-csrf@example.com", "password": "mat-khau-an-toan"}).status_code == 201
+    assert client.post("/api/v1/auth/register", json={"email": "t-csrf@example.com", "password": "mat-khau-an-toan", "age_group": "adult"}).status_code == 201
     assert client.post("/api/v1/auth/login", json={"email": "t-csrf@example.com", "password": "mat-khau-an-toan"}).status_code == 200
     assert client.cookies.get("alt_session")
     r = client.post(f"{API}/sessions", json={"scenario_id": "family"})
@@ -353,9 +353,9 @@ def test_idle_not_expired_before_30_minutes(client, register_and_login, fake, te
 
 def test_free_topic_flag_and_child_block(client, db_session, register_and_login, fake, teacher_on):
     teacher_on(teacher_free_topic=True)
-    h = register_and_login("t-free@example.com")
+    h = register_and_login("t-free@example.com", age_group="child")
     ids = [s["scenario_id"] for s in client.get(f"{API}/scenarios", headers=h).json()["scenarios"]]
-    assert "free_talk" not in ids  # mặc định child
+    assert "free_talk" not in ids  # đăng ký tường minh child
     r = client.post(f"{API}/sessions", headers=h, json={"scenario_id": "free_talk"})
     assert r.status_code == 404
     set_age(db_session, "t-free@example.com", "adult")
@@ -381,7 +381,7 @@ def test_goals_from_context_card_when_flag_on(client, db_session, register_and_l
 
 def test_child_prompt_selected_and_word_limits(client, db_session, register_and_login, fake, teacher_on):
     teacher_on()
-    h = register_and_login("t-child@example.com")  # mặc định child
+    h = register_and_login("t-child@example.com", age_group="child")  # đăng ký tường minh child
     s = new_session(client, h)
     assert "Bé Mèo" in s["turns"][0]["content"]
     turn(client, h, s["session_id"], "I like cat")

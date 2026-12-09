@@ -101,7 +101,7 @@ def test_buddy_csrf_required_with_cookie_auth(client):
     # Đăng ký + đăng nhập bằng cookie (không gửi Bearer header)
     client.post(
         "/api/v1/auth/register",
-        json={"email": "buddy_csrf@example.com", "password": "mat-khau-an-toan"},
+        json={"email": "buddy_csrf@example.com", "password": "mat-khau-an-toan", "age_group": "child"},
     )
     login = client.post(
         "/api/v1/auth/login",

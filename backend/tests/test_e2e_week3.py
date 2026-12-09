@@ -40,8 +40,8 @@ def placement_bank(db_session) -> dict[str, Question]:
     return {str(q.question_id): q for q in db_session.scalars(select(Question))}
 
 
-def register(client, email: str, password: str = "mat-khau-an-toan") -> None:
-    response = client.post(f"{API}/auth/register", json={"email": email, "password": password})
+def register(client, email: str, password: str = "mat-khau-an-toan", age_group: str = "adult") -> None:
+    response = client.post(f"{API}/auth/register", json={"email": email, "password": password, "age_group": age_group})
     assert response.status_code == 201, response.text
 
 

@@ -37,7 +37,7 @@ def test_retry_after_is_exposed_to_browser_on_rate_limited_response(
         client.app.state.limits.register_ip.hit("register-ip:testclient")
         blocked = client.post(
             "/api/v1/auth/register",
-            json={"email": "b@example.com", "password": "matkhau123"},
+            json={"email": "b@example.com", "password": "matkhau123", "age_group": "adult"},
             headers={"Origin": DEV_ORIGIN},
         )
 

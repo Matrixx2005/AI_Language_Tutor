@@ -34,7 +34,7 @@ def test_invite_limit_exhaustion_same_error_no_refund_and_hashed_storage(
         # 1) Mã sai → 403 invite_exhausted
         r_wrong = client.post(
             "/api/v1/auth/register",
-            json={"email": "wrong1@example.com", "password": "mat-khau-an-toan", "invite_code": "KHONG-TON-TAI"},
+            json={"email": "wrong1@example.com", "password": "mat-khau-an-toan", "age_group": "adult", "invite_code": "KHONG-TON-TAI"},
         )
         assert r_wrong.status_code == 403
         assert r_wrong.json()["error"]["code"] == "invite_exhausted"
@@ -44,14 +44,14 @@ def test_invite_limit_exhaustion_same_error_no_refund_and_hashed_storage(
         for i in (1, 2):
             r_ok = client.post(
                 "/api/v1/auth/register",
-                json={"email": f"inv_u{i}@example.com", "password": "mat-khau-an-toan", "invite_code": secret_code},
+                json={"email": f"inv_u{i}@example.com", "password": "mat-khau-an-toan", "age_group": "adult", "invite_code": secret_code},
             )
             assert r_ok.status_code == 201
 
         # 3) Lượt thứ 3 → 403 invite_exhausted với CÙNG thông điệp như mã sai (không lộ mã tồn tại)
         r_exhausted = client.post(
             "/api/v1/auth/register",
-            json={"email": "inv_u3@example.com", "password": "mat-khau-an-toan", "invite_code": secret_code},
+            json={"email": "inv_u3@example.com", "password": "mat-khau-an-toan", "age_group": "adult", "invite_code": secret_code},
         )
         assert r_exhausted.status_code == 403
         assert r_exhausted.json()["error"]["code"] == "invite_exhausted"
@@ -70,7 +70,7 @@ def test_invite_limit_exhaustion_same_error_no_refund_and_hashed_storage(
 
         r_after_del = client.post(
             "/api/v1/auth/register",
-            json={"email": "inv_u4@example.com", "password": "mat-khau-an-toan", "invite_code": secret_code},
+            json={"email": "inv_u4@example.com", "password": "mat-khau-an-toan", "age_group": "adult", "invite_code": secret_code},
         )
         assert r_after_del.status_code == 403
         assert r_after_del.json()["error"]["code"] == "invite_exhausted"

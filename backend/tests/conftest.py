@@ -99,10 +99,13 @@ def register_and_login(client: TestClient):
     """Đăng ký rồi đăng nhập, trả header Authorization."""
 
     def _register_and_login(
-        email: str = "learner@example.com", password: str = "mat-khau-an-toan"
+        email: str = "learner@example.com",
+        password: str = "mat-khau-an-toan",
+        age_group: str = "adult",
     ) -> dict[str, str]:
         assert client.post(
-            "/api/v1/auth/register", json={"email": email, "password": password}
+            "/api/v1/auth/register",
+            json={"email": email, "password": password, "age_group": age_group},
         ).status_code == 201
         response = client.post("/api/v1/auth/login", json={"email": email, "password": password})
         assert response.status_code == 200

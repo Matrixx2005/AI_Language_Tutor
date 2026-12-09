@@ -84,6 +84,7 @@ describe('Trang đăng nhập / tạo tài khoản', () => {
 
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'hocvien@example.com' } })
     fireEvent.change(screen.getByLabelText('Mật khẩu'), { target: { value: 'matkhau123' } })
+    fireEvent.click(screen.getByTestId('register-age-adult'))
     fireEvent.change(inviteInput, { target: { value: 'DEMO-2026' } })
     fireEvent.click(screen.getByRole('checkbox'))
     await act(async () => {
@@ -92,6 +93,7 @@ describe('Trang đăng nhập / tạo tài khoản', () => {
     expect(mockApi.register).toHaveBeenCalledWith({
       email: 'hocvien@example.com',
       password: 'matkhau123',
+      age_group: 'adult',
       invite_code: 'DEMO-2026',
     })
   })
@@ -117,6 +119,7 @@ describe('Trang đăng nhập / tạo tài khoản', () => {
     const inviteInput = await screen.findByLabelText('Mã mời')
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'a@b.vn' } })
     fireEvent.change(screen.getByLabelText('Mật khẩu'), { target: { value: 'matkhau123' } })
+    fireEvent.click(screen.getByTestId('register-age-adult'))
     fireEvent.change(inviteInput, { target: { value: 'HET-LUOT' } })
     fireEvent.click(screen.getByRole('checkbox'))
     await act(async () => {
@@ -252,5 +255,44 @@ describe('Trang đăng nhập / tạo tài khoản', () => {
     fireEvent.click(toggle)
     expect(pw.getAttribute('type')).toBe('text')
     expect(screen.getByRole('button', { name: 'Ẩn mật khẩu' }).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('G2: form đăng ký không chọn sẵn nhóm tuổi, bắt buộc chọn Người lớn hoặc Bé (nút >= 48px, ARIA đúng)', async () => {
+    mockApi.register.mockResolvedValueOnce({ user_id: 'u-child' })
+    renderAuth('/login?mode=register')
+    await act(async () => { await Promise.resolve() })
+
+    const adultBtn = screen.getByTestId('register-age-adult')
+    const childBtn = screen.getByTestId('register-age-child')
+    expect(adultBtn.getAttribute('role')).toBe('radio')
+    expect(childBtn.getAttribute('role')).toBe('radio')
+    expect(adultBtn.getAttribute('aria-checked')).toBe('false')
+    expect(childBtn.getAttribute('aria-checked')).toBe('false')
+    expect(adultBtn.className).toContain('min-h-12')
+    expect(childBtn.className).toContain('min-h-12')
+
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'be@example.com' } })
+    fireEvent.change(screen.getByLabelText('Mật khẩu'), { target: { value: 'matkhau123' } })
+    fireEvent.click(screen.getByRole('checkbox'))
+
+    // Chưa chọn nhóm tuổi → chặn gửi, hiện nhắc dịu
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Tạo tài khoản' }))
+    })
+    expect(mockApi.register).not.toHaveBeenCalled()
+    expect(screen.getAllByRole('alert').some((el) => el.textContent?.includes('Người lớn hay Bé'))).toBe(true)
+
+    // Chọn "Bé" → gửi đúng age_group: 'child'
+    fireEvent.click(childBtn)
+    expect(childBtn.getAttribute('aria-checked')).toBe('true')
+    expect(adultBtn.getAttribute('aria-checked')).toBe('false')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Tạo tài khoản' }))
+    })
+    expect(mockApi.register).toHaveBeenCalledWith({
+      email: 'be@example.com',
+      password: 'matkhau123',
+      age_group: 'child',
+    })
   })
 })

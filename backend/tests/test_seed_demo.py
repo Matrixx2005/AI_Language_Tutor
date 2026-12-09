@@ -58,7 +58,7 @@ def test_cleanup_refuses_real_accounts(engine_with_bank):
     from app.services.auth import register_user
 
     with Session(engine_with_bank) as db:
-        register_user(db, RegisterRequest(email=EMAIL, password="mat-khau-that-1"))
+        register_user(db, RegisterRequest(email=EMAIL, password="mat-khau-that-1", age_group="adult"))
         with pytest.raises(SystemExit):
             seed_demo.cleanup(db, EMAIL)  # is_synthetic = false → không xóa
         user = db.scalar(select(User).where(User.email == EMAIL))

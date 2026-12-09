@@ -56,7 +56,7 @@ def test_login_omits_access_token_in_production_body_but_sets_httponly_cookie(cl
     # Đăng ký ở dev rồi đăng nhập khi ENVIRONMENT=production
     assert client.post(
         "/api/v1/auth/register",
-        json={"email": "prod_login@example.com", "password": "mat-khau-an-toan"},
+        json={"email": "prod_login@example.com", "password": "mat-khau-an-toan", "age_group": "adult"},
     ).status_code == 201
 
     settings = get_settings()
