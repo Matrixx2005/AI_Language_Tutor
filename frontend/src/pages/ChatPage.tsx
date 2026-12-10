@@ -573,6 +573,9 @@ export function ChatPage() {
         {/* Khung nhập cố định ở đáy trên mobile (hỗ trợ safe-area, chừa khoảng cho tab đáy) */}
         <form
           onSubmit={submit}
+          // Theo dõi focus ở cả khung: nếu thu gọn ngay khi ô gõ mất focus thì chip/ô chọn xê dịch giữa lúc bấm → bấm trượt.
+          onFocus={() => setComposerFocused(true)}
+          onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setComposerFocused(false) }}
           data-testid="chat-composer-form"
           data-compact={isComposerCompact ? 'true' : 'false'}
           className="chat-composer rounded-b-3xl border-t-2 border-[var(--base-border)] bg-white px-3 pt-2.5 sm:px-5"
@@ -637,8 +640,6 @@ export function ChatPage() {
                 isComposerCompact ? 'h-12 max-h-12 overflow-hidden' : 'max-h-[6.25rem] overflow-y-auto'
               }`}
               value={text}
-              onFocus={() => setComposerFocused(true)}
-              onBlur={() => setComposerFocused(false)}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={onKeyDown}
               placeholder={quickMode.placeholder}

@@ -200,6 +200,12 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
     expect(form.getAttribute('data-compact')).toBe('false')
     expect(textarea.getAttribute('rows')).toBe('2')
 
+    // Focus chuyển sang chip/ô chọn TRONG khung soạn -> không thu gọn (nếu không, nút xê dịch khi đang bấm)
+    const chip = screen.getByRole('button', { name: 'Kiểm tra câu của mình' })
+    fireEvent.blur(textarea, { relatedTarget: chip })
+    expect(form.getAttribute('data-compact')).toBe('false')
+    expect(screen.getByLabelText('Chế độ trả lời')).toBeTruthy()
+
     // Gõ 6 dòng -> tối đa 3 dòng, không vượt 3 dòng
     fireEvent.change(textarea, { target: { value: 'D1\nD2\nD3\nD4\nD5\nD6' } })
     expect(Number(textarea.getAttribute('rows'))).toBe(3)
