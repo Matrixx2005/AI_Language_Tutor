@@ -126,7 +126,7 @@ Do chủ dự án đặt trong `.env` hoặc biến môi trường. Claude khôn
 | `ADAPTIVE_PLACEMENT` | `false` | giữ đề cố định 30 câu |
 | `PERSONALIZED_CONTEXT` | `false` | không thuộc 4 câu hỏi; bật sẽ thêm một biến gây nhiễu |
 
-**Lưu log backend vào file.** Đây là cách duy nhất để tách `ok/trimmed/regen/fallback`, vì DB không lưu các giá trị này. Log chỉ có mã phiên và độ dài, không có nội dung chat.
+**Lưu log backend vào file.** Đây là cách duy nhất để tách `ok/trimmed/regen/fallback` và lý do sinh lại (sự kiện `teacher_regen`), vì DB không lưu các giá trị này. Log chỉ có mã phiên và độ dài, không có nội dung chat.
 
 ```powershell
 New-Item -ItemType Directory -Force backups\pilot
@@ -142,8 +142,8 @@ Không dùng `2>&1 | Tee-Object` trong Windows PowerShell 5.1, vì nó bọc t�
 
 **Bắt buộc.**
 
-- Tài khoản mới có **nhóm tuổi mặc định là "Trẻ em"**. Sau khi đăng ký, người tham gia phải vào **Hồ sơ → "Nhóm tuổi (điều chỉnh cách gia sư giải thích)" → "Người lớn" → Lưu thay đổi**. Người hướng dẫn kiểm lại.
-- Nếu không đổi, người tham gia sẽ dùng chế độ trẻ em: tối đa 8 lượt mỗi phiên, 3 phiên mỗi ngày. Số liệu khi đó bị lệch, và `pilot_report.py` sẽ cảnh báo.
+- Ở form đăng ký, mục "Ai sẽ dùng tài khoản này?" phải chọn **Người lớn** (từ Lượt 4 không còn mặc định, không chọn thì không đăng ký được). Người hướng dẫn kiểm lại. Tài khoản tạo **trước** Lượt 4 có thể vẫn là "Trẻ em": vào **Hồ sơ → "Nhóm tuổi (điều chỉnh cách gia sư giải thích)" → "Người lớn" → Lưu thay đổi**.
+- Nếu chọn nhầm "Bé", người tham gia sẽ dùng chế độ trẻ em: tối đa 8 lượt mỗi phiên, 3 phiên mỗi ngày. Số liệu khi đó bị lệch, và `pilot_report.py` sẽ cảnh báo.
 - Ghi email vào `backups/pilot/emails.txt`, **mỗi dòng một email**, đúng thứ tự P01, P02, …
 - **Không** dùng dạng `P03,email`: `pilot_report.py` hiểu được dạng này nhưng `purge_pilot_data.py` thì không, mà cả hai script phải dùng chung một file.
 
@@ -155,9 +155,9 @@ Báo cáo điểm cần luyện cần lỗi tích lũy trong 14 ngày, thư tu�
 
 | Phút | Nhiệm vụ | Ghi nhận |
 |---|---|---|
-| 0–4 | Mẫu đồng ý; tạo tài khoản; **đổi nhóm tuổi sang Người lớn** | — |
+| 0–4 | Mẫu đồng ý; tạo tài khoản, **chọn "Người lớn"** | — |
 | 4–5 | Hỏi **trước khi** làm bài kiểm tra: "Bạn tự thấy trình độ của mình là A1, A2, B1 hay không rõ?" → cột `TU_DANH_GIA` | Hỏi trước để không bị kết quả đề xuất ảnh hưởng |
-| 5–17 | Làm **đủ 30 câu** bài kiểm tra đầu vào (không nộp sớm: câu bỏ trống làm lệch thống kê từng câu), rồi quyết định có áp dụng trình độ không | Có hiểu kết quả không |
+| 5–17 | Làm **đủ 30 câu** bài kiểm tra đầu vào (từ Lượt 4 hệ thống không cho nộp khi còn câu trống), rồi quyết định có áp dụng trình độ không | Có hiểu kết quả không |
 | 17–22 | Học: làm ít nhất 5 bài | như mục 3 |
 | 22–32 | Giáo viên: 1 kịch bản tự chọn, **ít nhất 6 lượt**, rồi Kết thúc và xem tóm tắt | Câu hỏi có rõ không, có bị hỏi lặp không, chỗ bị kẹt |
 | 32–35 | Dặn: tự dùng khoảng 10 phút/ngày trong ít nhất 3 ngày (học và giáo viên) | — |

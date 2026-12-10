@@ -536,3 +536,165 @@ Claude không tuyển người, không chạy phiên và không bật cấu hìn
 | P11 | so email phân biệt hoa thường | `test_collect_reads_cohort_only_and_writes_nothing` |
 
 - Kiểm tra đã chạy (2026-12-05, máy này): pytest cả bộ **1011 passed, 8 skipped in 130.38s**; `eval_freeze --check` **KHỚP manifest**; 0 lời gọi Gemini, 0 migration, không gói mới.
+
+# Lượt 4 (hoàn tất, 2026-12-10)
+
+Phần code G1–G8 đã có sẵn ở 15 commit `e91d7d9`…`2870700`. Lượt này kiểm lại, bổ sung phần thiếu và ghi bằng chứng. Không push, không migration, không gói mới.
+
+## L4-1. Thay đổi theo mục và nghiệm thu
+
+| Mục | Thay đổi | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| G1 | Script gọi Gemini từ chối mặc định: phải là DB bản sao đã khai báo và có `--i-know-real-gemini`. `generate_exercises` mặc định `test`/`fake` | **ĐẠT** (bổ sung test) | `test_week13_g1_safety.py` 14 test; 12 mutation |
+| G2 | Đăng ký bắt buộc chọn Người lớn / Bé; trang giáo viên nhắc khi đang ở chế độ bé | **ĐẠT** (bổ sung test) | `test_week13_g2_onboarding.py`, `auth`/`teacher.test.tsx`; 7 mutation; HTTP thật ở L4-5 |
+| G3 | Placement không cho nộp thiếu câu (máy chủ 422 + giao diện khóa nút) | **ĐẠT** | `test_week13_g3_placement.py`, `placement_g3.test.tsx`; 8 mutation |
+| G4 | "Bài hôm nay" không trùng đích, không vượt trình độ, tất định | **ĐẠT** (bổ sung test) | `test_week13_g4_daily_plan.py` 17 test; 10 mutation |
+| G5 | JSON hỏng thì sinh lại 1 lần (tối đa 2 lời gọi/lượt); mô tả mã lỗi và yêu cầu có dấu trong prompt | **ĐẠT với FakeLLM** (sửa `smoke_teacher.py` bị hỏng theo). Đường sinh lại với Gemini thật: **CHƯA KIỂM CHỨNG** (L4-3: 0 lần JSON hỏng) | `test_week13_g5_teacher_json.py`; 9 mutation |
+| G6 | Log `teacher_regen` theo lý do; `pilot_report` đọc log | **ĐẠT** | `test_week13_pilot_report.py`; 2 mutation |
+| G7 | 360 px: ô soạn gọn, chữ trục ≥ 12 px, liên kết ≥ 44 px | **ĐẠT** (sửa 1 lỗi do G7 sinh ra, xem L4-4) | L4-4; 9 mutation |
+| G8 | Test BOM UTF-8 cho script PowerShell | **ĐẠT** | `test_ps1_encoding.py` (không chạy mutation) |
+
+Phần phải bổ sung ở lượt hoàn tất:
+- **G1:** test cũ của 3 script sinh nội dung chỉ dựa vào chốt chặn. Nếu đột biến bỏ chốt, script có thể ghi DB chính hoặc ghi `experiments/`. Nay mọi tác dụng phụ đều bị chặn trong test; thêm test cho giá trị mặc định và cho điều kiện provider.
+- **G2, G4:** 4 mutation sống sót (bảng dưới).
+- **G5:** `smoke_teacher.py` đòi 5 lời gọi, thực tế là 6 vì lượt JSON hỏng được sinh lại.
+- **G7:** khi ô trống đang focus, bấm chip chế độ bị trượt và ô "Chế độ trả lời" biến mất, vì khung thu gọn giữa lúc bấm.
+
+## L4-2. Mutation
+
+Mọi lần chạy đặt `LLM_PROVIDER=fake`, khóa Gemini giả và `POSTGRES_DB=mutation_blocked_db` (DB không tồn tại), cộng với client bị patch trong test G1. Mỗi dòng: đột biến → đỏ → khôi phục bằng copy → `cmp` **GIỐNG** → chạy lại xanh. Số dòng DB chính sau mutation: 77/2, không đổi.
+
+| # | Đột biến | Test bắt |
+|---|---|---|
+| G1-1 | không coi DB trong cấu hình là DB chính | `test_configured_main_db_and_copy_db_detection` |
+| G1-2 | mọi tên DB đều là bản sao | như trên + `test_main_db_rejected_even_with_explicit_consent_flag` |
+| G1-3 | `--dry-run` tắt chốt DB chính | `test_dry_run_never_calls_llm_and_never_bypasses_main_db_guard` |
+| G1-4 | cờ đồng ý tắt chốt DB chính | `test_main_db_rejected_even_with_explicit_consent_flag` |
+| G1-5 | bỏ yêu cầu `--i-know-real-gemini` | `test_copy_db_without_consent_flag_rejected_before_llm_init` |
+| G1-6 | bỏ kiểm provider | `test_consent_flag_still_refused_when_provider_is_not_gemini` (mới) |
+| G1-7 | bỏ trần lời gọi | `test_budget_llm_hard_cap_counts_all_calls_including_regen` |
+| G1-8, 9 | `generate_exercises` bỏ chốt DB chính / Gemini | `test_generate_exercises_refuses_main_db_or_gemini_without_consent` (mới) |
+| G1-10 | mặc định quay lại `main` | `test_generate_exercises_defaults_are_test_db_and_fake_provider` (mới) |
+| G1-11, 12 | `build_story_packs` / `build_vocab_glosses` bỏ chốt | `test_story_packs_and_glosses_refuse_gemini_without_consent` (mới) |
+| G2-1 | `age_group` mặc định ngầm | `test_register_missing_age_group_returns_422_and_creates_no_user` |
+| G2-2 | lược đồ nhận `teen` | **sống sót** → thêm `test_schema_itself_rejects_other_age_groups` → đỏ |
+| G2-3 | service không ghi `age_group` | `test_register_accepts_explicit_adult_and_child_and_profile_can_switch[adult]` |
+| G2-4 | seed demo không truyền `age_group` | `test_seed_demo_learner_passes_explicit_age_group` |
+| G2-5, 6 | form chọn sẵn Người lớn / luôn gửi `adult` | `auth.test.tsx` (G2) |
+| G2-7 | nhắc chế độ bé hiện cho người lớn | `teacher.test.tsx` (G2) |
+| G3-1…6 | bỏ chặn; bỏ qua `None`; bỏ qua `""`; lệch vị trí; lộ đáp án; chỉ báo 1 câu thiếu | `test_incomplete_submission_rejected_no_partial_record_and_no_answer_leak` |
+| G3-7, 8 | nút nộp mở khi thiếu; focus câu thiếu cuối | `placement_g3.test.tsx` |
+| G4-1, 2 | khóa trùng chỉ theo id / chỉ theo loại bước | `test_deduplicates_by_kind_and_target…` |
+| G4-3 | bỏ kiểm trình độ | `test_a1_never_gets_a2_or_b1_while_b1_can_receive_b1` |
+| G4-4 | ngoại lệ không cần placement | `test_prerequisite_exception_requires_both…` |
+| G4-5 | ngoại lệ không cần đạt tiên quyết | **sống sót** → thêm `test_exception_requires_every_prerequisite_even_below_current_level` → đỏ |
+| G4-6 | bỏ seed | `test_cold_start_and_strict_determinism` |
+| G4-7 | bỏ thứ tự ưu tiên | **sống sót** → thêm `test_exercise_pick_follows_priority_for_any_seed` → đỏ (7/8 seed) |
+| G4-8 | seed demo A1 lại có bài A2 | `test_child_and_seeded_demo_learner…` |
+| G4-9 | coi placement luôn xong | **sống sót** → thêm `test_today_plan_passes_real_placement_state` → đỏ |
+| G4-10 | kế hoạch dùng sai trình độ | `test_child_and_seeded_demo_learner…` |
+| G5-1, 6 | JSON hỏng không sinh lại; bỏ chỉ dẫn JSON | `test_broken_json_first_valid_second…`, `test_both_broken_json_and_missing_question…` |
+| G5-2 | JSON hỏng lần 2 vẫn dùng | `test_broken_json_on_both_calls_uses_safe_plain_fallback…` |
+| G5-3, 4, 7 | cộng dồn sửa lỗi; nhận giải thích không dấu; nhận mã lạ | `test_unaccented_explain_fallback_unknown_code_dropped…` |
+| G5-5, 9 | prompt thiếu mô tả mã / thiếu yêu cầu có dấu | `test_teacher_prompts_include_diacritics_rule…` |
+| G5-8 | log tin nhắn người học | `test_broken_json_first_valid_second…` |
+| G6-1, 2 | đếm phiên ngoài nhóm; không ghi log | 2 test G6 trong `test_week13_pilot_report.py` |
+| G7-1, 8 | ô soạn tới 8 dòng; không giới hạn chiều cao | static + `chat_stage1.test.tsx` |
+| G7-2 | không thu gọn khi trống | `chat_stage1.test.tsx` |
+| G7-3, 4 | trục 11 px; radar 9,5 | static + `reports_week13.test.tsx` |
+| G7-5, 7 | liên kết 20 px; ô soạn không neo trên tab đáy | static |
+| G7-6 | "Lỗi của tôi" mất lớp vùng bấm | static + `reports_week13.test.tsx` |
+| G7-9 | thu gọn khi focus sang chip | `chat_stage1.test.tsx` (mới) |
+
+Tổng: 57 mutation; 4 sống sót ở lần đầu, sau khi thêm test thì cả 57 đều bị bắt.
+
+## L4-3. Gemini thật (A3): kịch bản Gọi món
+
+- **Số lời gọi:** 4/4 ở lần này (`gemini-3.5-flash-lite`, DB bản sao, lời gọi cách nhau ≥ 13 giây kể cả sinh lại). `llm_usage` bản sao 91 → 95; DB chính 77/2 trước và sau.
+- **Đã có một lần chạy trước đó:** bản sao còn 6 dòng `llm_usage` lúc 12:12 UTC cùng ngày, gồm 4 lời gọi thành công (3 `chat`, 1 `rewrite`) và 2 dòng bị trần ngân sách cục bộ chặn. Repo không lưu nguyên văn nên lần này chạy lại. **Cộng cả hai lần: 8 lời gọi thật trong ngày 2026-12-10.**
+- Lần chạy trước đó có 2 lời gọi cách nhau khoảng 1 giây: script chỉ nghỉ giữa các lượt, không nghỉ trước lần sinh lại. Chưa sửa script.
+
+| Lượt | Trả lời (nguyên văn) | action · lời gọi | Sửa lỗi + `explain_vi` |
+|---|---|---|---|
+| 1 | Oh, you would like an apple juice and two noodles. "Can I have big noodles, please?" Would you like big noodles or small noodles? | ok · 1 | `a apple juice` → `an apple juice` (`article`) · "Dùng an trước từ bắt đầu bằng nguyên âm như apple."; `two noodle` → `two noodles` (`plural_countable`) · "Thêm s vào sau danh từ đếm được số nhiều như noodles." |
+| 2 | Chicken noodles are very nice. "I would like water, please." What would you like to drink? | ok · 1 | — (câu đúng) |
+| 3 | **LỖI `llm_provider_error`**, không có câu trả lời | — · 1 | — ("How much it cost?" chưa được kiểm) |
+| 4 | Here is your bill. "Thank you." Would you like to pay with cash? | ok · 1 | — (câu đúng) |
+
+| Tiêu chí (Gọi món) | L3-4 | L4 (3 lượt trả lời được) |
+|---|---|---|
+| ≤ 40 từ | 4/4 | 3/3 (24, 16, 13 từ) |
+| Đúng 1 câu hỏi của giáo viên, ở cuối | 4/4 | 3/3 |
+| Không lặp câu hỏi | 3/4 | 3/3; nhưng lượt 2 hỏi đồ uống dù người học đã gọi nước táo ở lượt 1 (chưa bám ngữ cảnh) |
+| Sửa `a apple` và `two noodle` | **không** (JSON hỏng) | **có cả hai** |
+| `explain_vi` có dấu | 0/1 | 2/2 |
+| Lộ JSON/Markdown, hỏi thông tin cá nhân | 0 | 0 |
+| Gán mã cho "How much it cost?" | `other` | **CHƯA KIỂM CHỨNG** (lượt lỗi) |
+| JSON hỏng / sinh lại | 1 / 0 | 0 / 0 |
+
+Chưa đạt: 1/4 lượt lỗi nhà cung cấp. Lượt 1 sửa thành "two noodles" còn gượng (tự nhiên hơn là "two bowls of noodles"). Mẫu quá nhỏ để kết luận về tỉ lệ JSON hỏng.
+
+## L4-4. Giao diện 360×780 (G7, A5)
+
+Chrome headless qua CDP, DB bản sao, `LLM_PROVIDER=fake`, cờ bật bằng biến môi trường tiến trình. "Trước" = bản dựng từ commit `b508728` ở thư mục tạm.
+
+| Số đo | Trước | Sau |
+|---|---|---|
+| Khung soạn Chat, trống | 280 px (36% màn hình) | **160 px (21%)** |
+| Khung soạn khi đang focus / gõ 6 dòng | 280 / 280 px | 287 / 311 px (tối đa 3 dòng) |
+| Ô gõ, trống | 82 px | 51 px |
+| Ô gõ khi focus bằng Tab | bị tab đáy che (606–688, tab từ 684) | không bị che |
+| Chữ trục hoạt động | 11 px | 12,75 px |
+| Chữ trục radar (cỡ hiển thị thật) | 9,5 px | 12 px |
+| Liên kết "Lỗi của tôi" | 69×20 px | 81×44 px |
+| Ô chọn "Chế độ trả lời" | 258×31 px | khoảng 46 px (ước lượng trên ảnh; `min-h-11`) |
+
+Sau G7, quét Chat, Tiến bộ, Học, Lỗi của tôi, Giáo viên (người lớn và trẻ em, thường và reduced motion):
+- 0 tràn ngang, 0 nút không tên. Reduced motion: 0 hoạt ảnh đang chạy.
+- Vùng bấm < 44 px còn 1: "Xem dạng bảng" ở Tiến bộ (280×38).
+- Focus bị che: 1 chỗ, là liên kết **"Bỏ qua điều hướng" vẫn chỉ 1×1 px khi được focus** (trên mọi trang). Nguyên nhân: `.sr-only` trong `tokens.css` nằm ngoài `@layer` nên thắng `focus:not-sr-only`. Có từ trước G7, ngoài phạm vi, **chưa sửa**.
+- Khung soạn đè lên tab đáy 8 px, chỉ phần đệm bị che. Khi trống, dòng thứ hai của chữ gợi ý bị cắt.
+- Màn hình hội thoại giáo viên ở reduced motion chỉ được đo trước bản sửa chip; lần đo cuối tài khoản demo đã hết phiên trong ngày.
+
+**Đính chính L3-8:** mục đó ghi "mọi điểm dừng Tab đều có viền focus nhìn thấy". Phép đo cũ tính mọi `box-shadow` là viền focus và bỏ qua liên kết `<a>` khi đếm vùng bấm nhỏ, nên bỏ sót lỗi "Bỏ qua điều hướng". Lần này so kiểu dáng lúc có và không có focus.
+
+## L4-5. Script và lệnh bị ảnh hưởng (A4)
+
+| Script | Hành vi đổi | Tài liệu |
+|---|---|---|
+| `generate_exercises.py` | mặc định `main`/`gemini` → `test`/`fake`; DB chính hoặc Gemini cần `--i-know-real-gemini`. `--dry-run` nay đếm theo DB test | `README.md` (5 lệnh), docstring |
+| `build_story_packs.py`, `build_vocab_glosses.py` | `--provider gemini` cần `--i-know-real-gemini` | không tài liệu nào ghi lệnh cũ |
+| `smoke_prod.py` | gửi `age_group=adult`; placement trả lời đủ câu | lệnh không đổi |
+| `load_test.py`, `seed_demo.py` | truyền `age_group=adult` | lệnh không đổi |
+| `smoke_teacher.py` | chờ 6 lời gọi (có 1 lần sinh lại) | lệnh không đổi |
+| Đăng ký, placement | bắt buộc chọn nhóm tuổi; phải đủ 30 câu | `README.md`, `DEMO_SCRIPT.md`, `PILOT_PLAN.md` |
+
+`scripts/*.ps1` và `start.bat` không dùng mặc định cũ; repo không có `CLAUDE.md`/`AGENTS.md`.
+
+Qua HTTP (FakeLLM, DB bản sao), số tài khoản 4 → 4:
+
+```
+register age_group=adult: 201, hồ sơ age_group=adult, đăng nhập 200, dọn 204
+register age_group=child: 201, hồ sơ age_group=child, đăng nhập 200, dọn 204
+register age_group=None: 422 validation_error ['age_group'], đăng nhập thử: 401
+register age_group=teen: 422 validation_error ['age_group'], đăng nhập thử: 401
+smoke_prod.py: 16/16 PASS, exit 0      smoke_teacher.py: KẾT QUẢ: ĐẠT toàn bộ
+```
+
+`load_test.py` **CHƯA KIỂM CHỨNG** ở lượt này (không chạy thử tải).
+
+## L4-6. Kiểm tra cuối (A2, 2026-12-10, sau mọi thay đổi code và test)
+
+```
+pytest cả bộ (commit c0a85d2):  1070 passed, 8 skipped in 146.88s
+npm test:   node:test 74 pass, 0 fail; Vitest 15 files, 78 tests passed
+tsc -b: exit 0      npm run build: ✓ built in 6.11s
+chat_stage1.test.tsx: 20/20 lần liên tiếp
+eval_freeze.py --check: KHỚP manifest
+git diff --stat (đường dẫn đóng băng; so với cây làm việc và với origin/main): rỗng
+DB chính: llm_usage = 77, users = 2 (trước, 12:36 UTC) → 77, 2 (sau, 13:16 UTC)
+```
+
+Lần chạy pytest đầu tiên có **5 test đỏ**: một test G1 có sẵn ghi thật vào DB **test** và để lại 4 dòng `llm_usage` mỗi lần chạy; chạy mutation nhiều lần dồn thành 120 dòng, làm đỏ các test đếm hạn mức. Đã sửa (`c0a85d2`: test tự dọn dòng của mình) rồi chạy lại toàn bộ như trên. DB chính không liên quan.
+
+**Vẫn CHƯA KIỂM CHỨNG / CHƯA DUYỆT:** trình đọc màn hình thật, TTS ra loa thật, điện thoại thật, Safari/Firefox, nội dung AI soạn, dùng thử với người thật.

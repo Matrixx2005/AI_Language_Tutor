@@ -69,15 +69,15 @@ Thang mức độ:
     - **Lặp kiểu diễn đạt lại bằng từ khác vẫn lọt:** so trùng chỉ dựa trên từ (Jaccard ≥ 0,7; câu ≤ 2 từ sau chuẩn hóa chỉ so khớp chính xác). Lần chạy thật vẫn có 1/8 lượt hỏi lại ý cũ ("What size would you like?" → "Would you like a big or small size?") mà code không bắt được.
     - **Chất lượng câu mẫu và nhận xét không được kiểm:** có lượt lặp lại câu mẫu của lượt trước, dấu câu thừa sau ngoặc kép (`"…please?".`), câu mẫu viết thường đầu câu; nhận xét có thể sai ngữ pháp nhỏ (như thiếu `-s`) mà không bị phát hiện.
     - **Giải thích tiếng Việt có khi không dấu** ("Tu near khong di kem voi gioi tu of nhe" — 2/4 lượt có sửa lỗi) và vẫn có lượt gán mã `other` cho "How much it cost?"; 1/8 lượt JSON hỏng nên mất phần sửa lỗi của lượt đó.
-      **Đã xử lý một phần (`569c5c2`):** `explain_vi` không có chữ có dấu nào sẽ bị thay bằng gợi ý soạn sẵn theo mã lỗi (`error_hints`). Đánh đổi: gợi ý soạn sẵn chung chung hơn (ví dụ `preposition` → "at cho giờ, on cho ngày…", không nói riêng về "near of"). Mã `other` và JSON hỏng vẫn chưa xử lý.
+      **Đã xử lý một phần (`569c5c2`):** `explain_vi` không có chữ có dấu nào sẽ bị thay bằng gợi ý soạn sẵn theo mã lỗi (`error_hints`). Đánh đổi: gợi ý soạn sẵn chung chung hơn (ví dụ `preposition` → "at cho giờ, on cho ngày…", không nói riêng về "near of"). **JSON hỏng: ĐÃ GIẢM (Lượt 4, G5):** sinh lại 1 lần, tối đa 2 lời gọi/lượt; mới kiểm bằng FakeLLM, chưa gặp JSON hỏng khi chạy Gemini thật ở Lượt 4. Mã `other` vẫn còn: prompt nay kèm mô tả mã, nhưng lượt kiểm với Gemini bị lỗi nhà cung cấp nên CHƯA KIỂM CHỨNG.
     - **Không làm phát hiện lặp theo chủ đề:** thử áp từ khóa chủ đề theo bước lên chính 8 lượt thật thì quy tắc báo nhầm ca hợp lệ ("Would you like to pay now?" → "…pay with cash or card?"). Ca "What size…" → "big or small size?" thực ra là hỏi lại vì người học CHƯA trả lời về cỡ, nên chấp nhận được về sư phạm.
     - **Độ trễ và chi phí:** lượt cần sinh lại tốn gấp đôi thời gian chờ và tối đa 2 lời gọi LLM (ghi `llm_usage` purpose `rewrite`, tính vào `LLM_GLOBAL_PER_DAY`; tỉ lệ sinh lại theo lý do được tách qua sự kiện log có cấu trúc `teacher_regen` và đọc bằng `scripts/pilot_report.py`, còn số liệu DB chỉ là cận trên). Muốn tách chi phí chính xác cần migration thêm `'teacher'` vào CHECK `llm_usage_purpose` — chờ chủ dự án quyết định. Câu hỏi soạn sẵn (do Claude soạn, CHƯA DUYỆT) có thể nghe cứng hơn câu của LLM.
-    - **Script `scripts/check_teacher_gemini.py` gọi LLM thật:** chỉ chạy tay; từ chối DB chính, trần ≤ 8 lời gọi, nghỉ ≥ 13 giây. **Sự cố 2026-12-05:** khi chạy mutation (bỏ chốt chặn DB chính), test gọi script không kèm `--dry-run` nên đã chạy thật: 8 lời gọi Gemini trên DB chính, tạo rồi xóa 1 tài khoản giả lập, để lại 9 dòng `llm_usage` (user_id rỗng, 14:43–14:44 UTC). Đã sửa test (luôn kèm `--dry-run`). Bài học: test cho script có tác dụng phụ thật không được phép đi tới nhánh thực thi kể cả khi bị đột biến.
+    - **Script `scripts/check_teacher_gemini.py` gọi LLM thật:** chỉ chạy tay; từ chối DB chính, trần ≤ 8 lời gọi, nghỉ ≥ 13 giây. **Sự cố 2026-12-05:** khi chạy mutation (bỏ chốt chặn DB chính), test gọi script không kèm `--dry-run` nên đã chạy thật: 8 lời gọi Gemini trên DB chính, tạo rồi xóa 1 tài khoản giả lập, để lại 9 dòng `llm_usage` (user_id rỗng, 14:43–14:44 UTC). Đã sửa test (luôn kèm `--dry-run`). Bài học: test cho script có tác dụng phụ thật không được phép đi tới nhánh thực thi kể cả khi bị đột biến. **ĐÃ GIẢM (Lượt 4, G1):** chỉ nhận DB bản sao đã khai báo và cần `--i-know-real-gemini`; không cờ nào tắt được chốt DB chính. Còn lại: script chỉ nghỉ 13 giây giữa các lượt, không nghỉ trước lần sinh lại.
     - **Lượt "bí"** (gửi rỗng hoặc viết tiếng Việt) được phép hỏi lại câu hỏi gần nhất theo prompt; nhận diện tiếng Việt chỉ dựa vào chữ có dấu.
 - **Bộ đếm theo phút trong bộ nhớ:** `TEACHER_PER_MINUTE` và khóa đồng thời chỉ đúng khi chạy MỘT tiến trình (như chat). Giới hạn lượt/phiên và phiên/ngày đếm từ DB.
 - **Nút "Nghe" đọc cả câu gợi ý tiếng Việt bằng giọng en-US** khi giáo viên chèn gợi ý tiếng Việt; chưa tách câu theo ngôn ngữ.
 - **Downgrade migration `96c099076986` bị từ chối** khi đã có `error_events.source='teacher'` (cố ý, để không tự sửa dữ liệu người học); muốn hạ cấp phải xử lý tay.
-- **Lệch tài liệu:** `PRIVACY_NOTES.md` (Tuần 12) ghi `age_group` mặc định `adult`, nhưng model/migration Tuần 12 đặt mặc định `child` (tài khoản mới vào giáo viên ảo với giới hạn của trẻ em). Chưa sửa — cần chủ dự án quyết định giá trị đúng.
+- **Lệch tài liệu:** `PRIVACY_NOTES.md` (Tuần 12) ghi `age_group` mặc định `adult`, nhưng model/migration Tuần 12 đặt mặc định `child` (tài khoản mới vào giáo viên ảo với giới hạn của trẻ em). Chưa sửa — cần chủ dự án quyết định giá trị đúng. **Cập nhật Lượt 4 (G2):** đăng ký không còn dùng giá trị mặc định nào; câu "mặc định `adult`" trong `PRIVACY_NOTES.md` đã cũ, chưa sửa.
 - **~~Một test Vitest cũ chập chờn (`tests/components/chat_stage1.test.tsx`)~~ — ĐÃ SỬA (Lượt 2, E1):** nguyên nhân gốc là điều kiện tranh chấp (race condition) khi `ChatPage` tải song song `getMyProfile` và chuỗi 2 bước `listChatSessions` → `useEffect([selectedId])` → `listChatMessages`: test gửi `"nguồn ở đâu?"` ngay sau khi tiêu đề trình độ hiển thị nhưng `messages` chưa kịp nạp xong nên `lastWithSources` rỗng. Đã khóa gửi khi lịch sử đang nạp và tải ngay tin nhắn phiên khởi tạo tại `ChatPage.tsx`, đồng thời chờ tin nhắn khởi tạo và phản hồi gửi trong `chat_stage1.test.tsx` (chạy kiểm chứng **20/20 lần liên tiếp đạt**). Lưu ý khi tự chạy lặp: phải gọi qua `node tests/run-vitest.mjs <file>` (hoặc `npm test`); gọi thẳng `npx vitest run` từ thư mục `f:\...` (chữ ổ đĩa thường) làm vitest nạp hai bản module → "No test suite found", trông như test đỏ 100% dù code không lỗi.
 
 - **Nội dung Tuần 13 vẫn CHƯA DUYỆT, đã có hồ sơ chờ duyệt:**
@@ -95,7 +95,7 @@ Thang mức độ:
   - Mô tả taxonomy trong `languages/en.yaml` (đóng băng) vẫn chứa chữ "sai". Giao diện chỉ làm dịu chữ ở trang Lỗi của tôi. Nếu thêm chỗ mới hiển thị mô tả này, phải dùng `softenFeedbackVi`.
 
 - **Dùng thử với người thật CHƯA CHẠY.** 4 câu hỏi còn mở vẫn chưa có câu trả lời: tỉ lệ sinh lại thật, ngưỡng điểm cần luyện, thư tuần, hiệu chuẩn placement. Quy trình và script báo cáo đã sẵn sàng (`docs/tuan-07/PILOT_PLAN.md`, Phụ lục Tuần 13; `scripts/pilot_report.py`). Với 5–10 người, số liệu chỉ phát hiện được vấn đề lớn; hiệu chuẩn placement thật cần ≥ 30 người mỗi câu.
-- **Hồ sơ mới mặc định nhóm tuổi "Trẻ em".** Người lớn không tự đổi sẽ nhận giới hạn và giọng của chế độ trẻ em. Quy trình dùng thử bắt buộc đổi; về lâu dài nên cân nhắc hỏi nhóm tuổi ngay lúc đăng ký (chưa làm: thay đổi sản phẩm, cần chủ dự án quyết định).
+- **Hồ sơ mới mặc định nhóm tuổi "Trẻ em".** Người lớn không tự đổi sẽ nhận giới hạn và giọng của chế độ trẻ em. Quy trình dùng thử bắt buộc đổi; về lâu dài nên cân nhắc hỏi nhóm tuổi ngay lúc đăng ký (chưa làm: thay đổi sản phẩm, cần chủ dự án quyết định). **ĐÃ GIẢM (Lượt 4, G2):** đăng ký bắt buộc chọn Người lớn / Bé. Tài khoản tạo trước đó vẫn có thể còn `age_group = child`.
 
 ## Rủi ro phát sinh ở Tuần 13 – Lượt 2 (sau đăng ký — báo cáo điểm cần luyện, thư tuần, bài học nhỏ, placement thích ứng mô phỏng, thống kê band)
 
@@ -107,3 +107,26 @@ Thang mức độ:
 - **Thống kê band (`scripts/band_stats.py`) với dữ liệu hiện tại gần như toàn "<5":** k-ẩn danh (k = 5) che mọi ô nhỏ và che cả tỷ lệ khi phần bù < 5; cần ≥ 30 người thật mỗi nhóm mới đọc được, và chưa đủ để kết luận gì về tỷ lệ lên mức.
 - **Seed demo đổi mật khẩu tài khoản demo** nếu đặt `SEED_DEMO_LEARNER_PASSWORD` khi tài khoản đã tồn tại (thiết kế có chủ đích; chỉ áp cho tài khoản `is_synthetic = true`).
 - **Dữ liệu placement cũ trước Tuần 13 Lượt 4 (G3) có thể chứa lượt nộp thiếu câu:** trước G3, câu bỏ trống được chấm là chưa đúng (`selected = null, is_correct = false`), có thể làm lệch trình độ được gán và thống kê độ khó từng câu. Theo quy tắc không tự sửa dữ liệu lịch sử, các bản ghi cũ được giữ nguyên; khi phân tích có thể phát hiện (chỉ đọc) bằng truy vấn: `SELECT result_id, user_id, level_code, score, max_score, completed_at FROM placement_results WHERE status = 'completed' AND jsonb_path_exists(answer_summary, '$.answers[*] ? (@.selected == null)');`.
+
+## Tổng kết rủi ro sau Tuần 13 – Lượt 4 (2026-12-10)
+
+Đã giảm:
+
+| Rủi ro | Cách giảm |
+|---|---|
+| Script gọi Gemini hoặc ghi vào DB chính ngoài ý muốn | G1: từ chối mặc định; test chặn mọi tác dụng phụ kể cả khi đột biến |
+| Người lớn bị xếp nhầm chế độ trẻ em | G2: bắt buộc chọn nhóm tuổi khi đăng ký |
+| Placement nộp thiếu câu làm lệch trình độ | G3: máy chủ từ chối, giao diện khóa nút |
+| "Bài hôm nay" trùng bài hoặc vượt trình độ | G4: khử trùng theo đích, lọc theo trình độ |
+| JSON hỏng làm mất sửa lỗi | G5: sinh lại 1 lần (mới kiểm bằng FakeLLM) |
+
+Còn lại:
+
+- **`llm_usage.purpose = 'rewrite'` dùng chung** cho giáo viên và gia sư RAG: cần migration thêm `'teacher'`, chờ chủ dự án.
+- **Dữ liệu placement cũ** có thể lệch do câu bỏ trống; giữ nguyên, có truy vấn phát hiện ở trên.
+- **9 dòng `llm_usage` mồ côi** ở DB chính giữ theo quyết định của chủ dự án.
+- **Mã lỗi `other` và đảo vai nhẹ** của giáo viên ảo; giáo viên có lúc hỏi lại điều người học đã nói.
+- **Lỗi nhà cung cấp LLM** (`llm_provider_error`, 1/4 lượt ở lần kiểm Lượt 4): lượt đó không có câu trả lời.
+- **Câu hỏi soạn sẵn và kịch bản CHƯA DUYỆT.**
+- **Tài khoản cũ có thể còn `age_group = child`.**
+- **Liên kết "Bỏ qua điều hướng" không hiện khi được focus** (1×1 px, mọi trang; `.sr-only` trong `tokens.css` nằm ngoài `@layer`). Ảnh hưởng người dùng bàn phím; có từ trước Lượt 4, chưa sửa.

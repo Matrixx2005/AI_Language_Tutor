@@ -1,8 +1,9 @@
 """Sinh ngân hàng bài tập từ corpus (Tuần 5B).
 
-  python scripts/generate_exercises.py --dry-run                  # đếm số lời gọi dự kiến, không gọi API
-  python scripts/generate_exercises.py --max-calls 40             # sinh (mặc định ghi DB chính), kiểm tra, kiểm tra độc lập
-  python scripts/generate_exercises.py --top-up                   # vòng bù cho bài học có < 3 bài validated
+  python scripts/generate_exercises.py --dry-run                  # đếm số lời gọi dự kiến (theo DB test), không gọi API
+  python scripts/generate_exercises.py --target main --provider gemini --i-know-real-gemini --max-calls 40   # GEMINI THẬT → DB chính
+  python scripts/generate_exercises.py --target main --provider gemini --i-know-real-gemini --top-up         # vòng bù bài học < 3 bài validated
+  (mặc định an toàn từ Tuần 13 Lượt 4: --target test --provider fake)
   python scripts/generate_exercises.py --provider fake --target test   # chạy thử luồng, không mạng
 
 Mỗi bài học: 1 lời gọi sinh `--per-lesson` bài (xoay vòng 5 dạng) → bộ kiểm tra thuần → kiểm tra độc lập

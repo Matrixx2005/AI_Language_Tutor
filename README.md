@@ -146,7 +146,7 @@ uvicorn app.main:app --app-dir backend --reload --reload-dir backend
 
 | API | Mô tả |
 | --- | --- |
-| `POST /api/v1/auth/register` | Tạo tài khoản + hồ sơ. Mật khẩu 8–128 ký tự, không trùng email |
+| `POST /api/v1/auth/register` | Tạo tài khoản + hồ sơ. Bắt buộc `age_group` = `adult` hoặc `child` (thiếu → 422). Mật khẩu 8–128 ký tự, không trùng email |
 | `POST /api/v1/auth/login` | Trả `access_token` (Bearer) |
 | `GET /api/v1/profile/me` | Xem hồ sơ của mình (cần token) |
 | `PATCH /api/v1/profile/me` | Sửa tên hiển thị, mục tiêu, trình độ (A1/A2/B1) |
@@ -220,9 +220,11 @@ Biến môi trường mới (đều có mặc định): `RAG_MODE`, `RAG_TOP_K`,
 | `GET /api/v1/errors/summary` | Tổng hợp lỗi 30 ngày |
 
 ```powershell
-python scripts/generate_exercises.py --dry-run                     # số lời gọi Gemini dự kiến (không gọi API)
-python scripts/generate_exercises.py --max-calls 40                # sinh + kiểm tra + kiểm tra độc lập → DB chính
-python scripts/generate_exercises.py --top-up --max-calls 10       # vòng bù cho bài học có < 3 bài validated
+# Từ Tuần 13 Lượt 4: mặc định --target test --provider fake (an toàn). DB chính hoặc Gemini thật phải ghi rõ cờ --i-know-real-gemini.
+python scripts/generate_exercises.py --dry-run                     # số lời gọi dự kiến, đếm theo DB test (không gọi API)
+python scripts/generate_exercises.py --dry-run --target main --i-know-real-gemini   # như trên, đếm theo DB chính (vẫn không gọi API)
+python scripts/generate_exercises.py --target main --provider gemini --i-know-real-gemini --max-calls 40            # GEMINI THẬT: sinh + kiểm tra + kiểm tra độc lập → DB chính
+python scripts/generate_exercises.py --target main --provider gemini --i-know-real-gemini --top-up --max-calls 10   # GEMINI THẬT: vòng bù cho bài học có < 3 bài validated
 python scripts/generate_exercises.py --provider fake --target test # chạy thử luồng, không mạng
 python scripts/eval_exercises.py                                   # thống kê → experiments/exercises_*.json + docs/tuan-05/EXERCISE_REVIEW.md
 python scripts/eval_grader.py --dry-run                            # đánh giá bộ chấm LLM trên data/evaluation/grading_v1.json
@@ -265,7 +267,7 @@ python scripts/simulate_learners.py                       # MÔ PHỎNG 3 loại
 $env:SEED_DEMO_EMAIL = "demo@example.com"; $env:SEED_DEMO_PASSWORD = "<tự đặt>"
 python scripts/seed_demo.py                               # tài khoản demo ~14 ngày, DỮ LIỆU GIẢ LẬP, mặc định DB TEST
 python scripts/seed_demo.py --cleanup                     # xóa tài khoản demo (từ chối nếu không phải tài khoản giả lập)
-python scripts/generate_exercises.py --types reorder --limit-lessons 25 --max-calls 25   # sinh lại riêng một dạng
+python scripts/generate_exercises.py --target main --provider gemini --i-know-real-gemini --types reorder --limit-lessons 25 --max-calls 25   # GEMINI THẬT → DB chính: sinh lại riêng một dạng
 ```
 
 **Smoke test Tuần 6 với Gemini thật** (mặc định bỏ qua; tốn 2 lời gọi): `$env:RUN_WEEK6_SMOKE = "1"; pytest backend/tests/test_week6_smoke.py -s`.

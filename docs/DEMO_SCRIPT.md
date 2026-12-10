@@ -27,8 +27,8 @@ python scripts/seed_demo.py --target main         # CHỈ khi chủ dự án đ�
 
 | Phút | Trang | Thao tác | Điều cần nói |
 |---|---|---|---|
-| 0:00–0:45 | Đăng ký / Đăng nhập | Đăng ký tài khoản mới, đăng nhập | Mật khẩu băm Argon2id; mỗi người chỉ thấy dữ liệu của mình (truy cập chéo → 404, có test cho mọi route). |
-| 0:45–2:00 | Xem thêm → **Kiểm tra đầu vào** | Làm nhanh vài câu, nộp, bấm **"Dùng trình độ này"** | Chấm phía máy chủ, không dùng AI. Ngưỡng xếp trình độ là tạm thời. Câu sai làm mức thành thạo ban đầu của chủ đề đó thấp hơn (0,2 thay vì 0,3). |
+| 0:00–0:45 | Đăng ký / Đăng nhập | Đăng ký tài khoản mới (bắt buộc chọn **Người lớn** hoặc **Bé**), đăng nhập | Mật khẩu băm Argon2id; mỗi người chỉ thấy dữ liệu của mình (truy cập chéo → 404, có test cho mọi route). |
+| 0:45–2:00 | Xem thêm → **Kiểm tra đầu vào** | Làm **đủ 30 câu** (thiếu câu thì nút Nộp bị khóa; nên làm sẵn một phần trước buổi demo), nộp, bấm **"Dùng trình độ này"** | Chấm phía máy chủ, không dùng AI. Ngưỡng xếp trình độ là tạm thời. Câu sai làm mức thành thạo ban đầu của chủ đề đó thấp hơn (0,2 thay vì 0,3). |
 | 2:00–3:30 | **Bài tập** | Đọc dòng **"Vì sao có bài này?"** → làm **sai** một bài trắc nghiệm (phím 1–4, Enter) | `/exercises/next` v2 trả lý do (ôn đến hạn / chủ đề yếu / chủ đề mới / luyện thêm). Đáp án chỉ hiện **sau khi** chấm xong. Rùa Bảo đổi biểu cảm theo kết quả. |
 | 3:30–4:30 | **Bài tập** | Làm một bài dịch (AI chấm) | Bài làm được lưu `pending` trước khi gọi LLM. Nếu AI lỗi: "đang chờ chấm", tự thử lại tối đa 3 lần, không lộ đáp án. |
 | 4:30–6:00 | **Bài tập** → **"Hỏi gia sư về bài này"** (từ bài trắc nghiệm sai) | Gửi câu hỏi gợi sẵn | Gia sư nhận đề, câu trả lời của người học, đáp án và bài học nguồn. Bài làm nằm trong khối phân cách (chống prompt injection). Bài chưa chấm → 409. |
