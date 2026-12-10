@@ -14,7 +14,7 @@ from app.llm.fake import FakeLLM, Reply
 from app.llm.service import LLMService
 from app.models import LearnerProfile, TeacherTurn, User
 from app.teacher import logic
-from app.teacher.scenarios import BY_ID, CLOSING_QUESTIONS, FREE_TOPIC_ID, SCENARIOS, SLOTS, STEP_QUESTIONS
+from app.teacher.scenarios import BY_ID, CLOSING_QUESTIONS, FREE_TOPIC_ID, SCENARIOS, SLOTS, STEP_QUESTIONS, STEP_SLOTS, guide_for, remaining_steps
 
 API = "/api/v1/teacher"
 FOOD = "ordering_food"
@@ -257,3 +257,67 @@ def test_failed_turns_do_not_fill_slots(client, db_session, fake, start):
     fake.queue(jr("Rice, sure! What would you like to drink?"))
     assert say("I want rice")["question_check"] == "ok"
     assert "drink=" not in fake.calls[-1].request.system_prompt
+
+
+# ---------- bổ sung sau Lượt 5: bỏ bước đã xong khỏi prompt, kiểm câu mẫu theo ô ----------
+
+def test_step_slots_match_guides_and_slots():
+    for scenario_id, owners in STEP_SLOTS.items():
+        assert len(owners) == len(guide_for(scenario_id)[1])
+        assert {o for o in owners if o} <= {s.name for s in SLOTS[scenario_id]}
+    for s in SCENARIOS:
+        assert remaining_steps(s.scenario_id, {}) == guide_for(s.scenario_id)[1]
+    assert remaining_steps(FREE_TOPIC_ID, {"drink": "tea"}) == guide_for(FREE_TOPIC_ID)[1]
+    assert remaining_steps(FOOD, TOLD) == ("size or taste (spicy, big, small)", "dessert or anything else", "the bill and paying")
+
+
+@pytest.mark.parametrize(("sentence", "expected"), [
+    ('"Can I have some water, please" is a good choice.', True),  # nguyên văn Gemini ở Lượt 5, lượt 2
+    ('"Can I have a drink, please" is a nice way to ask.', True),  # nguyên văn Gemini ở Lượt 5, lượt 3
+    ('You can say: "Can I have some water, please?"', True),
+    ("Try: Can I have some tea.", True),
+    ('You can say: "I would like an apple juice."', False),  # nhắc đúng món đã gọi
+    ('"I would like big noodles" is easy to say.', False),
+    ('You can say: "Can I have the bill, please?"', False),  # ô chưa nói
+    ("Your drink is coming soon.", False),  # lời nhận xét thường, không phải câu mẫu
+])
+def test_suggests_covered_slot(sentence, expected):
+    assert logic.suggests_covered_slot(sentence, TOLD, FOOD) is expected
+    assert logic.suggests_covered_slot(sentence, {}, FOOD) is False
+
+
+def test_model_sentence_about_covered_slot_is_dropped_without_regen():
+    def run(reply):
+        return logic.enforce_single_final_question(reply, [], max_words=40, covered=TOLD, scenario_id=FOOD)
+
+    r = run('Nice! "Can I have some water, please" is a good choice. Do you want it spicy?')
+    assert (r.reply, r.action, r.reason) == ("Nice! Do you want it spicy?", logic.ACTION_TRIMMED, "model_slot")
+    r = run('Nice! You can say: "I want tea." Is it big? Do you want it spicy? (Cố lên nhé!)')
+    assert r.reply == "Nice! Do you want it spicy? (Cố lên nhé!)" and r.action == logic.ACTION_TRIMMED
+    assert run('Nice! You can say: "Not spicy, please." Do you want it spicy?').action == logic.ACTION_OK
+
+
+def test_fallback_reply_drops_model_sentence_about_covered_slot():
+    out = logic.fallback_reply('Perfect! "Can I have a drink, please" is nice.', "Would you like a dessert?", 40, TOLD, FOOD)
+    assert out == "Perfect! Would you like a dessert?"
+
+
+def test_service_drops_finished_steps_and_stale_model_sentences(fake, start):
+    say = start("l5-steps@example.com")
+    steps = lambda: re.search(r"Conversation steps[^\n]*: ([^\n]*)", fake.calls[-1].request.system_prompt).group(1)  # noqa: E731
+    fake.queue(jr("Hello! Is it your first time here?"))
+    say("Hello waiter")
+    assert steps().startswith("main dish -> drink ->")
+    fake.queue(jr('Yum! "Can I have some water, please" is a good choice. Do you want it spicy?'))
+    body = say("I want a apple juice and two noodle")
+    assert body["reply"] == "Yum! Do you want it spicy?" and body["question_check"] == "trimmed"
+    assert len(fake.calls) == 2  # không tốn lần sinh lại
+    assert steps() == "size or taste (spicy, big, small) -> dessert or anything else -> the bill and paying"
+
+
+def test_service_fallback_drops_stale_model_sentence(fake, start):
+    say = start("l5-fbmodel@example.com")
+    bad = jr('Perfect! "Can I have some water, please" is a good choice. What would you like to drink?')
+    fake.queue(bad, bad)
+    body = say("I want a apple juice and two noodle")
+    assert body["question_check"] == "fallback" and body["reply"] == "Perfect! Do you want it spicy or not spicy?"
