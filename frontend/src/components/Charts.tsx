@@ -32,7 +32,7 @@ export function ActivityChart({ data }: { data: { date: string; attempts: number
         <span>{data[0] ? shortDate(data[0].date) : ''}</span><span>Hôm nay</span>
       </div>
       <details className="text-sm">
-        <summary className="cursor-pointer py-2 font-medium accent-text">Xem dạng bảng</summary>
+        <summary className="min-h-11 cursor-pointer py-3 font-medium accent-text">Xem dạng bảng</summary>
         <table className="mt-2 w-full text-left text-sm">
           <caption className="sr-only">Số bài làm và số bài đúng theo ngày</caption>
           <thead><tr><th scope="col" className="py-1">Ngày</th><th scope="col">Đã làm</th><th scope="col">Đúng</th></tr></thead>

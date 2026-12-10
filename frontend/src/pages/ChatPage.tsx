@@ -642,7 +642,7 @@ export function ChatPage() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={onKeyDown}
-              placeholder={quickMode.placeholder}
+              placeholder={isComposerCompact ? 'Nhập tin nhắn…' : quickMode.placeholder}
               aria-describedby="chat-privacy-hint"
             />
             <button
