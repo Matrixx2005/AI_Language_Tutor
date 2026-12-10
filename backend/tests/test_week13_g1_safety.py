@@ -143,7 +143,7 @@ def test_budget_llm_hard_cap_counts_all_calls_including_regen():
     mod = _load_script("check_teacher_gemini")
     provider = FakeLLM(default=Reply('{"reply":"Sure! What drink would you like?","corrections":[]}'))
     inner = LLMService(provider, model="fake-budget", max_retries=0, sleep=lambda _: None)
-    wrapped = mod.BudgetLLM(inner, 4)
+    wrapped = mod.BudgetLLM(inner, 4, sleep=lambda _s: None)
     for _ in range(4):
         wrapped.generate(
             __import__("app.llm.types", fromlist=["LLMRequest"]).LLMRequest(
