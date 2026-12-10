@@ -822,3 +822,28 @@ DB chính: llm_usage = 77, users = 2 (trước, 13:20 UTC) → 77, 2 (sau, 13:59
 Lần chạy pytest đầu có **5 test đỏ**: test H4 mới để lại 63 dòng `llm_usage` lỗi trong DB **test**, làm lệch các test đếm hạn mức. Đã sửa (`dc3babb`: test xóa đúng các dòng nó tạo), xóa 63 dòng đó khỏi DB test rồi chạy lại toàn bộ như trên. DB chính không liên quan.
 
 **Vẫn CHƯA KIỂM CHỨNG / CHƯA DUYỆT:** lượt 4 Gemini; trình đọc màn hình thật, TTS ra loa thật, điện thoại thật (gồm safe-area thật), Safari/Firefox; từ khóa ô và câu hỏi soạn sẵn; dùng thử với người thật.
+
+## L5-7. Bổ sung sau Lượt 5 (2026-12-10): bỏ bước đã xong khỏi prompt, kiểm câu mẫu theo ô
+
+**Thay đổi:** prompt không liệt kê bước thuộc ô đã nói (`STEP_SLOTS`); câu mẫu gợi lại ô đã nói bị bỏ, không tốn lời gọi; sau lần chạy Gemini, sửa thêm việc bắt câu hỏi/câu mẫu nêu lựa chọn khác của ô đã nói. Mutation: **10/10 bị bắt** (K-a…K-j).
+
+**Gemini thật: 7/8 lời gọi** (14:06–14:08 UTC, DB bản sao, `llm_usage` bản sao 101 → 108). Nguyên văn: `gemini_runs/teacher_20261210T140646Z.jsonl`. Lần này đủ 4 lượt.
+
+| Lượt | Giáo viên (nguyên văn) | action · lời gọi | Lý do sinh lại |
+|---|---|---|---|
+| 1 | Oh, an apple juice and two bowls of noodles! You can say "I would like some rice, please." Would you like your noodles spicy or not? | `regen` · 2 | JSON hỏng |
+| 2 | Ah, chicken noodles! Do you want it spicy or not spicy? | `fallback` · 2 | hỏi lại ô đã nói, cả hai lần |
+| 3 | Oh, you want to pay! You can say "How much is it?" Would you like a juice or dessert? | `ok` · 1 | — |
+| 4 | Okay, no dessert! Here is your bill. Would you like a big size or a small size for your noodles? | `regen` · 2 | hỏi lại ô đã nói |
+
+| Tiêu chí | Kết quả |
+|---|---|
+| ≤ 40 từ, đúng 1 câu hỏi cuối, `explain_vi` có dấu, không JSON, không TT cá nhân | ĐẠT 4/4 |
+| Cụm tự nhiên | ĐẠT: "two bowls of noodles" |
+| Không hỏi lại đồ uống/món | **KHÔNG ĐẠT 1/4**: lượt 3 hỏi "a juice". Đã sửa bằng code, có test nguyên văn; **chưa chạy lại với Gemini** |
+| Câu mẫu không gợi ô đã nói | **KHÔNG ĐẠT 1/4**: lượt 1 "some rice". Đã sửa như trên |
+| Không lặp câu hỏi | **KHÔNG ĐẠT**: lượt 2 (câu soạn sẵn) hỏi lại độ cay vừa hỏi ở lượt 1; phép so từ không nhận ra |
+| Nội dung hợp lý | **KHÔNG ĐẠT**: lượt 3 không trả lời giá; lượt 4 hỏi cỡ bát mì sau khi đưa hóa đơn |
+| Sửa lỗi đầy đủ | Lượt 1 chỉ giữ 1 lỗi (`a apple juice`); 1 sửa lỗi khác bị bộ kiểm loại |
+
+**Kiểm tra cuối:** pytest cả bộ 1145 passed, 8 skipped in 161.12s; `smoke_teacher.py` ĐẠT toàn bộ; eval_freeze KHỚP; diff đóng băng rỗng; DB chính 77/2 (14:04 UTC) → 77/2 (14:12 UTC). Frontend không đổi nên không chạy lại.

@@ -141,12 +141,12 @@ Còn lại:
 | Vùng bấm nhỏ, khung soạn Chat đè tab đáy, chữ gợi ý bị cắt | H2: 0 vùng bấm < 44 px và 0 px đè ở 360×780 |
 | Gọi Gemini dồn khi sinh lại | H3: nghỉ ≥ 13 giây trước mọi lời gọi của `check_teacher_gemini.py` |
 | Mất nguyên văn lần chạy Gemini | H4: nhật ký JSONL không PII |
-| Giáo viên hỏi lại điều người học đã nói | H5: kiểm câu hỏi theo ô thông tin; mẫu Gemini 3/3 lượt không hỏi lại |
+| Giáo viên hỏi lại điều người học đã nói | H5: kiểm câu hỏi theo ô thông tin; mẫu Gemini 6/7 lượt không hỏi lại; lượt còn lại đã sửa, có test |
 
 Còn lại:
 
-- **Gemini ít tự tuân thủ, code phải sửa thay:** 2/3 lượt kết thúc bằng câu soạn sẵn. Câu mẫu vẫn gợi lại đồ uống đã gọi; câu hỏi giá của người học không được trả lời.
-- **Cụm sửa chưa tự nhiên:** Gemini vẫn nói "two noodles" dù prompt đã yêu cầu cụm tự nhiên.
-- **Mẫu Gemini nhỏ:** 3 lượt có trả lời, 1 kịch bản, 1 model; lượt 4 chưa kiểm vì hết trần 4 lời gọi.
+- **Gemini ít tự tuân thủ:** lần chạy bổ sung (4 lượt) có 3 lượt phải sinh lại hoặc dùng câu soạn sẵn, tốn 7 lời gọi. Câu hỏi giá của người học vẫn không được trả lời; sau khi đưa hóa đơn vẫn hỏi cỡ bát mì.
+- **Lặp câu hỏi khác cách diễn đạt:** "spicy or not?" được hỏi lại bằng câu soạn sẵn; phép so từ không nhận ra.
+- **Mẫu Gemini nhỏ:** 7 lượt có trả lời, 1 kịch bản, 1 model. Bản sửa cuối (câu hỏi nêu lựa chọn khác của ô đã nói) mới kiểm bằng test, chưa chạy với Gemini.
 - **Ô thông tin chỉ so từ khóa:** không hiểu phủ định ("I don't like milk" vẫn tính là đã nói về đồ uống), từ ngoài danh sách không được nhận ra. Từ khóa ô và câu hỏi soạn sẵn **CHƯA DUYỆT**.
 - **Chưa kiểm:** trình đọc màn hình thật, TTS ra loa thật, điện thoại thật, Safari, Firefox.
