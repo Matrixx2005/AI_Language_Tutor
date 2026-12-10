@@ -172,11 +172,16 @@ def run_tool(mod, monkeypatch, test_engine):
 
         monkeypatch.setattr(sqlalchemy, "create_engine", _engine)
         monkeypatch.setattr(test_engine, "dispose", lambda: None)
+        with test_engine.connect() as conn:
+            before = set(conn.execute(sqlalchemy.text("SELECT usage_id FROM llm_usage")).scalars())
         try:
             rc = mod.main(["--db", "ai_language_tutor_test", "--i-know-real-gemini", "--scenario", "ordering_food", *extra])
         finally:
+            # Script commit thật vào DB test: xóa ĐÚNG các dòng sổ mới phát sinh (kể cả dòng lỗi không có model_id),
+            # nếu không các test đếm hạn mức sẽ đỏ.
             with test_engine.begin() as conn:
-                conn.execute(sqlalchemy.text("DELETE FROM llm_usage WHERE model_id = :m"), {"m": MODEL})
+                for row_id in set(conn.execute(sqlalchemy.text("SELECT usage_id FROM llm_usage")).scalars()) - before:
+                    conn.execute(sqlalchemy.text("DELETE FROM llm_usage WHERE usage_id = :i"), {"i": row_id})
         return rc, provider, clock
     return _run
 
