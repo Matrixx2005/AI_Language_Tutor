@@ -204,3 +204,46 @@ test('G7: ô soạn tin Chat neo trên tab đáy màn hẹp (safe-area) và gi�
   assert.match(chatPage, /rows=\{activeRows\}/)
   assert.match(chatPage, /isComposerCompact \? 'h-12 max-h-12 overflow-hidden' : 'max-h-\[6\.25rem\] overflow-y-auto'/)
 })
+
+// ---------- Tuần 13 – Lượt 5 ----------
+
+/** Nội dung CSS nằm NGOÀI mọi khối @layer (luôn thắng utilities của Tailwind trong @layer utilities). */
+function unlayeredCss(css: string): string {
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, '')
+  let out = '', i = 0
+  const re = /@layer\s+[\w-]+\s*\{/g
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    out += text.slice(i, m.index)
+    let depth = 1, j = re.lastIndex
+    while (depth > 0 && j < text.length) { if (text[j] === '{') depth++; else if (text[j] === '}') depth--; j++ }
+    i = j
+    re.lastIndex = j
+  }
+  return out + text.slice(i)
+}
+
+test('H1: .sr-only không khai báo ngoài @layer (nếu không sẽ thắng focus:not-sr-only khi focus)', () => {
+  for (const f of ['styles/tokens.css', 'styles.css']) {
+    assert.doesNotMatch(unlayeredCss(read(f)), /\.sr-only\b/, `${f}: .sr-only nằm ngoài @layer`)
+  }
+})
+
+test('H1: liên kết bỏ qua hiện rõ khi focus — kích thước, nền, viền >= 3 px, nằm trên cùng', () => {
+  const links = Array.from(read('components/AppLayout.tsx').matchAll(/<a href="#main"[^>]*className="([^"]*)"/g), (m) => m[1].split(/\s+/))
+  assert.equal(links.length, 2)
+  for (const c of links) {
+    assert.ok(c.includes('skip-link') && c.includes('sr-only') && c.includes('focus:not-sr-only'), c.join(' '))
+    assert.ok(!c.some((x) => /^(focus:)?(hidden|invisible|opacity-0|sr-only)$/.test(x) && x !== 'sr-only'), c.join(' '))
+  }
+  const css = read('styles/tokens.css')
+  const block = unlayeredCss(css).match(/\.skip-link:focus\s*\{([^}]*)\}/)
+  assert.ok(block, 'thiếu .skip-link:focus')
+  const num = (re: RegExp) => Number(block[1].match(re)?.[1] ?? 0)
+  assert.ok(num(/min-height:\s*(\d+)px/) >= 44, 'vùng bấm >= 44 px')
+  assert.ok(num(/outline:\s*(\d+)px solid/) >= 3, 'viền focus >= 3 px')
+  assert.match(block[1], /background:\s*var\(--base-surface\)/)
+  assert.match(block[1], /position:\s*fixed/)
+  assert.doesNotMatch(block[1], /display:\s*none|visibility:\s*hidden|opacity:\s*0|!important|clip|1px/)
+  const z = Array.from(css.matchAll(/z-index:\s*(\d+)/g), (m) => Number(m[1]))
+  assert.equal(num(/z-index:\s*(\d+)/), Math.max(...z), 'liên kết bỏ qua phải nằm trên cùng')
+})
