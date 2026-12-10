@@ -237,3 +237,74 @@ def test_collect_reads_cohort_only_and_writes_nothing(db_session):
     assert since.teacher_sessions == 0 and since.usage == Counter()
     text = pr.render_report(data, None, [], None, generated="t")
     assert all(e.lower() not in text.lower() for e in emails) and "@" not in text
+
+
+# ---------- G6: sự kiện log có cấu trúc `teacher_regen` & ghi chú cận trên DB ----------
+
+
+def test_parse_log_reads_structured_teacher_regen_events_and_report_notes_db_upper_bound():
+    s_cohort = "11111111-2222-3333-4444-555555555555"
+    s_other = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+    lines = [
+        f"INFO [app.teacher] teacher_regen session={s_cohort[:8]} reason=json_broken detail=- outcome=regen llm_calls=2 err=-",
+        f"INFO [app.teacher] teacher turn session={s_cohort} idx=1 message_chars=15 reply_chars=50 structured=True corrections=1 dropped=0 error_events=1 pii_redacted=False output_filtered=False truncated=False question_check=regen reason=json_broken questions_before=1 questions_after=1 llm_calls=2",
+        f"INFO [app.teacher] teacher_regen session={s_cohort[:8]} reason=both detail=no_question outcome=fallback llm_calls=2 err=-",
+        f"INFO [app.teacher] teacher turn session={s_cohort} idx=2 message_chars=12 reply_chars=44 structured=False corrections=0 dropped=0 error_events=0 pii_redacted=False output_filtered=False truncated=False question_check=fallback reason=both questions_before=0 questions_after=1 llm_calls=2",
+        f"INFO [app.teacher] teacher_regen session={s_other[:8]} reason=question_check detail=repeat outcome=regen llm_calls=2 err=-",
+    ]
+    parsed = pr.parse_log(lines, {s_cohort})
+    assert parsed.turns == 2
+    assert parsed.regen_events == 2
+    assert parsed.regen_reasons == Counter(json_broken=1, both=1)
+
+    report_md = _report(log=parsed)
+    assert "Sự kiện `teacher_regen` từ log: 2 lần" in report_md
+    assert "'json_broken': 1" in report_md and "'both': 1" in report_md
+    assert "chỉ là **cận trên**" in report_md
+
+
+def test_teacher_service_emits_structured_teacher_regen_parsed_by_pilot_report_without_content(
+    client, db_session, register_and_login, monkeypatch, caplog
+):
+    import json as _json
+    import logging as _logging
+
+    from app.api.deps import get_llm
+    from app.core.config import get_settings
+    from app.core.limits import AppLimits
+    from app.llm.fake import FakeLLM, Reply
+    from app.llm.service import LLMService
+
+    settings = get_settings().model_copy(update={"teacher_enabled": True, "teacher_per_minute": 0})
+    client.app.state.limits = AppLimits(settings)
+    monkeypatch.setattr("app.services.teacher.get_settings", lambda: settings)
+
+    secret_user_text = "I want a apple secretphrase987"
+    secret_teacher_text = "SecretTeacherReply987! What size would you like?"
+    fake = FakeLLM(
+        steps=[
+            Reply('{"reply": "Broken JSON with closing.", "corrections": [', truncated=True),
+            Reply(_json.dumps({"reply": secret_teacher_text, "corrections": []})),
+        ],
+        consumes_quota=True,
+    )
+    client.app.dependency_overrides[get_llm] = lambda: LLMService(fake, model="fake-g6", max_retries=0, sleep=lambda _: None)
+
+    caplog.set_level(_logging.INFO, logger="app.teacher")
+    h = register_and_login("g6-log@example.com", age_group="adult")
+    sid = client.post("/api/v1/teacher/sessions", headers=h, json={"scenario_id": "ordering_food"}).json()["session_id"]
+    r = client.post(f"/api/v1/teacher/sessions/{sid}/turn", headers=h, json={"content": secret_user_text})
+    assert r.status_code == 200
+
+    regen_lines = [ln for ln in caplog.text.splitlines() if "teacher_regen " in ln]
+    assert len(regen_lines) == 1
+    line = regen_lines[0]
+    for field in (f"session={sid[:8]}", "reason=both", "detail=no_question", "outcome=regen", "llm_calls=2"):
+        assert field in line
+    assert secret_user_text not in caplog.text
+    assert "secretphrase987" not in caplog.text
+    assert secret_teacher_text not in caplog.text
+
+    summary = pr.parse_log(caplog.text.splitlines(), {sid})
+    assert summary.turns == 1 and summary.regen_events == 1
+    assert summary.regen_reasons == Counter(both=1)
