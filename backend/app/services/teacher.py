@@ -321,8 +321,7 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     if regen_category:
         # Sinh lại ĐÚNG 1 lần cho JSON hỏng, sai quy tắc câu hỏi, hoặc cả hai (trần cứng 2 lời gọi/lượt).
         q_problem = check.reason if check.action == logic.ACTION_NEEDS_REGEN else ""
-        logger.info("teacher regen_triggered session=%s reason=%s detail=%s",
-                    str(session_id)[:8], regen_category, q_problem or "-")
+        regen_error_code = ""
         try:
             _enforce_llm_limits(db, user, limits, settings, consumes_quota)
             llm_calls = 2
@@ -333,11 +332,13 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
             result, (parsed, reply, blocked) = result2, _parse_and_filter(result2, codes, row.age_group, canary)
             check = logic.enforce_single_final_question(reply, check_asked, max_words=max_words)
         except LLMError as error:
+            regen_error_code = error.code
             cooldown = llm_cooldown_seconds(error.code, error.retry_after, settings.llm_quota_cooldown_seconds)
             if limits is not None and cooldown is not None:
                 limits.llm_cooldown.block(cooldown)
             logger.warning("teacher regen_llm_error session=%s code=%s", session_id, error.code)
         except AppError as error:  # ngưỡng hệ thống/tạm khóa → không gọi lần 2
+            regen_error_code = error.code
             logger.warning("teacher regen_skipped session=%s code=%s", session_id, error.code)
         if (not parsed.structured) or check.action not in (logic.ACTION_OK, logic.ACTION_TRIMMED):
             question = logic.fallback_question(scenario.scenario_id, row.turn_count + 1, asked, row.age_group)
@@ -345,6 +346,9 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
                                         check.reason or regen_category, check.questions_before, 1)
         else:  # lần sinh lại đạt (structured=True và câu hỏi ok/trimmed) → ghi nhận là "regen"
             check = logic.EnforceResult(check.reply, "regen", regen_category, check.questions_before, 1)
+        # G6: log có cấu trúc cho mỗi lần sinh lại (session rút gọn 8 ký tự, lý do, kết quả; KHÔNG ghi nội dung hội thoại)
+        logger.info("teacher_regen session=%s reason=%s detail=%s outcome=%s llm_calls=%d err=%s",
+                    str(session_id)[:8], regen_category, q_problem or "-", check.action, llm_calls, regen_error_code or "-")
     reply = check.reply
     corrections = [] if blocked else [
         {"wrong": redact_pii(c.wrong), "right": redact_pii(c.right), "code": c.code,

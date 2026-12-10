@@ -61,6 +61,10 @@ SURVEY_COLUMNS = ("MA", "TU_DANH_GIA", *SUS_ITEMS, "GV1", "GV2", "GV3", "BC1", "
                   *OPEN_ITEMS)
 LOG_TURN = re.compile(r"teacher turn session=(?P<session>[0-9a-f-]{36}) .*?structured=(?P<structured>\w+) .*?"
                       r"question_check=(?P<action>\w+) .*?llm_calls=(?P<calls>\d+)")
+LOG_REGEN = re.compile(
+    r"\bteacher_regen\s+session=(?P<short>[0-9a-f]{8})\s+reason=(?P<reason>question_check|json_broken|both)"
+    r"(?:\s+detail=(?P<detail>[\w-]+))?(?:\s+outcome=(?P<outcome>\w+))?(?:\s+llm_calls=(?P<calls>\d+))?"
+)
 
 
 def _plain(value: str) -> str:
@@ -173,12 +177,21 @@ class LogSummary:
     actions: Counter = field(default_factory=Counter)
     unstructured: int = 0
     llm_calls: Counter = field(default_factory=Counter)
+    regen_events: int = 0
+    regen_reasons: Counter = field(default_factory=Counter)
 
 
 def parse_log(lines, session_ids: set[str] | None) -> LogSummary:
-    """Đếm dòng 'teacher turn ...' (chỉ phiên thuộc nhóm dùng thử nếu có session_ids)."""
+    """Đếm dòng 'teacher turn ...' và sự kiện có cấu trúc 'teacher_regen ...' (lọc theo phiên nhóm dùng thử nếu có)."""
     out = LogSummary()
+    short_ids = {sid[:8] for sid in session_ids} if session_ids is not None else None
     for line in lines:
+        mr = LOG_REGEN.search(line)
+        if mr:
+            if short_ids is None or mr["short"] in short_ids:
+                out.regen_events += 1
+                out.regen_reasons[mr["reason"]] += 1
+            continue
         m = LOG_TURN.search(line)
         if not m or (session_ids is not None and m["session"] not in session_ids):
             continue
@@ -350,10 +363,15 @@ def render_report(data: CohortData, survey: list[SurveyRow] | None, survey_error
     a(f"- Phiên: {data.teacher_sessions} (kết thúc đúng cách: {data.teacher_sessions_ended}) · lượt GV trả lời được: "
       f"{data.teacher_turns_ok} · lượt lỗi: {data.teacher_turns_error}")
     turns = data.teacher_turns_ok
+    rewrite = data.usage.get("rewrite", 0)
     if log is not None and log.turns:
         regen, fb = log.actions.get("regen", 0), log.actions.get("fallback", 0)
         a(f"- Từ log ({log.turns} lượt khớp phiên của nhóm): " + ", ".join(f"{k}={v}" for k, v in sorted(log.actions.items()))
           + f" · JSON hỏng (structured=False): {log.unstructured} · số lời gọi/lượt: {dict(sorted(log.llm_calls.items()))}")
+        if log.regen_events or log.regen_reasons:
+            a(f"- Sự kiện `teacher_regen` từ log: {log.regen_events} lần · lý do: {dict(sorted(log.regen_reasons.items()))}")
+        a(f"- Lưu ý chi phí DB: `llm_usage (purpose='rewrite')` = {rewrite} lời gọi chỉ là **cận trên** "
+          "(dùng chung `rewrite` với viết lại câu hỏi RAG của gia sư chat; tỉ lệ sinh lại chính xác lấy từ log ở trên).")
         a(f"- regen + fallback: {pct(regen + fb, log.turns)} · fallback: {pct(fb, log.turns)}")
         if log.turns < MIN_TURNS_FOR_DECISION:
             a(f"- → **Chưa đủ dữ liệu** (< {MIN_TURNS_FOR_DECISION} lượt): chưa quyết định.")
@@ -365,9 +383,8 @@ def render_report(data: CohortData, survey: list[SurveyRow] | None, survey_error
                 verdict.append(f"fallback > {FALLBACK_RATE_MAX:.0%} → **xem lại câu hỏi soạn sẵn**")
             a("- → " + ("; ".join(verdict) if verdict else f"trong ngưỡng (≤ {REGEN_RATE_MAX:.0%}): **giữ nguyên prompt**"))
     else:
-        rewrite = data.usage.get("rewrite", 0)
         a("- Không có log `--log`: không tách được ok/trimmed/regen/fallback.")
-        a(f"- Cận trên từ `llm_usage` (purpose `rewrite` gồm cả viết lại câu hỏi RAG của gia sư chat): {rewrite} lời gọi "
+        a(f"- Cận trên từ `llm_usage` (purpose `rewrite` gồm cả viết lại câu hỏi RAG của gia sư chat; số liệu DB chỉ là cận trên): {rewrite} lời gọi "
           f"/ {turns} lượt GV" + (f" = {rewrite / turns:.0%}" if turns else "") + " → **chưa quyết định** (cần log).")
     a("")
 
@@ -474,7 +491,8 @@ def demo_data() -> tuple[CohortData, list[SurveyRow], LogSummary]:
                                 {"GV1": 4, "GV2": 4 + (i % 2), "GV3": 3 + (i % 3), "BC1": 3 + (i % 2), "THU1": 3 + (i % 3), "PL1": 3},
                                 {"BC2_SO_LUONG": "vua" if i % 3 else "nhieu", "THU_DA_DOC": "co" if i % 4 else "khong"}, 1))
     log = LogSummary(turns=83, actions=Counter(ok=70, trimmed=6, regen=5, fallback=2), unstructured=3,
-                     llm_calls=Counter({1: 76, 2: 7}))
+                     llm_calls=Counter({1: 76, 2: 7}), regen_events=7,
+                     regen_reasons=Counter(question_check=5, json_broken=1, both=1))
     return data, survey, log
 
 
