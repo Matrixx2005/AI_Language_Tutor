@@ -29,7 +29,7 @@ def _load_script(name: str):
 
 
 @pytest.fixture(autouse=True)
-def block_real_llm_and_db_by_default(monkeypatch):
+def block_real_llm_and_db_by_default(monkeypatch, tmp_path):
     """Lưới an toàn tuyệt đối khi chạy test và mutation: đếm và chặn mọi khởi tạo LLM thật / engine ngoài ý muốn."""
     import app.llm as llm_pkg
 
@@ -46,6 +46,7 @@ def block_real_llm_and_db_by_default(monkeypatch):
 
     monkeypatch.setattr(llm_pkg, "build_llm_service", _forbid_llm)
     monkeypatch.setattr(mod, "build_real_llm", _forbid_llm)
+    monkeypatch.setattr(mod, "RUNS_DIR", tmp_path / "gemini_runs")  # không ghi nhật ký vào docs/ khi test
     monkeypatch.setattr(sqlalchemy, "create_engine", _forbid_engine)
     return counts
 

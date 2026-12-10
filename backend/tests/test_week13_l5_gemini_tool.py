@@ -72,7 +72,7 @@ def mod():
 
 
 @pytest.fixture(autouse=True)
-def safety_net(mod, monkeypatch):
+def safety_net(mod, monkeypatch, tmp_path):
     import app.llm as llm_pkg
 
     counts = {"llm": 0, "engine": 0}
@@ -87,6 +87,7 @@ def safety_net(mod, monkeypatch):
 
     monkeypatch.setattr(llm_pkg, "build_llm_service", _no_llm)
     monkeypatch.setattr(mod, "build_real_llm", _no_llm)
+    monkeypatch.setattr(mod, "RUNS_DIR", tmp_path / "gemini_runs")  # không ghi nhật ký vào docs/ khi test
     monkeypatch.setattr(sqlalchemy, "create_engine", _no_engine)
     return counts
 
@@ -189,3 +190,98 @@ def test_regen_inside_one_turn_also_waits_13_seconds(run_tool):
     assert rc == 0 and len(provider.calls) == 4
     assert "had no question" in provider.calls[1].request.system_prompt  # lời gọi 2 đúng là lần sinh lại của lượt 1
     assert len(clock.gaps()) == 3 and all(gap >= 13.0 for gap in clock.gaps()), clock.gaps()
+
+
+# ---------- H4: nhật ký JSONL ----------
+
+FIELDS = {"run", "scenario", "age_group", "user_ref", "session_ref", "turn", "learner", "reply", "action", "llm_calls", "corrections",
+          "explain_vi", "model_id", "started_at", "finished_at"}
+EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.\w+")
+KEY_RE = re.compile(r"AIza[\w-]{10,}|sk-[\w-]{10,}")
+UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
+
+
+def _records(mod):
+    files = sorted(mod.RUNS_DIR.glob("*.jsonl"))
+    assert len(files) == 1, files
+    text = files[0].read_text(encoding="utf-8")
+    return files[0], text, [json.loads(line) for line in text.splitlines()]
+
+
+def test_jsonl_has_every_field_for_every_turn(mod, run_tool):
+    fix = {"wrong": "a apple juice", "right": "an apple juice", "code": "article", "explain_vi": "Dùng an trước nguyên âm."}
+    replies = [j("An apple juice, great! What size would you like?", [fix]), j("No question here."),
+               j("It is ten dollars. Do you want them hot or mild?"), j("Sure! Would you like some fruit?"),
+               j("Here it is. Will you pay by cash or card?")]
+    rc, _, _ = run_tool(replies, "--budget", "8")
+    assert rc == 0
+    path, _, rows = _records(mod)
+    assert re.fullmatch(r"teacher_\d{8}T\d{6}Z\.jsonl", path.name)
+    assert [r["turn"] for r in rows] == [1, 2, 3, 4]
+    for r in rows:
+        assert FIELDS <= set(r), FIELDS - set(r)
+        assert r["scenario"] == "ordering_food" and r["model_id"] == MODEL and r["run"] == path.stem
+        assert r["learner"] in mod.PLAN[1][2] and r["reply"]
+        assert r["started_at"] <= r["finished_at"]
+        assert re.fullmatch(r"[0-9a-f]{8}", r["user_ref"]) and re.fullmatch(r"[0-9a-f]{8}", r["session_ref"])
+    assert rows[0]["action"] == "ok" and rows[0]["llm_calls"] == 1
+    assert rows[0]["corrections"] == [fix] and rows[0]["explain_vi"] == ["Dùng an trước nguyên âm."]
+    assert rows[1]["llm_calls"] == 2 and rows[1]["action"] == "regen"
+
+
+def test_jsonl_records_provider_errors_without_reply(mod, run_tool):
+    rc, provider, _ = run_tool([j("Nice! What size would you like?")], "--budget", "1")  # hết ngân sách từ lượt 2
+    assert rc == 0 and len(provider.calls) == 1
+    _, _, rows = _records(mod)
+    assert [r["action"] for r in rows] == ["ok", "error", "error", "error"]
+    assert all(r["reply"] is None and r["error_code"] and r["llm_calls"] == 0 for r in rows[1:])
+
+
+def test_jsonl_never_contains_email_api_key_or_real_user_id(mod, run_tool, monkeypatch):
+    key = "AIza" + "B" * 35
+    secret = f"My email is real.person@example.com and key {key}, id 0b8f3c1e-1111-4222-8333-123456789abc"
+    monkeypatch.setattr(mod, "PLAN", (("adult", "ordering_food", (secret, "rice")),))
+    seen: list[str] = []
+    from app.services import teacher as svc
+
+    real = svc.create_session
+
+    def _spy(db, user, *args, **kw):
+        seen.append(str(user.user_id))
+        out = real(db, user, *args, **kw)
+        seen.append(out["session_id"])
+        return out
+
+    monkeypatch.setattr(svc, "create_session", _spy)
+    rc, _, _ = run_tool([j(f"You said {secret}. What size would you like?")], "--budget", "4")
+    assert rc == 0 and len(seen) == 2
+    _, text, rows = _records(mod)
+    assert len(rows) == 2
+    assert not EMAIL_RE.search(text) and not KEY_RE.search(text) and not UUID_RE.search(text)
+    for real_id in seen:
+        assert real_id not in text and real_id.split("-")[0] not in text
+
+
+def test_scrub_masks_nested_values(mod):
+    out = mod.scrub({"a": ["x@y.com", {"b": "sk-" + "c" * 20}], "n": 3, "t": "Giữ nguyên tiếng Việt 10:30"})
+    assert out == {"a": ["[email]", {"b": "[key]"}], "n": 3, "t": "Giữ nguyên tiếng Việt 10:30"}
+
+
+def test_dry_run_and_refusals_write_no_file(mod):
+    assert mod.main(["--db", "ai_language_tutor_mig_copy", "--dry-run"]) == 0
+    assert mod.main(["--db", "ai_language_tutor_mig_copy", "--dry-run", "--i-know-real-gemini"]) == 0
+    assert mod.main(["--db", "ai_language_tutor", "--i-know-real-gemini"]) == 2
+    assert not mod.RUNS_DIR.exists()
+
+
+def test_two_runs_in_the_same_second_do_not_overwrite(mod, tmp_path):
+    from datetime import datetime, timezone
+
+    now = datetime(2026, 12, 10, 1, 2, 3, tzinfo=timezone.utc)
+    logs = [mod.RunLog(tmp_path / "r", now) for _ in range(3)]
+    for n, log in enumerate(logs):
+        log.write(n=n)
+        log.close()
+    assert [log.path.name for log in logs] == ["teacher_20261210T010203Z.jsonl", "teacher_20261210T010203Z_2.jsonl",
+                                               "teacher_20261210T010203Z_3.jsonl"]
+    assert [json.loads(log.path.read_text(encoding="utf-8"))["n"] for log in logs] == [0, 1, 2]
