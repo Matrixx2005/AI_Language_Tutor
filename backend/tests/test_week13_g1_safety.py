@@ -194,13 +194,21 @@ def test_copy_db_with_consent_flag_runs_cleanly_with_patched_fake_llm(monkeypatc
     monkeypatch.setattr(sqlalchemy, "create_engine", _safe_engine)
     monkeypatch.setattr(test_engine, "dispose", lambda: None)
 
-    rc = mod.main([
-        "--db", "ai_language_tutor_test",
-        "--i-know-real-gemini",
-        "--scenario", "ordering_food",
-        "--budget", "4",
-        "--pause", "13",
-    ])
+    try:
+        rc = mod.main([
+            "--db", "ai_language_tutor_test",
+            "--i-know-real-gemini",
+            "--scenario", "ordering_food",
+            "--budget", "4",
+            "--pause", "13",
+        ])
+    finally:
+        # Script commit thật vào DB test: dọn sổ llm_usage của chính test này, nếu không các test đếm hạn mức sẽ đỏ.
+        with test_engine.begin() as conn:
+            conn.execute(sqlalchemy.text("DELETE FROM llm_usage WHERE model_id = 'fake-for-g1'"))
+    with test_engine.connect() as conn:
+        left = conn.execute(sqlalchemy.text("SELECT count(*) FROM llm_usage WHERE model_id = 'fake-for-g1'")).scalar()
+    assert left == 0
     assert rc == 0
     assert init_calls == [("ai_language_tutor_test", 4)]
     assert created_urls == ["ai_language_tutor_test"]
