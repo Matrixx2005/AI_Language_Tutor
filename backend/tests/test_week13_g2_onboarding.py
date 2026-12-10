@@ -86,3 +86,10 @@ def test_seed_demo_learner_passes_explicit_age_group(monkeypatch, test_engine):
             u = db.scalar(select(User).where(User.email == email))
             if u is not None:
                 delete_account(db, u)
+
+
+def test_schema_itself_rejects_other_age_groups():
+    """Chặn ngay ở lược đồ, không chỉ dựa vào kiểm tra trong service (service chạy sau bước trừ lượt mã mời)."""
+    for bad in ("teen", "", None):
+        with pytest.raises(ValueError):
+            RegisterRequest(email="a@example.com", password=PASSWORD, age_group=bad)

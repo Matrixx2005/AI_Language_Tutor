@@ -209,13 +209,59 @@ def test_copy_db_with_consent_flag_runs_cleanly_with_patched_fake_llm(monkeypatc
     assert "Tổng lời gọi thật: 4/4" in out
 
 
-def test_other_generation_scripts_fail_closed_without_consent_flag(block_real_llm_and_db_by_default):
-    gen = _load_script("generate_exercises")
-    packs = _load_script("build_story_packs")
-    glosses = _load_script("build_vocab_glosses")
-
-    assert gen.main(["--target", "main"]) == 2
-    assert gen.main(["--provider", "gemini"]) == 2
-    assert packs.main(["--provider", "gemini"]) == 2
-    assert glosses.main(["--provider", "gemini"]) == 2
+def test_consent_flag_still_refused_when_provider_is_not_gemini(block_real_llm_and_db_by_default, monkeypatch):
+    mod = _load_script("check_teacher_gemini")
+    fake_settings = get_settings().model_copy(update={"llm_provider": "fake"})
+    monkeypatch.setattr("app.core.config.get_settings", lambda: fake_settings)
+    assert mod.main(["--db", "ai_language_tutor_mig_copy", "--i-know-real-gemini"]) == 2
     assert block_real_llm_and_db_by_default["llm_init"] == 0
+    assert block_real_llm_and_db_by_default["engine_init"] == 0
+
+
+@pytest.fixture
+def generators(monkeypatch):
+    """3 script sinh nội dung với MỌI tác dụng phụ bị chặn: kể cả khi đột biến bỏ chốt, không gọi LLM, không ghi DB,
+    không ghi file (sổ ngân sách trong experiments/ là đường dẫn đóng băng)."""
+    gen, packs, glosses = (_load_script(n) for n in ("generate_exercises", "build_story_packs", "build_vocab_glosses"))
+    runs: list[dict] = []
+
+    class Reached(Exception):
+        """Script đã vượt qua chốt chặn."""
+
+    def _record_run(**kw):
+        runs.append(kw)
+        raise Reached
+
+    def _forbid(*_args, **_kwargs):
+        raise Reached
+
+    monkeypatch.setattr(gen, "run", _record_run)
+    monkeypatch.setattr(gen, "make_llm", _forbid)
+    monkeypatch.setattr(packs, "load_ngsl", _forbid)  # bước đầu tiên sau chốt chặn
+    monkeypatch.setattr(glosses, "select_600_ngsl_words", _forbid)
+    for mod in (packs, glosses):
+        monkeypatch.setattr(mod, "_record_budget_delta", _forbid)
+    return gen, packs, glosses, runs, Reached
+
+
+@pytest.mark.parametrize("argv", [["--target", "main"], ["--target", "main", "--dry-run"], ["--provider", "gemini"]])
+def test_generate_exercises_refuses_main_db_or_gemini_without_consent(generators, argv):
+    gen, _, _, runs, _ = generators
+    assert gen.main(argv) == 2
+    assert runs == []
+
+
+def test_generate_exercises_defaults_are_test_db_and_fake_provider(generators):
+    gen, _, _, runs, reached = generators
+    with pytest.raises(reached):
+        gen.main([])
+    assert runs[0]["target"] == "test" and runs[0]["provider"] == "fake"
+
+
+def test_story_packs_and_glosses_refuse_gemini_without_consent(generators, capsys):
+    _, packs, glosses, _, reached = generators
+    for mod in (packs, glosses):
+        assert mod.main(["--provider", "gemini"]) == 2
+        assert "--i-know-real-gemini" in capsys.readouterr().err
+        with pytest.raises(reached):  # có cờ thì mới đi tiếp
+            mod.main(["--provider", "gemini", "--i-know-real-gemini"])

@@ -6,14 +6,14 @@ import sys
 import uuid
 
 import pytest
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import PROJECT_ROOT, get_settings
 from app.core.languages import get_language_config
 from app.exercises.validators import content_hash
 from app.learning.daily_plan import build_daily_plan, is_item_level_allowed, step_unique_key
-from app.learning.recommendations import load_lesson_graph
+from app.learning.recommendations import LessonNode, load_lesson_graph
 from app.models import ErrorEvent, Exercise, LearnerProfile, PlacementResult, TopicMastery, User
 from app.schemas.auth import RegisterRequest
 from app.services import week10
@@ -266,3 +266,45 @@ def test_child_and_seeded_demo_learner_produce_valid_non_duplicate_in_level_plan
             if inserted_hashes:
                 db.execute(delete(Exercise).where(Exercise.content_hash.in_(inserted_hashes)))
             db.commit()
+
+
+def test_exception_requires_every_prerequisite_even_below_current_level():
+    """is_lesson_unlocked bỏ qua tiên quyết thấp hơn trình độ hiện tại; kế hoạch ngày thì phải đạt MỌI tiên quyết."""
+    graph = {
+        "x-a1": LessonNode("x-a1", "A1", 1, 5, ()),
+        "x-a2": LessonNode("x-a2", "A2", 2, 5, ("x-a1",)),
+        "x-b1": LessonNode("x-b1", "B1", 3, 5, ("x-a1", "x-a2")),
+    }
+    item = {"id": "e", "document_id": "x-b1", "level": "B1"}
+
+    def allowed(mastery):
+        return is_item_level_allowed(item, current_level="A2", mastery=mastery, has_completed_placement=True, graph_by_id=graph)
+
+    assert allowed({"x-a1": 0.1, "x-a2": 0.9}) is False
+    assert allowed({"x-a1": 0.6, "x-a2": 0.6}) is True
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_exercise_pick_follows_priority_for_any_seed(seed):
+    pool = [{"id": f"p{i}", "title": f"Bài luyện: t{i}", "target_key": f"t{i}", "level": "A1", "priority": i}
+            for i in (4, 1, 3, 0, 2)]
+    plan = build_daily_plan(seed=seed, due_reviews=[], dictation_pool=[], new_vocab_pool=[], error_exercises=pool,
+                            fallback_exercises=[], current_level="A1")
+    assert {s.ref_id for s in plan.steps if s.kind == "exercise"} == {"p0", "p1"}
+
+
+@pytest.mark.parametrize("status", [None, "in_progress", "completed"])
+def test_today_plan_passes_real_placement_state(db_session, register_and_login, monkeypatch, status):
+    email = f"g4-placement-{status}@example.com".lower()
+    register_and_login(email)
+    user = db_session.scalar(select(User).where(User.email == email))
+    if status:
+        done = {"completed_at": func.now(), "level_code": "A1", "score": 1, "max_score": 30} if status == "completed" else {}
+        db_session.add(PlacementResult(user_id=user.user_id, language_code="en", question_set="g4", status=status, question_ids=[], **done))
+        db_session.commit()
+    seen: dict = {}
+    real = week10.plan_fn.build_daily_plan
+    monkeypatch.setattr(week10.plan_fn, "build_daily_plan", lambda **kw: (seen.update(kw), real(**kw))[1])
+    week10.get_today_plan(db_session, user)
+    assert seen["has_completed_placement"] is (status == "completed")
+    assert seen["current_level"] == "A1"
