@@ -389,17 +389,24 @@ def told_block(covered: Mapping[str, str]) -> str:
     return f"\nAlready told by the learner (do NOT ask about these again): {facts}"
 
 
-def asks_covered_slot(question: str, covered: Mapping[str, str], scenario_id: str) -> str:
-    """Tên ô đã trả lời mà câu hỏi này hỏi lại; không có → ""."""
+_DETAIL_STARTS = ("what size", "which size", "what kind", "how ")
+
+
+def asks_covered_slot(question: str, covered: Mapping[str, str], scenario_id: str, *, model: bool = False) -> str:
+    """Tên ô đã trả lời mà câu hỏi này hỏi lại; không có → "". `model`: xét câu mẫu thay vì câu hỏi."""
     tokens = _tokens(question)
+    asks_detail = " ".join(tokens).startswith(_DETAIL_STARTS)
     for slot in slots_for(scenario_id):
         told = covered.get(slot.name)
         if not told:
             continue
         if any(_find_phrase(tokens, t) >= 0 for t in slot.topics):
             return slot.name
-        # Hỏi lựa chọn khác của cùng ô mà không nhắc tới món người học đã chọn ("What size juice?" là câu hỏi tiếp hợp lệ).
-        if slot.options_are_topics and not set(_tokens(told)) & set(tokens) and any(
+        # Nêu một lựa chọn của ô này là hỏi lại, trừ khi nhắc ĐỦ món đã chọn ("your apple juice") hoặc hỏi chi tiết của nó
+        # ("What size juice?"). Trùng một phần thì không đủ: đã gọi apple juice mà hỏi "a juice or dessert?" vẫn là hỏi lại.
+        shared = bool(set(_tokens(told)) & set(tokens))
+        same = _find_phrase(tokens, told) >= 0 or (shared and (asks_detail or model))
+        if (slot.options_are_topics or (model and slot.options_in_models)) and not same and any(
                 _find_phrase(tokens, k) >= 0 for k in slot.keywords):
             return slot.name
     return ""
@@ -411,7 +418,7 @@ def suggests_covered_slot(sentence: str, covered: Mapping[str, str], scenario_id
         return False
     quoted = re.findall(r'"[^"]*"|“[^”]*”', sentence)
     parts = quoted or ([sentence] if is_model_sentence(sentence) else [])
-    return any(asks_covered_slot(p, covered, scenario_id) for p in parts)
+    return any(asks_covered_slot(p, covered, scenario_id, model=True) for p in parts)
 
 
 def all_slots_covered(covered: Mapping[str, str], scenario_id: str) -> bool:

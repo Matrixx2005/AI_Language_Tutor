@@ -187,6 +187,7 @@ class Slot:
     keywords: tuple[str, ...]  # từ người học nói ra → ô đã có thông tin
     topics: tuple[str, ...]  # từ/cụm trong câu hỏi của giáo viên → đang hỏi ô này
     options_are_topics: bool = False  # hỏi một lựa chọn KHÁC trong keywords ("Would you like water?") cũng là hỏi lại ô này
+    options_in_models: bool = False  # như trên nhưng chỉ xét câu mẫu ("I would like some rice" khi đã gọi mì)
     from_questions: bool = False  # người học trả lời ô này bằng câu hỏi (hỏi đường: "Where is the library?")
 
 
@@ -201,7 +202,8 @@ SLOTS: dict[str, tuple[Slot, ...]] = {
         Slot("drink", ("apple juice", "orange juice", "juice", "water", "tea", "milk", "coffee"),
              ("drink", "beverage", "thirsty"), options_are_topics=True),
         Slot("food", ("chicken noodles", "chicken rice", "chicken soup", "noodle soup", "noodles", "rice", "chicken", "soup",
-                      "salad", "bread", "egg"), ("to eat", "main dish", "like to order", "what food", "which food")),
+                      "salad", "bread", "egg"), ("to eat", "main dish", "like to order", "what food", "which food"),
+             options_in_models=True),
         Slot("dessert", ("ice cream", "dessert", "fruit", "cake"), ("dessert", "ice cream", "fruit")),
         Slot("payment", ("bill", "pay", "cash", "card"), ("for the bill", "want the bill", "like the bill", "have the bill")),
     ),
