@@ -8,7 +8,8 @@ An toàn (fail-closed):
   đọc từ cấu hình (`get_settings().postgres_db` lẫn `"ai_language_tutor"`), kiểm TRƯỚC KHI khởi tạo bất kỳ client LLM hay kết nối DB nào.
 - Chạy thật bắt buộc đồng thời có cờ tường minh `--i-know-real-gemini` VÀ `LLM_PROVIDER=gemini`. Không có cờ nào (kể cả `--dry-run`)
   được phép tắt chốt chặn DB chính; `--dry-run` chỉ in kế hoạch khi `--db` đã là bản sao hợp lệ, không bao giờ gọi LLM.
-- TRẦN CỨNG số lời gọi thật (`1..8`, mặc định 8) áp ở lớp bọc `BudgetLLM` cho cả lần chạy, kể cả lần sinh lại.
+- TRẦN CỨNG số lời gọi thật (`1..8`, mặc định 8) áp ở lớp bọc `BudgetLLM` cho cả lần chạy, kể cả lần sinh lại;
+  cũng ở lớp này, nghỉ ≥ 13 giây trước mọi lời gọi thật (trừ lời gọi đầu), kể cả lần sinh lại.
 - Tạo tài khoản giả lập (`is_synthetic`), xóa sau khi chạy. Bật `TEACHER_ENABLED` chỉ trên bản sao cấu hình trong tiến trình.
 """
 from __future__ import annotations
@@ -37,14 +38,24 @@ PERSONAL = re.compile(r"\b(your (full |real )?name|how old|address|phone|e-?mail
 
 
 class BudgetLLM:
-    """Bọc LLMService: đếm lời gọi thật; quá `budget` → ném LLMQuotaExhaustedError, KHÔNG gửi tới nhà cung cấp."""
+    """Bọc LLMService: đếm lời gọi thật; quá `budget` → ném LLMQuotaExhaustedError, KHÔNG gửi tới nhà cung cấp.
+
+    H3: nghỉ ≥ `pause` giây (≥ MIN_PAUSE_SECONDS) kể từ khi lời gọi TRƯỚC kết thúc, trước MỌI lời gọi thật — kể cả lần sinh lại
+    trong cùng một lượt. Lời gọi đầu tiên không nghỉ. `clock`/`sleep` tiêm được để test không phải chờ thật.
+    """
 
     consumes_quota = True
 
-    def __init__(self, inner, budget: int):
+    def __init__(self, inner, budget: int, *, pause: float = MIN_PAUSE_SECONDS, clock=None, sleep=None):
+        if pause < MIN_PAUSE_SECONDS:
+            raise ValueError(f"pause phải ≥ {MIN_PAUSE_SECONDS:g} giây")
         if not 1 <= budget <= MAX_BUDGET:
             raise ValueError(f"budget phải nằm trong 1..{MAX_BUDGET}")
         self.inner, self.budget, self.used = inner, budget, 0
+        self.pause = pause
+        self._clock = clock or (lambda: time.monotonic())
+        self._sleep = sleep or (lambda seconds: time.sleep(seconds))
+        self._last_end: float | None = None
 
     def __getattr__(self, name):
         return getattr(self.inner, name)
@@ -54,8 +65,15 @@ class BudgetLLM:
 
         if self.used >= self.budget:
             raise LLMQuotaExhaustedError("local budget reached")
+        if self._last_end is not None:
+            wait = self.pause - (self._clock() - self._last_end)
+            if wait > 0:
+                self._sleep(wait)
         self.used += 1
-        return self.inner.generate(request)
+        try:
+            return self.inner.generate(request)
+        finally:
+            self._last_end = self._clock()
 
 
 def configured_main_db(settings=None) -> str:
@@ -109,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--i-know-real-gemini", action="store_true",
                         help="Xác nhận tường minh rằng lần chạy này sẽ gọi Gemini thật trên DB bản sao")
     parser.add_argument("--budget", type=int, default=MAX_BUDGET, help=f"số lời gọi thật tối đa (1..{MAX_BUDGET})")
-    parser.add_argument("--pause", type=float, default=MIN_PAUSE_SECONDS, help=f"số giây nghỉ giữa các lượt (≥ {MIN_PAUSE_SECONDS:g})")
+    parser.add_argument("--pause", type=float, default=MIN_PAUSE_SECONDS, help=f"số giây nghỉ giữa hai lời gọi thật, kể cả sinh lại (≥ {MIN_PAUSE_SECONDS:g})")
     parser.add_argument("--scenario", choices=["all", "asking_directions", "ordering_food"], default="all",
                         help="chạy toàn bộ kế hoạch hoặc chỉ 1 kịch bản cố định")
     parser.add_argument("--dry-run", action="store_true", help="chỉ in kế hoạch, không bao giờ khởi tạo hay gọi LLM")
@@ -167,10 +185,10 @@ def main(argv: list[str] | None = None) -> int:
     })
     orig_get_settings = svc.get_settings
     llm = build_real_llm(settings, args.budget)
+    llm.pause = args.pause
     print(f"Model: {settings.llm_model_id}")
     stats: list[tuple[str, int]] = []
     engine = create_engine(settings.database_url(), connect_args={"connect_timeout": 5})
-    last = 0.0
     svc.get_settings = lambda: settings
     try:
         with Session(engine) as db:
@@ -187,10 +205,6 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"\n===== {scenario} · {age} =====\n[GV mở đầu, 0 LLM] {s['turns'][0]['content']}")
                     history = [s["turns"][0]["content"]]
                     for i, line in enumerate(lines, 1):
-                        wait = args.pause - (time.monotonic() - last)
-                        if last and wait > 0:
-                            time.sleep(wait)
-                        last = time.monotonic()
                         before = llm.used
                         try:
                             r = svc.send_turn(db, llm, user, uuid.UUID(s["session_id"]), line, None)
