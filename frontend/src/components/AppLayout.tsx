@@ -2,7 +2,7 @@
  * Khung trang (Tuần 8 UI): banner demo, thanh dọc bên trái (rộng) hoặc thanh tab dưới đáy (< 768 px), thanh trên tối giản,
  * cột phải tóm tắt (≥ 1100 px). Chưa đăng nhập: đầu trang đơn giản (đăng nhập / tạo tài khoản).
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { clearLanguageCache } from '../hooks/useLanguageInfo'
@@ -14,6 +14,14 @@ import { NARROW_MAX_PX, RIGHT_RAIL_MIN_PX } from '../lib/nav'
 import { readFlag, writeFlag } from '../lib/prefs'
 import { RightRail, TopBar } from './nav/Bars'
 import { BottomTabs, SideNav } from './nav/Navigation'
+
+/** H1: "Bỏ qua điều hướng" — chuyển focus thật vào vùng nội dung (không chỉ đổi #hash trên địa chỉ). */
+function focusMain(event: MouseEvent) {
+  const main = document.getElementById('main')
+  if (!main) return
+  event.preventDefault()
+  main.focus()
+}
 
 /** Xóa mọi trạng thái phía trình duyệt của phiên đăng nhập (token + bộ nhớ tạm). Tùy chọn giao diện được giữ. */
 export function clearClientState() {
@@ -80,22 +88,22 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   if (!loggedIn) {
     return (
       <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Chuyển tới nội dung chính</a>
-        <div id="main">{children}</div>
+        <a href="#main" onClick={focusMain} className="skip-link sr-only focus:not-sr-only">Chuyển tới nội dung chính</a>
+        <div id="main" tabIndex={-1}>{children}</div>
       </div>
     )
   }
 
   return (
     <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">Bỏ qua điều hướng</a>
+      <a href="#main" onClick={focusMain} className="skip-link sr-only focus:not-sr-only">Bỏ qua điều hướng</a>
       <div className={`app-shell ${narrow ? 'is-narrow' : ''}`}>
         {!narrow && <SideNav dueToday={status.dueToday} collapsed={collapsed} learnerName={learnerName} onToggle={toggleCollapsed} onAction={onAction} />}
         <div className="app-main">
           <TopBar status={status} narrow={narrow} onAction={onAction} />
           {notice && <p role="status" className="mx-4 mt-2 text-sm muted-text">{notice}</p>}
           <div className="app-content">
-            <main id="main" className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8">{children}</main>
+            <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8">{children}</main>
             {wide && !isChatRoute && <RightRail status={status} />}
           </div>
         </div>

@@ -227,7 +227,17 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
   background: var(--base-surface); padding: .5rem .85rem; color: var(--base-text); font-weight: 700;
   box-shadow: 0 4px 0 var(--fborder);
 }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* H1: `.sr-only` KHÔNG khai báo ở đây — Tailwind đã có trong @layer utilities. Khai báo ngoài layer sẽ luôn thắng
+   `focus:not-sr-only` và làm liên kết "Bỏ qua điều hướng" chỉ còn 1×1 px khi được focus. */
+.skip-link:focus {
+  position: fixed; left: .75rem; top: .75rem; z-index: 60;
+  display: inline-flex; min-height: 48px; align-items: center;
+  border-radius: 14px; background: var(--base-surface); padding: .5rem 1rem;
+  color: var(--base-text); font-weight: 800;
+  outline: 4px solid var(--brick-blue-shadow); outline-offset: 2px;
+}
+/* Vùng đích chỉ nhận focus do liên kết trên chuyển tới, không phải điều khiển nên không vẽ viền quanh cả trang. */
+#main:focus { outline: none; }
 kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-radius: .45rem; padding: 0 .35rem; font-size: .8rem; background: var(--base-page); }
 
 @media (prefers-reduced-motion: reduce) {
