@@ -405,6 +405,15 @@ def asks_covered_slot(question: str, covered: Mapping[str, str], scenario_id: st
     return ""
 
 
+def suggests_covered_slot(sentence: str, covered: Mapping[str, str], scenario_id: str) -> bool:
+    """Câu mẫu (trong ngoặc kép hoặc sau "You can say:") mời người học nói lại ô đã trả lời. Câu hỏi của giáo viên xét riêng."""
+    if not covered or _is_teacher_question(sentence):
+        return False
+    quoted = re.findall(r'"[^"]*"|“[^”]*”', sentence)
+    parts = quoted or ([sentence] if is_model_sentence(sentence) else [])
+    return any(asks_covered_slot(p, covered, scenario_id) for p in parts)
+
+
 def all_slots_covered(covered: Mapping[str, str], scenario_id: str) -> bool:
     slots = slots_for(scenario_id)
     return bool(slots) and all(s.name in covered for s in slots)
@@ -454,9 +463,13 @@ def enforce_single_final_question(reply: str, asked: Iterable[str], *, max_words
         return EnforceResult(reply, ACTION_NEEDS_REGEN, "repeat", n)
     if asks_covered_slot(question, covered or {}, scenario_id):
         return EnforceResult(reply, ACTION_NEEDS_REGEN, "repeat_slot", n)
+    # Câu mẫu gợi lại ô đã nói: bỏ câu đó, không tốn lần sinh lại.
+    stale = {i for i, s in enumerate(sents[:last]) if suggests_covered_slot(s, covered or {}, scenario_id)}
     if n == 1:
+        if stale:
+            return EnforceResult(" ".join(s for i, s in enumerate(sents) if i not in stale), ACTION_TRIMMED, "model_slot", 1, 1)
         return EnforceResult(reply, ACTION_OK, "", 1, 1)
-    before = [s for i, s in enumerate(sents[:last]) if i not in q_idx]
+    before = [s for i, s in enumerate(sents[:last]) if i not in q_idx and i not in stale]
     notes = sents[last + 1:]
     body = _fit_words(before, " ".join([question, *notes]), max_words)
     if body is None:
@@ -488,9 +501,11 @@ def regen_instruction(reason: str, asked: Iterable[str], *, json_broken: bool = 
             f"exactly ONE NEW question as the last sentence. Questions already asked (do not repeat): {asked_text}")
 
 
-def fallback_reply(reply: str, question: str, max_words: int) -> str:
+def fallback_reply(reply: str, question: str, max_words: int, covered: Mapping[str, str] | None = None,
+                   scenario_id: str = "") -> str:
     """Giữ phần nhận xét ngắn (không phải câu hỏi của giáo viên) rồi ghép câu hỏi soạn sẵn; luôn đúng 1 câu hỏi ở cuối."""
-    keep = [s for s in split_sentences(reply) if not _is_teacher_question(s) and not _is_note(s)]
+    keep = [s for s in split_sentences(reply) if not _is_teacher_question(s) and not _is_note(s)
+            and not suggests_covered_slot(s, covered or {}, scenario_id)]
     body = _fit_words(keep, question, max_words) or []
     return " ".join([*body, question])
 

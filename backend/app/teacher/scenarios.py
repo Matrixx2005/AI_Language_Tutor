@@ -224,6 +224,23 @@ SLOTS: dict[str, tuple[Slot, ...]] = {
 }
 
 
+# Ô tương ứng với từng bước trong GUIDES (cùng thứ tự; None = bước không gắn ô): ô đã nói thì bỏ bước đó khỏi prompt.
+STEP_SLOTS: dict[str, tuple[str | None, ...]] = {
+    "introduce_yourself": ("hobby", "colour", "animal", "weekend", None),
+    "ordering_food": ("food", "drink", None, "dessert", "payment"),
+    "at_school": ("subject", None, "break", None, "homework"),
+    "asking_directions": ("place", None, None, None, None),
+    "family": ("members", None, "together", None, None),
+}
+
+
+def remaining_steps(scenario_id: str, covered) -> tuple[str, ...]:
+    """Các bước hội thoại còn lại sau khi bỏ bước thuộc ô người học đã nói."""
+    steps = guide_for(scenario_id)[1]
+    owners = STEP_SLOTS.get(scenario_id, (None,) * len(steps))
+    return tuple(step for step, slot in zip(steps, owners, strict=True) if slot is None or slot not in covered)
+
+
 def slots_for(scenario_id: str) -> tuple[Slot, ...]:
     return SLOTS.get(scenario_id, ())
 

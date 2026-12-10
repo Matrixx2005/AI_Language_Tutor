@@ -29,7 +29,7 @@ from app.models import TeacherSession, TeacherTurn, User
 from app.services import learning
 from app.teacher import logic
 from app.learning.error_hints import get_error_hint
-from app.teacher.scenarios import BY_ID, FREE_TOPIC, available_scenarios, get_scenario, guide_for
+from app.teacher.scenarios import BY_ID, FREE_TOPIC, available_scenarios, get_scenario, guide_for, remaining_steps
 
 logger = logging.getLogger("app.teacher")
 SERVICE_BUSY_MESSAGE = "Hệ thống đang bận. Vui lòng thử lại sau ít phút."
@@ -211,9 +211,12 @@ def _format_allowed_error_codes(config) -> str:
     return ", ".join(f"{t.id} ({t.name_vi})" for t in config.error_taxonomy)
 
 
-def _system_prompt(row: TeacherSession, scenario, config, asked: list[str] | None = None) -> str:
+def _system_prompt(row: TeacherSession, scenario, config, asked: list[str] | None = None,
+                   covered: dict[str, str] | None = None) -> str:
     name = "teacher_child_v1" if row.age_group == "child" else "teacher_v1"
-    roles, steps = guide_for(scenario.scenario_id)
+    roles, _ = guide_for(scenario.scenario_id)
+    # Bỏ bước thuộc ô đã nói: nếu vẫn liệt kê "drink", prompt tự mâu thuẫn với khối "Already told by the learner".
+    steps = remaining_steps(scenario.scenario_id, covered or {})
     asked_text = " | ".join(asked or []) or "none yet"
     goals = "; ".join(g.get("label_vi", "") + (f" [{', '.join(g['words'])}]" if g.get("words") else "") for g in (row.goals or []))
     return render_prompt(row.language_code, name, level_code=row.level_code, scenario_title=scenario.title_vi,
@@ -289,7 +292,7 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     # H5: ô thông tin người học đã nói — tính lại từ các lượt đã lưu + tin hiện tại, không thêm cột DB.
     covered = logic.covered_slots([*(t.content for t in turns if t.role == "user" and t.status == "ok"), safe_content],
                                   scenario.scenario_id)
-    system_prompt = _system_prompt(row, scenario, config, asked) + logic.told_block(covered)
+    system_prompt = _system_prompt(row, scenario, config, asked, covered) + logic.told_block(covered)
     canary = make_session_canary(row.session_id)
     system_prompt += f"\n<!-- internal:{canary} -->"
     next_index = max((t.turn_index for t in turns), default=0) + 1
@@ -349,7 +352,7 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
             logger.warning("teacher regen_skipped session=%s code=%s", session_id, error.code)
         if (not parsed.structured) or check.action not in (logic.ACTION_OK, logic.ACTION_TRIMMED):
             question = logic.fallback_question(scenario.scenario_id, row.turn_count + 1, asked, row.age_group, covered)
-            check = logic.EnforceResult(logic.fallback_reply(reply, question, max_words), logic.ACTION_FALLBACK,
+            check = logic.EnforceResult(logic.fallback_reply(reply, question, max_words, check_covered, scenario.scenario_id), logic.ACTION_FALLBACK,
                                         check.reason or regen_category, check.questions_before, 1)
         else:  # lần sinh lại đạt (structured=True và câu hỏi ok/trimmed) → ghi nhận là "regen"
             check = logic.EnforceResult(check.reply, "regen", regen_category, check.questions_before, 1)
