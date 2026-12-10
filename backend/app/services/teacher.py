@@ -207,7 +207,11 @@ def get_session(db: Session, user: User, session_id: uuid.UUID) -> dict:
     return session_state(db, row)
 
 
-def _system_prompt(row: TeacherSession, scenario, codes: tuple[str, ...], asked: list[str] | None = None) -> str:
+def _format_allowed_error_codes(config) -> str:
+    return ", ".join(f"{t.id} ({t.name_vi})" for t in config.error_taxonomy)
+
+
+def _system_prompt(row: TeacherSession, scenario, config, asked: list[str] | None = None) -> str:
     name = "teacher_child_v1" if row.age_group == "child" else "teacher_v1"
     roles, steps = guide_for(scenario.scenario_id)
     asked_text = " | ".join(asked or []) or "none yet"
@@ -215,7 +219,8 @@ def _system_prompt(row: TeacherSession, scenario, codes: tuple[str, ...], asked:
     return render_prompt(row.language_code, name, level_code=row.level_code, scenario_title=scenario.title_vi,
                          scenario_brief=scenario.brief_en, goals=goals or "keep the conversation going",
                          allowed_words=", ".join(scenario.words_for(row.level_code)),
-                         max_words=str(logic.max_reply_words(row.age_group)), allowed_error_codes=", ".join(codes),
+                         max_words=str(logic.max_reply_words(row.age_group)),
+                         allowed_error_codes=_format_allowed_error_codes(config),
                          roles=roles, steps=" -> ".join(steps), asked_questions=asked_text)
 
 
@@ -279,7 +284,7 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     turns = _turns(db, row.session_id)
     history = _history(turns)
     asked = logic.asked_questions([t.content for t in turns if t.role == "teacher" and t.status == "ok"])
-    system_prompt = _system_prompt(row, scenario, codes, asked)
+    system_prompt = _system_prompt(row, scenario, config, asked)
     canary = make_session_canary(row.session_id)
     system_prompt += f"\n<!-- internal:{canary} -->"
     effective = (content or "").strip() or logic.SILENCE_TOKEN
@@ -311,16 +316,19 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     parsed, reply, blocked = _parse_and_filter(result, codes, row.age_group, canary)
     check_asked = logic.asked_for_check(asked, effective)
     check = logic.enforce_single_final_question(reply, check_asked, max_words=max_words)
-    questions_before, regen_reason, llm_calls = check.questions_before, "", 1
-    if check.action == logic.ACTION_NEEDS_REGEN:
-        # Sinh lại ĐÚNG 1 lần (trần cứng: không có vòng lặp); lỗi/hết hạn mức ở lần này → dùng câu hỏi soạn sẵn ngay.
-        regen_reason = check.reason
+    regen_category = logic.classify_regen_reason(structured=parsed.structured, check_action=check.action)
+    questions_before, regen_reason, llm_calls = check.questions_before, regen_category, 1
+    if regen_category:
+        # Sinh lại ĐÚNG 1 lần cho JSON hỏng, sai quy tắc câu hỏi, hoặc cả hai (trần cứng 2 lời gọi/lượt).
+        q_problem = check.reason if check.action == logic.ACTION_NEEDS_REGEN else ""
+        logger.info("teacher regen_triggered session=%s reason=%s detail=%s",
+                    str(session_id)[:8], regen_category, q_problem or "-")
         try:
             _enforce_llm_limits(db, user, limits, settings, consumes_quota)
             llm_calls = 2
             regen = TrackedLLM(llm, db, purpose="rewrite", user_id=user_id, language_code=lang)  # CHECK purpose: không migration
-            result2 = regen.generate(LLMRequest(system_prompt=system_prompt + logic.regen_instruction(check.reason, asked),
-                                                messages=request.messages))
+            extra = logic.regen_instruction(q_problem, asked, json_broken=(not parsed.structured))
+            result2 = regen.generate(LLMRequest(system_prompt=system_prompt + extra, messages=request.messages))
             # corrections/explain_vi lấy từ lời gọi được dùng SAU CÙNG (lần sinh lại) — không cộng dồn hai lần.
             result, (parsed, reply, blocked) = result2, _parse_and_filter(result2, codes, row.age_group, canary)
             check = logic.enforce_single_final_question(reply, check_asked, max_words=max_words)
@@ -331,12 +339,12 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
             logger.warning("teacher regen_llm_error session=%s code=%s", session_id, error.code)
         except AppError as error:  # ngưỡng hệ thống/tạm khóa → không gọi lần 2
             logger.warning("teacher regen_skipped session=%s code=%s", session_id, error.code)
-        if check.action not in (logic.ACTION_OK, logic.ACTION_TRIMMED):
+        if (not parsed.structured) or check.action not in (logic.ACTION_OK, logic.ACTION_TRIMMED):
             question = logic.fallback_question(scenario.scenario_id, row.turn_count + 1, asked, row.age_group)
             check = logic.EnforceResult(logic.fallback_reply(reply, question, max_words), logic.ACTION_FALLBACK,
-                                        check.reason, check.questions_before, 1)
-        else:  # lần sinh lại đạt (ok hoặc trimmed) → ghi nhận là "regen"
-            check = logic.EnforceResult(check.reply, "regen", regen_reason, check.questions_before, 1)
+                                        check.reason or regen_category, check.questions_before, 1)
+        else:  # lần sinh lại đạt (structured=True và câu hỏi ok/trimmed) → ghi nhận là "regen"
+            check = logic.EnforceResult(check.reply, "regen", regen_category, check.questions_before, 1)
     reply = check.reply
     corrections = [] if blocked else [
         {"wrong": redact_pii(c.wrong), "right": redact_pii(c.right), "code": c.code,
@@ -368,7 +376,7 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
                 questions_before, check.questions_after, llm_calls)
     return {"reply": reply, "corrections": corrections, "turn_count": row.turn_count, "max_turns": limit,
             "locked": row.turn_count >= limit, "pii_redacted": pii_redacted, "structured": parsed.structured,
-            "question_check": check.action}
+            "question_check": check.action, "regen_reason": regen_category or None}
 
 
 def end_session(db: Session, user: User, session_id: uuid.UUID) -> dict:

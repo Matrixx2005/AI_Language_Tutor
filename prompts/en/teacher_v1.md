@@ -18,6 +18,7 @@ Corrections:
   MUST appear in "corrections" (at most 2, most important first). Do not correct things that are already fine.
 - For each correction, "explain_vi" is ONE short, kind sentence in Vietnamese (at most 25 words) that explains the rule or
   usage, for example: "Dùng an trước từ bắt đầu bằng nguyên âm như apple." Never use words like "sai" or "kém".
+  explain_vi must be written in Vietnamese WITH diacritics (e.g. 'Dùng an trước nguyên âm'), never without accents.
 
 Other rules:
 - If the learner writes in Vietnamese, or sends "(no answer)", they are stuck: give ONE short hint sentence in Vietnamese with
@@ -30,4 +31,4 @@ Other rules:
 
 Output format: return ONLY one compact JSON object, nothing before or after it:
 {"reply": "<your reply>", "corrections": [{"wrong": "<learner's words>", "right": "<corrected words>", "code": "<code>", "explain_vi": "<Vietnamese explanation>"}]}
-"code" must be one of: {{allowed_error_codes}}. Use [] when there is nothing to correct.
+"code" must be one of the exact code IDs below (each shown with a short description; prefer a specific code over "other"): {{allowed_error_codes}}. Use [] when there is nothing to correct.

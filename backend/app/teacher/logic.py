@@ -206,6 +206,20 @@ _WORD_RE = re.compile(r"[a-z0-9']+")
 REPEAT_THRESHOLD = 0.7
 
 ACTION_OK, ACTION_TRIMMED, ACTION_NEEDS_REGEN, ACTION_FALLBACK = "ok", "trimmed", "needs_regen", "fallback"
+REGEN_QUESTION_CHECK, REGEN_JSON_BROKEN, REGEN_BOTH = "question_check", "json_broken", "both"
+
+
+def classify_regen_reason(*, structured: bool, check_action: str) -> str:
+    """Lý do cần dùng lần sinh lại duy nhất của lượt: '' | 'question_check' | 'json_broken' | 'both'."""
+    bad_json = not structured
+    bad_q = check_action == ACTION_NEEDS_REGEN
+    if bad_json and bad_q:
+        return REGEN_BOTH
+    if bad_json:
+        return REGEN_JSON_BROKEN
+    if bad_q:
+        return REGEN_QUESTION_CHECK
+    return ""
 
 
 def split_sentences(reply: str) -> list[str]:
@@ -366,11 +380,25 @@ def enforce_single_final_question(reply: str, asked: Iterable[str], *, max_words
     return EnforceResult(" ".join([*body, question, *notes]), ACTION_TRIMMED, "multiple_questions", n, 1)
 
 
-def regen_instruction(reason: str, asked: Iterable[str]) -> str:
-    """Một dòng chỉ dẫn thêm vào cuối system prompt cho lần sinh lại DUY NHẤT."""
+def regen_instruction(reason: str, asked: Iterable[str], *, json_broken: bool = False) -> str:
+    """Một dòng chỉ dẫn thêm vào cuối system prompt cho lần sinh lại DUY NHẤT (gộp cả lỗi JSON hỏng và lỗi câu hỏi nếu có)."""
     problem = {"no_question": "had no question", "repeat": "repeated a question you already asked",
                "question_not_last": "did not end with your question", "too_long": "was too long"}.get(reason, "broke the rules")
     asked_text = " | ".join(asked) or "none yet"
+    if json_broken and reason:
+        return (
+            f"\nYour last reply {problem} AND was invalid/incomplete JSON (corrections were lost). "
+            f'Return ONLY one valid compact JSON object {{"reply": "...", "corrections": [...]}}, include every real learner '
+            f"mistake with Vietnamese explain_vi WITH diacritics, put any model sentence inside double quotes, then ask "
+            f"exactly ONE NEW question as the last sentence. Questions already asked (do not repeat): {asked_text}"
+        )
+    if json_broken:
+        return (
+            "\nYour last output was invalid or incomplete JSON (corrections were lost). "
+            'Return ONLY one valid compact JSON object {"reply": "...", "corrections": [...]}, include every real learner '
+            "mistake with Vietnamese explain_vi WITH diacritics, put any model sentence inside double quotes, then ask "
+            f"exactly ONE NEW question as the last sentence. Questions already asked (do not repeat): {asked_text}"
+        )
     return (f"\nYour last reply {problem}. Rewrite it: react briefly, put any model sentence inside double quotes, then ask "
             f"exactly ONE NEW question as the last sentence. Questions already asked (do not repeat): {asked_text}")
 
