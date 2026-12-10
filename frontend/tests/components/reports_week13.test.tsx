@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { api, ApiRequestError } from '../../src/api/client'
+import { ActivityChart } from '../../src/components/Charts'
 import { WeaknessReportPanel } from '../../src/components/WeaknessReportPanel'
 import { WEEKLY_LETTER_STORAGE_KEY, WeeklyLetterCard } from '../../src/components/WeeklyLetterCard'
 import { DashboardPage } from '../../src/pages/DashboardPage'
@@ -201,5 +202,46 @@ describe('Tuần 13 Lượt 2 — Điểm cần luyện, Biểu đồ 5 trục &
     await waitFor(() => expect(api.weeklyLetter).toHaveBeenCalled())
     expect(screen.queryByTestId('weekly-letter-card')).toBeNull()
     expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('G7: chữ trục biểu đồ Tiến bộ >= 12 px vẫn giữ bảng thay thế và liên kết Lỗi của tôi có lớp vùng bấm >= 44 px', async () => {
+    const { unmount } = render(
+      <MemoryRouter>
+        <ActivityChart data={[{ date: '2026-12-01', attempts: 3, correct: 2 }, { date: '2026-12-02', attempts: 4, correct: 4 }]} />
+        <WeaknessReportPanel report={SAMPLE_REPORT} />
+      </MemoryRouter>,
+    )
+
+    const axisLabels = screen.getByTestId('activity-axis-labels')
+    expect(axisLabels.className).toContain('text-xs')
+    expect(axisLabels.className).not.toContain('text-[11px]')
+
+    const radarTexts = Array.from(screen.getByTestId('weakness-radar-svg').querySelectorAll('text'))
+    expect(radarTexts.length).toBe(5)
+    for (const node of radarTexts) {
+      expect(Number(node.getAttribute('font-size'))).toBeGreaterThanOrEqual(12)
+    }
+    expect(screen.getByRole('table', { name: 'Bảng mức nắm bài theo 5 nhóm gợi ý' })).toBeTruthy()
+    unmount()
+
+    vi.spyOn(api, 'getLanguage').mockResolvedValue({ language_code: 'en', display_name: 'English', display_name_vi: 'Tiếng Anh', levels: [], error_types: [], lessons: [] })
+    vi.spyOn(api, 'weeklyLetter').mockRejectedValue(new ApiRequestError('off', 404, 'weekly_letter_disabled'))
+    vi.spyOn(api, 'todayPlan').mockRejectedValue(new ApiRequestError('empty', 404, 'not_found'))
+    vi.spyOn(api, 'learnRecommendations').mockResolvedValue({ level: 'A1', recommendations: [], lesson_statuses: {} })
+    vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
+    vi.spyOn(api, 'nextExercise').mockResolvedValue({
+      exercise_id: 'ex-g7-1',
+      language_code: 'en',
+      level_code: 'A1',
+      exercise_type: 'mcq',
+      topic: 'articles',
+      document_id: 'gram-en-a1-articles-003',
+      prompt: { question: 'I want ___ apple.', options: ['an', 'a', 'the', 'two'] },
+      reason: { code: 'weak_topic', topic: 'articles', mastery: 0.3 },
+    } as never)
+
+    render(<MemoryRouter><LearnPage /></MemoryRouter>)
+    const errLink = await screen.findByRole('link', { name: 'Lỗi của tôi' })
+    expect(errLink.className).toContain('inline-touch-link')
   })
 })

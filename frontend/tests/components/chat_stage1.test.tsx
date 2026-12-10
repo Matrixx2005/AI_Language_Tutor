@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter } from 'react-router-dom'
 import { api } from '../../src/api/client'
 import { ChatTutorCards } from '../../src/components/ChatTutorCards'
+import { COMPOSER_MAX_ROWS, composerRows } from '../../src/lib/chat'
 import { CHAT_SCALE_STORAGE_KEY, isSourceQuery, parseTutorResponseCards } from '../../src/lib/chatCards'
 import { ChatPage } from '../../src/pages/ChatPage'
 
@@ -164,5 +165,50 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
       assistant_message: { message_id: 'a2', role: 'assistant', status: 'ok', content: 'Sửa thành She goes to school.', sources: [], created_at: '' },
     })
     await screen.findByText('Sửa thành She goes to school.')
+  })
+
+  it('G7: ô soạn tin Chat thu gọn 1 dòng khi trống/chưa focus, mở rộng khi focus hoặc gõ và không vượt 3 dòng', async () => {
+    expect(COMPOSER_MAX_ROWS).toBe(3)
+    expect(composerRows('', false)).toBe(1)
+    expect(composerRows('', true)).toBe(2)
+    expect(composerRows('Line 1\nLine 2\nLine 3\nLine 4\nLine 5', true)).toBe(3)
+    expect(composerRows('Line 1\nLine 2\nLine 3\nLine 4\nLine 5', false)).toBe(3)
+
+    vi.spyOn(api, 'getMyProfile').mockResolvedValue({ current_level_code: 'A1' } as never)
+    vi.spyOn(api, 'getRagConfig').mockResolvedValue({ default_mode: 'llm_only', modes: ['llm_only', 'hybrid'] } as never)
+    vi.spyOn(api, 'chatQuickReplies').mockResolvedValue({ tutor_mode: 'free_chat', quick_replies: [] })
+    vi.spyOn(api, 'listChatSessions').mockResolvedValue([])
+
+    render(
+      <MemoryRouter initialEntries={['/chat']}>
+        <ChatPage />
+      </MemoryRouter>,
+    )
+    await screen.findByText(/Gia sư tiếng Anh · trình độ A1/)
+
+    const form = screen.getByTestId('chat-composer-form')
+    const textarea = screen.getByLabelText(/Hỏi quy tắc ngữ pháp/) as HTMLTextAreaElement
+
+    // Trống & chưa focus -> gọn 1 dòng
+    expect(form.getAttribute('data-compact')).toBe('true')
+    expect(textarea.getAttribute('rows')).toBe('1')
+    expect(textarea.className).toContain('min-h-12')
+    expect(textarea.className).toContain('h-12')
+
+    // Focus -> mở rộng
+    fireEvent.focus(textarea)
+    expect(form.getAttribute('data-compact')).toBe('false')
+    expect(textarea.getAttribute('rows')).toBe('2')
+
+    // Gõ 6 dòng -> tối đa 3 dòng, không vượt 3 dòng
+    fireEvent.change(textarea, { target: { value: 'D1\nD2\nD3\nD4\nD5\nD6' } })
+    expect(Number(textarea.getAttribute('rows'))).toBe(3)
+    expect(textarea.className).toContain('max-h-[6.25rem]')
+
+    // Xóa hết & blur -> thu gọn lại 1 dòng
+    fireEvent.change(textarea, { target: { value: '' } })
+    fireEvent.blur(textarea)
+    expect(form.getAttribute('data-compact')).toBe('true')
+    expect(textarea.getAttribute('rows')).toBe('1')
   })
 })

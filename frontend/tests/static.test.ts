@@ -170,3 +170,37 @@ test('chữ hiển thị cho người học KHÔNG có "sai/kém/yếu" (trừ �
 test('trang Lỗi làm dịu mô tả taxonomy (languages/en.yaml đóng băng, không sửa được) trước khi hiển thị', () => {
   assert.match(read('pages/ErrorsPage.tsx'), /softenFeedbackVi\(g\.description\)/)
 })
+
+test('G7: cỡ chữ trục biểu đồ ở Tiến bộ >= 12 px (không còn 11 px)', () => {
+  const charts = read('components/Charts.tsx')
+  assert.doesNotMatch(charts, /text-\[(?:9|10|11)(?:\.\d+)?px\]/)
+  assert.match(charts, /data-testid="activity-axis-labels" className="[^"]*\btext-xs\b/)
+
+  const radar = read('components/WeaknessReportPanel.tsx')
+  const sizes = Array.from(radar.matchAll(/fontSize="([\d.]+)"/g), (m) => Number(m[1]))
+  assert.ok(sizes.length > 0, 'WeaknessReportPanel phải khai báo fontSize cho chữ trục SVG')
+  for (const sz of sizes) {
+    assert.ok(sz >= 12, `fontSize=${sz} trên trục SVG nhỏ hơn 12`)
+  }
+})
+
+test('G7: liên kết trong dòng chữ ("Lỗi của tôi", chính sách) dùng .inline-touch-link có min-height >= 44 px', () => {
+  const css = read('styles/tokens.css')
+  const block = css.match(/\.inline-touch-link\s*\{([^}]*)\}/)
+  assert.ok(block, 'Thiếu lớp .inline-touch-link trong tokens.css')
+  assert.match(block[1], /display:\s*inline-flex/)
+  const minH = block[1].match(/min-height:\s*(\d+)px/)
+  assert.ok(minH && Number(minH[1]) >= 44, 'min-height của .inline-touch-link phải >= 44px')
+
+  assert.match(read('pages/LearnPage.tsx'), /<Link to="\/errors" className="[^"]*\binline-touch-link\b[^"]*">\s*Lỗi của tôi\s*<\/Link>/)
+})
+
+test('G7: ô soạn tin Chat neo trên tab đáy màn hẹp (safe-area) và giới hạn tối đa 3 dòng', () => {
+  const css = read('styles/tokens.css')
+  assert.match(css, /\.app-shell\.is-narrow\s+\.chat-composer\s*\{\s*bottom:\s*calc\([^;]*env\(safe-area-inset-bottom\)\)/)
+  const chatLib = read('lib/chat.ts')
+  assert.match(chatLib, /export const COMPOSER_MAX_ROWS = 3\b/)
+  const chatPage = read('pages/ChatPage.tsx')
+  assert.match(chatPage, /rows=\{activeRows\}/)
+  assert.match(chatPage, /isComposerCompact \? 'h-12 max-h-12 overflow-hidden' : 'max-h-\[6\.25rem\] overflow-y-auto'/)
+})
