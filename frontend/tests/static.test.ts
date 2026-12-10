@@ -247,3 +247,27 @@ test('H1: liên kết bỏ qua hiện rõ khi focus — kích thước, nền, v
   const z = Array.from(css.matchAll(/z-index:\s*(\d+)/g), (m) => Number(m[1]))
   assert.equal(num(/z-index:\s*(\d+)/), Math.max(...z), 'liên kết bỏ qua phải nằm trên cùng')
 })
+
+test('H2: nút "Xem dạng bảng" có vùng bấm >= 44 px (min-h-11 = 2,75rem)', () => {
+  const m = read('components/Charts.tsx').match(/<summary className="([^"]*)">Xem dạng bảng<\/summary>/)
+  assert.ok(m, 'thiếu <summary>Xem dạng bảng')
+  const min = m[1].split(/\s+/).map((c) => c.match(/^min-h-(\d+)$/)?.[1]).find(Boolean)
+  assert.ok(min && Number(min) >= 11, m[1])
+})
+
+test('H2: khung soạn Chat chừa đúng chiều cao tab đáy + safe-area (cùng một biến CSS)', () => {
+  const css = read('styles/tokens.css')
+  const h = Number(css.match(/--bottom-tabs-h:\s*([\d.]+)rem/)?.[1] ?? 0)
+  assert.ok(h * 16 >= 92, `--bottom-tabs-h quá thấp: ${h}rem`)
+  const full = /calc\(var\(--bottom-tabs-h\)\s*\+\s*env\(safe-area-inset-bottom\)\)/
+  const composer = css.match(/\.app-shell\.is-narrow\s+\.chat-composer\s*\{([^}]*)\}/)?.[1] ?? ''
+  assert.match(composer, new RegExp(`bottom:\\s*${full.source}`))
+  const tabs = css.match(/\.bottom-tabs\s*\{([^}]*)\}/)?.[1] ?? ''
+  assert.match(tabs, new RegExp(`min-height:\\s*${full.source}`))
+})
+
+test('H2: ô soạn trống, chưa focus dùng placeholder ngắn (vừa 1 dòng ở 360 px)', () => {
+  const m = read('pages/ChatPage.tsx').match(/placeholder=\{isComposerCompact \? '([^']+)' : quickMode\.placeholder\}/)
+  assert.ok(m, 'placeholder phải ngắn khi ô soạn thu gọn')
+  assert.ok(m[1].length <= 24, m[1])
+})
