@@ -173,7 +173,7 @@ def test_copy_db_with_consent_flag_runs_cleanly_with_patched_fake_llm(monkeypatc
     init_calls: list[tuple[str, int]] = []
     replies = [
         Reply(json.dumps({"reply": "Great choice! What size would you like?", "corrections": []})),
-        Reply(json.dumps({"reply": "Chicken noodles noted! Would you like anything to drink?", "corrections": []})),
+        Reply(json.dumps({"reply": "Chicken noodles noted! Do you want them hot or mild?", "corrections": []})),
         Reply(json.dumps({"reply": "That is ten dollars. Would you like any dessert?", "corrections": []})),
         Reply(json.dumps({"reply": "Here is your bill. Will you pay by cash or card?", "corrections": []})),
     ]
