@@ -64,7 +64,8 @@ def main() -> int:
         j("You would like rice. What drink do you want?", [{"wrong": "I want rice", "right": "I would like rice", "code": "word_choice_literal"}]),
         j("An apple juice, nice! Do you want soup too?", [{"wrong": "a apple juice", "right": "an apple juice", "code": "article"}]),
         Reply('{"reply": "Yes, the soup is hot. What', truncated=True),  # JSON bị cắt dở → không được lộ ra
-        j("She likes noodles. What does she want to drink?", [{"wrong": "She like", "right": "She likes", "code": "subject_verb_agreement"},
+        j("Hot soup, yes! What size would you like?"),  # G5: lần sinh lại duy nhất cứu lượt JSON hỏng
+        j("She likes noodles. Is your sister hungry now?", [{"wrong": "She like", "right": "She likes", "code": "subject_verb_agreement"},
                                                              {"wrong": "x", "right": "y", "code": "invented_code"}]),
         j("Here is the bill. Thank you! Anything else?", [{"wrong": "a apple", "right": "an apple", "code": "article"}]),
     ]
@@ -115,7 +116,7 @@ def main() -> int:
                 print(f"           giáo viên: {body.get('reply')!r} · sửa lỗi={[c['code'] for c in body.get('corrections', [])]} "
                       f"· {body.get('turn_count')}/{body.get('max_turns')} · pii_redacted={body.get('pii_redacted')}")
                 check(r.status_code == 200 and "{" not in body["reply"] and '"reply"' not in body["reply"], f"lượt {i}: 200 và không lộ JSON thô")
-            check(len(fake.calls) == 5, f"đúng 5 lời gọi LLM cho 5 lượt (thực tế {len(fake.calls)})")
+            check(len(fake.calls) == 6, f"đúng 6 lời gọi LLM cho 5 lượt: lượt 3 JSON hỏng nên sinh lại 1 lần (thực tế {len(fake.calls)})")
             check("me@example.com" not in fake.calls[-1].request.messages[-1].content, "email bị che trước khi gửi LLM")
             end = http.post(f"/teacher/sessions/{s['session_id']}/end", headers=h).json()
             summ = end["summary"]
