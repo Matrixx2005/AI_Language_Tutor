@@ -11,12 +11,12 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from app.llm.tutor_v2 import looks_like_raw_json
-from app.teacher.scenarios import CLOSING_QUESTIONS, FREE_TOPIC_ID, STEP_QUESTIONS, Goal, Scenario
+from app.teacher.scenarios import CLOSING_QUESTIONS, FREE_TOPIC_ID, STEP_QUESTIONS, Goal, Scenario, slots_for
 
 MAX_TURNS_ADULT = 12
 MAX_TURNS_CHILD = 8
@@ -329,6 +329,87 @@ def is_repeat_question(q: str, asked: Iterable[str], threshold: float = REPEAT_T
     return False
 
 
+# ---------- Lượt 5 (H5): ô thông tin người học đã nói ----------
+
+_REQUEST_STARTS = ("can i", "can we", "could i", "could we", "may i", "may we")
+
+
+def _singular(word: str) -> str:
+    """Số nhiều → số ít, quy tắc đơn giản (noodles → noodle, dishes → dish, hobbies → hobby); đủ cho từ A1–B1."""
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 4 and word.endswith(("ches", "shes", "xes", "sses")):
+        return word[:-2]
+    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
+def _tokens(text: str) -> list[str]:
+    return [_singular(w) for w in _WORD_RE.findall(str(text or "").casefold().replace("’", "'"))]
+
+
+def _find_phrase(tokens: list[str], phrase: str) -> int:
+    """Vị trí của cụm từ trong câu (khớp TRỌN từng từ, không phân biệt số ít/nhiều); không có → -1."""
+    want = _tokens(phrase)
+    return next((i for i in range(len(tokens) - len(want) + 1) if tokens[i:i + len(want)] == want), -1)
+
+
+def covered_slots(user_texts: Iterable[str], scenario_id: str) -> dict[str, str]:
+    """Ô thông tin người học đã nói: {tên ô: từ khóa đã nhắc}. Thuần, tất định, không LLM, không lưu DB.
+
+    - Khớp trọn từ/cụm từ (không khớp chuỗi con: "price" không phải "rice"); trong một tin lấy cụm xuất hiện sớm nhất, dài nhất.
+    - Tin sau ghi đè tin trước (người học đổi ý).
+    - Câu người học HỎI ("What desserts do you have?") không tính là đã trả lời, trừ lời xin ("Can I have the bill?")
+      và ô khai báo `from_questions`.
+    Giới hạn: chỉ so từ, không hiểu phủ định ("I don't like milk" vẫn tính là đã nói về đồ uống)."""
+    found: dict[str, str] = {}
+    for text in user_texts:
+        sentences = [(_tokens(s), s.rstrip("\"”)").endswith("?")) for s in split_sentences(text)]
+        for slot in slots_for(scenario_id):
+            hits: list[tuple[int, int, int, str]] = []
+            for n, (tokens, is_question) in enumerate(sentences):
+                asking = is_question and not " ".join(tokens).startswith(_REQUEST_STARTS)
+                if asking and not slot.from_questions:
+                    continue
+                for word in slot.keywords:
+                    at = _find_phrase(tokens, word)
+                    if at >= 0:
+                        hits.append((n, at, -len(_tokens(word)), word))
+            if hits:
+                found[slot.name] = min(hits)[3]
+    return found
+
+
+def told_block(covered: Mapping[str, str]) -> str:
+    """Khối thêm vào prompt; rỗng khi người học chưa nói ô nào. Giá trị chỉ là từ khóa soạn sẵn, không phải lời người học."""
+    if not covered:
+        return ""
+    facts = "; ".join(f"{name}={word}" for name, word in covered.items())
+    return f"\nAlready told by the learner (do NOT ask about these again): {facts}"
+
+
+def asks_covered_slot(question: str, covered: Mapping[str, str], scenario_id: str) -> str:
+    """Tên ô đã trả lời mà câu hỏi này hỏi lại; không có → ""."""
+    tokens = _tokens(question)
+    for slot in slots_for(scenario_id):
+        told = covered.get(slot.name)
+        if not told:
+            continue
+        if any(_find_phrase(tokens, t) >= 0 for t in slot.topics):
+            return slot.name
+        # Hỏi lựa chọn khác của cùng ô mà không nhắc tới món người học đã chọn ("What size juice?" là câu hỏi tiếp hợp lệ).
+        if slot.options_are_topics and not set(_tokens(told)) & set(tokens) and any(
+                _find_phrase(tokens, k) >= 0 for k in slot.keywords):
+            return slot.name
+    return ""
+
+
+def all_slots_covered(covered: Mapping[str, str], scenario_id: str) -> bool:
+    slots = slots_for(scenario_id)
+    return bool(slots) and all(s.name in covered for s in slots)
+
+
 def _words(text: str) -> int:
     return len(text.split())
 
@@ -350,13 +431,14 @@ def _fit_words(keep: list[str], question: str, max_words: int) -> list[str] | No
     return body if _words(" ".join([*body, question])) <= max_words else None
 
 
-def enforce_single_final_question(reply: str, asked: Iterable[str], *, max_words: int = 40) -> EnforceResult:
+def enforce_single_final_question(reply: str, asked: Iterable[str], *, max_words: int = 40,
+                                  covered: Mapping[str, str] | None = None, scenario_id: str = "") -> EnforceResult:
     """Đúng 1 câu hỏi của giáo viên, ở cuối (sau nó chỉ được có ghi chú trong ngoặc đơn), không lặp.
 
     - ok: đạt sẵn (không sửa gì, kể cả số từ — số từ vẫn do prompt quy định như trước).
     - trimmed: ≥ 2 câu hỏi → giữ câu hỏi CUỐI, bỏ các câu hỏi khác (giữ nhận xét/câu mẫu); sau đó vượt max_words
       thì bỏ câu nhận xét từ đầu, không bao giờ cắt câu hỏi.
-    - needs_regen: không có câu hỏi / câu hỏi cuối bị lặp / câu hỏi không nằm cuối / cắt rồi vẫn không vừa.
+    - needs_regen: không có câu hỏi / câu hỏi cuối bị lặp (giống câu cũ, hoặc hỏi lại ô đã trả lời) / câu hỏi không nằm cuối / cắt rồi vẫn không vừa.
     """
     asked = list(asked)
     sents = split_sentences(reply)
@@ -370,6 +452,8 @@ def enforce_single_final_question(reply: str, asked: Iterable[str], *, max_words
     question = sents[last]
     if is_repeat_question(question, asked):
         return EnforceResult(reply, ACTION_NEEDS_REGEN, "repeat", n)
+    if asks_covered_slot(question, covered or {}, scenario_id):
+        return EnforceResult(reply, ACTION_NEEDS_REGEN, "repeat_slot", n)
     if n == 1:
         return EnforceResult(reply, ACTION_OK, "", 1, 1)
     before = [s for i, s in enumerate(sents[:last]) if i not in q_idx]
@@ -383,6 +467,7 @@ def enforce_single_final_question(reply: str, asked: Iterable[str], *, max_words
 def regen_instruction(reason: str, asked: Iterable[str], *, json_broken: bool = False) -> str:
     """Một dòng chỉ dẫn thêm vào cuối system prompt cho lần sinh lại DUY NHẤT (gộp cả lỗi JSON hỏng và lỗi câu hỏi nếu có)."""
     problem = {"no_question": "had no question", "repeat": "repeated a question you already asked",
+               "repeat_slot": "asked about something the learner already told you",
                "question_not_last": "did not end with your question", "too_long": "was too long"}.get(reason, "broke the rules")
     asked_text = " | ".join(asked) or "none yet"
     if json_broken and reason:
@@ -415,14 +500,17 @@ def recent_history(turns: list[tuple[str, str]], keep_turns: int = HISTORY_TURNS
     return turns[-2 * keep_turns:] if keep_turns > 0 else []
 
 
-def fallback_question(scenario_id: str, step_index: int, asked: Iterable[str], age_group: str = "adult") -> str:
+def fallback_question(scenario_id: str, step_index: int, asked: Iterable[str], age_group: str = "adult",
+                      covered: Mapping[str, str] | None = None) -> str:
     """Câu hỏi soạn sẵn (scenarios.STEP_QUESTIONS): bước hiện tại; nếu đã hỏi (kể cả diễn đạt gần giống) thì bước kế tiếp
-    chưa hỏi; hết bước thì câu kết thúc nhẹ (CLOSING_QUESTIONS) chưa hỏi; tất cả đã hỏi → câu kết thúc đầu tiên."""
-    asked = list(asked)
+    chưa hỏi; hết bước thì câu kết thúc nhẹ (CLOSING_QUESTIONS) chưa hỏi; tất cả đã hỏi → câu kết thúc đầu tiên.
+    Bỏ qua bước hỏi lại ô người học đã nói (`covered`); đã đủ mọi ô của kịch bản → câu kết thúc."""
+    asked, covered = list(asked), covered or {}
     adult, child = STEP_QUESTIONS.get(scenario_id, STEP_QUESTIONS[FREE_TOPIC_ID])
     steps = child if age_group == "child" else adult
-    for q in (*steps[max(0, step_index):], *CLOSING_QUESTIONS):
-        if not is_repeat_question(q, asked):
+    remaining = () if all_slots_covered(covered, scenario_id) else steps[max(0, step_index):]
+    for q in (*remaining, *CLOSING_QUESTIONS):
+        if not is_repeat_question(q, asked) and not asks_covered_slot(q, covered, scenario_id):
             return q
     return CLOSING_QUESTIONS[0]
 

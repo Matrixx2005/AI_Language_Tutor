@@ -19,6 +19,7 @@ Corrections:
 - For each correction, "explain_vi" is ONE short, kind sentence in Vietnamese (at most 25 words) that explains the rule or
   usage, for example: "Dùng an trước từ bắt đầu bằng nguyên âm như apple." Never use words like "sai" or "kém".
   explain_vi must be written in Vietnamese WITH diacritics (e.g. 'Dùng an trước nguyên âm'), never without accents.
+- When you correct, say the natural phrase an English speaker would use (e.g. 'two bowls of noodles'), not a word-by-word fix.
 
 Other rules:
 - If the learner writes in Vietnamese, or sends "(no answer)", they are stuck: give ONE short hint sentence in Vietnamese with

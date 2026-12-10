@@ -284,11 +284,14 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     turns = _turns(db, row.session_id)
     history = _history(turns)
     asked = logic.asked_questions([t.content for t in turns if t.role == "teacher" and t.status == "ok"])
-    system_prompt = _system_prompt(row, scenario, config, asked)
-    canary = make_session_canary(row.session_id)
-    system_prompt += f"\n<!-- internal:{canary} -->"
     effective = (content or "").strip() or logic.SILENCE_TOKEN
     safe_content, pii_redacted = redact_pii_checked(effective)  # che PII TRƯỚC khi lưu và trước khi gửi LLM
+    # H5: ô thông tin người học đã nói — tính lại từ các lượt đã lưu + tin hiện tại, không thêm cột DB.
+    covered = logic.covered_slots([*(t.content for t in turns if t.role == "user" and t.status == "ok"), safe_content],
+                                  scenario.scenario_id)
+    system_prompt = _system_prompt(row, scenario, config, asked) + logic.told_block(covered)
+    canary = make_session_canary(row.session_id)
+    system_prompt += f"\n<!-- internal:{canary} -->"
     next_index = max((t.turn_index for t in turns), default=0) + 1
     session_id, user_id = row.session_id, user.user_id
     user_row = TeacherTurn(session_id=session_id, turn_index=next_index, role="user", content=safe_content)
@@ -315,7 +318,10 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     max_words = logic.max_reply_words(row.age_group)
     parsed, reply, blocked = _parse_and_filter(result, codes, row.age_group, canary)
     check_asked = logic.asked_for_check(asked, effective)
-    check = logic.enforce_single_final_question(reply, check_asked, max_words=max_words)
+    # Lượt bí được phép hỏi lại câu gần nhất (theo prompt), kể cả khi câu đó thuộc ô đã nói.
+    check_covered = {} if logic.is_stuck_message(effective) else covered
+    check = logic.enforce_single_final_question(reply, check_asked, max_words=max_words, covered=check_covered,
+                                                scenario_id=scenario.scenario_id)
     regen_category = logic.classify_regen_reason(structured=parsed.structured, check_action=check.action)
     questions_before, regen_reason, llm_calls = check.questions_before, regen_category, 1
     if regen_category:
@@ -330,7 +336,8 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
             result2 = regen.generate(LLMRequest(system_prompt=system_prompt + extra, messages=request.messages))
             # corrections/explain_vi lấy từ lời gọi được dùng SAU CÙNG (lần sinh lại) — không cộng dồn hai lần.
             result, (parsed, reply, blocked) = result2, _parse_and_filter(result2, codes, row.age_group, canary)
-            check = logic.enforce_single_final_question(reply, check_asked, max_words=max_words)
+            check = logic.enforce_single_final_question(reply, check_asked, max_words=max_words, covered=check_covered,
+                                                        scenario_id=scenario.scenario_id)
         except LLMError as error:
             regen_error_code = error.code
             cooldown = llm_cooldown_seconds(error.code, error.retry_after, settings.llm_quota_cooldown_seconds)
@@ -341,7 +348,7 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
             regen_error_code = error.code
             logger.warning("teacher regen_skipped session=%s code=%s", session_id, error.code)
         if (not parsed.structured) or check.action not in (logic.ACTION_OK, logic.ACTION_TRIMMED):
-            question = logic.fallback_question(scenario.scenario_id, row.turn_count + 1, asked, row.age_group)
+            question = logic.fallback_question(scenario.scenario_id, row.turn_count + 1, asked, row.age_group, covered)
             check = logic.EnforceResult(logic.fallback_reply(reply, question, max_words), logic.ACTION_FALLBACK,
                                         check.reason or regen_category, check.questions_before, 1)
         else:  # lần sinh lại đạt (structured=True và câu hỏi ok/trimmed) → ghi nhận là "regen"

@@ -178,6 +178,56 @@ CLOSING_QUESTIONS: tuple[str, ...] = ("Do you want to try again?", "Do you want 
                                       "Shall we practise this one more time?")
 
 
+# Lượt 5 (H5): "ô thông tin" của từng kịch bản — người học đã nói rồi thì giáo viên không hỏi lại. Do Claude soạn — CHƯA DUYỆT.
+# `keywords` lấy từ danh sách từ của kịch bản (Scenario.words) cùng vài đồ uống/món tráng miệng rất phổ biến; không có ô nào
+# về thông tin cá nhân (tên thật, tuổi, địa chỉ, trường...). Kịch bản không có ô phù hợp thì không khai báo (nói chuyện tự do).
+@dataclass(frozen=True)
+class Slot:
+    name: str
+    keywords: tuple[str, ...]  # từ người học nói ra → ô đã có thông tin
+    topics: tuple[str, ...]  # từ/cụm trong câu hỏi của giáo viên → đang hỏi ô này
+    options_are_topics: bool = False  # hỏi một lựa chọn KHÁC trong keywords ("Would you like water?") cũng là hỏi lại ô này
+    from_questions: bool = False  # người học trả lời ô này bằng câu hỏi (hỏi đường: "Where is the library?")
+
+
+SLOTS: dict[str, tuple[Slot, ...]] = {
+    "introduce_yourself": (
+        Slot("hobby", ("hobby", "play", "read", "draw", "sing", "music", "sport"), ("like to do", "hobby", "free time")),
+        Slot("colour", ("color", "colour"), ("color", "colour")),
+        Slot("animal", ("animal",), ("animal",)),
+        Slot("weekend", ("weekend",), ("weekend",)),
+    ),
+    "ordering_food": (
+        Slot("drink", ("apple juice", "orange juice", "juice", "water", "tea", "milk", "coffee"),
+             ("drink", "beverage", "thirsty"), options_are_topics=True),
+        Slot("food", ("chicken noodles", "chicken rice", "chicken soup", "noodle soup", "noodles", "rice", "chicken", "soup",
+                      "salad", "bread", "egg"), ("to eat", "main dish", "like to order", "what food", "which food")),
+        Slot("dessert", ("ice cream", "dessert", "fruit", "cake"), ("dessert", "ice cream", "fruit")),
+        Slot("payment", ("bill", "pay", "cash", "card"), ("for the bill", "want the bill", "like the bill", "have the bill")),
+    ),
+    "at_school": (
+        Slot("subject", ("math", "english", "art", "music"), ("which subject", "what subject", "favourite subject", "favorite subject")),
+        Slot("break", ("break", "lunch"), ("break time", "lunch time")),
+        Slot("homework", ("homework", "test"), ("have homework", "like homework", "have a test")),
+    ),
+    "asking_directions": (
+        Slot("place", ("park", "library", "bus stop", "station"),
+             ("want to go", "are you going", "looking for", "which place", "what place"), from_questions=True),
+        Slot("walking", ("walk", "on foot"), ("on foot", "to walk")),
+    ),
+    "family": (
+        Slot("members", ("mother", "father", "sister", "brother", "grandma", "grandpa", "parents", "cousin", "aunt", "uncle"),
+             ("live with", "who is in", "who else")),
+        Slot("cooking", ("cook",), ("who cooks",)),
+        Slot("together", ("together", "visit"), ("together",)),
+    ),
+}
+
+
+def slots_for(scenario_id: str) -> tuple[Slot, ...]:
+    return SLOTS.get(scenario_id, ())
+
+
 def guide_for(scenario_id: str) -> tuple[str, tuple[str, ...]]:
     return GUIDES.get(scenario_id, GUIDES[FREE_TOPIC_ID])
 
