@@ -10,15 +10,20 @@ An toàn (fail-closed):
   được phép tắt chốt chặn DB chính; `--dry-run` chỉ in kế hoạch khi `--db` đã là bản sao hợp lệ, không bao giờ gọi LLM.
 - TRẦN CỨNG số lời gọi thật (`1..8`, mặc định 8) áp ở lớp bọc `BudgetLLM` cho cả lần chạy, kể cả lần sinh lại;
   cũng ở lớp này, nghỉ ≥ 13 giây trước mọi lời gọi thật (trừ lời gọi đầu), kể cả lần sinh lại.
+- H4: mỗi lượt chạy thật được ghi nguyên văn vào docs/tuan-13/gemini_runs/teacher_<ngày giờ UTC>.jsonl (không khóa API, email,
+  user_id thật); `--dry-run` không ghi file nào.
 - Tạo tài khoản giả lập (`is_synthetic`), xóa sau khi chạy. Bật `TEACHER_ENABLED` chỉ trên bản sao cấu hình trong tiến trình.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import re
 import sys
 import time
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,6 +32,7 @@ MAIN_DB = "ai_language_tutor"
 ALLOWED_COPY_DBS: frozenset[str] = frozenset({"ai_language_tutor_mig_copy", "ai_language_tutor_test"})
 MAX_BUDGET = 8
 MIN_PAUSE_SECONDS = 13.0
+RUNS_DIR = ROOT / "docs" / "tuan-13" / "gemini_runs"  # H4: nhật ký nguyên văn từng lần chạy thật (JSONL, không PII)
 
 PLAN: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("adult", "asking_directions", ("Excuse me, where the library is?", "How many minute to walk there?",
@@ -35,6 +41,56 @@ PLAN: tuple[tuple[str, str, tuple[str, ...]], ...] = (
                                 "How much it cost?", "No dessert, thank you. Can I have the bill, please?")),
 )
 PERSONAL = re.compile(r"\b(your (full |real )?name|how old|address|phone|e-?mail|which school|where do you live|password)\b", re.I)
+
+
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_KEY = re.compile(r"\b(?:AIza|AQ\.|sk-|ya29\.)[\w.-]{8,}")
+_UUID = re.compile(r"\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b", re.I)
+
+
+def short_ref(value) -> str:
+    """Mã rút gọn một chiều (8 ký tự băm) thay cho user_id/session_id thật."""
+    return hashlib.sha256(str(value).encode()).hexdigest()[:8]
+
+
+def scrub(value):
+    """Che mọi chuỗi giống email, khóa API hoặc UUID trước khi ghi nhật ký (đệ quy vào list/dict)."""
+    if isinstance(value, str):
+        return _UUID.sub("[id]", _KEY.sub("[key]", _EMAIL.sub("[email]", value)))
+    if isinstance(value, dict):
+        return {k: scrub(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [scrub(v) for v in value]
+    return value
+
+
+def utc_stamp() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+class RunLog:
+    """H4: ghi nguyên văn từng lượt của một lần chạy thật vào một file JSONL MỚI (chế độ "x": không bao giờ ghi đè).
+    Hai lần chạy cùng giây → thêm hậu tố _2, _3… Ghi và flush từng dòng nên lần chạy dừng giữa chừng vẫn còn dữ liệu."""
+
+    def __init__(self, directory: Path, now: datetime | None = None):
+        directory.mkdir(parents=True, exist_ok=True)
+        stamp = (now or datetime.now(timezone.utc)).strftime("%Y%m%dT%H%M%SZ")
+        for n in range(1, 1000):
+            path = directory / f"teacher_{stamp}{'' if n == 1 else f'_{n}'}.jsonl"
+            try:
+                self._file = path.open("x", encoding="utf-8", newline="\n")
+            except FileExistsError:
+                continue
+            self.path = path
+            return
+        raise FileExistsError(f"không tạo được file nhật ký mới trong {directory}")
+
+    def write(self, **record) -> None:
+        self._file.write(json.dumps(scrub(record), ensure_ascii=False) + "\n")
+        self._file.flush()
+
+    def close(self) -> None:
+        self._file.close()
 
 
 class BudgetLLM:
@@ -187,6 +243,7 @@ def main(argv: list[str] | None = None) -> int:
     llm = build_real_llm(settings, args.budget)
     llm.pause = args.pause
     print(f"Model: {settings.llm_model_id}")
+    log = RunLog(RUNS_DIR)
     stats: list[tuple[str, int]] = []
     engine = create_engine(settings.database_url(), connect_args={"connect_timeout": 5})
     svc.get_settings = lambda: settings
@@ -200,21 +257,34 @@ def main(argv: list[str] | None = None) -> int:
                 db.get(LearnerProfile, user.user_id).age_group = age
                 db.commit()
                 db.refresh(user)
+                user_ref = user.user_id
                 try:
                     s = svc.create_session(db, user, scenario, None)
                     print(f"\n===== {scenario} · {age} =====\n[GV mở đầu, 0 LLM] {s['turns'][0]['content']}")
                     history = [s["turns"][0]["content"]]
                     for i, line in enumerate(lines, 1):
-                        before = llm.used
+                        before, started = llm.used, utc_stamp()
+
+                        def record(*, reply, action, corrections, **more):
+                            log.write(run=log.path.stem, scenario=scenario, age_group=age, user_ref=short_ref(user_ref),
+                                      session_ref=short_ref(s["session_id"]), turn=i, learner=line, reply=reply, action=action,
+                                      llm_calls=llm.used - before, corrections=corrections,
+                                      explain_vi=[c.get("explain_vi", "") for c in corrections],
+                                      model_id=settings.llm_model_id, started_at=started, finished_at=utc_stamp(), **more)
+
                         try:
                             r = svc.send_turn(db, llm, user, uuid.UUID(s["session_id"]), line, None)
                         except Exception as exc:  # noqa: BLE001 — in mã lỗi, chạy tiếp lượt sau
                             db.rollback()
-                            print(f"  Lượt {i} HỌC VIÊN: {line!r}\n  Lượt {i} LỖI: {getattr(exc, 'code', type(exc).__name__)}")
+                            code = getattr(exc, "code", type(exc).__name__)
+                            record(reply=None, action="error", corrections=[], error_code=code)
+                            print(f"  Lượt {i} HỌC VIÊN: {line!r}\n  Lượt {i} LỖI: {code}")
                             stats.append(("error", llm.used - before))
                             continue
                         calls = llm.used - before
                         stats.append((r["question_check"], calls))
+                        record(reply=r["reply"], action=r["question_check"], corrections=r["corrections"],
+                               structured=r["structured"], regen_reason=r.get("regen_reason"))
                         print(f"  Lượt {i} HỌC VIÊN: {line!r}\n  Lượt {i} GIÁO VIÊN: {r['reply']}")
                         for c in r["corrections"]:
                             print(f"     SỬA: {c['wrong']!r} -> {c['right']!r} [{c['code']}] · giải thích: {c.get('explain_vi')}")
@@ -231,8 +301,10 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         svc.get_settings = orig_get_settings
         engine.dispose()
+        log.close()
     actions = {a: sum(1 for x, _ in stats if x == a) for a in sorted({x for x, _ in stats})}
     print(f"\nTổng lời gọi thật: {llm.used}/{args.budget} · action: {actions} · lời gọi/lượt: {[c for _, c in stats]}")
+    print(f"Nhật ký JSONL: {log.path}")
     return 0
 
 
