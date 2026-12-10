@@ -99,6 +99,8 @@ TOLD = {"drink": "apple juice", "food": "noodles"}
     ("What would you like to eat?", "food"),
     ("What size juice would you like?", ""),  # nhắc đúng món đã gọi: câu hỏi tiếp hợp lệ
     ("Would you like chicken noodles or beef noodles?", ""),
+    ("Oh, would you like a juice or dessert?", "drink"),  # nguyên văn Gemini: trùng một phần với apple juice
+    ("Would you like your apple juice cold?", ""),
     ("Would you like a dessert?", ""),  # ô chưa trả lời
     ("Do you want it spicy or not spicy?", ""),
 ])
@@ -276,6 +278,8 @@ def test_step_slots_match_guides_and_slots():
     ('"Can I have a drink, please" is a nice way to ask.', True),  # nguyên văn Gemini ở Lượt 5, lượt 3
     ('You can say: "Can I have some water, please?"', True),
     ("Try: Can I have some tea.", True),
+    ('You can say "I would like some rice, please."', True),  # nguyên văn Gemini: đã gọi mì mà mời nói cơm
+    ('You can say: "Chicken noodles, please."', False),
     ('You can say: "I would like an apple juice."', False),  # nhắc đúng món đã gọi
     ('"I would like big noodles" is easy to say.', False),
     ('You can say: "Can I have the bill, please?"', False),  # ô chưa nói
