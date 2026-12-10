@@ -27,7 +27,7 @@ function polarPoint(cx: number, cy: number, radius: number, index: number, total
 export function FiveAxisRadarChart({ axes }: { axes: RadarAxisItem[] }) {
   const cx = 120
   const cy = 110
-  const maxR = 72
+  const maxR = 68
   const n = Math.max(1, axes.length)
   const rings = [0.25, 0.5, 0.75, 1.0]
 
@@ -84,7 +84,7 @@ export function FiveAxisRadarChart({ axes }: { axes: RadarAxisItem[] }) {
                   y={ly}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fontSize="9.5"
+                  fontSize="12"
                   fontWeight="700"
                   fill="var(--base-text)"
                 >

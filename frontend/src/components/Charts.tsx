@@ -28,7 +28,7 @@ export function ActivityChart({ data }: { data: { date: string; attempts: number
         ))}
         <line x1="0" x2="100" y1={H} y2={H} stroke="var(--base-border)" strokeWidth="0.3" />
       </svg>
-      <div className="flex justify-between text-[11px] muted-text" aria-hidden="true">
+      <div data-testid="activity-axis-labels" className="flex justify-between text-xs muted-text" aria-hidden="true">
         <span>{data[0] ? shortDate(data[0].date) : ''}</span><span>Hôm nay</span>
       </div>
       <details className="text-sm">

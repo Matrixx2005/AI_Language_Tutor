@@ -314,7 +314,10 @@ export function LearnPage() {
               </section>
 
               <p className="text-center text-sm muted-text">
-                Muốn xem lại lỗi hay gặp? <Link to="/errors" className="font-semibold accent-text underline-offset-2 hover:underline">Lỗi của tôi</Link>
+                Muốn xem lại lỗi hay gặp?{' '}
+                <Link to="/errors" className="inline-touch-link font-semibold accent-text underline-offset-2 hover:underline">
+                  Lỗi của tôi
+                </Link>
               </p>
             </>
           )}

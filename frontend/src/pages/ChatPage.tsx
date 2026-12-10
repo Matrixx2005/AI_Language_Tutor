@@ -12,7 +12,7 @@ import { QuickLessonCard } from '../components/QuickLessonCard'
 import { useCountdown } from '../hooks/useCountdown'
 import { canRetry, isLimitCode, isLlmCode, messageForCode } from '../lib/apiErrors'
 import { useBuddy } from '../lib/buddy'
-import { SESSION_SWITCH_LOCKED_REASON, charCount, collapseRetriedTurns, isForCurrentSession, pickSession, precedingUserContent } from '../lib/chat'
+import { SESSION_SWITCH_LOCKED_REASON, charCount, collapseRetriedTurns, composerRows, isForCurrentSession, pickSession, precedingUserContent } from '../lib/chat'
 import { CHAT_SCALES, isSourceQuery, readChatScale, stepChatScale, writeChatScale, type ChatScale } from '../lib/chatCards'
 import { orderSources, ragModeLabel } from '../lib/rag'
 import { formatWait, formatWaitApprox } from '../lib/time'
@@ -65,6 +65,7 @@ export function ChatPage() {
   const [pending, setPending] = useState<Pending | null>(null)
   const [retryingMessageId, setRetryingMessageId] = useState<string | null>(null)
   const [text, setText] = useState('')
+  const [composerFocused, setComposerFocused] = useState(false)
   const [composerError, setComposerError] = useState('')
   const [limitError, setLimitError] = useState<UiError | null>(null)
   const [showSessions, setShowSessions] = useState(false)
@@ -316,6 +317,8 @@ export function ChatPage() {
   const sendBlocked = sending || waiting || historyLoading || !text.trim()
   const blockedReason = sending ? `${buddy.name} đang nghĩ…` : waiting ? `Đợi ${waitText}` : ''
   const counter = charCount(text.length, effectiveMaxChars)
+  const isComposerCompact = !composerFocused && text.length === 0
+  const activeRows = composerRows(text, composerFocused)
 
   async function saveErrorFromCard(key: string, errorType: string, documentId?: string | null) {
     if (savedErrors[key]) return
@@ -567,10 +570,12 @@ export function ChatPage() {
           <div ref={endRef} />
         </div>
 
-        {/* Khung nhập cố định ở đáy trên mobile (hỗ trợ safe-area) */}
+        {/* Khung nhập cố định ở đáy trên mobile (hỗ trợ safe-area, chừa khoảng cho tab đáy) */}
         <form
           onSubmit={submit}
-          className="sticky bottom-0 z-10 rounded-b-3xl border-t-2 border-[var(--base-border)] bg-white px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-5"
+          data-testid="chat-composer-form"
+          data-compact={isComposerCompact ? 'true' : 'false'}
+          className="chat-composer rounded-b-3xl border-t-2 border-[var(--base-border)] bg-white px-3 pt-2.5 sm:px-5"
         >
           {limitError && waiting && (
             <div className="mb-2.5">
@@ -603,7 +608,7 @@ export function ChatPage() {
           )}
 
           {/* 5 chip chế độ cuộn ngang trên mobile */}
-          <div className="mb-2.5 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Chế độ gia sư">
+          <div className="mb-1.5 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Chế độ gia sư">
             {CHAT_MODE_CHIPS.map((m) => (
               <button
                 key={m.id}
@@ -621,15 +626,19 @@ export function ChatPage() {
             ))}
           </div>
 
-          <label htmlFor="chat-input" className="mb-1 block text-xs font-bold text-[var(--base-muted)]">
+          <label htmlFor="chat-input" className="mb-1 block truncate text-xs font-bold text-[var(--base-muted)]">
             {activeChip.hint}
           </label>
           <div className="flex items-end gap-2">
             <textarea
               id="chat-input"
-              rows={2}
-              className="field-input mt-0 min-h-[52px] flex-1 resize-y"
+              rows={activeRows}
+              className={`field-input mt-0 min-h-12 flex-1 resize-none px-3.5 py-2.5 leading-6 ${
+                isComposerCompact ? 'h-12 max-h-12 overflow-hidden' : 'max-h-[6.25rem] overflow-y-auto'
+              }`}
               value={text}
+              onFocus={() => setComposerFocused(true)}
+              onBlur={() => setComposerFocused(false)}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={onKeyDown}
               placeholder={quickMode.placeholder}
@@ -639,25 +648,31 @@ export function ChatPage() {
               type="submit"
               disabled={sendBlocked}
               title={blockedReason || undefined}
-              className="brick-btn brick-btn--green min-h-[52px] shrink-0 px-4 text-sm"
+              className="brick-btn brick-btn--green min-h-12 min-w-12 shrink-0 px-4 text-sm"
             >
               <Send size={16} aria-hidden="true" />
               <span>Gửi</span>
             </button>
           </div>
-          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--base-muted)]">
+          <div
+            className={
+              isComposerCompact
+                ? 'sr-only'
+                : 'mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--base-muted)]'
+            }
+          >
             <p id="chat-privacy-hint">
               Đừng gõ thông tin cá nhân nhé. · Enter để gửi ·{' '}
               <span className={counter.over ? 'font-bold text-[var(--wrong-text)]' : ''}>{counter.label}</span>
             </p>
-            {ragConfig && (
+            {ragConfig && !isComposerCompact && (
               <label className="inline-flex items-center gap-1.5">
                 <span className="sr-only">Chế độ tìm kiếm</span>
                 <select
                   aria-label="Chế độ trả lời"
                   value={ragMode}
                   onChange={(e) => setRagMode(e.target.value as RagMode | '')}
-                  className="rounded-lg border border-[var(--base-border)] bg-white px-2 py-1 text-xs text-[var(--base-text)]"
+                  className="min-h-11 rounded-xl border-2 border-[var(--base-border)] bg-white px-2.5 py-1.5 text-xs font-bold text-[var(--base-text)]"
                 >
                   <option value="">Mặc định ({ragModeLabel(ragConfig.default_mode)})</option>
                   {ragConfig.modes.map((m) => <option key={m} value={m}>{ragModeLabel(m)}</option>)}

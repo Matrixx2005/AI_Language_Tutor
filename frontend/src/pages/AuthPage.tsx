@@ -497,7 +497,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                         />
                         <span>
                           Tôi đồng ý với{' '}
-                          <Link to="/privacy" className="underline text-[var(--review-accent)]">
+                          <Link to="/privacy" className="inline-touch-link underline text-[var(--review-accent)]">
                             Chính sách quyền riêng tư &amp; an toàn trẻ em
                           </Link>
                           .

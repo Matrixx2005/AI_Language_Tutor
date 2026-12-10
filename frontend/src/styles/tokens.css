@@ -239,9 +239,29 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
 .app-shell { display: flex; min-height: 100vh; background: var(--base-page); }
 .app-main { display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .app-content { display: flex; flex: 1; gap: 1.25rem; }
-.app-shell.is-narrow .app-content { padding-bottom: 6rem; }
+.app-shell.is-narrow .app-content { padding-bottom: 6.5rem; }
 /* Tab đáy cố định: khi focus bằng bàn phím, trình duyệt cuộn chừa chỗ để phần tử không nằm dưới tab đáy (WCAG 2.4.11). */
-html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+
+/* G7: Ô soạn tin Chat cố định phía trên thanh tab đáy (~82px) trên màn hẹp, tôn trọng safe-area và không bị tab đáy che. */
+.chat-composer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding-bottom: calc(0.6rem + env(safe-area-inset-bottom));
+}
+.app-shell.is-narrow .chat-composer {
+  bottom: calc(5.15rem + env(safe-area-inset-bottom));
+}
+
+/* G7: Liên kết nằm trong dòng chữ vẫn đạt vùng chạm cao >= 44px mà không phá bố cục câu. */
+.inline-touch-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.25rem 0.35rem;
+  vertical-align: middle;
+}
 
 .side-nav {
   position: sticky; top: 0; display: flex; height: 100vh; width: 232px; flex-shrink: 0;
