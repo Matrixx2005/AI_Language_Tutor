@@ -698,3 +698,127 @@ DB chính: llm_usage = 77, users = 2 (trước, 12:36 UTC) → 77, 2 (sau, 13:16
 Lần chạy pytest đầu tiên có **5 test đỏ**: một test G1 có sẵn ghi thật vào DB **test** và để lại 4 dòng `llm_usage` mỗi lần chạy; chạy mutation nhiều lần dồn thành 120 dòng, làm đỏ các test đếm hạn mức. Đã sửa (`c0a85d2`: test tự dọn dòng của mình) rồi chạy lại toàn bộ như trên. DB chính không liên quan.
 
 **Vẫn CHƯA KIỂM CHỨNG / CHƯA DUYỆT:** trình đọc màn hình thật, TTS ra loa thật, điện thoại thật, Safari/Firefox, nội dung AI soạn, dùng thử với người thật.
+
+# Lượt 5 (hoàn tất, 2026-12-10)
+
+Sửa nhỏ H1–H6. Không push, không migration, không gói mới, không xóa file, không chạm `.env`.
+
+## L5-1. Thay đổi theo mục và nghiệm thu
+
+| Mục | Thay đổi | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| H1 | Bỏ `.sr-only` ngoài `@layer` trong `tokens.css` (Tailwind đã có sẵn); thêm `.skip-link:focus`; Enter chuyển focus vào `#main` | ĐẠT | `skipLink.test.tsx`, test tĩnh, đo Chrome (L5-2) |
+| H2 | Nút "Xem dạng bảng" ≥ 44 px; biến `--bottom-tabs-h` dùng chung cho tab đáy, khung soạn và khoảng cuộn; chữ gợi ý ngắn khi ô trống, chưa focus | ĐẠT | test tĩnh, `chat_stage1.test.tsx`, đo Chrome (L5-2) |
+| H3 | `BudgetLLM` nghỉ ≥ 13 giây tính từ lúc lời gọi trước kết thúc, kể cả sinh lại | ĐẠT | test đồng hồ giả; lần chạy thật cách nhau 14,2–14,6 giây |
+| H4 | Ghi từng lượt vào `docs/tuan-13/gemini_runs/*.jsonl`, che email/khóa/UUID | ĐẠT | `test_week13_l5_gemini_tool.py` |
+| H5 | Ô thông tin (`SLOTS`), `covered_slots`, khối "đã nói" trong prompt, kiểm lặp theo ô, câu soạn sẵn bỏ ô đã nói | ĐẠT ở mức code (FakeLLM) | `test_week13_l5_slots.py` (47 test) |
+| H5 | Gemini dùng cụm tự nhiên khi sửa ("two bowls of noodles") | **CHƯA ĐẠT** | L5-4, lượt 1: vẫn nói "two noodles" |
+| H6a | Gemini thật 4/4 lời gọi | ĐẠT một phần: 3 lượt có trả lời, **lượt 4 CHƯA KIỂM CHỨNG** (hết trần 4) | L5-4 |
+| H6b | `load_test.py` mức nhỏ | ĐẠT (chạy được, không hỏng vì `age_group`) | L5-5 |
+
+Từ khóa ô thông tin (`SLOTS`) do Claude soạn — **CHƯA DUYỆT**. Ngoài danh sách từ của kịch bản, có thêm: tea, coffee, orange juice, ice cream, fruit, cake, cash, card, pay.
+
+## L5-2. Giao diện 360×780, Chrome headless (DB bản sao, FakeLLM), trước (`4de0dde`) và sau
+
+| Số đo | Trước | Sau |
+|---|---|---|
+| Liên kết "Bỏ qua điều hướng" khi focus | 1×1 px | **185×48 px**, viền 4 px, nằm trên cùng |
+| Enter trên liên kết → focus | `body` | **`main#main`** |
+| Nút "Xem dạng bảng" | 280×38,3 px | **280×46,8 px** |
+| Khung soạn đè tab đáy | 8 px (đáy 692, tab từ 684) | **0 px** (682, 682) |
+| Chữ gợi ý ô trống | nội dung cao 105 px trong ô 47 px, bị cắt | một dòng, không bị cắt |
+| Khung soạn khi trống / focus / 6 dòng | 160 / 287 / 311 px | 160 / 287 / 311 px (giữ G7) |
+| Vùng bấm < 44 px (mọi trang đã đo) | 1 | **0** |
+| Chỗ focus bị che | 1 mỗi trang (liên kết bỏ qua) | **0** |
+| Tràn ngang | 0 | 0 |
+
+Đo Chat, Tiến bộ, Học, Lỗi của tôi, Giáo viên: người lớn (thường và reduced-motion), trẻ em (thường). Sau khi sửa có thêm màn hình hội thoại giáo viên; bản "trước" không đo màn hình này. Reduced-motion: 0 hoạt ảnh chạy. Đã xem ảnh chụp bằng mắt.
+
+Còn lại: khi ô soạn **đang focus và trống**, chữ gợi ý dài vẫn chiếm 3 dòng trong ô 2 dòng nên dòng cuối bị cắt (ngoài yêu cầu, chưa sửa).
+
+## L5-3. Mutation
+
+Mỗi đột biến: test đỏ → khôi phục → `cmp` giống → chạy lại xanh. **28/28 bị bắt, 0 sống sót.** Client LLM luôn bị chặn.
+
+| Mã | Đột biến | Test bắt được |
+|---|---|---|
+| H1-a | `.sr-only` ra ngoài layer | tĩnh: H1 `.sr-only` |
+| H1-b | bỏ viền focus | tĩnh: H1 liên kết hiện rõ |
+| H1-c | bỏ `id="main"` | `skipLink.test.tsx` |
+| H1-d | liên kết ẩn khi focus | tĩnh: H1 liên kết hiện rõ |
+| H2-a | bỏ `min-h` nút | tĩnh: H2 Xem dạng bảng |
+| H2-b | bỏ khoảng đệm dưới khung soạn | tĩnh: G7 và H2 |
+| H2-c | đặt lại chữ gợi ý dài | tĩnh: H2 placeholder |
+| H2-d | ô soạn luôn mở rộng | test G7 cũ trong `chat_stage1.test.tsx` |
+| H3-a | bỏ nghỉ trước lần sinh lại | `test_regen_inside_one_turn_also_waits_13_seconds` |
+| H3-b, b2 | tính từ đầu lời gọi; chỉ nghỉ ở đầu lượt | `test_first_call_never_waits…` và test trên |
+| H3-c | ngưỡng 1 giây | 5 test |
+| H3-d | bỏ trần 8 | `test_pause_threshold_is_13_and_cap_8_stays` và test G1 |
+| H4-a, a2, a3 | ghi user_id thật; ghi 8 ký tự đầu; bỏ che email/khóa | `test_jsonl_has_every_field…`, `test_jsonl_never_contains…` |
+| H4-b | bỏ trường `action` | `test_jsonl_has_every_field…` |
+| H4-c | `--dry-run` vẫn ghi | `test_dry_run_and_refusals_write_no_file` |
+| H5-a | bỏ khối "đã nói" | `test_prompt_block_absent_then_present…` |
+| H5-b | `covered_slots` luôn rỗng | `test_covered_slots[…]` |
+| H5-c | khớp chuỗi con | `test_covered_slots_never_matches_inside_another_word` |
+| H5-d | bỏ kiểm lặp theo ô | `test_enforce_marks_question_about_covered_slot_as_repeat` |
+| H5-e | sinh lại 2 lần | `test_question_about_covered_slot_is_regenerated_exactly_once` |
+| H5-f, f2 | câu soạn sẵn chọn lại bước đã hỏi; không bỏ ô đã nói | `test_fallback_skips_steps…` |
+| H5-g, h, i | bỏ "đủ ô → kết thúc"; bỏ ngoại lệ lượt bí; tính cả lượt lỗi | 3 test tương ứng trong `test_week13_l5_slots.py` |
+
+## L5-4. Gemini thật (H6a): Gọi món, 4/4 lời gọi
+
+`gemini-3.5-flash-lite`, DB bản sao, 13:46–13:47 UTC. Nguyên văn máy ghi: `docs/tuan-13/gemini_runs/teacher_20261210T134640Z.jsonl`. `llm_usage` bản sao 95 → 101 (4 lời gọi thật + 2 dòng bị trần cục bộ chặn).
+
+| Lượt | Người học | Giáo viên (nguyên văn) | action · lời gọi | Sửa lỗi · `explain_vi` |
+|---|---|---|---|---|
+| 1 | I want a apple juice and two noodle | Ah, you would like an apple juice and two noodles. "I would like big noodles" is easy to say. Would you like big or small noodles? | `ok` · 1 | a apple → an apple: "Dùng an trước từ bắt đầu bằng nguyên âm như apple." · two noodle → two noodles: "Thêm s vào sau danh từ đếm được số nhiều." |
+| 2 | Yes, chicken noodles, please. | You chose chicken noodles, perfect! "Can I have some water, please" is a good choice. Do you want it spicy or not spicy? | `fallback` · 2 | không có |
+| 3 | How much it cost? | We are still ordering your food! "Can I have a drink, please" is a nice way to ask. Would you like a dessert? | `fallback` · 1 (sinh lại bị trần chặn) | How much it cost → How much does it cost: "Thiếu trợ động từ does trong câu hỏi với từ để hỏi." |
+| 4 | No dessert, thank you. Can I have the bill, please? | (không có: `llm_quota_exhausted`) | `error` · 0 | — |
+
+Tự chấm (chỉ 3 lượt có trả lời):
+
+| Tiêu chí | Kết quả |
+|---|---|
+| ≤ 40 từ | ĐẠT 3/3 (26, 23, 23) |
+| Đúng 1 câu hỏi, ở cuối | ĐẠT 3/3, trong đó **2/3 nhờ câu soạn sẵn**, không phải Gemini tự đạt |
+| Câu hỏi không hỏi lại đồ uống/món đã trả lời | ĐẠT 3/3 |
+| Câu mẫu không gợi lại ô đã nói | **KHÔNG ĐẠT 2/3**: lượt 2, 3 mời nói câu xin nước, đồ uống dù đã gọi nước táo. Code chỉ kiểm câu hỏi, không kiểm câu mẫu |
+| Sửa `a apple`, `two noodle` | ĐẠT |
+| Cụm sửa tự nhiên | **KHÔNG ĐẠT**: "two noodles", không phải "two bowls of noodles" |
+| Trả lời điều người học hỏi | **KHÔNG ĐẠT** ở lượt 3: hỏi giá nhưng không được trả lời |
+| `explain_vi` có dấu; không lộ JSON/Markdown; không hỏi TT cá nhân | ĐẠT 3/3 |
+
+Chưa biết Gemini hỏng ở quy tắc nào trước khi sang câu soạn sẵn: nhật ký chỉ ghi nhóm `question_check`.
+
+## L5-5. `load_test.py` mức nhỏ (H6b): 2 người × 10 giây, FakeLLM, DB bản sao
+
+`main()` ghi kết quả vào `experiments/` (đường dẫn đóng băng) nên file kết quả được chuyển hướng ra thư mục tạm.
+
+```
+{"users": 2, "seconds": 10.0, "requests": 544, "rps": 54.4, "backend_rss_mb_after": 2041.8, "qdrant_mem": "267.2MiB / 15.43GiB"}
+   GET /dashboard               n= 136 ok= 136 429=  0 lỗi=  0 p50=21.1ms p95=25.9ms p99=27.5ms first429=None fallback=0
+   GET /exercises/next          n= 136 ok= 136 429=  0 lỗi=  0 p50=71.4ms p95=79.2ms p99=81.9ms first429=None fallback=0
+   POST /attempts               n= 136 ok=  18 429=116 lỗi=  2 p50=30.0ms p95=38.4ms p99=58.1ms first429=3.1 fallback=0
+   POST chat (hybrid, fake)     n= 136 ok=  12 429=124 lỗi=  0 p50=195.2ms p95=213.5ms p99=221.6ms first429=2.6 fallback=0
+```
+
+- **Không hỏng vì `age_group`:** đăng ký, đăng nhập và mọi endpoint chạy được.
+- 2 lỗi là HTTP 502 `llm_invalid_response`: bài cần LLM chấm nhưng FakeLLM không trả đúng định dạng. Đã chạy lại có log để xác nhận.
+- 429 là bộ giới hạn tần suất theo người dùng, đúng thiết kế.
+
+## L5-6. Kiểm tra cuối (2026-12-10, sau mọi thay đổi code và test)
+
+```
+pytest cả bộ (commit dc3babb):  1128 passed, 8 skipped in 158.28s
+npm test:   node:test 79 pass, 0 fail; Vitest 16 files, 80 tests passed
+tsc -b: exit 0      npm run build: ✓ built in 6.11s
+chat_stage1.test.tsx: 20/20 lần liên tiếp
+eval_freeze.py --check: KHỚP manifest
+git diff --stat (đường dẫn đóng băng; so với cây làm việc, 4de0dde và origin/main): rỗng
+DB chính: llm_usage = 77, users = 2 (trước, 13:20 UTC) → 77, 2 (sau, 13:59 UTC)
+```
+
+Lần chạy pytest đầu có **5 test đỏ**: test H4 mới để lại 63 dòng `llm_usage` lỗi trong DB **test**, làm lệch các test đếm hạn mức. Đã sửa (`dc3babb`: test xóa đúng các dòng nó tạo), xóa 63 dòng đó khỏi DB test rồi chạy lại toàn bộ như trên. DB chính không liên quan.
+
+**Vẫn CHƯA KIỂM CHỨNG / CHƯA DUYỆT:** lượt 4 Gemini; trình đọc màn hình thật, TTS ra loa thật, điện thoại thật (gồm safe-area thật), Safari/Firefox; từ khóa ô và câu hỏi soạn sẵn; dùng thử với người thật.

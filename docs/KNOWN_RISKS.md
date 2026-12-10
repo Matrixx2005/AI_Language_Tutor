@@ -129,4 +129,24 @@ Còn lại:
 - **Lỗi nhà cung cấp LLM** (`llm_provider_error`, 1/4 lượt ở lần kiểm Lượt 4): lượt đó không có câu trả lời.
 - **Câu hỏi soạn sẵn và kịch bản CHƯA DUYỆT.**
 - **Tài khoản cũ có thể còn `age_group = child`.**
-- **Liên kết "Bỏ qua điều hướng" không hiện khi được focus** (1×1 px, mọi trang; `.sr-only` trong `tokens.css` nằm ngoài `@layer`). Ảnh hưởng người dùng bàn phím; có từ trước Lượt 4, chưa sửa.
+- **Liên kết "Bỏ qua điều hướng" không hiện khi được focus** (1×1 px, mọi trang; `.sr-only` trong `tokens.css` nằm ngoài `@layer`). Ảnh hưởng người dùng bàn phím; có từ trước Lượt 4. **Đã sửa ở Lượt 5 (H1).**
+
+## Tổng kết rủi ro sau Tuần 13 – Lượt 5 (2026-12-10)
+
+Đã giảm:
+
+| Rủi ro | Cách giảm |
+|---|---|
+| Liên kết "Bỏ qua điều hướng" không hiện khi focus | H1: 185×48 px, Enter chuyển focus vào nội dung chính |
+| Vùng bấm nhỏ, khung soạn Chat đè tab đáy, chữ gợi ý bị cắt | H2: 0 vùng bấm < 44 px và 0 px đè ở 360×780 |
+| Gọi Gemini dồn khi sinh lại | H3: nghỉ ≥ 13 giây trước mọi lời gọi của `check_teacher_gemini.py` |
+| Mất nguyên văn lần chạy Gemini | H4: nhật ký JSONL không PII |
+| Giáo viên hỏi lại điều người học đã nói | H5: kiểm câu hỏi theo ô thông tin; mẫu Gemini 3/3 lượt không hỏi lại |
+
+Còn lại:
+
+- **Gemini ít tự tuân thủ, code phải sửa thay:** 2/3 lượt kết thúc bằng câu soạn sẵn. Câu mẫu vẫn gợi lại đồ uống đã gọi; câu hỏi giá của người học không được trả lời.
+- **Cụm sửa chưa tự nhiên:** Gemini vẫn nói "two noodles" dù prompt đã yêu cầu cụm tự nhiên.
+- **Mẫu Gemini nhỏ:** 3 lượt có trả lời, 1 kịch bản, 1 model; lượt 4 chưa kiểm vì hết trần 4 lời gọi.
+- **Ô thông tin chỉ so từ khóa:** không hiểu phủ định ("I don't like milk" vẫn tính là đã nói về đồ uống), từ ngoài danh sách không được nhận ra. Từ khóa ô và câu hỏi soạn sẵn **CHƯA DUYỆT**.
+- **Chưa kiểm:** trình đọc màn hình thật, TTS ra loa thật, điện thoại thật, Safari, Firefox.
