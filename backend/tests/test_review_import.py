@@ -350,6 +350,15 @@ def test_main_db_is_refused(name):
     lg.check_target("ai_language_tutor_test", False, MAIN)
 
 
+@pytest.mark.parametrize("confirm", ["", "ai_language_tutor_test", "AI_LANGUAGE_TUTOR", "yes"])
+def test_main_db_needs_its_exact_name_to_confirm(confirm):
+    with pytest.raises(lg.LoadRefused):
+        lg.check_target("ai_language_tutor", False, MAIN, confirm)
+    lg.check_target("ai_language_tutor", False, MAIN, "ai_language_tutor")
+    with pytest.raises(lg.LoadRefused):
+        lg.check_target("", False, MAIN, "")
+
+
 def test_load_checks_the_real_connection_not_a_flag(tmp_path, db_session):
     """Coi DB đang nối là 'DB chính' → phải từ chối trước khi ghi."""
     items, _ = lg.gold_items(_gold_file(tmp_path))

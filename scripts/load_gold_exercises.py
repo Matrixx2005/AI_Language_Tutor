@@ -1,9 +1,10 @@
 """Tuần 13 – Lượt 6 (D5): nạp bài ĐẠT VÀNG (đã có người duyệt Giữ/Sửa) vào bảng exercises.
 
   python scripts/load_gold_exercises.py                          # DB test
-  python scripts/load_gold_exercises.py --target main --dry-run  # DB chính: CHỈ xem trước
+  python scripts/load_gold_exercises.py --target main --dry-run  # DB chính: xem trước
+  python scripts/load_gold_exercises.py --target main --confirm-main <tên DB>   # ghi thật: chủ dự án đã cho phép + đã sao lưu
 
-Sau đăng ký – sản phẩm, không thuộc thí nghiệm. 0 LLM. Ghi thật vào DB chính luôn bị từ chối. Nguồn ghi ở
+Sau đăng ký – sản phẩm, không thuộc thí nghiệm. 0 LLM. Ghi thật vào DB chính bị từ chối, trừ khi --confirm-main đúng TÊN DB. Nguồn ghi ở
 generation_meta.source = "tatoeba_gold_v1" (bảng exercises không có cột source; không tạo migration).
 """
 from __future__ import annotations
@@ -44,9 +45,9 @@ def gold_items(results_path: Path, draft_path: Path | None = None) -> tuple[list
     return [s for s in status.values() if s["status"] == "gold"], dict(Counter(s["status"] for s in status.values()))
 
 
-def check_target(db_name: str | None, dry_run: bool, main_names: set[str]) -> None:
-    """Từ chối ghi thật vào DB chính (hoặc tên DB rỗng). Kiểm theo TÊN DB thật trên kết nối, không theo cờ."""
-    if not dry_run and (not db_name or db_name in main_names):
+def check_target(db_name: str | None, dry_run: bool, main_names: set[str], confirm_main: str | None = None) -> None:
+    """Từ chối ghi thật vào DB chính (hoặc tên DB rỗng), trừ khi confirm_main trùng TÊN DB thật trên kết nối."""
+    if not dry_run and (not db_name or (db_name in main_names and confirm_main != db_name)):
         raise LoadRefused(f"TỪ CHỐI ghi vào DB chính {db_name!r}: chỉ được --dry-run")
 
 
@@ -58,7 +59,7 @@ def check_columns(connection) -> None:
         raise LoadRefused(f"Bảng exercises thiếu cột {sorted(missing)} — DỪNG, không tự tạo migration")
 
 
-def load(db, items: list[dict], *, dry_run: bool, main_names: set[str]) -> Counter:
+def load(db, items: list[dict], *, dry_run: bool, main_names: set[str], confirm_main: str | None = None) -> Counter:
     """Nạp vào phiên DB (không commit). Bài đã có (cùng content_hash) được bỏ qua."""
     from sqlalchemy import select
 
@@ -66,7 +67,7 @@ def load(db, items: list[dict], *, dry_run: bool, main_names: set[str]) -> Count
     from app.exercises.validators import content_hash
     from app.models.exercise import Exercise
 
-    check_target(db.get_bind().engine.url.database, dry_run, main_names)
+    check_target(db.get_bind().engine.url.database, dry_run, main_names, confirm_main)
     check_columns(db.connection())
     config = get_language_config("en")
     existing = set(db.scalars(select(Exercise.content_hash).where(Exercise.language_code == "en")))
@@ -97,10 +98,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--target", choices=["test", "main"], default="test")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--confirm-main", metavar="TEN_DB", help="gõ đúng tên DB chính để ghi thật")
     parser.add_argument("--results", type=Path, default=ir.DEFAULT_OUT)
     args = parser.parse_args(argv)
-    if args.target == "main" and not args.dry_run:
-        print("TỪ CHỐI: DB chính chỉ được chạy với --dry-run.", file=sys.stderr)
+    if args.target == "main" and not args.dry_run and not args.confirm_main:
+        print("TỪ CHỐI: DB chính chỉ được chạy với --dry-run (hoặc --confirm-main <tên DB>).", file=sys.stderr)
         return 2
     from sqlalchemy import create_engine, text
     from sqlalchemy.orm import Session
@@ -115,7 +117,8 @@ def main(argv: list[str] | None = None) -> int:
         with Session(engine) as db:
             if args.dry_run:
                 db.execute(text("SET TRANSACTION READ ONLY"))
-            report = load(db, items, dry_run=args.dry_run, main_names={MAIN_DB, settings.postgres_db})
+            report = load(db, items, dry_run=args.dry_run, main_names={MAIN_DB, settings.postgres_db},
+                          confirm_main=args.confirm_main)
             if args.dry_run:
                 db.rollback()
             else:

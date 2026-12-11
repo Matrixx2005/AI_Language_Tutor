@@ -992,3 +992,7 @@ Thay số liệu ở L7-2. Nguyên tắc chủ dự án đặt ra: **giữ nguy�
 **Đổi công cụ:** `import_review.py` từ chối bản sửa làm mất câu Tatoeba gốc (`source_sentence_changed`); thêm `--adjudicate`; đổi bài ngữ pháp thì chủ đề và giải thích đổi theo (trước đó giữ bài cũ). Test `test_edits_are_applied_and_revalidated` đổi theo quy tắc mới.
 
 **Kiểm tra:** pytest 1431 passed, 9 skipped; mutation 7/7 đỏ; eval_freeze KHỚP; DB chính 83/2 trước và sau (83 ở đây là số dòng `llm_usage`); `--dry-run` DB chính: thêm 83, đã có 0. Chưa nạp bài nào vào DB chính.
+
+## L7-4. Nạp bộ vàng vào DB chính (2026-12-11, chủ dự án cho phép)
+
+`load_gold_exercises.py --target main --confirm-main ai_language_tutor`: thêm **83** bài (`approved`, nguồn `tatoeba_gold_v1`), tổng 293 → 376; chạy lại thêm 0. Sao lưu trước khi nạp: `backups/truoc_nap_vang_20261211.dump` (ngoài git; 22 bảng, 293 bài). Công cụ vẫn chặn DB chính mặc định; `--confirm-main` phải đúng tên DB. 293 bài cũ vẫn **CHƯA DUYỆT** và vẫn hiển thị theo cấu hình hiện tại. `llm_usage` 83 và `users` 2 không đổi; pytest 1435 passed, 9 skipped; eval_freeze KHỚP.
