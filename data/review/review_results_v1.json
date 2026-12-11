@@ -1,0 +1,2599 @@
+{
+  "name": "review_results_v1",
+  "label": "sau đăng ký – sản phẩm, không thuộc thí nghiệm",
+  "packs": {
+    "BO_VANG_BAI_TAP.xlsx": {
+      "xlsx_sha256": "63cd2047501cb158997830628a497988feae8591cafb9c540d58eec8eff1b170",
+      "imported_at": "2026-12-11T09:35:02+00:00",
+      "draft_sha256": "d20bb689f3d7025c8eb222629334d8a525b74e9deefde8703bd3a4d39ef7765d",
+      "rows": [
+        {
+          "id": "gold-tatoeba-1876-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3173-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3275-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4258-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6719-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10382-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-be-001 | The verb be: am, is, and are",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10459-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-be-001 | The verb be: am, is, and are",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3684-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-be-001 | The verb be: am, is, and are",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4360-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-be-001 | The verb be: am, is, and are",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5959-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-be-001 | The verb be: am, is, and are",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10148-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-can-ability-019 | Can and can't for ability",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-11105-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-can-ability-019 | Can and can't for ability",
+            "phu_hop_tre_em": "Không",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4147-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-can-ability-019 | Can and can't for ability",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7395-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-can-ability-019 | Can and can't for ability",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8861-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-can-ability-019 | Can and can't for ability",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3566-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-demonstratives-020 | This, that, these, and those",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3950-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-demonstratives-020 | This, that, these, and those",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4348-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-demonstratives-020 | This, that, these, and those",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4778-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-demonstratives-020 | This, that, these, and those",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5609-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-demonstratives-020 | This, that, these, and those",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3420-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-frequency-adverbs-021 | Adverbs of frequency: always, usually, sometimes, never",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3502-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-frequency-adverbs-021 | Adverbs of frequency: always, usually, sometimes, never",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6578-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-frequency-adverbs-021 | Adverbs of frequency: always, usually, sometimes, never",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9010-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-frequency-adverbs-021 | Adverbs of frequency: always, usually, sometimes, never",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9673-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-frequency-adverbs-021 | Adverbs of frequency: always, usually, sometimes, never",
+            "phu_hop_tre_em": "Không",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10600-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-plurals-004 | Regular plural nouns",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10698-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-plurals-004 | Regular plural nouns",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-11058-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-plurals-004 | Regular plural nouns",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3923-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-plurals-004 | Regular plural nouns",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5244-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-present-simple-002 | Present simple for routines",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4453-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-present-simple-002 | Present simple for routines",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7412-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-possessives-018 | Possessive adjectives and 's",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7667-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-possessives-018 | Possessive adjectives and 's",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9003-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-present-simple-002 | Present simple for routines",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-1865-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-prepositions-place-017 | Prepositions of place: in, on, at, under, next to",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6747-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-prepositions-place-017 | Prepositions of place: in, on, at, under, next to",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7791-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-present-simple-002 | Present simple for routines",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7986-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "See you tomorrow at the library. | See you at the library tomorrow.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: See you at the library tomorrow.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-prepositions-place-017 | Prepositions of place: in, on, at, under, next to",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "See you tomorrow at the library. | See you at the library tomorrow.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4942-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-prepositions-time-016 | Prepositions of time: in, on, and at",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7420-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-present-simple-002 | Present simple for routines",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7747-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-prepositions-time-016 | Prepositions of time: in, on, and at",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8667-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-prepositions-time-016 | Prepositions of time: in, on, and at",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-2580-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5054-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-present-simple-002 | Present simple for routines",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6497-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-present-simple-002 | Present simple for routines",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6899-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-present-simple-002 | Present simple for routines",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-2276-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-there-be-005 | There is and there are",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4766-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-there-be-005 | There is and there are",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7574-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7947-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-there-be-005 | There is and there are",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10054-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-adverbs-manner-026 | Adverbs of manner",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10289-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-adverbs-manner-026 | Adverbs of manner",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5603-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "Speak more slowly, please. | Please speak more slowly.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: Please speak more slowly.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-adverbs-manner-026 | Adverbs of manner",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "Speak more slowly, please. | Please speak more slowly.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6347-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-adverbs-manner-026 | Adverbs of manner",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7160-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-adverbs-manner-026 | Adverbs of manner",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10514-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-comparatives-009 | Comparative adjectives",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10601-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-comparatives-009 | Comparative adjectives",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-11435-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-comparatives-009 | Comparative adjectives",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7332-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-comparatives-009 | Comparative adjectives",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9128-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-comparatives-009 | Comparative adjectives",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-2563-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: were",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-count-noncount-008 | Countable and uncountable nouns",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3808-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-count-noncount-008 | Countable and uncountable nouns",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5462-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: did",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-count-noncount-008 | Countable and uncountable nouns",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6972-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: did",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-count-noncount-008 | Countable and uncountable nouns",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8876-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-count-noncount-008 | Countable and uncountable nouns",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-2267-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-going-to-010 | Be going to for plans and predictions",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-2667-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-going-to-010 | Be going to for plans and predictions",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6696-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-going-to-010 | Be going to for plans and predictions",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6945-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-going-to-010 | Be going to for plans and predictions",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9513-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-going-to-010 | Be going to for plans and predictions",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10444-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-past-continuous-023 | Past continuous",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4217-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-past-continuous-023 | Past continuous",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4293-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: is",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-past-continuous-023 | Past continuous",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4461-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-past-continuous-023 | Past continuous",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8555-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-past-continuous-023 | Past continuous",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10264-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-past-simple-006 | Past simple: regular and irregular verbs",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6124-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Đổi sang B1",
+            "bai_ngu_phap_dung": "gram-en-b1-passive-voice-028 | The passive voice: present and past simple",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6785-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7832-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "I came here three days ago, too. | Three days ago, I came here too.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: Three days ago I came here, too.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-past-simple-006 | Past simple: regular and irregular verbs",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "I came here three days ago, too. | Three days ago, I came here too.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8711-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-past-simple-006 | Past simple: regular and irregular verbs",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-2894-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-present-continuous-007 | Present continuous for actions happening now",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3107-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-present-continuous-007 | Present continuous for actions happening now",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3471-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-present-continuous-007 | Present continuous for actions happening now",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4083-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-present-continuous-007 | Present continuous for actions happening now",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-11657-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-present-perfect-011 | Present perfect for life experience",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4079-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-present-perfect-011 | Present perfect for life experience",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4146-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-present-perfect-011 | Present perfect for life experience",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7128-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "I've been very busy this week. | This week I've been very busy.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: This week I've been very busy.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-present-perfect-011 | Present perfect for life experience",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "I've been very busy this week. | This week I've been very busy.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10516-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-superlatives-022 | Superlative adjectives",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-11643-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-superlatives-022 | Superlative adjectives",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-11661-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-superlatives-022 | Superlative adjectives",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9635-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-superlatives-022 | Superlative adjectives",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3842-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-verb-patterns-025 | Verb patterns: -ing or to-infinitive",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4239-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-verb-patterns-025 | Verb patterns: -ing or to-infinitive",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7863-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "I just wanted to check my email. | I wanted to just check my email.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: I wanted to just check my email.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-verb-patterns-025 | Verb patterns: -ing or to-infinitive",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "I just wanted to check my email. | I wanted to just check my email.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9630-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: did",
+            "cap_do_dung": "Đổi sang A1",
+            "bai_ngu_phap_dung": "gram-en-a2-verb-patterns-025 | Verb patterns: -ing or to-infinitive",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5120-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-will-future-024 | Will for predictions, offers, and quick decisions",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5504-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-will-future-024 | Will for predictions, offers, and quick decisions",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8932-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-will-future-024 | Will for predictions, offers, and quick decisions",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9239-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "I'll come to pick it up next Monday. | Next Monday I'll come to pick it up.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: Next Monday I'll come to pick it up.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-will-future-024 | Will for predictions, offers, and quick decisions",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "I'll come to pick it up next Monday. | Next Monday I'll come to pick it up.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10007-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "I'll walk your dog for you if you like. | If you like I'll walk your dog for you.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: If you like, I'll walk your dog for you.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-first-conditional-014 | First conditional",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "I'll walk your dog for you if you like. | If you like I'll walk your dog for you.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10020-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-first-conditional-014 | First conditional",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10657-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Đổi sang A1",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8284-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "I will go there even if it rains. | Even if it rains I will go there.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: Even if it rains, I will go there.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-first-conditional-014 | First conditional",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "I will go there even if it rains. | Even if it rains I will go there.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8961-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-first-conditional-014 | First conditional",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-11211-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-modals-013 | Must, have to, and should",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5103-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-modals-013 | Must, have to, and should",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5353-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-modals-013 | Must, have to, and should",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6176-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-modals-013 | Must, have to, and should",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6993-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-modals-013 | Must, have to, and should",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5624-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-passive-voice-028 | The passive voice: present and past simple",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8015-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: are",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-passive-voice-028 | The passive voice: present and past simple",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8016-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-passive-voice-028 | The passive voice: present and past simple",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9279-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-passive-voice-028 | The passive voice: present and past simple",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9681-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-passive-voice-028 | The passive voice: present and past simple",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10069-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "She told me his name after he had left. | After he had left she told me his name.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: After he had left, she told me his name.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-past-perfect-031 | Past perfect",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "She told me his name after he had left. | After he had left she told me his name.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6251-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-past-perfect-031 | Past perfect",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8243-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Đổi sang A1",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9018-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-past-perfect-031 | Past perfect",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9933-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-past-perfect-031 | Past perfect",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10753-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "You've already told me this several times. | You've told me this several times already.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: You've told me this several times already.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-present-perfect-past-012 | Present perfect and past simple",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "You've already told me this several times. | You've told me this several times already.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10890-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-present-perfect-011 | Present perfect for life experience",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5621-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-present-perfect-past-012 | Present perfect and past simple",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8306-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-a2-present-perfect-011 | Present perfect for life experience",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8911-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Đổi sang A1",
+            "bai_ngu_phap_dung": "gram-en-a1-articles-003 | A, an, and the",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10156-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-relative-clauses-015 | Defining relative clauses",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10441-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-relative-clauses-015 | Defining relative clauses",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10663-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-relative-clauses-015 | Defining relative clauses",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7479-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-relative-clauses-015 | Defining relative clauses",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9585-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-relative-clauses-015 | Defining relative clauses",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-11489-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-reported-speech-029 | Reported speech: statements",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-6585-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-reported-speech-029 | Reported speech: statements",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9778-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-reported-speech-029 | Reported speech: statements",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9790-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-reported-speech-029 | Reported speech: statements",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10362-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-second-conditional-027 | Second conditional",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-12168-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-too-enough-032 | Too and enough",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3946-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Đổi sang A1",
+            "bai_ngu_phap_dung": "gram-en-b1-too-enough-032 | Too and enough",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7137-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Đổi sang A1",
+            "bai_ngu_phap_dung": "gram-en-b1-too-enough-032 | Too and enough",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-7434-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-too-enough-032 | Too and enough",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9432-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Đổi sang A1",
+            "bai_ngu_phap_dung": "gram-en-b1-too-enough-032 | Too and enough",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10244-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Sửa",
+          "edit": "I used to often go skiing in the winter. | I often used to go skiing in the winter.",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: I often used to go skiing in the winter.",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-used-to-030 | Used to for past habits and states",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "I used to often go skiing in the winter. | I often used to go skiing in the winter.",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-3369-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-used-to-030 | Used to for past habits and states",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4574-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-used-to-030 | Used to for past habits and states",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-5596-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-used-to-030 | Used to for past habits and states",
+            "phu_hop_tre_em": "Không",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9803-cloze",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có đáp án khác: was",
+            "cap_do_dung": "Đổi sang A1",
+            "bai_ngu_phap_dung": "gram-en-b1-used-to-030 | Used to for past habits and states",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10016-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-zero-conditional-033 | Zero conditional",
+            "phu_hop_tre_em": "Không",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-10659-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-first-conditional-014 | First conditional",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-4886-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-zero-conditional-033 | Zero conditional",
+            "phu_hop_tre_em": "Không",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-8979-translate_vi_en",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Có",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Đổi sang A2",
+            "bai_ngu_phap_dung": "gram-en-b1-zero-conditional-033 | Zero conditional",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        },
+        {
+          "id": "gold-tatoeba-9524-reorder",
+          "reviewer": "Minh",
+          "date": "2026-12-11",
+          "decision": "Bỏ",
+          "edit": "",
+          "answers": {
+            "tieng_viet_tu_nhien": "Không",
+            "dap_an_dung_duy_nhat": "Có",
+            "cap_do_dung": "Giữ",
+            "bai_ngu_phap_dung": "gram-en-b1-first-conditional-014 | First conditional",
+            "phu_hop_tre_em": "Có",
+            "quyet_dinh": "Bỏ",
+            "nguoi_duyet": "Minh",
+            "ngay_duyet": "2026-12-11"
+          }
+        }
+      ],
+      "replaced_sha256": []
+    }
+  },
+  "summary": {
+    "decisions": {
+      "BO_VANG_BAI_TAP.xlsx": {
+        "Giữ": 68,
+        "Bỏ": 71,
+        "Sửa": 11
+      }
+    },
+    "gold_status": {
+      "gold": 64,
+      "dropped": 46,
+      "waiting_second": 40
+    },
+    "gold_by_level": {
+      "A1": 17,
+      "A2": 22,
+      "B1": 25
+    },
+    "gold_by_type": {
+      "cloze": 11,
+      "reorder": 30,
+      "translate_vi_en": 23
+    }
+  }
+}

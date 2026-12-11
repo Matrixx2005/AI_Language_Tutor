@@ -958,3 +958,19 @@ Số liệu 60/60/30 và sha256 bộ vàng ở Lượt 6 **được thay bằng 
 **Mutation: 14/14 đỏ**, `cmp` giống, chạy lại xanh. Giáo viên 6 (bỏ chèn; tính cả câu hỏi là trả lời; chèn sau câu hỏi; số lượng tính là giá; "where are you from" tính là hỏi đường; bỏ dòng prompt), chấm dịch 4 (bỏ lối tắt; chấm chưa đúng khi không trùng; bỏ `accepted`; sửa `grade_rule`), ghi công 3 (bỏ kiểm sha; bỏ báo câu thiếu tác giả; nhận dòng lạ), bộ vàng 1.
 
 **Kiểm tra cuối:** pytest cả bộ 1421 passed, 8 skipped in 282.16s; eval_freeze KHỚP; diff đóng băng rỗng; DB chính 83/2 trước và sau. Không gọi Gemini.
+
+## L7-2. Nhập phiếu người duyệt 1 (2026-12-11)
+
+`BO_VANG_BAI_TAP.xlsx` đã nhập vào `data/review/review_results_v1.json`: Giữ 68, Sửa 11, Bỏ 71.
+
+| Trạng thái | Số bài |
+|---|---|
+| Đạt vàng | **64** (A1 17, A2 22, B1 25; điền từ 11, sắp xếp 30, dịch 23) |
+| Chờ người duyệt 2 | 40 (gồm 15 bài người 1 Giữ/Sửa, 25 bài người 1 Bỏ) |
+| Bỏ | 46 |
+
+**Nguồn gốc quyết định:** người duyệt ghi tên là Minh. File có 78 ghi chú ký tên "Claude" trên 56 dòng, trong đó 28 dòng ghi đổi quyết định hoặc đề nghị Bỏ; Claude cũng sửa 4 ô `ban_sua` (7832, 10007, 8284, 10069) theo yêu cầu chủ dự án. Chủ dự án đã được báo và đồng ý nhập với tên Minh. Vì vậy phiếu này **không phải kết quả duyệt độc lập hoàn toàn của con người**. Chưa có số đo đồng thuận với người duyệt 2.
+
+**Còn để ngỏ:** 16 bài bị chuyển Sửa → Bỏ vì công cụ nhập không sửa được câu tiếng Việt; 4 dòng ghi chú "XEM LẠI". Chưa nạp bài nào vào DB chính (`--dry-run`: thêm 64, đã có 0).
+
+**Kiểm tra:** pytest 1420 passed, 9 skipped (thêm 1 skip: test "chưa có kết quả duyệt" tự bỏ qua khi đã có kết quả); eval_freeze KHỚP; DB chính 83/2.
