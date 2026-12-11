@@ -150,3 +150,27 @@ Còn lại:
 - **Mẫu Gemini nhỏ:** 7 lượt có trả lời, 1 kịch bản, 1 model. Bản sửa cuối (câu hỏi nêu lựa chọn khác của ô đã nói) mới kiểm bằng test, chưa chạy với Gemini.
 - **Ô thông tin chỉ so từ khóa:** không hiểu phủ định ("I don't like milk" vẫn tính là đã nói về đồ uống), từ ngoài danh sách không được nhận ra. Từ khóa ô và câu hỏi soạn sẵn **CHƯA DUYỆT**.
 - **Chưa kiểm:** trình đọc màn hình thật, TTS ra loa thật, điện thoại thật, Safari, Firefox.
+
+## Tổng kết rủi ro sau Tuần 13 – Lượt 6 (2026-12-11, dữ liệu)
+
+Đã giảm:
+
+| Rủi ro | Cách giảm |
+|---|---|
+| Lỗi cấu trúc ở placement, truy vấn, bộ chấm không ai biết | D1: lint tự động; 0 lỗi chắc chắn ở cả 4 bộ đóng băng |
+| Nội dung tự nhận "đã duyệt" | D5: chỉ phiếu do người điền mới tạo trạng thái duyệt; thiếu người/ngày thì từ chối cả file |
+| Nạp nhầm vào DB chính | D5: kiểm tên DB thật trên kết nối; DB chính chỉ `--dry-run` |
+| Xuất lại làm mất phiếu đã điền | D4: từ chối ghi đè file đã có ô điền |
+
+Còn lại:
+
+- **Chưa có nội dung nào được duyệt:** 150 bài nháp, 15 bài corpus, 30 câu placement. Kappa **chưa có**.
+- **Cấp và bài ngữ pháp của câu gán bằng regex, chỉ xấp xỉ:** không hiểu cú pháp, có thể gán nhầm. Độ phủ NGSL chưa lemmatize.
+- **B1 mỏng:** 6 bài có dưới 8 ứng viên (câu điều kiện loại 2 chỉ có 1). Sau duyệt có thể không đủ câu cho các bài này.
+- **Danh sách từ không phù hợp trẻ em CHƯA DUYỆT**, do Claude soạn; có thể sót hoặc loại thừa.
+- **Tatoeba:** 4 cặp câu Anh chỉ khác dấu câu, 153 nhóm trùng câu Việt. File không đóng băng nhưng chưa sửa.
+- **Lint grading chỉ kết luận được 14/48 ca**; 34 ca cần người xem.
+- **`accepted` của bài dịch chưa được bộ chấm dùng:** bài dịch luôn tốn lời gọi LLM, kể cả khi trả lời đúng nguyên văn.
+- **Kiểm tra truy vấn độc lập chưa chạy;** chỉ được chạy một lần, và cần Qdrant cùng BGE-M3.
+- **Ghi công Tatoeba theo từng tác giả CẦN KIỂM** (xem `THIRD_PARTY_NOTICES.md`).
+- **Chạy lại `build_extended_corpus.py` sẽ ghi đè `MANIFEST.json`**, mất mục `review_outputs` và số mục gloss.

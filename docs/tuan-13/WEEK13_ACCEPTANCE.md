@@ -847,3 +847,97 @@ Lần chạy pytest đầu có **5 test đỏ**: test H4 mới để lại 63 d�
 | Sửa lỗi đầy đủ | Lượt 1 chỉ giữ 1 lỗi (`a apple juice`); 1 sửa lỗi khác bị bộ kiểm loại |
 
 **Kiểm tra cuối:** pytest cả bộ 1145 passed, 8 skipped in 161.12s; `smoke_teacher.py` ĐẠT toàn bộ; eval_freeze KHỚP; diff đóng băng rỗng; DB chính 77/2 (14:04 UTC) → 77/2 (14:12 UTC). Frontend không đổi nên không chạy lại.
+
+# Lượt 6 (dữ liệu, 2026-12-11)
+
+Sau đăng ký – sản phẩm, không thuộc thí nghiệm. Không gọi LLM, không migration, không ghi DB chính. **Mọi nội dung sinh ra đều CHƯA DUYỆT.**
+
+## L6-1. Nghiệm thu theo mục
+
+| Mục | Kết quả | Bằng chứng |
+|---|---|---|
+| D1 lint dữ liệu | ĐẠT | `scripts/data_lint.py`, `docs/tuan-13/data_lint_report.json`; 41 test |
+| D2 ứng viên vàng | ĐẠT | `data/review/gold_candidates_v1.json` (150 câu); hai lần chạy cùng sha256 `ef721f81…`; 66 test |
+| D3 bài nháp | ĐẠT | `data/review/gold_exercises_draft_v1.json` (150 bài, sha256 `c4db78d3…`); 32 test |
+| D4 gói phiếu duyệt | ĐẠT | 6 file ở `docs/tuan-13/review/`; Excel thật mở được cả 6; 26 test |
+| D5 nhập kết quả, kappa, nạp | ĐẠT với dữ liệu giả; **CHƯA KIỂM CHỨNG với phiếu duyệt thật** | 44 test; một vòng điền – lưu bằng Excel thật (phiếu placement, ngày dạng số) đọc lại đúng |
+| D6 kiểm tra độc lập | Xây xong, test bằng truy hồi giả; **CHƯA CHẠY THẬT** | `scripts/independent_query_check.py`; 10 test |
+| D7 MANIFEST, ghi công | MANIFEST ĐẠT; ghi công Tatoeba **CẦN KIỂM** | 13 test; `docs/THIRD_PARTY_NOTICES.md` |
+
+## L6-2. Số liệu thật
+
+**Lint** (lỗi chắc chắn / cần người xem): placement 0/0 (vị trí đáp án A8 B7 C7 D8); truy vấn v1 0/0; truy vấn v2 0/0; grading 0/34 (máy chỉ kết luận được 14/48 ca); Tatoeba 4/483. Bốn lỗi Tatoeba là 4 cặp câu Anh chỉ khác dấu câu. Lint không đánh giá được đáp án placement có đúng ngữ pháp hay không: việc đó cần người duyệt.
+
+**Qua từng bước lọc D2:** 5629 → 4–9 từ 5152 → không chữ số 5047 → không tên riêng 5023 → phù hợp trẻ em 4861 → tiếng Việt có dấu 4861 → một câu, đủ dấu kết thúc 4681 → NGSL ≥ 90 % 3666 → không gượng 3611 → bỏ trùng câu Việt 3468 → ghép được bài ngữ pháp 2908 → mẫu **150** (A1 60, A2 60, B1 30).
+
+**Bài có ít hơn 8 ứng viên:** second-conditional 1, superlatives 4, reported-speech 4, used-to 5, zero-conditional 5, past-perfect 6. B1 mỏng nhất.
+
+**Bài nháp D3:** 150, mỗi câu nguồn một bài.
+
+| Cấp | Điền từ | Sắp xếp | Dịch | Tổng |
+|---|---|---|---|---|
+| A1 | 20 | 20 | 20 | 60 |
+| A2 | 18 | 21 | 21 | 60 |
+| B1 | 10 | 10 | 10 | 30 |
+| Tổng | 48 | 51 | 51 | 150 |
+
+Cờ cần chú ý khi duyệt: `check_single_answer` 32 bài, `maybe_multiple_orders` 15 bài. Validator hiện có không loại bài nào.
+
+## L6-3. Khác với đề bài
+
+- `openpyxl` **không có** trong môi trường; phiếu xlsx ghi/đọc bằng thư viện chuẩn, dùng lại phần có sẵn của `export_content_review.py`.
+- Bảng `exercises` không có cột `source`: nguồn ghi ở `generation_meta.source = "tatoeba_gold_v1"`, không cần migration.
+- Bài dịch luôn do LLM chấm theo rubric; `accepted` của bài dịch được lưu nhưng **bộ chấm hiện chưa dùng**. Không đổi cách chấm.
+- `options` của bài điền từ được lưu nhưng giao diện chỉ hiện ô nhập chữ.
+- Lọc D2 thêm hai điều kiện: đúng một câu, và câu hỏi/không hỏi phải khớp hai ngôn ngữ.
+- `llm_usage` DB chính đầu lượt là **83**, không phải 77: thêm 6 dòng có `user_id` lúc 14:20–14:23 UTC ngày 2026-12-10, sau lần đếm cuối của Lượt 5. Lượt này không thêm dòng nào.
+
+## L6-4. Mutation
+
+61 đột biến; `cmp` giống sau mỗi lần khôi phục, chạy lại xanh.
+
+| Mục | Đột biến | Kết quả |
+|---|---|---|
+| D1 | bỏ kiểm đáp án duy nhất; bỏ kiểm document_id; bỏ kiểm trùng; lint ghi đè nguồn; bỏ kiểm split; bỏ kiểm rule_expected; bỏ chốt đường dẫn đóng băng; bỏ lọc từ trẻ em | 8/8 đỏ |
+| D2 | bỏ lọc chữ số; bỏ lọc tên riêng; bỏ ngưỡng NGSL; bỏ giới hạn 8; đổi seed; gán cấp bằng NGSL; bịa document_id; lấy cấp thấp nhất; bỏ kiểm câu hỏi; bỏ loại cấu trúc ngoài 33 bài | 10/10 đỏ |
+| D3 | giữ thứ tự gốc; khoét từ ngoài danh sách; bỏ validator; tự đánh dấu approved; bỏ biến thể; options thiếu đáp án; khoét từ lặp; "He's gone" → "He is gone"; tắt cờ | 9/9 đỏ |
+| D4 | lộ cột người 1; mẫu không phân tầng (2 chỗ); id đổi giữa hai lần xuất; ghi vào thư mục đóng băng; ghi đè phiếu đã điền; lẫn bài đã duyệt; danh sách chọn chỉ phủ 1 dòng | 8/8 đỏ |
+| D5 | nhập một phần; kappa sai; nạp bài bất đồng; nạp bài chưa duyệt (2 chỗ); dry-run vẫn ghi; cho ghi DB chính (2 chỗ); nhập trùng (2 chỗ); bỏ kiểm ngày/người; bỏ kiểm lại bản sửa; cùng người duyệt hai vai; bỏ chờ người 2 | 14/14 đỏ (1 sống sót lúc đầu) |
+| D6 | chạy lần hai; ghi vào experiments (2 chỗ); bỏ cờ xác nhận; R@3 sai; đếm lặp bài; mọi chế độ dùng chung BM25 | 7/7 đỏ |
+| D7 | entry_count 0; item_count sai; đổi frozen hash; sửa file mà không cập nhật băm; tự đánh dấu approved | 5/5 đỏ |
+
+- **Sống sót lúc đầu:** "nạp bài chưa duyệt" (D5-d), vì thiếu ca chỉ có phiếu người 2. Đã thêm `test_only_second_reviewer_is_not_enough`.
+- Một đột biến D2 khác (bỏ dòng cắt 8 câu) là tương đương vì vòng lặp đã giới hạn; dòng thừa đó đã được bỏ, không tính vào 61.
+- **Sự cố:** lần chạy đầu của D4 (bỏ chốt đường dẫn đóng băng) tạo 5 file `x.xlsx` trong các thư mục đóng băng. Đã xóa đúng 5 file đó, sửa test để tự dọn. Không file đóng băng nào bị đổi.
+
+## L6-5. Quy trình duyệt
+
+Chỉ điền cột nền vàng. Không xóa dòng, không đổi tên file. Mỗi phiếu phải điền hết mới nhập được (riêng `TRUY_VAN_DOC_LAP` cho để trống dòng).
+
+| Thứ tự | File | Ai điền |
+|---|---|---|
+| 1 | `BO_VANG_BAI_TAP.xlsx` (150) | người duyệt 1 |
+| 2 | `NGUOI_DUYET_2.xlsx` (40) | người duyệt 2, là người khác, chưa xem bài của người 1 |
+| 3 | `TRUY_VAN_DOC_LAP.xlsx` (≥ 20, nên đủ 30) | người chưa xem kết quả truy hồi, không dùng AI |
+| 4 | `PLACEMENT_30_CAU.xlsx`, `TRUY_VAN_MAU_30.xlsx`, `CORPUS_15_BAI_CHUA_DUYET.xlsx` | người duyệt 1 |
+
+```
+python scripts/import_review.py docs/tuan-13/review/BO_VANG_BAI_TAP.xlsx docs/tuan-13/review/NGUOI_DUYET_2.xlsx
+python scripts/import_review.py --summary                       # kappa, số bài đạt vàng, tỷ lệ nhãn sai
+python scripts/load_gold_exercises.py                           # DB test
+python scripts/load_gold_exercises.py --target main --dry-run   # DB chính: chỉ xem trước
+python scripts/independent_query_check.py --i-know-this-runs-once   # MỘT LẦN, sau khi nhập TRUY_VAN_DOC_LAP
+```
+
+Bài nào hai người bất đồng thì ghi `dispute` và không nạp. 40 bài trong mẫu chờ người 2 cho tới khi có phiếu.
+
+## L6-6. Kiểm tra cuối (2026-12-11, sau mọi thay đổi code, dữ liệu và test)
+
+| Kiểm tra | Kết quả |
+|---|---|
+| pytest cả bộ | 1377 passed, 8 skipped in 179.49s |
+| `eval_freeze.py --check` | KHỚP manifest |
+| `git diff --stat aee65e2` các đường dẫn đóng băng | rỗng |
+| `build_gold_candidates.py` hai lần | cùng sha256 `ef721f81…` |
+| DB chính `llm_usage` / `users` | 83 / 2 (07:40 UTC) → 83 / 2 (08:18 UTC) |
+| Frontend | không đổi, không chạy lại |

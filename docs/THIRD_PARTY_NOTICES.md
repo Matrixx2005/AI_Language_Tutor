@@ -28,3 +28,14 @@ Dự án sử dụng các thư viện mã nguồn mở và tài nguyên sau (kh�
 - **Thư mục `data/extended/`** (chứa dữ liệu phái sinh kết hợp NGSL 1.2 CC BY-SA 4.0 và Tatoeba CC BY 2.0 FR) được phát hành theo **CC BY-SA 4.0** (ShareAlike — chủ dự án đã chấp nhận điều kiện BY-SA). Mọi bản phân phối lại `data/extended/` phải giữ ghi công tác giả gốc và cùng giấy phép CC BY-SA 4.0.
 - Dự án **KHÔNG** sử dụng W&I+LOCNESS cho sản phẩm.
 
+## Ghi công Tatoeba: CẦN KIỂM (Tuần 13 – Lượt 6)
+
+Câu lấy từ Tatoeba qua gói Anki của ManyThings, giấy phép CC BY 2.0 FR. Giấy phép này yêu cầu ghi tên tác giả, dẫn giấy phép và nêu rõ phần đã thay đổi. Bản gốc của ManyThings có cột ghi công từng câu (mã câu và tên thành viên Tatoeba).
+
+**Hiện trạng:** dự án ghi công chung ở bảng trên nhưng **không lưu file gốc và không có tên tác giả từng câu**. Chưa thể khẳng định như vậy là đủ. Dữ liệu ở `data/review/` (150 câu) cùng tình trạng này. Phần đã thay đổi: lọc câu, sinh bài tập, thêm dạng rút gọn/đầy đủ của câu Anh.
+
+**Việc chủ dự án cần làm trước khi phát hành công khai:**
+
+1. Tải lại `https://www.manythings.org/anki/vie-eng.zip`, so sha256 với `raw_sha256` trong `data/extended/MANIFEST.json` (bản trên mạng có thể đã đổi).
+2. Lấy cột ghi công, ghép theo câu Anh–Việt, lưu thành `data/extended/tatoeba_attribution.json`.
+3. Xem lại việc phát hành cả `data/extended/` theo CC BY-SA 4.0 có phù hợp với phần CC BY 2.0 FR hay không.
