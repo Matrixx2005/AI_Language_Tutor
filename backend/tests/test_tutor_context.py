@@ -93,7 +93,7 @@ def test_explain_attempt_rejects_other_users_and_pending(client, register_and_lo
     stolen = chat(client, bob, "Giải thích", attempt_id=attempt_id)
     assert stolen.status_code == 404 and stolen.json()["error"]["code"] == "exercise_attempt_not_found"
     provider.queue(Fail(LLMTimeoutError()))
-    pending_id = submit(client, alice, tr, "I have an apple.").json()["error"]["details"][0]["attempt_id"]
+    pending_id = submit(client, alice, tr, "I own an apple.").json()["error"]["details"][0]["attempt_id"]
     calls = len(provider.calls)
     pending = chat(client, alice, "Giải thích", attempt_id=pending_id)
     assert pending.status_code == 409 and pending.json()["error"]["code"] == "attempt_not_graded"

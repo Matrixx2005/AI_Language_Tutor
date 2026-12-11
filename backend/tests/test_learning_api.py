@@ -68,7 +68,7 @@ def usage(db, purpose=None):
 def test_real_llm_calls_are_recorded_by_purpose_fake_is_not(client, register_and_login, bank, db_session):
     headers = register_and_login()
     use_llm(client, FakeLLM(default=Reply(GRADE_OK)))  # consumes_quota=False → fake
-    assert submit(client, headers, bank["translate"], "I have an apple.").status_code == 201
+    assert submit(client, headers, bank["translate"], "I own an apple.").status_code == 201
     assert usage(db_session) == 0
     use_llm(client, FakeLLM(default=Reply(GRADE_OK), consumes_quota=True))  # giả lập nhà cung cấp thật
     assert submit(client, headers, bank["translate"], "I have one apple.").status_code == 201
@@ -83,7 +83,7 @@ def test_real_llm_calls_are_recorded_by_purpose_fake_is_not(client, register_and
 
 def test_failed_real_call_is_recorded_as_error(client, register_and_login, bank, db_session):
     use_llm(client, FakeLLM([Fail(LLMTimeoutError())], consumes_quota=True))
-    assert submit(client, register_and_login(), bank["translate"], "I have an apple.").status_code == 504
+    assert submit(client, register_and_login(), bank["translate"], "I own an apple.").status_code == 504
     row = db_session.scalars(select(LlmUsage)).one()
     assert (row.purpose, row.status, row.error_code) == ("grading", "error", "llm_timeout")
 
@@ -100,8 +100,8 @@ def test_daily_cap_blocks_both_chat_and_grading(client, register_and_login, bank
         ex_service.get_settings = lambda: settings
         provider = use_llm(client, FakeLLM(default=Reply(GRADE_OK), consumes_quota=True))
         headers = register_and_login()
-        assert submit(client, headers, bank["translate"], "I have an apple.").status_code == 201  # lời gọi thứ 1 (đạt trần)
-        blocked = submit(client, headers, bank["translate"], "I have an apple!")
+        assert submit(client, headers, bank["translate"], "I own an apple.").status_code == 201  # lời gọi thứ 1 (đạt trần)
+        blocked = submit(client, headers, bank["translate"], "I own an apple!")
         assert blocked.status_code == 429 and blocked.json()["error"]["code"] == "service_busy"
         assert blocked.json()["error"]["details"][0]["attempt_id"]  # bài làm vẫn lưu (pending)
         sid = client.post("/api/v1/chat/sessions", headers=headers).json()["session_id"]
@@ -119,7 +119,7 @@ def test_daily_cap_blocks_both_chat_and_grading(client, register_and_login, bank
 def test_pending_attempt_never_exposes_solution(client, register_and_login, bank):
     use_llm(client, FakeLLM([Fail(LLMTimeoutError())]))
     headers = register_and_login()
-    failed = submit(client, headers, bank["translate"], "I have an apple.")
+    failed = submit(client, headers, bank["translate"], "I own an apple.")
     assert failed.status_code == 504
     history = client.get("/api/v1/exercises/history", headers=headers).json()
     assert history[0]["grading_status"] == "pending" and history[0]["solution"] is None
