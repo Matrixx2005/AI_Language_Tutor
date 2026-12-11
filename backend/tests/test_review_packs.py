@@ -99,7 +99,7 @@ def test_second_reviewer_sample_is_stratified_subset():
     packs = ex.build_packs()
     first = {r["id"]: r for r in packs["BO_VANG_BAI_TAP.xlsx"].rows}
     second = packs["NGUOI_DUYET_2.xlsx"].rows
-    assert Counter(r["cap_de_xuat"] for r in second) == {"A1": 16, "A2": 16, "B1": 8}
+    assert Counter(r["cap_de_xuat"] for r in second) == {"A1": 14, "A2": 13, "B1": 13}
     assert all(first[r["id"]] == r for r in second)
 
 

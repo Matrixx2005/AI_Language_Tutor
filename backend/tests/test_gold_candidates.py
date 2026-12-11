@@ -86,7 +86,7 @@ def test_assign_lesson_by_grammar(en, doc):
     assert got["proposed_document_id"] == doc and got["proposed_level"] == BY_ID[doc]["level"]
 
 
-@pytest.mark.parametrize("en", ["You could have told me.", "I wish you were here.", "Good morning, dear old sir.", "She might be late."])
+@pytest.mark.parametrize("en", ["You could have told me.", "I wish you were here.", "Good morning, dear old sir.", "She might be late.", "I should've asked for help."])
 def test_unmatched_grammar_is_dropped(en):
     assert gc.assign(en, BY_ID) is None
 
@@ -109,7 +109,7 @@ def test_all_rules_point_to_real_lessons_and_unknown_is_refused(monkeypatch):
 
 def test_sample_is_stratified_capped_and_from_source():
     items = RESULT["items"]
-    assert RESULT["sample_by_level"] == {"A1": 60, "A2": 60, "B1": 30}
+    assert RESULT["sample_by_level"] == {"A1": 50, "A2": 50, "B1": 50}
     assert max(RESULT["sample_by_document"].values()) <= 8 and sum(RESULT["sample_by_document"].values()) == 150
     source = {p["id"]: (p["en"], p["vi"]) for p in PAIRS}
     assert all(source[c["source_pair_id"]] == (c["en"], c["vi"]) for c in items)

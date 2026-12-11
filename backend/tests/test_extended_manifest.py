@@ -27,6 +27,7 @@ def _files():
             yield p["file"], p["sha256"]
     for f in MANIFEST["review_outputs"]["files"]:
         yield f["file"], f["sha256"]
+    yield MANIFEST["attribution"]["file"], MANIFEST["attribution"]["sha256"]
     yield "data/processed/grammar_lessons_v1.json", MANIFEST["frozen_corpus_sha256"]
 
 
@@ -44,7 +45,7 @@ def test_counts_match_files():
     assert gloss["entry_count"] == 510 == len(data["items"]) == data["count"]
     assert tatoeba["filtered_pair_count"] == len(items(tatoeba["output_file"])["items"])
     assert SOURCES["NGSL 1.2"]["word_count"] == len(items("data/extended/ngsl_1_2.json")["ranks"])
-    for f in MANIFEST["review_outputs"]["files"]:
+    for f in [*MANIFEST["review_outputs"]["files"], MANIFEST["attribution"]]:
         assert f["item_count"] == len(items(f["file"])["items"])
 
 

@@ -51,7 +51,7 @@ def test_build_drops_what_the_validator_rejects(monkeypatch):
 
 def test_quota_levels_types_and_one_item_per_source_and_type():
     assert len(ITEMS) <= 150
-    assert Counter(x["level_code"] for x in ITEMS) == {"A1": 60, "A2": 60, "B1": 30}
+    assert Counter(x["level_code"] for x in ITEMS) == {"A1": 50, "A2": 50, "B1": 50}
     assert set(RESULT["counts"]["by_type"]) == set(ge.TYPES) and min(RESULT["counts"]["by_type"].values()) >= 40
     pairs = [(x["source_pair_id"], x["exercise_type"]) for x in ITEMS]
     assert len(set(pairs)) == len(pairs) and len({x["exercise_key"] for x in ITEMS}) == len(ITEMS)
