@@ -1,0 +1,5636 @@
+{
+  "name": "gold_exercises_draft_v1",
+  "label": "sau đăng ký – sản phẩm, không thuộc thí nghiệm",
+  "review_status": "unreviewed",
+  "license": "CC BY 2.0 FR (Tatoeba)",
+  "note": "Bài NHÁP sinh bằng quy tắc, CHƯA DUYỆT. Chỉ vào ứng dụng sau khi người duyệt giữ (import_review → load_gold_exercises).",
+  "config": {
+    "seed": 20261211,
+    "max_total": 150,
+    "types": [
+      "cloze",
+      "reorder",
+      "translate_vi_en"
+    ]
+  },
+  "source_sha256": {
+    "corpus": "6f8da40b0b7db517aa0b251146d21684a7f1b6d273c59b3e6cbac1942d3654a7",
+    "gold_candidates": "ef721f81797733248f8dd645c3a377989f347866f4e94dc7d63e354bce4c92d2"
+  },
+  "counts": {
+    "total": 150,
+    "by_level": {
+      "A1": 60,
+      "A2": 60,
+      "B1": 30
+    },
+    "by_type": {
+      "cloze": 48,
+      "reorder": 51,
+      "translate_vi_en": 51
+    },
+    "by_level_type": {
+      "A1/cloze": 20,
+      "A1/reorder": 20,
+      "A1/translate_vi_en": 20,
+      "A2/cloze": 18,
+      "A2/reorder": 21,
+      "A2/translate_vi_en": 21,
+      "B1/cloze": 10,
+      "B1/reorder": 10,
+      "B1/translate_vi_en": 10
+    },
+    "validator_rejections": {}
+  },
+  "items": [
+    {
+      "exercise_key": "gold-tatoeba-1876-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-articles-003",
+      "proposed_document_id": "gram-en-a1-articles-003",
+      "topic": "articles",
+      "error_type": "article",
+      "prompt_payload": {
+        "sentence": "I'm not ___ singer.",
+        "options": [
+          "a",
+          "an"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "a"
+        ]
+      },
+      "explanation": "Câu mẫu: I'm not a singer. Bài ngữ pháp liên quan: A, an, and the.",
+      "source_pair_id": "tatoeba-1876",
+      "source_en": "I'm not a singer.",
+      "source_vi": "Tôi không phải ca sĩ.",
+      "rule_ids": [
+        "article",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3173-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-articles-003",
+      "proposed_document_id": "gram-en-a1-articles-003",
+      "topic": "articles",
+      "error_type": "article",
+      "prompt_payload": {
+        "tokens": [
+          "today",
+          "a",
+          "day",
+          "warm",
+          "is"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "Today is a warm day."
+        ]
+      },
+      "explanation": "Câu mẫu: Today is a warm day. Bài ngữ pháp liên quan: A, an, and the.",
+      "source_pair_id": "tatoeba-3173",
+      "source_en": "Today is a warm day.",
+      "source_vi": "Hôm nay là một ngày ấm áp.",
+      "rule_ids": [
+        "article",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3275-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-articles-003",
+      "proposed_document_id": "gram-en-a1-articles-003",
+      "topic": "articles",
+      "error_type": "article",
+      "prompt_payload": {
+        "source_vi": "Bạn giỏi nấu ăn nhỉ."
+      },
+      "answer_key": {
+        "reference": "You are a good cook.",
+        "accepted": [
+          "You are a good cook.",
+          "You're a good cook."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: You are a good cook. Bài ngữ pháp liên quan: A, an, and the.",
+      "source_pair_id": "tatoeba-3275",
+      "source_en": "You are a good cook.",
+      "source_vi": "Bạn giỏi nấu ăn nhỉ.",
+      "rule_ids": [
+        "article",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4258-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-articles-003",
+      "proposed_document_id": "gram-en-a1-articles-003",
+      "topic": "articles",
+      "error_type": "article",
+      "prompt_payload": {
+        "sentence": "I'm ___ good taxi driver.",
+        "options": [
+          "a",
+          "an"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "a"
+        ]
+      },
+      "explanation": "Câu mẫu: I'm a good taxi driver. Bài ngữ pháp liên quan: A, an, and the.",
+      "source_pair_id": "tatoeba-4258",
+      "source_en": "I'm a good taxi driver.",
+      "source_vi": "Tôi là một tài xế taxi tốt.",
+      "rule_ids": [
+        "article",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4694-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-articles-003",
+      "proposed_document_id": "gram-en-a1-articles-003",
+      "topic": "articles",
+      "error_type": "article",
+      "prompt_payload": {
+        "tokens": [
+          "it's",
+          "a",
+          "read",
+          "fascinating"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "It's a fascinating read."
+        ]
+      },
+      "explanation": "Câu mẫu: It's a fascinating read. Bài ngữ pháp liên quan: A, an, and the.",
+      "source_pair_id": "tatoeba-4694",
+      "source_en": "It's a fascinating read.",
+      "source_vi": "Cái này đọc rất hay.",
+      "rule_ids": [
+        "article",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6719-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-articles-003",
+      "proposed_document_id": "gram-en-a1-articles-003",
+      "topic": "articles",
+      "error_type": "article",
+      "prompt_payload": {
+        "source_vi": "Đó là một câu hỏi phức tạp."
+      },
+      "answer_key": {
+        "reference": "It's a very complex question.",
+        "accepted": [
+          "It's a very complex question.",
+          "It is a very complex question."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: It's a very complex question. Bài ngữ pháp liên quan: A, an, and the.",
+      "source_pair_id": "tatoeba-6719",
+      "source_en": "It's a very complex question.",
+      "source_vi": "Đó là một câu hỏi phức tạp.",
+      "rule_ids": [
+        "article",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10382-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-be-001",
+      "proposed_document_id": "gram-en-a1-be-001",
+      "topic": "verb be",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "sentence": "You're not surprised to see me, ___ you?",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "are"
+        ]
+      },
+      "explanation": "Câu mẫu: You're not surprised to see me, are you? Bài ngữ pháp liên quan: The verb be: am, is, and are.",
+      "source_pair_id": "tatoeba-10382",
+      "source_en": "You're not surprised to see me, are you?",
+      "source_vi": "Bạn không ngạc nhiên khi thấy tôi chứ?",
+      "rule_ids": [
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10459-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-be-001",
+      "proposed_document_id": "gram-en-a1-be-001",
+      "topic": "verb be",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "tokens": [
+          "to",
+          "resolve",
+          "impossible",
+          "the",
+          "is",
+          "conflict",
+          "it"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "It is impossible to resolve the conflict."
+        ]
+      },
+      "explanation": "Câu mẫu: It is impossible to resolve the conflict. Bài ngữ pháp liên quan: The verb be: am, is, and are.",
+      "source_pair_id": "tatoeba-10459",
+      "source_en": "It is impossible to resolve the conflict.",
+      "source_vi": "Việc giải quyết tranh chấp đó là bất khả thi.",
+      "rule_ids": [
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3376-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-be-001",
+      "proposed_document_id": "gram-en-a1-be-001",
+      "topic": "verb be",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "source_vi": "Làm thế nào bạn có mặt ở đây?"
+      },
+      "answer_key": {
+        "reference": "How come you're here?",
+        "accepted": [
+          "How come you're here?",
+          "How come you are here?"
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: How come you're here? Bài ngữ pháp liên quan: The verb be: am, is, and are.",
+      "source_pair_id": "tatoeba-3376",
+      "source_en": "How come you're here?",
+      "source_vi": "Làm thế nào bạn có mặt ở đây?",
+      "rule_ids": [
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3684-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-be-001",
+      "proposed_document_id": "gram-en-a1-be-001",
+      "topic": "verb be",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "sentence": "Why ___ leaves green?",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "are"
+        ]
+      },
+      "explanation": "Câu mẫu: Why are leaves green? Bài ngữ pháp liên quan: The verb be: am, is, and are.",
+      "source_pair_id": "tatoeba-3684",
+      "source_en": "Why are leaves green?",
+      "source_vi": "Tại sao lá màu xanh?",
+      "rule_ids": [
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4360-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-be-001",
+      "proposed_document_id": "gram-en-a1-be-001",
+      "topic": "verb be",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "tokens": [
+          "the",
+          "restaurant",
+          "full",
+          "is"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "The restaurant is full."
+        ]
+      },
+      "explanation": "Câu mẫu: The restaurant is full. Bài ngữ pháp liên quan: The verb be: am, is, and are.",
+      "source_pair_id": "tatoeba-4360",
+      "source_en": "The restaurant is full.",
+      "source_vi": "Nhà hàng hết chỗ rồi.",
+      "rule_ids": [
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5959-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-be-001",
+      "proposed_document_id": "gram-en-a1-be-001",
+      "topic": "verb be",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "source_vi": "Hãy cho tôi biết khi nào nó kết thúc."
+      },
+      "answer_key": {
+        "reference": "Let me know when it's over.",
+        "accepted": [
+          "Let me know when it's over.",
+          "Let me know when it is over."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: Let me know when it's over. Bài ngữ pháp liên quan: The verb be: am, is, and are.",
+      "source_pair_id": "tatoeba-5959",
+      "source_en": "Let me know when it's over.",
+      "source_vi": "Hãy cho tôi biết khi nào nó kết thúc.",
+      "rule_ids": [
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10148-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-can-ability-019",
+      "proposed_document_id": "gram-en-a1-can-ability-019",
+      "topic": "can for ability",
+      "error_type": "modal_verb",
+      "prompt_payload": {
+        "tokens": [
+          "can't",
+          "trees",
+          "for",
+          "see",
+          "forest",
+          "the",
+          "you",
+          "the"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "You can't see the forest for the trees."
+        ]
+      },
+      "explanation": "Câu mẫu: You can't see the forest for the trees. Bài ngữ pháp liên quan: Can and can't for ability.",
+      "source_pair_id": "tatoeba-10148",
+      "source_en": "You can't see the forest for the trees.",
+      "source_vi": "Thấy cây mà chẳng thấy rừng.",
+      "rule_ids": [
+        "can_ability"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-11105-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-can-ability-019",
+      "proposed_document_id": "gram-en-a1-can-ability-019",
+      "topic": "can for ability",
+      "error_type": "modal_verb",
+      "prompt_payload": {
+        "sentence": "I can't drive because I don't ___ a license.",
+        "options": [
+          "has",
+          "have"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Câu mẫu: I can't drive because I don't have a license. Bài ngữ pháp liên quan: Can and can't for ability.",
+      "source_pair_id": "tatoeba-11105",
+      "source_en": "I can't drive because I don't have a license.",
+      "source_vi": "Tôi không thể lái xe vì tôi không có bằng lái.",
+      "rule_ids": [
+        "can_ability",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-11517-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-can-ability-019",
+      "proposed_document_id": "gram-en-a1-can-ability-019",
+      "topic": "can for ability",
+      "error_type": "modal_verb",
+      "prompt_payload": {
+        "source_vi": "Mình xin lỗi, nhưng mình không thể ăn tối với bạn."
+      },
+      "answer_key": {
+        "reference": "Sorry, but I can't have dinner with you tonight.",
+        "accepted": [
+          "Sorry, but I can't have dinner with you tonight.",
+          "Sorry, but I cannot have dinner with you tonight.",
+          "I'm sorry, but I can't eat dinner with you.",
+          "I am sorry, but I cannot eat dinner with you."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: Sorry, but I can't have dinner with you tonight. Bài ngữ pháp liên quan: Can and can't for ability.",
+      "source_pair_id": "tatoeba-11517",
+      "source_en": "Sorry, but I can't have dinner with you tonight.",
+      "source_vi": "Mình xin lỗi, nhưng mình không thể ăn tối với bạn.",
+      "rule_ids": [
+        "can_ability"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4147-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-can-ability-019",
+      "proposed_document_id": "gram-en-a1-can-ability-019",
+      "topic": "can for ability",
+      "error_type": "modal_verb",
+      "prompt_payload": {
+        "tokens": [
+          "the",
+          "guitar",
+          "can",
+          "he",
+          "play"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "He can play the guitar."
+        ]
+      },
+      "explanation": "Câu mẫu: He can play the guitar. Bài ngữ pháp liên quan: Can and can't for ability.",
+      "source_pair_id": "tatoeba-4147",
+      "source_en": "He can play the guitar.",
+      "source_vi": "Anh ấy biết chơi guitar.",
+      "rule_ids": [
+        "can_ability"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7395-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-can-ability-019",
+      "proposed_document_id": "gram-en-a1-can-ability-019",
+      "topic": "can for ability",
+      "error_type": "modal_verb",
+      "prompt_payload": {
+        "source_vi": "Tôi có thể hiểu ngôn ngữ của bạn."
+      },
+      "answer_key": {
+        "reference": "I can understand your language.",
+        "accepted": [
+          "I can understand your language."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I can understand your language. Bài ngữ pháp liên quan: Can and can't for ability.",
+      "source_pair_id": "tatoeba-7395",
+      "source_en": "I can understand your language.",
+      "source_vi": "Tôi có thể hiểu ngôn ngữ của bạn.",
+      "rule_ids": [
+        "can_ability",
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8861-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-can-ability-019",
+      "proposed_document_id": "gram-en-a1-can-ability-019",
+      "topic": "can for ability",
+      "error_type": "modal_verb",
+      "prompt_payload": {
+        "tokens": [
+          "loss",
+          "can",
+          "weight",
+          "exercise",
+          "help",
+          "with"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "Exercise can help with weight loss."
+        ]
+      },
+      "explanation": "Câu mẫu: Exercise can help with weight loss. Bài ngữ pháp liên quan: Can and can't for ability.",
+      "source_pair_id": "tatoeba-8861",
+      "source_en": "Exercise can help with weight loss.",
+      "source_vi": "Tập thể dục có thể giúp giảm cân.",
+      "rule_ids": [
+        "can_ability"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-1970-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-demonstratives-020",
+      "proposed_document_id": "gram-en-a1-demonstratives-020",
+      "topic": "demonstratives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "sentence": "This ___ our home.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "is"
+        ]
+      },
+      "explanation": "Câu mẫu: This is our home. Bài ngữ pháp liên quan: This, that, these, and those.",
+      "source_pair_id": "tatoeba-1970",
+      "source_en": "This is our home.",
+      "source_vi": "Đây là nhà của chúng ta.",
+      "rule_ids": [
+        "demonstrative",
+        "possessive",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3566-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-demonstratives-020",
+      "proposed_document_id": "gram-en-a1-demonstratives-020",
+      "topic": "demonstratives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "sentence": "These books ___ mine.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "are"
+        ]
+      },
+      "explanation": "Câu mẫu: These books are mine. Bài ngữ pháp liên quan: This, that, these, and those.",
+      "source_pair_id": "tatoeba-3566",
+      "source_en": "These books are mine.",
+      "source_vi": "Những quyển sách này là của tôi.",
+      "rule_ids": [
+        "demonstrative",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3950-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-demonstratives-020",
+      "proposed_document_id": "gram-en-a1-demonstratives-020",
+      "topic": "demonstratives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "source_vi": "Cái này cho mọi người."
+      },
+      "answer_key": {
+        "reference": "This is for everybody.",
+        "accepted": [
+          "This is for everybody."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: This is for everybody. Bài ngữ pháp liên quan: This, that, these, and those.",
+      "source_pair_id": "tatoeba-3950",
+      "source_en": "This is for everybody.",
+      "source_vi": "Cái này cho mọi người.",
+      "rule_ids": [
+        "demonstrative",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4348-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-demonstratives-020",
+      "proposed_document_id": "gram-en-a1-demonstratives-020",
+      "topic": "demonstratives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "sentence": "That isn't ___ bad story.",
+        "options": [
+          "a",
+          "an"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "a"
+        ]
+      },
+      "explanation": "Câu mẫu: That isn't a bad story. Bài ngữ pháp liên quan: This, that, these, and those.",
+      "source_pair_id": "tatoeba-4348",
+      "source_en": "That isn't a bad story.",
+      "source_vi": "Đó không phải là một câu chuyện xấu.",
+      "rule_ids": [
+        "demonstrative",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4778-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-demonstratives-020",
+      "proposed_document_id": "gram-en-a1-demonstratives-020",
+      "topic": "demonstratives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "tokens": [
+          "this",
+          "heavy",
+          "very",
+          "book",
+          "is"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "This book is very heavy."
+        ]
+      },
+      "explanation": "Câu mẫu: This book is very heavy. Bài ngữ pháp liên quan: This, that, these, and those.",
+      "source_pair_id": "tatoeba-4778",
+      "source_en": "This book is very heavy.",
+      "source_vi": "Quyển sách này rất nặng.",
+      "rule_ids": [
+        "demonstrative",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5609-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-demonstratives-020",
+      "proposed_document_id": "gram-en-a1-demonstratives-020",
+      "topic": "demonstratives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "source_vi": "Đó là một chiếc cà vạt đẹp mắt."
+      },
+      "answer_key": {
+        "reference": "That's a nice-looking tie.",
+        "accepted": [
+          "That's a nice-looking tie.",
+          "That is a nice-looking tie."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: That's a nice-looking tie. Bài ngữ pháp liên quan: This, that, these, and those.",
+      "source_pair_id": "tatoeba-5609",
+      "source_en": "That's a nice-looking tie.",
+      "source_vi": "Đó là một chiếc cà vạt đẹp mắt.",
+      "rule_ids": [
+        "demonstrative",
+        "article",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3420-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-frequency-adverbs-021",
+      "proposed_document_id": "gram-en-a1-frequency-adverbs-021",
+      "topic": "adverbs of frequency",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "tokens": [
+          "work",
+          "I",
+          "alone",
+          "usually"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I usually work alone."
+        ]
+      },
+      "explanation": "Câu mẫu: I usually work alone. Bài ngữ pháp liên quan: Adverbs of frequency: always, usually, sometimes, never.",
+      "source_pair_id": "tatoeba-3420",
+      "source_en": "I usually work alone.",
+      "source_vi": "Tôi thường làm việc một mình.",
+      "rule_ids": [
+        "frequency"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3502-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-frequency-adverbs-021",
+      "proposed_document_id": "gram-en-a1-frequency-adverbs-021",
+      "topic": "adverbs of frequency",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "source_vi": "Đừng quay lại đây."
+      },
+      "answer_key": {
+        "reference": "Never come back here.",
+        "accepted": [
+          "Never come back here."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: Never come back here. Bài ngữ pháp liên quan: Adverbs of frequency: always, usually, sometimes, never.",
+      "source_pair_id": "tatoeba-3502",
+      "source_en": "Never come back here.",
+      "source_vi": "Đừng quay lại đây.",
+      "rule_ids": [
+        "frequency"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6578-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-frequency-adverbs-021",
+      "proposed_document_id": "gram-en-a1-frequency-adverbs-021",
+      "topic": "adverbs of frequency",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "tokens": [
+          "always",
+          "he",
+          "puts",
+          "himself",
+          "first"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "He always puts himself first."
+        ]
+      },
+      "explanation": "Câu mẫu: He always puts himself first. Bài ngữ pháp liên quan: Adverbs of frequency: always, usually, sometimes, never.",
+      "source_pair_id": "tatoeba-6578",
+      "source_en": "He always puts himself first.",
+      "source_vi": "Anh ấy luôn đặt lợi ích của mình lên trên hết.",
+      "rule_ids": [
+        "frequency",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9010-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-frequency-adverbs-021",
+      "proposed_document_id": "gram-en-a1-frequency-adverbs-021",
+      "topic": "adverbs of frequency",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "source_vi": "Đừng bao giờ ăn cháo đá bát."
+      },
+      "answer_key": {
+        "reference": "Never bite the hand that feeds you.",
+        "accepted": [
+          "Never bite the hand that feeds you."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: Never bite the hand that feeds you. Bài ngữ pháp liên quan: Adverbs of frequency: always, usually, sometimes, never.",
+      "source_pair_id": "tatoeba-9010",
+      "source_en": "Never bite the hand that feeds you.",
+      "source_vi": "Đừng bao giờ ăn cháo đá bát.",
+      "rule_ids": [
+        "frequency"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9131-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-frequency-adverbs-021",
+      "proposed_document_id": "gram-en-a1-frequency-adverbs-021",
+      "topic": "adverbs of frequency",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "sentence": "What time ___ you usually go to bed?",
+        "options": [
+          "do",
+          "does",
+          "did"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "do"
+        ]
+      },
+      "explanation": "Câu mẫu: What time do you usually go to bed? Bài ngữ pháp liên quan: Adverbs of frequency: always, usually, sometimes, never.",
+      "source_pair_id": "tatoeba-9131",
+      "source_en": "What time do you usually go to bed?",
+      "source_vi": "Bạn hay ngủ lúc mấy giờ?",
+      "rule_ids": [
+        "frequency",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9673-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-frequency-adverbs-021",
+      "proposed_document_id": "gram-en-a1-frequency-adverbs-021",
+      "topic": "adverbs of frequency",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "sentence": "___ you sometimes study in the library?",
+        "options": [
+          "do",
+          "does",
+          "did"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "do"
+        ]
+      },
+      "explanation": "Câu mẫu: Do you sometimes study in the library? Bài ngữ pháp liên quan: Adverbs of frequency: always, usually, sometimes, never.",
+      "source_pair_id": "tatoeba-9673",
+      "source_en": "Do you sometimes study in the library?",
+      "source_vi": "Bạn có thỉnh thoảng ra thư viện học không?",
+      "rule_ids": [
+        "frequency",
+        "prep_place",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10600-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-plurals-004",
+      "proposed_document_id": "gram-en-a1-plurals-004",
+      "topic": "plural nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "tokens": [
+          "the",
+          "post",
+          "doors",
+          "office",
+          "from",
+          "he",
+          "three",
+          "lives"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "He lives three doors from the post office."
+        ]
+      },
+      "explanation": "Câu mẫu: He lives three doors from the post office. Bài ngữ pháp liên quan: Regular plural nouns.",
+      "source_pair_id": "tatoeba-10600",
+      "source_en": "He lives three doors from the post office.",
+      "source_vi": "Anh chàng đó sống ở cách bưu điện ba căn nhà.",
+      "rule_ids": [
+        "plural",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10698-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-plurals-004",
+      "proposed_document_id": "gram-en-a1-plurals-004",
+      "topic": "plural nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "source_vi": "Cong sông chảy giữa hai nước."
+      },
+      "answer_key": {
+        "reference": "The river flows between the two countries.",
+        "accepted": [
+          "The river flows between the two countries."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: The river flows between the two countries. Bài ngữ pháp liên quan: Regular plural nouns.",
+      "source_pair_id": "tatoeba-10698",
+      "source_en": "The river flows between the two countries.",
+      "source_vi": "Cong sông chảy giữa hai nước.",
+      "rule_ids": [
+        "plural"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-11058-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-plurals-004",
+      "proposed_document_id": "gram-en-a1-plurals-004",
+      "topic": "plural nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "tokens": [
+          "live",
+          "we",
+          "miles",
+          "above",
+          "about",
+          "three",
+          "bridge",
+          "this"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "We live about three miles above this bridge."
+        ]
+      },
+      "explanation": "Câu mẫu: We live about three miles above this bridge. Bài ngữ pháp liên quan: Regular plural nouns.",
+      "source_pair_id": "tatoeba-11058",
+      "source_en": "We live about three miles above this bridge.",
+      "source_vi": "Chúng tôi sống cách khoảng ba dặm phía trên cây cầu này.",
+      "rule_ids": [
+        "plural",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3923-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-plurals-004",
+      "proposed_document_id": "gram-en-a1-plurals-004",
+      "topic": "plural nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "sentence": "Six plus two ___ eight.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "is"
+        ]
+      },
+      "explanation": "Câu mẫu: Six plus two is eight. Bài ngữ pháp liên quan: Regular plural nouns.",
+      "source_pair_id": "tatoeba-3923",
+      "source_en": "Six plus two is eight.",
+      "source_vi": "Sáu cộng hai bằng tám.",
+      "rule_ids": [
+        "plural",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5244-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-plurals-004",
+      "proposed_document_id": "gram-en-a1-plurals-004",
+      "topic": "plural nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "sentence": "This house ___ six rooms.",
+        "options": [
+          "has",
+          "have"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "has"
+        ]
+      },
+      "explanation": "Câu mẫu: This house has six rooms. Bài ngữ pháp liên quan: Regular plural nouns.",
+      "source_pair_id": "tatoeba-5244",
+      "source_en": "This house has six rooms.",
+      "source_vi": "Căn nhà này có sáu phòng.",
+      "rule_ids": [
+        "plural"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4453-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-possessives-018",
+      "proposed_document_id": "gram-en-a1-possessives-018",
+      "topic": "possessives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "source_vi": "Chúng tôi thực sự rất nhớ mẹ của chúng tôi."
+      },
+      "answer_key": {
+        "reference": "We really miss our mom.",
+        "accepted": [
+          "We really miss our mom."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: We really miss our mom. Bài ngữ pháp liên quan: Possessive adjectives and 's.",
+      "source_pair_id": "tatoeba-4453",
+      "source_en": "We really miss our mom.",
+      "source_vi": "Chúng tôi thực sự rất nhớ mẹ của chúng tôi.",
+      "rule_ids": [
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7412-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-possessives-018",
+      "proposed_document_id": "gram-en-a1-possessives-018",
+      "topic": "possessives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "tokens": [
+          "forget",
+          "I",
+          "telephone",
+          "your",
+          "number"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I forget your telephone number."
+        ]
+      },
+      "explanation": "Câu mẫu: I forget your telephone number. Bài ngữ pháp liên quan: Possessive adjectives and 's.",
+      "source_pair_id": "tatoeba-7412",
+      "source_en": "I forget your telephone number.",
+      "source_vi": "Tôi đã quên mất số điện thoại của bạn rồi.",
+      "rule_ids": [
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7667-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-possessives-018",
+      "proposed_document_id": "gram-en-a1-possessives-018",
+      "topic": "possessives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "source_vi": "Chúng tôi biết ơn sự giúp đỡ của bạn."
+      },
+      "answer_key": {
+        "reference": "We really appreciate your help.",
+        "accepted": [
+          "We really appreciate your help."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: We really appreciate your help. Bài ngữ pháp liên quan: Possessive adjectives and 's.",
+      "source_pair_id": "tatoeba-7667",
+      "source_en": "We really appreciate your help.",
+      "source_vi": "Chúng tôi biết ơn sự giúp đỡ của bạn.",
+      "rule_ids": [
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7740-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-possessives-018",
+      "proposed_document_id": "gram-en-a1-possessives-018",
+      "topic": "possessives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "sentence": "___ you ready for your big date?",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "are"
+        ]
+      },
+      "explanation": "Câu mẫu: Are you ready for your big date? Bài ngữ pháp liên quan: Possessive adjectives and 's.",
+      "source_pair_id": "tatoeba-7740",
+      "source_en": "Are you ready for your big date?",
+      "source_vi": "Bạn đã sẵn sàng cho ngày hẹn hò quan trọng của mình chưa?",
+      "rule_ids": [
+        "possessive",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9003-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-possessives-018",
+      "proposed_document_id": "gram-en-a1-possessives-018",
+      "topic": "possessives",
+      "error_type": "pronoun_possessive",
+      "prompt_payload": {
+        "tokens": [
+          "every",
+          "goes",
+          "my",
+          "family",
+          "skiing",
+          "winter"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "My family goes skiing every winter."
+        ]
+      },
+      "explanation": "Câu mẫu: My family goes skiing every winter. Bài ngữ pháp liên quan: Possessive adjectives and 's.",
+      "source_pair_id": "tatoeba-9003",
+      "source_en": "My family goes skiing every winter.",
+      "source_vi": "Mùa đông nào gia đình tôi cũng đi trượt tuyết.",
+      "rule_ids": [
+        "possessive",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-1865-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-prepositions-place-017",
+      "proposed_document_id": "gram-en-a1-prepositions-place-017",
+      "topic": "prepositions of place",
+      "error_type": "preposition",
+      "prompt_payload": {
+        "source_vi": "Bây giờ tôi đang ở khách sạn."
+      },
+      "answer_key": {
+        "reference": "I'm at the hotel.",
+        "accepted": [
+          "I'm at the hotel.",
+          "I am at the hotel."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I'm at the hotel. Bài ngữ pháp liên quan: Prepositions of place: in, on, at, under, next to.",
+      "source_pair_id": "tatoeba-1865",
+      "source_en": "I'm at the hotel.",
+      "source_vi": "Bây giờ tôi đang ở khách sạn.",
+      "rule_ids": [
+        "prep_place",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6584-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-prepositions-place-017",
+      "proposed_document_id": "gram-en-a1-prepositions-place-017",
+      "topic": "prepositions of place",
+      "error_type": "preposition",
+      "prompt_payload": {
+        "tokens": [
+          "on",
+          "book",
+          "shelf",
+          "put",
+          "he",
+          "the",
+          "the"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "He put the book on the shelf."
+        ]
+      },
+      "explanation": "Câu mẫu: He put the book on the shelf. Bài ngữ pháp liên quan: Prepositions of place: in, on, at, under, next to.",
+      "source_pair_id": "tatoeba-6584",
+      "source_en": "He put the book on the shelf.",
+      "source_vi": "Cậu ta đặt cuốn sách lên giá.",
+      "rule_ids": [
+        "prep_place"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6747-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-prepositions-place-017",
+      "proposed_document_id": "gram-en-a1-prepositions-place-017",
+      "topic": "prepositions of place",
+      "error_type": "preposition",
+      "prompt_payload": {
+        "source_vi": "Xin bạn hãy cứ tự nhiên như ở nhà."
+      },
+      "answer_key": {
+        "reference": "Please make yourself at home.",
+        "accepted": [
+          "Please make yourself at home."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: Please make yourself at home. Bài ngữ pháp liên quan: Prepositions of place: in, on, at, under, next to.",
+      "source_pair_id": "tatoeba-6747",
+      "source_en": "Please make yourself at home.",
+      "source_vi": "Xin bạn hãy cứ tự nhiên như ở nhà.",
+      "rule_ids": [
+        "prep_place"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7791-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-prepositions-place-017",
+      "proposed_document_id": "gram-en-a1-prepositions-place-017",
+      "topic": "prepositions of place",
+      "error_type": "preposition",
+      "prompt_payload": {
+        "sentence": "Everything ___ all right at home.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "is"
+        ]
+      },
+      "explanation": "Câu mẫu: Everything is all right at home. Bài ngữ pháp liên quan: Prepositions of place: in, on, at, under, next to.",
+      "source_pair_id": "tatoeba-7791",
+      "source_en": "Everything is all right at home.",
+      "source_vi": "Ở nhà thì mọi chuyện vẫn ổn.",
+      "rule_ids": [
+        "prep_place",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7986-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-prepositions-place-017",
+      "proposed_document_id": "gram-en-a1-prepositions-place-017",
+      "topic": "prepositions of place",
+      "error_type": "preposition",
+      "prompt_payload": {
+        "tokens": [
+          "the",
+          "you",
+          "tomorrow",
+          "library",
+          "see",
+          "at"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "See you tomorrow at the library."
+        ]
+      },
+      "explanation": "Câu mẫu: See you tomorrow at the library. Bài ngữ pháp liên quan: Prepositions of place: in, on, at, under, next to.",
+      "source_pair_id": "tatoeba-7986",
+      "source_en": "See you tomorrow at the library.",
+      "source_vi": "Hẹn gặp lại ngày mai ở thư viện.",
+      "rule_ids": [
+        "prep_place"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4942-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "proposed_document_id": "gram-en-a1-prepositions-time-016",
+      "topic": "prepositions of time",
+      "error_type": "preposition",
+      "prompt_payload": {
+        "sentence": "___ you open on Saturday?",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "are"
+        ]
+      },
+      "explanation": "Câu mẫu: Are you open on Saturday? Bài ngữ pháp liên quan: Prepositions of time: in, on, and at.",
+      "source_pair_id": "tatoeba-4942",
+      "source_en": "Are you open on Saturday?",
+      "source_vi": "Bạn có rảnh vào thứ Bảy không?",
+      "rule_ids": [
+        "prep_time",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7420-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "proposed_document_id": "gram-en-a1-prepositions-time-016",
+      "topic": "prepositions of time",
+      "error_type": "preposition",
+      "prompt_payload": {
+        "sentence": "I ___ an appointment at three.",
+        "options": [
+          "has",
+          "have"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Câu mẫu: I have an appointment at three. Bài ngữ pháp liên quan: Prepositions of time: in, on, and at.",
+      "source_pair_id": "tatoeba-7420",
+      "source_en": "I have an appointment at three.",
+      "source_vi": "Tôi có một cuộc hẹn lúc ba giờ.",
+      "rule_ids": [
+        "prep_time",
+        "present_simple",
+        "article"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7747-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "proposed_document_id": "gram-en-a1-prepositions-time-016",
+      "topic": "prepositions of time",
+      "error_type": "preposition",
+      "prompt_payload": {
+        "source_vi": "Gọi cho tôi vào lúc sáu giờ sáng mai."
+      },
+      "answer_key": {
+        "reference": "Call me at six tomorrow morning.",
+        "accepted": [
+          "Call me at six tomorrow morning."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: Call me at six tomorrow morning. Bài ngữ pháp liên quan: Prepositions of time: in, on, and at.",
+      "source_pair_id": "tatoeba-7747",
+      "source_en": "Call me at six tomorrow morning.",
+      "source_vi": "Gọi cho tôi vào lúc sáu giờ sáng mai.",
+      "rule_ids": [
+        "prep_time"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7944-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "proposed_document_id": "gram-en-a1-prepositions-time-016",
+      "topic": "prepositions of time",
+      "error_type": "preposition",
+      "prompt_payload": {
+        "tokens": [
+          "it",
+          "June,",
+          "day",
+          "day",
+          "in",
+          "after",
+          "rains"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "In June, it rains day after day."
+        ]
+      },
+      "explanation": "Câu mẫu: In June, it rains day after day. Bài ngữ pháp liên quan: Prepositions of time: in, on, and at.",
+      "source_pair_id": "tatoeba-7944",
+      "source_en": "In June, it rains day after day.",
+      "source_vi": "Vào tháng Sáu, những ngày mưa kéo dài từ ngày này qua ngày khác.",
+      "rule_ids": [
+        "prep_time"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8667-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-prepositions-time-016",
+      "proposed_document_id": "gram-en-a1-prepositions-time-016",
+      "topic": "prepositions of time",
+      "error_type": "preposition",
+      "prompt_payload": {
+        "sentence": "___ the post office open on Sunday?",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "is"
+        ]
+      },
+      "explanation": "Câu mẫu: Is the post office open on Sunday? Bài ngữ pháp liên quan: Prepositions of time: in, on, and at.",
+      "source_pair_id": "tatoeba-8667",
+      "source_en": "Is the post office open on Sunday?",
+      "source_vi": "Bưu điện có mở cửa vào Chủ nhật không?",
+      "rule_ids": [
+        "prep_time",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10652-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-present-simple-002",
+      "proposed_document_id": "gram-en-a1-present-simple-002",
+      "topic": "present simple",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "source_vi": "Tôi e rằng bạn không còn lựa chọn nào khác."
+      },
+      "answer_key": {
+        "reference": "I'm afraid that you don't have any choice.",
+        "accepted": [
+          "I'm afraid that you don't have any choice.",
+          "I am afraid that you do not have any choice.",
+          "I'm afraid you don't have any choice.",
+          "I am afraid you do not have any choice."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I'm afraid that you don't have any choice. Bài ngữ pháp liên quan: Present simple for routines.",
+      "source_pair_id": "tatoeba-10652",
+      "source_en": "I'm afraid that you don't have any choice.",
+      "source_vi": "Tôi e rằng bạn không còn lựa chọn nào khác.",
+      "rule_ids": [
+        "present_simple",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-2580-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-present-simple-002",
+      "proposed_document_id": "gram-en-a1-present-simple-002",
+      "topic": "present simple",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "sentence": "I don't wear ___ tie.",
+        "options": [
+          "a",
+          "an"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "a"
+        ]
+      },
+      "explanation": "Câu mẫu: I don't wear a tie. Bài ngữ pháp liên quan: Present simple for routines.",
+      "source_pair_id": "tatoeba-2580",
+      "source_en": "I don't wear a tie.",
+      "source_vi": "Tôi không đeo cà vạt.",
+      "rule_ids": [
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5054-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-present-simple-002",
+      "proposed_document_id": "gram-en-a1-present-simple-002",
+      "topic": "present simple",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "tokens": [
+          "alone",
+          "don't",
+          "to",
+          "be",
+          "like",
+          "I"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I don't like to be alone."
+        ]
+      },
+      "explanation": "Câu mẫu: I don't like to be alone. Bài ngữ pháp liên quan: Present simple for routines.",
+      "source_pair_id": "tatoeba-5054",
+      "source_en": "I don't like to be alone.",
+      "source_vi": "Tôi không thích ở một mình đâu.",
+      "rule_ids": [
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6497-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-present-simple-002",
+      "proposed_document_id": "gram-en-a1-present-simple-002",
+      "topic": "present simple",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "source_vi": "Bạn nghĩ những thứ này là cái gì?"
+      },
+      "answer_key": {
+        "reference": "What do you think these are?",
+        "accepted": [
+          "What do you think these are?"
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: What do you think these are? Bài ngữ pháp liên quan: Present simple for routines.",
+      "source_pair_id": "tatoeba-6497",
+      "source_en": "What do you think these are?",
+      "source_vi": "Bạn nghĩ những thứ này là cái gì?",
+      "rule_ids": [
+        "present_simple",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6899-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-present-simple-002",
+      "proposed_document_id": "gram-en-a1-present-simple-002",
+      "topic": "present simple",
+      "error_type": "subject_verb_agreement",
+      "prompt_payload": {
+        "tokens": [
+          "assistance",
+          "need",
+          "we",
+          "emergency"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "We need emergency assistance."
+        ]
+      },
+      "explanation": "Câu mẫu: We need emergency assistance. Bài ngữ pháp liên quan: Present simple for routines.",
+      "source_pair_id": "tatoeba-6899",
+      "source_en": "We need emergency assistance.",
+      "source_vi": "Chúng tôi cần giúp đỡ khẩn cấp.",
+      "rule_ids": [
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-2276-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-there-be-005",
+      "proposed_document_id": "gram-en-a1-there-be-005",
+      "topic": "there is and there are",
+      "error_type": "quantity_degree",
+      "prompt_payload": {
+        "sentence": "Is there ___ reward?",
+        "options": [
+          "a",
+          "an"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "a"
+        ]
+      },
+      "explanation": "Câu mẫu: Is there a reward? Bài ngữ pháp liên quan: There is and there are.",
+      "source_pair_id": "tatoeba-2276",
+      "source_en": "Is there a reward?",
+      "source_vi": "Có phần thưởng hay không?",
+      "rule_ids": [
+        "there_be",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4766-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-there-be-005",
+      "proposed_document_id": "gram-en-a1-there-be-005",
+      "topic": "there is and there are",
+      "error_type": "quantity_degree",
+      "prompt_payload": {
+        "source_vi": "Có ba cái nút."
+      },
+      "answer_key": {
+        "reference": "There are three buttons.",
+        "accepted": [
+          "There are three buttons."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: There are three buttons. Bài ngữ pháp liên quan: There is and there are.",
+      "source_pair_id": "tatoeba-4766",
+      "source_en": "There are three buttons.",
+      "source_vi": "Có ba cái nút.",
+      "rule_ids": [
+        "there_be",
+        "plural",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6801-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-there-be-005",
+      "proposed_document_id": "gram-en-a1-there-be-005",
+      "topic": "there is and there are",
+      "error_type": "quantity_degree",
+      "prompt_payload": {
+        "sentence": "There's ___ cat under the desk.",
+        "options": [
+          "a",
+          "an"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "a"
+        ]
+      },
+      "explanation": "Câu mẫu: There's a cat under the desk. Bài ngữ pháp liên quan: There is and there are.",
+      "source_pair_id": "tatoeba-6801",
+      "source_en": "There's a cat under the desk.",
+      "source_vi": "Có con mèo dưới gầm bàn.",
+      "rule_ids": [
+        "there_be",
+        "prep_place"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7574-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-there-be-005",
+      "proposed_document_id": "gram-en-a1-there-be-005",
+      "topic": "there is and there are",
+      "error_type": "quantity_degree",
+      "prompt_payload": {
+        "tokens": [
+          "in",
+          "are",
+          "week",
+          "there",
+          "days",
+          "seven",
+          "a"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "There are seven days in a week."
+        ]
+      },
+      "explanation": "Câu mẫu: There are seven days in a week. Bài ngữ pháp liên quan: There is and there are.",
+      "source_pair_id": "tatoeba-7574",
+      "source_en": "There are seven days in a week.",
+      "source_vi": "Có bảy ngày trong một tuần.",
+      "rule_ids": [
+        "there_be",
+        "plural",
+        "article",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7947-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A1",
+      "document_id": "gram-en-a1-there-be-005",
+      "proposed_document_id": "gram-en-a1-there-be-005",
+      "topic": "there is and there are",
+      "error_type": "quantity_degree",
+      "prompt_payload": {
+        "source_vi": "Có thứ gì mà bạn không ăn được không?"
+      },
+      "answer_key": {
+        "reference": "Is there anything you can't eat?",
+        "accepted": [
+          "Is there anything you can't eat?",
+          "Is there anything you cannot eat?"
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: Is there anything you can't eat? Bài ngữ pháp liên quan: There is and there are.",
+      "source_pair_id": "tatoeba-7947",
+      "source_en": "Is there anything you can't eat?",
+      "source_vi": "Có thứ gì mà bạn không ăn được không?",
+      "rule_ids": [
+        "there_be",
+        "can_ability",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10054-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-adverbs-manner-026",
+      "proposed_document_id": "gram-en-a2-adverbs-manner-026",
+      "topic": "adverbs of manner",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "tokens": [
+          "doesn't",
+          "well",
+          "English",
+          "speak",
+          "mom",
+          "very",
+          "my"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "My mom doesn't speak English very well."
+        ]
+      },
+      "explanation": "Câu mẫu: My mom doesn't speak English very well. Bài ngữ pháp liên quan: Adverbs of manner.",
+      "source_pair_id": "tatoeba-10054",
+      "source_en": "My mom doesn't speak English very well.",
+      "source_vi": "Mẹ tôi nói tiếng Anh không giỏi lắm.",
+      "rule_ids": [
+        "adverb_manner",
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10289-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-adverbs-manner-026",
+      "proposed_document_id": "gram-en-a2-adverbs-manner-026",
+      "topic": "adverbs of manner",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "source_vi": "Đội thua cuộc đang chậm chạp rời khỏi sân."
+      },
+      "answer_key": {
+        "reference": "The defeated team slowly left the field.",
+        "accepted": [
+          "The defeated team slowly left the field."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: The defeated team slowly left the field. Bài ngữ pháp liên quan: Adverbs of manner.",
+      "source_pair_id": "tatoeba-10289",
+      "source_en": "The defeated team slowly left the field.",
+      "source_vi": "Đội thua cuộc đang chậm chạp rời khỏi sân.",
+      "rule_ids": [
+        "adverb_manner",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3773-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-adverbs-manner-026",
+      "proposed_document_id": "gram-en-a2-adverbs-manner-026",
+      "topic": "adverbs of manner",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "tokens": [
+          "fast",
+          "swim",
+          "he",
+          "very",
+          "can"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "He can swim very fast."
+        ]
+      },
+      "explanation": "Câu mẫu: He can swim very fast. Bài ngữ pháp liên quan: Adverbs of manner.",
+      "source_pair_id": "tatoeba-3773",
+      "source_en": "He can swim very fast.",
+      "source_vi": "Anh ta có thể bơi rất nhanh.",
+      "rule_ids": [
+        "adverb_manner",
+        "can_ability"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5603-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-adverbs-manner-026",
+      "proposed_document_id": "gram-en-a2-adverbs-manner-026",
+      "topic": "adverbs of manner",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "source_vi": "Xin bạn hãy nói chậm lại."
+      },
+      "answer_key": {
+        "reference": "Speak more slowly, please.",
+        "accepted": [
+          "Speak more slowly, please."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: Speak more slowly, please. Bài ngữ pháp liên quan: Adverbs of manner.",
+      "source_pair_id": "tatoeba-5603",
+      "source_en": "Speak more slowly, please.",
+      "source_vi": "Xin bạn hãy nói chậm lại.",
+      "rule_ids": [
+        "adverb_manner"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6347-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-adverbs-manner-026",
+      "proposed_document_id": "gram-en-a2-adverbs-manner-026",
+      "topic": "adverbs of manner",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "tokens": [
+          "fast",
+          "my",
+          "very",
+          "speaks",
+          "brother"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "My brother speaks very fast."
+        ]
+      },
+      "explanation": "Câu mẫu: My brother speaks very fast. Bài ngữ pháp liên quan: Adverbs of manner.",
+      "source_pair_id": "tatoeba-6347",
+      "source_en": "My brother speaks very fast.",
+      "source_vi": "Em trai tôi nói rất nhanh.",
+      "rule_ids": [
+        "adverb_manner",
+        "possessive",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7160-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-adverbs-manner-026",
+      "proposed_document_id": "gram-en-a2-adverbs-manner-026",
+      "topic": "adverbs of manner",
+      "error_type": "word_order",
+      "prompt_payload": {
+        "source_vi": "Mắt tôi rất dễ bị mỏi."
+      },
+      "answer_key": {
+        "reference": "My eyes get tired very easily.",
+        "accepted": [
+          "My eyes get tired very easily."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: My eyes get tired very easily. Bài ngữ pháp liên quan: Adverbs of manner.",
+      "source_pair_id": "tatoeba-7160",
+      "source_en": "My eyes get tired very easily.",
+      "source_vi": "Mắt tôi rất dễ bị mỏi.",
+      "rule_ids": [
+        "adverb_manner",
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10514-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-comparatives-009",
+      "proposed_document_id": "gram-en-a2-comparatives-009",
+      "topic": "comparative adjectives",
+      "error_type": "comparison",
+      "prompt_payload": {
+        "sentence": "This ___ much less money than we expected.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "is"
+        ]
+      },
+      "explanation": "Câu mẫu: This is much less money than we expected. Bài ngữ pháp liên quan: Comparative adjectives.",
+      "source_pair_id": "tatoeba-10514",
+      "source_en": "This is much less money than we expected.",
+      "source_vi": "Chỗ này ít hơn chúng mình muốn.",
+      "rule_ids": [
+        "comparative",
+        "count_noncount",
+        "past_simple",
+        "demonstrative",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10601-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-comparatives-009",
+      "proposed_document_id": "gram-en-a2-comparatives-009",
+      "topic": "comparative adjectives",
+      "error_type": "comparison",
+      "prompt_payload": {
+        "tokens": [
+          "more",
+          "do",
+          "I",
+          "times",
+          "money",
+          "than",
+          "he",
+          "three",
+          "makes"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "He makes three times more money than I do."
+        ]
+      },
+      "explanation": "Câu mẫu: He makes three times more money than I do. Bài ngữ pháp liên quan: Comparative adjectives.",
+      "source_pair_id": "tatoeba-10601",
+      "source_en": "He makes three times more money than I do.",
+      "source_vi": "Anh ta kiếm tiền nhiều gấp ba lần tôi.",
+      "rule_ids": [
+        "comparative",
+        "plural",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-11435-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-comparatives-009",
+      "proposed_document_id": "gram-en-a2-comparatives-009",
+      "topic": "comparative adjectives",
+      "error_type": "comparison",
+      "prompt_payload": {
+        "source_vi": "Không có gì quan trọng hơn tình bạn."
+      },
+      "answer_key": {
+        "reference": "There's nothing more important than friendship.",
+        "accepted": [
+          "There's nothing more important than friendship.",
+          "There is nothing more important than friendship.",
+          "Nothing is more important than friendship.",
+          "Nothing is more valuable than friendship.",
+          "There is nothing as important as friendship.",
+          "There's nothing as important as friendship."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: There's nothing more important than friendship. Bài ngữ pháp liên quan: Comparative adjectives.",
+      "source_pair_id": "tatoeba-11435",
+      "source_en": "There's nothing more important than friendship.",
+      "source_vi": "Không có gì quan trọng hơn tình bạn.",
+      "rule_ids": [
+        "comparative",
+        "there_be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7332-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-comparatives-009",
+      "proposed_document_id": "gram-en-a2-comparatives-009",
+      "topic": "comparative adjectives",
+      "error_type": "comparison",
+      "prompt_payload": {
+        "tokens": [
+          "than",
+          "seem",
+          "more",
+          "busy",
+          "usual",
+          "you"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "You seem more busy than usual."
+        ]
+      },
+      "explanation": "Câu mẫu: You seem more busy than usual. Bài ngữ pháp liên quan: Comparative adjectives.",
+      "source_pair_id": "tatoeba-7332",
+      "source_en": "You seem more busy than usual.",
+      "source_vi": "Trông bạn bận rộn hơn mọi khi.",
+      "rule_ids": [
+        "comparative"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8198-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-comparatives-009",
+      "proposed_document_id": "gram-en-a2-comparatives-009",
+      "topic": "comparative adjectives",
+      "error_type": "comparison",
+      "prompt_payload": {
+        "source_vi": "Nó nói tiếng Anh tốt hơn tôi."
+      },
+      "answer_key": {
+        "reference": "He speaks English better than me.",
+        "accepted": [
+          "He speaks English better than me."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: He speaks English better than me. Bài ngữ pháp liên quan: Comparative adjectives.",
+      "source_pair_id": "tatoeba-8198",
+      "source_en": "He speaks English better than me.",
+      "source_vi": "Nó nói tiếng Anh tốt hơn tôi.",
+      "rule_ids": [
+        "comparative",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9128-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-comparatives-009",
+      "proposed_document_id": "gram-en-a2-comparatives-009",
+      "topic": "comparative adjectives",
+      "error_type": "comparison",
+      "prompt_payload": {
+        "tokens": [
+          "worse",
+          "dogs",
+          "than",
+          "wet",
+          "dry",
+          "smell",
+          "ones"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "Wet dogs smell worse than dry ones."
+        ]
+      },
+      "explanation": "Câu mẫu: Wet dogs smell worse than dry ones. Bài ngữ pháp liên quan: Comparative adjectives.",
+      "source_pair_id": "tatoeba-9128",
+      "source_en": "Wet dogs smell worse than dry ones.",
+      "source_vi": "Những con chó ướt có mùi hôi hơn những con chó khô.",
+      "rule_ids": [
+        "comparative"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-11306-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-count-noncount-008",
+      "proposed_document_id": "gram-en-a2-count-noncount-008",
+      "topic": "countable and uncountable nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "sentence": "There are ___ few magazines on the coffee table.",
+        "options": [
+          "a",
+          "an"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "a"
+        ]
+      },
+      "explanation": "Câu mẫu: There are a few magazines on the coffee table. Bài ngữ pháp liên quan: Countable and uncountable nouns.",
+      "source_pair_id": "tatoeba-11306",
+      "source_en": "There are a few magazines on the coffee table.",
+      "source_vi": "Có vài quyển tạp chí trên cái bàn uống cafe đó.",
+      "rule_ids": [
+        "count_noncount",
+        "there_be",
+        "prep_place",
+        "article",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-2563-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-count-noncount-008",
+      "proposed_document_id": "gram-en-a2-count-noncount-008",
+      "topic": "countable and uncountable nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "sentence": "How much ___ those?",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "are"
+        ]
+      },
+      "explanation": "Câu mẫu: How much are those? Bài ngữ pháp liên quan: Countable and uncountable nouns.",
+      "source_pair_id": "tatoeba-2563",
+      "source_en": "How much are those?",
+      "source_vi": "Những cái đó bao nhiêu tiền?",
+      "rule_ids": [
+        "count_noncount",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3808-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-count-noncount-008",
+      "proposed_document_id": "gram-en-a2-count-noncount-008",
+      "topic": "countable and uncountable nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "sentence": "I ___ a little money.",
+        "options": [
+          "has",
+          "have"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Câu mẫu: I have a little money. Bài ngữ pháp liên quan: Countable and uncountable nouns.",
+      "source_pair_id": "tatoeba-3808",
+      "source_en": "I have a little money.",
+      "source_vi": "Tôi chỉ mang theo một ít tiền.",
+      "rule_ids": [
+        "count_noncount",
+        "present_simple",
+        "article"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5462-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-count-noncount-008",
+      "proposed_document_id": "gram-en-a2-count-noncount-008",
+      "topic": "countable and uncountable nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "sentence": "How many cars ___ you have?",
+        "options": [
+          "do",
+          "does",
+          "did"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "do"
+        ]
+      },
+      "explanation": "Câu mẫu: How many cars do you have? Bài ngữ pháp liên quan: Countable and uncountable nouns.",
+      "source_pair_id": "tatoeba-5462",
+      "source_en": "How many cars do you have?",
+      "source_vi": "Ngài có mấy chiếc xe ô tô?",
+      "rule_ids": [
+        "count_noncount",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6972-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-count-noncount-008",
+      "proposed_document_id": "gram-en-a2-count-noncount-008",
+      "topic": "countable and uncountable nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "sentence": "___ you have any books to read?",
+        "options": [
+          "do",
+          "does",
+          "did"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "do"
+        ]
+      },
+      "explanation": "Câu mẫu: Do you have any books to read? Bài ngữ pháp liên quan: Countable and uncountable nouns.",
+      "source_pair_id": "tatoeba-6972",
+      "source_en": "Do you have any books to read?",
+      "source_vi": "Bạn có sách nào để đọc không?",
+      "rule_ids": [
+        "count_noncount",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8876-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-count-noncount-008",
+      "proposed_document_id": "gram-en-a2-count-noncount-008",
+      "topic": "countable and uncountable nouns",
+      "error_type": "plural_countable",
+      "prompt_payload": {
+        "source_vi": "Anh ấy hay hỏi nhiều lắm."
+      },
+      "answer_key": {
+        "reference": "He tends to ask a lot of questions.",
+        "accepted": [
+          "He tends to ask a lot of questions."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: He tends to ask a lot of questions. Bài ngữ pháp liên quan: Countable and uncountable nouns.",
+      "source_pair_id": "tatoeba-8876",
+      "source_en": "He tends to ask a lot of questions.",
+      "source_vi": "Anh ấy hay hỏi nhiều lắm.",
+      "rule_ids": [
+        "count_noncount",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-2267-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-going-to-010",
+      "proposed_document_id": "gram-en-a2-going-to-010",
+      "topic": "future plans",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "tokens": [
+          "going",
+          "I'm",
+          "to",
+          "swim"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I'm going to swim."
+        ]
+      },
+      "explanation": "Câu mẫu: I'm going to swim. Bài ngữ pháp liên quan: Be going to for plans and predictions.",
+      "source_pair_id": "tatoeba-2267",
+      "source_en": "I'm going to swim.",
+      "source_vi": "Tôi sẽ đi bơi.",
+      "rule_ids": [
+        "going_to",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-2667-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-going-to-010",
+      "proposed_document_id": "gram-en-a2-going-to-010",
+      "topic": "future plans",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "source_vi": "Chắc có lẽ trời sắp mưa rồi."
+      },
+      "answer_key": {
+        "reference": "It's going to rain.",
+        "accepted": [
+          "It's going to rain.",
+          "It is going to rain.",
+          "It's going to rain soon.",
+          "It is going to rain soon."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: It's going to rain. Bài ngữ pháp liên quan: Be going to for plans and predictions.",
+      "source_pair_id": "tatoeba-2667",
+      "source_en": "It's going to rain.",
+      "source_vi": "Chắc có lẽ trời sắp mưa rồi.",
+      "rule_ids": [
+        "going_to",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3862-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-going-to-010",
+      "proposed_document_id": "gram-en-a2-going-to-010",
+      "topic": "future plans",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "tokens": [
+          "to",
+          "I'm",
+          "not",
+          "stop",
+          "going"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I'm not going to stop."
+        ]
+      },
+      "explanation": "Câu mẫu: I'm not going to stop. Bài ngữ pháp liên quan: Be going to for plans and predictions.",
+      "source_pair_id": "tatoeba-3862",
+      "source_en": "I'm not going to stop.",
+      "source_vi": "Tôi sẽ không dừng lại.",
+      "rule_ids": [
+        "going_to",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6696-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-going-to-010",
+      "proposed_document_id": "gram-en-a2-going-to-010",
+      "topic": "future plans",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "source_vi": "Tôi sẽ đi lấy cho chúng ta một ít trà."
+      },
+      "answer_key": {
+        "reference": "I'm going to get us some tea.",
+        "accepted": [
+          "I'm going to get us some tea.",
+          "I am going to get us some tea."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I'm going to get us some tea. Bài ngữ pháp liên quan: Be going to for plans and predictions.",
+      "source_pair_id": "tatoeba-6696",
+      "source_en": "I'm going to get us some tea.",
+      "source_vi": "Tôi sẽ đi lấy cho chúng ta một ít trà.",
+      "rule_ids": [
+        "going_to",
+        "count_noncount",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6945-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-going-to-010",
+      "proposed_document_id": "gram-en-a2-going-to-010",
+      "topic": "future plans",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "tokens": [
+          "do",
+          "fine",
+          "to",
+          "just",
+          "you're",
+          "going"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "You're going to do just fine."
+        ]
+      },
+      "explanation": "Câu mẫu: You're going to do just fine. Bài ngữ pháp liên quan: Be going to for plans and predictions.",
+      "source_pair_id": "tatoeba-6945",
+      "source_en": "You're going to do just fine.",
+      "source_vi": "Bạn sẽ tốt thôi.",
+      "rule_ids": [
+        "going_to",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9513-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-going-to-010",
+      "proposed_document_id": "gram-en-a2-going-to-010",
+      "topic": "future plans",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "source_vi": "Tôi sẽ không nói cho bạn biết phải làm gì."
+      },
+      "answer_key": {
+        "reference": "I'm not going to tell you what to do.",
+        "accepted": [
+          "I'm not going to tell you what to do.",
+          "I am not going to tell you what to do."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I'm not going to tell you what to do. Bài ngữ pháp liên quan: Be going to for plans and predictions.",
+      "source_pair_id": "tatoeba-9513",
+      "source_en": "I'm not going to tell you what to do.",
+      "source_vi": "Tôi sẽ không nói cho bạn biết phải làm gì.",
+      "rule_ids": [
+        "going_to",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10444-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-continuous-023",
+      "proposed_document_id": "gram-en-a2-past-continuous-023",
+      "topic": "past continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "I ___ going out, when the telephone rang.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "was"
+        ]
+      },
+      "explanation": "Câu mẫu: I was going out, when the telephone rang. Bài ngữ pháp liên quan: Past continuous.",
+      "source_pair_id": "tatoeba-10444",
+      "source_en": "I was going out, when the telephone rang.",
+      "source_vi": "Tôi đang định ra ngoài thì chuông điện thoại reo lên.",
+      "rule_ids": [
+        "past_continuous",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4217-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-continuous-023",
+      "proposed_document_id": "gram-en-a2-past-continuous-023",
+      "topic": "past continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "I knew you ___ joking.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "were"
+        ]
+      },
+      "explanation": "Câu mẫu: I knew you were joking. Bài ngữ pháp liên quan: Past continuous.",
+      "source_pair_id": "tatoeba-4217",
+      "source_en": "I knew you were joking.",
+      "source_vi": "Tôi biết là bạn đang đùa.",
+      "rule_ids": [
+        "past_continuous",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4293-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-continuous-023",
+      "proposed_document_id": "gram-en-a2-past-continuous-023",
+      "topic": "past continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "It ___ raining outside.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "was"
+        ]
+      },
+      "explanation": "Câu mẫu: It was raining outside. Bài ngữ pháp liên quan: Past continuous.",
+      "source_pair_id": "tatoeba-4293",
+      "source_en": "It was raining outside.",
+      "source_vi": "Trời đang mưa bên ngoài.",
+      "rule_ids": [
+        "past_continuous",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4461-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-continuous-023",
+      "proposed_document_id": "gram-en-a2-past-continuous-023",
+      "topic": "past continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "___ you talking to me?",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "were"
+        ]
+      },
+      "explanation": "Câu mẫu: Were you talking to me? Bài ngữ pháp liên quan: Past continuous.",
+      "source_pair_id": "tatoeba-4461",
+      "source_en": "Were you talking to me?",
+      "source_vi": "Bạn đã nói với tôi à?",
+      "rule_ids": [
+        "past_continuous",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5622-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-continuous-023",
+      "proposed_document_id": "gram-en-a2-past-continuous-023",
+      "topic": "past continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "tokens": [
+          "was",
+          "the",
+          "rain",
+          "pouring",
+          "down"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "The rain was pouring down."
+        ]
+      },
+      "explanation": "Câu mẫu: The rain was pouring down. Bài ngữ pháp liên quan: Past continuous.",
+      "source_pair_id": "tatoeba-5622",
+      "source_en": "The rain was pouring down.",
+      "source_vi": "Trời đang đổ mưa.",
+      "rule_ids": [
+        "past_continuous",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8555-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-continuous-023",
+      "proposed_document_id": "gram-en-a2-past-continuous-023",
+      "topic": "past continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "source_vi": "Nó đang ngồi và đang đọc sách."
+      },
+      "answer_key": {
+        "reference": "He was sitting and reading a book.",
+        "accepted": [
+          "He was sitting and reading a book."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: He was sitting and reading a book. Bài ngữ pháp liên quan: Past continuous.",
+      "source_pair_id": "tatoeba-8555",
+      "source_en": "He was sitting and reading a book.",
+      "source_vi": "Nó đang ngồi và đang đọc sách.",
+      "rule_ids": [
+        "past_continuous",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10264-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-simple-006",
+      "proposed_document_id": "gram-en-a2-past-simple-006",
+      "topic": "past simple",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "It ___ silly of him to refuse her offer.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "was"
+        ]
+      },
+      "explanation": "Câu mẫu: It was silly of him to refuse her offer. Bài ngữ pháp liên quan: Past simple: regular and irregular verbs.",
+      "source_pair_id": "tatoeba-10264",
+      "source_en": "It was silly of him to refuse her offer.",
+      "source_vi": "Anh ta thật ngốc khi từ chối lời đề nghị của cô ấy.",
+      "rule_ids": [
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6124-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-simple-006",
+      "proposed_document_id": "gram-en-a2-past-simple-006",
+      "topic": "past simple",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "tokens": [
+          "when",
+          "invented",
+          "was",
+          "printing"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "When was printing invented?"
+        ]
+      },
+      "explanation": "Câu mẫu: When was printing invented? Bài ngữ pháp liên quan: Past simple: regular and irregular verbs.",
+      "source_pair_id": "tatoeba-6124",
+      "source_en": "When was printing invented?",
+      "source_vi": "Việc in ấn ra đời khi nào?",
+      "rule_ids": [
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6785-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-simple-006",
+      "proposed_document_id": "gram-en-a2-past-simple-006",
+      "topic": "past simple",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "source_vi": "Con mèo nó không cử động cơ."
+      },
+      "answer_key": {
+        "reference": "The cat didn't move a muscle.",
+        "accepted": [
+          "The cat didn't move a muscle.",
+          "The cat did not move a muscle."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: The cat didn't move a muscle. Bài ngữ pháp liên quan: Past simple: regular and irregular verbs.",
+      "source_pair_id": "tatoeba-6785",
+      "source_en": "The cat didn't move a muscle.",
+      "source_vi": "Con mèo nó không cử động cơ.",
+      "rule_ids": [
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7832-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-simple-006",
+      "proposed_document_id": "gram-en-a2-past-simple-006",
+      "topic": "past simple",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "tokens": [
+          "days",
+          "I",
+          "too",
+          "here",
+          "ago,",
+          "three",
+          "came"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I came here three days ago, too."
+        ]
+      },
+      "explanation": "Câu mẫu: I came here three days ago, too. Bài ngữ pháp liên quan: Past simple: regular and irregular verbs.",
+      "source_pair_id": "tatoeba-7832",
+      "source_en": "I came here three days ago, too.",
+      "source_vi": "Tôi cũng đến đây ba ngày trước.",
+      "rule_ids": [
+        "past_simple",
+        "plural"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8711-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-simple-006",
+      "proposed_document_id": "gram-en-a2-past-simple-006",
+      "topic": "past simple",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "So tell me, how ___ you guys meet?",
+        "options": [
+          "do",
+          "does",
+          "did"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "did"
+        ]
+      },
+      "explanation": "Câu mẫu: So tell me, how did you guys meet? Bài ngữ pháp liên quan: Past simple: regular and irregular verbs.",
+      "source_pair_id": "tatoeba-8711",
+      "source_en": "So tell me, how did you guys meet?",
+      "source_vi": "Các bạn hãy nói tôi nghe các bạn đã gặp nhau như thế nào?",
+      "rule_ids": [
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9032-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-past-simple-006",
+      "proposed_document_id": "gram-en-a2-past-simple-006",
+      "topic": "past simple",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "source_vi": "Cô ấy đã đi chợ một lần mỗi tuần."
+      },
+      "answer_key": {
+        "reference": "She went to the market once a week.",
+        "accepted": [
+          "She went to the market once a week."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: She went to the market once a week. Bài ngữ pháp liên quan: Past simple: regular and irregular verbs.",
+      "source_pair_id": "tatoeba-9032",
+      "source_en": "She went to the market once a week.",
+      "source_vi": "Cô ấy đã đi chợ một lần mỗi tuần.",
+      "rule_ids": [
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-2894-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-present-continuous-007",
+      "proposed_document_id": "gram-en-a2-present-continuous-007",
+      "topic": "present continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "___ you ignoring me?",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "are"
+        ]
+      },
+      "explanation": "Câu mẫu: Are you ignoring me? Bài ngữ pháp liên quan: Present continuous for actions happening now.",
+      "source_pair_id": "tatoeba-2894",
+      "source_en": "Are you ignoring me?",
+      "source_vi": "Bạn bơ tôi à?",
+      "rule_ids": [
+        "present_continuous",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3107-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-present-continuous-007",
+      "proposed_document_id": "gram-en-a2-present-continuous-007",
+      "topic": "present continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "tokens": [
+          "prices",
+          "going",
+          "up",
+          "are"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "Prices are going up."
+        ]
+      },
+      "explanation": "Câu mẫu: Prices are going up. Bài ngữ pháp liên quan: Present continuous for actions happening now.",
+      "source_pair_id": "tatoeba-3107",
+      "source_en": "Prices are going up.",
+      "source_vi": "Vật giá đang tăng.",
+      "rule_ids": [
+        "present_continuous",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3471-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-present-continuous-007",
+      "proposed_document_id": "gram-en-a2-present-continuous-007",
+      "topic": "present continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "source_vi": "Trời chưa mưa."
+      },
+      "answer_key": {
+        "reference": "It isn't raining yet.",
+        "accepted": [
+          "It isn't raining yet.",
+          "It is not raining yet.",
+          "It's not raining yet."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: It isn't raining yet. Bài ngữ pháp liên quan: Present continuous for actions happening now.",
+      "source_pair_id": "tatoeba-3471",
+      "source_en": "It isn't raining yet.",
+      "source_vi": "Trời chưa mưa.",
+      "rule_ids": [
+        "present_continuous",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4083-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-present-continuous-007",
+      "proposed_document_id": "gram-en-a2-present-continuous-007",
+      "topic": "present continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "Your phone ___ ringing.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "is"
+        ]
+      },
+      "explanation": "Câu mẫu: Your phone is ringing. Bài ngữ pháp liên quan: Present continuous for actions happening now.",
+      "source_pair_id": "tatoeba-4083",
+      "source_en": "Your phone is ringing.",
+      "source_vi": "Điện thoại của bạn đang reo kìa.",
+      "rule_ids": [
+        "present_continuous",
+        "possessive",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8943-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-present-continuous-007",
+      "proposed_document_id": "gram-en-a2-present-continuous-007",
+      "topic": "present continuous",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "tokens": [
+          "think",
+          "to",
+          "I'm",
+          "understand",
+          "I",
+          "starting"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I think I'm starting to understand."
+        ]
+      },
+      "explanation": "Câu mẫu: I think I'm starting to understand. Bài ngữ pháp liên quan: Present continuous for actions happening now.",
+      "source_pair_id": "tatoeba-8943",
+      "source_en": "I think I'm starting to understand.",
+      "source_vi": "Tôi nghĩ tôi bắt đầu hiểu rồi.",
+      "rule_ids": [
+        "present_continuous",
+        "present_simple",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-11657-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "proposed_document_id": "gram-en-a2-present-perfect-011",
+      "topic": "present perfect",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "source_vi": "Tại sao bạn hối tiếc vì điều bạn chưa làm được?"
+      },
+      "answer_key": {
+        "reference": "Why are you sorry for something you haven't done?",
+        "accepted": [
+          "Why are you sorry for something you haven't done?",
+          "Why are you sorry for something you have not done?"
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: Why are you sorry for something you haven't done? Bài ngữ pháp liên quan: Present perfect for life experience.",
+      "source_pair_id": "tatoeba-11657",
+      "source_en": "Why are you sorry for something you haven't done?",
+      "source_vi": "Tại sao bạn hối tiếc vì điều bạn chưa làm được?",
+      "rule_ids": [
+        "present_perfect",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4079-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "proposed_document_id": "gram-en-a2-present-perfect-011",
+      "topic": "present perfect",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "tokens": [
+          "very",
+          "well",
+          "you've",
+          "done"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "You've done very well."
+        ]
+      },
+      "explanation": "Câu mẫu: You've done very well. Bài ngữ pháp liên quan: Present perfect for life experience.",
+      "source_pair_id": "tatoeba-4079",
+      "source_en": "You've done very well.",
+      "source_vi": "Bạn đã làm rất tốt.",
+      "rule_ids": [
+        "present_perfect"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4146-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "proposed_document_id": "gram-en-a2-present-perfect-011",
+      "topic": "present perfect",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "___ you had breakfast?",
+        "options": [
+          "has",
+          "have"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Câu mẫu: Have you had breakfast? Bài ngữ pháp liên quan: Present perfect for life experience.",
+      "source_pair_id": "tatoeba-4146",
+      "source_en": "Have you had breakfast?",
+      "source_vi": "Em ăn sáng chưa?",
+      "rule_ids": [
+        "present_perfect",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6707-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "proposed_document_id": "gram-en-a2-present-perfect-011",
+      "topic": "present perfect",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "source_vi": "Tôi vừa đem một cốc cà phê đến."
+      },
+      "answer_key": {
+        "reference": "I've brought a cup of coffee.",
+        "accepted": [
+          "I've brought a cup of coffee.",
+          "I have brought a cup of coffee."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I've brought a cup of coffee. Bài ngữ pháp liên quan: Present perfect for life experience.",
+      "source_pair_id": "tatoeba-6707",
+      "source_en": "I've brought a cup of coffee.",
+      "source_vi": "Tôi vừa đem một cốc cà phê đến.",
+      "rule_ids": [
+        "present_perfect"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7128-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-present-perfect-011",
+      "proposed_document_id": "gram-en-a2-present-perfect-011",
+      "topic": "present perfect",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "tokens": [
+          "I've",
+          "very",
+          "busy",
+          "been",
+          "this",
+          "week"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I've been very busy this week."
+        ]
+      },
+      "explanation": "Câu mẫu: I've been very busy this week. Bài ngữ pháp liên quan: Present perfect for life experience.",
+      "source_pair_id": "tatoeba-7128",
+      "source_en": "I've been very busy this week.",
+      "source_vi": "Tuần này tôi rất bận.",
+      "rule_ids": [
+        "present_perfect"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10516-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-superlatives-022",
+      "proposed_document_id": "gram-en-a2-superlatives-022",
+      "topic": "superlative adjectives",
+      "error_type": "comparison",
+      "prompt_payload": {
+        "sentence": "This ___ the best-selling book last week.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "was"
+        ]
+      },
+      "explanation": "Câu mẫu: This was the best-selling book last week. Bài ngữ pháp liên quan: Superlative adjectives.",
+      "source_pair_id": "tatoeba-10516",
+      "source_en": "This was the best-selling book last week.",
+      "source_vi": "Đây là cuốn sách bán chạy nhất tuần qua.",
+      "rule_ids": [
+        "superlative",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-11643-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-superlatives-022",
+      "proposed_document_id": "gram-en-a2-superlatives-022",
+      "topic": "superlative adjectives",
+      "error_type": "comparison",
+      "prompt_payload": {
+        "source_vi": "Đây là quyển sách hay nhất mà tôi đã từng đọc."
+      },
+      "answer_key": {
+        "reference": "This is the most interesting book I've ever read.",
+        "accepted": [
+          "This is the most interesting book I've ever read.",
+          "This is the most interesting book I have ever read."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: This is the most interesting book I've ever read. Bài ngữ pháp liên quan: Superlative adjectives.",
+      "source_pair_id": "tatoeba-11643",
+      "source_en": "This is the most interesting book I've ever read.",
+      "source_vi": "Đây là quyển sách hay nhất mà tôi đã từng đọc.",
+      "rule_ids": [
+        "superlative",
+        "present_perfect",
+        "demonstrative",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-11661-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-superlatives-022",
+      "proposed_document_id": "gram-en-a2-superlatives-022",
+      "topic": "superlative adjectives",
+      "error_type": "comparison",
+      "prompt_payload": {
+        "tokens": [
+          "tallest",
+          "you're",
+          "aren't",
+          "the",
+          "in",
+          "you",
+          "kid",
+          "your",
+          "class,"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "You're the tallest kid in your class, aren't you?"
+        ]
+      },
+      "explanation": "Câu mẫu: You're the tallest kid in your class, aren't you? Bài ngữ pháp liên quan: Superlative adjectives.",
+      "source_pair_id": "tatoeba-11661",
+      "source_en": "You're the tallest kid in your class, aren't you?",
+      "source_vi": "Bạn là đứa trẻ cao nhất trong lớp của bạn, phải không?",
+      "rule_ids": [
+        "superlative",
+        "possessive",
+        "be"
+      ],
+      "ngsl_coverage": 0.909,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9635-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-superlatives-022",
+      "proposed_document_id": "gram-en-a2-superlatives-022",
+      "topic": "superlative adjectives",
+      "error_type": "comparison",
+      "prompt_payload": {
+        "sentence": "Which language ___ the most difficult?",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "is"
+        ]
+      },
+      "explanation": "Câu mẫu: Which language is the most difficult? Bài ngữ pháp liên quan: Superlative adjectives.",
+      "source_pair_id": "tatoeba-9635",
+      "source_en": "Which language is the most difficult?",
+      "source_vi": "Ngôn ngữ nào khó nhất?",
+      "rule_ids": [
+        "superlative",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-3842-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-verb-patterns-025",
+      "proposed_document_id": "gram-en-a2-verb-patterns-025",
+      "topic": "gerunds and infinitives",
+      "error_type": "verb_pattern",
+      "prompt_payload": {
+        "source_vi": "Tôi muốn đi cùng với bạn."
+      },
+      "answer_key": {
+        "reference": "I want to go with you.",
+        "accepted": [
+          "I want to go with you."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I want to go with you. Bài ngữ pháp liên quan: Verb patterns: -ing or to-infinitive.",
+      "source_pair_id": "tatoeba-3842",
+      "source_en": "I want to go with you.",
+      "source_vi": "Tôi muốn đi cùng với bạn.",
+      "rule_ids": [
+        "verb_pattern",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4239-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-verb-patterns-025",
+      "proposed_document_id": "gram-en-a2-verb-patterns-025",
+      "topic": "gerunds and infinitives",
+      "error_type": "verb_pattern",
+      "prompt_payload": {
+        "tokens": [
+          "want",
+          "I",
+          "hair",
+          "wash",
+          "my",
+          "to"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I want to wash my hair."
+        ]
+      },
+      "explanation": "Câu mẫu: I want to wash my hair. Bài ngữ pháp liên quan: Verb patterns: -ing or to-infinitive.",
+      "source_pair_id": "tatoeba-4239",
+      "source_en": "I want to wash my hair.",
+      "source_vi": "Tôi muốn gội đầu.",
+      "rule_ids": [
+        "verb_pattern",
+        "possessive",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5710-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-verb-patterns-025",
+      "proposed_document_id": "gram-en-a2-verb-patterns-025",
+      "topic": "gerunds and infinitives",
+      "error_type": "verb_pattern",
+      "prompt_payload": {
+        "source_vi": "Chúng tôi hy vọng là sẽ đến đúng giờ."
+      },
+      "answer_key": {
+        "reference": "We hope to arrive on time.",
+        "accepted": [
+          "We hope to arrive on time."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: We hope to arrive on time. Bài ngữ pháp liên quan: Verb patterns: -ing or to-infinitive.",
+      "source_pair_id": "tatoeba-5710",
+      "source_en": "We hope to arrive on time.",
+      "source_vi": "Chúng tôi hy vọng là sẽ đến đúng giờ.",
+      "rule_ids": [
+        "verb_pattern",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7863-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-verb-patterns-025",
+      "proposed_document_id": "gram-en-a2-verb-patterns-025",
+      "topic": "gerunds and infinitives",
+      "error_type": "verb_pattern",
+      "prompt_payload": {
+        "tokens": [
+          "to",
+          "just",
+          "email",
+          "wanted",
+          "I",
+          "check",
+          "my"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I just wanted to check my email."
+        ]
+      },
+      "explanation": "Câu mẫu: I just wanted to check my email. Bài ngữ pháp liên quan: Verb patterns: -ing or to-infinitive.",
+      "source_pair_id": "tatoeba-7863",
+      "source_en": "I just wanted to check my email.",
+      "source_vi": "Tôi chỉ muốn kiểm tra hòm thư điện tử thôi.",
+      "rule_ids": [
+        "verb_pattern",
+        "past_simple",
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9630-cloze",
+      "exercise_type": "cloze",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-verb-patterns-025",
+      "proposed_document_id": "gram-en-a2-verb-patterns-025",
+      "topic": "gerunds and infinitives",
+      "error_type": "verb_pattern",
+      "prompt_payload": {
+        "sentence": "What ___ you want to talk to me about?",
+        "options": [
+          "do",
+          "does",
+          "did"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "do"
+        ]
+      },
+      "explanation": "Câu mẫu: What do you want to talk to me about? Bài ngữ pháp liên quan: Verb patterns: -ing or to-infinitive.",
+      "source_pair_id": "tatoeba-9630",
+      "source_en": "What do you want to talk to me about?",
+      "source_vi": "Bạn muốn nói chuyện với tôi về điều gì?",
+      "rule_ids": [
+        "verb_pattern",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5120-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-will-future-024",
+      "proposed_document_id": "gram-en-a2-will-future-024",
+      "topic": "future with will",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "source_vi": "Tôi sẽ cần thêm một chút thời gian."
+      },
+      "answer_key": {
+        "reference": "I'll need some more time.",
+        "accepted": [
+          "I'll need some more time.",
+          "I will need some more time.",
+          "I'm going to need a little more time.",
+          "I am going to need a little more time.",
+          "I'm going to need some more time.",
+          "I am going to need some more time."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I'll need some more time. Bài ngữ pháp liên quan: Will for predictions, offers, and quick decisions.",
+      "source_pair_id": "tatoeba-5120",
+      "source_en": "I'll need some more time.",
+      "source_vi": "Tôi sẽ cần thêm một chút thời gian.",
+      "rule_ids": [
+        "will_future"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5504-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-will-future-024",
+      "proposed_document_id": "gram-en-a2-will-future-024",
+      "topic": "future with will",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "tokens": [
+          "I",
+          "you",
+          "this",
+          "book",
+          "give",
+          "will"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I will give you this book."
+        ]
+      },
+      "explanation": "Câu mẫu: I will give you this book. Bài ngữ pháp liên quan: Will for predictions, offers, and quick decisions.",
+      "source_pair_id": "tatoeba-5504",
+      "source_en": "I will give you this book.",
+      "source_vi": "Tôi sẽ cho bạn cuốn sách này.",
+      "rule_ids": [
+        "will_future"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8932-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-will-future-024",
+      "proposed_document_id": "gram-en-a2-will-future-024",
+      "topic": "future with will",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "source_vi": "Tôi hứa là sẽ không tái phạm nữa."
+      },
+      "answer_key": {
+        "reference": "I promise I'll never do that again.",
+        "accepted": [
+          "I promise I'll never do that again.",
+          "I promise I will never do that again."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I promise I'll never do that again. Bài ngữ pháp liên quan: Will for predictions, offers, and quick decisions.",
+      "source_pair_id": "tatoeba-8932",
+      "source_en": "I promise I'll never do that again.",
+      "source_vi": "Tôi hứa là sẽ không tái phạm nữa.",
+      "rule_ids": [
+        "will_future",
+        "frequency"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9239-reorder",
+      "exercise_type": "reorder",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-will-future-024",
+      "proposed_document_id": "gram-en-a2-will-future-024",
+      "topic": "future with will",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "tokens": [
+          "up",
+          "next",
+          "come",
+          "Monday",
+          "I'll",
+          "to",
+          "pick",
+          "it"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I'll come pick to it up next Monday."
+        ]
+      },
+      "explanation": "Câu mẫu: I'll come pick to it up next Monday. Bài ngữ pháp liên quan: Will for predictions, offers, and quick decisions.",
+      "source_pair_id": "tatoeba-9239",
+      "source_en": "I'll come pick to it up next Monday.",
+      "source_vi": "Tôi sẽ đến lấy nó vào thứ Hai tới.",
+      "rule_ids": [
+        "will_future"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9814-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "A2",
+      "document_id": "gram-en-a2-will-future-024",
+      "proposed_document_id": "gram-en-a2-will-future-024",
+      "topic": "future with will",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "source_vi": "Băng sẽ nứt dưới sức nặng của chúng ta."
+      },
+      "answer_key": {
+        "reference": "The ice will crack beneath our weight.",
+        "accepted": [
+          "The ice will crack beneath our weight."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: The ice will crack beneath our weight. Bài ngữ pháp liên quan: Will for predictions, offers, and quick decisions.",
+      "source_pair_id": "tatoeba-9814",
+      "source_en": "The ice will crack beneath our weight.",
+      "source_vi": "Băng sẽ nứt dưới sức nặng của chúng ta.",
+      "rule_ids": [
+        "will_future",
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10020-reorder",
+      "exercise_type": "reorder",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-first-conditional-014",
+      "proposed_document_id": "gram-en-b1-first-conditional-014",
+      "topic": "first conditional",
+      "error_type": "conditional",
+      "prompt_payload": {
+        "tokens": [
+          "it",
+          "will",
+          "if",
+          "tomorrow,",
+          "not",
+          "rains",
+          "they",
+          "go"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "If it rains tomorrow, they will not go."
+        ]
+      },
+      "explanation": "Câu mẫu: If it rains tomorrow, they will not go. Bài ngữ pháp liên quan: First conditional.",
+      "source_pair_id": "tatoeba-10020",
+      "source_en": "If it rains tomorrow, they will not go.",
+      "source_vi": "Nếu mai trời mưa thì họ sẽ không đi.",
+      "rule_ids": [
+        "first_conditional",
+        "will_future"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8284-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-first-conditional-014",
+      "proposed_document_id": "gram-en-b1-first-conditional-014",
+      "topic": "first conditional",
+      "error_type": "conditional",
+      "prompt_payload": {
+        "source_vi": "Tôi sẽ đi tới đó ngay cả khi trời mưa."
+      },
+      "answer_key": {
+        "reference": "I will go there even if it rains.",
+        "accepted": [
+          "I will go there even if it rains.",
+          "I'll go there even if it rains."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I will go there even if it rains. Bài ngữ pháp liên quan: First conditional.",
+      "source_pair_id": "tatoeba-8284",
+      "source_en": "I will go there even if it rains.",
+      "source_vi": "Tôi sẽ đi tới đó ngay cả khi trời mưa.",
+      "rule_ids": [
+        "first_conditional",
+        "will_future"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8961-reorder",
+      "exercise_type": "reorder",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-first-conditional-014",
+      "proposed_document_id": "gram-en-b1-first-conditional-014",
+      "topic": "first conditional",
+      "error_type": "conditional",
+      "prompt_payload": {
+        "tokens": [
+          "will",
+          "cycling",
+          "if",
+          "I",
+          "it",
+          "even",
+          "go",
+          "rains"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I will go cycling even if it rains."
+        ]
+      },
+      "explanation": "Câu mẫu: I will go cycling even if it rains. Bài ngữ pháp liên quan: First conditional.",
+      "source_pair_id": "tatoeba-8961",
+      "source_en": "I will go cycling even if it rains.",
+      "source_vi": "Cho dù trời mưa tôi vẫn sẽ đạp xe.",
+      "rule_ids": [
+        "first_conditional",
+        "will_future"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5103-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-modals-013",
+      "proposed_document_id": "gram-en-b1-modals-013",
+      "topic": "modal verbs",
+      "error_type": "modal_verb",
+      "prompt_payload": {
+        "source_vi": "Tôi nghĩ là tôi nên ăn bây giờ."
+      },
+      "answer_key": {
+        "reference": "I think I should eat now.",
+        "accepted": [
+          "I think I should eat now."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I think I should eat now. Bài ngữ pháp liên quan: Must, have to, and should.",
+      "source_pair_id": "tatoeba-5103",
+      "source_en": "I think I should eat now.",
+      "source_vi": "Tôi nghĩ là tôi nên ăn bây giờ.",
+      "rule_ids": [
+        "modals",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6176-cloze",
+      "exercise_type": "cloze",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-modals-013",
+      "proposed_document_id": "gram-en-b1-modals-013",
+      "topic": "modal verbs",
+      "error_type": "modal_verb",
+      "prompt_payload": {
+        "sentence": "Do you really ___ to leave?",
+        "options": [
+          "has",
+          "have"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "have"
+        ]
+      },
+      "explanation": "Câu mẫu: Do you really have to leave? Bài ngữ pháp liên quan: Must, have to, and should.",
+      "source_pair_id": "tatoeba-6176",
+      "source_en": "Do you really have to leave?",
+      "source_vi": "Thực sự bạn phải rời đi sao?",
+      "rule_ids": [
+        "modals",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6993-reorder",
+      "exercise_type": "reorder",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-modals-013",
+      "proposed_document_id": "gram-en-b1-modals-013",
+      "topic": "modal verbs",
+      "error_type": "modal_verb",
+      "prompt_payload": {
+        "tokens": [
+          "we",
+          "he",
+          "way",
+          "go",
+          "should",
+          "says",
+          "that"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "He says we should go that way."
+        ]
+      },
+      "explanation": "Câu mẫu: He says we should go that way. Bài ngữ pháp liên quan: Must, have to, and should.",
+      "source_pair_id": "tatoeba-6993",
+      "source_en": "He says we should go that way.",
+      "source_vi": "Anh ta nói chúng ta nên đi đường đó.",
+      "rule_ids": [
+        "modals",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8015-cloze",
+      "exercise_type": "cloze",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-passive-voice-028",
+      "proposed_document_id": "gram-en-b1-passive-voice-028",
+      "topic": "passive voice",
+      "error_type": "passive",
+      "prompt_payload": {
+        "sentence": "The fact is we ___ not invited.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "were"
+        ]
+      },
+      "explanation": "Câu mẫu: The fact is we were not invited. Bài ngữ pháp liên quan: The passive voice: present and past simple.",
+      "source_pair_id": "tatoeba-8015",
+      "source_en": "The fact is we were not invited.",
+      "source_vi": "Sự thật là chúng tôi không được mời.",
+      "rule_ids": [
+        "passive",
+        "past_simple",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9279-cloze",
+      "exercise_type": "cloze",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-passive-voice-028",
+      "proposed_document_id": "gram-en-b1-passive-voice-028",
+      "topic": "passive voice",
+      "error_type": "passive",
+      "prompt_payload": {
+        "sentence": "She ___ named after her grandmother.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "was"
+        ]
+      },
+      "explanation": "Câu mẫu: She was named after her grandmother. Bài ngữ pháp liên quan: The passive voice: present and past simple.",
+      "source_pair_id": "tatoeba-9279",
+      "source_en": "She was named after her grandmother.",
+      "source_vi": "Cô ta được đặt tên theo tên bà mình.",
+      "rule_ids": [
+        "passive",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9681-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-passive-voice-028",
+      "proposed_document_id": "gram-en-b1-passive-voice-028",
+      "topic": "passive voice",
+      "error_type": "passive",
+      "prompt_payload": {
+        "source_vi": "Bạn đã kiểm tra lại xem cửa đã khóa không chưa?"
+      },
+      "answer_key": {
+        "reference": "Have you made sure the door is locked?",
+        "accepted": [
+          "Have you made sure the door is locked?"
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: Have you made sure the door is locked? Bài ngữ pháp liên quan: The passive voice: present and past simple.",
+      "source_pair_id": "tatoeba-9681",
+      "source_en": "Have you made sure the door is locked?",
+      "source_vi": "Bạn đã kiểm tra lại xem cửa đã khóa không chưa?",
+      "rule_ids": [
+        "passive",
+        "present_perfect",
+        "past_simple",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10069-reorder",
+      "exercise_type": "reorder",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-past-perfect-031",
+      "proposed_document_id": "gram-en-b1-past-perfect-031",
+      "topic": "past perfect",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "tokens": [
+          "name",
+          "told",
+          "his",
+          "after",
+          "had",
+          "he",
+          "left",
+          "me",
+          "she"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "She told me his name after he had left."
+        ]
+      },
+      "explanation": "Câu mẫu: She told me his name after he had left. Bài ngữ pháp liên quan: Past perfect.",
+      "source_pair_id": "tatoeba-10069",
+      "source_en": "She told me his name after he had left.",
+      "source_vi": "Cô ấy đã nói cho tôi biết tên của anh ấy sau khi anh ấy rời đi.",
+      "rule_ids": [
+        "past_perfect",
+        "past_simple",
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8243-cloze",
+      "exercise_type": "cloze",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-past-perfect-031",
+      "proposed_document_id": "gram-en-b1-past-perfect-031",
+      "topic": "past perfect",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "I had planned to become ___ doctor.",
+        "options": [
+          "a",
+          "an"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "a"
+        ]
+      },
+      "explanation": "Câu mẫu: I had planned to become a doctor. Bài ngữ pháp liên quan: Past perfect.",
+      "source_pair_id": "tatoeba-8243",
+      "source_en": "I had planned to become a doctor.",
+      "source_vi": "Tôi dự định trở thành bác sĩ.",
+      "rule_ids": [
+        "past_perfect",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9933-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-past-perfect-031",
+      "proposed_document_id": "gram-en-b1-past-perfect-031",
+      "topic": "past perfect",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "source_vi": "Anh ta đã từng hy vọng sẽ thành công, nhưng điều đó không thành hiện thực."
+      },
+      "answer_key": {
+        "reference": "He had hoped to succeed, but he didn't.",
+        "accepted": [
+          "He had hoped to succeed, but he didn't.",
+          "He had hoped to succeed, but he did not."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: He had hoped to succeed, but he didn't. Bài ngữ pháp liên quan: Past perfect.",
+      "source_pair_id": "tatoeba-9933",
+      "source_en": "He had hoped to succeed, but he didn't.",
+      "source_vi": "Anh ta đã từng hy vọng sẽ thành công, nhưng điều đó không thành hiện thực.",
+      "rule_ids": [
+        "past_perfect",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10890-cloze",
+      "exercise_type": "cloze",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-present-perfect-past-012",
+      "proposed_document_id": "gram-en-b1-present-perfect-past-012",
+      "topic": "present perfect versus past simple",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "sentence": "We've been sitting here for almost ___ hour.",
+        "options": [
+          "a",
+          "an"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "an"
+        ]
+      },
+      "explanation": "Câu mẫu: We've been sitting here for almost an hour. Bài ngữ pháp liên quan: Present perfect and past simple.",
+      "source_pair_id": "tatoeba-10890",
+      "source_en": "We've been sitting here for almost an hour.",
+      "source_vi": "Chúng tôi đã ngồi đây gần một tiếng rồi.",
+      "rule_ids": [
+        "present_perfect_time",
+        "present_perfect"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5621-reorder",
+      "exercise_type": "reorder",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-present-perfect-past-012",
+      "proposed_document_id": "gram-en-b1-present-perfect-past-012",
+      "topic": "present perfect versus past simple",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "tokens": [
+          "the",
+          "has",
+          "just",
+          "rain",
+          "stopped"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "The rain has just stopped."
+        ]
+      },
+      "explanation": "Câu mẫu: The rain has just stopped. Bài ngữ pháp liên quan: Present perfect and past simple.",
+      "source_pair_id": "tatoeba-5621",
+      "source_en": "The rain has just stopped.",
+      "source_vi": "Trời vừa mới tạnh.",
+      "rule_ids": [
+        "present_perfect_time",
+        "present_perfect",
+        "past_simple",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8306-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-present-perfect-past-012",
+      "proposed_document_id": "gram-en-b1-present-perfect-past-012",
+      "topic": "present perfect versus past simple",
+      "error_type": "tense_form",
+      "prompt_payload": {
+        "source_vi": "Từ Chủ Nhật đã cứ mưa hoài rồi."
+      },
+      "answer_key": {
+        "reference": "It has been raining since Sunday.",
+        "accepted": [
+          "It has been raining since Sunday."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: It has been raining since Sunday. Bài ngữ pháp liên quan: Present perfect and past simple.",
+      "source_pair_id": "tatoeba-8306",
+      "source_en": "It has been raining since Sunday.",
+      "source_vi": "Từ Chủ Nhật đã cứ mưa hoài rồi.",
+      "rule_ids": [
+        "present_perfect_time",
+        "present_perfect"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10441-reorder",
+      "exercise_type": "reorder",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-relative-clauses-015",
+      "proposed_document_id": "gram-en-b1-relative-clauses-015",
+      "topic": "relative clauses",
+      "error_type": "linking_clause",
+      "prompt_payload": {
+        "tokens": [
+          "eat",
+          "want",
+          "I",
+          "that",
+          "isn't",
+          "sweet",
+          "something",
+          "to"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "I want to eat something that isn't sweet."
+        ]
+      },
+      "explanation": "Câu mẫu: I want to eat something that isn't sweet. Bài ngữ pháp liên quan: Defining relative clauses.",
+      "source_pair_id": "tatoeba-10441",
+      "source_en": "I want to eat something that isn't sweet.",
+      "source_vi": "Tôi muốn ăn thứ gì đó không ngọt.",
+      "rule_ids": [
+        "relative_clause",
+        "verb_pattern",
+        "present_simple",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10663-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-relative-clauses-015",
+      "proposed_document_id": "gram-en-b1-relative-clauses-015",
+      "topic": "relative clauses",
+      "error_type": "linking_clause",
+      "prompt_payload": {
+        "source_vi": "Tôi không quen với nó lắm."
+      },
+      "answer_key": {
+        "reference": "It isn't something that I'm familiar with.",
+        "accepted": [
+          "It isn't something that I'm familiar with.",
+          "It is not something that I am familiar with.",
+          "It's not something that I'm familiar with.",
+          "It isn't something I'm familiar with.",
+          "It is not something I am familiar with.",
+          "It's not something I'm familiar with."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: It isn't something that I'm familiar with. Bài ngữ pháp liên quan: Defining relative clauses.",
+      "source_pair_id": "tatoeba-10663",
+      "source_en": "It isn't something that I'm familiar with.",
+      "source_vi": "Tôi không quen với nó lắm.",
+      "rule_ids": [
+        "relative_clause",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7479-cloze",
+      "exercise_type": "cloze",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-relative-clauses-015",
+      "proposed_document_id": "gram-en-b1-relative-clauses-015",
+      "topic": "relative clauses",
+      "error_type": "linking_clause",
+      "prompt_payload": {
+        "sentence": "I'm the one who ___ to do that.",
+        "options": [
+          "has",
+          "have"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "has"
+        ]
+      },
+      "explanation": "Câu mẫu: I'm the one who has to do that. Bài ngữ pháp liên quan: Defining relative clauses.",
+      "source_pair_id": "tatoeba-7479",
+      "source_en": "I'm the one who has to do that.",
+      "source_vi": "Tôi là người phải làm điều đó.",
+      "rule_ids": [
+        "relative_clause",
+        "modals",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-11489-cloze",
+      "exercise_type": "cloze",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-reported-speech-029",
+      "proposed_document_id": "gram-en-b1-reported-speech-029",
+      "topic": "reported speech",
+      "error_type": "linking_clause",
+      "prompt_payload": {
+        "sentence": "I thought you said you ___ finished doing that.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "were"
+        ]
+      },
+      "explanation": "Câu mẫu: I thought you said you were finished doing that. Bài ngữ pháp liên quan: Reported speech: statements.",
+      "source_pair_id": "tatoeba-11489",
+      "source_en": "I thought you said you were finished doing that.",
+      "source_vi": "Tôi nghĩ bạn nói rằng bạn đã hoàn thành việc đó.",
+      "rule_ids": [
+        "reported_speech",
+        "verb_pattern",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-6585-reorder",
+      "exercise_type": "reorder",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-reported-speech-029",
+      "proposed_document_id": "gram-en-b1-reported-speech-029",
+      "topic": "reported speech",
+      "error_type": "linking_clause",
+      "prompt_payload": {
+        "tokens": [
+          "me",
+          "sick",
+          "he",
+          "she",
+          "was",
+          "told",
+          "that"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "He told me that she was sick."
+        ]
+      },
+      "explanation": "Câu mẫu: He told me that she was sick. Bài ngữ pháp liên quan: Reported speech: statements.",
+      "source_pair_id": "tatoeba-6585",
+      "source_en": "He told me that she was sick.",
+      "source_vi": "Anh ấy nói với tôi là cô ấy bị ốm.",
+      "rule_ids": [
+        "reported_speech",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9778-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-reported-speech-029",
+      "proposed_document_id": "gram-en-b1-reported-speech-029",
+      "topic": "reported speech",
+      "error_type": "linking_clause",
+      "prompt_payload": {
+        "source_vi": "Mẹ tôi bảo bà ấy ổn."
+      },
+      "answer_key": {
+        "reference": "My mother said that she was all right.",
+        "accepted": [
+          "My mother said that she was all right."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: My mother said that she was all right. Bài ngữ pháp liên quan: Reported speech: statements.",
+      "source_pair_id": "tatoeba-9778",
+      "source_en": "My mother said that she was all right.",
+      "source_vi": "Mẹ tôi bảo bà ấy ổn.",
+      "rule_ids": [
+        "reported_speech",
+        "past_simple",
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-10362-reorder",
+      "exercise_type": "reorder",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-second-conditional-027",
+      "proposed_document_id": "gram-en-b1-second-conditional-027",
+      "topic": "second conditional",
+      "error_type": "conditional",
+      "prompt_payload": {
+        "tokens": [
+          "would",
+          "happen",
+          "do",
+          "you",
+          "didn't",
+          "that",
+          "if",
+          "what"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "What would happen if you didn't do that?"
+        ]
+      },
+      "explanation": "Câu mẫu: What would happen if you didn't do that? Bài ngữ pháp liên quan: Second conditional.",
+      "source_pair_id": "tatoeba-10362",
+      "source_en": "What would happen if you didn't do that?",
+      "source_vi": "Điều gì sẽ xảy ra nếu bạn không làm thế?",
+      "rule_ids": [
+        "second_conditional",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7137-cloze",
+      "exercise_type": "cloze",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-too-enough-032",
+      "proposed_document_id": "gram-en-b1-too-enough-032",
+      "topic": "too and enough",
+      "error_type": "quantity_degree",
+      "prompt_payload": {
+        "sentence": "It ___ never too late to learn.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "is"
+        ]
+      },
+      "explanation": "Câu mẫu: It is never too late to learn. Bài ngữ pháp liên quan: Too and enough.",
+      "source_pair_id": "tatoeba-7137",
+      "source_en": "It is never too late to learn.",
+      "source_vi": "Không bao giờ trễ quá để học hỏi.",
+      "rule_ids": [
+        "too_enough",
+        "frequency",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-7434-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-too-enough-032",
+      "proposed_document_id": "gram-en-b1-too-enough-032",
+      "topic": "too and enough",
+      "error_type": "quantity_degree",
+      "prompt_payload": {
+        "source_vi": "Tôi chỉ hy vọng chúng ta không quá muộn."
+      },
+      "answer_key": {
+        "reference": "I only hope we're not too late.",
+        "accepted": [
+          "I only hope we're not too late.",
+          "I only hope we are not too late."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: I only hope we're not too late. Bài ngữ pháp liên quan: Too and enough.",
+      "source_pair_id": "tatoeba-7434",
+      "source_en": "I only hope we're not too late.",
+      "source_vi": "Tôi chỉ hy vọng chúng ta không quá muộn.",
+      "rule_ids": [
+        "too_enough",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9432-cloze",
+      "exercise_type": "cloze",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-too-enough-032",
+      "proposed_document_id": "gram-en-b1-too-enough-032",
+      "topic": "too and enough",
+      "error_type": "quantity_degree",
+      "prompt_payload": {
+        "sentence": "He ___ too young to go swimming alone.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "is"
+        ]
+      },
+      "explanation": "Câu mẫu: He is too young to go swimming alone. Bài ngữ pháp liên quan: Too and enough.",
+      "source_pair_id": "tatoeba-9432",
+      "source_en": "He is too young to go swimming alone.",
+      "source_vi": "Cháu nó còn nhỏ quá không đi bơi một mình được.",
+      "rule_ids": [
+        "too_enough",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4574-reorder",
+      "exercise_type": "reorder",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-used-to-030",
+      "proposed_document_id": "gram-en-b1-used-to-030",
+      "topic": "used to",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "tokens": [
+          "up",
+          "get",
+          "early",
+          "used",
+          "he",
+          "to"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "He used to get up early."
+        ]
+      },
+      "explanation": "Câu mẫu: He used to get up early. Bài ngữ pháp liên quan: Used to for past habits and states.",
+      "source_pair_id": "tatoeba-4574",
+      "source_en": "He used to get up early.",
+      "source_vi": "Trước đây, anh ấy từng là một người hay dậy sớm.",
+      "rule_ids": [
+        "used_to",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-5596-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-used-to-030",
+      "proposed_document_id": "gram-en-b1-used-to-030",
+      "topic": "used to",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "source_vi": "Cô ấy đã từng sống với hắn."
+      },
+      "answer_key": {
+        "reference": "She used to live with him.",
+        "accepted": [
+          "She used to live with him."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: She used to live with him. Bài ngữ pháp liên quan: Used to for past habits and states.",
+      "source_pair_id": "tatoeba-5596",
+      "source_en": "She used to live with him.",
+      "source_vi": "Cô ấy đã từng sống với hắn.",
+      "rule_ids": [
+        "used_to",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-9803-cloze",
+      "exercise_type": "cloze",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-used-to-030",
+      "proposed_document_id": "gram-en-b1-used-to-030",
+      "topic": "used to",
+      "error_type": "future_form",
+      "prompt_payload": {
+        "sentence": "That ___ the shop where I used to work.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "was",
+          "were"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "is"
+        ]
+      },
+      "explanation": "Câu mẫu: That is the shop where I used to work. Bài ngữ pháp liên quan: Used to for past habits and states.",
+      "source_pair_id": "tatoeba-9803",
+      "source_en": "That is the shop where I used to work.",
+      "source_vi": "Đó là cửa hàng nơi mà tôi đã từng làm việc.",
+      "rule_ids": [
+        "used_to",
+        "past_simple",
+        "demonstrative",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": true
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-4886-reorder",
+      "exercise_type": "reorder",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-zero-conditional-033",
+      "proposed_document_id": "gram-en-b1-zero-conditional-033",
+      "topic": "zero conditional",
+      "error_type": "conditional",
+      "prompt_payload": {
+        "tokens": [
+          "pours",
+          "it",
+          "it",
+          "rains,",
+          "when"
+        ]
+      },
+      "answer_key": {
+        "accepted": [
+          "When it rains, it pours."
+        ]
+      },
+      "explanation": "Câu mẫu: When it rains, it pours. Bài ngữ pháp liên quan: Zero conditional.",
+      "source_pair_id": "tatoeba-4886",
+      "source_en": "When it rains, it pours.",
+      "source_vi": "Phúc bất trùng lai.",
+      "rule_ids": [
+        "zero_conditional"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": true,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    },
+    {
+      "exercise_key": "gold-tatoeba-8979-translate_vi_en",
+      "exercise_type": "translate_vi_en",
+      "level_code": "B1",
+      "document_id": "gram-en-b1-zero-conditional-033",
+      "proposed_document_id": "gram-en-b1-zero-conditional-033",
+      "topic": "zero conditional",
+      "error_type": "conditional",
+      "prompt_payload": {
+        "source_vi": "Nếu bạn muốn đi ngay bây giờ, vậy được thôi."
+      },
+      "answer_key": {
+        "reference": "If you want to go now, that's fine.",
+        "accepted": [
+          "If you want to go now, that's fine.",
+          "If you want to go now, that is fine."
+        ],
+        "rubric": [
+          "Đúng nghĩa câu tiếng Việt",
+          "Đúng ngữ pháp và trật tự từ tiếng Anh"
+        ]
+      },
+      "explanation": "Câu mẫu: If you want to go now, that's fine. Bài ngữ pháp liên quan: Zero conditional.",
+      "source_pair_id": "tatoeba-8979",
+      "source_en": "If you want to go now, that's fine.",
+      "source_vi": "Nếu bạn muốn đi ngay bây giờ, vậy được thôi.",
+      "rule_ids": [
+        "zero_conditional",
+        "verb_pattern",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "flags": {
+        "maybe_multiple_orders": false,
+        "check_single_answer": false
+      },
+      "review_status": "unreviewed"
+    }
+  ]
+}
