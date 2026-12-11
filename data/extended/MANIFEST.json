@@ -34,7 +34,7 @@
       "license": "CC BY-SA 4.0 (derived from NGSL 1.2 + AI-authored glosses)",
       "output_file": "data/extended/vocab_glosses_vi.json",
       "output_sha256": "ae6b7ca66e1dbe30a5fb06ebb7e06f1d0d2ee1e0424135f700c7277958ad7015",
-      "entry_count": 0,
+      "entry_count": 510,
       "review_status": "unreviewed",
       "label": "AI soạn, chưa duyệt"
     },
@@ -72,5 +72,26 @@
       "topic_count": 8,
       "review_status": "unreviewed"
     }
-  ]
+  ],
+  "review_outputs": {
+    "label": "sau đăng ký – sản phẩm, không thuộc thí nghiệm",
+    "review_status": "unreviewed",
+    "license": "CC BY 2.0 FR (câu gốc Tatoeba; ghi công từng tác giả: CẦN KIỂM)",
+    "files": [
+      {
+        "name": "gold_candidates_v1",
+        "file": "data/review/gold_candidates_v1.json",
+        "sha256": "ef721f81797733248f8dd645c3a377989f347866f4e94dc7d63e354bce4c92d2",
+        "item_count": 150,
+        "review_status": "unreviewed"
+      },
+      {
+        "name": "gold_exercises_draft_v1",
+        "file": "data/review/gold_exercises_draft_v1.json",
+        "sha256": "c4db78d3fd1889be598f259db542163024f6b8e690dfa682fa42c546a2c223a3",
+        "item_count": 150,
+        "review_status": "unreviewed"
+      }
+    ]
+  }
 }
