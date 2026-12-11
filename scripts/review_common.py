@@ -93,7 +93,7 @@ attack attacked fight fought fighting punch slap slapped beat poison poisoned co
 cancer lawyer sue court guilty bullet sword torture slave slavery underwear bra breast breasts lie liar ugly fat crazy insane mad
 shut bribe cheat cheated cheating jerk scold scolded hang hanged suffer suffering hurt""".split())
 NOT_FOR_KIDS_VI = frozenset("""mày tao thằng ngươi mụ giết chết đĩ ngu điên khốn máu súng rượu bia ma túy""".split()) - {"ma", "túy"}
-NOT_FOR_KIDS_VI_PHRASES = ("thuốc lá", "ma túy", "tự tử", "đồ ngốc", "con điếm")
+NOT_FOR_KIDS_VI_PHRASES = ("thuốc lá", "ma túy", "tự tử", "đồ ngốc", "con điếm", "thịt chó")
 
 
 def en_words(text: str) -> list[str]:
