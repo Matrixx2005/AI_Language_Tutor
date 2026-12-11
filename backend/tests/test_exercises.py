@@ -11,7 +11,7 @@ from sqlalchemy import select
 from app.api.routes.exercises import get_grader_llm
 from app.core.languages import get_language_config
 from app.exercises.analysis import AttemptFact, Candidate, ErrorFact, choose_next, summarize
-from app.exercises.grading import ANSWER_CLOSE, GraderOutput, finalize_llm_grade, grade_rule
+from app.exercises.grading import ANSWER_CLOSE, GraderOutput, finalize_llm_grade, grade_rule, grade_without_llm
 from app.exercises.normalize import normalize_answer
 from app.exercises.validators import Draft, content_hash, validate_draft
 from app.llm.errors import LLMTimeoutError
@@ -249,11 +249,11 @@ def test_llm_graded_translation_with_injection_attempt(client, register_and_logi
 def test_llm_failure_keeps_attempt_pending_and_regrade_is_idempotent(client, register_and_login, bank, grader, db_session):
     headers = register_and_login()
     grader.queue(Fail(LLMTimeoutError()))
-    failed = submit(client, headers, bank["translate_vi_en"].exercise_id, "I have an apple.")
+    failed = submit(client, headers, bank["translate_vi_en"].exercise_id, "I own an apple.")
     assert failed.status_code == 504 and failed.json()["error"]["code"] == "llm_timeout"
     attempt_id = failed.json()["error"]["details"][0]["attempt_id"]
     saved = db_session.get(ExerciseAttempt, uuid.UUID(attempt_id))
-    assert saved.grading_status == "pending" and saved.answer == {"text": "I have an apple."}  # không mất bài làm
+    assert saved.grading_status == "pending" and saved.answer == {"text": "I own an apple."}  # không mất bài làm
 
     grader.queue(Reply(json.dumps({"verdict": "correct", "score": 1, "errors": [], "feedback_vi": "Tốt"})))
     first = client.post(f"/api/v1/exercises/attempts/{attempt_id}/regrade", headers=headers)
@@ -263,11 +263,46 @@ def test_llm_failure_keeps_attempt_pending_and_regrade_is_idempotent(client, reg
     assert second.json() == first.json() and len(grader.calls) == 2  # lần 2 không gọi LLM
 
 
+# ---------- Bài dịch trùng đáp án: đúng ngay, không gọi LLM (Tuần 13 – Lượt 7) ----------
+
+
+@pytest.mark.parametrize("text", ["I have an apple.", "i HAVE an apple", "I have an apple !"])
+def test_translation_equal_to_reference_is_correct_without_llm(client, register_and_login, bank, grader, db_session, text):
+    r = submit(client, register_and_login(), bank["translate_vi_en"].exercise_id, text)
+    assert r.status_code == 201
+    body = r.json()
+    assert (body["graded_by"], body["is_correct"], body["score"]) == ("rule", True, 1.0) and grader.calls == []
+    assert db_session.scalars(select(ErrorEvent)).all() == []
+
+
+def test_translation_equal_to_accepted_variant_is_correct_without_llm(client, register_and_login, bank, grader):
+    ex = bank["translate_vi_en"]
+    ex.answer_key = {**ex.answer_key, "accepted": ["I've got an apple."]}
+    assert submit(client, register_and_login(), ex.exercise_id, "I’ve got an apple").json()["graded_by"] == "rule"
+    assert grader.calls == []
+
+
+@pytest.mark.parametrize("text", ["I have a apple.", "I have an apple and a pear.", "have an apple"])
+def test_other_translations_still_go_to_the_llm(client, register_and_login, bank, grader, text):
+    grader.queue(Reply(json.dumps({"verdict": "partially", "score": 0.5, "errors": [], "feedback_vi": "ok"})))
+    assert submit(client, register_and_login(), bank["translate_vi_en"].exercise_id, text).json()["graded_by"] == "llm"
+    assert len(grader.calls) == 1
+
+
+def test_shortcut_never_fails_an_answer_and_leaves_the_frozen_grader_alone():
+    key = {"reference": "I have an apple.", "accepted": ["", None]}
+    for text in ("I have an apple.", "Nope."):
+        assert grade_rule("translate_vi_en", {}, key, {"text": text}, CFG).needs_llm  # bộ đánh giá thí nghiệm không đổi
+    assert grade_without_llm("translate_vi_en", {}, key, {"text": "Nope."}, CFG).needs_llm
+    assert grade_without_llm("translate_vi_en", {}, key, {"text": " "}, CFG).is_correct is False
+    assert grade_without_llm("cloze", {}, {"accepted": ["an"]}, {"text": "an"}, CFG).is_correct
+
+
 def test_owner_check_on_attempts(client, register_and_login, bank, grader):
     alice = register_and_login("alice@example.com")
     bob = register_and_login("bob@example.com")
     grader.queue(Fail(LLMTimeoutError()))
-    attempt_id = submit(client, alice, bank["translate_vi_en"].exercise_id, "I have an apple.").json()["error"]["details"][0]["attempt_id"]
+    attempt_id = submit(client, alice, bank["translate_vi_en"].exercise_id, "I own an apple.").json()["error"]["details"][0]["attempt_id"]
     stolen = client.post(f"/api/v1/exercises/attempts/{attempt_id}/regrade", headers=bob)
     assert stolen.status_code == 404 and stolen.json()["error"]["code"] == "exercise_attempt_not_found"
     assert client.get("/api/v1/exercises/history", headers=bob).json() == []
@@ -290,7 +325,7 @@ def test_no_open_transaction_while_llm_grades(client, register_and_login, bank, 
 
     probe = Probe(default=Reply(json.dumps({"verdict": "correct", "score": 1, "errors": [], "feedback_vi": "ok"})))
     client.app.dependency_overrides[get_grader_llm] = lambda: LLMService(probe, model="fake-model", max_retries=0, sleep=lambda _: None)
-    assert submit(client, register_and_login(), bank["translate_vi_en"].exercise_id, "I have an apple.").status_code == 201
+    assert submit(client, register_and_login(), bank["translate_vi_en"].exercise_id, "I own an apple.").status_code == 201
     assert seen == [False]
 
 

@@ -405,3 +405,93 @@ def test_check_script_budget_blocks_extra_calls():
     with pytest.raises(LLMQuotaExhaustedError):
         llm.generate(None)
     assert inner.calls == 2 and llm.used == 2 and llm.model == "m"
+
+
+# ---------- Lượt 7: trả lời câu hỏi của người học ----------
+
+# Nguyên văn lần chạy Gemini 2026-12-10, lượt 3: người học hỏi giá, giáo viên không trả lời.
+GEMINI_UNANSWERED = 'Oh, you want to pay! You can say "How much is it?" Would you like a juice or dessert?'
+
+
+@pytest.mark.parametrize(("learner", "reply", "kind"), [
+    ("Can I have the bill? How much is it?", GEMINI_UNANSWERED, "price"),
+    ("\"How much is it?\"", "Good question! Are you happy?", "price"),
+    ("How much are two bowls of noodles", "Two bowls of noodles! Are you ready to pay?", "price"),  # số lượng không phải giá
+    ("How much is it?", "It is five dollars. Do you want dessert?", ""),
+    ("How much is it?", "That is 5 dollars. Do you want dessert?", ""),
+    ("How much is it?", "It's $5. Do you want dessert?", ""),
+    ("How much is it?", "Is it five dollars? Do you want dessert?", "price"),  # giáo viên hỏi lại, chưa trả lời
+    ("What desserts do you have?", "Dessert is nice! Do you like it?", "dessert_options"),
+    ("What desserts do you have?", "We have ice cream. Do you like it?", ""),
+    ("What drinks do you have?", "Drinks are nice. Anything else?", "drink_options"),
+    ("What do you recommend?", "Good. Anything else?", "food_options"),
+    ("I want rice.", "Good. Anything else?", ""),
+    ("Can I have water?", "Good. Anything else?", ""),
+])
+def test_unanswered_question_when_ordering(learner, reply, kind):
+    assert logic.unanswered_question(learner, reply, "ordering_food") == kind
+
+
+@pytest.mark.parametrize(("learner", "reply", "kind"), [
+    ("Where is the library?", "The library is nice! Do you like books?", "way"),
+    ("Where's the park?", "That's right! Do you like parks?", "way"),  # "right" ở đây không phải chỉ đường
+    ("How can I get to the park?", "Go straight. Is that clear?", ""),
+    ("How far is it?", "It is a nice walk. Is that OK?", "distance"),
+    ("How far is it?", "It is ten minutes. Is that OK?", ""),
+    ("Where are you from?", "I live here. Is that OK?", ""),
+])
+def test_unanswered_question_when_asking_directions(learner, reply, kind):
+    assert logic.unanswered_question(learner, reply, "asking_directions") == kind
+
+
+def test_scenarios_without_prepared_answers_are_left_alone():
+    assert logic.unanswered_question("How much is it?", "Nice. Who cooks?", "family") == ""
+
+
+def test_prepared_answer_sits_before_the_final_question_and_fits():
+    assert logic.add_prepared_answer("Sure! Anything else?", "price", "ordering_food", 40) == "Sure! It is five dollars. Anything else?"
+    out = logic.add_prepared_answer("Very nice. " * 12 + "Anything else?", "price", "ordering_food", 25)
+    assert len(out.split()) <= 25 and out.endswith("It is five dollars. Anything else?")
+
+
+def test_prepared_answers_are_recognised_as_answers():
+    from app.teacher.scenarios import PREPARED_ANSWERS
+    asks = {"price": "How much is it?", "distance": "How far is it?", "way": "Where is the park?", "dessert_options": "What desserts do you have?",
+            "drink_options": "What drinks do you have?", "food_options": "What do you have?"}
+    for scenario, answers in PREPARED_ANSWERS.items():
+        for kind, answer in answers.items():
+            assert logic.unanswered_question(asks[kind], "Hi. Is that OK?", scenario) == kind
+            assert logic.unanswered_question(asks[kind], f"{answer} Is that OK?", scenario) == "", (scenario, kind)
+            assert logic.question_count(answer) == 0 and not PERSONAL_WORDS.search(answer)
+
+
+def test_unanswered_price_is_added_without_an_extra_llm_call(client, db_session, register_and_login, fake, teacher_on):
+    h, sid, uid = _start(client, db_session, register_and_login, teacher_on, "q-price@example.com")
+    fake.queue(jr("Oh, you want to pay! Are you happy with your food?"))
+    body = _turn(client, h, sid, "How much is it?")
+    assert body["reply"] == "Oh, you want to pay! It is five dollars. Are you happy with your food?"
+    assert len(fake.calls) == 1 and _usage(db_session, uid) == ["chat"]
+    state = client.get(f"{API}/sessions/{sid}", headers=h).json()
+    assert state["turns"][-1]["content"] == body["reply"]  # câu đã lưu trùng câu đã trả
+
+
+def test_answered_price_is_left_untouched(client, db_session, register_and_login, fake, teacher_on):
+    h, sid, _ = _start(client, db_session, register_and_login, teacher_on, "q-price2@example.com")
+    fake.queue(jr("It is eight dollars. Are you happy with your food?"))
+    assert _turn(client, h, sid, "How much is it?")["reply"] == "It is eight dollars. Are you happy with your food?"
+
+
+def test_fallback_turn_also_answers(client, db_session, register_and_login, fake, teacher_on):
+    h, sid, _ = _start(client, db_session, register_and_login, teacher_on, "q-price3@example.com")
+    fake.queue(jr("Nice."), jr("Nice."))
+    body = _turn(client, h, sid, "How much is it?")
+    assert body["question_check"] == "fallback" and len(fake.calls) == 2
+    assert body["reply"].startswith("Nice. It is five dollars. ") and logic.question_count(body["reply"]) == 1
+
+
+@pytest.mark.parametrize("age", ["adult", "child"])
+def test_prompt_tells_teacher_to_answer_questions(client, db_session, register_and_login, fake, teacher_on, age):
+    h, sid, _ = _start(client, db_session, register_and_login, teacher_on, f"q-ans-{age}@example.com", age=age)
+    fake.queue(jr("It is five dollars. Are you happy?"))
+    _turn(client, h, sid, "How much is it?")
+    assert "ANSWER it first" in fake.calls[0].request.system_prompt
