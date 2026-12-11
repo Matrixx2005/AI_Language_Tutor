@@ -21,7 +21,7 @@ MIN_WORDS, MAX_WORDS = 4, 9
 MIN_NGSL = 0.90
 MAX_VI_EN_RATIO = 2.2
 MAX_PER_LESSON = 8
-QUOTA = {"A1": 60, "A2": 60, "B1": 30}
+QUOTA = {"A1": 50, "A2": 50, "B1": 50}
 
 # ---------- từ vựng ----------
 
@@ -230,7 +230,7 @@ RULES: tuple[Rule, ...] = (
 
 # Cấu trúc không có bài trong 33 bài → loại câu thay vì gán bừa cấp.
 UNMAPPED = re.compile(rf"\b(?:could|couldn't|may|might|shall|would|wouldn't|wish|whom|whose|let's|ought|unless|although|though|whether|had better)\b|'d\b"
-                      rf"|\b(?:will|must|should|can't) have {PP}\b|\b(?:know|wonder|see|sure|doubt|ask) if\b|\bas [a-z]+ as\b|\bhave (?:{PRON}|my|your) [a-z]+ {PP}\b")
+                      rf"|\b(?:will|must|should|can't)(?: have|'ve) {PP}\b|\b(?:know|wonder|see|sure|doubt|ask) if\b|\bas [a-z]+ as\b|\bhave (?:{PRON}|my|your) [a-z]+ {PP}\b")
 _WOULD_OK = frozenset({"second_conditional", "reported_speech"})
 
 

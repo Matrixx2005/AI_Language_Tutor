@@ -12,9 +12,9 @@
     "max_vi_en_word_ratio": 2.2,
     "max_per_lesson": 8,
     "quota": {
-      "A1": 60,
-      "A2": 60,
-      "B1": 30
+      "A1": 50,
+      "A2": 50,
+      "B1": 50
     },
     "not_for_kids_list_status": "CHƯA DUYỆT"
   },
@@ -66,7 +66,7 @@
     },
     {
       "buoc": "ghep_duoc_bai_ngu_phap",
-      "con_lai": 2908
+      "con_lai": 2899
     },
     {
       "buoc": "mau_phan_tang",
@@ -86,7 +86,7 @@
     "gram-en-a2-going-to-010": 49,
     "gram-en-a2-present-perfect-011": 92,
     "gram-en-b1-present-perfect-past-012": 19,
-    "gram-en-b1-modals-013": 131,
+    "gram-en-b1-modals-013": 122,
     "gram-en-b1-first-conditional-014": 9,
     "gram-en-b1-relative-clauses-015": 10,
     "gram-en-a1-prepositions-time-016": 12,
@@ -109,44 +109,44 @@
     "gram-en-b1-zero-conditional-033": 5
   },
   "sample_by_level": {
-    "A1": 60,
-    "A2": 60,
-    "B1": 30
+    "A1": 50,
+    "A2": 50,
+    "B1": 50
   },
   "sample_by_document": {
-    "gram-en-a1-be-001": 6,
-    "gram-en-a1-present-simple-002": 5,
-    "gram-en-a1-articles-003": 6,
+    "gram-en-a1-be-001": 5,
+    "gram-en-a1-present-simple-002": 4,
+    "gram-en-a1-articles-003": 5,
     "gram-en-a1-plurals-004": 5,
-    "gram-en-a1-there-be-005": 5,
-    "gram-en-a2-past-simple-006": 6,
-    "gram-en-a2-present-continuous-007": 5,
-    "gram-en-a2-count-noncount-008": 6,
-    "gram-en-a2-comparatives-009": 6,
-    "gram-en-a2-going-to-010": 6,
-    "gram-en-a2-present-perfect-011": 5,
-    "gram-en-b1-present-perfect-past-012": 3,
-    "gram-en-b1-modals-013": 3,
-    "gram-en-b1-first-conditional-014": 3,
-    "gram-en-b1-relative-clauses-015": 3,
-    "gram-en-a1-prepositions-time-016": 5,
-    "gram-en-a1-prepositions-place-017": 5,
-    "gram-en-a1-possessives-018": 5,
-    "gram-en-a1-can-ability-019": 6,
-    "gram-en-a1-demonstratives-020": 6,
-    "gram-en-a1-frequency-adverbs-021": 6,
+    "gram-en-a1-there-be-005": 4,
+    "gram-en-a2-past-simple-006": 5,
+    "gram-en-a2-present-continuous-007": 4,
+    "gram-en-a2-count-noncount-008": 5,
+    "gram-en-a2-comparatives-009": 5,
+    "gram-en-a2-going-to-010": 5,
+    "gram-en-a2-present-perfect-011": 4,
+    "gram-en-b1-present-perfect-past-012": 5,
+    "gram-en-b1-modals-013": 5,
+    "gram-en-b1-first-conditional-014": 5,
+    "gram-en-b1-relative-clauses-015": 5,
+    "gram-en-a1-prepositions-time-016": 4,
+    "gram-en-a1-prepositions-place-017": 4,
+    "gram-en-a1-possessives-018": 4,
+    "gram-en-a1-can-ability-019": 5,
+    "gram-en-a1-demonstratives-020": 5,
+    "gram-en-a1-frequency-adverbs-021": 5,
     "gram-en-a2-superlatives-022": 4,
-    "gram-en-a2-past-continuous-023": 6,
-    "gram-en-a2-will-future-024": 5,
-    "gram-en-a2-verb-patterns-025": 5,
-    "gram-en-a2-adverbs-manner-026": 6,
+    "gram-en-a2-past-continuous-023": 5,
+    "gram-en-a2-will-future-024": 4,
+    "gram-en-a2-verb-patterns-025": 4,
+    "gram-en-a2-adverbs-manner-026": 5,
     "gram-en-b1-second-conditional-027": 1,
-    "gram-en-b1-passive-voice-028": 3,
-    "gram-en-b1-reported-speech-029": 3,
-    "gram-en-b1-used-to-030": 3,
-    "gram-en-b1-past-perfect-031": 3,
-    "gram-en-b1-too-enough-032": 3,
-    "gram-en-b1-zero-conditional-033": 2
+    "gram-en-b1-passive-voice-028": 5,
+    "gram-en-b1-reported-speech-029": 4,
+    "gram-en-b1-used-to-030": 5,
+    "gram-en-b1-past-perfect-031": 5,
+    "gram-en-b1-too-enough-032": 5,
+    "gram-en-b1-zero-conditional-033": 5
   },
   "items": [
     {
@@ -210,21 +210,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-4694",
-      "source_pair_id": "tatoeba-4694",
-      "en": "It's a fascinating read.",
-      "vi": "Cái này đọc rất hay.",
-      "proposed_document_id": "gram-en-a1-articles-003",
-      "proposed_level": "A1",
-      "rule_ids": [
-        "article",
-        "be"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-6719",
       "source_pair_id": "tatoeba-6719",
       "en": "It's a very complex question.",
@@ -258,20 +243,6 @@
       "source_pair_id": "tatoeba-10459",
       "en": "It is impossible to resolve the conflict.",
       "vi": "Việc giải quyết tranh chấp đó là bất khả thi.",
-      "proposed_document_id": "gram-en-a1-be-001",
-      "proposed_level": "A1",
-      "rule_ids": [
-        "be"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
-      "candidate_id": "gold-tatoeba-3376",
-      "source_pair_id": "tatoeba-3376",
-      "en": "How come you're here?",
-      "vi": "Làm thế nào bạn có mặt ở đây?",
       "proposed_document_id": "gram-en-a1-be-001",
       "proposed_level": "A1",
       "rule_ids": [
@@ -353,22 +324,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-11517",
-      "source_pair_id": "tatoeba-11517",
-      "en": "Sorry, but I can't have dinner with you tonight.",
-      "vi": "Mình xin lỗi, nhưng mình không thể ăn tối với bạn.",
-      "proposed_document_id": "gram-en-a1-can-ability-019",
-      "proposed_level": "A1",
-      "rule_ids": [
-        "can_ability"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [
-        "I'm sorry, but I can't eat dinner with you."
-      ],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-4147",
       "source_pair_id": "tatoeba-4147",
       "en": "He can play the guitar.",
@@ -408,22 +363,6 @@
       "proposed_level": "A1",
       "rule_ids": [
         "can_ability"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
-      "candidate_id": "gold-tatoeba-1970",
-      "source_pair_id": "tatoeba-1970",
-      "en": "This is our home.",
-      "vi": "Đây là nhà của chúng ta.",
-      "proposed_document_id": "gram-en-a1-demonstratives-020",
-      "proposed_level": "A1",
-      "rule_ids": [
-        "demonstrative",
-        "possessive",
-        "be"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
@@ -557,21 +496,6 @@
       "proposed_level": "A1",
       "rule_ids": [
         "frequency"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
-      "candidate_id": "gold-tatoeba-9131",
-      "source_pair_id": "tatoeba-9131",
-      "en": "What time do you usually go to bed?",
-      "vi": "Bạn hay ngủ lúc mấy giờ?",
-      "proposed_document_id": "gram-en-a1-frequency-adverbs-021",
-      "proposed_level": "A1",
-      "rule_ids": [
-        "frequency",
-        "present_simple"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
@@ -712,21 +636,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-7740",
-      "source_pair_id": "tatoeba-7740",
-      "en": "Are you ready for your big date?",
-      "vi": "Bạn đã sẵn sàng cho ngày hẹn hò quan trọng của mình chưa?",
-      "proposed_document_id": "gram-en-a1-possessives-018",
-      "proposed_level": "A1",
-      "rule_ids": [
-        "possessive",
-        "be"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-9003",
       "source_pair_id": "tatoeba-9003",
       "en": "My family goes skiing every winter.",
@@ -751,20 +660,6 @@
       "rule_ids": [
         "prep_place",
         "be"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
-      "candidate_id": "gold-tatoeba-6584",
-      "source_pair_id": "tatoeba-6584",
-      "en": "He put the book on the shelf.",
-      "vi": "Cậu ta đặt cuốn sách lên giá.",
-      "proposed_document_id": "gram-en-a1-prepositions-place-017",
-      "proposed_level": "A1",
-      "rule_ids": [
-        "prep_place"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
@@ -859,20 +754,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-7944",
-      "source_pair_id": "tatoeba-7944",
-      "en": "In June, it rains day after day.",
-      "vi": "Vào tháng Sáu, những ngày mưa kéo dài từ ngày này qua ngày khác.",
-      "proposed_document_id": "gram-en-a1-prepositions-time-016",
-      "proposed_level": "A1",
-      "rule_ids": [
-        "prep_time"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-8667",
       "source_pair_id": "tatoeba-8667",
       "en": "Is the post office open on Sunday?",
@@ -885,23 +766,6 @@
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
-      "candidate_id": "gold-tatoeba-10652",
-      "source_pair_id": "tatoeba-10652",
-      "en": "I'm afraid that you don't have any choice.",
-      "vi": "Tôi e rằng bạn không còn lựa chọn nào khác.",
-      "proposed_document_id": "gram-en-a1-present-simple-002",
-      "proposed_level": "A1",
-      "rule_ids": [
-        "present_simple",
-        "be"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [
-        "I'm afraid you don't have any choice."
-      ],
       "review_status": "unreviewed"
     },
     {
@@ -995,21 +859,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-6801",
-      "source_pair_id": "tatoeba-6801",
-      "en": "There's a cat under the desk.",
-      "vi": "Có con mèo dưới gầm bàn.",
-      "proposed_document_id": "gram-en-a1-there-be-005",
-      "proposed_level": "A1",
-      "rule_ids": [
-        "there_be",
-        "prep_place"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-7574",
       "source_pair_id": "tatoeba-7574",
       "en": "There are seven days in a week.",
@@ -1067,21 +916,6 @@
       "rule_ids": [
         "adverb_manner",
         "past_simple"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
-      "candidate_id": "gold-tatoeba-3773",
-      "source_pair_id": "tatoeba-3773",
-      "en": "He can swim very fast.",
-      "vi": "Anh ta có thể bơi rất nhanh.",
-      "proposed_document_id": "gram-en-a2-adverbs-manner-026",
-      "proposed_level": "A2",
-      "rule_ids": [
-        "adverb_manner",
-        "can_ability"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
@@ -1201,21 +1035,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-8198",
-      "source_pair_id": "tatoeba-8198",
-      "en": "He speaks English better than me.",
-      "vi": "Nó nói tiếng Anh tốt hơn tôi.",
-      "proposed_document_id": "gram-en-a2-comparatives-009",
-      "proposed_level": "A2",
-      "rule_ids": [
-        "comparative",
-        "present_simple"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-9128",
       "source_pair_id": "tatoeba-9128",
       "en": "Wet dogs smell worse than dry ones.",
@@ -1224,24 +1043,6 @@
       "proposed_level": "A2",
       "rule_ids": [
         "comparative"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
-      "candidate_id": "gold-tatoeba-11306",
-      "source_pair_id": "tatoeba-11306",
-      "en": "There are a few magazines on the coffee table.",
-      "vi": "Có vài quyển tạp chí trên cái bàn uống cafe đó.",
-      "proposed_document_id": "gram-en-a2-count-noncount-008",
-      "proposed_level": "A2",
-      "rule_ids": [
-        "count_noncount",
-        "there_be",
-        "prep_place",
-        "article",
-        "be"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
@@ -1356,21 +1157,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-3862",
-      "source_pair_id": "tatoeba-3862",
-      "en": "I'm not going to stop.",
-      "vi": "Tôi sẽ không dừng lại.",
-      "proposed_document_id": "gram-en-a2-going-to-010",
-      "proposed_level": "A2",
-      "rule_ids": [
-        "going_to",
-        "be"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-6696",
       "source_pair_id": "tatoeba-6696",
       "en": "I'm going to get us some tea.",
@@ -1477,21 +1263,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-5622",
-      "source_pair_id": "tatoeba-5622",
-      "en": "The rain was pouring down.",
-      "vi": "Trời đang đổ mưa.",
-      "proposed_document_id": "gram-en-a2-past-continuous-023",
-      "proposed_level": "A2",
-      "rule_ids": [
-        "past_continuous",
-        "past_simple"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-8555",
       "source_pair_id": "tatoeba-8555",
       "en": "He was sitting and reading a book.",
@@ -1578,20 +1349,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-9032",
-      "source_pair_id": "tatoeba-9032",
-      "en": "She went to the market once a week.",
-      "vi": "Cô ấy đã đi chợ một lần mỗi tuần.",
-      "proposed_document_id": "gram-en-a2-past-simple-006",
-      "proposed_level": "A2",
-      "rule_ids": [
-        "past_simple"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-2894",
       "source_pair_id": "tatoeba-2894",
       "en": "Are you ignoring me?",
@@ -1653,22 +1410,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-8943",
-      "source_pair_id": "tatoeba-8943",
-      "en": "I think I'm starting to understand.",
-      "vi": "Tôi nghĩ tôi bắt đầu hiểu rồi.",
-      "proposed_document_id": "gram-en-a2-present-continuous-007",
-      "proposed_level": "A2",
-      "rule_ids": [
-        "present_continuous",
-        "present_simple",
-        "be"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-11657",
       "source_pair_id": "tatoeba-11657",
       "en": "Why are you sorry for something you haven't done?",
@@ -1707,20 +1448,6 @@
       "rule_ids": [
         "present_perfect",
         "past_simple"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
-      "candidate_id": "gold-tatoeba-6707",
-      "source_pair_id": "tatoeba-6707",
-      "en": "I've brought a cup of coffee.",
-      "vi": "Tôi vừa đem một cốc cà phê đến.",
-      "proposed_document_id": "gram-en-a2-present-perfect-011",
-      "proposed_level": "A2",
-      "rule_ids": [
-        "present_perfect"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
@@ -1835,21 +1562,6 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-5710",
-      "source_pair_id": "tatoeba-5710",
-      "en": "We hope to arrive on time.",
-      "vi": "Chúng tôi hy vọng là sẽ đến đúng giờ.",
-      "proposed_document_id": "gram-en-a2-verb-patterns-025",
-      "proposed_level": "A2",
-      "rule_ids": [
-        "verb_pattern",
-        "present_simple"
-      ],
-      "ngsl_coverage": 1.0,
-      "other_translations": [],
-      "review_status": "unreviewed"
-    },
-    {
       "candidate_id": "gold-tatoeba-7863",
       "source_pair_id": "tatoeba-7863",
       "en": "I just wanted to check my email.",
@@ -1941,13 +1653,14 @@
       "review_status": "unreviewed"
     },
     {
-      "candidate_id": "gold-tatoeba-9814",
-      "source_pair_id": "tatoeba-9814",
-      "en": "The ice will crack beneath our weight.",
-      "vi": "Băng sẽ nứt dưới sức nặng của chúng ta.",
-      "proposed_document_id": "gram-en-a2-will-future-024",
-      "proposed_level": "A2",
+      "candidate_id": "gold-tatoeba-10007",
+      "source_pair_id": "tatoeba-10007",
+      "en": "I'll walk your dog for you if you like.",
+      "vi": "Tôi sẽ dắt chó của bạn đi dạo nếu bạn muốn.",
+      "proposed_document_id": "gram-en-b1-first-conditional-014",
+      "proposed_level": "B1",
       "rule_ids": [
+        "first_conditional",
         "will_future",
         "possessive"
       ],
@@ -1960,6 +1673,21 @@
       "source_pair_id": "tatoeba-10020",
       "en": "If it rains tomorrow, they will not go.",
       "vi": "Nếu mai trời mưa thì họ sẽ không đi.",
+      "proposed_document_id": "gram-en-b1-first-conditional-014",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "first_conditional",
+        "will_future"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-10657",
+      "source_pair_id": "tatoeba-10657",
+      "en": "If anything happens, I'll give you a call.",
+      "vi": "Có gì tôi sẽ gọi bạn.",
       "proposed_document_id": "gram-en-b1-first-conditional-014",
       "proposed_level": "B1",
       "rule_ids": [
@@ -2001,6 +1729,20 @@
       "review_status": "unreviewed"
     },
     {
+      "candidate_id": "gold-tatoeba-11211",
+      "source_pair_id": "tatoeba-11211",
+      "en": "You should put safety before everything else.",
+      "vi": "An toàn là trên hết.",
+      "proposed_document_id": "gram-en-b1-modals-013",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "modals"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
       "candidate_id": "gold-tatoeba-5103",
       "source_pair_id": "tatoeba-5103",
       "en": "I think I should eat now.",
@@ -2010,6 +1752,20 @@
       "rule_ids": [
         "modals",
         "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-5353",
+      "source_pair_id": "tatoeba-5353",
+      "en": "Where should we register?",
+      "vi": "Chúng tôi nên đăng ký ở đâu?",
+      "proposed_document_id": "gram-en-b1-modals-013",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "modals"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
@@ -2046,6 +1802,21 @@
       "review_status": "unreviewed"
     },
     {
+      "candidate_id": "gold-tatoeba-5624",
+      "source_pair_id": "tatoeba-5624",
+      "en": "The table is made of wood.",
+      "vi": "Cái bàn được làm bằng gỗ.",
+      "proposed_document_id": "gram-en-b1-passive-voice-028",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "passive",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
       "candidate_id": "gold-tatoeba-8015",
       "source_pair_id": "tatoeba-8015",
       "en": "The fact is we were not invited.",
@@ -2055,6 +1826,21 @@
       "rule_ids": [
         "passive",
         "past_simple",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-8016",
+      "source_pair_id": "tatoeba-8016",
+      "en": "The ground is covered with snow.",
+      "vi": "Mặt đất đang phủ đầy tuyết.",
+      "proposed_document_id": "gram-en-b1-passive-voice-028",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "passive",
         "be"
       ],
       "ngsl_coverage": 1.0,
@@ -2110,10 +1896,42 @@
       "review_status": "unreviewed"
     },
     {
+      "candidate_id": "gold-tatoeba-6251",
+      "source_pair_id": "tatoeba-6251",
+      "en": "I had intended to go abroad.",
+      "vi": "Tôi từng có ý định đi nước ngoài.",
+      "proposed_document_id": "gram-en-b1-past-perfect-031",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "past_perfect",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [
+        "I'd planned to go abroad."
+      ],
+      "review_status": "unreviewed"
+    },
+    {
       "candidate_id": "gold-tatoeba-8243",
       "source_pair_id": "tatoeba-8243",
       "en": "I had planned to become a doctor.",
       "vi": "Tôi dự định trở thành bác sĩ.",
+      "proposed_document_id": "gram-en-b1-past-perfect-031",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "past_perfect",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-9018",
+      "source_pair_id": "tatoeba-9018",
+      "en": "She asked me who had arrived first.",
+      "vi": "Cô ấy hỏi tôi là ai đã đến nơi đầu tiên.",
       "proposed_document_id": "gram-en-b1-past-perfect-031",
       "proposed_level": "B1",
       "rule_ids": [
@@ -2133,6 +1951,22 @@
       "proposed_level": "B1",
       "rule_ids": [
         "past_perfect",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-10753",
+      "source_pair_id": "tatoeba-10753",
+      "en": "You've already told me this several times.",
+      "vi": "Bạn đã nói với tôi chuyện này vài lần rồi.",
+      "proposed_document_id": "gram-en-b1-present-perfect-past-012",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "present_perfect_time",
+        "present_perfect",
         "past_simple"
       ],
       "ngsl_coverage": 1.0,
@@ -2181,6 +2015,36 @@
       "rule_ids": [
         "present_perfect_time",
         "present_perfect"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-8911",
+      "source_pair_id": "tatoeba-8911",
+      "en": "I haven't seen you for a long time.",
+      "vi": "Lâu rồi tôi không gặp bạn.",
+      "proposed_document_id": "gram-en-b1-present-perfect-past-012",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "present_perfect_time",
+        "present_perfect"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-10156",
+      "source_pair_id": "tatoeba-10156",
+      "en": "You're the only one who understands me.",
+      "vi": "Bạn là người duy nhất hiểu tôi.",
+      "proposed_document_id": "gram-en-b1-relative-clauses-015",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "relative_clause",
+        "be"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
@@ -2239,6 +2103,23 @@
       "review_status": "unreviewed"
     },
     {
+      "candidate_id": "gold-tatoeba-9585",
+      "source_pair_id": "tatoeba-9585",
+      "en": "This is the book that I want to read.",
+      "vi": "Đây là quyển sách tôi muốn đọc.",
+      "proposed_document_id": "gram-en-b1-relative-clauses-015",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "relative_clause",
+        "verb_pattern",
+        "demonstrative",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
       "candidate_id": "gold-tatoeba-11489",
       "source_pair_id": "tatoeba-11489",
       "en": "I thought you said you were finished doing that.",
@@ -2286,6 +2167,21 @@
       "review_status": "unreviewed"
     },
     {
+      "candidate_id": "gold-tatoeba-9790",
+      "source_pair_id": "tatoeba-9790",
+      "en": "She said she would be back right away.",
+      "vi": "Cô ấy nói là cô ấy sẽ quay trở lại ngay.",
+      "proposed_document_id": "gram-en-b1-reported-speech-029",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "reported_speech",
+        "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
       "candidate_id": "gold-tatoeba-10362",
       "source_pair_id": "tatoeba-10362",
       "en": "What would happen if you didn't do that?",
@@ -2295,6 +2191,38 @@
       "rule_ids": [
         "second_conditional",
         "past_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-12168",
+      "source_pair_id": "tatoeba-12168",
+      "en": "You're probably too young to understand what's happening.",
+      "vi": "Có lẽ bạn quá trẻ để hiểu được chuyện gì đang xảy ra.",
+      "proposed_document_id": "gram-en-b1-too-enough-032",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "too_enough",
+        "present_continuous",
+        "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-3946",
+      "source_pair_id": "tatoeba-3946",
+      "en": "This bag is too heavy.",
+      "vi": "Cái túi này quá nặng.",
+      "proposed_document_id": "gram-en-b1-too-enough-032",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "too_enough",
+        "demonstrative",
+        "be"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
@@ -2341,6 +2269,37 @@
       "rule_ids": [
         "too_enough",
         "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-10244",
+      "source_pair_id": "tatoeba-10244",
+      "en": "I used to often go skiing in the winter.",
+      "vi": "Tôi hay đi trượt tuyết vào mùa đông.",
+      "proposed_document_id": "gram-en-b1-used-to-030",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "used_to",
+        "past_simple",
+        "frequency"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-3369",
+      "source_pair_id": "tatoeba-3369",
+      "en": "He used to live here.",
+      "vi": "Anh ấy đã từng sống ở đây.",
+      "proposed_document_id": "gram-en-b1-used-to-030",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "used_to",
+        "past_simple"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],
@@ -2394,6 +2353,37 @@
       "review_status": "unreviewed"
     },
     {
+      "candidate_id": "gold-tatoeba-10016",
+      "source_pair_id": "tatoeba-10016",
+      "en": "If I lose your love, I lose everything.",
+      "vi": "Nếu anh đánh mất tình yêu của em, anh sẽ đánh mất tất cả.",
+      "proposed_document_id": "gram-en-b1-zero-conditional-033",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "zero_conditional",
+        "possessive"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-10659",
+      "source_pair_id": "tatoeba-10659",
+      "en": "If you don't plan to help, then stay home.",
+      "vi": "Nếu bạn không định giúp, thì hãy ở nhà.",
+      "proposed_document_id": "gram-en-b1-zero-conditional-033",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "zero_conditional",
+        "verb_pattern",
+        "present_simple"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
       "candidate_id": "gold-tatoeba-4886",
       "source_pair_id": "tatoeba-4886",
       "en": "When it rains, it pours.",
@@ -2418,6 +2408,21 @@
         "zero_conditional",
         "verb_pattern",
         "be"
+      ],
+      "ngsl_coverage": 1.0,
+      "other_translations": [],
+      "review_status": "unreviewed"
+    },
+    {
+      "candidate_id": "gold-tatoeba-9524",
+      "source_pair_id": "tatoeba-9524",
+      "en": "If you really want to do that, do it.",
+      "vi": "Nếu cậu thật sự muốn làm nó, vậy làm đi.",
+      "proposed_document_id": "gram-en-b1-zero-conditional-033",
+      "proposed_level": "B1",
+      "rule_ids": [
+        "zero_conditional",
+        "verb_pattern"
       ],
       "ngsl_coverage": 1.0,
       "other_translations": [],

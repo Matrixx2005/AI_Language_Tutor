@@ -76,22 +76,28 @@
   "review_outputs": {
     "label": "sau đăng ký – sản phẩm, không thuộc thí nghiệm",
     "review_status": "unreviewed",
-    "license": "CC BY 2.0 FR (câu gốc Tatoeba; ghi công từng tác giả: CẦN KIỂM)",
+    "license": "CC BY 2.0 FR (câu gốc Tatoeba; tác giả từng câu: data/extended/tatoeba_attribution.json)",
     "files": [
       {
         "name": "gold_candidates_v1",
         "file": "data/review/gold_candidates_v1.json",
-        "sha256": "ef721f81797733248f8dd645c3a377989f347866f4e94dc7d63e354bce4c92d2",
+        "sha256": "785dbc1457e1598729aaf1488cac79576a4359bc4da5f32ac2a9842267ad4e15",
         "item_count": 150,
         "review_status": "unreviewed"
       },
       {
         "name": "gold_exercises_draft_v1",
         "file": "data/review/gold_exercises_draft_v1.json",
-        "sha256": "c4db78d3fd1889be598f259db542163024f6b8e690dfa682fa42c546a2c223a3",
+        "sha256": "d20bb689f3d7025c8eb222629334d8a525b74e9deefde8703bd3a4d39ef7765d",
         "item_count": 150,
         "review_status": "unreviewed"
       }
     ]
+  },
+  "attribution": {
+    "file": "data/extended/tatoeba_attribution.json",
+    "sha256": "c8c3a79a48998e81e37685a06f0a7b60d0b00732ec68f9a9cce1c9b18459ae26",
+    "item_count": 5629,
+    "license": "CC BY 2.0 FR"
   }
 }
