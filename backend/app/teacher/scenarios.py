@@ -236,6 +236,15 @@ STEP_SLOTS: dict[str, tuple[str | None, ...]] = {
 }
 
 
+# Lượt 7: câu trả lời SOẠN SẴN khi người học hỏi mà giáo viên không trả lời. Do Claude soạn — CHƯA DUYỆT.
+# scenario_id -> {loại câu hỏi: câu trả lời}; loại câu hỏi và dấu hiệu "đã trả lời" ở logic.QUESTION_KINDS.
+PREPARED_ANSWERS: dict[str, dict[str, str]] = {
+    "ordering_food": {"price": "It is five dollars.", "dessert_options": "We have ice cream and fruit.",
+                      "drink_options": "We have juice, water and tea.", "food_options": "We have noodles, rice and soup."},
+    "asking_directions": {"distance": "It is about ten minutes on foot.", "way": "Go straight, then turn left."},
+}
+
+
 def remaining_steps(scenario_id: str, covered) -> tuple[str, ...]:
     """Các bước hội thoại còn lại sau khi bỏ bước thuộc ô người học đã nói."""
     steps = guide_for(scenario_id)[1]

@@ -360,6 +360,10 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
         logger.info("teacher_regen session=%s reason=%s detail=%s outcome=%s llm_calls=%d err=%s",
                     str(session_id)[:8], regen_category, q_problem or "-", check.action, llm_calls, regen_error_code or "-")
     reply = check.reply
+    # Lượt 7: người học hỏi (giá, đường đi, món có gì) mà chưa được trả lời → chèn câu soạn sẵn, KHÔNG tốn lời gọi LLM.
+    unanswered = "" if blocked else logic.unanswered_question(safe_content, reply, scenario.scenario_id)
+    if unanswered:
+        reply = logic.add_prepared_answer(reply, unanswered, scenario.scenario_id, max_words)
     corrections = [] if blocked else [
         {"wrong": redact_pii(c.wrong), "right": redact_pii(c.right), "code": c.code,
          # LLM không giải thích HOẶC viết không dấu → dùng gợi ý có sẵn theo mã lỗi (languages/en_week12_ext.yaml, chưa duyệt)
@@ -384,10 +388,10 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     limit = logic.max_turns(row.age_group)
     logger.info("teacher turn session=%s idx=%d message_chars=%d reply_chars=%d structured=%s corrections=%d dropped=%d "
                 "error_events=%d pii_redacted=%s output_filtered=%s truncated=%s question_check=%s reason=%s "
-                "questions_before=%d questions_after=%d llm_calls=%d",
+                "questions_before=%d questions_after=%d llm_calls=%d answer_added=%s",
                 session_id, next_index, len(content or ""), len(reply), parsed.structured, len(corrections), parsed.dropped,
                 added, pii_redacted, blocked is not None, result.truncated, check.action, check.reason or regen_reason or "-",
-                questions_before, check.questions_after, llm_calls)
+                questions_before, check.questions_after, llm_calls, unanswered or "-")
     return {"reply": reply, "corrections": corrections, "turn_count": row.turn_count, "max_turns": limit,
             "locked": row.turn_count >= limit, "pii_redacted": pii_redacted, "structured": parsed.structured,
             "question_check": check.action, "regen_reason": regen_category or None}

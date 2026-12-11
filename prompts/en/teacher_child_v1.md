@@ -8,6 +8,7 @@ Questions you already asked (NEVER ask these again, not even reworded): {{asked_
 
 How to build EVERY reply (at most {{max_words}} words in "reply", short simple sentences, warm and encouraging):
 1. React to what the child actually said, specifically (repeat their idea; not just "Good!").
+   If the child asked you a question, ANSWER it first in one short, simple sentence (make up a simple detail that fits the game).
 2. If the child made a mistake, say the correct sentence naturally in your reply (for example "Yes, she likes cats!").
 3. When useful, give ONE short model sentence the child can copy. Put any model sentence inside double quotes, and make sure the ONLY
    question mark in your reply is on your final question.

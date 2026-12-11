@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from app.llm.tutor_v2 import looks_like_raw_json
-from app.teacher.scenarios import CLOSING_QUESTIONS, FREE_TOPIC_ID, STEP_QUESTIONS, Goal, Scenario, slots_for
+from app.teacher.scenarios import CLOSING_QUESTIONS, FREE_TOPIC_ID, PREPARED_ANSWERS, STEP_QUESTIONS, Goal, Scenario, slots_for
 
 MAX_TURNS_ADULT = 12
 MAX_TURNS_CHILD = 8
@@ -419,6 +419,48 @@ def suggests_covered_slot(sentence: str, covered: Mapping[str, str], scenario_id
     quoted = re.findall(r'"[^"]*"|“[^”]*”', sentence)
     parts = quoted or ([sentence] if is_model_sentence(sentence) else [])
     return any(asks_covered_slot(p, covered, scenario_id, model=True) for p in parts)
+
+
+# ---------- Lượt 7: trả lời câu hỏi của người học ----------
+
+_NUMBER = (r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|hundred)")
+# (loại, người học đang hỏi, dấu hiệu giáo viên đã trả lời). Thứ tự cụ thể trước, chung sau; chỉ xét loại khớp đầu tiên.
+QUESTION_KINDS: tuple[tuple[str, str, str], ...] = (
+    ("price", r"\bhow much (?:is|are|does|do|for)\b|\bwhat(?:'s| is) the (?:price|cost|total)\b|^how much$",
+     rf"\b{_NUMBER}(?: [a-z]+){{0,2}} (?:dollars?|cents?|pounds?|euros?|dong)\b|[$£€]\s?\d|\d\s?[$£€]|\bfree\b"),
+    ("distance", r"\bhow (?:far|long)\b|\bhow many minutes\b", rf"\b{_NUMBER}\b|\b(?:near|far|close)\b"),
+    ("way", r"\bwhere(?:'s| is| are) (?!you\b|we\b)|\bhow (?:can|do) (?:i|we) (?:get|go)\b",
+     r"\b(?:straight|left|right|next to|near|behind|opposite|between|corner|across|in front of)\b"),
+    ("dessert_options", r"\b(?:what|which) (?:[a-z]+ )?(?:dessert|fruit)s?\b", r"\b(?:we have|there (?:is|are)|we've got|you can have)\b"),
+    ("drink_options", r"\b(?:what|which) (?:[a-z]+ )?drinks?\b|\bwhat do you have to drink\b", r"\b(?:we have|there (?:is|are)|we've got|you can have)\b"),
+    ("food_options", r"\bwhat (?:food |dishes |else )?do you have\b|\bwhat(?:'s| is) on the menu\b|\bwhat do you recommend\b",
+     r"\b(?:we have|there (?:is|are)|we've got|you can have|recommend|try our)\b"),
+)
+
+
+def unanswered_question(learner_text: str, reply: str, scenario_id: str) -> str:
+    """Loại câu hỏi người học vừa hỏi mà `reply` chưa trả lời; không có → "". Chỉ xét loại có câu trả lời soạn sẵn ở kịch bản.
+
+    Dấu hiệu trả lời chỉ tìm trong câu TRẦN THUẬT của giáo viên (không tính câu hỏi, câu mẫu, phần trong ngoặc kép).
+    Giới hạn: so mẫu từ, chỉ câu hỏi tiếng Anh thuộc QUESTION_KINDS; không biết câu trả lời đúng hay sai."""
+    learner = " ".join(str(learner_text or "").replace("’", "'").casefold().split()).strip(" ?!.\"“”")
+    prepared = PREPARED_ANSWERS.get(scenario_id, {})
+    for kind, asking, answered in QUESTION_KINDS:
+        if kind in prepared and re.search(asking, learner):
+            said = " ".join(_strip_quoted(s) for s in split_sentences(reply) if not s.endswith("?") and not is_model_sentence(s))
+            said = re.sub(r"\b(?:that's|that is|all|you're) right\b", "", said.casefold().replace("’", "'"))  # "That's right" không phải chỉ đường
+            return "" if re.search(answered, said) else kind
+    return ""
+
+
+def add_prepared_answer(reply: str, kind: str, scenario_id: str, max_words: int) -> str:
+    """Chèn câu trả lời soạn sẵn ngay trước câu hỏi cuối; quá dài thì bỏ bớt câu nhận xét ở ĐẦU, giữ câu trả lời và câu hỏi."""
+    answer = PREPARED_ANSWERS[scenario_id][kind]
+    sents = split_sentences(reply)
+    q_at = max((i for i, s in enumerate(sents) if _is_teacher_question(s)), default=len(sents))
+    tail = " ".join([answer, *sents[q_at:]])
+    body = _fit_words(sents[:q_at], tail, max_words) or []
+    return " ".join([*body, tail])
 
 
 def all_slots_covered(covered: Mapping[str, str], scenario_id: str) -> bool:
