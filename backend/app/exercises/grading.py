@@ -66,6 +66,19 @@ def grade_rule(exercise_type: str, payload: dict, key: dict, answer: dict, confi
     return RuleOutcome(False, 0.0, reason="unknown_type")
 
 
+def grade_without_llm(exercise_type: str, payload: dict, key: dict, answer: dict, config: LanguageConfig) -> RuleOutcome:
+    """`grade_rule` + một lối tắt (sau đăng ký – sản phẩm): bài dịch TRÙNG đáp án mẫu/câu chấp nhận sau khi chuẩn hóa thì
+    đúng ngay, không gọi LLM. Không trùng → vẫn để LLM chấm; không bao giờ dùng để kết luận chưa đúng.
+    `grade_rule` giữ nguyên vì bộ đánh giá của thí nghiệm (grading_v1) dựa vào nó."""
+    outcome = grade_rule(exercise_type, payload, key, answer, config)
+    if outcome.needs_llm and exercise_type == "translate_vi_en":
+        norm = config.exercises.normalization
+        known = [key.get("reference"), *(key.get("accepted") or [])]
+        if normalize_answer(answer_text(answer), norm) in {normalize_answer(k, norm) for k in known if isinstance(k, str) and k.strip()}:
+            return RuleOutcome(True, 1.0, reason="known_translation")
+    return outcome
+
+
 def clean_answer(text: str) -> str:
     """Bài làm là DỮ LIỆU: xóa chuỗi phân cách (không cho đóng khối sớm) rồi cắt độ dài."""
     return (text or "").replace(ANSWER_OPEN, "").replace(ANSWER_CLOSE, "")[:MAX_ANSWER_CHARS]

@@ -20,7 +20,7 @@ from app.core.languages import get_language_config
 from app.core.limits import AppLimits, local_day_bounds, log_rejection, rate_limit_error, seconds_until_local_midnight
 from app.core.prompts import render_prompt
 from app.exercises.analysis import AttemptFact, Candidate, ErrorFact, choose_next, summarize
-from app.exercises.grading import GraderOutput, LlmGrade, clean_answer, finalize_llm_grade, grade_rule
+from app.exercises.grading import GraderOutput, LlmGrade, clean_answer, finalize_llm_grade, grade_without_llm
 from app.llm.errors import LLMError
 from app.llm.safety import redact_pii_checked
 from app.llm.service import LLMService
@@ -256,7 +256,7 @@ def submit_attempt(db: Session, llm: LLMService | None, user: User, exercise_id:
     config = get_language_config(ex.language_code)
     started = time.perf_counter()
     safe_answer = redact_answer_pii(answer)
-    outcome = grade_rule(ex.exercise_type, ex.prompt_payload, ex.answer_key, safe_answer, config)
+    outcome = grade_without_llm(ex.exercise_type, ex.prompt_payload, ex.answer_key, safe_answer, config)
     attempt = ExerciseAttempt(user_id=user.user_id, exercise_id=ex.exercise_id, language_code=ex.language_code, answer=safe_answer)
     if not outcome.needs_llm:
         attempt.grading_status, attempt.graded_by = "graded", "rule"

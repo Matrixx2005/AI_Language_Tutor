@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.languages import get_language_config
 from app.core import limits as limits_module
-from app.exercises.grading import grade_rule
+from app.exercises.grading import grade_without_llm
 from app.learning import error_hints as err_fn
 from app.learning import mastery as mastery_fn
 from app.learning import practice_sets as ps_fn
@@ -129,7 +129,7 @@ def submit_retry_attempt(
     ex = ex_svc.get_exercise(db, user, exercise_id)
     config = get_language_config(ex.language_code)
     safe_answer = ex_svc.redact_answer_pii(answer)
-    outcome = grade_rule(ex.exercise_type, ex.prompt_payload, ex.answer_key, safe_answer, config)
+    outcome = grade_without_llm(ex.exercise_type, ex.prompt_payload, ex.answer_key, safe_answer, config)
     is_correct = bool(outcome.is_correct)
 
     decision = err_fn.evaluate_retry_step(attempt_index, is_correct, ex.error_type)
