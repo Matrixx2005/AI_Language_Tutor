@@ -1,0 +1,45 @@
+{
+  "name": "adjudications_v1",
+  "label": "sau đăng ký – sản phẩm, không thuộc thí nghiệm",
+  "decided_by": "chủ dự án (uỷ quyền; Claude đề xuất)",
+  "date": "2026-12-11",
+  "note": "Chốt bài hai người bất đồng. Không sửa phiếu của ai; kappa tính trên phiếu gốc. Nguyên tắc: giữ nguyên câu Tatoeba.",
+  "xlsx_sha256": {
+    "BO_VANG_BAI_TAP.xlsx": "63cd2047501cb158997830628a497988feae8591cafb9c540d58eec8eff1b170",
+    "NGUOI_DUYET_2.xlsx": "aa654eb43dbd8e95878994f340b052e37fff84a00f594581b2afa86191a99103"
+  },
+  "items": {
+    "gold-tatoeba-1865-reorder": {
+      "follow": 2,
+      "reason": "Câu ngắn, đúng A1; người duyệt 1 không ghi lý do bỏ, mọi cột đều ổn"
+    },
+    "gold-tatoeba-3275-translate_vi_en": {
+      "follow": 2,
+      "reason": "Câu đúng; mọi cột của cả hai người đều ổn"
+    },
+    "gold-tatoeba-6578-translate_vi_en": {
+      "follow": 2,
+      "reason": "Câu đúng; mọi cột của cả hai người đều ổn"
+    },
+    "gold-tatoeba-4574-reorder": {
+      "follow": 2,
+      "reason": "Câu Việt và câu Anh cùng nghĩa"
+    },
+    "gold-tatoeba-10890-cloze": {
+      "follow": 2,
+      "reason": "Chỗ trống kiểm a/an: chuyển A1, bài mạo từ theo người duyệt 2"
+    },
+    "gold-tatoeba-8711-translate_vi_en": {
+      "follow": 1,
+      "reason": "Câu Việt gượng; giữ nguyên câu Tatoeba nên bỏ bài"
+    },
+    "gold-tatoeba-11211-reorder": {
+      "follow": 1,
+      "reason": "Câu Việt không khớp câu Anh; giữ nguyên câu Tatoeba nên bỏ bài"
+    },
+    "gold-tatoeba-7863-reorder": {
+      "follow": 1,
+      "reason": "Cả hai thứ tự đều đúng; câu Tatoeba vẫn là đáp án gốc"
+    }
+  }
+}

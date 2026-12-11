@@ -1,6 +1,7 @@
 """Tuần 13 – Lượt 6 (D5): nhập kết quả duyệt từ các phiếu .xlsx → data/review/review_results_v1.json. KHÔNG sửa nguồn nào.
 
   python scripts/import_review.py docs/tuan-13/review/BO_VANG_BAI_TAP.xlsx [file khác ...]
+  python scripts/import_review.py --adjudicate data/review/adjudications_v1.json   # chốt bài hai người bất đồng
   python scripts/import_review.py --summary          # chỉ in bảng tóm tắt từ kết quả đã nhập
 
 Sau đăng ký – sản phẩm, không thuộc thí nghiệm. 0 LLM, 0 DB. Phiếu có BẤT KỲ lỗi nào (ở bất kỳ file nào) → in hết lỗi,
@@ -179,6 +180,9 @@ def apply_review(item: dict, record: dict) -> dict:
     if doc != "Giữ":
         out["document_id"] = doc
         out["error_type"] = error_type_for(doc, get_language_config("en"))
+        if lesson := next((x for x in rc.load_corpus() if x["document_id"] == doc), None):
+            out["topic"] = lesson["topic"]
+            out["explanation"] = f"Câu mẫu: {item['source_en']} Bài ngữ pháp liên quan: {lesson['title']}."
     if record["decision"] == "Sửa":
         parts = [p.strip() for p in record["edit"].split("|") if p.strip()]
         if item["exercise_type"] == "cloze":
@@ -200,6 +204,24 @@ def draft_problems(item: dict, lesson_ids: set[str]) -> list[str]:
                                 item["answer_key"], item["explanation"]), get_language_config("en"), lesson_ids)
 
 
+def source_problems(item: dict, record: dict) -> list[str]:
+    """Câu Tatoeba là GỐC: bản sửa được thêm đáp án/thứ tự khác nhưng phải giữ đáp án gốc."""
+    if record["decision"] != "Sửa":
+        return []
+    key = item["answer_key"]
+    original = {rc.squash(x) for x in [*key.get("accepted", []), *([key["reference"]] if "reference" in key else [])]}
+    edits = {rc.squash(p) for p in record["edit"].split("|")}
+    return [] if original & edits else ["source_sentence_changed"]
+
+
+def adjudicated_record(results: dict, key: str, r1: dict, r2: dict) -> dict | None:
+    """Bài bất đồng đã chốt → nguyên phiếu của người được chọn. Phiếu đổi sau khi chốt (sha khác) → phán quyết hết hiệu lực."""
+    adj = results.get("adjudications")
+    if not adj or key not in adj["items"] or adj["xlsx_sha256"] != {n: results["packs"][n]["xlsx_sha256"] for n in (GOLD1, GOLD2)}:
+        return None
+    return {1: r1, 2: r2}[adj["items"][key]["follow"]]
+
+
 def gold_status(results: dict, draft_items: list[dict], second_ids: set[str]) -> dict[str, dict]:
     """Trạng thái từng bài: gold | dropped | dispute | waiting_second | edit_rejected | unreviewed."""
     first = {r["id"]: r for r in results.get("packs", {}).get(GOLD1, {}).get("rows", [])}
@@ -218,16 +240,18 @@ def gold_status(results: dict, draft_items: list[dict], second_ids: set[str]) ->
                 continue
             same_edit = r1["decision"] != "Sửa" or r2["decision"] != "Sửa" or rc.squash(r1["edit"]) == rc.squash(r2["edit"])
             if (r1["decision"] == "Giữ") != (r2["decision"] == "Giữ") or not same_edit:
-                out[key] = {"status": "dispute"}
-                continue
-            if "Bỏ" in (r1["decision"], r2["decision"]):
+                r1 = adjudicated_record(results, key, r1, r2)
+                if r1 is None:
+                    out[key] = {"status": "dispute"}
+                    continue
+            elif "Bỏ" in (r1["decision"], r2["decision"]):
                 out[key] = {"status": "dropped"}
                 continue
         if r1["decision"] == "Bỏ":
             out[key] = {"status": "dropped"}
             continue
         final = apply_review(item, r1)
-        problems = draft_problems(final, lesson_ids)
+        problems = source_problems(item, r1) + draft_problems(final, lesson_ids)
         out[key] = {"status": "edit_rejected", "reasons": problems} if problems else {
             "status": "gold", "edited": r1["decision"] == "Sửa", "item": final, "reviewer": r1["reviewer"], "date": r1["date"]}
     return out
@@ -316,6 +340,34 @@ def import_files(paths: list[Path], out: Path = DEFAULT_OUT, *, now: datetime | 
     return results, [p.filename for p, *_ in fresh]
 
 
+def adjudicate(path: Path, out: Path = DEFAULT_OUT) -> dict:
+    """Ghi phán quyết cho bài bất đồng vào kết quả duyệt. Không sửa phiếu; kappa vẫn tính trên phiếu gốc."""
+    rc.ensure_writable(out)
+    results, adj = rc.read_json(out), rc.read_json(path)
+    draft, second = rc.read_json(packs.EXERCISES)["items"], second_sample_ids(packs.build_packs())
+    if missing := [n for n in (GOLD1, GOLD2) if n not in results["packs"]]:
+        raise ReviewError([f"chưa nhập {', '.join(missing)}"])
+    errors = []
+    if adj.get("xlsx_sha256") != {n: results["packs"][n]["xlsx_sha256"] for n in (GOLD1, GOLD2)}:
+        errors.append("phán quyết không ứng với các phiếu đang nhập (sha256 khác)")
+    if not adj.get("decided_by") or parse_date(adj.get("date", "")) is None:
+        errors.append("thiếu người chốt (decided_by) hoặc ngày (date)")
+    plain = gold_status({k: v for k, v in results.items() if k != "adjudications"}, draft, second)
+    for key, x in adj.get("items", {}).items():
+        if plain.get(key, {}).get("status") != "dispute":
+            errors.append(f"{key}: không phải bài bất đồng")
+        if x.get("follow") not in (1, 2) or not x.get("reason"):
+            errors.append(f"{key}: follow phải là 1 hoặc 2 và phải có reason")
+    if errors:
+        raise ReviewError(errors)
+    results["adjudications"] = adj
+    results["summary"] = summarize(results, draft, second)
+    tmp = out.with_suffix(".tmp")
+    rc.write_json(tmp, results)
+    os.replace(tmp, out)
+    return results
+
+
 def print_summary(results: dict) -> None:
     for name, p in results["packs"].items():
         print(f"{name:34}{len(p['rows']):>4} dòng  {dict(Counter(r['decision'] for r in p['rows'])) if name != OWN else ''}")
@@ -329,7 +381,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("files", nargs="*", type=Path)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--summary", action="store_true")
+    parser.add_argument("--adjudicate", type=Path)
     args = parser.parse_args(argv)
+    if args.adjudicate:
+        try:
+            print_summary(adjudicate(args.adjudicate, args.out))
+        except ReviewError as e:
+            print("KHÔNG GHI GÌ: " + "; ".join(e.errors), file=sys.stderr)
+            return 1
+        return 0
     if args.summary or not args.files:
         if not args.out.exists():
             print("CHƯA CÓ kết quả duyệt nào được nhập.")

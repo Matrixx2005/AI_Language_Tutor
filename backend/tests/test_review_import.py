@@ -176,20 +176,78 @@ def test_edits_are_applied_and_revalidated(tmp_path):
     cloze, tr, ro = _first_of("cloze"), _first_of("translate_vi_en"), _first_of("reorder")
     status, _ = _status(tmp_path, {
         cloze["exercise_key"]: {"quyet_dinh": "Sửa", "ban_sua": "a | an", "cap_do_dung": "Đổi sang A2"},
-        tr["exercise_key"]: {"quyet_dinh": "Sửa", "ban_sua": "I'm a good cook."},
+        tr["exercise_key"]: {"quyet_dinh": "Sửa", "ban_sua": f"{tr['answer_key']['reference']} | I'm a good cook."},
         ro["exercise_key"]: {"quyet_dinh": "Sửa", "ban_sua": "two words"}})
     got = status[cloze["exercise_key"]]
     assert got["status"] == "gold" and got["edited"] and got["item"]["answer_key"]["accepted"] == ["a", "an"] and got["item"]["level_code"] == "A2"
-    assert status[tr["exercise_key"]]["item"]["answer_key"]["reference"] == "I'm a good cook."
+    key = status[tr["exercise_key"]]["item"]["answer_key"]
+    assert key["reference"] == tr["answer_key"]["reference"] and "I'm a good cook." in key["accepted"]
     assert status[ro["exercise_key"]]["status"] == "edit_rejected" and status[ro["exercise_key"]]["reasons"]
-    assert cloze["level_code"] == "A1" and tr["answer_key"]["reference"] != "I'm a good cook."  # bản nháp không bị sửa
+    assert cloze["level_code"] == "A1" and "I'm a good cook." not in tr["answer_key"]["accepted"]  # bản nháp không bị sửa
+
+
+@pytest.mark.parametrize("ex_type, edit", [("translate_vi_en", "I'm a good cook."), ("cloze", "zzz"), ("reorder", None)])
+def test_edit_that_drops_the_tatoeba_sentence_is_rejected(tmp_path, ex_type, edit):
+    x = _first_of(ex_type)
+    edit = edit or " ".join(reversed(x["answer_key"]["accepted"][0].rstrip(".?!").split()))  # đúng bộ từ, khác câu gốc
+    status, _ = _status(tmp_path, {x["exercise_key"]: {"quyet_dinh": "Sửa", "ban_sua": edit}})
+    got = status[x["exercise_key"]]
+    assert got["status"] == "edit_rejected" and "source_sentence_changed" in got["reasons"]
+
+
+# ---------- chốt bài bất đồng ----------
+
+
+def _disputed(tmp_path, **over):
+    """SECOND[0]: người 1 Bỏ; SECOND[1]: người 2 Bỏ. Trả (đường dẫn kết quả, đường dẫn phán quyết)."""
+    out, a, b = tmp_path / "r.json", *SECOND[:2]
+    ir.import_files([_gold1(tmp_path, {a: {"quyet_dinh": "Bỏ"}}), _gold2(tmp_path, {a: {"cap_do_dung": "Đổi sang B1"}, b: {"quyet_dinh": "Bỏ"}})], out)
+    adj = {"decided_by": "Người thử C", "date": "2026-12-21",
+           "xlsx_sha256": {n: p["xlsx_sha256"] for n, p in rc.read_json(out)["packs"].items()},
+           "items": {a: {"follow": 2, "reason": "ổn"}, b: {"follow": 2, "reason": "câu gượng"}}, **over}
+    path = tmp_path / "adj.json"
+    rc.write_json(path, adj)
+    return out, path
+
+
+def test_adjudication_follows_the_chosen_reviewer_and_keeps_kappa(tmp_path):
+    out, path = _disputed(tmp_path)
+    before = rc.read_json(out)
+    results = ir.adjudicate(path, out)
+    status = ir.gold_status(rc.read_json(out), DRAFT, set(SECOND))
+    a, b = (status[k] for k in SECOND[:2])
+    assert (a["status"], a["item"]["level_code"], a["reviewer"], b["status"]) == ("gold", "B1", "Người thử B", "dropped")
+    assert results["summary"]["agreement"] == before["summary"]["agreement"] and rc.read_json(out)["packs"] == before["packs"]
+    assert "dispute" not in results["summary"]["gold_status"]
+
+
+def test_adjudication_expires_when_a_review_file_changes(tmp_path):
+    out, path = _disputed(tmp_path)
+    ir.adjudicate(path, out)
+    ir.import_files([_gold2(tmp_path, {SECOND[1]: {"quyet_dinh": "Bỏ"}, SECOND[2]: {"cap_do_dung": "Đổi sang B1"}})], out)
+    status = ir.gold_status(rc.read_json(out), DRAFT, set(SECOND))
+    assert [status[k]["status"] for k in SECOND[:2]] == ["dispute", "dispute"]
+
+
+@pytest.mark.parametrize("over, msg", [
+    ({"decided_by": ""}, "thiếu người chốt"), ({"date": "hôm qua"}, "thiếu người chốt"), ({"xlsx_sha256": {}}, "sha256 khác"),
+    ({"items": {SECOND[2]: {"follow": 1, "reason": "x"}}}, "không phải bài bất đồng"),
+    ({"items": {SECOND[0]: {"follow": 3, "reason": "x"}}}, "follow phải là"), ({"items": {SECOND[0]: {"follow": 1}}}, "phải có reason")])
+def test_bad_adjudication_writes_nothing(tmp_path, over, msg):
+    out, path = _disputed(tmp_path, **over)
+    before = out.read_bytes()
+    with pytest.raises(ir.ReviewError) as e:
+        ir.adjudicate(path, out)
+    assert msg in "; ".join(e.value.errors) and out.read_bytes() == before
 
 
 def test_lesson_change_updates_document_and_error_type(tmp_path):
     x = _first_of("translate_vi_en")
     status, _ = _status(tmp_path, {x["exercise_key"]: {"bai_ngu_phap_dung": "gram-en-b1-passive-voice-028 | The passive voice"}})
     item = status[x["exercise_key"]]["item"]
-    assert (item["document_id"], item["error_type"]) == ("gram-en-b1-passive-voice-028", "passive")
+    lesson = next(y for y in rc.load_corpus() if y["document_id"] == "gram-en-b1-passive-voice-028")
+    assert (item["document_id"], item["error_type"], item["topic"]) == (lesson["document_id"], "passive", lesson["topic"])
+    assert lesson["title"] in item["explanation"] and x["source_en"] in item["explanation"]
 
 
 # ---------- các phiếu đo tỉ lệ ----------

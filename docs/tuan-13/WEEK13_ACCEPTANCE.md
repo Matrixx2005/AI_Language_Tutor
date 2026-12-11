@@ -974,3 +974,21 @@ Số liệu 60/60/30 và sha256 bộ vàng ở Lượt 6 **được thay bằng 
 **Còn để ngỏ:** 16 bài bị chuyển Sửa → Bỏ vì công cụ nhập không sửa được câu tiếng Việt; 4 dòng ghi chú "XEM LẠI". Chưa nạp bài nào vào DB chính (`--dry-run`: thêm 64, đã có 0).
 
 **Kiểm tra:** pytest 1420 passed, 9 skipped (thêm 1 skip: test "chưa có kết quả duyệt" tự bỏ qua khi đã có kết quả); eval_freeze KHỚP; DB chính 83/2.
+
+## L7-3. Người duyệt 2 và chốt bất đồng (2026-12-11)
+
+Thay số liệu ở L7-2. Nguyên tắc chủ dự án đặt ra: **giữ nguyên câu Tatoeba**.
+
+| Trạng thái | Số bài |
+|---|---|
+| Đạt vàng | **83** (A1 27, A2 27, B1 29; điền từ 17, sắp xếp 38, dịch 28) |
+| Bỏ | 66 |
+| Từ chối bản sửa | 1 (`9239`: câu Tatoeba gốc sai ngữ pháp, sửa thì không còn là câu gốc) |
+
+**Đồng thuận (40 bài):** 32/40 = 80%, kappa Cohen **0,60**, tính trên phiếu trước khi chốt. 8 bài bất đồng được chốt trong `data/review/adjudications_v1.json` (chủ dự án ủy quyền, Claude đề xuất): chọn nguyên phiếu của một trong hai người, không sửa phiếu; phiếu đổi thì phán quyết hết hiệu lực.
+
+**Hạn chế — không gọi kappa này là độc lập:** phiếu người duyệt 2 (MAI) có ghi chú ký tên "Claude" ở cả 40 dòng. 15/18 bài Bỏ vốn là đề xuất viết lại. Bài `10753` bị đổi Giữ → Sửa (theo lựa chọn gốc, kappa khoảng 0,56). Bài `7986` ghi "khớp phiếu người 1". Phiếu gốc của Mai chưa có trong repo, và chưa có xác nhận riêng rằng Mai đồng ý với các chỉnh sửa đó.
+
+**Đổi công cụ:** `import_review.py` từ chối bản sửa làm mất câu Tatoeba gốc (`source_sentence_changed`); thêm `--adjudicate`; đổi bài ngữ pháp thì chủ đề và giải thích đổi theo (trước đó giữ bài cũ). Test `test_edits_are_applied_and_revalidated` đổi theo quy tắc mới.
+
+**Kiểm tra:** pytest 1431 passed, 9 skipped; mutation 7/7 đỏ; eval_freeze KHỚP; DB chính 83/2 trước và sau (83 ở đây là số dòng `llm_usage`); `--dry-run` DB chính: thêm 83, đã có 0. Chưa nạp bài nào vào DB chính.
