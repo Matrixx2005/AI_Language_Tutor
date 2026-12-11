@@ -166,11 +166,12 @@ Còn lại:
 
 - **Chưa có nội dung nào được duyệt:** 150 bài nháp, 15 bài corpus, 30 câu placement. Kappa **chưa có**.
 - **Cấp và bài ngữ pháp của câu gán bằng regex, chỉ xấp xỉ:** không hiểu cú pháp, có thể gán nhầm. Độ phủ NGSL chưa lemmatize.
-- **B1 mỏng:** 6 bài có dưới 8 ứng viên (câu điều kiện loại 2 chỉ có 1). Sau duyệt có thể không đủ câu cho các bài này.
+- **B1 mỏng (đã giảm: mẫu đổi từ 30 lên 50 câu B1):** 6 bài có dưới 8 ứng viên (câu điều kiện loại 2 chỉ có 1). Sau duyệt có thể không đủ câu cho các bài này.
 - **Danh sách từ không phù hợp trẻ em CHƯA DUYỆT**, do Claude soạn; có thể sót hoặc loại thừa.
 - **Tatoeba:** 4 cặp câu Anh chỉ khác dấu câu, 153 nhóm trùng câu Việt. File không đóng băng nhưng chưa sửa.
 - **Lint grading chỉ kết luận được 14/48 ca**; 34 ca cần người xem.
-- **`accepted` của bài dịch chưa được bộ chấm dùng:** bài dịch luôn tốn lời gọi LLM, kể cả khi trả lời đúng nguyên văn.
+- **Bài dịch trùng đáp án mẫu giờ đúng ngay, không gọi LLM** (bỏ qua hoa/thường, dấu câu cuối). Đáp án mẫu chưa duyệt mà có lỗi thì câu chép lại lỗi đó cũng được tính đúng.
 - **Kiểm tra truy vấn độc lập chưa chạy;** chỉ được chạy một lần, và cần Qdrant cùng BGE-M3.
-- **Ghi công Tatoeba theo từng tác giả CẦN KIỂM** (xem `THIRD_PARTY_NOTICES.md`).
+- **Ghi công Tatoeba:** đã có tên tác giả từng câu trong kho dữ liệu; giao diện mới ghi "nguồn: Tatoeba", chưa hiện tác giả và giấy phép.
+- **Giáo viên ảo trả lời câu hỏi người học:** mới kiểm bằng FakeLLM, **CHƯA KIỂM CHỨNG với Gemini**. Chỉ nhận ra câu hỏi tiếng Anh về giá, món, đường đi, khoảng cách theo mẫu từ; câu trả lời soạn sẵn **CHƯA DUYỆT**.
 - **Chạy lại `build_extended_corpus.py` sẽ ghi đè `MANIFEST.json`**, mất mục `review_outputs` và số mục gloss.

@@ -941,3 +941,20 @@ Bài nào hai người bất đồng thì ghi `dispute` và không nạp. 40 bà
 | `build_gold_candidates.py` hai lần | cùng sha256 `ef721f81…` |
 | DB chính `llm_usage` / `users` | 83 / 2 (07:40 UTC) → 83 / 2 (08:18 UTC) |
 | Frontend | không đổi, không chạy lại |
+
+# Lượt 7 (bổ sung, 2026-12-11)
+
+Số liệu 60/60/30 và sha256 bộ vàng ở Lượt 6 **được thay bằng số liệu dưới đây**.
+
+| Việc | Kết quả |
+|---|---|
+| Thêm B1 | Mẫu đổi 60/60/30 → **50/50/50**, vẫn 150 bài (điền từ 47, sắp xếp 53, dịch 50). `gold_candidates` sha256 `785dbc14…`, `gold_exercises_draft` `d20bb689…`. Phiếu người 2: A1 14, A2 13, B1 13. Loại thêm "should've + quá khứ phân từ" |
+| Ghi công Tatoeba | 5.629/5.629 câu có tác giả (385 người). File gốc tải lại có sha256 trùng MANIFEST |
+| Bài dịch trùng đáp án | Đúng ngay, không gọi LLM; không trùng vẫn để LLM chấm. `grade_rule` không đổi nên bộ đánh giá thí nghiệm không bị ảnh hưởng |
+| Giáo viên trả lời câu hỏi | Prompt yêu cầu trả lời trước; nếu vẫn thiếu thì chèn câu soạn sẵn trước câu hỏi cuối, không thêm lời gọi LLM. Kịch bản Gọi món và Hỏi đường. **CHƯA KIỂM CHỨNG với Gemini** |
+
+**Đổi test có sẵn:** 7 test kiểm đường LLM dùng đúng câu đáp án mẫu; giờ câu đó được chấm ngay nên đã đổi câu trả lời trong test, không đổi điều kiểm.
+
+**Mutation: 14/14 đỏ**, `cmp` giống, chạy lại xanh. Giáo viên 6 (bỏ chèn; tính cả câu hỏi là trả lời; chèn sau câu hỏi; số lượng tính là giá; "where are you from" tính là hỏi đường; bỏ dòng prompt), chấm dịch 4 (bỏ lối tắt; chấm chưa đúng khi không trùng; bỏ `accepted`; sửa `grade_rule`), ghi công 3 (bỏ kiểm sha; bỏ báo câu thiếu tác giả; nhận dòng lạ), bộ vàng 1.
+
+**Kiểm tra cuối:** pytest cả bộ 1421 passed, 8 skipped in 282.16s; eval_freeze KHỚP; diff đóng băng rỗng; DB chính 83/2 trước và sau. Không gọi Gemini.
