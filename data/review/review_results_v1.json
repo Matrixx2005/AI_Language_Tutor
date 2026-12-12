@@ -4012,6 +4012,464 @@
         }
       ],
       "replaced_sha256": []
+    },
+    "TRUY_VAN_MAU_30.xlsx": {
+      "xlsx_sha256": "60d95fbb71ea36f6cb7e9eae453d4a17afd104fb5659eda9ac4f6a0b8ddddf63",
+      "imported_at": "2026-12-12T13:09:26+00:00",
+      "draft_sha256": "d20bb689f3d7025c8eb222629334d8a525b74e9deefde8703bd3a4d39ef7765d",
+      "rows": [
+        {
+          "id": "rag-q2-018",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Câu hỏi nhắm đúng vị trí trạng từ tần suất; bài đích phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Câu hỏi nhắm đúng vị trí trạng từ tần suất; bài đích phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-059",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Sửa",
+          "edit": "Dễ hiểu nhưng 'a park exists near my house' khá cứng và không giống cách hỏi thường ngày. Gợi ý: 'How can I tell a visitor there's a park near my house?'",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Không",
+            "quyet_dinh": "Sửa",
+            "ghi_chu": "Dễ hiểu nhưng 'a park exists near my house' khá cứng và không giống cách hỏi thường ngày. Gợi ý: 'How can I tell a visitor there's a park near my house?'",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-068",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Tình huống tương lai có điều kiện; bài First conditional phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Tình huống tương lai có điều kiện; bài First conditional phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-041",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Đúng bài Reported speech. Khi trả lời nên giữ chủ thể 'my friend' hoặc dùng đại từ trung tính they vì câu không cho biết giới tính.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Đúng bài Reported speech. Khi trả lời nên giữ chủ thể 'my friend' hoặc dùng đại từ trung tính they vì câu không cho biết giới tính.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q-008",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Sửa",
+          "edit": "Ý định hỏi how much/how many đúng, nhưng 'Which question word fits sugar?' không tự nhiên. Gợi ý: 'Should I use how much or how many when asking about sugar in a recipe?'",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Không",
+            "quyet_dinh": "Sửa",
+            "ghi_chu": "Ý định hỏi how much/how many đúng, nhưng 'Which question word fits sugar?' không tự nhiên. Gợi ý: 'Should I use how much or how many when asking about sugar in a recipe?'",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-029",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Đúng bài Verb patterns. Trích đoạn hiện tại chưa nêu riêng 'want + to-infinitive'; cần bảo đảm phần này có trong toàn văn bài.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Đúng bài Verb patterns. Trích đoạn hiện tại chưa nêu riêng 'want + to-infinitive'; cần bảo đảm phần này có trong toàn văn bài.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-047",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Quan hệ một hành động đã xảy ra trước một mốc quá khứ; Past perfect phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Quan hệ một hành động đã xảy ra trước một mốc quá khứ; Past perfect phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q-011",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Câu hỏi về trải nghiệm tính đến hiện tại, không nêu thời điểm quá khứ đã kết thúc; Present perfect for life experience phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Câu hỏi về trải nghiệm tính đến hiện tại, không nêu thời điểm quá khứ đã kết thúc; Present perfect for life experience phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-053",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Ví dụ về sự thật/quy luật chung; Zero conditional phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Ví dụ về sự thật/quy luật chung; Zero conditional phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-062",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Milk là danh từ không đếm được trong ngữ cảnh này; bài Countable and uncountable nouns phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Milk là danh từ không đếm được trong ngữ cảnh này; bài Countable and uncountable nouns phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-051",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Câu sai do đặt enough trước tính từ; bài Too and enough phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Câu sai do đặt enough trước tính từ; bài Too and enough phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-004",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi công dụng của in/on/at chỉ vị trí; bài Prepositions of place phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi công dụng của in/on/at chỉ vị trí; bài Prepositions of place phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q-013",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi sự biến đổi have to theo chủ ngữ và thì; bài Must, have to, and should phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi sự biến đổi have to theo chủ ngữ và thì; bài Must, have to, and should phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q-022",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Bài There is and there are là đích phù hợp. Tuy nhiên trích đoạn chưa thể hiện cấu trúc câu hỏi; cần kiểm tra toàn văn bài có dạng Is there...? / Are there...?",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Bài There is and there are là đích phù hợp. Tuy nhiên trích đoạn chưa thể hiện cấu trúc câu hỏi; cần kiểm tra toàn văn bài có dạng Is there...? / Are there...?",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-057",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi cách dùng mạo từ xác định the; bài A, an, and the phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi cách dùng mạo từ xác định the; bài A, an, and the phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-060",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi động từ bất quy tắc ở quá khứ đơn; bài Past simple phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi động từ bất quy tắc ở quá khứ đơn; bài Past simple phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-007",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Bài Possessive adjectives and 's khớp cả hai nội dung trong câu hỏi. Trích đoạn hiện tại mới minh họa tính từ sở hữu; cần bảo đảm toàn văn có sở hữu cách 's.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Bài Possessive adjectives and 's khớp cả hai nội dung trong câu hỏi. Trích đoạn hiện tại mới minh họa tính từ sở hữu; cần bảo đảm toàn văn có sở hữu cách 's.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-063",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Câu hỏi tổng quát về comparative adjectives; bài đích phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Câu hỏi tổng quát về comparative adjectives; bài đích phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-040",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi quy tắc lùi thì trong reported speech; bài Reported speech: statements phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi quy tắc lùi thì trong reported speech; bài Reported speech: statements phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-067",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi sự khác nhau giữa must và have to; bài Must, have to, and should phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi sự khác nhau giữa must và have to; bài Must, have to, and should phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q-010",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi be going to dùng cho dự đoán; trích đoạn nêu rõ dự đoán dựa trên dấu hiệu hiện tại.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi be going to dùng cho dự đoán; trích đoạn nêu rõ dự đoán dựa trên dấu hiệu hiện tại.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-054",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Sửa",
+          "edit": "Câu hỏi yêu cầu so sánh Zero conditional với First conditional, nên cần cả hai bài: Zero conditional (033) và First conditional (014). Nhãn hiện tại chỉ có Zero conditional nên chưa đủ nếu hệ thống đánh giá truy xuất đầy đủ tài liệu liên quan.",
+          "answers": {
+            "bai_dap_an_dung": "Có bài khác cũng đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Sửa",
+            "ghi_chu": "Câu hỏi yêu cầu so sánh Zero conditional với First conditional, nên cần cả hai bài: Zero conditional (033) và First conditional (014). Nhãn hiện tại chỉ có Zero conditional nên chưa đủ nếu hệ thống đánh giá truy xuất đầy đủ tài liệu liên quan.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q-012",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Câu hỏi về hành động bắt đầu trong quá khứ và còn tiếp diễn; bài Present perfect and past simple phù hợp. Trích đoạn chưa giải thích since; cần kiểm tra toàn văn có cả for và since.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Câu hỏi về hành động bắt đầu trong quá khứ và còn tiếp diễn; bài Present perfect and past simple phù hợp. Trích đoạn chưa giải thích since; cần kiểm tra toàn văn có cả for và since.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-050",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Cấu trúc too + adjective + (for someone) + to-infinitive; bài Too and enough phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Cấu trúc too + adjective + (for someone) + to-infinitive; bài Too and enough phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-005",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Vị trí trên bề mặt bàn dùng on; bài Prepositions of place phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Vị trí trên bề mặt bàn dùng on; bài Prepositions of place phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-017",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi vị trí trạng từ tần suất trong câu; bài Adverbs of frequency phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi vị trí trạng từ tần suất trong câu; bài Adverbs of frequency phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q-003",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Giới thiệu một quả táo chưa xác định: an apple; bài A, an, and the phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Giới thiệu một quả táo chưa xác định: an apple; bài A, an, and the phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-048",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi công thức had + past participle; bài Past perfect phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi công thức had + past participle; bài Past perfect phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q-030",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi cách tạo so sánh hơn với tính từ dài; bài Comparative adjectives phù hợp. Trích đoạn chưa thể hiện quy tắc more + adjective; cần kiểm tra toàn văn.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi cách tạo so sánh hơn với tính từ dài; bài Comparative adjectives phù hợp. Trích đoạn chưa thể hiện quy tắc more + adjective; cần kiểm tra toàn văn.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "rag-q2-052",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "Hỏi mục đích sử dụng Zero conditional; bài đích phù hợp.",
+          "answers": {
+            "bai_dap_an_dung": "Đúng",
+            "truy_van_tu_nhien": "Có",
+            "quyet_dinh": "Giữ",
+            "ghi_chu": "Hỏi mục đích sử dụng Zero conditional; bài đích phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        }
+      ],
+      "replaced_sha256": []
     }
   },
   "summary": {
@@ -4033,6 +4491,10 @@
       "PLACEMENT_30_CAU.xlsx": {
         "Giữ": 29,
         "Sửa": 1
+      },
+      "TRUY_VAN_MAU_30.xlsx": {
+        "Giữ": 27,
+        "Sửa": 3
       }
     },
     "gold_status": {
@@ -4082,6 +4544,24 @@
       ]
     },
     "placement_answer_wrong_or_not_unique": {
+      "k": 1,
+      "n": 30,
+      "rate": 0.0333,
+      "wilson95": [
+        0.0059,
+        0.1667
+      ]
+    },
+    "query_label_wrong": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.1135
+      ]
+    },
+    "query_other_also_right": {
       "k": 1,
       "n": 30,
       "rate": 0.0333,

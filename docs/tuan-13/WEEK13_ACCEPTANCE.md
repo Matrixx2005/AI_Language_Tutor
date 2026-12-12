@@ -1008,3 +1008,14 @@ Kết quả: Duyệt 13, Sửa 2 (`a2-present-continuous-007`: quy tắc gấp �
 ChatGPT thẩm định; chủ dự án đã xem và chấp nhận. File gốc ChatGPT trả về là `PLACEMENT_30_CAU_DA_THAM_DINH.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, không đổi câu trả lời nào; chỉ ghi lại người duyệt là "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập". Claude đọc lại cả 30 câu và cũng không thấy câu nào khác có hai đáp án.
 
 Kết quả: Giữ 29, Sửa 1. Câu `place-en-a1-grammar-005` ("She has ___ orange in her bag.") có phương án B "the" cũng đúng ngữ pháp, nên đề nghị thay B. Tỉ lệ câu sai hoặc có nhiều đáp án: 1/30 = 3,3% (Wilson 95%: 0,6–16,7%). **Đây là đánh giá của AI, không phải con người duyệt độc lập.** `data/evaluation/placement_v1.json` đóng băng nên câu 005 chưa được sửa: hiện người làm bài chọn "the" vẫn bị chấm sai.
+
+## L7-7. Phiếu 30 truy vấn mẫu (2026-12-12)
+
+ChatGPT thẩm định; chủ dự án chấp nhận. File gốc ChatGPT trả về là `TRUY_VAN_MAU_30_DA_THAM_DINH.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, không đổi câu trả lời nào; người duyệt ghi là "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập".
+
+Kết quả: Đúng 29, "Có bài khác cũng đúng" 1, Sai 0; Giữ 27, Sửa 3.
+- Nhãn sai: 0/30 (Wilson 95%: 0–11,4%).
+- Còn bài khác cũng đúng: 1/30 = 3,3% (0,6–16,7%). Đó là `rag-q2-054`: câu hỏi so sánh zero conditional với first conditional nên cần cả bài 033 và 014.
+- Câu hỏi chưa tự nhiên: `rag-q2-059`, `rag-q-008`.
+
+ChatGPT có 5 ghi chú "cần kiểm tra toàn văn"; Claude đã đối chiếu corpus: cả 5 bài đều có nội dung đó (want + to, Is there/Are there, 's, since, more). **Đây là đánh giá của AI, không phải con người duyệt độc lập.** `data/evaluation` đóng băng nên nhãn của 054 và lời hai câu hỏi chưa được sửa.
