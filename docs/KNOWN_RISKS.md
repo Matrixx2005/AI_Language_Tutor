@@ -171,7 +171,14 @@ Còn lại:
 - **Tatoeba:** 4 cặp câu Anh chỉ khác dấu câu, 153 nhóm trùng câu Việt. File không đóng băng nhưng chưa sửa.
 - **Lint grading chỉ kết luận được 14/48 ca**; 34 ca cần người xem.
 - **Bài dịch trùng đáp án mẫu giờ đúng ngay, không gọi LLM** (bỏ qua hoa/thường, dấu câu cuối). Đáp án mẫu chưa duyệt mà có lỗi thì câu chép lại lỗi đó cũng được tính đúng.
-- **Kiểm tra truy vấn độc lập chưa chạy;** chỉ được chạy một lần, và cần Qdrant cùng BGE-M3.
+- **Kiểm tra truy vấn độc lập đã chạy (2026-12-12),** nhưng câu hỏi viết dựa trên bản ChatGPT soạn: không phải truy vấn độc lập đúng nghĩa (xem WEEK13_ACCEPTANCE L7-8).
 - **Ghi công Tatoeba:** đã có tên tác giả từng câu trong kho dữ liệu; giao diện mới ghi "nguồn: Tatoeba", chưa hiện tác giả và giấy phép.
 - **Giáo viên ảo trả lời câu hỏi người học:** mới kiểm bằng FakeLLM, **CHƯA KIỂM CHỨNG với Gemini**. Chỉ nhận ra câu hỏi tiếng Anh về giá, món, đường đi, khoảng cách theo mẫu từ; câu trả lời soạn sẵn **CHƯA DUYỆT**.
 - **Chạy lại `build_extended_corpus.py` sẽ ghi đè `MANIFEST.json`**, mất mục `review_outputs` và số mục gloss.
+
+## Tuần 13 – Lượt 8 (2026-12-12, phân tích lỗi theo khâu)
+
+- **Phân nhóm hình thức truy vấn là quy tắc thô (regex),** không dùng LLM. "Có câu ví dụ tiếng Anh" bắt nhầm truy vấn tiếng Việt có liệt kê từ tiếng Anh (ví dụ "chọn am, is hay are"); "trùng từ tiêu đề" chỉ so từ ≥3 ký tự. Bộ truy vấn không có câu tiếng Việt không dấu, nên chưa đo được nhóm này.
+- **Bộ truy vấn v2 do AI soạn và CHƯA DUYỆT bởi người:** kết luận phân tích chưa tổng quát hóa cho người dùng thật. Mẫu rất nhỏ: Hybrid chỉ trượt 2/28 ở test, không đủ để kết luận thống kê theo nhóm.
+- **Giải thích "Hybrid thấp hơn Dense" dựa trên 2 truy vấn đọc tay:** BM25 không có bài đúng trong top-10 và đẩy bài trùng từ vặt lên, còn RRF trộn đều hai nhánh. Chưa kiểm chứng bằng thí nghiệm (ví dụ đổi trọng số RRF), vì làm vậy phải chạy lại truy hồi.
+- **Khâu 3–4 chỉ đo bằng chỉ số tự động** (có trích đúng bài không, trích dẫn có hợp lệ không). Nội dung câu trả lời đúng hay sai CHƯA KIỂM CHỨNG. Dev không có log sinh câu trả lời.

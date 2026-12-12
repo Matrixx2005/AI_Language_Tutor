@@ -1033,3 +1033,50 @@ ChatGPT có 5 ghi chú "cần kiểm tra toàn văn"; Claude đã đối chiếu
 | Hybrid | 0,77 [0,60–0,90] | 0,80 [0,67–0,93] | 0,80 [0,67–0,92] |
 
 Bootstrap 2000 lần, seed 20261211, top 10. Để tham khảo: trên tập dev, hybrid đạt R@3 1,00 và dense 0,95; ở đây thấp hơn (0,80 và 0,87). Hybrid không tìm thấy bài đúng trong top 10 ở `tv-01` ("My brother are 18 years old…", bài *be*) và `tv-25` (câu bị động hỏi bằng tình huống); `tv-07`, `tv-11` xếp hạng 7–8. Không gọi LLM, không ghi vào `experiments/`.
+
+# Lượt 8 – phân tích lỗi theo khâu (2026-12-12)
+
+Sau đăng ký – sản phẩm, không thuộc thí nghiệm. **Chỉ đọc kết quả đã lưu**: không chạy lại truy hồi (test lẫn dev), không gọi LLM, không đổi số liệu đóng băng (test: Dense R@3 1,00; Hybrid 0,93). Script: `scripts/analysis_stage_errors.py`. Đầu ra: `data/analysis/stage_errors_v1.json` và `.csv`, có nhãn và sha256 các file đầu vào.
+
+**Dữ liệu đầu vào và mức sẵn có**
+
+| Khâu | Test (31 truy vấn, 28 có đáp án) | Dev (78 truy vấn, 71 có đáp án) |
+|---|---|---|
+| (1) Hiểu câu hỏi | **CHƯA KIỂM CHỨNG**: cấu hình đóng băng không có khâu viết lại truy vấn (`rag_query_rewrite=False`) | Có log thử nghiệm viết lại truy vấn B1 (`b1_dev_20261128T154030Z.json`) |
+| (2) Truy hồi | Có từng truy vấn: hạng bài đúng (≤10) và top-3 (`retrieval_test_20261201T003355Z.json`) | Có (`retrieval_dev_20261128T144004Z.json`, bộ v2) |
+| (3) Sinh câu trả lời | Có: 62 câu trả lời Gemini đã lưu, Dense và Hybrid (`answers_test_20261201T004849Z.json`); nội dung đúng/sai **CHƯA KIỂM CHỨNG** | **CHƯA KIỂM CHỨNG** – không có dữ liệu |
+| (4) Kiểm tra | Chỉ có trích dẫn hợp lệ/bị loại | **CHƯA KIỂM CHỨNG** – không có dữ liệu |
+
+Chỉ dùng cấu hình không thêm từ khóa (`index_keywords_vi=False`), giống bản đóng băng. Số đếm tái tạo đúng số đóng băng (test: Dense 28/28, Hybrid 26/28, BM25 16/28; dev: 65, 64, 47 trên 71); có test đối chiếu.
+
+**Truy hồi – trúng top-3 theo nhóm hình thức (test, quy tắc thô)**
+
+| Nhóm | n | Dense | Hybrid | BM25 |
+|---|---|---|---|---|
+| Tất cả | 28 | 28 | 26 | 16 |
+| Tiếng Việt / tiếng Anh | 13 / 15 | 13 / 15 | 13 / **13** | 4 / 12 |
+| Semantic / terminology | 18 / 10 | 18 / 10 | **16** / 10 | 8 / 8 |
+| Trùng từ tiêu đề bài: có / không | 6 / 22 | 6 / 22 | 6 / **20** | 6 / 10 |
+| Có câu ví dụ tiếng Anh: có / không | 4 / 24 | 4 / 24 | 4 / 22 | 3 / 13 |
+
+Không có truy vấn tiếng Việt không dấu nào (test lẫn dev), nên nhóm này trống.
+
+**Dense trúng – Hybrid trượt (test, đọc tay top-3):**
+- `rag-q2-026` "Someone knocks on the door and I decide right now to open it. What do I say?" (bài *will*): Dense hạng 1, Hybrid hạng 5.
+- `rag-q2-038` "How do I say that someone stole my bike yesterday without saying who did it?" (bài bị động): Dense hạng 2, Hybrid hạng 5.
+
+Cả hai cùng một cơ chế: câu hỏi tình huống bằng tiếng Anh, không trùng từ với bài. BM25 không đưa bài đúng vào top-10, mà đẩy các bài trùng từ vặt (demonstratives, frequency adverbs, relative clauses…) lên đầu. RRF trộn hai nhánh với trọng số bằng nhau, nên các bài đó vượt bài đúng của Dense. Không có truy vấn nào Hybrid trúng còn Dense trượt ở test. Ở dev: 3 câu Dense trúng – Hybrid trượt (cùng kiểu, BM25 không có bài đúng trong top-10) và 2 câu ngược lại (BM25 xếp bài đúng hạng 1–2).
+
+**Khâu 3–4 (test, câu trả lời đã lưu; định nghĩa lấy từ `eval_answers.item_metrics`)**
+
+| Kết quả | Dense | Hybrid |
+|---|---|---|
+| Đạt: trích đúng bài | 26 | 23 |
+| Khâu 2: bài đúng không nằm trong 3 nguồn đưa cho LLM | 0 | 2 (đúng 2 truy vấn trên) |
+| Khâu 3: có bài đúng nhưng không trích dẫn | 2 | 3 |
+| Khâu 4: trích dẫn không hợp lệ bị loại | 0 | 0 |
+| Đạt: từ chối đúng (3 truy vấn không có bài) | 3 | 3 |
+
+**Khâu 1 (dev):** viết lại truy vấn (BM25 hoặc cả hai nhánh) sửa được cả 7 truy vấn Hybrid trượt top-3, không làm hỏng câu nào. Đây là thử nghiệm dev đã lưu; cấu hình đóng băng **không** dùng viết lại truy vấn.
+
+**Kiểm thử:** 40 test (hàm thuần, dữ liệu giả, cộng một test đối chiếu số đóng băng). Mutation 9/9 đỏ, khôi phục giống hệt (`cmp`), chạy lại xanh.
