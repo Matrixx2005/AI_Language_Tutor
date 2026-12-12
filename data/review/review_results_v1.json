@@ -3260,6 +3260,269 @@
         }
       ],
       "replaced_sha256": []
+    },
+    "CORPUS_15_BAI_CHUA_DUYET.xlsx": {
+      "xlsx_sha256": "30b636649cb8265e65ccbe9c08a69bb434f7d22a54bd135cfe06c24920a803d0",
+      "imported_at": "2026-12-12T12:48:01+00:00",
+      "draft_sha256": "d20bb689f3d7025c8eb222629334d8a525b74e9deefde8703bd3a4d39ef7765d",
+      "rows": [
+        {
+          "id": "gram-en-a1-be-001",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Quy tắc am/is/are, câu phủ định, câu hỏi và câu trả lời ngắn đều đúng. Các ví dụ đúng; “She are a teacher” được ghi rõ là lỗi thường gặp và đã có câu sửa đúng “She is a teacher”.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Quy tắc am/is/are, câu phủ định, câu hỏi và câu trả lời ngắn đều đúng. Các ví dụ đúng; “She are a teacher” được ghi rõ là lỗi thường gặp và đã có câu sửa đúng “She is a teacher”.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-a1-present-simple-002",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Giải thích đúng về thói quen/sự thật, thêm -s/-es với he/she/it, do/does và động từ nguyên mẫu sau does. Các ví dụ đúng; câu sai “He doesn't likes coffee” được đối chiếu với câu sửa đúng.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Giải thích đúng về thói quen/sự thật, thêm -s/-es với he/she/it, do/does và động từ nguyên mẫu sau does. Các ví dụ đúng; câu sai “He doesn't likes coffee” được đối chiếu với câu sửa đúng.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-a1-articles-003",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Quy tắc a/an theo âm đầu, the theo đối tượng xác định/đã biết và không dùng a/an với danh từ số nhiều hoặc không đếm được đều đúng. “An hour” và “a university” là ví dụ chuẩn theo âm phát âm.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Quy tắc a/an theo âm đầu, the theo đối tượng xác định/đã biết và không dùng a/an với danh từ số nhiều hoặc không đếm được đều đúng. “An hour” và “a university” là ví dụ chuẩn theo âm phát âm.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-a1-plurals-004",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Các quy tắc -s, -es, phụ âm + y thành -ies, nguyên âm + y thêm -s và các dạng bất quy tắc đều đúng. “Quiz/quizzes”, “buzz/buzzes” và “sheep” được nêu phù hợp.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Các quy tắc -s, -es, phụ âm + y thành -ies, nguyên âm + y thêm -s và các dạng bất quy tắc đều đúng. “Quiz/quizzes”, “buzz/buzzes” và “sheep” được nêu phù hợp.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-a1-there-be-005",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "There is đi với danh từ đếm được số ít hoặc danh từ không đếm được; there are đi với danh từ số nhiều. Câu hỏi, phủ định và ví dụ “There are three books” đều đúng.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "There is đi với danh từ đếm được số ít hoặc danh từ không đếm được; there are đi với danh từ số nhiều. Câu hỏi, phủ định và ví dụ “There are three books” đều đúng.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-a2-past-simple-006",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Giải thích đúng về hành động đã kết thúc trong quá khứ, dạng -ed, động từ bất quy tắc và did + động từ nguyên mẫu. “Did you go home?” là câu sửa chính xác.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Giải thích đúng về hành động đã kết thúc trong quá khứ, dạng -ed, động từ bất quy tắc và did + động từ nguyên mẫu. “Did you go home?” là câu sửa chính xác.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-a2-present-continuous-007",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Sửa",
+          "edit": "Cấu trúc am/is/are + V-ing, phủ định, câu hỏi và lưu ý stative verbs đều đúng. Tuy nhiên quy tắc gấp đôi phụ âm cuối nên nêu rõ hơn: thường áp dụng với động từ một âm tiết có dạng phụ âm-nguyên âm-phụ âm (run/running); với động từ nhiều âm tiết, thường gấp đôi khi âm tiết cuối được nhấn. Ví dụ hiện có đều đúng.",
+          "answers": {
+            "giai_thich_dung": "Không",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Sửa",
+            "ghi_chu": "Cấu trúc am/is/are + V-ing, phủ định, câu hỏi và lưu ý stative verbs đều đúng. Tuy nhiên quy tắc gấp đôi phụ âm cuối nên nêu rõ hơn: thường áp dụng với động từ một âm tiết có dạng phụ âm-nguyên âm-phụ âm (run/running); với động từ nhiều âm tiết, thường gấp đôi khi âm tiết cuối được nhấn. Ví dụ hiện có đều đúng.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-a2-count-noncount-008",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Giải thích many/much, a lot of và đơn vị đo lường đều đúng. Các ví dụ trong cột tách không sai; tuy nhiên đã bỏ sót ví dụ coffee có thể là chất lỏng nói chung hoặc một suất đồ uống trong nội dung gốc.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Giải thích many/much, a lot of và đơn vị đo lường đều đúng. Các ví dụ trong cột tách không sai; tuy nhiên đã bỏ sót ví dụ coffee có thể là chất lỏng nói chung hoặc một suất đồ uống trong nội dung gốc.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-a2-comparatives-009",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Quy tắc so sánh hơn, dạng phụ âm + y thành -ier, more với tính từ dài, bất quy tắc và as...as đều đúng. “More easier” được đánh dấu đúng là lỗi; “easier” là dạng chuẩn.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Quy tắc so sánh hơn, dạng phụ âm + y thành -ier, more với tính từ dài, bất quy tắc và as...as đều đúng. “More easier” được đánh dấu đúng là lỗi; “easier” là dạng chuẩn.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-a2-going-to-010",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Be going to + động từ nguyên mẫu dùng cho dự định đã có trước và dự đoán có căn cứ hiện tại. Ví dụ về kế hoạch, dấu hiệu mây đen và câu hỏi đều đúng; phân biệt với will được diễn đạt thận trọng.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Be going to + động từ nguyên mẫu dùng cho dự định đã có trước và dự đoán có căn cứ hiện tại. Ví dụ về kế hoạch, dấu hiệu mây đen và câu hỏi đều đúng; phân biệt với will được diễn đạt thận trọng.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-a2-present-perfect-011",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Cấu trúc have/has + quá khứ phân từ, ever/never và phân biệt với mốc thời gian quá khứ đã kết thúc đều đúng. “She has seen it” là câu sửa đúng; “yesterday” phù hợp với quá khứ đơn.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Cấu trúc have/has + quá khứ phân từ, ever/never và phân biệt với mốc thời gian quá khứ đã kết thúc đều đúng. “She has seen it” là câu sửa đúng; “yesterday” phù hợp với quá khứ đơn.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-b1-present-perfect-past-012",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Sửa",
+          "edit": "Các ví dụ và phân biệt mốc thời gian quá khứ đã kết thúc với khoảng thời gian còn tiếp diễn đều đúng. Tuy nhiên câu “present perfect when the time is not specified” dễ bị hiểu thành cứ không nêu thời gian là dùng hiện tại hoàn thành. Nên bổ sung ý nghĩa liên hệ với hiện tại/khoảng thời gian chưa kết thúc; không chỉ dựa vào việc có hay không có trạng từ thời gian.",
+          "answers": {
+            "giai_thich_dung": "Không",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Sửa",
+            "ghi_chu": "Các ví dụ và phân biệt mốc thời gian quá khứ đã kết thúc với khoảng thời gian còn tiếp diễn đều đúng. Tuy nhiên câu “present perfect when the time is not specified” dễ bị hiểu thành cứ không nêu thời gian là dùng hiện tại hoàn thành. Nên bổ sung ý nghĩa liên hệ với hiện tại/khoảng thời gian chưa kết thúc; không chỉ dựa vào việc có hay không có trạng từ thời gian.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-b1-modals-013",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Phân biệt must/have to cho nghĩa vụ, should cho lời khuyên, mustn't là cấm và don't have to là không cần thiết đều đúng. “He must go” là dạng chuẩn; không dùng “must to go”.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Phân biệt must/have to cho nghĩa vụ, should cho lời khuyên, mustn't là cấm và don't have to là không cần thiết đều đúng. “He must go” là dạng chuẩn; không dùng “must to go”.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-b1-first-conditional-014",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Quy tắc if-clause thường dùng hiện tại đơn và mệnh đề kết quả thường dùng will + động từ nguyên mẫu là đúng. Các ví dụ với can cũng đúng; việc tránh will trong if-clause được giới hạn bằng từ “normally/usually”, hợp lý.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Quy tắc if-clause thường dùng hiện tại đơn và mệnh đề kết quả thường dùng will + động từ nguyên mẫu là đúng. Các ví dụ với can cũng đúng; việc tránh will trong if-clause được giới hạn bằng từ “normally/usually”, hợp lý.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        },
+        {
+          "id": "gram-en-b1-relative-clauses-015",
+          "reviewer": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Duyệt",
+          "edit": "Giải thích defining relative clause, who/which/that, không dùng dấu phẩy và lược bỏ đại từ quan hệ khi làm tân ngữ đều đúng. Ví dụ “The woman who lives next door...” minh họa đúng trường hợp không được lược bỏ who làm chủ ngữ.",
+          "answers": {
+            "giai_thich_dung": "Có",
+            "vi_du_dung": "Có",
+            "dung_cap_do": "Có",
+            "tieng_viet_tu_nhien": "Không áp dụng",
+            "quyet_dinh": "Duyệt",
+            "ghi_chu": "Giải thích defining relative clause, who/which/that, không dùng dấu phẩy và lược bỏ đại từ quan hệ khi làm tân ngữ đều đúng. Ví dụ “The woman who lives next door...” minh họa đúng trường hợp không được lược bỏ who làm chủ ngữ.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "2026-12-12"
+          }
+        }
+      ],
+      "replaced_sha256": []
     }
   },
   "summary": {
@@ -3272,6 +3535,10 @@
       "NGUOI_DUYET_2.xlsx": {
         "Giữ": 20,
         "Bỏ": 18,
+        "Sửa": 2
+      },
+      "CORPUS_15_BAI_CHUA_DUYET.xlsx": {
+        "Duyệt": 13,
         "Sửa": 2
       }
     },
@@ -3310,6 +3577,15 @@
         "gold-tatoeba-11211-reorder",
         "gold-tatoeba-6578-translate_vi_en",
         "gold-tatoeba-7863-reorder"
+      ]
+    },
+    "corpus_not_approved": {
+      "k": 2,
+      "n": 15,
+      "rate": 0.1333,
+      "wilson95": [
+        0.0374,
+        0.3788
       ]
     }
   },

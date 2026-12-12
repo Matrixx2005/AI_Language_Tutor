@@ -996,3 +996,9 @@ Thay số liệu ở L7-2. Nguyên tắc chủ dự án đặt ra: **giữ nguy�
 ## L7-4. Nạp bộ vàng vào DB chính (2026-12-11, chủ dự án cho phép)
 
 `load_gold_exercises.py --target main --confirm-main ai_language_tutor`: thêm **83** bài (`approved`, nguồn `tatoeba_gold_v1`), tổng 293 → 376; chạy lại thêm 0. Sao lưu trước khi nạp: `backups/truoc_nap_vang_20261211.dump` (ngoài git; 22 bảng, 293 bài). Công cụ vẫn chặn DB chính mặc định; `--confirm-main` phải đúng tên DB. 293 bài cũ vẫn **CHƯA DUYỆT** và vẫn hiển thị theo cấu hình hiện tại. `llm_usage` 83 và `users` 2 không đổi; pytest 1435 passed, 9 skipped; eval_freeze KHỚP.
+
+## L7-5. Phiếu corpus 15 bài (2026-12-12)
+
+ChatGPT rà soát; chủ dự án đọc và chấp nhận. File gốc ChatGPT trả về là `CORPUS_15_BAI_DA_XAC_NHAN.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, chỉ đổi định dạng: "Giữ" → "Duyệt"; "Cần diễn đạt rõ hơn" / "Cần bổ sung điều kiện" → "Không" (hai bài này đều chọn Sửa); "Có, nhưng phần tách ví dụ chưa đủ" → "Có" (lời giải thích vẫn nằm trong ghi chú). Người duyệt ghi: "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập".
+
+Kết quả: Duyệt 13, Sửa 2 (`a2-present-continuous-007`: quy tắc gấp đôi phụ âm cuối; `b1-present-perfect-past-012`: thiếu ý "liên quan đến hiện tại"). Tỉ lệ chưa duyệt 2/15 = 13,3% (Wilson 95%: 3,7–37,9%). **Đây là đánh giá của AI, không phải con người duyệt độc lập.** Corpus đóng băng nên hai bài Sửa chỉ được ghi lại, chưa sửa; 13 bài Duyệt cũng không đổi trạng thái trong corpus hay ứng dụng.
