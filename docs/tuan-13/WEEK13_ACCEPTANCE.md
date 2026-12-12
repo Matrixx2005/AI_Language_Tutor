@@ -1002,3 +1002,9 @@ Thay số liệu ở L7-2. Nguyên tắc chủ dự án đặt ra: **giữ nguy�
 ChatGPT rà soát; chủ dự án đọc và chấp nhận. File gốc ChatGPT trả về là `CORPUS_15_BAI_DA_XAC_NHAN.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, chỉ đổi định dạng: "Giữ" → "Duyệt"; "Cần diễn đạt rõ hơn" / "Cần bổ sung điều kiện" → "Không" (hai bài này đều chọn Sửa); "Có, nhưng phần tách ví dụ chưa đủ" → "Có" (lời giải thích vẫn nằm trong ghi chú). Người duyệt ghi: "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập".
 
 Kết quả: Duyệt 13, Sửa 2 (`a2-present-continuous-007`: quy tắc gấp đôi phụ âm cuối; `b1-present-perfect-past-012`: thiếu ý "liên quan đến hiện tại"). Tỉ lệ chưa duyệt 2/15 = 13,3% (Wilson 95%: 3,7–37,9%). **Đây là đánh giá của AI, không phải con người duyệt độc lập.** Corpus đóng băng nên hai bài Sửa chỉ được ghi lại, chưa sửa; 13 bài Duyệt cũng không đổi trạng thái trong corpus hay ứng dụng.
+
+## L7-6. Phiếu placement 30 câu (2026-12-12)
+
+ChatGPT thẩm định; chủ dự án đã xem và chấp nhận. File gốc ChatGPT trả về là `PLACEMENT_30_CAU_DA_THAM_DINH.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, không đổi câu trả lời nào; chỉ ghi lại người duyệt là "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập". Claude đọc lại cả 30 câu và cũng không thấy câu nào khác có hai đáp án.
+
+Kết quả: Giữ 29, Sửa 1. Câu `place-en-a1-grammar-005` ("She has ___ orange in her bag.") có phương án B "the" cũng đúng ngữ pháp, nên đề nghị thay B. Tỉ lệ câu sai hoặc có nhiều đáp án: 1/30 = 3,3% (Wilson 95%: 0,6–16,7%). **Đây là đánh giá của AI, không phải con người duyệt độc lập.** `data/evaluation/placement_v1.json` đóng băng nên câu 005 chưa được sửa: hiện người làm bài chọn "the" vẫn bị chấm sai.

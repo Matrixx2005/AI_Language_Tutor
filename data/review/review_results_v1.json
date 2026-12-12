@@ -3523,6 +3523,495 @@
         }
       ],
       "replaced_sha256": []
+    },
+    "PLACEMENT_30_CAU.xlsx": {
+      "xlsx_sha256": "e54be0d92d161924a676def29129f2717d53e72cd451a60859e4bacf12b3cd3a",
+      "imported_at": "2026-12-12T12:57:24+00:00",
+      "draft_sha256": "d20bb689f3d7025c8eb222629334d8a525b74e9deefde8703bd3a4d39ef7765d",
+      "rows": [
+        {
+          "id": "place-en-a1-grammar-001",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a1-vocabulary-002",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a1-grammar-003",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a1-vocabulary-004",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a1-grammar-005",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Sửa",
+          "edit": "Thay phương án B “the” bằng một phương án nhiễu không thể điền đúng (ví dụ “many”) để bảo đảm chỉ có một đáp án.",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Không",
+            "co_dap_an_khac_cung_dung": "B",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Không",
+            "quyet_dinh": "Sửa",
+            "ban_sua": "Thay phương án B “the” bằng một phương án nhiễu không thể điền đúng (ví dụ “many”) để bảo đảm chỉ có một đáp án.",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a1-vocabulary-006",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a1-grammar-007",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a1-vocabulary-008",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a1-grammar-009",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a1-vocabulary-010",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a2-grammar-011",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a2-vocabulary-012",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a2-grammar-013",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a2-vocabulary-014",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a2-grammar-015",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a2-vocabulary-016",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a2-grammar-017",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a2-vocabulary-018",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a2-grammar-019",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-a2-vocabulary-020",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-b1-grammar-021",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-b1-vocabulary-022",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-b1-grammar-023",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-b1-vocabulary-024",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-b1-grammar-025",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-b1-vocabulary-026",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-b1-grammar-027",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-b1-vocabulary-028",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-b1-grammar-029",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        },
+        {
+          "id": "place-en-b1-vocabulary-030",
+          "reviewer": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+          "date": "2026-12-12",
+          "decision": "Giữ",
+          "edit": "",
+          "answers": {
+            "dap_an_dung_duy_nhat": "Có",
+            "co_dap_an_khac_cung_dung": "Không",
+            "dung_cap_do": "Có",
+            "giai_thich_dung": "Có",
+            "quyet_dinh": "Giữ",
+            "nguoi_duyet": "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập",
+            "ngay_duyet": "46368"
+          }
+        }
+      ],
+      "replaced_sha256": []
     }
   },
   "summary": {
@@ -3540,6 +4029,10 @@
       "CORPUS_15_BAI_CHUA_DUYET.xlsx": {
         "Duyệt": 13,
         "Sửa": 2
+      },
+      "PLACEMENT_30_CAU.xlsx": {
+        "Giữ": 29,
+        "Sửa": 1
       }
     },
     "gold_status": {
@@ -3586,6 +4079,15 @@
       "wilson95": [
         0.0374,
         0.3788
+      ]
+    },
+    "placement_answer_wrong_or_not_unique": {
+      "k": 1,
+      "n": 30,
+      "rate": 0.0333,
+      "wilson95": [
+        0.0059,
+        0.1667
       ]
     }
   },
