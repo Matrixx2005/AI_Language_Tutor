@@ -1,0 +1,913 @@
+{
+  "notice": "KIỂM TRA PHỤ, SAU ĐĂNG KÝ, MỘT LẦN, KHÔNG THAY KẾT QUẢ TEST SPLIT",
+  "label": "sau đăng ký – sản phẩm, không thuộc thí nghiệm",
+  "ran_at": "2026-12-12T13:34:02+00:00",
+  "n_queries": 30,
+  "config": {
+    "modes": [
+      "bm25",
+      "dense",
+      "hybrid"
+    ],
+    "top_k": 10,
+    "bootstrap_rounds": 2000,
+    "seed": 20261211
+  },
+  "sources_sha256": {
+    "corpus": "6f8da40b0b7db517aa0b251146d21684a7f1b6d273c59b3e6cbac1942d3654a7",
+    "review_results": "f2753e3924aaedc3192e6d2eb97a0b8296113c061d2b4968c96ab71a6f04c0e8"
+  },
+  "results": {
+    "bm25": {
+      "metrics": {
+        "R@1": {
+          "mean": 0.6,
+          "ci95": [
+            0.4333,
+            0.7667
+          ],
+          "n": 30
+        },
+        "R@3": {
+          "mean": 0.7333,
+          "ci95": [
+            0.5667,
+            0.9
+          ],
+          "n": 30
+        },
+        "MRR": {
+          "mean": 0.6667,
+          "ci95": [
+            0.5111,
+            0.8167
+          ],
+          "n": 30
+        }
+      },
+      "per_query": [
+        {
+          "id": "tv-01",
+          "rank": null,
+          "top3": [
+            "gram-en-a1-possessives-018",
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "id": "tv-02",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-present-simple-002",
+            "gram-en-a1-plurals-004",
+            "gram-en-a1-frequency-adverbs-021"
+          ]
+        },
+        {
+          "id": "tv-03",
+          "rank": null,
+          "top3": [
+            "gram-en-a1-be-001",
+            "gram-en-a2-present-continuous-007",
+            "gram-en-a2-going-to-010"
+          ]
+        },
+        {
+          "id": "tv-04",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-plurals-004",
+            "gram-en-a1-there-be-005",
+            "gram-en-a2-adverbs-manner-026"
+          ]
+        },
+        {
+          "id": "tv-05",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-there-be-005",
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-a1-frequency-adverbs-021"
+          ]
+        },
+        {
+          "id": "tv-06",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-a1-prepositions-place-017",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "id": "tv-07",
+          "rank": null,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-a1-present-simple-002",
+            "gram-en-a1-be-001"
+          ]
+        },
+        {
+          "id": "tv-08",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-possessives-018",
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-plurals-004"
+          ]
+        },
+        {
+          "id": "tv-09",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-can-ability-019",
+            "gram-en-a1-possessives-018",
+            "gram-en-b1-first-conditional-014"
+          ]
+        },
+        {
+          "id": "tv-10",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-b1-zero-conditional-033",
+            "gram-en-a1-prepositions-time-016"
+          ]
+        },
+        {
+          "id": "tv-11",
+          "rank": null,
+          "top3": []
+        },
+        {
+          "id": "tv-12",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-present-continuous-007",
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "id": "tv-13",
+          "rank": 3,
+          "top3": [
+            "gram-en-b1-modals-013",
+            "gram-en-b1-second-conditional-027",
+            "gram-en-a2-count-noncount-008"
+          ]
+        },
+        {
+          "id": "tv-14",
+          "rank": 2,
+          "top3": [
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-a2-comparatives-009",
+            "gram-en-a2-adverbs-manner-026"
+          ]
+        },
+        {
+          "id": "tv-15",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-going-to-010",
+            "gram-en-a2-will-future-024",
+            "gram-en-a2-present-perfect-011"
+          ]
+        },
+        {
+          "id": "tv-16",
+          "rank": 2,
+          "top3": [
+            "gram-en-a1-possessives-018",
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "id": "tv-17",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-past-continuous-023",
+            "gram-en-b1-passive-voice-028",
+            "gram-en-a1-prepositions-time-016"
+          ]
+        },
+        {
+          "id": "tv-18",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-will-future-024",
+            "gram-en-b1-first-conditional-014",
+            "gram-en-b1-reported-speech-029"
+          ]
+        },
+        {
+          "id": "tv-19",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-verb-patterns-025",
+            "gram-en-b1-used-to-030",
+            "gram-en-a2-past-continuous-023"
+          ]
+        },
+        {
+          "id": "tv-20",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-b1-too-enough-032",
+            "gram-en-b1-reported-speech-029"
+          ]
+        },
+        {
+          "id": "tv-21",
+          "rank": 6,
+          "top3": [
+            "gram-en-a2-past-simple-006",
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "id": "tv-22",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-modals-013",
+            "gram-en-a1-present-simple-002",
+            "gram-en-b1-too-enough-032"
+          ]
+        },
+        {
+          "id": "tv-23",
+          "rank": 2,
+          "top3": [
+            "gram-en-b1-zero-conditional-033",
+            "gram-en-b1-first-conditional-014",
+            "gram-en-b1-second-conditional-027"
+          ]
+        },
+        {
+          "id": "tv-24",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-second-conditional-027",
+            "gram-en-b1-past-perfect-031",
+            "gram-en-a2-verb-patterns-025"
+          ]
+        },
+        {
+          "id": "tv-25",
+          "rank": null,
+          "top3": [
+            "gram-en-a2-comparatives-009",
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-b1-modals-013"
+          ]
+        },
+        {
+          "id": "tv-26",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-reported-speech-029",
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a2-comparatives-009"
+          ]
+        },
+        {
+          "id": "tv-27",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-used-to-030",
+            "gram-en-b1-second-conditional-027",
+            "gram-en-a1-present-simple-002"
+          ]
+        },
+        {
+          "id": "tv-28",
+          "rank": null,
+          "top3": [
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "id": "tv-29",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-too-enough-032",
+            "gram-en-a1-there-be-005",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "id": "tv-30",
+          "rank": null,
+          "top3": []
+        }
+      ]
+    },
+    "dense": {
+      "metrics": {
+        "R@1": {
+          "mean": 0.7,
+          "ci95": [
+            0.5333,
+            0.8667
+          ],
+          "n": 30
+        },
+        "R@3": {
+          "mean": 0.8667,
+          "ci95": [
+            0.7333,
+            0.9667
+          ],
+          "n": 30
+        },
+        "MRR": {
+          "mean": 0.7962,
+          "ci95": [
+            0.6718,
+            0.9089
+          ],
+          "n": 30
+        }
+      },
+      "per_query": [
+        {
+          "id": "tv-01",
+          "rank": 7,
+          "top3": [
+            "gram-en-b1-second-conditional-027",
+            "gram-en-a2-comparatives-009",
+            "gram-en-a1-prepositions-time-016"
+          ]
+        },
+        {
+          "id": "tv-02",
+          "rank": 2,
+          "top3": [
+            "gram-en-a1-possessives-018",
+            "gram-en-a1-present-simple-002",
+            "gram-en-a2-adverbs-manner-026"
+          ]
+        },
+        {
+          "id": "tv-03",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-articles-003",
+            "gram-en-a2-present-continuous-007",
+            "gram-en-a2-verb-patterns-025"
+          ]
+        },
+        {
+          "id": "tv-04",
+          "rank": 2,
+          "top3": [
+            "gram-en-a1-there-be-005",
+            "gram-en-a1-plurals-004",
+            "gram-en-a2-count-noncount-008"
+          ]
+        },
+        {
+          "id": "tv-05",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-there-be-005",
+            "gram-en-a2-count-noncount-008",
+            "gram-en-a1-demonstratives-020"
+          ]
+        },
+        {
+          "id": "tv-06",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-a2-will-future-024",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "id": "tv-07",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-prepositions-place-017",
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a2-comparatives-009"
+          ]
+        },
+        {
+          "id": "tv-08",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-possessives-018",
+            "gram-en-a1-demonstratives-020",
+            "gram-en-a1-there-be-005"
+          ]
+        },
+        {
+          "id": "tv-09",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-can-ability-019",
+            "gram-en-a1-articles-003",
+            "gram-en-a1-be-001"
+          ]
+        },
+        {
+          "id": "tv-10",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-a2-present-continuous-007",
+            "gram-en-a1-there-be-005"
+          ]
+        },
+        {
+          "id": "tv-11",
+          "rank": 8,
+          "top3": [
+            "gram-en-a1-plurals-004",
+            "gram-en-a2-will-future-024",
+            "gram-en-b1-passive-voice-028"
+          ]
+        },
+        {
+          "id": "tv-12",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-present-continuous-007",
+            "gram-en-a1-there-be-005",
+            "gram-en-a1-be-001"
+          ]
+        },
+        {
+          "id": "tv-13",
+          "rank": 7,
+          "top3": [
+            "gram-en-a1-articles-003",
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a2-adverbs-manner-026"
+          ]
+        },
+        {
+          "id": "tv-14",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-comparatives-009",
+            "gram-en-a2-superlatives-022",
+            "gram-en-a1-plurals-004"
+          ]
+        },
+        {
+          "id": "tv-15",
+          "rank": 2,
+          "top3": [
+            "gram-en-a2-will-future-024",
+            "gram-en-a2-going-to-010",
+            "gram-en-b1-modals-013"
+          ]
+        },
+        {
+          "id": "tv-16",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-present-perfect-011",
+            "gram-en-a2-past-continuous-023",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "id": "tv-17",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-past-continuous-023",
+            "gram-en-b1-past-perfect-031",
+            "gram-en-a2-past-simple-006"
+          ]
+        },
+        {
+          "id": "tv-18",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-will-future-024",
+            "gram-en-b1-first-conditional-014",
+            "gram-en-a2-going-to-010"
+          ]
+        },
+        {
+          "id": "tv-19",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-verb-patterns-025",
+            "gram-en-a2-will-future-024",
+            "gram-en-a2-superlatives-022"
+          ]
+        },
+        {
+          "id": "tv-20",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-a2-present-continuous-007",
+            "gram-en-a1-present-simple-002"
+          ]
+        },
+        {
+          "id": "tv-21",
+          "rank": 3,
+          "top3": [
+            "gram-en-a2-past-simple-006",
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-present-perfect-past-012"
+          ]
+        },
+        {
+          "id": "tv-22",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-modals-013",
+            "gram-en-a1-there-be-005",
+            "gram-en-b1-second-conditional-027"
+          ]
+        },
+        {
+          "id": "tv-23",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-first-conditional-014",
+            "gram-en-b1-second-conditional-027",
+            "gram-en-a2-will-future-024"
+          ]
+        },
+        {
+          "id": "tv-24",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-second-conditional-027",
+            "gram-en-b1-first-conditional-014",
+            "gram-en-a2-will-future-024"
+          ]
+        },
+        {
+          "id": "tv-25",
+          "rank": 7,
+          "top3": [
+            "gram-en-a2-past-simple-006",
+            "gram-en-b1-past-perfect-031",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "id": "tv-26",
+          "rank": 2,
+          "top3": [
+            "gram-en-a2-past-simple-006",
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a1-present-simple-002"
+          ]
+        },
+        {
+          "id": "tv-27",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-used-to-030",
+            "gram-en-a2-past-continuous-023",
+            "gram-en-a2-present-perfect-011"
+          ]
+        },
+        {
+          "id": "tv-28",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-past-perfect-031",
+            "gram-en-a2-going-to-010",
+            "gram-en-a2-past-simple-006"
+          ]
+        },
+        {
+          "id": "tv-29",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-too-enough-032",
+            "gram-en-a1-there-be-005",
+            "gram-en-a1-prepositions-place-017"
+          ]
+        },
+        {
+          "id": "tv-30",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-zero-conditional-033",
+            "gram-en-b1-second-conditional-027",
+            "gram-en-b1-first-conditional-014"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "R@1": {
+          "mean": 0.7667,
+          "ci95": [
+            0.6,
+            0.9
+          ],
+          "n": 30
+        },
+        "R@3": {
+          "mean": 0.8,
+          "ci95": [
+            0.6667,
+            0.9333
+          ],
+          "n": 30
+        },
+        "MRR": {
+          "mean": 0.8034,
+          "ci95": [
+            0.6742,
+            0.9236
+          ],
+          "n": 30
+        }
+      },
+      "per_query": [
+        {
+          "id": "tv-01",
+          "rank": null,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-b1-present-perfect-past-012",
+            "gram-en-a2-comparatives-009"
+          ]
+        },
+        {
+          "id": "tv-02",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-present-simple-002",
+            "gram-en-a1-possessives-018",
+            "gram-en-a1-plurals-004"
+          ]
+        },
+        {
+          "id": "tv-03",
+          "rank": 4,
+          "top3": [
+            "gram-en-a2-present-continuous-007",
+            "gram-en-a1-be-001",
+            "gram-en-a2-going-to-010"
+          ]
+        },
+        {
+          "id": "tv-04",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-plurals-004",
+            "gram-en-a1-there-be-005",
+            "gram-en-a1-can-ability-019"
+          ]
+        },
+        {
+          "id": "tv-05",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-there-be-005",
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-a2-count-noncount-008"
+          ]
+        },
+        {
+          "id": "tv-06",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-prepositions-time-016",
+            "gram-en-b1-present-perfect-past-012",
+            "gram-en-a2-will-future-024"
+          ]
+        },
+        {
+          "id": "tv-07",
+          "rank": 7,
+          "top3": [
+            "gram-en-b1-relative-clauses-015",
+            "gram-en-a1-be-001",
+            "gram-en-a1-prepositions-time-016"
+          ]
+        },
+        {
+          "id": "tv-08",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-possessives-018",
+            "gram-en-a1-demonstratives-020",
+            "gram-en-b1-relative-clauses-015"
+          ]
+        },
+        {
+          "id": "tv-09",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-can-ability-019",
+            "gram-en-a2-present-continuous-007",
+            "gram-en-b1-first-conditional-014"
+          ]
+        },
+        {
+          "id": "tv-10",
+          "rank": 1,
+          "top3": [
+            "gram-en-a1-frequency-adverbs-021",
+            "gram-en-a2-present-continuous-007",
+            "gram-en-a2-will-future-024"
+          ]
+        },
+        {
+          "id": "tv-11",
+          "rank": 8,
+          "top3": [
+            "gram-en-a1-plurals-004",
+            "gram-en-a2-will-future-024",
+            "gram-en-b1-passive-voice-028"
+          ]
+        },
+        {
+          "id": "tv-12",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-present-continuous-007",
+            "gram-en-b1-used-to-030",
+            "gram-en-a2-present-perfect-011"
+          ]
+        },
+        {
+          "id": "tv-13",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-count-noncount-008",
+            "gram-en-b1-modals-013",
+            "gram-en-b1-second-conditional-027"
+          ]
+        },
+        {
+          "id": "tv-14",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-comparatives-009",
+            "gram-en-a2-superlatives-022",
+            "gram-en-a2-adverbs-manner-026"
+          ]
+        },
+        {
+          "id": "tv-15",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-going-to-010",
+            "gram-en-a2-will-future-024",
+            "gram-en-b1-first-conditional-014"
+          ]
+        },
+        {
+          "id": "tv-16",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-used-to-030",
+            "gram-en-a1-possessives-018"
+          ]
+        },
+        {
+          "id": "tv-17",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-past-continuous-023",
+            "gram-en-b1-passive-voice-028",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "id": "tv-18",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-will-future-024",
+            "gram-en-b1-first-conditional-014",
+            "gram-en-a2-going-to-010"
+          ]
+        },
+        {
+          "id": "tv-19",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-verb-patterns-025",
+            "gram-en-a2-present-continuous-007",
+            "gram-en-b1-used-to-030"
+          ]
+        },
+        {
+          "id": "tv-20",
+          "rank": 1,
+          "top3": [
+            "gram-en-a2-adverbs-manner-026",
+            "gram-en-b1-too-enough-032",
+            "gram-en-a1-present-simple-002"
+          ]
+        },
+        {
+          "id": "tv-21",
+          "rank": 4,
+          "top3": [
+            "gram-en-a2-past-simple-006",
+            "gram-en-a2-present-perfect-011",
+            "gram-en-a1-prepositions-time-016"
+          ]
+        },
+        {
+          "id": "tv-22",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-modals-013",
+            "gram-en-b1-too-enough-032",
+            "gram-en-a1-there-be-005"
+          ]
+        },
+        {
+          "id": "tv-23",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-first-conditional-014",
+            "gram-en-b1-second-conditional-027",
+            "gram-en-b1-zero-conditional-033"
+          ]
+        },
+        {
+          "id": "tv-24",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-second-conditional-027",
+            "gram-en-b1-first-conditional-014",
+            "gram-en-b1-zero-conditional-033"
+          ]
+        },
+        {
+          "id": "tv-25",
+          "rank": null,
+          "top3": [
+            "gram-en-a2-past-simple-006",
+            "gram-en-a2-comparatives-009",
+            "gram-en-a1-prepositions-time-016"
+          ]
+        },
+        {
+          "id": "tv-26",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-reported-speech-029",
+            "gram-en-a2-comparatives-009",
+            "gram-en-a1-be-001"
+          ]
+        },
+        {
+          "id": "tv-27",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-used-to-030",
+            "gram-en-a2-past-continuous-023",
+            "gram-en-b1-second-conditional-027"
+          ]
+        },
+        {
+          "id": "tv-28",
+          "rank": 3,
+          "top3": [
+            "gram-en-a2-present-perfect-011",
+            "gram-en-b1-used-to-030",
+            "gram-en-b1-past-perfect-031"
+          ]
+        },
+        {
+          "id": "tv-29",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-too-enough-032",
+            "gram-en-a1-there-be-005",
+            "gram-en-a1-demonstratives-020"
+          ]
+        },
+        {
+          "id": "tv-30",
+          "rank": 1,
+          "top3": [
+            "gram-en-b1-zero-conditional-033",
+            "gram-en-b1-second-conditional-027",
+            "gram-en-b1-first-conditional-014"
+          ]
+        }
+      ]
+    }
+  }
+}

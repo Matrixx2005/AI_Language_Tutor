@@ -1019,3 +1019,17 @@ Kết quả: Đúng 29, "Có bài khác cũng đúng" 1, Sai 0; Giữ 27, Sửa 
 - Câu hỏi chưa tự nhiên: `rag-q2-059`, `rag-q-008`.
 
 ChatGPT có 5 ghi chú "cần kiểm tra toàn văn"; Claude đã đối chiếu corpus: cả 5 bài đều có nội dung đó (want + to, Is there/Are there, 's, since, more). **Đây là đánh giá của AI, không phải con người duyệt độc lập.** `data/evaluation` đóng băng nên nhãn của 054 và lời hai câu hỏi chưa được sửa.
+
+## L7-8. Truy vấn độc lập — kiểm tra phụ, chạy một lần (2026-12-12)
+
+**KIỂM TRA PHỤ, SAU ĐĂNG KÝ, MỘT LẦN, KHÔNG THAY KẾT QUẢ TEST SPLIT.** Kết quả: `data/review/independent_check_20261212T133402Z.json`.
+
+**Nguồn câu hỏi — không phải truy vấn độc lập đúng nghĩa.** 30 câu, người viết ghi là LAN, dựa trên bản ChatGPT soạn (`TRUY_VAN_DOC_LAP_DA_SOAN_CHATGPT.xlsx`, người viết ghi "ChatGPT (AI hỗ trợ soạn theo yêu cầu)"). 16 dòng đầu hỏi đúng cùng bài theo cùng thứ tự; nhiều câu cùng ý; phân bố đều tuyệt đối 10/10/10 trên 30 bài. Claude đã báo các dấu hiệu này; chủ dự án kiểm tra, thấy hợp lý và quyết định chạy. Trong dữ liệu nhập, cột người viết ghi "LAN (viết dựa trên bản ChatGPT soạn)". Cả hai file gốc lưu trong `docs/tuan-13/review/`.
+
+| Cách tìm | R@1 [CI95] | R@3 [CI95] | MRR [CI95] |
+|---|---|---|---|
+| BM25 | 0,60 [0,43–0,77] | 0,73 [0,57–0,90] | 0,67 [0,51–0,82] |
+| Dense | 0,70 [0,53–0,87] | 0,87 [0,73–0,97] | 0,80 [0,67–0,91] |
+| Hybrid | 0,77 [0,60–0,90] | 0,80 [0,67–0,93] | 0,80 [0,67–0,92] |
+
+Bootstrap 2000 lần, seed 20261211, top 10. Để tham khảo: trên tập dev, hybrid đạt R@3 1,00 và dense 0,95; ở đây thấp hơn (0,80 và 0,87). Hybrid không tìm thấy bài đúng trong top 10 ở `tv-01` ("My brother are 18 years old…", bài *be*) và `tv-25` (câu bị động hỏi bằng tình huống); `tv-07`, `tv-11` xếp hạng 7–8. Không gọi LLM, không ghi vào `experiments/`.

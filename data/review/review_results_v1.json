@@ -4470,6 +4470,404 @@
         }
       ],
       "replaced_sha256": []
+    },
+    "TRUY_VAN_DOC_LAP.xlsx": {
+      "xlsx_sha256": "837de2c3317541c11a4a50a6fd34d276608517a234fbe7758bc14b38de54da03",
+      "imported_at": "2026-12-12T13:34:01+00:00",
+      "draft_sha256": "d20bb689f3d7025c8eb222629334d8a525b74e9deefde8703bd3a4d39ef7765d",
+      "rows": [
+        {
+          "id": "tv-01",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "đúng/sai",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "My brother are 18 years old. Câu này sai ở đâu vậy?",
+            "bai_dap_an": "gram-en-a1-be-001 | The verb be: am, is, and are",
+            "ghi_chu": "đúng/sai"
+          }
+        },
+        {
+          "id": "tv-02",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "thuật ngữ",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Vì sao trong câu nói về thói quen, he/she/it thường làm động từ thêm -s hoặc -es?",
+            "bai_dap_an": "gram-en-a1-present-simple-002 | Present simple for routines",
+            "ghi_chu": "thuật ngữ"
+          }
+        },
+        {
+          "id": "tv-03",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "so sánh",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "a và an chọn theo chữ cái đầu hay theo âm đầu khi đọc từ phía sau?",
+            "bai_dap_an": "gram-en-a1-articles-003 | A, an, and the",
+            "ghi_chu": "so sánh"
+          }
+        },
+        {
+          "id": "tv-04",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "đúng/sai",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "I have three childs có đúng không, hay số nhiều của child phải viết khác?",
+            "bai_dap_an": "gram-en-a1-plurals-004 | Regular plural nouns",
+            "ghi_chu": "đúng/sai"
+          }
+        },
+        {
+          "id": "tv-05",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "thuật ngữ",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "There is và there are dựa vào danh từ số ít hay số nhiều để chọn vậy?",
+            "bai_dap_an": "gram-en-a1-there-be-005 | There is and there are",
+            "ghi_chu": "thuật ngữ"
+          }
+        },
+        {
+          "id": "tv-06",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "so sánh",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Vì sao nói on Friday nhưng lại nói at 7 o'clock, cách chọn giới từ thời gian thế nào?",
+            "bai_dap_an": "gram-en-a1-prepositions-time-016 | Prepositions of time: in, on, and at",
+            "ghi_chu": "so sánh"
+          }
+        },
+        {
+          "id": "tv-07",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "thuật ngữ",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Khi mô tả đồ vật ở phía sau, phía trước hoặc ở giữa hai thứ khác thì dùng giới từ vị trí nào?",
+            "bai_dap_an": "gram-en-a1-prepositions-place-017 | Prepositions of place: in, on, at, under, next to",
+            "ghi_chu": "thuật ngữ"
+          }
+        },
+        {
+          "id": "tv-08",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "tình huống",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Muốn viết 'đây là xe của chị gái tôi' thì viết my sister car hay my sister's car?",
+            "bai_dap_an": "gram-en-a1-possessives-018 | Possessive adjectives and 's",
+            "ghi_chu": "tình huống"
+          }
+        },
+        {
+          "id": "tv-09",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "tình huống",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Trong buổi học bơi, muốn nói 'em biết bơi nhưng không biết lặn' thì dùng can/can't thế nào?",
+            "bai_dap_an": "gram-en-a1-can-ability-019 | Can and can't for ability",
+            "ghi_chu": "tình huống"
+          }
+        },
+        {
+          "id": "tv-10",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "thuật ngữ",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Các từ always, usually, sometimes thường đứng ở vị trí nào trong câu tiếng Anh?",
+            "bai_dap_an": "gram-en-a1-frequency-adverbs-021 | Adverbs of frequency: always, usually, sometimes, never",
+            "ghi_chu": "thuật ngữ"
+          }
+        },
+        {
+          "id": "tv-11",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "tình huống",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Hôm qua mình mua một cái ba lô mới, động từ buy phải đổi thành dạng nào?",
+            "bai_dap_an": "gram-en-a2-past-simple-006 | Past simple: regular and irregular verbs",
+            "ghi_chu": "tình huống"
+          }
+        },
+        {
+          "id": "tv-12",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "đúng/sai",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "The baby sleeping now. Viết thế này đã đúng chưa hay còn thiếu gì?",
+            "bai_dap_an": "gram-en-a2-present-continuous-007 | Present continuous for actions happening now",
+            "ghi_chu": "đúng/sai"
+          }
+        },
+        {
+          "id": "tv-13",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "so sánh",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Vì sao không nói an advice mà lại nói a piece of advice? Hai cách này khác nhau thế nào?",
+            "bai_dap_an": "gram-en-a2-count-noncount-008 | Countable and uncountable nouns",
+            "ghi_chu": "so sánh"
+          }
+        },
+        {
+          "id": "tv-14",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "thuật ngữ",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Tính từ good khi chuyển sang dạng so sánh hơn thì thêm -er hay đổi thành một từ khác?",
+            "bai_dap_an": "gram-en-a2-comparatives-009 | Comparative adjectives",
+            "ghi_chu": "thuật ngữ"
+          }
+        },
+        {
+          "id": "tv-15",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "so sánh; bài liên quan: gram-en-a2-will-future-024 | Will for predictions, offers, and quick decisions",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Khi đã có dự định từ trước, còn khi vừa quyết định ngay lúc nói, nên phân biệt going to với will ra sao?",
+            "bai_dap_an": "gram-en-a2-going-to-010 | Be going to for plans and predictions",
+            "ghi_chu": "so sánh; bài liên quan: gram-en-a2-will-future-024 | Will for predictions, offers, and quick decisions"
+          }
+        },
+        {
+          "id": "tv-16",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "tình huống",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Muốn hỏi bạn mình đã từng thử món ăn này lần nào chưa thì đặt câu tiếng Anh thế nào?",
+            "bai_dap_an": "gram-en-a2-present-perfect-011 | Present perfect for life experience",
+            "ghi_chu": "tình huống"
+          }
+        },
+        {
+          "id": "tv-17",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "thuật ngữ",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Was/were cộng với động từ -ing diễn tả hành động ở thời điểm nào trong quá khứ?",
+            "bai_dap_an": "gram-en-a2-past-continuous-023 | Past continuous",
+            "ghi_chu": "thuật ngữ"
+          }
+        },
+        {
+          "id": "tv-18",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "đúng/sai",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "I will to call you tonight có đúng không? Sau will có cần thêm to không?",
+            "bai_dap_an": "gram-en-a2-will-future-024 | Will for predictions, offers, and quick decisions",
+            "ghi_chu": "đúng/sai"
+          }
+        },
+        {
+          "id": "tv-19",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "so sánh",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Vì sao sau enjoy dùng V-ing nhưng sau decide lại dùng to V?",
+            "bai_dap_an": "gram-en-a2-verb-patterns-025 | Verb patterns: -ing or to-infinitive",
+            "ghi_chu": "so sánh"
+          }
+        },
+        {
+          "id": "tv-20",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "đúng/sai",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "He drives very careful có đúng ngữ pháp không, hay phải đổi careful thành dạng khác?",
+            "bai_dap_an": "gram-en-a2-adverbs-manner-026 | Adverbs of manner",
+            "ghi_chu": "đúng/sai"
+          }
+        },
+        {
+          "id": "tv-21",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "so sánh",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "I have visited Hue và I visited Hue last summer khác nhau thế nào về ý nghĩa thời gian?",
+            "bai_dap_an": "gram-en-b1-present-perfect-past-012 | Present perfect and past simple",
+            "ghi_chu": "so sánh"
+          }
+        },
+        {
+          "id": "tv-22",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "so sánh",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Mustn't và don't have to khác nhau thế nào: một cái là bị cấm còn một cái là không bắt buộc đúng không?",
+            "bai_dap_an": "gram-en-b1-modals-013 | Must, have to, and should",
+            "ghi_chu": "so sánh"
+          }
+        },
+        {
+          "id": "tv-23",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "tình huống",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Nếu chuyến xe bị trễ thì tôi sẽ gọi cho bạn, câu này viết If the bus will be late hay If the bus is late?",
+            "bai_dap_an": "gram-en-b1-first-conditional-014 | First conditional",
+            "ghi_chu": "tình huống"
+          }
+        },
+        {
+          "id": "tv-24",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "thuật ngữ",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Câu If I had more free time, I would learn guitar thường dùng để nói tình huống có thật hay giả định?",
+            "bai_dap_an": "gram-en-b1-second-conditional-027 | Second conditional",
+            "ghi_chu": "thuật ngữ"
+          }
+        },
+        {
+          "id": "tv-25",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "tình huống",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Câu People clean this road every morning, nếu muốn nhấn mạnh con đường được dọn mỗi sáng thì chuyển thế nào?",
+            "bai_dap_an": "gram-en-b1-passive-voice-028 | The passive voice: present and past simple",
+            "ghi_chu": "tình huống"
+          }
+        },
+        {
+          "id": "tv-26",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "đúng/sai",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "My teacher said me that the test was easy. Cách dùng said trong câu gián tiếp này có đúng không?",
+            "bai_dap_an": "gram-en-b1-reported-speech-029 | Reported speech: statements",
+            "ghi_chu": "đúng/sai"
+          }
+        },
+        {
+          "id": "tv-27",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "so sánh; bài liên quan: gram-en-a2-past-simple-006 | Past simple: regular and irregular verbs",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "I used to live here và I lived here đều nói về quá khứ, vậy used to nhấn mạnh điều gì khác?",
+            "bai_dap_an": "gram-en-b1-used-to-030 | Used to for past habits and states",
+            "ghi_chu": "so sánh; bài liên quan: gram-en-a2-past-simple-006 | Past simple: regular and irregular verbs"
+          }
+        },
+        {
+          "id": "tv-28",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "tình huống",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Lúc tôi đến nhà ga thì tàu đã rời đi rồi, làm sao thể hiện việc tàu rời đi trước bằng tiếng Anh?",
+            "bai_dap_an": "gram-en-b1-past-perfect-031 | Past perfect",
+            "ghi_chu": "tình huống"
+          }
+        },
+        {
+          "id": "tv-29",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "đúng/sai",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "This room isn't enough big for six people có đúng không? Enough nên đặt ở đâu với tính từ?",
+            "bai_dap_an": "gram-en-b1-too-enough-032 | Too and enough",
+            "ghi_chu": "đúng/sai"
+          }
+        },
+        {
+          "id": "tv-30",
+          "reviewer": "LAN (viết dựa trên bản ChatGPT soạn)",
+          "date": null,
+          "decision": "",
+          "edit": "tình huống",
+          "answers": {
+            "nguoi_viet": "LAN (viết dựa trên bản ChatGPT soạn)",
+            "truy_van": "Muốn diễn tả quy luật 'cây sẽ chết nếu không được tưới nước' thì dùng cấu trúc câu điều kiện nào?",
+            "bai_dap_an": "gram-en-b1-zero-conditional-033 | Zero conditional",
+            "ghi_chu": "tình huống"
+          }
+        }
+      ],
+      "replaced_sha256": []
     }
   },
   "summary": {
@@ -4569,7 +4967,8 @@
         0.0059,
         0.1667
       ]
-    }
+    },
+    "own_queries": 30
   },
   "adjudications": {
     "name": "adjudications_v1",
