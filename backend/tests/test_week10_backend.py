@@ -169,23 +169,31 @@ def test_week10_api_vocab_dictation_flags_today_and_export_delete_isolation(clie
     r_flag_b = client.post("/api/v1/dictation/flag", headers=headers_b, json={"pair_id": pair_id, "reason": "Câu lạ"})
     assert r_flag_b.status_code == 201 and r_flag_b.json()["hidden_globally"] is True
 
-    # 3) DailyPlan: chưa đủ bước tối thiểu → 409; làm đủ → 200
+    # 3) DailyPlan: chưa làm đủ BƯỚC TRONG KẾ HOẠCH → 409; làm đúng các bước đó → 200
     r_today = client.get("/api/v1/today", headers=headers_a)
     assert r_today.status_code == 200
-    # A mới làm 2 hoạt động (1 vocab + 1 dictation), nếu min=3 → 409
-    r_comp_early = client.post("/api/v1/today/complete", headers=headers_a)
-    if r_today.json()["min_steps_to_complete"] > 2:
-        assert r_comp_early.status_code == 409
-        # Làm thêm 1 từ nữa để đủ 3 bước
-        assert client.post("/api/v1/vocab/review", headers=headers_a, json={"word": cards[1]["word"], "remembered": True}).status_code == 200
-        assert client.post("/api/v1/today/complete", headers=headers_a).status_code == 200
+    plan = r_today.json()
+    min_req = max(1, plan["min_steps_to_complete"])
+    if plan["completed_steps"] < min_req:
+        assert client.post("/api/v1/today/complete", headers=headers_a).status_code == 409
+    todo = [st for st in plan["steps"] if not st["completed"] and st["kind"] in ("vocab", "dictation")]
+    for st in todo[: max(0, min_req - plan["completed_steps"])]:
+        if st["kind"] == "vocab":
+            r = client.post("/api/v1/vocab/review", headers=headers_a, json={"word": st["ref_id"], "remembered": True})
+            assert r.status_code == 200
+        else:
+            r = client.post("/api/v1/dictation/submit", headers=headers_a, json={"pair_id": st["ref_id"], "user_text": "x", "listen_count": 1})
+            assert r.status_code == 201
+    plan = client.get("/api/v1/today", headers=headers_a).json()
+    assert plan["completed_steps"] >= min_req
+    assert client.post("/api/v1/today/complete", headers=headers_a).status_code == 200
 
     # 4) Export có đủ 5 bảng mới; xóa tài khoản A xóa sạch dữ liệu của A, KHÔNG ảnh hưởng B
     exp = client.get("/api/v1/account/export", headers=headers_a).json()
     for key in ("vocab_progress", "dictation_attempts", "dictation_flags", "story_pack_attempts", "daily_plan_completions"):
         assert key in exp
     assert len(exp["vocab_progress"]) >= 1
-    assert len(exp["dictation_attempts"]) == 1
+    assert len(exp["dictation_attempts"]) >= 1
 
     # B làm 1 từ để xác nhận không bị ảnh hưởng khi A xóa tài khoản
     assert client.post("/api/v1/vocab/review", headers=headers_b, json={"word": word, "remembered": False}).status_code == 200

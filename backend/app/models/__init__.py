@@ -10,6 +10,7 @@ from app.models.teacher import TeacherSession, TeacherTurn
 from app.models.user import User
 from app.models.week10 import (
     DailyPlanCompletion,
+    DailyPlanSnapshot,
     DictationAttempt,
     DictationFlag,
     StoryPackAttempt,
@@ -17,7 +18,7 @@ from app.models.week10 import (
 )
 
 __all__ = [
-    "ChatMessageRow", "ChatSession", "DailyPlanCompletion", "DictationAttempt", "DictationFlag",
+    "ChatMessageRow", "ChatSession", "DailyPlanCompletion", "DailyPlanSnapshot", "DictationAttempt", "DictationFlag",
     "ErrorEvent", "Exercise", "ExerciseAttempt", "Feedback", "InviteCodeUsage", "LlmUsage",
     "ReviewItem", "StoryPackAttempt", "TopicMastery", "LearnerProfile", "PlacementResult",
     "Question", "TeacherSession", "TeacherTurn", "User", "VocabProgress",

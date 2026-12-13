@@ -5,6 +5,7 @@
  */
 export const COPY = {
   CONTENT_PREPARING: 'Phần này đang được chuẩn bị. Bạn quay lại sau nhé!',
+  VOCAB_DAILY_DONE: (n: number) => `Hôm nay bạn đã học đủ ${n} từ mới rồi. Mai quay lại học tiếp nhé!`,
   TRY_AGAIN_GENTLE: 'Chưa đúng lắm, mình thử lại nhé!',
   ALMOST_THERE: 'Gần đúng rồi, cố thêm một chút nhé!',
   WELL_DONE: 'Tuyệt vời! Bạn làm tốt lắm!',

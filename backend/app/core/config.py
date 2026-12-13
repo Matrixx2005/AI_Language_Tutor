@@ -124,6 +124,9 @@ class Settings(BaseSettings):
     week10_action_per_minute: int = Field(default=30, ge=0, le=1000)
     # Tuần 11B: ẩn nội dung mở rộng Tuần 10 chưa duyệt (mặc định false; chỉ bật true trên máy dev).
     show_unreviewed_content: bool = False
+    # Sau đăng ký – sản phẩm: người học adult/teen được thấy nội dung Tuần 10 chưa duyệt (từ vựng, chép chính tả, gói bài);
+    # nhóm tuổi child chỉ thấy nội dung đã duyệt trừ khi SHOW_UNREVIEWED_CONTENT=true.
+    show_unreviewed_content_adults: bool = True
     # Tuần 11B (Hướng 2): tách cờ riêng cho ngân hàng bài tập cốt lõi đã qua validator.
     # Mặc định true trong giai đoạn chưa duyệt hết 162 bài; đặt false khi đã duyệt xong để chỉ phục vụ bài approved.
     show_unreviewed_exercises: bool = True
@@ -137,16 +140,16 @@ class Settings(BaseSettings):
     exercise_prefer_rule_graded: Literal["auto", "true", "false"] = "auto"
     review_daily_cap: int = Field(default=15, ge=1, le=200)  # C2: số bài ôn tối đa mỗi ngày
     learner_context_in_tutor: bool = True  # C5: thêm hồ sơ người học ngắn vào prompt gia sư
-    # Tuần 13 (sau đăng ký – sản phẩm, KHÔNG thuộc thí nghiệm). Mặc định TẮT; đường eval luôn ép tắt (scripts/eval_freeze.py).
+    # Tuần 13 (sau đăng ký – sản phẩm, KHÔNG thuộc thí nghiệm). Đường eval luôn ép tắt (scripts/eval_freeze.py).
     # A2: thẻ ngữ cảnh người học THAY khối C5 trong prompt gia sư khi bật.
     personalized_context: bool = False
     # B2: giáo viên ảo (hội thoại nhiều lượt, bản chữ); B1: nói chuyện tự do (luôn tắt với nhóm tuổi child).
-    teacher_enabled: bool = False
+    teacher_enabled: bool = True  # bật mặc định từ 2026-12-13 (chủ dự án quyết định); eval vẫn ép tắt
     teacher_free_topic: bool = False
     teacher_per_minute: int = Field(default=10, ge=0, le=1000)  # tạo phiên + gửi lượt, mỗi người mỗi phút (0 = tắt)
-    # Tuần 13 – Lượt 2 (sau đăng ký – sản phẩm, KHÔNG thuộc thí nghiệm). Mặc định TẮT; đường eval luôn ép tắt.
-    weakness_report_enabled: bool = False
-    weekly_letter_enabled: bool = False
+    # Tuần 13 – Lượt 2 (sau đăng ký – sản phẩm, KHÔNG thuộc thí nghiệm). Bật mặc định từ 2026-12-13; đường eval luôn ép tắt.
+    weakness_report_enabled: bool = True
+    weekly_letter_enabled: bool = True
     adaptive_placement: bool = False
     report_per_minute: int = Field(default=30, ge=0, le=1000)
     exercise_independent_check: bool = True  # script sinh: LLM giải bài không kèm đáp án để đối chiếu

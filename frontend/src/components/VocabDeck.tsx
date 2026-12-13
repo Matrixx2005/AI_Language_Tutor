@@ -92,7 +92,11 @@ export function VocabDeck() {
       {!current ? (
         <div className="brick-card space-y-3 p-6 text-center">
           <p className="font-display text-lg font-extrabold text-[var(--base-text)]">
-            {cards.length === 0 ? COPY.CONTENT_PREPARING : 'Bạn đã học hết thẻ từ vựng trong phiên này!'}
+            {cards.length > 0
+              ? 'Bạn đã học hết thẻ từ vựng trong phiên này!'
+              : summary && (summary.new_today ?? 0) >= summary.daily_new_limit
+                ? COPY.VOCAB_DAILY_DONE(summary.daily_new_limit)
+                : COPY.CONTENT_PREPARING}
           </p>
           <button type="button" onClick={load} className="brick-btn brick-btn--blue">Tải lại danh sách</button>
         </div>

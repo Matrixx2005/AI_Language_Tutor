@@ -104,3 +104,25 @@ class DailyPlanCompletion(Base):
     steps_completed: Mapped[int] = mapped_column(Integer)
     steps_total: Mapped[int] = mapped_column(Integer)
     completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.clock_timestamp())
+
+
+class DailyPlanSnapshot(Base):
+    """Kế hoạch "Bài hôm nay" được CHỐT lần đầu tạo trong ngày (sau đăng ký – sản phẩm, 2026-12-13).
+
+    Trước đây kế hoạch được tính lại mỗi lần tải trang nên làm xong một bước có thể làm bước đó biến mất
+    (ví dụ học xong từ mới thì từ đó không còn là "từ mới"). Chốt các bước để tiến độ và huy hiệu đo đúng kế hoạch.
+    """
+
+    __tablename__ = "daily_plan_snapshots"
+    __table_args__ = (
+        UniqueConstraint("user_id", "language_code", "plan_date", name="uq_daily_plan_snapshot_user_lang_date"),
+    )
+
+    snapshot_id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4, server_default=text("gen_random_uuid()"))
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_id", ondelete="RESTRICT"))
+    language_code: Mapped[str] = mapped_column(String(CODE), server_default="en")
+    plan_date: Mapped[str] = mapped_column(String(10))  # YYYY-MM-DD theo USER_TIMEZONE
+    steps: Mapped[Any] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))  # PlanStep.to_dict() bỏ "completed"
+    estimated_minutes: Mapped[float] = mapped_column(Float, server_default="0")
+    min_steps_to_complete: Mapped[int] = mapped_column(Integer, server_default="0")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.clock_timestamp())

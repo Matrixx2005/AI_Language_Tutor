@@ -316,12 +316,16 @@ def reports_on(client, monkeypatch):
     return _apply
 
 
-def test_flags_default_off_and_eval_forces_off(client, register_and_login, monkeypatch):
+def test_flags_default_on_off_closes_routes_and_eval_forces_off(client, register_and_login, monkeypatch):
     import eval_freeze
+    from app.core.config import Settings
 
-    default_s = get_settings()
-    assert default_s.weakness_report_enabled is False
-    assert default_s.weekly_letter_enabled is False
+    # Bật mặc định từ 2026-12-13 (chủ dự án quyết định); khi tắt thì route đóng; đường eval luôn ép tắt.
+    assert Settings.model_fields["weakness_report_enabled"].default is True
+    assert Settings.model_fields["weekly_letter_enabled"].default is True
+    default_s = get_settings().model_copy(update={"weakness_report_enabled": False, "weekly_letter_enabled": False})
+    for mod in ("app.services.reports", "app.api.routes.system"):
+        monkeypatch.setattr(f"{mod}.get_settings", lambda: default_s)
 
     h = register_and_login("rep-off@example.com")
     assert client.get("/api/v1/learn/weakness-report", headers=h).status_code == 404

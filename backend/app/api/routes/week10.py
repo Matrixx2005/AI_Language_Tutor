@@ -134,12 +134,12 @@ def list_packs(
     user: CurrentUser,
     level: Annotated[str | None, Query(max_length=8)] = None,
 ) -> list[dict]:
-    return svc.list_story_packs(level=level)
+    return svc.list_story_packs(level=level, user=user)
 
 
 @router.get("/packs/{pack_id}")
 def get_pack(pack_id: str, user: CurrentUser) -> dict:
-    return svc.get_story_pack_public(pack_id)
+    return svc.get_story_pack_public(pack_id, user)
 
 
 @router.post("/packs/{pack_id}/quiz", status_code=status.HTTP_201_CREATED)

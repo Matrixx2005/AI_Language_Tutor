@@ -40,7 +40,7 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
 
   if (!plan || plan.steps.length === 0) return null
 
-  const canComplete = !plan.completed_today && plan.actual_actions_today >= plan.min_steps_to_complete
+  const canComplete = !plan.completed_today && plan.completed_steps >= Math.max(1, plan.min_steps_to_complete)
   const nextStep = plan.steps.find((s) => !s.completed) ?? plan.steps[0]
 
   function openControl(step: DailyPlanStep, label: string, className: string, ariaLabel?: string) {

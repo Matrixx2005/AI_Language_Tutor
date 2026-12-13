@@ -22,6 +22,7 @@ from app.models import (
     ChatMessageRow,
     ChatSession,
     DailyPlanCompletion,
+    DailyPlanSnapshot,
     DictationAttempt,
     DictationFlag,
     ErrorEvent,
@@ -52,6 +53,10 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
 
     _delete("feedback", delete(Feedback).where(Feedback.user_id == uid))
     _delete("daily_plan_completions", delete(DailyPlanCompletion).where(DailyPlanCompletion.user_id == uid))
+    from app.services.week10 import _snapshot_table_ready
+
+    if _snapshot_table_ready(session):
+        _delete("daily_plan_snapshots", delete(DailyPlanSnapshot).where(DailyPlanSnapshot.user_id == uid))
     _delete("story_pack_attempts", delete(StoryPackAttempt).where(StoryPackAttempt.user_id == uid))
     _delete("dictation_flags", delete(DictationFlag).where(DictationFlag.user_id == uid))
     _delete("dictation_attempts", delete(DictationAttempt).where(DictationAttempt.user_id == uid))
@@ -122,6 +127,13 @@ def export_account_data(session: Session, user: User) -> dict:
                        "created_at": _iso(t.created_at)} for t in turns],
         })
     daily_rows = list(session.scalars(select(DailyPlanCompletion).where(DailyPlanCompletion.user_id == uid).order_by(DailyPlanCompletion.completed_at.asc())))
+    from app.services.week10 import _snapshot_table_ready
+
+    snapshot_rows = (
+        list(session.scalars(select(DailyPlanSnapshot).where(DailyPlanSnapshot.user_id == uid).order_by(DailyPlanSnapshot.plan_date.asc())))
+        if _snapshot_table_ready(session)
+        else []
+    )
 
     return {
         "format": "ai-language-tutor-export-v1",
@@ -194,5 +206,10 @@ def export_account_data(session: Session, user: User) -> dict:
         "daily_plan_completions": [
             {"plan_date": dp.plan_date, "steps_completed": dp.steps_completed, "steps_total": dp.steps_total, "completed_at": _iso(dp.completed_at)}
             for dp in daily_rows
+        ],
+        "daily_plan_snapshots": [
+            {"plan_date": sp.plan_date, "language_code": sp.language_code, "steps": sp.steps,
+             "min_steps_to_complete": sp.min_steps_to_complete, "created_at": _iso(sp.created_at)}
+            for sp in snapshot_rows
         ],
     }

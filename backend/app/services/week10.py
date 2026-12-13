@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 import uuid
 from collections import Counter
@@ -10,6 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core import limits as limits_module
@@ -29,6 +31,7 @@ from app.learning.recommendations import (
 )
 from app.models import (
     DailyPlanCompletion,
+    DailyPlanSnapshot,
     DictationAttempt,
     DictationFlag,
     ErrorEvent,
@@ -42,6 +45,8 @@ from app.models import (
     VocabProgress,
 )
 from app.retrieval.extended import TatoebaPair, load_ngsl, load_tatoeba
+
+logger = logging.getLogger(__name__)
 
 VOCAB_GLOSSES_PATH = PROJECT_ROOT / "data" / "extended" / "vocab_glosses_vi.json"
 APPROX_LEVEL_NOTE = "Ánh xạ xấp xỉ theo tần suất NGSL, không phải CEFR chính thức."
@@ -100,6 +105,21 @@ def _vocab_example_index() -> dict[str, list[TatoebaPair]]:
 def _is_content_approved(status: str | None, show_unreviewed: bool) -> bool:
     """Tuần 11B: khi show_unreviewed=False, CHỈ phục vụ nội dung review_status == 'approved'."""
     return show_unreviewed or status == "approved"
+
+
+def show_unreviewed_for(user: User | None) -> bool:
+    """Nội dung Tuần 10 chưa duyệt có được hiện cho người này không.
+
+    SHOW_UNREVIEWED_CONTENT=true: hiện cho mọi người. Ngoài ra SHOW_UNREVIEWED_CONTENT_ADULTS=true (mặc định) cho phép
+    nhóm adult/teen; nhóm child (và khi không rõ người dùng) chỉ thấy nội dung đã duyệt.
+    """
+    settings = get_settings()
+    if settings.show_unreviewed_content:
+        return True
+    if user is None or not settings.show_unreviewed_content_adults:
+        return False
+    age = getattr(getattr(user, "profile", None), "age_group", None) or "child"
+    return age in ("adult", "teen")
 
 
 def _build_vocab_card(
@@ -170,7 +190,7 @@ def get_new_vocab_cards(db: Session, user: User, limit: int | None = None) -> li
     glosses = load_vocab_glosses()
     ex_idx = _vocab_example_index()
     target_level = _level(user)
-    show_unreviewed = settings.show_unreviewed_content
+    show_unreviewed = show_unreviewed_for(user)
 
     # Ưu tiên từ đã có nghĩa tiếng Việt và cùng mức xấp xỉ
     ordered_words = sorted(ngsl.items(), key=lambda kv: (0 if kv[0] in glosses else 1, 0 if ngsl_approx_level(kv[1]) == target_level else 1, kv[1]))
@@ -193,7 +213,7 @@ def get_new_vocab_cards(db: Session, user: User, limit: int | None = None) -> li
 def get_due_vocab_cards(db: Session, user: User, limit: int = 20) -> list[dict]:
     lang = _lang(user)
     settings = get_settings()
-    show_unreviewed = settings.show_unreviewed_content
+    show_unreviewed = show_unreviewed_for(user)
     now = limits_module.utcnow()
     _, tomorrow = local_day_bounds(now, settings.user_timezone)
     rows = list(
@@ -301,15 +321,19 @@ def vocab_summary(db: Session, user: User) -> dict:
     due_today = sum(
         1 for r in rows
         if scheduler.is_due_today(r.due_at, now, settings.user_timezone)
-        and _vocab_word_visible(glosses.get(r.word), settings.show_unreviewed_content)
+        and _vocab_word_visible(glosses.get(r.word), show_unreviewed_for(user))
     )
     mastered = sum(1 for r in rows if r.due_at is None or r.box >= 4)
     profile_cap = getattr(user.profile, "vocab_daily_new_limit", None) or settings.vocab_default_daily_new
+    start, _ = local_day_bounds(now, settings.user_timezone)
+    # Cùng cách đếm với get_new_vocab_cards: đủ hạn mức thì hôm nay không còn thẻ mới.
+    new_today = sum(1 for r in rows if r.created_at is not None and r.created_at >= start)
     return {
         "total_started": len(rows),
         "mastered": mastered,
         "due_today": due_today,
         "daily_new_limit": profile_cap,
+        "new_today": new_today,
     }
 
 
@@ -333,7 +357,7 @@ def _hidden_dictation_ids(db: Session, user: User) -> set[str]:
 def safe_dictation_pool(db: Session, user: User, level: str | None = None) -> list[TatoebaPair]:
     hidden = _hidden_dictation_ids(db, user)
     target = level or _level(user)
-    show_unreviewed = get_settings().show_unreviewed_content
+    show_unreviewed = show_unreviewed_for(user)
     out: list[TatoebaPair] = []
     for pair in load_tatoeba():
         if pair.pair_id in hidden:
@@ -609,6 +633,7 @@ def get_today_plan(db: Session, user: User) -> dict:
         has_completed_placement=has_placement,
         lesson_graph=graph,
     )
+    plan_dict = _pin_today_plan(db, user, lang, plan_date, plan.to_dict(), done_refs)
     already = db.scalar(
         select(DailyPlanCompletion).where(
             DailyPlanCompletion.user_id == user.user_id,
@@ -627,7 +652,88 @@ def get_today_plan(db: Session, user: User) -> dict:
         "plan_date": plan_date,
         "completed_today": already is not None,
         "actual_actions_today": actual_actions_today,
-        **plan.to_dict(),
+        **plan_dict,
+    }
+
+
+_SNAPSHOT_TABLE_READY = False
+
+
+def _snapshot_table_ready(db: Session) -> bool:
+    """Bảng `daily_plan_snapshots` có chưa (migration a8c3d5e7f901). Chỉ nhớ kết quả CÓ."""
+    global _SNAPSHOT_TABLE_READY
+    if _SNAPSHOT_TABLE_READY:
+        return True
+    from sqlalchemy import inspect as sa_inspect
+
+    try:
+        ready = sa_inspect(db.connection()).has_table("daily_plan_snapshots")
+    except Exception:  # pragma: no cover - lỗi kết nối thì để luồng chính tự báo
+        ready = False
+    if ready:
+        _SNAPSHOT_TABLE_READY = True
+    else:
+        logger.warning("Chưa có bảng daily_plan_snapshots — Bài hôm nay tính lại mỗi lần tải. Chạy: alembic upgrade head")
+    return ready
+
+
+def _apply_done(steps: list[dict], done_refs: set[str]) -> list[dict]:
+    out = []
+    for st in steps:
+        st = dict(st)
+        st["completed"] = bool(st.get("completed")) or f"{st.get('kind')}:{st.get('ref_id')}" in done_refs
+        out.append(st)
+    return out
+
+
+def _pin_today_plan(db: Session, user: User, lang: str, plan_date: str, fresh: dict, done_refs: set[str]) -> dict:
+    """Chốt kế hoạch của ngày: lần tải đầu tiên lưu danh sách bước, các lần sau dùng lại đúng danh sách đó.
+
+    Nhờ vậy bước đã làm (ví dụ thẻ từ đã học, bài đã nộp) không biến mất khỏi kế hoạch, và huy hiệu
+    chỉ tính khi làm xong đủ số BƯỚC CỦA KẾ HOẠCH — không phải bất kỳ hoạt động nào.
+    Nếu chưa chạy migration thì giữ cách cũ (tính lại mỗi lần), không lỗi 500.
+    """
+    if not _snapshot_table_ready(db):
+        return fresh
+    snap = db.scalar(
+        select(DailyPlanSnapshot).where(
+            DailyPlanSnapshot.user_id == user.user_id,
+            DailyPlanSnapshot.language_code == lang,
+            DailyPlanSnapshot.plan_date == plan_date,
+        )
+    )
+    if snap is None:
+        stored = [{k: v for k, v in st.items() if k != "completed"} for st in fresh["steps"]]
+        snap = DailyPlanSnapshot(
+            user_id=user.user_id,
+            language_code=lang,
+            plan_date=plan_date,
+            steps=stored,
+            estimated_minutes=float(fresh["estimated_minutes"]),
+            min_steps_to_complete=int(fresh["min_steps_to_complete"]),
+        )
+        db.add(snap)
+        try:
+            db.commit()
+        except IntegrityError:
+            # Hai yêu cầu cùng lúc: yêu cầu kia đã lưu trước, dùng bản của nó.
+            db.rollback()
+            snap = db.scalar(
+                select(DailyPlanSnapshot).where(
+                    DailyPlanSnapshot.user_id == user.user_id,
+                    DailyPlanSnapshot.language_code == lang,
+                    DailyPlanSnapshot.plan_date == plan_date,
+                )
+            )
+            if snap is None:  # pragma: no cover
+                return fresh
+    steps = _apply_done(list(snap.steps or []), done_refs)
+    return {
+        "steps": steps,
+        "estimated_minutes": float(snap.estimated_minutes),
+        "min_steps_to_complete": int(snap.min_steps_to_complete),
+        "completed_steps": sum(1 for st in steps if st["completed"]),
+        "total_steps": len(steps),
     }
 
 
@@ -639,18 +745,19 @@ def complete_today_plan(db: Session, user: User) -> dict:
         return {"plan_date": plan["plan_date"], "completed": True, "already_completed": True}
 
     min_req = max(1, plan["min_steps_to_complete"])
-    if plan["actual_actions_today"] < min_req:
+    # Quy tắc huy hiệu: phải làm xong đủ số BƯỚC TRONG KẾ HOẠCH hôm nay (hoạt động ngoài kế hoạch không tính).
+    if plan["completed_steps"] < min_req:
         raise AppError(
             409,
             "daily_plan_incomplete",
-            f"Bạn cần hoàn thành ít nhất {min_req} hoạt động hôm nay trước khi đánh dấu xong Bài hôm nay (hiện có {plan['actual_actions_today']}).",
+            f"Bạn cần làm xong ít nhất {min_req} bước trong Bài hôm nay trước khi đánh dấu hoàn thành (hiện xong {plan['completed_steps']}).",
         )
 
     row = DailyPlanCompletion(
         user_id=user.user_id,
         language_code=lang,
         plan_date=plan["plan_date"],
-        steps_completed=max(plan["completed_steps"], plan["actual_actions_today"]),
+        steps_completed=plan["completed_steps"],
         steps_total=max(plan["total_steps"], min_req),
     )
     db.add(row)
@@ -661,8 +768,8 @@ def complete_today_plan(db: Session, user: User) -> dict:
 # ---------- A4: Gói bài ngắn (StoryPack) ----------
 
 
-def list_story_packs(level: str | None = None) -> list[dict]:
-    show_unreviewed = get_settings().show_unreviewed_content
+def list_story_packs(level: str | None = None, user: User | None = None) -> list[dict]:
+    show_unreviewed = show_unreviewed_for(user)
     packs = pack_fn.load_story_packs()
     out = []
     for p in packs:
@@ -682,9 +789,9 @@ def list_story_packs(level: str | None = None) -> list[dict]:
     return out
 
 
-def get_story_pack_public(pack_id: str) -> dict:
+def get_story_pack_public(pack_id: str, user: User | None = None) -> dict:
     """Chi tiết gói bài ngắn (KHÔNG trả đáp án quiz trước khi nộp)."""
-    show_unreviewed = get_settings().show_unreviewed_content
+    show_unreviewed = show_unreviewed_for(user)
     pack = next(
         (
             p for p in pack_fn.load_story_packs()
@@ -711,7 +818,7 @@ def get_story_pack_public(pack_id: str) -> dict:
 
 
 def submit_story_pack_quiz(db: Session, user: User, pack_id: str, answers: dict[str, str]) -> dict:
-    show_unreviewed = get_settings().show_unreviewed_content
+    show_unreviewed = show_unreviewed_for(user)
     pack = next(
         (
             p for p in pack_fn.load_story_packs()

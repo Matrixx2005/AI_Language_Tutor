@@ -11,9 +11,10 @@ from app.models import Exercise, ReviewItem, User
 from scripts import review_exercises_csv as csv_tool
 
 
-def _patch_flags(monkeypatch, *, content: bool, exercises: bool) -> None:
+def _patch_flags(monkeypatch, *, content: bool, exercises: bool, adults: bool = True) -> None:
     base = get_settings()
-    patched = base.model_copy(update={"show_unreviewed_content": content, "show_unreviewed_exercises": exercises})
+    patched = base.model_copy(update={"show_unreviewed_content": content, "show_unreviewed_exercises": exercises,
+                                      "show_unreviewed_content_adults": adults})
     monkeypatch.setattr("app.services.week10.get_settings", lambda: patched)
     monkeypatch.setattr("app.services.exercises.get_settings", lambda: patched)
     monkeypatch.setattr("app.services.learning.get_settings", lambda: patched)
@@ -36,7 +37,8 @@ def _make_ex(tag: str, *, val: str, rev: str) -> Exercise:
 
 
 def test_week10_content_hidden_by_default_and_shown_when_flag_true(client, register_and_login, monkeypatch):
-    headers = register_and_login("unrev_flag@example.com")
+    # Nhóm tuổi child: nội dung chưa duyệt luôn ẩn khi SHOW_UNREVIEWED_CONTENT=false (kể cả cờ adults bật).
+    headers = register_and_login("unrev_flag@example.com", age_group="child")
 
     assert get_settings().show_unreviewed_content is False
     assert get_settings().show_unreviewed_exercises is True
@@ -166,3 +168,22 @@ def test_csv_review_tool_dry_run_validation_and_no_bulk_approve(db_session):
     # 4) Không có cờ/lệnh duyệt tất cả trong script
     src = (csv_tool.ROOT / "scripts" / "review_exercises_csv.py").read_text(encoding="utf-8").lower()
     assert "--approve-all" not in src and "approve_all" not in src
+
+
+def test_adults_see_unreviewed_week10_content_children_do_not(client, register_and_login, monkeypatch):
+    """Sau đăng ký – sản phẩm (2026-12-13): adult/teen thấy gói bài, chép chính tả, từ mới chưa duyệt; child thì không."""
+    assert get_settings().model_fields["show_unreviewed_content_adults"].default is True
+    _patch_flags(monkeypatch, content=False, exercises=True, adults=True)
+    for age, visible in (("adult", True), ("teen", True), ("child", False)):
+        h = register_and_login(f"unrev-age-{age}@example.com", age_group="child" if age == "child" else "adult")
+        if age == "teen":  # đăng ký chỉ nhận adult/child; teen đặt qua hồ sơ
+            assert client.patch("/api/v1/profile/me", headers=h, json={"age_group": "teen"}).status_code == 200
+        assert (len(client.get("/api/v1/packs", headers=h).json()) > 0) is visible, age
+        assert (client.get("/api/v1/packs/pack-a2-02", headers=h).status_code == 200) is visible, age
+        assert (client.get("/api/v1/dictation/next", headers=h).status_code == 200) is visible, age
+        assert (len(client.get("/api/v1/vocab/new?limit=3", headers=h).json()) > 0) is visible, age
+    # Tắt cờ adults: người lớn cũng chỉ thấy nội dung đã duyệt.
+    _patch_flags(monkeypatch, content=False, exercises=True, adults=False)
+    h = register_and_login("unrev-age-adult-off@example.com", age_group="adult")
+    assert client.get("/api/v1/packs", headers=h).json() == []
+    assert client.get("/api/v1/dictation/next", headers=h).status_code == 404

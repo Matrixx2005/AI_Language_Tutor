@@ -72,7 +72,15 @@ def turn(client, headers, sid, content="I want rice."):
 
 # ---------- cờ tắt ----------
 
-def test_flag_off_feature_not_open(client, register_and_login, fake):
+def _flags_off(monkeypatch, **flags):
+    """Tắt cờ tường minh cho test hành vi "cờ tắt" (từ 2026-12-13 mặc định bật)."""
+    off = get_settings().model_copy(update=flags)
+    for mod in ("app.services.teacher", "app.services.reports", "app.api.routes.system"):
+        monkeypatch.setattr(f"{mod}.get_settings", lambda: off)
+
+
+def test_flag_off_feature_not_open(client, register_and_login, fake, monkeypatch):
+    _flags_off(monkeypatch, teacher_enabled=False, teacher_free_topic=False)
     h = register_and_login("t-off@example.com")
     for method, path, body in (("get", f"{API}/scenarios", None), ("post", f"{API}/sessions", {"scenario_id": "family"})):
         r = getattr(client, method)(path, headers=h, **({"json": body} if body else {}))

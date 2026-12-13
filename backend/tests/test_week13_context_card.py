@@ -153,9 +153,11 @@ def test_weak_lessons_only_below_threshold():
 
 # ---------- cờ cấu hình + đường eval ----------
 
-def test_flag_defaults_off():
-    for name in ("personalized_context", "teacher_enabled", "teacher_free_topic"):
+def test_flag_defaults():
+    for name in ("personalized_context", "teacher_free_topic"):
         assert Settings.model_fields[name].default is False, name
+    # Giáo viên ảo bật mặc định từ 2026-12-13 (chủ dự án quyết định); đường eval vẫn ép tắt (test dưới).
+    assert Settings.model_fields["teacher_enabled"].default is True
 
 
 def test_eval_path_forces_flags_off(monkeypatch):

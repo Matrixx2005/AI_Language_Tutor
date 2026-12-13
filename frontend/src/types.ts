@@ -371,6 +371,8 @@ export interface VocabSummary {
   mastered: number
   due_today: number
   daily_new_limit: number
+  /** Số từ mới đã bắt đầu hôm nay (đủ daily_new_limit thì hôm nay không còn thẻ mới). */
+  new_today?: number
 }
 
 export interface DictationItem {

@@ -323,7 +323,9 @@ def test_stuck_turn_may_ask_last_question_again(client, db_session, register_and
     assert len(fake.calls) == 1 and body["question_check"] == "ok"
 
 
-def test_flag_off_no_route(client, register_and_login, fake):
+def test_flag_off_no_route(client, register_and_login, fake, monkeypatch):
+    off = get_settings().model_copy(update={"teacher_enabled": False})
+    monkeypatch.setattr("app.services.teacher.get_settings", lambda: off)
     h = register_and_login("q-off@example.com")
     r = client.get(f"{API}/scenarios", headers=h)
     assert r.status_code == 404 and r.json()["error"]["code"] == "teacher_disabled"

@@ -20,7 +20,7 @@ GLOSSES = {
 
 @pytest.mark.parametrize("show_unreviewed", [False, True])
 def test_vocab_due_count_matches_visible_due_cards(client, register_and_login, db_session, monkeypatch, show_unreviewed):
-    patched = get_settings().model_copy(update={"show_unreviewed_content": show_unreviewed})
+    patched = get_settings().model_copy(update={"show_unreviewed_content": show_unreviewed, "show_unreviewed_content_adults": False})
     monkeypatch.setattr("app.services.week10.get_settings", lambda: patched)
     monkeypatch.setattr(week10, "load_vocab_glosses", lambda *a, **k: GLOSSES)
     email = f"vocab-count-{show_unreviewed}@example.com".lower()
@@ -37,3 +37,20 @@ def test_vocab_due_count_matches_visible_due_cards(client, register_and_login, d
     assert summary["due_today"] == len(words)
     assert words == (["family", "menu", "water"] if show_unreviewed else ["water"])
     assert summary["total_started"] == 3  # số từ đã bắt đầu vẫn đếm đủ
+
+
+def test_summary_reports_new_words_today_matching_daily_cap(client, register_and_login, db_session, monkeypatch):
+    """Đủ hạn mức từ mới hôm nay → /vocab/new trống và summary.new_today == daily_new_limit (giao diện báo "đã học đủ")."""
+    patched = get_settings().model_copy(update={"show_unreviewed_content": True})
+    monkeypatch.setattr("app.services.week10.get_settings", lambda: patched)
+    email = "vocab-cap@example.com"
+    headers = register_and_login(email)
+    user = db_session.scalar(select(User).where(User.email == email))
+    user.profile.vocab_daily_new_limit = 2
+    db_session.flush()
+    assert client.get("/api/v1/vocab/summary", headers=headers).json()["new_today"] == 0
+    for c in client.get("/api/v1/vocab/new", headers=headers).json()[:2]:
+        assert client.post("/api/v1/vocab/review", headers=headers, json={"word": c["word"], "remembered": True}).status_code == 200
+    summary = client.get("/api/v1/vocab/summary", headers=headers).json()
+    assert summary["new_today"] == 2 and summary["daily_new_limit"] == 2
+    assert client.get("/api/v1/vocab/new", headers=headers).json() == []
