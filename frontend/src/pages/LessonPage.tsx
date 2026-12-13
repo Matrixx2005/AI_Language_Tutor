@@ -4,8 +4,8 @@
  * Máy chủ chọn bài (/exercises/next đã xen kẽ dạng bài); client chỉ đếm, không chọn lại.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { CheckCircle2, Clock, Dumbbell, Home, MessageCircleQuestion, X } from 'lucide-react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { CheckCircle2, Clock, Dumbbell, Home, MessageCircleQuestion, RefreshCw, X } from 'lucide-react'
 import { api } from '../api/client'
 import { ExerciseRunner } from '../components/ExerciseRunner'
 import { QuickLessonCard } from '../components/QuickLessonCard'
@@ -15,14 +15,14 @@ import { BrickCard } from '../components/ui'
 import { COPY } from '../copy/vi'
 import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
-import { isTypingTarget, mayNeedAi, reasonText } from '../lib/exercises'
+import { isTypingTarget, mayNeedAi, reasonText, resultTone } from '../lib/exercises'
 import {
-  END_REASON_TEXT, isRepeat, LESSON_SIZE, lessonPathForTopic, practiceTopic, recordEntry, sessionErrorTypes, summarize,
-  type EndReason, type LessonEntry,
+  clearLesson, END_REASON_TEXT, isRepeat, LESSON_SIZE, lessonPathForTopic, loadLesson, practiceTopic, recordEntry, saveLesson,
+  sessionErrorTypes, sessionKey, summarize, type EndReason, type LessonEntry, type StoredLesson,
 } from '../lib/lessonSession'
 import { lessonTitle } from '../lib/progress'
 import { scrollAndFocus } from '../lib/scroll'
-import type { Exercise, QuickLessonCard as QuickLessonCardData } from '../types'
+import type { Attempt, Exercise, QuickLessonCard as QuickLessonCardData } from '../types'
 
 type Phase = 'loading' | 'ready' | 'error' | 'empty' | 'unavailable' | 'summary'
 
@@ -33,9 +33,12 @@ export function LessonPage() {
   const topic = params.get('topic')
   const exerciseParam = params.get('exercise')
   const navigate = useNavigate()
+  const location = useLocation()
   const { errorNames, lessons } = useLanguageInfo()
   const flow = useAttemptFlow()
-  const { reset } = flow
+  const { reset, restore } = flow
+  /** Khóa sessionStorage của lượt này (null = chưa biết người dùng → không lưu). */
+  const [storeKey, setStoreKey] = useState<string | null>(null)
 
   const [phase, setPhase] = useState<Phase>('loading')
   const [exercise, setExercise] = useState<Exercise | null>(null)
@@ -83,11 +86,95 @@ export function LessonPage() {
     }
   }, [exerciseParam, topic, reset])
 
+  /** Khôi phục lượt đã lưu: tổng kết, hoặc bài đang làm (kèm kết quả nếu đã nộp). Lời giải/nhận xét lấy lại từ lịch sử bài làm. */
+  const restoreSession = useCallback(async (saved: StoredLesson) => {
+    const seq = ++loadSeq.current
+    reset()
+    setPhase('loading')
+    let entriesNow = saved.entries
+    let attempt = saved.current?.attempt ?? null
+    const needHistory = attempt !== null || entriesNow.some((e) => resultTone(e.attempt) === 'pending')
+    if (needHistory) {
+      try {
+        const byId = new Map((await api.exerciseHistory()).map((a) => [a.attempt_id, a]))
+        // Bài đang chấm có thể đã chấm xong ở nơi khác (trang Lỗi của tôi).
+        entriesNow = entriesNow.map((e) => {
+          const fresh = byId.get(e.attempt.attempt_id)
+          return fresh && resultTone(e.attempt) === 'pending' ? { ...e, attempt: fresh } : e
+        })
+        if (attempt) attempt = byId.get(attempt.attempt_id) ?? attempt
+      } catch { /* dùng bản đã lưu */ }
+    }
+    if (seq !== loadSeq.current) return
+    setEntries(entriesNow)
+    if (saved.endReason) { setEndReason(saved.endReason); setPhase('summary'); return }
+    if (!saved.current) { void loadExercise(false, entriesNow); return }
+    try {
+      const ex = await api.getExercise(saved.current.exerciseId)
+      if (seq !== loadSeq.current) return
+      setExercise(ex)
+      setPhase('ready')
+      if (attempt) restore(attempt)
+    } catch {
+      if (seq !== loadSeq.current) return
+      void loadExercise(false, entriesNow)
+    }
+  }, [reset, restore, loadExercise])
+
   useEffect(() => {
+    let active = true
     setEntries([])
     setEndReason('complete')
-    void loadExercise(true, [])
+    // Quay lại bằng nút Back (từ /chat, /practice) hoặc tải lại trang: mục lịch sử này mang lessonResume → tiếp tục lượt cũ.
+    // Mở mới từ một link: bắt đầu lượt mới và xóa lượt cũ cùng khóa.
+    const resume = (location.state as { lessonResume?: boolean } | null)?.lessonResume === true
+    if (!resume) {
+      navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: { lessonResume: true } })
+      void loadExercise(true, [])
+    }
+    Promise.resolve().then(() => api.getMyProfile()).then((p) => p?.user_id ?? null).catch(() => null).then((userId) => {
+      if (!active) return
+      const key = userId ? sessionKey(userId, topic, exerciseParam) : null
+      if (!resume) {
+        if (key) clearLesson(key)
+        setStoreKey(key)
+        return
+      }
+      const saved = key ? loadLesson(key) : null
+      setStoreKey(key)
+      if (saved) void restoreSession(saved)
+      else void loadExercise(true, [])
+    })
+    return () => { active = false }
+    // Chỉ chạy lại khi đổi lượt (chủ điểm / bài mở đầu), không chạy lại khi thay state của mục lịch sử.
   }, [loadExercise])
+
+  // Lưu tiến độ lượt (không lưu đáp án). Chỉ lưu khi đang làm bài hoặc ở tổng kết.
+  useEffect(() => {
+    if (!storeKey) return
+    if (phase === 'summary') saveLesson(storeKey, { entries, current: null, endReason })
+    else if (phase === 'ready' && exercise) saveLesson(storeKey, { entries, current: { exerciseId: exercise.exercise_id, attempt: flow.result }, endReason: null })
+  }, [storeKey, phase, exercise, entries, endReason, flow.result])
+
+  const forget = useCallback(() => { if (storeKey) clearLesson(storeKey) }, [storeKey])
+
+  /** Chấm lại các bài còn chờ chấm ở tổng kết. Trả về số bài vẫn chưa chấm được. */
+  const regradePending = useCallback(async (): Promise<number> => {
+    let next = entries
+    let left = 0
+    for (const e of entries) {
+      if (resultTone(e.attempt) !== 'pending') continue
+      try {
+        const a: Attempt = await api.regradeAttempt(e.attempt.attempt_id)
+        if (a.grading_status === 'graded') next = recordEntry(next, { ...e, attempt: a })
+        else left += 1
+      } catch {
+        left += 1
+      }
+    }
+    setEntries(next)
+    return left
+  }, [entries])
 
   // Bài mới hiện ra: đưa focus về tiêu đề bài (trình đọc màn hình đọc "Bài 2/5").
   useEffect(() => { if (phase === 'ready') headingRef.current?.focus({ preventScroll: true }) }, [phase, exercise?.exercise_id])
@@ -143,7 +230,7 @@ export function LessonPage() {
   return (
     <div data-feature="learn" className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-2xl flex-col gap-5">
       <header className="flex items-center gap-3">
-        <Link to="/learn" className="ghost-button min-h-11 min-w-11 shrink-0" aria-label="Thoát lượt học, về trang Học">
+        <Link to="/learn" onClick={forget} className="ghost-button min-h-11 min-w-11 shrink-0" aria-label="Thoát lượt học, về trang Học">
           <X size={20} aria-hidden="true" />
         </Link>
         <div
@@ -167,7 +254,7 @@ export function LessonPage() {
       )}
 
       {phase === 'empty' && (
-        <EmptyState title="Chưa có bài phù hợp lúc này" action={<Link to="/learn" className="feature-button">Về trang Học</Link>}>
+        <EmptyState title="Chưa có bài phù hợp lúc này" action={<Link to="/learn" onClick={forget} className="feature-button">Về trang Học</Link>}>
           Ngân hàng bài tập chưa có bài cho lựa chọn này. Hãy thử chủ điểm khác hoặc trò chuyện với gia sư AI.
         </EmptyState>
       )}
@@ -178,7 +265,7 @@ export function LessonPage() {
           action={
             <div className="flex flex-wrap justify-center gap-3">
               <button type="button" className="feature-button" onClick={() => navigate(topic ? lessonPathForTopic(topic) : '/lesson', { replace: true })}>Làm bài khác</button>
-              <Link to="/learn" className="ghost-button">Về trang Học</Link>
+              <Link to="/learn" onClick={forget} className="ghost-button">Về trang Học</Link>
             </div>
           }
         >
@@ -250,18 +337,32 @@ export function LessonPage() {
         </>
       )}
 
-      {phase === 'summary' && <LessonSummaryView entries={entries} endReason={endReason} topic={topic} headingRef={summaryRef} errorNames={errorNames} />}
+      {phase === 'summary' && (
+        <LessonSummaryView entries={entries} endReason={endReason} topic={topic} headingRef={summaryRef} errorNames={errorNames}
+          onLeave={forget} onRegradePending={regradePending} />
+      )}
     </div>
   )
 }
 
-function LessonSummaryView({ entries, endReason, topic, headingRef, errorNames }: {
+function LessonSummaryView({ entries, endReason, topic, headingRef, errorNames, onLeave, onRegradePending }: {
   entries: LessonEntry[]
   endReason: EndReason
   topic: string | null
   headingRef: React.RefObject<HTMLHeadingElement | null>
   errorNames: Record<string, string>
+  onLeave: () => void
+  onRegradePending: () => Promise<number>
 }) {
+  const [regrading, setRegrading] = useState(false)
+  const [regradeNote, setRegradeNote] = useState('')
+  async function regrade() {
+    setRegrading(true)
+    setRegradeNote('')
+    const left = await onRegradePending()
+    setRegrading(false)
+    setRegradeNote(left > 0 ? `Còn ${left} bài chưa chấm được. Bạn thử lại sau ít phút, hoặc chấm lại ở trang Lỗi của tôi.` : 'Đã chấm xong.')
+  }
   const s = summarize(entries)
   const errors = sessionErrorTypes(entries)
   const practice = practiceTopic(entries, topic)
@@ -286,7 +387,18 @@ function LessonSummaryView({ entries, endReason, topic, headingRef, errorNames }
           )}
         </div>
       )}
-      {s.pending > 0 && <p className="text-xs muted-text">Bài đang chấm không tính là chưa đúng. Kết quả sẽ có ở trang Lỗi của tôi khi chấm xong.</p>}
+      {s.pending > 0 && (
+        <div className="space-y-2">
+          <p className="text-xs muted-text">
+            Bài đang chấm chưa tính vào kết quả và sẽ không tự chấm khi bạn rời trang này. Bấm “Chấm lại” để chấm ngay; chưa được thì thử lại sau ở trang Lỗi của tôi.
+          </p>
+          <button type="button" className="secondary-button inline-flex min-h-11 items-center gap-1.5 text-sm" disabled={regrading} onClick={() => void regrade()}
+            aria-label={`Chấm lại ${s.pending} bài đang chấm`}>
+            <RefreshCw size={15} aria-hidden="true" /> {regrading ? 'Đang chấm lại…' : 'Chấm lại'}
+          </button>
+        </div>
+      )}
+      {regradeNote && <p role="status" className="text-sm font-semibold text-[var(--base-text)]">{regradeNote}</p>}
       {errors.length > 0 && (
         <section aria-label="Điểm cần luyện thêm" className="space-y-3 rounded-2xl border-2 border-[var(--base-border)] bg-[var(--base-page)] p-4 text-left">
           <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">Điểm cần luyện thêm</h2>
@@ -318,7 +430,7 @@ function LessonSummaryView({ entries, endReason, topic, headingRef, errorNames }
             <Dumbbell size={16} aria-hidden="true" /> Luyện 5 câu cùng chủ điểm
           </Link>
         )}
-        <Link to="/learn" className="ghost-button"><Home size={16} aria-hidden="true" /> Về trang Học</Link>
+        <Link to="/learn" onClick={onLeave} className="ghost-button"><Home size={16} aria-hidden="true" /> Về trang Học</Link>
       </div>
     </BrickCard>
   )

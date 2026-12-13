@@ -10,6 +10,7 @@ import { useLearnerStatus } from '../hooks/useLearnerStatus'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { saveStoredBuddy } from '../lib/buddy'
 import { exportFileName } from '../lib/exportData'
+import { clearAllLessons } from '../lib/lessonSession'
 import { NARROW_MAX_PX, RIGHT_RAIL_MIN_PX } from '../lib/nav'
 import { readFlag, writeFlag } from '../lib/prefs'
 import { RightRail, TopBar } from './nav/Bars'
@@ -27,6 +28,7 @@ function focusMain(event: MouseEvent) {
 export function clearClientState() {
   api.clearToken()
   clearLanguageCache()
+  clearAllLessons()
 }
 
 async function downloadMyData(): Promise<string> {

@@ -92,3 +92,80 @@ export function lessonPathForExercise(exerciseId: string): string {
 export function lessonPathForTopic(topic: string): string {
   return `/lesson?topic=${encodeURIComponent(topic)}`
 }
+
+// ---------- Lưu phiên vào sessionStorage (quay lại từ /chat, /practice thì tiếp tục đúng chỗ) ----------
+// Khóa theo người dùng + chủ điểm (+ bài mở đầu ?exercise=). KHÔNG lưu đáp án: bài làm chỉ giữ mã, trạng thái chấm, đúng/chưa, mã lỗi.
+
+export const SESSION_PREFIX = 'lesson-session:v1:'
+
+export interface StoredLesson {
+  /** Ngày (giờ máy) lúc lưu; sang ngày mới thì bỏ. */
+  day: string
+  entries: LessonEntry[]
+  /** Bài đang làm (và kết quả nếu đã nộp). */
+  current: { exerciseId: string; attempt: Attempt | null } | null
+  /** Có giá trị = đang ở màn tổng kết. */
+  endReason: EndReason | null
+}
+
+export function sessionKey(userId: string, topic: string | null, exercise: string | null): string {
+  return `${SESSION_PREFIX}${userId}:${topic ?? ''}:${exercise ?? ''}`
+}
+
+export function localDay(d: Date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+/** Bỏ đáp án, lời giải, nhận xét: chỉ giữ thứ cần cho tiến độ và tổng kết. */
+export function slimAttempt(a: Attempt): Attempt {
+  return {
+    attempt_id: a.attempt_id, exercise_id: a.exercise_id, grading_status: a.grading_status, graded_by: a.graded_by,
+    is_correct: a.is_correct, score: a.score, error_types: [...(a.error_types ?? [])], created_at: a.created_at,
+    feedback: {}, answer: {}, solution: null,
+  }
+}
+
+function storage(): Storage | null {
+  try { return typeof window !== 'undefined' ? window.sessionStorage : null } catch { return null }
+}
+
+export function saveLesson(key: string, data: Omit<StoredLesson, 'day'>, day: string = localDay()): void {
+  try {
+    const slim: StoredLesson = {
+      day,
+      entries: data.entries.map((e) => ({ ...e, attempt: slimAttempt(e.attempt) })),
+      current: data.current ? { exerciseId: data.current.exerciseId, attempt: data.current.attempt ? slimAttempt(data.current.attempt) : null } : null,
+      endReason: data.endReason,
+    }
+    storage()?.setItem(key, JSON.stringify(slim))
+  } catch { /* hết chỗ / bị chặn: bỏ qua, lượt học vẫn chạy */ }
+}
+
+export function loadLesson(key: string, day: string = localDay()): StoredLesson | null {
+  try {
+    const raw = storage()?.getItem(key)
+    if (!raw) return null
+    const data = JSON.parse(raw) as StoredLesson
+    if (!data || data.day !== day || !Array.isArray(data.entries)) { storage()?.removeItem(key); return null }
+    return data
+  } catch {
+    try { storage()?.removeItem(key) } catch { /* bỏ qua */ }
+    return null
+  }
+}
+
+export function clearLesson(key: string): void {
+  try { storage()?.removeItem(key) } catch { /* bỏ qua */ }
+}
+
+/** Đăng xuất / xóa tài khoản: xóa mọi lượt học đã lưu trong tab này. */
+export function clearAllLessons(): void {
+  try {
+    const s = storage()
+    if (!s) return
+    const keys: string[] = []
+    for (let i = 0; i < s.length; i += 1) { const k = s.key(i); if (k?.startsWith(SESSION_PREFIX)) keys.push(k) }
+    keys.forEach((k) => s.removeItem(k))
+  } catch { /* bỏ qua */ }
+}

@@ -1,13 +1,14 @@
 /** "Lỗi của tôi" (Tuần 7A): loại lỗi theo bảng phân loại, ví dụ từ CHÍNH bài làm đã chấm của người dùng, nút luyện lại. */
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { MessageCircle, RefreshCw } from 'lucide-react'
+import { Clock, MessageCircle, RefreshCw } from 'lucide-react'
 import { api } from '../api/client'
 import { MascotSlot } from '../components/MascotSlot'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { COPY } from '../copy/vi'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { softenFeedbackVi } from '../lib/exercises'
+import type { Attempt } from '../types'
 import { groupErrors, lessonTitle, type ErrorGroup } from '../lib/progress'
 
 export function ErrorsPage() {
@@ -16,6 +17,10 @@ export function ErrorsPage() {
   const [groups, setGroups] = useState<ErrorGroup[] | null>(null)
   const [raw, setRaw] = useState<Parameters<typeof groupErrors> | null>(null)
   const [loadError, setLoadError] = useState<UiError | null>(null)
+  /** Bài còn chờ chấm (máy chủ không tự chấm lại khi người học đã rời bài). */
+  const [pending, setPending] = useState<Attempt[]>([])
+  const [regrading, setRegrading] = useState<string | null>(null)
+  const [regradeNote, setRegradeNote] = useState<Record<string, string>>({})
 
   function startPractice5(errorId: string, practiceTopic: string | null) {
     const qs = new URLSearchParams({ error: errorId, size: '5' })
@@ -28,12 +33,31 @@ export function ErrorsPage() {
     try {
       const [history, summary] = await Promise.all([api.exerciseHistory(), api.errorSummary()])
       setRaw([history, [], summary.top_error_types])
+      setPending(history.filter((a) => a.grading_status === 'pending'))
     } catch (caught) {
       setLoadError(toUiError(caught))
     }
   }, [])
 
   useEffect(() => { load() }, [load])
+
+  async function regrade(attemptId: string) {
+    setRegrading(attemptId)
+    setRegradeNote((n) => ({ ...n, [attemptId]: '' }))
+    try {
+      const res = await api.regradeAttempt(attemptId)
+      if (res.grading_status === 'graded') {
+        setPending((list) => list.filter((a) => a.attempt_id !== attemptId))
+        await load()
+      } else {
+        setRegradeNote((n) => ({ ...n, [attemptId]: 'Chưa chấm được. Bạn thử lại sau ít phút nhé.' }))
+      }
+    } catch (caught) {
+      setRegradeNote((n) => ({ ...n, [attemptId]: toUiError(caught).message }))
+    } finally {
+      setRegrading(null)
+    }
+  }
   // Tên loại lỗi có thể về sau lịch sử: nhóm lại khi đủ dữ liệu.
   useEffect(() => { if (raw) setGroups(groupErrors(raw[0], errorTypes, raw[2])) }, [raw, errorTypes])
 
@@ -48,6 +72,31 @@ export function ErrorsPage() {
       </header>
 
       {loadError && <ErrorState error={loadError} onRetry={load} />}
+
+      {pending.length > 0 && (
+        <section className="card space-y-3 px-5 py-5" aria-labelledby="pending-heading">
+          <h2 id="pending-heading" className="flex items-center gap-2 text-lg font-semibold"><Clock size={18} aria-hidden="true" /> Bài đang chờ chấm</h2>
+          <p className="text-sm muted-text">Bài làm đã được lưu nhưng chưa chấm xong. Bấm “Chấm lại” để chấm ngay.</p>
+          <ul className="space-y-2">
+            {pending.map((a) => {
+              const label = lessonTitle(lessons, a.document_id ?? '') || 'Bài tập'
+              return (
+                <li key={a.attempt_id} data-testid={`pending-${a.attempt_id}`} className="feature-card flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm">
+                  <span className="min-w-0">
+                    <span className="font-medium">{label}</span>
+                    <span className="muted-text"> · {new Date(a.created_at).toLocaleString('vi-VN')}</span>
+                  </span>
+                  <button type="button" className="secondary-button inline-flex min-h-11 items-center gap-1.5 text-sm"
+                    disabled={regrading === a.attempt_id} onClick={() => void regrade(a.attempt_id)} aria-label={`Chấm lại: ${label}`}>
+                    <RefreshCw size={15} aria-hidden="true" /> {regrading === a.attempt_id ? 'Đang chấm lại…' : 'Chấm lại'}
+                  </button>
+                  {regradeNote[a.attempt_id] && <p role="status" className="w-full text-sm">{regradeNote[a.attempt_id]}</p>}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
       {!loadError && !groups && <LoadingState />}
       {groups && groups.length === 0 && (
         <EmptyState title="Chưa có lỗi nào" action={<button type="button" className="feature-button" onClick={() => navigate('/learn')}>Làm bài ngay</button>}>

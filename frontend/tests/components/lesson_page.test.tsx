@@ -1,11 +1,14 @@
 // Tuần 14 – màn làm bài /lesson: lượt 5 bài, đúng/sai → thử lại, pending, lỗi mạng, hết bài, lặp bài, bài 404, phím N (API giả, không mạng).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { api, ApiRequestError } from '../../src/api/client'
 import { COPY } from '../../src/copy/vi'
 import { clearLanguageCache } from '../../src/hooks/useLanguageInfo'
-import { END_REASON_TEXT, isRepeat, practiceTopic, recordEntry, sessionErrorTypes, summarize, type LessonEntry } from '../../src/lib/lessonSession'
+import { clearClientState } from '../../src/components/AppLayout'
+import {
+  END_REASON_TEXT, isRepeat, loadLesson, practiceTopic, recordEntry, saveLesson, sessionErrorTypes, sessionKey, slimAttempt, summarize, type LessonEntry,
+} from '../../src/lib/lessonSession'
 import { LessonPage } from '../../src/pages/LessonPage'
 import type { Attempt, Exercise, RetryAttemptResponse } from '../../src/types'
 
@@ -268,5 +271,195 @@ describe('lessonSession (thuần)', () => {
     expect(sessionErrorTypes(withErr)).toEqual([
       { code: 'article', count: 2, attemptId: 'a-x1' }, { code: 'verb_form', count: 1, attemptId: 'a-x1' },
     ])
+  })
+})
+
+// ---------- Sửa lỗi Tuần 14: chấm lại bài pending ở tổng kết; lưu lượt học khi sang /chat, /practice ----------
+
+const USER = 'u-1'
+const pendingAttempt = (over: Partial<Attempt> = {}): Attempt => ({
+  attempt_id: 'att-p', exercise_id: 'ai-1', grading_status: 'pending', graded_by: 'pending', is_correct: null, score: null,
+  feedback: {}, error_types: [], answer: {}, created_at: '2026-12-13T00:00:00Z', ...over,
+})
+
+/** Đi tới tổng kết với 1 bài pending (AI bận khi nộp, rồi hết bài). */
+async function reachSummaryWithPending() {
+  vi.mocked(api.nextExercise)
+    .mockResolvedValueOnce(ex('ai-1', 'translate_vi_en'))
+    .mockRejectedValueOnce(new ApiRequestError('Hết bài.', 404, 'exercise_not_available'))
+  vi.spyOn(api, 'submitAttempt').mockRejectedValue(new ApiRequestError('AI đang bận.', 503, 'llm_unavailable', [{ attempt_id: 'att-p' }] as never))
+  renderAt('/lesson')
+  fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'She is happy.' } })
+  fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+  fireEvent.click(await screen.findByRole('button', { name: /Tiếp tục/ }))
+  expect(await screen.findByText('1 bài đang chấm')).toBeTruthy()
+}
+
+describe('Tổng kết: chấm lại bài đang chấm', () => {
+  it('nút "Chấm lại" gọi regradeAttempt; chấm xong thì tổng kết cập nhật (đúng/chưa, loại lỗi), câu chữ đúng hành vi thật', async () => {
+    const regrade = vi.spyOn(api, 'regradeAttempt').mockResolvedValue(
+      pendingAttempt({ grading_status: 'graded', graded_by: 'llm', is_correct: false, score: 0, error_types: ['verb_form'] }))
+    await reachSummaryWithPending()
+    // Không còn hứa "kết quả sẽ có khi chấm xong" — rời trang thì không ai tự chấm.
+    expect(screen.queryByText(/Kết quả sẽ có ở trang Lỗi của tôi khi chấm xong/)).toBeNull()
+    expect(screen.getByText(/sẽ không tự chấm khi bạn rời trang này/)).toBeTruthy()
+    regrade.mockClear()
+    fireEvent.click(screen.getByRole('button', { name: 'Chấm lại 1 bài đang chấm' }))
+    await waitFor(() => expect(regrade).toHaveBeenCalledWith('att-p'))
+    expect(await screen.findByText('Đã chấm xong.')).toBeTruthy()
+    expect(screen.queryByText('1 bài đang chấm')).toBeNull()
+    expect(screen.getByText('Đúng 0/1')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'Điểm cần luyện thêm' })).getByTestId('lesson-error-verb_form')).toBeTruthy()
+  })
+
+  it('chấm lại vẫn chưa được: bài vẫn "đang chấm", báo thử lại sau', async () => {
+    vi.spyOn(api, 'regradeAttempt').mockRejectedValue(new ApiRequestError('AI bận.', 503, 'llm_unavailable'))
+    await reachSummaryWithPending()
+    fireEvent.click(screen.getByRole('button', { name: 'Chấm lại 1 bài đang chấm' }))
+    expect(await screen.findByText(/Còn 1 bài chưa chấm được/)).toBeTruthy()
+    expect(screen.getByText('1 bài đang chấm')).toBeTruthy()
+  })
+})
+
+function ChatStub() {
+  const navigate = useNavigate()
+  return <button type="button" onClick={() => navigate(-1)}>Quay lại</button>
+}
+
+function renderWithChat(entry: string | { pathname: string; search?: string; state?: unknown } = '/lesson') {
+  return render(
+    <MemoryRouter initialEntries={[entry]}>
+      <Routes>
+        <Route path="/lesson" element={<><LessonPage /><LocationProbe /></>} />
+        <Route path="/chat" element={<><ChatStub /><LocationProbe /></>} />
+        <Route path="*" element={<LocationProbe />} />
+      </Routes>
+    </MemoryRouter>,
+  )
+}
+
+describe('Lượt học được lưu khi sang trang khác', () => {
+  beforeEach(() => {
+    sessionStorage.clear()
+    vi.mocked(api.getMyProfile).mockResolvedValue({ user_id: USER, language_code: 'en' } as never)
+  })
+
+  it('bài 3 → Hỏi gia sư → quay lại: về đúng bài 3 với kết quả, tiến độ 3/5, bài sau vẫn loại các bài đã làm; không lưu đáp án', async () => {
+    vi.spyOn(api, 'exerciseHistory').mockResolvedValue([{
+      attempt_id: 'att-ex-3', exercise_id: 'ex-3', grading_status: 'graded', graded_by: 'rule', is_correct: true, score: 1,
+      feedback: { feedback_vi: 'Giải thích.' }, error_types: [], answer: { text: 'Đúng' }, created_at: '2026-12-13T00:00:00Z',
+      solution: { correct_answers: ['Đúng'], explanation: 'She is.', source: {} },
+    }])
+    renderWithChat('/lesson')
+    for (let i = 1; i <= 2; i++) {
+      await screen.findByText(`Statement ex-${i}.`)
+      await answerTrueFalse()
+      fireEvent.click(await screen.findByRole('button', { name: /Tiếp tục/ }))
+    }
+    await screen.findByText('Statement ex-3.')
+    await answerTrueFalse()
+    expect(await screen.findByText('Chính xác!')).toBeTruthy()
+    await waitFor(() => expect(Object.keys(sessionStorage).some((k) => k.includes(USER))).toBe(true))
+    const stored = sessionStorage.getItem(Object.keys(sessionStorage).find((k) => k.includes(USER))!)!
+    expect(stored).not.toContain('She is.')       // không lưu lời giải
+    expect(stored).not.toContain('"text"')         // không lưu đáp án
+    fireEvent.click(screen.getByRole('button', { name: /Hỏi gia sư về bài này/ }))
+    await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe('/chat?attempt=att-ex-3'))
+
+    fireEvent.click(screen.getByRole('button', { name: 'Quay lại' }))
+    expect(await screen.findByRole('heading', { name: 'Bài 3/5' })).toBeTruthy()
+    expect(await screen.findByText('Chính xác!')).toBeTruthy()
+    expect(screen.getByText('She is.')).toBeTruthy()  // lời giải lấy lại từ lịch sử bài làm
+    expect(api.getExercise).toHaveBeenCalledWith('ex-3')
+    expect(progress().getAttribute('aria-valuenow')).toBe('3')
+    expect(api.nextExercise).toHaveBeenCalledTimes(3)  // không chọn bài mới khi quay lại
+    fireEvent.click(screen.getByRole('button', { name: /Tiếp tục/ }))
+    expect(await screen.findByText('Statement ex-4.')).toBeTruthy()
+    expect(api.nextExercise).toHaveBeenLastCalledWith({ topic: null, exclude: ['ex-1', 'ex-2', 'ex-3'] })
+  })
+
+  it('bài pending khi quay lại: vẫn tự chấm lại (regrade), không bị bỏ quên', async () => {
+    vi.mocked(api.nextExercise).mockResolvedValueOnce(ex('ai-1', 'translate_vi_en'))
+    vi.spyOn(api, 'submitAttempt').mockRejectedValue(new ApiRequestError('AI đang bận.', 503, 'llm_unavailable', [{ attempt_id: 'att-p' }] as never))
+    vi.spyOn(api, 'exerciseHistory').mockResolvedValue([pendingAttempt()])
+    const regrade = vi.spyOn(api, 'regradeAttempt').mockResolvedValue(pendingAttempt({ grading_status: 'graded', is_correct: true, score: 1 }))
+    renderWithChat('/lesson')
+    fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'She is happy.' } })
+    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    expect(await screen.findByText('Bài đã được lưu, đang chờ chấm')).toBeTruthy()
+    await waitFor(() => expect(Object.keys(sessionStorage).some((k) => k.includes(USER))).toBe(true))
+    cleanup()  // rời trang (sang trang khác), rồi quay lại bằng nút Back
+    renderWithChat({ pathname: '/lesson', state: { lessonResume: true } })
+    expect(await screen.findByText('Bài đã được lưu, đang chờ chấm')).toBeTruthy()
+    expect(api.nextExercise).toHaveBeenCalledTimes(1)
+    expect(regrade).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: /Chấm lại/ }))
+    await waitFor(() => expect(regrade).toHaveBeenCalledWith('att-p'))
+    expect(await screen.findByText('Chính xác!')).toBeTruthy()
+  })
+
+  it('tổng kết được giữ khi quay lại từ /practice; mở mới từ link (không quay lại) thì bắt đầu lượt mới', async () => {
+    const key = sessionKey(USER, null, null)
+    const graded = pendingAttempt({ attempt_id: 'a1', exercise_id: 'ex-1', grading_status: 'graded', graded_by: 'rule', is_correct: true, score: 1 })
+    saveLesson(key, { entries: [{ exerciseId: 'ex-1', documentId: DOC, attempt: graded }], current: null, endReason: 'no_more' })
+    renderWithChat({ pathname: '/lesson', state: { lessonResume: true } })
+    expect(await screen.findByRole('heading', { name: 'Xong lượt học!' })).toBeTruthy()
+    expect(screen.getByText('Đúng 1/1')).toBeTruthy()
+    expect(api.nextExercise).not.toHaveBeenCalled()
+    cleanup()
+
+    renderWithChat('/lesson')  // link "Bắt đầu lượt 5 bài": không có dấu quay lại
+    expect(await screen.findByText('Statement ex-1.')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Bài 1/5' })).toBeTruthy()
+    await waitFor(() => expect(loadLesson(key)?.endReason ?? null).toBeNull())
+  })
+
+  it('mở mới mà bài đầu không tải được: lượt cũ cùng khóa vẫn bị xóa (Back sau đó không hiện tổng kết cũ)', async () => {
+    const key = sessionKey(USER, null, null)
+    saveLesson(key, { entries: [], current: null, endReason: 'no_more' })
+    vi.mocked(api.nextExercise).mockRejectedValue(new ApiRequestError('Hết bài.', 404, 'exercise_not_available'))
+    renderWithChat('/lesson')
+    expect(await screen.findByText('Chưa có bài phù hợp lúc này')).toBeTruthy()
+    await waitFor(() => expect(loadLesson(key)).toBeNull())
+  })
+
+  it('bấm thoát hoặc "Về trang Học" thì xóa lượt đã lưu', async () => {
+    renderWithChat('/lesson')
+    await screen.findByText('Statement ex-1.')
+    const key = sessionKey(USER, null, null)
+    await waitFor(() => expect(loadLesson(key)).not.toBeNull())
+    fireEvent.click(screen.getByRole('link', { name: 'Thoát lượt học, về trang Học' }))
+    expect(loadLesson(key)).toBeNull()
+    cleanup()
+
+    saveLesson(key, { entries: [], current: null, endReason: 'no_more' })
+    renderWithChat({ pathname: '/lesson', state: { lessonResume: true } })
+    fireEvent.click(await screen.findByRole('link', { name: /Về trang Học/ }))
+    expect(loadLesson(key)).toBeNull()
+  })
+
+  it('lưu trữ: sang ngày mới thì bỏ; đăng xuất xóa mọi lượt; chỉ giữ mã + trạng thái chấm; storage lỗi không làm vỡ trang', () => {
+    const key = sessionKey(USER, 'gram-x', null)
+    const full: Attempt = { ...pendingAttempt({ grading_status: 'graded', is_correct: false, score: 0, error_types: ['verb_form'] }),
+      answer: { text: 'She are.' }, feedback: { feedback_vi: 'Xem lại.' }, solution: { correct_answers: ['She is.'], explanation: '', source: {} } }
+    saveLesson(key, { entries: [{ exerciseId: 'ai-1', documentId: DOC, attempt: full }], current: null, endReason: null }, '2026-12-13')
+    expect(loadLesson(key, '2026-12-14')).toBeNull()
+    expect(sessionStorage.getItem(key)).toBeNull()
+
+    saveLesson(key, { entries: [{ exerciseId: 'ai-1', documentId: DOC, attempt: full }], current: null, endReason: null }, '2026-12-13')
+    const back = loadLesson(key, '2026-12-13')!
+    expect(back.entries[0].attempt).toMatchObject({ attempt_id: 'att-p', is_correct: false, error_types: ['verb_form'], answer: {}, feedback: {}, solution: null })
+    expect(slimAttempt(full).answer).toEqual({})
+
+    sessionStorage.setItem('other', 'x')
+    saveLesson(sessionKey('u-2', null, null), { entries: [], current: null, endReason: 'no_more' })
+    clearClientState()
+    expect(Object.keys(sessionStorage)).toEqual(['other'])
+
+    sessionStorage.setItem(key, '{hỏng')
+    expect(loadLesson(key)).toBeNull()
+    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('QuotaExceededError') })
+    expect(() => saveLesson(key, { entries: [], current: null, endReason: null })).not.toThrow()
+    spy.mockRestore()
   })
 })

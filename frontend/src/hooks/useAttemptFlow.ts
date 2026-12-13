@@ -167,6 +167,16 @@ export function useAttemptFlow() {
     setRetryHint(null)
   }, [])
 
+  /** Đưa lại kết quả đã có (quay lại lượt học sau khi sang trang khác). Bài còn chờ chấm thì chấm lại như lúc vừa nộp. */
+  const restore = useCallback((attempt: Attempt) => {
+    clearTimer()
+    setError(null)
+    setRetryHint(null)
+    setResult(attempt)
+    if (attempt.grading_status === 'pending') schedule(attempt.attempt_id, 0, undefined, true)
+    else setPending(null)
+  }, [])
+
   const pendingInfo: PendingInfo | null = pending
     ? { nextInSeconds: pending.nextIn, autoTriesLeft: Math.max(0, MAX_AUTO_REGRADES - pending.tries), checking: pending.checking, message: pending.message }
     : null
@@ -174,7 +184,7 @@ export function useAttemptFlow() {
   return {
     result, submitting, error, pending: pendingInfo,
     attemptIndex, retryHint, focusTick,
-    submit, submitRetry, triggerRetryFocus, reset,
+    submit, submitRetry, triggerRetryFocus, reset, restore,
     regradeNow: pending ? () => regrade(pending.attemptId, pending.tries) : undefined,
   }
 }
