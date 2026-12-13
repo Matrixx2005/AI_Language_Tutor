@@ -71,14 +71,19 @@ export function groupErrors(history: Attempt[], types: ErrorTypeInfo[], counts: 
     if (!g) {
       const t = info.get(id)
       g = { id, name: t?.name_vi ?? errorLabel({}, id), description: t?.description_vi ?? '', count: 0, examples: [],
-        practiceTopic: t?.topics[0] ?? null, example: t ? { wrong: t.example_wrong, right: t.example_right } : null }
+        practiceTopic: t?.topics[0] ?? null, example: t && hasText(t.example_wrong) && hasText(t.example_right) ? { wrong: t.example_wrong, right: t.example_right } : null }
       groups.set(id, g)
     }
     return g
   }
+  // Mỗi BÀI chỉ tính một lần cho mỗi loại lỗi (lần thử lại sai tiếp không cộng thêm) — cùng cách đếm với trang Tiến bộ.
+  const seen = new Set<string>()
   for (const a of history) {
     if (a.grading_status !== 'graded' || a.is_correct) continue
     for (const id of a.error_types) {
+      const key = `${id}\u0000${a.exercise_id}`
+      if (seen.has(key)) continue
+      seen.add(key)
       const g = get(id)
       g.count += 1
       if (g.examples.length < maxExamples) {
@@ -91,7 +96,8 @@ export function groupErrors(history: Attempt[], types: ErrorTypeInfo[], counts: 
       }
     }
   }
-  for (const c of counts) get(c.error_type).count = Math.max(get(c.error_type).count, c.count)
+  // Có số của máy chủ (30 ngày, cùng nguồn với trang Tiến bộ) thì dùng đúng số đó để hai trang khớp nhau.
+  for (const c of counts) get(c.error_type).count = c.count
   for (const [id, hits] of topicHits) {
     const best = [...hits.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0]
     if (best) get(id).practiceTopic = best[0]
@@ -101,7 +107,63 @@ export function groupErrors(history: Attempt[], types: ErrorTypeInfo[], counts: 
 
 export function lessonTitle(lessons: LessonInfo[], documentId: string | null | undefined): string {
   if (!documentId) return ''
-  return lessons.find((l) => l.document_id === documentId)?.title ?? documentId
+  // Không tìm thấy (hoặc danh sách bài chưa tải xong) → chuỗi rỗng để nơi gọi dùng tên khác; không bao giờ trả mã bài thô.
+  return lessons.find((l) => l.document_id === documentId)?.title ?? ''
+}
+
+function hasText(value: string | null | undefined): boolean {
+  return !!value && !/^[\s\-–—.]*$/.test(value)
+}
+
+/** Mã bài học dạng "gram-en-a1-be-001" (loại-ngôn ngữ-trình độ-…). */
+const LESSON_CODE = String.raw`\b[a-z]{3,8}-[a-z]{2}-[a-c][12](?:-[a-z0-9]+)+\b`
+
+/**
+ * Thay mã bài học thô trong một đoạn chữ (lời giải, câu trả lời của gia sư) bằng tên bài.
+ * Đoạn gắn thẻ "(Bài: mã)" bị bỏ hẳn khi `dropTagged` (nơi đã hiện "Bài học liên quan" riêng) hoặc khi không biết tên.
+ */
+export function humanizeLessonCodes(text: string, titles: Record<string, string>, dropTagged = false): string {
+  if (!text) return text
+  return text
+    .replace(new RegExp(String.raw`\s*\((?:Bài|Bài học|Lesson)\s*:\s*(${LESSON_CODE})\s*\)`, 'gi'), (_m, code: string) =>
+      !dropTagged && titles[code] ? ` (Bài: ${titles[code]})` : '')
+    .replace(new RegExp(LESSON_CODE, 'g'), (code) => titles[code] ?? 'bài học liên quan')
+}
+
+/** Tên bài để hiển thị: máy chủ trả mã bài thay tên khi không tìm thấy → dùng tên chung, không hiện mã thô. */
+export function safeLessonTitle(title: string | null | undefined, fallback = 'Bài học'): string {
+  const t = (title ?? '').trim()
+  return t && !new RegExp(`^${LESSON_CODE}$`).test(t) ? t : fallback
+}
+
+/** Bỏ đáp án trùng nhau chỉ khác dấu câu/khoảng trắng (giữ cách viết xuất hiện trước). */
+export function uniqueAnswers(answers: string[]): string[] {
+  const seen = new Set<string>()
+  const out: string[] = []
+  for (const a of answers) {
+    const key = a.normalize('NFC').replace(/[\p{P}\p{S}]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase()
+    if (!key || seen.has(key)) continue
+    seen.add(key)
+    out.push(a.trim())
+  }
+  return out
+}
+
+/**
+ * Tiêu đề bước "Bài hôm nay" cho người học: mã loại lỗi ("Ôn lại: tense_form") đổi sang tên tiếng Việt;
+ * các bước trùng tên được đánh số "· bài 1", "· bài 2" để phân biệt.
+ */
+export function distinctStepTitles(titles: string[], names: Record<string, string>): string[] {
+  const shown = titles.map((t) => t.replace(/^(Ôn lại:\s*)([a-z][a-z0-9_]*)$/, (_m, head: string, code: string) => head + errorLabel(names, code)))
+  const total = new Map<string, number>()
+  for (const t of shown) total.set(t, (total.get(t) ?? 0) + 1)
+  const nth = new Map<string, number>()
+  return shown.map((t) => {
+    if ((total.get(t) ?? 0) < 2) return t
+    const n = (nth.get(t) ?? 0) + 1
+    nth.set(t, n)
+    return `${t} · bài ${n}`
+  })
 }
 
 /** Mã lỗi không có trong bảng phân loại của ngôn ngữ (dữ liệu bài tập cũ) — tên tiếng Việt dự phòng. */

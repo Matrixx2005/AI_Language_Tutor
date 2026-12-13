@@ -2,6 +2,7 @@ import type { Ref } from 'react'
 import { BrickBadge, BrickButton, BrickCard } from './ui'
 import { COPY } from '../copy/vi'
 import type { QuickLessonCard as QuickLessonCardData } from '../types'
+import { safeLessonTitle } from '../lib/progress'
 
 interface Props {
   card: QuickLessonCardData
@@ -21,7 +22,7 @@ export function QuickLessonCard({ card, onStartPractice, onClose, headingRef }: 
       studs
       as="section"
       className="space-y-3 p-5"
-      aria-label={`Thẻ học nhanh: ${card.title}`}
+      aria-label={`Thẻ học nhanh: ${safeLessonTitle(card.title)}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -39,7 +40,7 @@ export function QuickLessonCard({ card, onStartPractice, onClose, headingRef }: 
         )}
       </div>
 
-      <h3 ref={headingRef} tabIndex={-1} className="font-display text-lg font-extrabold text-ink">{card.title}</h3>
+      <h3 ref={headingRef} tabIndex={-1} className="font-display text-lg font-extrabold text-ink">{safeLessonTitle(card.title)}</h3>
       <p className="text-sm leading-relaxed text-ink">{card.explanation_vi}</p>
 
       {card.examples.length > 0 && (

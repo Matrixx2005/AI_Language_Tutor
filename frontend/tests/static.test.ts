@@ -149,7 +149,8 @@ test('nút "Mở" của Bài hôm nay: vùng chạm >= 44px và tên riêng cho 
   const t = read('components/TodayCard.tsx')
   assert.match(t, /const OPEN_STEP_CLASS = '[^']*\bmin-h-11\b[^']*\bmin-w-11\b/)
   // Mọi nút "Mở" đi qua openControl với tên riêng; cả 3 nhánh (nút mở tại chỗ, tab chép chính tả, Link) đều nhận đủ aria-label + class.
-  assert.match(t, /openControl\(step, 'Mở', OPEN_STEP_CLASS, `Mở: \$\{step\.title\}`\)/)
+  // Tên riêng dùng tiêu đề ĐÃ phân biệt (bước trùng tên được đánh số), không dùng step.title thô.
+  assert.match(t, /openControl\(step, 'Mở', OPEN_STEP_CLASS, `Mở: \$\{titles\[i\]\}`\)/)
   assert.equal((t.match(/aria-label=\{ariaLabel\} className=\{className\}/g) || []).length, 3)
 })
 

@@ -33,7 +33,9 @@ const STATUS_CLASS: Record<PathStatus, string> = {
 
 export function LearnPage() {
   const [params, setParams] = useSearchParams()
-  const activeTab = params.get('tab') === 'dictation' ? 'dictation' : 'exercise'
+  /** Có câu chép chính tả cho tài khoản này không (null = chưa biết / lỗi mạng → vẫn hiện tab). Nhóm bé chỉ thấy nội dung đã duyệt. */
+  const [hasDictation, setHasDictation] = useState<boolean | null>(null)
+  const activeTab = params.get('tab') === 'dictation' && hasDictation !== false ? 'dictation' : 'exercise'
   const navigate = useNavigate()
   const { language, lessons } = useLanguageInfo()
   const [dashboard, setDashboard] = useState<Dashboard | null>(null)
@@ -52,6 +54,9 @@ export function LearnPage() {
     Promise.resolve(api.learnRecommendations?.()).then((res) => {
       if (active && res && Array.isArray(res.recommendations)) setRecs(res)
     }).catch(() => { /* gợi ý bài học là bổ sung */ })
+    Promise.resolve(api.dictationNext?.()).then(() => {
+      if (active) setHasDictation(true)
+    }).catch((e: { status?: number }) => { if (active) setHasDictation(e?.status === 404 ? false : null) })
     Promise.resolve(api.weeklyLetter?.()).then((letter) => {
       if (active && letter) setWeeklyLetter(letter)
     }).catch(() => { /* cờ tắt -> không hiện, không lỗi */ })
@@ -143,13 +148,16 @@ export function LearnPage() {
           >
             Bài tập
           </button>
-          <button
-            type="button" role="tab" aria-selected={activeTab === 'dictation'}
-            className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === 'dictation' ? 'feature-button' : 'ghost-button'}`}
-            onClick={() => selectTab('dictation')}
-          >
-            Chép chính tả
-          </button>
+          {/* Không có câu chép chính tả nào cho tài khoản này (thường gặp ở nhóm bé) → ẩn tab, không để tab rỗng. */}
+          {hasDictation !== false && (
+            <button
+              type="button" role="tab" aria-selected={activeTab === 'dictation'}
+              className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === 'dictation' ? 'feature-button' : 'ghost-button'}`}
+              onClick={() => selectTab('dictation')}
+            >
+              Chép chính tả
+            </button>
+          )}
         </div>
 
         {activeTab === 'dictation' ? (

@@ -7,6 +7,7 @@
 import { useState } from 'react'
 import { BookOpen, CheckCircle2, Ellipsis, HelpCircle, Play, Sparkles, Volume2, XCircle } from 'lucide-react'
 import { parseTutorResponseCards } from '../lib/chatCards'
+import { humanizeLessonCodes } from '../lib/progress'
 import type { Inline } from '../lib/richText'
 import type { ChatSource, QuickReplyItem } from '../types'
 import { FeedbackButtons } from './FeedbackButtons'
@@ -76,7 +77,11 @@ export function ChatTutorCards({
   onStartPractice5,
   onQuickReply,
 }: Props) {
-  const sections = parseTutorResponseCards(content)
+  // Gia sư đôi khi nhắc mã bài (vd. "gram-en-a1-be-001"): đổi sang tên bài trong nguồn, không hiện mã thô.
+  const titles = Object.fromEntries(sources.filter((src) => src.title && src.title !== src.document_id).map((src) => [src.document_id, src.title]))
+  const sections = parseTutorResponseCards(humanizeLessonCodes(content, titles))
+  const topic = topicLabel ? humanizeLessonCodes(topicLabel, titles) : ''
+  const topicName = topic && topic !== 'bài học liên quan' ? topic : ''
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [quizChoice, setQuizChoice] = useState<number | null>(null)
@@ -287,7 +292,7 @@ export function ChatTutorCards({
             className="min-h-11 rounded-xl bg-[var(--brick-green)] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[0_3px_0_var(--brick-green-shadow)] hover:opacity-95 inline-flex items-center gap-1.5"
           >
             <Play size={13} aria-hidden="true" />
-            {topicLabel ? `Làm 5 câu về ${topicLabel}` : 'Làm 5 câu luyện tập'}
+            {topicName ? `Làm 5 câu về ${topicName}` : 'Làm 5 câu luyện tập'}
           </button>
         )}
         {hasSources && (
@@ -333,7 +338,7 @@ export function ChatTutorCards({
                 key={src.document_id}
                 className="rounded-full border border-[var(--base-border)] bg-white px-2.5 py-1 font-semibold text-[var(--base-text)]"
               >
-                {src.title} · {src.level}
+                {src.title && src.title !== src.document_id ? src.title : 'Bài học liên quan'} · {src.level}
               </span>
             ))}
           </div>

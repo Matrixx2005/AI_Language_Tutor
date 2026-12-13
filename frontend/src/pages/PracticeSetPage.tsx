@@ -18,7 +18,7 @@ import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { useBuddy } from '../lib/buddy'
 import { mayNeedAi } from '../lib/exercises'
-import { errorLabel } from '../lib/progress'
+import { errorLabel, safeLessonTitle } from '../lib/progress'
 import type {
   Dashboard,
   Exercise,
@@ -267,7 +267,7 @@ export function PracticeSetPage() {
 
           {nextRec && (
             <div className="rounded-2xl bg-[var(--chat-soft)] p-4 text-sm space-y-1">
-              <p className="font-bold text-[var(--base-text)]">Gợi ý học tiếp: {nextRec.title} ({nextRec.level})</p>
+              <p className="font-bold text-[var(--base-text)]">Gợi ý học tiếp: {safeLessonTitle(nextRec.title)} ({nextRec.level})</p>
               <p className="text-[var(--base-muted)]">{nextRec.reason_vi}</p>
             </div>
           )}

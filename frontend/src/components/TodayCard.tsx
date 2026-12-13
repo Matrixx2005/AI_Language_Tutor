@@ -6,7 +6,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Award, CheckCircle2, Clock, Sparkles } from 'lucide-react'
 import { api } from '../api/client'
+import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { useBuddy } from '../lib/buddy'
+import { distinctStepTitles } from '../lib/progress'
 import type { DailyPlan, DailyPlanStep } from '../types'
 import { Buddy } from './buddy/Buddy'
 import { BrickButton, BrickCard, ProgressBar } from './ui'
@@ -27,6 +29,17 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
   const buddy = useBuddy()
+  const { errorNames } = useLanguageInfo()
+  /** Có gói bài nào cho tài khoản này không (nhóm bé chỉ thấy gói đã duyệt) — không có thì ẩn nút "Gói bài ngắn". */
+  const [hasPacks, setHasPacks] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    let active = true
+    Promise.resolve(api.listPacks?.())
+      .then((list) => { if (active) setHasPacks(Array.isArray(list) && list.length > 0) })
+      .catch(() => { if (active) setHasPacks(null) })
+    return () => { active = false }
+  }, [])
 
   const load = useCallback(async () => {
     try {
@@ -42,6 +55,8 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
 
   const canComplete = !plan.completed_today && plan.completed_steps >= Math.max(1, plan.min_steps_to_complete)
   const nextStep = plan.steps.find((s) => !s.completed) ?? plan.steps[0]
+  // Bước trùng tên (vd. hai bài cùng chủ điểm) được đánh số; mã loại lỗi đổi sang tên tiếng Việt.
+  const titles = distinctStepTitles(plan.steps.map((s) => s.title), errorNames)
 
   function openControl(step: DailyPlanStep, label: string, className: string, ariaLabel?: string) {
     if (onOpenStep && step.target_path.startsWith('/learn')) {
@@ -99,7 +114,7 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
 
         {/* Tuần 14: hiện ĐỦ mọi bước (trước đây cắt còn 4, bước sau không có lối mở) */}
         <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {plan.steps.map((step) => (
+          {plan.steps.map((step, i) => (
             <li
               key={step.step_id}
               className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--brick-blue-shadow)]/25 bg-white px-3.5 py-2.5 text-sm text-[var(--base-text)] shadow-[0_3px_0_rgba(27,84,184,0.25)]"
@@ -111,10 +126,10 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
                   className={step.completed ? 'shrink-0 text-[var(--brick-green)]' : 'shrink-0 text-[var(--brick-locked-shadow)]'}
                 />
                 <span className={`truncate ${step.completed ? 'line-through text-[var(--base-muted)]' : 'font-extrabold'}`}>
-                  {step.title}
+                  {titles[i]}
                 </span>
               </span>
-              {openControl(step, 'Mở', OPEN_STEP_CLASS, `Mở: ${step.title}`)}
+              {openControl(step, 'Mở', OPEN_STEP_CLASS, `Mở: ${titles[i]}`)}
             </li>
           ))}
         </ul>
@@ -131,9 +146,11 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
           ) : (
             openControl(nextStep, 'Học tiếp', 'brick-btn brick-btn--yellow')
           )}
-          <Link to="/packs" className="brick-btn brick-btn--soft text-base">
-            Gói bài ngắn
-          </Link>
+          {hasPacks !== false && (
+            <Link to="/packs" className="brick-btn brick-btn--soft text-base">
+              Gói bài ngắn
+            </Link>
+          )}
         </div>
         {notice && (
           <p role="status" className="rounded-xl bg-white/95 px-3 py-2 text-sm font-extrabold text-[var(--brick-green)]">

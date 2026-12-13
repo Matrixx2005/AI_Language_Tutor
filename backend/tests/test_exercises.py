@@ -232,6 +232,17 @@ def test_rule_graded_submit_returns_solution_and_records_error_events(client, re
     assert len(client.get("/api/v1/exercises/history", headers=headers).json()) == 2
 
 
+def test_error_summary_counts_each_exercise_once_per_error_type(client, register_and_login, bank, db_session):
+    """Tuần 14: làm lại cùng một bài và vẫn sai → "Lỗi hay gặp" chỉ tính 1 lần (khớp trang Lỗi của tôi)."""
+    headers = register_and_login()
+    for _ in range(3):
+        assert submit(client, headers, bank["cloze"].exercise_id, "a").status_code == 201
+    assert len(db_session.scalars(select(ErrorEvent)).all()) == 3  # sự kiện vẫn lưu đủ (dùng cho ôn tập)
+    summary = client.get("/api/v1/errors/summary", headers=headers).json()
+    assert summary["top_error_types"] == [{"error_type": "article", "count": 1}]
+    assert sum(d["errors"] for d in summary["trend_7d"]) == 1
+
+
 def test_llm_graded_translation_with_injection_attempt(client, register_and_login, bank, grader, db_session):
     headers = register_and_login()
     grader.queue(Reply(json.dumps({"verdict": "incorrect", "score": 0.9, "errors": [

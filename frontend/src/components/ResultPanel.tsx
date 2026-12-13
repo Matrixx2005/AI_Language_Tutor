@@ -4,7 +4,7 @@
  */
 import { ArrowRight, BookOpen, CheckCircle2, Clock, MessageCircleQuestion, RotateCcw, Star, XCircle } from 'lucide-react'
 import { boxChangeText, RESULT_TITLES, resultTone, starsText, visibleSolution } from '../lib/exercises'
-import { errorLabel } from '../lib/progress'
+import { errorLabel, humanizeLessonCodes, uniqueAnswers } from '../lib/progress'
 import { COPY } from '../copy/vi'
 import type { Attempt } from '../types'
 import { FeedbackButtons } from './FeedbackButtons'
@@ -43,7 +43,15 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
   const solution = visibleSolution(attempt)
   const stars = starsText(attempt.stars_earned)
   const box = boxChangeText(attempt.review)
-  const feedback = typeof attempt.feedback?.feedback_vi === 'string' ? attempt.feedback.feedback_vi : null
+  // Tên bài học nguồn (máy chủ trả mã bài khi không tìm thấy tên → không hiện mã thô cho người học).
+  const sourceId = solution?.source?.document_id ?? ''
+  const rawTitle = solution?.source?.title ?? ''
+  const sourceTitle = rawTitle && rawTitle !== sourceId ? humanizeLessonCodes(rawTitle, {}) : ''
+  const titles: Record<string, string> = sourceId && sourceTitle ? { [sourceId]: sourceTitle } : {}
+  const rawFeedback = typeof attempt.feedback?.feedback_vi === 'string' ? attempt.feedback.feedback_vi : null
+  const feedback = rawFeedback ? humanizeLessonCodes(rawFeedback, titles) : null
+  const answers = solution ? uniqueAnswers(solution.correct_answers) : []
+  const explanation = solution?.explanation ? humanizeLessonCodes(solution.explanation, titles, !!sourceTitle) : ''
   const mascot = directMascot(tone === 'pending' ? 'thinking' : tone === 'correct' ? 'answer_correct' : 'answer_wrong')
 
   return (
@@ -74,15 +82,15 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
 
       {solution && (
         <div className="card space-y-2 px-5 py-4 text-sm" data-testid="solution">
-          {solution.correct_answers.length > 0 && (
-            <p><span className="muted-text">Đáp án đúng: </span><strong>{solution.correct_answers.join(' / ')}</strong></p>
+          {answers.length > 0 && (
+            <p><span className="muted-text">Đáp án đúng: </span><strong>{answers.join(' / ')}</strong></p>
           )}
-          {solution.explanation && <p className="leading-relaxed">{solution.explanation}</p>}
+          {explanation && <p className="leading-relaxed">{explanation}</p>}
           {attempt.error_types.length > 0 && tone !== 'correct' && (
             <p className="flex flex-wrap gap-1.5"><span className="muted-text">Loại lỗi:</span>
               {attempt.error_types.map((t) => <span key={t} className="chip status-warning">{errorLabel(errorNames, t)}</span>)}</p>
           )}
-          {solution.source?.title && <p className="muted-text">Bài học liên quan: {solution.source.title}</p>}
+          {sourceTitle && <p className="muted-text">Bài học liên quan: {sourceTitle}</p>}
           {onOpenLessonCard && (
             <button type="button" className="ghost-button mt-1 inline-flex items-center gap-1.5 text-xs font-semibold" onClick={onOpenLessonCard}>
               <BookOpen size={14} aria-hidden="true" />

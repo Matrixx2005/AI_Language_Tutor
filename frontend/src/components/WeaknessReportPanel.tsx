@@ -11,6 +11,7 @@ import { BookOpen, Play, Sparkles, X } from 'lucide-react'
 import { api } from '../api/client'
 import { CHAT_SCALES, readChatScale, stepChatScale, writeChatScale, type ChatScale } from '../lib/chatCards'
 import type { ErrorMiniLessonResponse, RadarAxisItem, WeaknessReportResponse } from '../types'
+import { safeLessonTitle } from '../lib/progress'
 
 interface Props {
   report: WeaknessReportResponse
@@ -385,7 +386,7 @@ export function WeaknessReportPanel({ report }: Props) {
           <ul className="space-y-1 tscale-xs text-[var(--base-text)]">
             {report.strengths.map((st) => (
               <li key={st.document_id}>
-                <strong>{st.title}</strong> — {st.reason_vi}
+                <strong>{safeLessonTitle(st.title)}</strong> — {st.reason_vi}
               </li>
             ))}
           </ul>

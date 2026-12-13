@@ -14,7 +14,8 @@ export const BUDDY_PALETTE: Record<BuddyColor, { label: string; c: string; d: st
   vang: { label: "Vàng", c: "#FFD23F", d: "#D9A400", l: "#FFE98A", e: "#A87D00" },
 };
 export const BUDDY_DEFAULT_NAME: Record<BuddyKind, string> = { dino: "Bé Mèo", turtle: "Rùa Bảo", bunny: "Thỏ Bông" };
-export const BUDDY_LABEL: Record<BuddyKind, string> = { dino: "khủng long", turtle: "rùa", bunny: "thỏ" };
+// Mã "dino" giữ nguyên (đã lưu trong hồ sơ người dùng) nhưng hình là con mèo (tai, râu) → nhãn loài là "mèo".
+export const BUDDY_LABEL: Record<BuddyKind, string> = { dino: "mèo", turtle: "rùa", bunny: "thỏ" };
 
 type Props = { kind: BuddyKind; color: BuddyColor; size?: number; title?: string; className?: string };
 

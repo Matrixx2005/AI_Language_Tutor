@@ -15,6 +15,7 @@ import { useBuddy } from '../lib/buddy'
 import { SESSION_SWITCH_LOCKED_REASON, charCount, collapseRetriedTurns, composerRows, isForCurrentSession, pickSession, precedingUserContent } from '../lib/chat'
 import { CHAT_SCALES, isSourceQuery, readChatScale, stepChatScale, writeChatScale, type ChatScale } from '../lib/chatCards'
 import { orderSources, ragModeLabel } from '../lib/rag'
+import { humanizeLessonCodes } from '../lib/progress'
 import { formatWait, formatWaitApprox } from '../lib/time'
 import { confidenceLabelVi, getQuickMode, splitHighlightSpan } from '../lib/tutorModes'
 import type { ChatMessage, ChatSession, NotUnderstoodResponse, QuickReplyItem, RagConfig, RagMode, TextAnalysisResult, TutorMode, VocabExampleItem } from '../types'
@@ -753,7 +754,7 @@ function AnalysisCards({
                             </button>
                           )}
                         </div>
-                        <p className="mt-1">{err.explanation_vi}</p>
+                        <p className="mt-1">{humanizeLessonCodes(err.explanation_vi, {})}</p>
                       </li>
                     )
                   })}

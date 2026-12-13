@@ -2,7 +2,7 @@
  * Biểu đồ gọn bằng SVG/CSS (Tuần 7A). Mỗi biểu đồ có nhãn chữ và BẢNG thay thế cho trình đọc màn hình —
  * không chỉ dựa vào màu (cột "đúng" có hoa văn sọc khác cột "đã làm").
  */
-import { barHeights, masteryLabel, percent, shortDate } from '../lib/progress'
+import { barHeights, masteryLabel, percent, safeLessonTitle, shortDate } from '../lib/progress'
 
 export function ActivityChart({ data }: { data: { date: string; attempts: number; correct: number }[] }) {
   const H = 80
@@ -51,7 +51,7 @@ export function MasteryList({ items }: { items: { document_id: string; title: st
         return (
           <li key={m.document_id}>
             <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-              <span className="font-medium">{m.title} <span className="muted-text">· {m.level}</span></span>
+              <span className="font-medium">{safeLessonTitle(m.title)} <span className="muted-text">· {m.level}</span></span>
               <span><span className={`chip status-${l.tone}`}>{l.label}</span> <span className="ml-1 tabular-nums">{percent(m.mastery)}</span></span>
             </div>
             <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[var(--soft)]" aria-hidden="true">

@@ -356,8 +356,13 @@ def error_summary(db: Session, user: User) -> dict:
     # C0.6: độ chính xác chỉ tính LẦN NỘP ĐẦU của mỗi bài (lần làm lại vẫn lưu, dùng cho ôn tập).
     seen: set = set()
     attempts = [a for a in sorted(attempts, key=lambda a: a[4]) if not (a[0] in seen or seen.add(a[0]))]
-    errors = db.execute(select(ErrorEvent.error_type, ErrorEvent.document_id, ErrorEvent.created_at)
-                        .where(ErrorEvent.user_id == user.user_id, ErrorEvent.created_at >= since)).all()
+    errors = db.execute(select(ErrorEvent.error_type, ErrorEvent.document_id, ErrorEvent.created_at, ErrorEvent.exercise_id)
+                        .where(ErrorEvent.user_id == user.user_id, ErrorEvent.created_at >= since)
+                        .order_by(ErrorEvent.created_at)).all()
+    # Tuần 14: mỗi BÀI chỉ tính một lần cho mỗi loại lỗi (lần thử lại sai tiếp không cộng thêm), khớp trang "Lỗi của tôi".
+    # Lỗi không gắn bài (phân tích hội thoại, giáo viên ảo) vẫn tính từng lần.
+    seen_err: set = set()
+    errors = [e for e in errors if e[3] is None or not ((e[0], e[3]) in seen_err or seen_err.add((e[0], e[3])))]
     return summarize([AttemptFact(str(a[0]), a[1], a[2], a[3], a[4]) for a in attempts],
                      [ErrorFact(e[0], e[1], e[2]) for e in errors], limits_module.utcnow(), get_settings().user_timezone)
 
