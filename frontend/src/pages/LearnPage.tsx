@@ -1,6 +1,6 @@
 /** "Học hôm nay" (Tuần 7A): bài tiếp theo + lý do đề xuất, làm bài 5 dạng, kết quả sau khi chấm, hỏi gia sư về bài này. */
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Check, Lightbulb, Lock, Sparkles, X } from 'lucide-react'
 import { api } from '../api/client'
 import { DictationPanel } from '../components/DictationPanel'
@@ -140,6 +140,11 @@ export function LearnPage() {
     handledScroll.current = scrollTick
     scrollAndFocus(exerciseAreaRef.current)
   }, [scrollTick, state, exercise, exerciseParam, activeTab])
+
+  // Link từ nơi khác (ví dụ cột phải "Bài nên làm tiếp") gửi state.scrollToExercise: mỗi lần bấm là một location.key mới.
+  const location = useLocation()
+  const scrollFromLink = Boolean((location.state as { scrollToExercise?: boolean } | null)?.scrollToExercise)
+  useEffect(() => { if (scrollFromLink) requestExerciseScroll() }, [location.key, scrollFromLink, requestExerciseScroll])
 
   function openStep(step: DailyPlanStep) {
     const target = new URL(step.target_path, window.location.origin).searchParams

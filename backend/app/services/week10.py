@@ -134,6 +134,11 @@ def _build_vocab_card(
 # ---------- A1: Từ vựng ----------
 
 
+def _vocab_word_visible(gloss: dict | None, show_unreviewed: bool) -> bool:
+    """Thẻ từ chỉ hiện khi nghĩa đã duyệt (hoặc bật SHOW_UNREVIEWED_CONTENT). Dùng chung cho danh sách và bộ đếm."""
+    return show_unreviewed or (gloss is not None and _is_content_approved(gloss.get("review_status"), False))
+
+
 def get_new_vocab_cards(db: Session, user: User, limit: int | None = None) -> list[dict]:
     """Lấy tối đa N thẻ từ mới chưa học cho người dùng (chỉ từ có ≥ 1 câu ví dụ Tatoeba đã lọc)."""
     lang = _lang(user)
@@ -210,7 +215,7 @@ def get_due_vocab_cards(db: Session, user: User, limit: int = 20) -> list[dict]:
     out: list[dict] = []
     for r in rows:
         gloss = glosses.get(r.word)
-        if not show_unreviewed and (gloss is None or not _is_content_approved(gloss.get("review_status"), False)):
+        if not _vocab_word_visible(gloss, show_unreviewed):
             continue
         out.append(_build_vocab_card(r.word, ngsl.get(r.word, 1500), ex_idx.get(r.word, []), gloss, r, show_unreviewed=show_unreviewed))
     return out
@@ -291,7 +296,13 @@ def vocab_summary(db: Session, user: User) -> dict:
     rows = list(
         db.scalars(select(VocabProgress).where(VocabProgress.user_id == user.user_id, VocabProgress.language_code == lang))
     )
-    due_today = sum(1 for r in rows if scheduler.is_due_today(r.due_at, now, settings.user_timezone))
+    glosses = load_vocab_glosses()
+    # Chỉ đếm thẻ người học thật sự ôn được (cùng điều kiện với get_due_vocab_cards), tránh "2 thẻ đến hạn" mà danh sách trống.
+    due_today = sum(
+        1 for r in rows
+        if scheduler.is_due_today(r.due_at, now, settings.user_timezone)
+        and _vocab_word_visible(glosses.get(r.word), settings.show_unreviewed_content)
+    )
     mastered = sum(1 for r in rows if r.due_at is None or r.box >= 4)
     profile_cap = getattr(user.profile, "vocab_daily_new_limit", None) or settings.vocab_default_daily_new
     return {

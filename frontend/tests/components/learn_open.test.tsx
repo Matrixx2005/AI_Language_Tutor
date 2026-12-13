@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { RightRail } from '../../src/components/nav/Bars'
 import { api, ApiRequestError } from '../../src/api/client'
 import { COPY } from '../../src/copy/vi'
 import { scrollAndFocus } from '../../src/lib/scroll'
@@ -37,10 +38,11 @@ function LocationProbe() {
   return <output data-testid="loc">{loc.search}</output>
 }
 
-function renderAt(path = '/learn') {
+function renderAt(path = '/learn', rail = false) {
+  const status = { streak: 1, done: 0, goal: 5, dueToday: 0, next: { ...ex('ex-rail-7', 'Rail exercise.'), reason: { code: 'new_topic', message: 'x' } } }
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <Routes><Route path="/learn" element={<><LearnPage /><LocationProbe /></>} /></Routes>
+      <Routes><Route path="/learn" element={<><LearnPage /><LocationProbe />{rail && <RightRail status={status} />}</>} /></Routes>
     </MemoryRouter>,
   )
 }
@@ -120,6 +122,21 @@ describe('Nút "Mở" và "Học tiếp" của Bài hôm nay', () => {
     fireEvent.click(await screen.findByRole('button', { name: COPY.QUICK_CARD_START_PRACTICE }))
     await waitFor(() => expect(vi.mocked(api.nextExercise)).toHaveBeenLastCalledWith({ topic: CARD.lesson_id }))
     await waitFor(() => expect(scrolled).toContain(exerciseArea()))
+  })
+})
+
+describe('Cột phải "Bài nên làm tiếp"', () => {
+  it('"Làm bài" mở đúng bài được gợi ý và cuộn tới; bấm lần hai vẫn cuộn', async () => {
+    renderAt('/learn', true)
+    await screen.findByText('Random exercise.')
+    const link = screen.getByRole('link', { name: 'Làm bài' })
+    expect(link.getAttribute('href')).toBe('/learn?exercise=ex-rail-7')
+    fireEvent.click(link)
+    expect(await screen.findByText('Plan exercise ex-rail-7.')).toBeTruthy()
+    await waitFor(() => expect(scrolled).toContain(exerciseArea()))
+    const before = scrolled.length
+    fireEvent.click(screen.getByRole('link', { name: 'Làm bài' }))
+    await waitFor(() => expect(scrolled.length).toBeGreaterThan(before))
   })
 })
 

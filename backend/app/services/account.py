@@ -157,10 +157,14 @@ def export_account_data(session: Session, user: User) -> dict:
             for e in errors
         ],
         "topic_mastery": [
-            {"topic": m.topic, "mastery_score": m.mastery_score, "attempts_count": m.attempts_count} for m in masteries
+            {"document_id": m.document_id, "language_code": m.language_code, "mastery": m.mastery, "attempts": m.attempts,
+             "correct": m.correct, "last_attempt_at": _iso(m.last_attempt_at)}
+            for m in masteries
         ],
         "review_items": [
-            {"exercise_id": str(r.exercise_id), "box": r.box, "due_at": _iso(r.due_at), "status": r.status} for r in reviews
+            {"exercise_id": str(r.exercise_id), "document_id": r.document_id, "error_type": r.error_type, "box": r.box,
+             "due_at": _iso(r.due_at), "last_result": r.last_result, "lapses": r.lapses}
+            for r in reviews
         ],
         "placement_results": [
             {"result_id": str(p.result_id), "status": p.status, "level_code": p.level_code,

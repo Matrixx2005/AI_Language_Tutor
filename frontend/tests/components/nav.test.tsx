@@ -1,11 +1,12 @@
 // Tuần 8 UI: thanh dọc (rộng) / thanh tab đáy (< 768 px), "Xem thêm", thu gọn nhớ lựa chọn, cột phải ≥ 1100 px, đăng xuất.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
 const mockApi = vi.hoisted(() => ({
   hasToken: true,
   clearToken: vi.fn(),
+  logout: vi.fn(),
   dashboard: vi.fn(),
   nextExercise: vi.fn(),
   reviewSummary: vi.fn(),
@@ -32,6 +33,7 @@ function renderAt(path: string) {
 beforeEach(() => {
   localStorage.clear()
   mockApi.clearToken.mockReset()
+  mockApi.logout.mockReset().mockResolvedValue(undefined)
   mockApi.dashboard.mockResolvedValue(DASH)
   mockApi.nextExercise.mockResolvedValue(NEXT)
 })
@@ -125,7 +127,12 @@ describe('Màn hẹp (< 768 px)', () => {
     expect(within(tabs).getByRole('link', { name: /Ôn tập hôm nay/ }).getAttribute('aria-current')).toBe('page')
     expect(document.querySelector('.side-nav')).toBeNull()
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Xem thêm' })) })
+    // Lệnh đăng xuất phải đi TRƯỚC khi xóa trạng thái (cookie CSRF), nếu không máy chủ trả 403 và cookie phiên còn nguyên.
+    let clearedBeforeLogout: boolean | null = null
+    mockApi.logout.mockImplementation(async () => { clearedBeforeLogout = mockApi.clearToken.mock.calls.length > 0 })
     fireEvent.click(screen.getByRole('button', { name: 'Đăng xuất' }))
-    expect(mockApi.clearToken).toHaveBeenCalled()
+    await waitFor(() => expect(mockApi.clearToken).toHaveBeenCalled())
+    expect(mockApi.logout).toHaveBeenCalledTimes(1)
+    expect(clearedBeforeLogout).toBe(false)
   })
 })

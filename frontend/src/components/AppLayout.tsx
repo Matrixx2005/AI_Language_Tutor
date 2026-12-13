@@ -72,8 +72,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   async function onAction(id: 'export' | 'logout') {
     if (id === 'logout') {
+      // Gửi lệnh đăng xuất TRƯỚC khi xóa cookie CSRF: nếu xóa trước, máy chủ trả 403 csrf_failed
+      // và cookie phiên HttpOnly alt_session không bị xóa (phiên vẫn còn hiệu lực trên máy dùng chung).
+      await api.logout?.()
       clearClientState()
-      void api.logout?.()
       navigate('/login', { replace: true })
       return
     }
