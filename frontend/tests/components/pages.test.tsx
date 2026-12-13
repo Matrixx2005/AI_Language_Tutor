@@ -26,7 +26,7 @@ vi.mock('../../src/api/client', async (importOriginal) => {
 })
 
 const { ApiRequestError } = await import('../../src/api/client')
-const { LearnPage } = await import('../../src/pages/LearnPage')
+const { LessonPage } = await import('../../src/pages/LessonPage')
 const { ReviewPage } = await import('../../src/pages/ReviewPage')
 const { DashboardPage } = await import('../../src/pages/DashboardPage')
 const { clearLanguageCache } = await import('../../src/hooks/useLanguageInfo')
@@ -50,10 +50,11 @@ beforeEach(() => {
 })
 afterEach(() => { cleanup(); vi.useRealTimers() })
 
-describe('LearnPage', () => {
+// Tuần 14: làm bài chuyển từ /learn sang màn /lesson — giữ nguyên các kiểm tra, đổi trang được render.
+describe('LessonPage (trước đây LearnPage)', () => {
   it('hiện lý do đề xuất bằng tiếng Việt', async () => {
     mockApi.nextExercise.mockResolvedValue(EXERCISE)
-    at('/learn', <LearnPage />)
+    at('/lesson', <LessonPage />)
     expect(await screen.findByText('Chủ đề mới')).toBeTruthy()
     expect(screen.getByText('Hôm qua tôi đã đi chợ.')).toBeTruthy()
   })
@@ -63,7 +64,7 @@ describe('LearnPage', () => {
     mockApi.nextExercise.mockResolvedValue(EXERCISE)
     mockApi.submitAttempt.mockRejectedValue(new ApiRequestError('x', 504, 'llm_timeout', [{ attempt_id: 'att-1' }]))
     mockApi.regradeAttempt.mockRejectedValue(new ApiRequestError('x', 504, 'llm_timeout', [{ attempt_id: 'att-1' }]))
-    at('/learn', <LearnPage />)
+    at('/lesson', <LessonPage />)
     fireEvent.change(await screen.findByLabelText('Bản dịch tiếng Anh'), { target: { value: 'I go market' } })
     fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
     expect(await screen.findByText(/đang chờ chấm/)).toBeTruthy()
@@ -82,8 +83,8 @@ describe('LearnPage', () => {
     mockApi.nextExercise.mockResolvedValue(EXERCISE)
     mockApi.submitAttempt.mockRejectedValue(new ApiRequestError('x', 429, 'service_busy', [{ attempt_id: 'att-2' }], 3))
     mockApi.regradeAttempt.mockResolvedValue(graded)
-    render(<MemoryRouter initialEntries={['/learn']}><Routes>
-      <Route path="/learn" element={<LearnPage />} /><Route path="/chat" element={<p>Trang chat</p>} />
+    render(<MemoryRouter initialEntries={['/lesson']}><Routes>
+      <Route path="/lesson" element={<LessonPage />} /><Route path="/chat" element={<p>Trang chat</p>} />
     </Routes></MemoryRouter>)
     fireEvent.change(await screen.findByLabelText('Bản dịch tiếng Anh'), { target: { value: 'I go market' } })
     fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
@@ -96,7 +97,7 @@ describe('LearnPage', () => {
 
   it('hết bài → trạng thái trống thân thiện', async () => {
     mockApi.nextExercise.mockRejectedValue(new ApiRequestError('x', 404, 'exercise_not_available'))
-    at('/learn', <LearnPage />)
+    at('/lesson', <LessonPage />)
     expect(await screen.findByText('Chưa có bài phù hợp lúc này')).toBeTruthy()
   })
 })

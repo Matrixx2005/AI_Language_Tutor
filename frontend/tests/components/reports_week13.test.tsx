@@ -198,7 +198,7 @@ describe('Tuần 13 Lượt 2 — Điểm cần luyện, Biểu đồ 5 trục &
     unmount()
 
     render(<MemoryRouter><LearnPage /></MemoryRouter>)
-    expect(await screen.findByText('Bài tập hôm nay')).toBeTruthy()
+    expect(await screen.findByText('Học hôm nay')).toBeTruthy()  // Tuần 14: đổi tiêu đề trang Học
     await waitFor(() => expect(api.weeklyLetter).toHaveBeenCalled())
     expect(screen.queryByTestId('weekly-letter-card')).toBeNull()
     expect(screen.queryByRole('alert')).toBeNull()

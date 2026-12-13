@@ -75,12 +75,9 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const exerciseArea = () => screen.getByLabelText('Vùng bài tập')
-
 describe('Nút "Mở" và "Học tiếp" của Bài hôm nay', () => {
   it('bấm "Mở" chuyển sang màn làm bài /lesson với đúng mã bài', async () => {
     renderAt('/learn')
-    expect(await screen.findByText('Random exercise.')).toBeTruthy()
     fireEvent.click(await screen.findByRole('button', { name: 'Mở: Luyện lỗi: verb be' }))
     await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe(`/lesson?exercise=${PLAN_EX_ID}`))
   })
@@ -97,20 +94,17 @@ describe('Nút "Mở" và "Học tiếp" của Bài hôm nay', () => {
     expect(api.nextExercise).not.toHaveBeenCalled()
   })
 
-  it('"Bắt đầu làm bài" đổi chủ đề và cuộn tới vùng bài tập', async () => {
+  it('"Bắt đầu làm bài" của gợi ý mở lượt học theo chủ điểm ở /lesson', async () => {
     renderAt('/learn')
-    await screen.findByText('Random exercise.')
     fireEvent.click(await screen.findByRole('button', { name: COPY.QUICK_CARD_START_PRACTICE }))
-    await waitFor(() => expect(vi.mocked(api.nextExercise)).toHaveBeenLastCalledWith({ topic: CARD.lesson_id }))
-    await waitFor(() => expect(scrolled).toContain(exerciseArea()))
+    await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe(`/lesson?topic=${CARD.lesson_id}`))
   })
 })
 
 describe('Cột phải "Bài nên làm tiếp"', () => {
   it('"Làm bài" mở đúng bài được gợi ý ở /lesson', async () => {
     renderAt('/learn', true)
-    await screen.findByText('Random exercise.')
-    const link = screen.getByRole('link', { name: 'Làm bài' })
+    const link = await screen.findByRole('link', { name: 'Làm bài' })
     expect(link.getAttribute('href')).toBe('/lesson?exercise=ex-rail-7')
     fireEvent.click(link)
     await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe('/lesson?exercise=ex-rail-7'))

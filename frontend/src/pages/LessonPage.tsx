@@ -15,7 +15,7 @@ import { BrickCard } from '../components/ui'
 import { COPY } from '../copy/vi'
 import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
-import { isTypingTarget, mayNeedAi } from '../lib/exercises'
+import { isTypingTarget, mayNeedAi, reasonText } from '../lib/exercises'
 import {
   END_REASON_TEXT, isRepeat, LESSON_SIZE, practiceTopic, recordEntry, summarize,
   type EndReason, type LessonEntry,
@@ -195,6 +195,12 @@ export function LessonPage() {
             <p className="text-sm muted-text">
               {lessonTitle(lessons, exercise.document_id) || exercise.topic} · Trình độ {exercise.level_code}
             </p>
+            {exercise.reason && (
+              <p className="mt-1 text-sm" role="note" aria-label="Vì sao có bài này">
+                <span className="font-semibold strong-text">{reasonText(exercise.reason).title}</span>
+                <span className="muted-text"> · {reasonText(exercise.reason).detail}</span>
+              </p>
+            )}
           </div>
 
           <section className="card px-5 pt-6 sm:px-7" aria-label="Bài tập">

@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { api } from '../../src/api/client'
 import { ExerciseRunner } from '../../src/components/ExerciseRunner'
 import { COPY } from '../../src/copy/vi'
-import { LearnPage } from '../../src/pages/LearnPage'
+import { LessonPage } from '../../src/pages/LessonPage'
 import { PracticeSetPage } from '../../src/pages/PracticeSetPage'
 import type { Exercise } from '../../src/types'
 
@@ -62,7 +62,7 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
         solution: { correct_answers: ['Đúng'], explanation: 'She is a teacher.' },
       })
 
-    render(wrap(<LearnPage />))
+    render(wrap(<LessonPage />, ['/lesson']))  // Tuần 14: làm bài ở màn /lesson
     await screen.findByText('She is a teacher.')
 
     // Lần 1: chọn Sai -> nộp -> thấy gợi ý cấp 1, còn 2 lần, chưa lộ đáp án

@@ -1,39 +1,48 @@
-/** "Học hôm nay" (Tuần 7A): bài tiếp theo + lý do đề xuất, làm bài 5 dạng, kết quả sau khi chấm, hỏi gia sư về bài này. */
+/**
+ * Trang Học (Tuần 14 – B): một lối học rõ ràng.
+ * Dải 7 ngày + chuỗi ngày, thư tuần, Bài hôm nay (đủ mọi bước, một nút "Học tiếp"), nút vào lượt 5 bài (/lesson),
+ * tab chép chính tả, gợi ý bài, thẻ học nhanh, chủ đề trẻ em và đường học theo trình độ (không khóa cứng).
+ * Làm bài diễn ra ở màn /lesson (dùng lại ExerciseRunner/ResultPanel/useAttemptFlow).
+ */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Check, Lightbulb, Lock, Sparkles, X } from 'lucide-react'
+import { BookOpen, Check, Flame, Play, Sparkles } from 'lucide-react'
 import { api } from '../api/client'
 import { DictationPanel } from '../components/DictationPanel'
-import { ExerciseRunner } from '../components/ExerciseRunner'
 import { MascotSlot } from '../components/MascotSlot'
 import { QuickLessonCard } from '../components/QuickLessonCard'
-import { ResultPanel } from '../components/ResultPanel'
-import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
+import { ErrorState, LoadingState, toUiError } from '../components/States'
 import { TodayCard } from '../components/TodayCard'
 import { WeeklyLetterCard } from '../components/WeeklyLetterCard'
 import { isTopicIconName, TopicBlockSvg } from '../components/buddy/TopicBlockSvg'
 import { BrickBadge, BrickButton, BrickCard } from '../components/ui'
 import { COPY } from '../copy/vi'
-import { useAttemptFlow } from '../hooks/useAttemptFlow'
+import { useIdle } from '../hooks/useIdle'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { useBuddy } from '../lib/buddy'
-import { isTypingTarget, mayNeedAi, reasonText } from '../lib/exercises'
+import { buildLearnPath, PATH_STATUS_TEXT, weekStrip, type PathStatus } from '../lib/learnPath'
+import { lessonPathForExercise, lessonPathForTopic } from '../lib/lessonSession'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
-import { useIdle } from '../hooks/useIdle'
-import { lessonTitle } from '../lib/progress'
 import { scrollAndFocus } from '../lib/scroll'
-import { lessonPathForExercise } from '../lib/lessonSession'
-import type { DailyPlanStep, Dashboard, Exercise, KidsTopicItem, LessonRecommendationItem, QuickLessonCard as QuickLessonCardData, WeeklyLetterResponse } from '../types'
+import type {
+  DailyPlanStep, Dashboard, KidsTopicItem, LessonRecommendationsResponse, QuickLessonCard as QuickLessonCardData, WeeklyLetterResponse,
+} from '../types'
+
+const STATUS_CLASS: Record<PathStatus, string> = {
+  done: 'bg-[var(--brick-green)] text-white',
+  suggested: 'bg-[var(--brick-orange)] text-[var(--base-text)]',
+  learning: 'bg-[var(--brick-yellow)] text-[var(--base-text)]',
+  later: 'bg-[var(--brick-locked)] text-[var(--base-text)]',
+  todo: 'bg-[var(--base-page)] text-[var(--base-text)]',
+}
 
 export function LearnPage() {
   const [params, setParams] = useSearchParams()
-  const topic = params.get('topic')
   const activeTab = params.get('tab') === 'dictation' ? 'dictation' : 'exercise'
   const navigate = useNavigate()
-  const { errorNames, lessons } = useLanguageInfo()
-  const [exercise, setExercise] = useState<Exercise | null>(null)
-  const [masteryList, setMasteryList] = useState<Dashboard['mastery']>([])
-  const [recommendations, setRecommendations] = useState<LessonRecommendationItem[]>([])
+  const { language, lessons } = useLanguageInfo()
+  const [dashboard, setDashboard] = useState<Dashboard | null>(null)
+  const [recs, setRecs] = useState<LessonRecommendationsResponse | null>(null)
   const [kidsTopics, setKidsTopics] = useState<KidsTopicItem[]>([])
   const [weeklyLetter, setWeeklyLetter] = useState<WeeklyLetterResponse | null>(null)
   const [lessonCard, setLessonCard] = useState<QuickLessonCardData | null>(null)
@@ -43,24 +52,17 @@ export function LearnPage() {
   const cardSeq = useRef(0)
   const cardAreaRef = useRef<HTMLDivElement>(null)
   const cardHeadingRef = useRef<HTMLHeadingElement>(null)
-  const exerciseAreaRef = useRef<HTMLDivElement>(null)
-  // Mỗi lần bấm "Mở"/"Học tiếp"/"Bắt đầu làm bài" tăng tick -> cuộn tới vùng bài tập, kể cả khi URL không đổi.
+  const tabsAreaRef = useRef<HTMLDivElement>(null)
   const [scrollTick, setScrollTick] = useState(0)
-  const handledScroll = useRef(0)
-  const loadSeq = useRef(0)
-  const [state, setState] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading')
-  const [loadError, setLoadError] = useState<UiError | null>(null)
   const buddy = useBuddy()
-  const flow = useAttemptFlow()
-  const { reset } = flow
 
   useEffect(() => {
     let active = true
     Promise.resolve(api.dashboard?.()).then((d) => {
-      if (active && Array.isArray(d?.mastery)) setMasteryList(d.mastery)
-    }).catch(() => { /* bỏ qua nếu chưa tải được đường xếp khối */ })
+      if (active && d && Array.isArray(d.mastery)) setDashboard(d)
+    }).catch(() => { /* lỗi thì ẩn dải 7 ngày, trang vẫn chạy */ })
     Promise.resolve(api.learnRecommendations?.()).then((res) => {
-      if (active && Array.isArray(res?.recommendations)) setRecommendations(res.recommendations)
+      if (active && res && Array.isArray(res.recommendations)) setRecs(res)
     }).catch(() => { /* gợi ý bài học là bổ sung */ })
     Promise.resolve(api.listKidsTopics?.()).then((res) => {
       if (active && Array.isArray(res?.items)) setKidsTopics(res.items)
@@ -98,97 +100,111 @@ export function LearnPage() {
   }
 
   useEffect(() => { if (cardStatus === 'loading') scrollAndFocus(cardAreaRef.current) }, [cardStatus])
-  // Cuộn cả thẻ (thấy cấp độ, nút Đóng), focus vào tiêu đề.
   useEffect(() => { if (cardFocusTick > 0) scrollAndFocus(cardAreaRef.current, cardHeadingRef.current) }, [cardFocusTick])
+  useEffect(() => { if (scrollTick > 0) scrollAndFocus(tabsAreaRef.current) }, [scrollTick])
 
-  const requestExerciseScroll = useCallback(() => setScrollTick((t) => t + 1), [])
+  const startTopic = useCallback((lessonId: string) => navigate(lessonPathForTopic(lessonId)), [navigate])
 
-  const load = useCallback(async () => {
-    const seq = ++loadSeq.current
-    reset()
-    setState('loading')
-    try {
-      const next = await api.nextExercise({ topic })
-      if (seq !== loadSeq.current) return
-      setExercise(next)
-      setState('ready')
-    } catch (caught) {
-      if (seq !== loadSeq.current) return
-      const ui = toUiError(caught)
-      if (ui.code === 'exercise_not_available' || ui.code === 'exercise_not_found') setState('empty')
-      else { setLoadError(ui); setState('error') }
-    }
-  }, [topic, reset])
-
-  useEffect(() => { load() }, [load])
-
-  const goNext = useCallback(() => { load() }, [load])
-
-  // Cuộn khi bài cần mở đã tải xong (bỏ qua khung hình còn bài cũ).
-  useEffect(() => {
-    if (scrollTick === handledScroll.current) return
-    if (activeTab === 'exercise' && state === 'loading') return
-    handledScroll.current = scrollTick
-    scrollAndFocus(exerciseAreaRef.current)
-  }, [scrollTick, state, activeTab])
+  function selectTab(tab: 'exercise' | 'dictation') {
+    const next = new URLSearchParams(params)
+    if (tab === 'dictation') next.set('tab', 'dictation')
+    else next.delete('tab')
+    setParams(next)
+  }
 
   function openStep(step: DailyPlanStep) {
     const target = new URL(step.target_path, window.location.origin).searchParams
-    // Tuần 14: bước bài tập mở màn làm bài /lesson (làm xong, bước được tích ở máy chủ).
+    // Bước bài tập mở màn làm bài /lesson (làm xong, bước được tích ở máy chủ).
     const exerciseId = target.get('exercise')
     if (exerciseId) { navigate(lessonPathForExercise(exerciseId)); return }
     setParams(target, { replace: target.toString() === params.toString() })
-    requestExerciseScroll()
+    setScrollTick((t) => t + 1)
   }
 
-  function startTopic(lessonId: string) {
-    setParams({ topic: lessonId })
-    requestExerciseScroll()
-  }
-
-  // Phím N: bài tiếp theo (khi đã có kết quả và không đang gõ).
-  useEffect(() => {
-    if (!flow.result) return
-    function onKey(event: KeyboardEvent) {
-      if ((event.key === 'n' || event.key === 'N') && !event.ctrlKey && !event.metaKey && !event.altKey && !isTypingTarget(event.target)) {
-        event.preventDefault()
-        goNext()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [flow.result, goNext])
-
-  const reason = reasonText(exercise?.reason)
   const idle = useIdle(IDLE_LONG_MS)
-  const headerMascot = flow.submitting ? directMascot('thinking') : idle ? directMascot('idle_long')
-    : { expression: 'idle' as const, reaction: null, bubble: exercise ? reason.title + '! Mình cùng làm nhé.' : `Chào bạn! Mình là ${buddy.name}.` }
+  const headerMascot = idle ? directMascot('idle_long')
+    : { expression: 'idle' as const, reaction: null, bubble: `Chào bạn! Mình là ${buddy.name}. Học tiếp nhé!` }
 
-  // Tìm chủ điểm đang học (chủ điểm đầu tiên chưa đạt >= 0.75) cho Đường xếp khối
-  const activeStepIdx = masteryList.findIndex((m) => m.mastery < 0.75)
+  const strip = weekStrip(dashboard?.activity_14d)
+  const recommendations = recs?.recommendations ?? []
+  const path = buildLearnPath(
+    lessons, dashboard?.mastery ?? [], recommendations, recs?.lesson_statuses ?? {},
+    (language?.levels ?? []).map((l) => l.code),
+  )
+  const myLevel = recs?.level ?? null
 
   return (
     <div data-feature="learn" className="mx-auto max-w-3xl space-y-6">
       <header className="flex flex-wrap items-center gap-4">
-        <MascotSlot feature="learn" character={!flow.result} state={headerMascot} reactKey={flow.submitting ? 1 : 0} showBubble />
+        <MascotSlot feature="learn" character state={headerMascot} reactKey={0} showBubble />
         <div className="min-w-0 flex-1 basis-56">
-          <h1 className="text-2xl font-semibold tracking-tight strong-text">Bài tập hôm nay</h1>
-          <p className="text-sm muted-text">Mỗi bài một chút, hệ thống chọn bài phù hợp với bạn.</p>
+          <h1 className="text-2xl font-semibold tracking-tight strong-text">Học hôm nay</h1>
+          <p className="text-sm muted-text">Mỗi ngày một chút: làm Bài hôm nay, rồi học tiếp theo đường học của bạn.</p>
         </div>
       </header>
 
+      {dashboard && strip.length > 0 && (
+        <section aria-label="Bảy ngày gần đây" className="feature-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <p className="inline-flex items-center gap-2 font-display text-base font-extrabold text-[var(--base-text)]">
+            <Flame size={20} aria-hidden="true" className="text-[var(--learn-accent)]" />
+            Chuỗi {dashboard.streak_days} ngày
+          </p>
+          <ol className="flex gap-1.5" aria-label="Học trong 7 ngày gần đây">
+            {strip.map((d) => (
+              <li key={d.date} className="flex flex-col items-center gap-1 text-xs font-bold text-[var(--base-muted)]">
+                <span
+                  className={`flex h-8 w-8 items-center justify-center rounded-full border-2 ${d.active
+                    ? 'border-[var(--brick-green-shadow)] bg-[var(--brick-green)] text-white'
+                    : 'border-[var(--base-border)] bg-[var(--base-surface)]'}`}
+                >
+                  {d.active ? <Check size={16} aria-hidden="true" /> : null}
+                </span>
+                <span aria-hidden="true">{d.label}</span>
+                <span className="sr-only">{d.date}: {d.active ? `có học (${d.attempts} bài)` : 'chưa học'}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {weeklyLetter && <WeeklyLetterCard letter={weeklyLetter} />}
 
-      <TodayCard
-        onSelectTab={(tab) => {
-          const next = new URLSearchParams(params)
-          if (tab === 'dictation') next.set('tab', 'dictation')
-          else next.delete('tab')
-          setParams(next)
-        }}
-        onOpenStep={openStep}
-        refreshKey={flow.result?.attempt_id ?? null}
-      />
+      <TodayCard onSelectTab={selectTab} onOpenStep={openStep} />
+
+      <div ref={tabsAreaRef} tabIndex={-1} aria-label="Vùng học" className="scroll-mt-4 space-y-4 outline-none">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-2" role="tablist" aria-label="Chế độ học">
+          <button
+            type="button" role="tab" aria-selected={activeTab === 'exercise'}
+            className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === 'exercise' ? 'feature-button' : 'ghost-button'}`}
+            onClick={() => selectTab('exercise')}
+          >
+            Bài tập
+          </button>
+          <button
+            type="button" role="tab" aria-selected={activeTab === 'dictation'}
+            className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === 'dictation' ? 'feature-button' : 'ghost-button'}`}
+            onClick={() => selectTab('dictation')}
+          >
+            Chép chính tả
+          </button>
+          <Link to="/packs" className="ghost-button ml-auto min-h-11 text-sm font-semibold">Gói bài ngắn</Link>
+        </div>
+
+        {activeTab === 'dictation' ? (
+          <DictationPanel />
+        ) : (
+          <BrickCard as="section" aria-label="Lượt 5 bài" className="space-y-3 p-5">
+            <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">Lượt 5 bài</h2>
+            <p className="text-sm text-[var(--base-muted)]">Hệ thống chọn 5 bài hợp với bạn, xen kẽ nhiều dạng. Làm xong có tổng kết.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link to="/lesson" className="brick-btn brick-btn--green"><Play size={18} aria-hidden="true" /> Bắt đầu lượt 5 bài</Link>
+              <Link to="/errors" className="inline-touch-link font-semibold accent-text underline-offset-2 hover:underline">
+                Lỗi của tôi
+              </Link>
+            </div>
+          </BrickCard>
+        )}
+      </div>
 
       {recommendations.length > 0 && (
         <BrickCard as="section" aria-label={COPY.RECOMMENDED_HEADING} className="space-y-3 p-5">
@@ -199,12 +215,8 @@ export function LearnPage() {
           <p className="text-sm font-semibold text-[var(--base-text)]">{recommendations[0].title}</p>
           <p className="text-sm text-[var(--base-muted)]">{recommendations[0].reason_vi}</p>
           <div className="flex flex-wrap gap-2">
-            <BrickButton variant="blue" onClick={() => openQuickCard(recommendations[0].lesson_id)}>
-              {COPY.QUICK_CARD_OPEN}
-            </BrickButton>
-            <BrickButton variant="green" onClick={() => startTopic(recommendations[0].lesson_id)}>
-              {COPY.QUICK_CARD_START_PRACTICE}
-            </BrickButton>
+            <BrickButton variant="blue" onClick={() => openQuickCard(recommendations[0].lesson_id)}>{COPY.QUICK_CARD_OPEN}</BrickButton>
+            <BrickButton variant="green" onClick={() => startTopic(recommendations[0].lesson_id)}>{COPY.QUICK_CARD_START_PRACTICE}</BrickButton>
           </div>
         </BrickCard>
       )}
@@ -223,10 +235,7 @@ export function LearnPage() {
             <QuickLessonCard
               card={lessonCard}
               headingRef={cardHeadingRef}
-              onStartPractice={() => {
-                startTopic(lessonCard.lesson_id)
-                closeQuickCard()
-              }}
+              onStartPractice={() => startTopic(lessonCard.lesson_id)}
               onClose={closeQuickCard}
             />
           )}
@@ -244,9 +253,7 @@ export function LearnPage() {
                   {isTopicIconName(firstIcon) && <TopicBlockSvg name={firstIcon} size={44} label={kt.title_vi} />}
                   <div className="min-w-0">
                     <p className="font-display font-bold text-[var(--base-text)]">{kt.title_vi}</p>
-                    <p className="truncate text-xs text-[var(--base-muted)]">
-                      {kt.words.slice(0, 3).map((w) => w.word).join(', ')}
-                    </p>
+                    <p className="truncate text-xs text-[var(--base-muted)]">{kt.words.slice(0, 3).map((w) => w.word).join(', ')}</p>
                   </div>
                 </div>
               )
@@ -255,155 +262,51 @@ export function LearnPage() {
         </BrickCard>
       )}
 
-      {masteryList.length > 0 && (
-        <BrickCard studs as="section" aria-label="Đường xếp khối của mình" className="p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 className="text-xl font-extrabold text-[var(--base-text)]">Đường xếp khối của mình</h2>
-            <span className="text-sm font-bold text-[var(--base-muted)]">
-              Đã xong {masteryList.filter((m) => m.mastery >= 0.75).length}/{masteryList.length} chủ điểm
-            </span>
+      {path.length > 0 && (
+        <BrickCard studs as="section" aria-label="Đường học theo trình độ" className="space-y-4 p-5">
+          <div>
+            <h2 className="text-xl font-extrabold text-[var(--base-text)]">Đường học của mình</h2>
+            <p className="text-sm text-[var(--base-muted)]">Học theo thứ tự gợi ý, hoặc chọn bất kỳ chủ điểm nào bạn muốn.</p>
           </div>
-          <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {masteryList.slice(0, 8).map((item, idx) => {
-              const done = item.mastery >= 0.75
-              const isCurrent = !done && idx === (activeStepIdx === -1 ? 0 : activeStepIdx)
-              const locked = !done && !isCurrent && item.mastery === 0
-              return (
-                <li key={item.document_id}>
-                  <button
-                    type="button"
-                    disabled={locked}
-                    onClick={() => startTopic(item.document_id)}
-                    className={`flex w-full min-h-16 items-center justify-between gap-3 rounded-2xl border-2 px-4 py-3 text-left font-display font-extrabold ${
-                      done
-                        ? 'border-[var(--brick-green-shadow)] bg-[var(--brick-green)] text-white shadow-[0_5px_0_var(--brick-green-shadow)]'
-                        : isCurrent
-                          ? 'border-[var(--brick-orange-shadow)] bg-[var(--brick-orange)] text-[var(--base-text)] shadow-[0_5px_0_var(--brick-orange-shadow)]'
-                          : 'border-[var(--brick-locked-shadow)] bg-[var(--brick-locked)] text-[var(--base-muted)] shadow-[0_4px_0_var(--brick-locked-shadow)]'
-                    }`}
-                  >
-                    <span className="min-w-0">
-                      <span className="block truncate text-base">{item.title}</span>
-                      <span className={`block text-xs font-bold ${done ? 'text-white/90' : 'text-current opacity-85'}`}>
-                        Trình độ {item.level} · {Math.round(item.mastery * 100)}%
+          {path.map((lv) => (
+            <details key={lv.level} open={lv.level === (myLevel ?? path[0].level)} className="rounded-2xl border-2 border-[var(--base-border)] bg-[var(--base-surface)]">
+              <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 py-2 font-display text-lg font-extrabold text-[var(--base-text)]">
+                <span>Trình độ {lv.level}{lv.level === myLevel ? ' · trình độ của bạn' : ''}</span>
+                <span className="text-sm font-bold text-[var(--base-muted)]">Đã xong {lv.done}/{lv.items.length}</span>
+              </summary>
+              <div className="px-3 pb-3">
+              <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {lv.items.map((item) => (
+                  <li key={item.id} className="flex flex-col gap-2 rounded-2xl border-2 border-[var(--base-border)] bg-[var(--base-page)] p-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="min-w-0 font-display font-extrabold text-[var(--base-text)]">{item.title}</p>
+                      <span className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold ${STATUS_CLASS[item.status]}`}>
+                        {item.status === 'done' ? <Check size={13} aria-hidden="true" /> : item.status === 'suggested' ? <Sparkles size={13} aria-hidden="true" /> : null}
+                        {PATH_STATUS_TEXT[item.status]}
                       </span>
-                    </span>
-                    <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-extrabold text-[var(--base-text)]">
-                      {done ? (
-                        <><Check size={14} aria-hidden="true" className="text-[var(--brick-green)]" /> Đã xong</>
-                      ) : isCurrent ? (
-                        <><Sparkles size={14} aria-hidden="true" className="text-[var(--brick-orange-shadow)]" /> Bắt đầu!</>
-                      ) : (
-                        <><Lock size={14} aria-hidden="true" /> Chưa mở</>
-                      )}
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-          </ol>
+                    </div>
+                    {item.mastery != null && <p className="text-xs font-bold text-[var(--base-muted)]">Nắm được {Math.round(item.mastery * 100)}%</p>}
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        className="ghost-button min-h-11 text-sm"
+                        aria-label={`Xem thẻ học nhanh: ${item.title}`}
+                        onClick={() => openQuickCard(item.id)}
+                      >
+                        <BookOpen size={15} aria-hidden="true" /> Thẻ học nhanh
+                      </button>
+                      <Link to={lessonPathForTopic(item.id)} className="feature-button min-h-11 text-sm" aria-label={`Bắt đầu: ${item.title}`}>
+                        <Play size={15} aria-hidden="true" /> Bắt đầu
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              </div>
+            </details>
+          ))}
         </BrickCard>
       )}
-
-      <div ref={exerciseAreaRef} tabIndex={-1} aria-label="Vùng bài tập" className="scroll-mt-4 space-y-6 outline-none">
-      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-2" role="tablist" aria-label="Chế độ học">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'exercise'}
-          className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === 'exercise' ? 'feature-button' : 'ghost-button'}`}
-          onClick={() => {
-            const next = new URLSearchParams(params)
-            next.delete('tab')
-            setParams(next)
-          }}
-        >
-          Bài tập
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'dictation'}
-          className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === 'dictation' ? 'feature-button' : 'ghost-button'}`}
-          onClick={() => {
-            const next = new URLSearchParams(params)
-            next.set('tab', 'dictation')
-            setParams(next)
-          }}
-        >
-          Chép chính tả
-        </button>
-        <Link to="/packs" className="ghost-button ml-auto min-h-11 text-sm font-semibold">
-          Gói bài ngắn
-        </Link>
-      </div>
-
-      {activeTab === 'dictation' ? (
-        <DictationPanel />
-      ) : (
-        <>
-          {topic && (
-            <p className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="chip status-info">Đang luyện: {lessonTitle(lessons, topic)}</span>
-              <button type="button" className="ghost-button" onClick={() => setParams({})}><X size={14} aria-hidden="true" />Bỏ lọc chủ đề</button>
-            </p>
-          )}
-
-          {state === 'loading' && <LoadingState label="Đang chọn bài cho bạn…" />}
-          {state === 'error' && loadError && <ErrorState error={loadError} onRetry={load} />}
-          {state === 'empty' && (
-            <EmptyState title="Chưa có bài phù hợp lúc này" action={topic ? <button type="button" className="feature-button" onClick={() => setParams({})}>Học chủ đề khác</button> : undefined}>
-              Ngân hàng bài tập chưa có bài cho lựa chọn này. Hãy thử lại sau hoặc trò chuyện với gia sư AI.
-            </EmptyState>
-          )}
-
-          {state === 'ready' && exercise && (
-            <>
-              <div className="feature-card flex items-start gap-3 px-5 py-4" role="note" aria-label="Vì sao có bài này">
-                <Lightbulb size={20} aria-hidden="true" className="mt-0.5 shrink-0 accent-text" />
-                <div className="text-sm">
-                  <p className="font-semibold strong-text">{reason.title}</p>
-                  <p className="mt-0.5">{reason.detail}</p>
-                  <p className="mt-1 muted-text">Chủ đề: {lessonTitle(lessons, exercise.document_id) || exercise.topic} · Trình độ {exercise.level_code}</p>
-                </div>
-              </div>
-
-              <section className="card px-5 py-6 sm:px-7" aria-label="Bài tập">
-                {flow.result ? (
-                  <ResultPanel attempt={flow.result} errorNames={errorNames} pending={flow.pending} withMascot
-                    onNext={goNext} onRegrade={flow.regradeNow}
-                    onOpenLessonCard={() => openQuickCard(exercise.document_id)}
-                    onAskTutor={() => navigate(`/chat?attempt=${encodeURIComponent(flow.result!.attempt_id)}`)} />
-                ) : (
-                  <ExerciseRunner
-                    key={exercise.exercise_id}
-                    exercise={exercise}
-                    submitting={flow.submitting}
-                    retryHint={flow.retryHint}
-                    focusSignal={flow.focusTick}
-                    onRetryClick={flow.triggerRetryFocus}
-                    onSubmit={(answer) => flow.submit(exercise.exercise_id, answer)}
-                    onSubmitPayload={
-                      !mayNeedAi(exercise.exercise_type) && typeof api.submitRetryAttempt === 'function'
-                        ? (payload, label) => flow.submitRetry(exercise.exercise_id, payload, label)
-                        : undefined
-                    }
-                  />
-                )}
-                {flow.error && <div className="mt-4"><ErrorState error={flow.error} compact /></div>}
-              </section>
-
-              <p className="text-center text-sm muted-text">
-                Muốn xem lại lỗi hay gặp?{' '}
-                <Link to="/errors" className="inline-touch-link font-semibold accent-text underline-offset-2 hover:underline">
-                  Lỗi của tôi
-                </Link>
-              </p>
-            </>
-          )}
-        </>
-      )}
-      </div>
     </div>
   )
 }

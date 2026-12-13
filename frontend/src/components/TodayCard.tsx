@@ -1,6 +1,6 @@
 /**
  * Thẻ "Bài hôm nay" phong cách Khối xếp đồ chơi (Tuần 11 Mục 5.3 — dùng DailyPlan Tuần 10).
- * Khối xanh dương có núm, 4 ô tiến độ, nhân vật nhỏ, nút "Học tiếp". Dữ liệu thật từ /today.
+ * Khối xanh dương có núm, đủ mọi bước của kế hoạch, nhân vật nhỏ, một nút chính "Học tiếp". Dữ liệu thật từ /today.
  */
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -11,7 +11,7 @@ import type { DailyPlan, DailyPlanStep } from '../types'
 import { Buddy } from './buddy/Buddy'
 import { BrickButton, BrickCard, ProgressBar } from './ui'
 
-// Vùng chạm 44px (lề âm giữ nguyên độ cao dòng) + tên đầy đủ cho trình đọc màn hình (4 nút "Mở" cạnh nhau).
+// Vùng chạm 44px (lề âm giữ nguyên độ cao dòng) + tên đầy đủ cho trình đọc màn hình (nhiều nút "Mở" cạnh nhau).
 const OPEN_STEP_CLASS = '-my-2.5 -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl px-2 font-extrabold text-[var(--brick-blue-shadow)] underline-offset-2 hover:underline'
 
 interface Props {
@@ -97,9 +97,9 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
 
         <ProgressBar value={plan.completed_steps} max={Math.max(1, plan.total_steps)} label="Tiến độ Bài hôm nay" />
 
-        {/* 4 ô tiến độ chính */}
+        {/* Tuần 14: hiện ĐỦ mọi bước (trước đây cắt còn 4, bước sau không có lối mở) */}
         <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {plan.steps.slice(0, 4).map((step) => (
+          {plan.steps.map((step) => (
             <li
               key={step.step_id}
               className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--brick-blue-shadow)]/25 bg-white px-3.5 py-2.5 text-sm text-[var(--base-text)] shadow-[0_3px_0_rgba(27,84,184,0.25)]"
