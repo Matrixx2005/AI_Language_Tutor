@@ -46,9 +46,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation()
   const loggedIn = api.hasToken
   const isChatRoute = location.pathname === '/chat'
+  // Tuần 14: màn làm bài /lesson tập trung — không thanh dọc, thanh trên, thanh tab dưới hay cột phải.
+  const isFocusRoute = location.pathname === '/lesson'
   const narrow = useMediaQuery(`(max-width: ${NARROW_MAX_PX}px)`)
   const wide = useMediaQuery(`(min-width: ${RIGHT_RAIL_MIN_PX}px)`)
-  const status = useLearnerStatus(loggedIn, loggedIn && wide && !isChatRoute)
+  const status = useLearnerStatus(loggedIn, loggedIn && wide && !isChatRoute && !isFocusRoute)
   const [collapsed, setCollapsed] = useState(() => readFlag('navCollapsed'))
   const [notice, setNotice] = useState('')
   const [learnerName, setLearnerName] = useState('')
@@ -92,6 +94,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
         <a href="#main" onClick={focusMain} className="skip-link sr-only focus:not-sr-only">Chuyển tới nội dung chính</a>
         <div id="main" tabIndex={-1}>{children}</div>
+      </div>
+    )
+  }
+
+  if (isFocusRoute) {
+    return (
+      <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
+        <main id="main" tabIndex={-1} className="min-w-0 px-4 py-4 sm:px-6">{children}</main>
       </div>
     )
   }

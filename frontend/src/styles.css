@@ -47,3 +47,13 @@ summary:focus-visible { border-radius: .75rem; }
 }
 .primary-button:hover:not(:disabled) { filter: brightness(1.04); }
 .primary-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 3px 0 var(--brick-green-shadow); }
+
+/* Tuần 14 – màn làm bài /lesson: nút chính dính ở đáy, thanh tiến độ. */
+.lesson-sticky-actions {
+  position: sticky; bottom: 0; z-index: 5;
+  margin-inline: -1.25rem; padding: .85rem 1.25rem calc(.85rem + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid var(--base-border); background: var(--base-surface);
+}
+.lesson-progress { height: 14px; border-radius: 999px; background: var(--brick-locked); overflow: hidden; }
+.lesson-progress > span { display: block; height: 100%; border-radius: 999px; background: var(--brick-green); transition: width 240ms ease; }
+@media (prefers-reduced-motion: reduce) { .lesson-progress > span { transition: none; } }

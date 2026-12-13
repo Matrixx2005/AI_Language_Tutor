@@ -21,6 +21,8 @@ interface Props {
   onRetryClick?: () => void
   onSubmit: (answer: string) => void
   onSubmitPayload?: (payload: Record<string, unknown>, label: string) => void
+  /** Màn /lesson: hàng nút nộp bài dính ở đáy màn hình. */
+  stickyActions?: boolean
 }
 
 function speakEnglish(text: string): boolean {
@@ -51,6 +53,7 @@ export function ExerciseRunner({
   onRetryClick,
   onSubmit,
   onSubmitPayload,
+  stickyActions = false,
 }: Props) {
   const { exercise_type: type, prompt } = exercise
   const [text, setText] = useState('')
@@ -464,7 +467,7 @@ export function ExerciseRunner({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className={`flex flex-wrap items-center gap-3${stickyActions ? ' lesson-sticky-actions' : ''}`}>
         <button type="submit" className="feature-button" disabled={!ready || disabled || submitting}>
           <Send size={16} aria-hidden="true" />{submitting ? 'Đang chấm…' : 'Nộp bài'}
         </button>

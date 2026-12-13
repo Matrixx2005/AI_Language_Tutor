@@ -1,6 +1,6 @@
 /** "Học hôm nay" (Tuần 7A): bài tiếp theo + lý do đề xuất, làm bài 5 dạng, kết quả sau khi chấm, hỏi gia sư về bài này. */
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Check, Lightbulb, Lock, Sparkles, X } from 'lucide-react'
 import { api } from '../api/client'
 import { DictationPanel } from '../components/DictationPanel'
@@ -22,12 +22,12 @@ import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { useIdle } from '../hooks/useIdle'
 import { lessonTitle } from '../lib/progress'
 import { scrollAndFocus } from '../lib/scroll'
+import { lessonPathForExercise } from '../lib/lessonSession'
 import type { DailyPlanStep, Dashboard, Exercise, KidsTopicItem, LessonRecommendationItem, QuickLessonCard as QuickLessonCardData, WeeklyLetterResponse } from '../types'
 
 export function LearnPage() {
   const [params, setParams] = useSearchParams()
   const topic = params.get('topic')
-  const exerciseParam = params.get('exercise')  // mở đúng bài từ bước "Bài hôm nay"
   const activeTab = params.get('tab') === 'dictation' ? 'dictation' : 'exercise'
   const navigate = useNavigate()
   const { errorNames, lessons } = useLanguageInfo()
@@ -45,7 +45,7 @@ export function LearnPage() {
   const cardHeadingRef = useRef<HTMLHeadingElement>(null)
   const exerciseAreaRef = useRef<HTMLDivElement>(null)
   // Mỗi lần bấm "Mở"/"Học tiếp"/"Bắt đầu làm bài" tăng tick -> cuộn tới vùng bài tập, kể cả khi URL không đổi.
-  const [scrollTick, setScrollTick] = useState(() => (params.get('exercise') ? 1 : 0))
+  const [scrollTick, setScrollTick] = useState(0)
   const handledScroll = useRef(0)
   const loadSeq = useRef(0)
   const [state, setState] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading')
@@ -108,7 +108,7 @@ export function LearnPage() {
     reset()
     setState('loading')
     try {
-      const next = exerciseParam ? await api.getExercise(exerciseParam) : await api.nextExercise({ topic })
+      const next = await api.nextExercise({ topic })
       if (seq !== loadSeq.current) return
       setExercise(next)
       setState('ready')
@@ -118,36 +118,25 @@ export function LearnPage() {
       if (ui.code === 'exercise_not_available' || ui.code === 'exercise_not_found') setState('empty')
       else { setLoadError(ui); setState('error') }
     }
-  }, [topic, exerciseParam, reset])
+  }, [topic, reset])
 
   useEffect(() => { load() }, [load])
 
-  // "Bài tiếp theo": bỏ tham số exercise (nếu có) để hệ thống chọn bài kế tiếp.
-  const goNext = useCallback(() => {
-    if (!exerciseParam) { load(); return }
-    const next = new URLSearchParams(params)
-    next.delete('exercise')
-    setParams(next)
-  }, [exerciseParam, params, setParams, load])
+  const goNext = useCallback(() => { load() }, [load])
 
   // Cuộn khi bài cần mở đã tải xong (bỏ qua khung hình còn bài cũ).
   useEffect(() => {
     if (scrollTick === handledScroll.current) return
-    if (activeTab === 'exercise') {
-      if (state === 'loading') return
-      if (exerciseParam && state === 'ready' && exercise?.exercise_id !== exerciseParam) return
-    }
+    if (activeTab === 'exercise' && state === 'loading') return
     handledScroll.current = scrollTick
     scrollAndFocus(exerciseAreaRef.current)
-  }, [scrollTick, state, exercise, exerciseParam, activeTab])
-
-  // Link từ nơi khác (ví dụ cột phải "Bài nên làm tiếp") gửi state.scrollToExercise: mỗi lần bấm là một location.key mới.
-  const location = useLocation()
-  const scrollFromLink = Boolean((location.state as { scrollToExercise?: boolean } | null)?.scrollToExercise)
-  useEffect(() => { if (scrollFromLink) requestExerciseScroll() }, [location.key, scrollFromLink, requestExerciseScroll])
+  }, [scrollTick, state, activeTab])
 
   function openStep(step: DailyPlanStep) {
     const target = new URL(step.target_path, window.location.origin).searchParams
+    // Tuần 14: bước bài tập mở màn làm bài /lesson (làm xong, bước được tích ở máy chủ).
+    const exerciseId = target.get('exercise')
+    if (exerciseId) { navigate(lessonPathForExercise(exerciseId)); return }
     setParams(target, { replace: target.toString() === params.toString() })
     requestExerciseScroll()
   }
@@ -363,7 +352,7 @@ export function LearnPage() {
           {state === 'loading' && <LoadingState label="Đang chọn bài cho bạn…" />}
           {state === 'error' && loadError && <ErrorState error={loadError} onRetry={load} />}
           {state === 'empty' && (
-            <EmptyState title="Chưa có bài phù hợp lúc này" action={exerciseParam ? <button type="button" className="feature-button" onClick={goNext}>Bài tiếp theo</button> : topic ? <button type="button" className="feature-button" onClick={() => setParams({})}>Học chủ đề khác</button> : undefined}>
+            <EmptyState title="Chưa có bài phù hợp lúc này" action={topic ? <button type="button" className="feature-button" onClick={() => setParams({})}>Học chủ đề khác</button> : undefined}>
               Ngân hàng bài tập chưa có bài cho lựa chọn này. Hãy thử lại sau hoặc trò chuyện với gia sư AI.
             </EmptyState>
           )}

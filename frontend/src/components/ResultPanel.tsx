@@ -29,12 +29,14 @@ interface Props {
   nextLabel?: string
   /** Hiện Rùa Bảo phản ứng với kết quả (trang chỉ bật ở MỘT chỗ). */
   withMascot?: boolean
+  /** Màn /lesson: hàng nút chính dính ở đáy màn hình. */
+  stickyActions?: boolean
 }
 
 const TONE_CLASS = { correct: 'status-correct', partial: 'status-warning', wrong: 'status-wrong', pending: 'status-info' } as const
 const TONE_ICON = { correct: CheckCircle2, partial: CheckCircle2, wrong: XCircle, pending: Clock } as const
 
-export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTutor, onRegrade, onOpenLessonCard, nextLabel = 'Bài tiếp theo', withMascot = false }: Props) {
+export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTutor, onRegrade, onOpenLessonCard, nextLabel = 'Bài tiếp theo', withMascot = false, stickyActions = false }: Props) {
   const tone = resultTone(attempt)
   const Icon = TONE_ICON[tone]
   const solution = visibleSolution(attempt)
@@ -92,7 +94,7 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
       {box && <p className="chip status-info">{box}</p>}
       {tone !== 'pending' && <FeedbackButtons targetType="exercise_attempt" targetId={attempt.attempt_id} />}
 
-      <div className="flex flex-wrap gap-3">
+      <div className={`flex flex-wrap gap-3${stickyActions ? ' lesson-sticky-actions' : ''}`}>
         {onNext && <button type="button" className="feature-button" onClick={onNext} aria-keyshortcuts="N"><ArrowRight size={16} aria-hidden="true" />{nextLabel} <kbd aria-hidden="true" className="text-[var(--base-text)]">N</kbd></button>}
         {tone === 'pending' && onRegrade && (
           <button type="button" className="ghost-button" onClick={onRegrade} disabled={pending?.checking}><RotateCcw size={15} aria-hidden="true" />Chấm lại</button>

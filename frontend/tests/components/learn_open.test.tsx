@@ -6,7 +6,7 @@ import { RightRail } from '../../src/components/nav/Bars'
 import { api, ApiRequestError } from '../../src/api/client'
 import { COPY } from '../../src/copy/vi'
 import { scrollAndFocus } from '../../src/lib/scroll'
-import { LearnPage } from '../../src/pages/LearnPage'
+import { LearnEntry } from '../../src/pages/LearnEntry'
 import type { DailyPlan, Exercise, QuickLessonCard } from '../../src/types'
 
 const PLAN_EX_ID = 'ex-plan-42'
@@ -35,14 +35,17 @@ let scrollOpts: unknown[] = []
 
 function LocationProbe() {
   const loc = useLocation()
-  return <output data-testid="loc">{loc.search}</output>
+  return <output data-testid="loc">{loc.pathname + loc.search}</output>
 }
 
 function renderAt(path = '/learn', rail = false) {
   const status = { streak: 1, done: 0, goal: 5, dueToday: 0, next: { ...ex('ex-rail-7', 'Rail exercise.'), reason: { code: 'new_topic', message: 'x' } } }
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <Routes><Route path="/learn" element={<><LearnPage /><LocationProbe />{rail && <RightRail status={status} />}</>} /></Routes>
+      <Routes>
+        <Route path="/learn" element={<><LearnEntry /><LocationProbe />{rail && <RightRail status={status} />}</>} />
+        <Route path="/lesson" element={<LocationProbe />} />
+      </Routes>
     </MemoryRouter>,
   )
 }
@@ -75,45 +78,23 @@ afterEach(() => {
 const exerciseArea = () => screen.getByLabelText('Vùng bài tập')
 
 describe('Nút "Mở" và "Học tiếp" của Bài hôm nay', () => {
-  it('bấm "Mở" tải đúng bài bằng getExercise, cuộn và focus vùng bài tập; bấm lần hai (URL không đổi) vẫn cuộn', async () => {
+  it('bấm "Mở" chuyển sang màn làm bài /lesson với đúng mã bài', async () => {
     renderAt('/learn')
     expect(await screen.findByText('Random exercise.')).toBeTruthy()
-
     fireEvent.click(await screen.findByRole('button', { name: 'Mở: Luyện lỗi: verb be' }))
-    expect(await screen.findByText(`Plan exercise ${PLAN_EX_ID}.`)).toBeTruthy()
-    expect(api.getExercise).toHaveBeenCalledWith(PLAN_EX_ID)
-    expect(screen.getByTestId('loc').textContent).toBe(`?exercise=${PLAN_EX_ID}`)
-    await waitFor(() => expect(scrolled).toContain(exerciseArea()))
-    expect(document.activeElement).toBe(exerciseArea())
-
-    const before = scrolled.length
-    ;(document.activeElement as HTMLElement).blur()
-    fireEvent.click(screen.getByRole('button', { name: 'Mở: Luyện lỗi: verb be' }))
-    await waitFor(() => expect(scrolled.length).toBeGreaterThan(before))
-    expect(scrolled.at(-1)).toBe(exerciseArea())
-    expect(document.activeElement).toBe(exerciseArea())
-    expect(api.getExercise).toHaveBeenCalledTimes(1)  // URL không đổi: không tải lại
+    await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe(`/lesson?exercise=${PLAN_EX_ID}`))
   })
 
-  it('"Học tiếp" cũng mở đúng bài và cuộn tới vùng bài tập', async () => {
+  it('"Học tiếp" cũng mở đúng bài ở /lesson', async () => {
     renderAt('/learn')
     fireEvent.click(await screen.findByRole('button', { name: 'Học tiếp' }))
-    expect(await screen.findByText(`Plan exercise ${PLAN_EX_ID}.`)).toBeTruthy()
-    await waitFor(() => expect(scrolled).toContain(exerciseArea()))
+    await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe(`/lesson?exercise=${PLAN_EX_ID}`))
   })
 
-  it('mở thẳng /learn?exercise=… thì tải đúng bài, không gọi nextExercise', async () => {
+  it('link cũ /learn?exercise=… chuyển sang /lesson?exercise=…, trang Học không tự chọn bài', async () => {
     renderAt(`/learn?exercise=${PLAN_EX_ID}`)
-    expect(await screen.findByText(`Plan exercise ${PLAN_EX_ID}.`)).toBeTruthy()
+    await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe(`/lesson?exercise=${PLAN_EX_ID}`))
     expect(api.nextExercise).not.toHaveBeenCalled()
-  })
-
-  it('bài không mở được (404) -> "Bài tiếp theo" xóa tham số exercise và hệ thống chọn bài khác', async () => {
-    vi.mocked(api.getExercise).mockRejectedValue(new ApiRequestError('Không tìm thấy bài tập.', 404, 'exercise_not_found'))
-    renderAt(`/learn?exercise=${PLAN_EX_ID}`)
-    fireEvent.click(await screen.findByRole('button', { name: 'Bài tiếp theo' }))
-    expect(await screen.findByText('Random exercise.')).toBeTruthy()
-    expect(screen.getByTestId('loc').textContent).toBe('')
   })
 
   it('"Bắt đầu làm bài" đổi chủ đề và cuộn tới vùng bài tập', async () => {
@@ -126,17 +107,13 @@ describe('Nút "Mở" và "Học tiếp" của Bài hôm nay', () => {
 })
 
 describe('Cột phải "Bài nên làm tiếp"', () => {
-  it('"Làm bài" mở đúng bài được gợi ý và cuộn tới; bấm lần hai vẫn cuộn', async () => {
+  it('"Làm bài" mở đúng bài được gợi ý ở /lesson', async () => {
     renderAt('/learn', true)
     await screen.findByText('Random exercise.')
     const link = screen.getByRole('link', { name: 'Làm bài' })
-    expect(link.getAttribute('href')).toBe('/learn?exercise=ex-rail-7')
+    expect(link.getAttribute('href')).toBe('/lesson?exercise=ex-rail-7')
     fireEvent.click(link)
-    expect(await screen.findByText('Plan exercise ex-rail-7.')).toBeTruthy()
-    await waitFor(() => expect(scrolled).toContain(exerciseArea()))
-    const before = scrolled.length
-    fireEvent.click(screen.getByRole('link', { name: 'Làm bài' }))
-    await waitFor(() => expect(scrolled.length).toBeGreaterThan(before))
+    await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe('/lesson?exercise=ex-rail-7'))
   })
 })
 

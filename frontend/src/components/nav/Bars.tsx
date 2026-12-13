@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { CalendarCheck, Flame, Lightbulb, Target } from 'lucide-react'
 import type { LearnerStatus } from '../../hooks/useLearnerStatus'
 import { reasonText, TYPE_LABELS } from '../../lib/exercises'
+import { lessonPathForExercise } from '../../lib/lessonSession'
 import { readPref, writePref } from '../../lib/prefs'
 import { ProgressBar } from '../ui'
 import { MoreMenu } from './Navigation'
@@ -54,7 +55,7 @@ export function RightRail({ status }: { status: LearnerStatus }) {
           <p className="mt-1 text-sm font-semibold">{TYPE_LABELS[next.exercise_type] ?? next.exercise_type} · {next.topic}</p>
           <p className="mt-0.5 text-sm muted-text">{reasonText(next.reason).title}</p>
           {/* Mở đúng bài được gợi ý; state báo trang Học cuộn tới bài (kể cả khi đang ở /learn). */}
-          <Link to={`/learn?exercise=${encodeURIComponent(next.exercise_id)}`} state={{ scrollToExercise: true }} className="pill-button mt-3">Làm bài</Link>
+          <Link to={lessonPathForExercise(next.exercise_id)} className="pill-button mt-3">Làm bài</Link>
         </section>
       )}
     </aside>
