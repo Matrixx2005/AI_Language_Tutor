@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, Body, Depends, Query, status
 
 from app.api.deps import CurrentUser, DbSession, Limits
+from app.core.errors import AppError
 from app.core.limits import log_rejection, rate_limit_error
 from app.llm import get_llm_service
 from app.llm.errors import LLMConfigError
@@ -24,6 +25,9 @@ from app.services import learning
 
 router = APIRouter(tags=["exercises"])
 
+# Màn /lesson đếm 5 bài mỗi lượt; để dư cho lượt dài hơn sau này.
+MAX_EXCLUDE = 20
+
 
 def get_grader_llm() -> LLMService | None:
     """LLM để chấm bài dạng mở. Thiếu cấu hình → None: bài làm vẫn được lưu 'pending' (không mất)."""
@@ -38,9 +42,15 @@ GraderLLM = Annotated[LLMService | None, Depends(get_grader_llm)]
 
 @router.get("/exercises/next", response_model=ExerciseRead)
 def next_exercise(user: CurrentUser, db: DbSession, topic: Annotated[str | None, Query(max_length=80)] = None,
-                  type: Annotated[str | None, Query(max_length=32)] = None) -> ExerciseRead:  # noqa: A002
-    """Bài tiếp theo (v2): bài đến hạn ôn → chủ đề yếu/lỗi gần đây → chủ đề mới cùng cấp → luyện thêm; kèm `reason`."""
-    exercise, code = learning.next_exercise_v2(db, user, topic, type)
+                  type: Annotated[str | None, Query(max_length=32)] = None,  # noqa: A002
+                  exclude: Annotated[list[uuid.UUID] | None, Query()] = None) -> ExerciseRead:
+    """Bài tiếp theo (v2): bài đến hạn ôn → chủ đề yếu/lỗi gần đây → chủ đề mới cùng cấp → luyện thêm; kèm `reason`.
+
+    `exclude` (lặp lại được, tối đa MAX_EXCLUDE): bài đã làm trong lượt học hiện tại, không chọn lại.
+    Không còn bài nào khác → 404 exercise_not_available như khi hết bài."""
+    if exclude and len(exclude) > MAX_EXCLUDE:
+        raise AppError(422, "too_many_excluded", f"Chỉ loại trừ tối đa {MAX_EXCLUDE} bài mỗi lần.")
+    exercise, code = learning.next_exercise_v2(db, user, topic, type, frozenset(str(e) for e in exclude or ()))
     return ExerciseRead(**service.public_exercise(exercise), reason={"code": code, "message": REASONS[code]})
 
 

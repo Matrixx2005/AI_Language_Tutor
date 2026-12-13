@@ -58,7 +58,7 @@ export function LessonPage() {
     setCardStatus('idle')
     setPhase('loading')
     try {
-      const next = first && exerciseParam ? await api.getExercise(exerciseParam) : await api.nextExercise({ topic })
+      const next = first && exerciseParam ? await api.getExercise(exerciseParam) : await api.nextExercise(done.length > 0 ? { topic, exclude: done.map((e) => e.exerciseId) } : { topic })
       if (seq !== loadSeq.current) return
       if (isRepeat(done, next.exercise_id)) {
         setEndReason('repeat')

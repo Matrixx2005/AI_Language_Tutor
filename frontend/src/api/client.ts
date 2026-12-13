@@ -246,10 +246,12 @@ class ApiClient {
   // ---------- Bài tập, ôn tập, tiến bộ (Tuần 7A) ----------
 
   /** Bài tiếp theo (không kèm đáp án) + lý do đề xuất. */
-  nextExercise(filter: { topic?: string | null; type?: string | null } = {}) {
+  nextExercise(filter: { topic?: string | null; type?: string | null; exclude?: string[] } = {}) {
     const params = new URLSearchParams()
     if (filter.topic) params.set('topic', filter.topic)
     if (filter.type) params.set('type', filter.type)
+    // Tuần 14: bài đã làm trong lượt /lesson — máy chủ không chọn lại.
+    for (const id of filter.exclude ?? []) params.append('exclude', id)
     const query = params.toString()
     return this.request<Exercise>(`/exercises/next${query ? `?${query}` : ''}`)
   }

@@ -147,7 +147,9 @@ def review_summary(db: Session, user: User) -> dict:
 # ---------- Chọn bài v2 ----------
 
 
-def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: str | None) -> tuple[Exercise, str]:
+def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: str | None,
+                     exclude: frozenset[str] = frozenset()) -> tuple[Exercise, str]:
+    """`exclude`: mã bài đã làm trong lượt học hiện tại (màn /lesson) — không bao giờ chọn lại các bài này."""
     lang, settings, now = _lang(user), get_settings(), limits_module.utcnow()
     cfg = get_language_config(lang).learning
     q = select(Exercise).where(
@@ -160,6 +162,8 @@ def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: 
     raw_rows = [
         ex for ex in db.scalars(q)
         if is_kids_topic_exercise_allowed(ex, show_unreviewed_content=settings.show_unreviewed_content)
+        # Loại trước khi sắp xếp đa dạng: bước sắp xếp chỉ giữ một phần kho, loại sau sẽ làm mất bài còn lại.
+        and str(ex.exercise_id) not in exclude
     ]
     since_24h = now - timedelta(hours=24)
     recent_24h_sources = {

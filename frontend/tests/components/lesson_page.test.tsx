@@ -78,6 +78,9 @@ describe('Màn làm bài /lesson', () => {
     expect(await screen.findByRole('heading', { name: 'Xong lượt học!' })).toBeTruthy()
     expect(screen.getByText('Đúng 5/5')).toBeTruthy()
     expect(api.nextExercise).toHaveBeenCalledTimes(5)  // không gọi thêm bài thứ 6
+    // Bài sau luôn kèm danh sách bài đã làm để máy chủ không chọn lại.
+    expect(api.nextExercise).toHaveBeenNthCalledWith(1, { topic: null })
+    expect(api.nextExercise).toHaveBeenNthCalledWith(5, { topic: null, exclude: ['ex-1', 'ex-2', 'ex-3', 'ex-4'] })
     expect(screen.getByRole('link', { name: /Luyện 5 câu/ }).getAttribute('href')).toBe(`/practice?topic=${DOC}&size=5`)
     expect(screen.getByRole('link', { name: /Về trang Học/ }).getAttribute('href')).toBe('/learn')
   })
@@ -155,7 +158,7 @@ describe('Màn làm bài /lesson', () => {
     expect(vi.mocked(api.submitRetryAttempt).mock.calls[0][0]).toBe('plan-7')  // nộp đúng bài của bước → bước được tích ở máy chủ
     fireEvent.click(await screen.findByRole('button', { name: /Tiếp tục/ }))
     expect(await screen.findByText('Statement ex-1.')).toBeTruthy()
-    expect(api.nextExercise).toHaveBeenCalledWith({ topic: null })
+    expect(api.nextExercise).toHaveBeenCalledWith({ topic: null, exclude: ['plan-7'] })
   })
 
   it('bài 404: báo không mở được, "Làm bài khác" chuyển sang lượt thường', async () => {
