@@ -861,7 +861,7 @@ Sau đăng ký – sản phẩm, không thuộc thí nghiệm. Không gọi LLM,
 | D3 bài nháp | ĐẠT | `data/review/gold_exercises_draft_v1.json` (150 bài, sha256 `c4db78d3…`); 32 test |
 | D4 gói phiếu duyệt | ĐẠT | 6 file ở `docs/tuan-13/review/`; Excel thật mở được cả 6; 26 test |
 | D5 nhập kết quả, kappa, nạp | ĐẠT với dữ liệu giả; **CHƯA KIỂM CHỨNG với phiếu duyệt thật** | 44 test; một vòng điền – lưu bằng Excel thật (phiếu placement, ngày dạng số) đọc lại đúng |
-| D6 kiểm tra độc lập | Xây xong, test bằng truy hồi giả; **CHƯA CHẠY THẬT** | `scripts/independent_query_check.py`; 10 test |
+| D6 kiểm tra phụ bằng truy vấn ngoài bộ đóng băng (phiếu `TRUY_VAN_DOC_LAP`) | Xây xong, test bằng truy hồi giả; lúc nghiệm thu L6 **CHƯA CHẠY THẬT** (đã chạy một lần 2026-12-12, xem L7-8) | `scripts/independent_query_check.py`; 10 test |
 | D7 MANIFEST, ghi công | MANIFEST ĐẠT; ghi công Tatoeba **CẦN KIỂM** | 13 test; `docs/THIRD_PARTY_NOTICES.md` |
 
 ## L6-2. Số liệu thật
@@ -920,6 +920,8 @@ Chỉ điền cột nền vàng. Không xóa dòng, không đổi tên file. M�
 | 2 | `NGUOI_DUYET_2.xlsx` (40) | người duyệt 2, là người khác, chưa xem bài của người 1 |
 | 3 | `TRUY_VAN_DOC_LAP.xlsx` (≥ 20, nên đủ 30) | người chưa xem kết quả truy hồi, không dùng AI |
 | 4 | `PLACEMENT_30_CAU.xlsx`, `TRUY_VAN_MAU_30.xlsx`, `CORPUS_15_BAI_CHUA_DUYET.xlsx` | người duyệt 1 |
+
+Bảng trên là **kế hoạch**. Thực tế (L7-5 đến L7-8): phiếu 3 và 4 do AI (ChatGPT) soạn hoặc rà soát; chủ dự án kiểm tra và chấp nhận (phiếu 3: LAN viết lại từ bản ChatGPT soạn). Không có người thứ hai duyệt các phiếu này.
 
 ```
 python scripts/import_review.py docs/tuan-13/review/BO_VANG_BAI_TAP.xlsx docs/tuan-13/review/NGUOI_DUYET_2.xlsx
@@ -999,19 +1001,19 @@ Thay số liệu ở L7-2. Nguyên tắc chủ dự án đặt ra: **giữ nguy�
 
 ## L7-5. Phiếu corpus 15 bài (2026-12-12)
 
-ChatGPT rà soát; chủ dự án đọc và chấp nhận. File gốc ChatGPT trả về là `CORPUS_15_BAI_DA_XAC_NHAN.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, chỉ đổi định dạng: "Giữ" → "Duyệt"; "Cần diễn đạt rõ hơn" / "Cần bổ sung điều kiện" → "Không" (hai bài này đều chọn Sửa); "Có, nhưng phần tách ví dụ chưa đủ" → "Có" (lời giải thích vẫn nằm trong ghi chú). Người duyệt ghi: "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập".
+Nguồn: do AI (ChatGPT) soạn hoặc rà soát; chủ dự án kiểm tra và chấp nhận. Không có người thứ hai duyệt. File gốc ChatGPT trả về là `CORPUS_15_BAI_DA_XAC_NHAN.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, chỉ đổi định dạng: "Giữ" → "Duyệt"; "Cần diễn đạt rõ hơn" / "Cần bổ sung điều kiện" → "Không" (hai bài này đều chọn Sửa); "Có, nhưng phần tách ví dụ chưa đủ" → "Có" (lời giải thích vẫn nằm trong ghi chú). Cột `nguoi_duyet` trong phiếu ghi: "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập".
 
 Kết quả: Duyệt 13, Sửa 2 (`a2-present-continuous-007`: quy tắc gấp đôi phụ âm cuối; `b1-present-perfect-past-012`: thiếu ý "liên quan đến hiện tại"). Tỉ lệ chưa duyệt 2/15 = 13,3% (Wilson 95%: 3,7–37,9%). **Đây là đánh giá của AI, không phải con người duyệt độc lập.** Corpus đóng băng nên hai bài Sửa chỉ được ghi lại, chưa sửa; 13 bài Duyệt cũng không đổi trạng thái trong corpus hay ứng dụng.
 
 ## L7-6. Phiếu placement 30 câu (2026-12-12)
 
-ChatGPT thẩm định; chủ dự án đã xem và chấp nhận. File gốc ChatGPT trả về là `PLACEMENT_30_CAU_DA_THAM_DINH.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, không đổi câu trả lời nào; chỉ ghi lại người duyệt là "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập". Claude đọc lại cả 30 câu và cũng không thấy câu nào khác có hai đáp án.
+Nguồn: do AI (ChatGPT) soạn hoặc rà soát; chủ dự án kiểm tra và chấp nhận. Không có người thứ hai duyệt. File gốc ChatGPT trả về là `PLACEMENT_30_CAU_DA_THAM_DINH.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, không đổi câu trả lời nào; chỉ ghi vào cột `nguoi_duyet` giá trị "ChatGPT (AI) – chủ dự án đã xem và chấp nhận, không phải người duyệt độc lập". Claude đọc lại cả 30 câu và cũng không thấy câu nào khác có hai đáp án.
 
 Kết quả: Giữ 29, Sửa 1. Câu `place-en-a1-grammar-005` ("She has ___ orange in her bag.") có phương án B "the" cũng đúng ngữ pháp, nên đề nghị thay B. Tỉ lệ câu sai hoặc có nhiều đáp án: 1/30 = 3,3% (Wilson 95%: 0,6–16,7%). **Đây là đánh giá của AI, không phải con người duyệt độc lập.** `data/evaluation/placement_v1.json` đóng băng nên câu 005 chưa được sửa: hiện người làm bài chọn "the" vẫn bị chấm sai.
 
 ## L7-7. Phiếu 30 truy vấn mẫu (2026-12-12)
 
-ChatGPT thẩm định; chủ dự án chấp nhận. File gốc ChatGPT trả về là `TRUY_VAN_MAU_30_DA_THAM_DINH.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, không đổi câu trả lời nào; người duyệt ghi là "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập".
+Nguồn: do AI (ChatGPT) soạn hoặc rà soát; chủ dự án kiểm tra và chấp nhận. Không có người thứ hai duyệt. File gốc ChatGPT trả về là `TRUY_VAN_MAU_30_DA_THAM_DINH.xlsx` (giữ nguyên). Claude chép sang phiếu đúng tên, không đổi câu trả lời nào; cột `nguoi_duyet` ghi "ChatGPT (AI) – chủ dự án chấp nhận, không phải người duyệt độc lập".
 
 Kết quả: Đúng 29, "Có bài khác cũng đúng" 1, Sai 0; Giữ 27, Sửa 3.
 - Nhãn sai: 0/30 (Wilson 95%: 0–11,4%).
@@ -1020,11 +1022,11 @@ Kết quả: Đúng 29, "Có bài khác cũng đúng" 1, Sai 0; Giữ 27, Sửa 
 
 ChatGPT có 5 ghi chú "cần kiểm tra toàn văn"; Claude đã đối chiếu corpus: cả 5 bài đều có nội dung đó (want + to, Is there/Are there, 's, since, more). **Đây là đánh giá của AI, không phải con người duyệt độc lập.** `data/evaluation` đóng băng nên nhãn của 054 và lời hai câu hỏi chưa được sửa.
 
-## L7-8. Truy vấn độc lập — kiểm tra phụ, chạy một lần (2026-12-12)
+## L7-8. Truy vấn viết dựa trên bản ChatGPT soạn (phiếu `TRUY_VAN_DOC_LAP`) — kiểm tra phụ, chạy một lần (2026-12-12)
 
 **KIỂM TRA PHỤ, SAU ĐĂNG KÝ, MỘT LẦN, KHÔNG THAY KẾT QUẢ TEST SPLIT.** Kết quả: `data/review/independent_check_20261212T133402Z.json`.
 
-**Nguồn câu hỏi — không phải truy vấn độc lập đúng nghĩa.** 30 câu, người viết ghi là LAN, dựa trên bản ChatGPT soạn (`TRUY_VAN_DOC_LAP_DA_SOAN_CHATGPT.xlsx`, người viết ghi "ChatGPT (AI hỗ trợ soạn theo yêu cầu)"). 16 dòng đầu hỏi đúng cùng bài theo cùng thứ tự; nhiều câu cùng ý; phân bố đều tuyệt đối 10/10/10 trên 30 bài. Claude đã báo các dấu hiệu này; chủ dự án kiểm tra, thấy hợp lý và quyết định chạy. Trong dữ liệu nhập, cột người viết ghi "LAN (viết dựa trên bản ChatGPT soạn)". Cả hai file gốc lưu trong `docs/tuan-13/review/`.
+**Nguồn câu hỏi: do AI (ChatGPT) soạn hoặc rà soát; chủ dự án kiểm tra và chấp nhận; không phải truy vấn độc lập.** Chữ "DOC_LAP"/"independent" trong tên phiếu, tên script và tên file kết quả là tên đặt từ kế hoạch, không mô tả nguồn thật. 30 câu, người viết ghi là LAN, dựa trên bản ChatGPT soạn (`TRUY_VAN_DOC_LAP_DA_SOAN_CHATGPT.xlsx`, người viết ghi "ChatGPT (AI hỗ trợ soạn theo yêu cầu)"). 16 dòng đầu hỏi đúng cùng bài theo cùng thứ tự; nhiều câu cùng ý; phân bố đều tuyệt đối 10/10/10 trên 30 bài. Claude đã báo các dấu hiệu này; chủ dự án kiểm tra, thấy hợp lý và quyết định chạy. Trong dữ liệu nhập, cột người viết ghi "LAN (viết dựa trên bản ChatGPT soạn)". Cả hai file gốc lưu trong `docs/tuan-13/review/`.
 
 | Cách tìm | R@1 [CI95] | R@3 [CI95] | MRR [CI95] |
 |---|---|---|---|
@@ -1032,7 +1034,8 @@ ChatGPT có 5 ghi chú "cần kiểm tra toàn văn"; Claude đã đối chiếu
 | Dense | 0,70 [0,53–0,87] | 0,87 [0,73–0,97] | 0,80 [0,67–0,91] |
 | Hybrid | 0,77 [0,60–0,90] | 0,80 [0,67–0,93] | 0,80 [0,67–0,92] |
 
-Bootstrap 2000 lần, seed 20261211, top 10. Để tham khảo: trên tập dev, hybrid đạt R@3 1,00 và dense 0,95; ở đây thấp hơn (0,80 và 0,87). Hybrid không tìm thấy bài đúng trong top 10 ở `tv-01` ("My brother are 18 years old…", bài *be*) và `tv-25` (câu bị động hỏi bằng tình huống); `tv-07`, `tv-11` xếp hạng 7–8. Không gọi LLM, không ghi vào `experiments/`.
+Bootstrap 2000 lần, seed 20261211, top 10. Để tham khảo: trên **dev v1 (20 truy vấn)**, hybrid đạt R@3 1,00 và dense 0,95 (`experiments/retrieval_dev_20261127T145143Z.json`; hai lần chạy `…144551Z` và `…20261128T142006Z` cho cùng số); ở đây thấp hơn (0,80 và 0,87).
+Trên **dev v2 (78 truy vấn, 71 có đáp án)**: Dense R@3 65/71 = 0,92, Hybrid 64/71 = 0,90 (`experiments/retrieval_dev_20261128T144004Z.json`). Ba bộ khác nhau về số câu và cách viết, nên các con số chỉ để tham khảo, không so sánh trực tiếp. Hybrid không tìm thấy bài đúng trong top 10 ở `tv-01` ("My brother are 18 years old…", bài *be*) và `tv-25` (câu bị động hỏi bằng tình huống); `tv-07`, `tv-11` xếp hạng 7–8. Không gọi LLM, không ghi vào `experiments/`.
 
 # Lượt 8 – phân tích lỗi theo khâu (2026-12-12)
 

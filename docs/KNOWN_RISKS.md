@@ -171,7 +171,7 @@ Còn lại:
 - **Tatoeba:** 4 cặp câu Anh chỉ khác dấu câu, 153 nhóm trùng câu Việt. File không đóng băng nhưng chưa sửa.
 - **Lint grading chỉ kết luận được 14/48 ca**; 34 ca cần người xem.
 - **Bài dịch trùng đáp án mẫu giờ đúng ngay, không gọi LLM** (bỏ qua hoa/thường, dấu câu cuối). Đáp án mẫu chưa duyệt mà có lỗi thì câu chép lại lỗi đó cũng được tính đúng.
-- **Kiểm tra truy vấn độc lập đã chạy (2026-12-12),** nhưng câu hỏi viết dựa trên bản ChatGPT soạn: không phải truy vấn độc lập đúng nghĩa (xem WEEK13_ACCEPTANCE L7-8).
+- **Kiểm tra phụ bằng phiếu `TRUY_VAN_DOC_LAP` đã chạy (2026-12-12),** nhưng câu hỏi viết dựa trên bản ChatGPT soạn, nên đây không phải truy vấn độc lập (xem WEEK13_ACCEPTANCE L7-8).
 - **Ghi công Tatoeba:** đã có tên tác giả từng câu trong kho dữ liệu; giao diện mới ghi "nguồn: Tatoeba", chưa hiện tác giả và giấy phép.
 - **Giáo viên ảo trả lời câu hỏi người học:** mới kiểm bằng FakeLLM, **CHƯA KIỂM CHỨNG với Gemini**. Chỉ nhận ra câu hỏi tiếng Anh về giá, món, đường đi, khoảng cách theo mẫu từ; câu trả lời soạn sẵn **CHƯA DUYỆT**.
 - **Chạy lại `build_extended_corpus.py` sẽ ghi đè `MANIFEST.json`**, mất mục `review_outputs` và số mục gloss.
@@ -182,3 +182,9 @@ Còn lại:
 - **Bộ truy vấn v2 do AI soạn và CHƯA DUYỆT bởi người:** kết luận phân tích chưa tổng quát hóa cho người dùng thật. Mẫu rất nhỏ: Hybrid chỉ trượt 2/28 ở test, không đủ để kết luận thống kê theo nhóm.
 - **Giải thích "Hybrid thấp hơn Dense" dựa trên 2 truy vấn đọc tay:** BM25 không có bài đúng trong top-10 và đẩy bài trùng từ vặt lên, còn RRF trộn đều hai nhánh. Chưa kiểm chứng bằng thí nghiệm (ví dụ đổi trọng số RRF), vì làm vậy phải chạy lại truy hồi.
 - **Khâu 3–4 chỉ đo bằng chỉ số tự động** (có trích đúng bài không, trích dẫn có hợp lệ không). Nội dung câu trả lời đúng hay sai CHƯA KIỂM CHỨNG. Dev không có log sinh câu trả lời.
+
+## Tuần 13 – Lượt 8b (2026-12-13, nguồn gốc các phiếu do AI làm)
+
+- **Bốn phiếu `CORPUS_15_BAI`, `PLACEMENT_30_CAU`, `TRUY_VAN_MAU_30`, `TRUY_VAN_DOC_LAP` do AI (ChatGPT) soạn hoặc rà soát; chủ dự án kiểm tra và chấp nhận.** Không có người thứ hai duyệt. Các tỉ lệ (corpus chưa duyệt 2/15, placement 1/30, nhãn truy vấn 0/30 sai) là đánh giá của AI, CHƯA KIỂM CHỨNG bởi người duyệt thứ hai. Lỗi AI bỏ sót mà chủ dự án cũng không thấy sẽ không hiện trong các con số này.
+- **Kiểm tra phụ bằng phiếu `TRUY_VAN_DOC_LAP` chỉ chạy một lần (2026-12-12) và đã dùng hết lượt chạy.** Nó không thay bộ test đóng băng; kết quả chính của luận văn vẫn là test split. Câu hỏi viết dựa trên bản ChatGPT soạn, nên không được gọi là truy vấn độc lập.
+- **Tên kỹ thuật vẫn chứa chữ "độc lập"/"independent"** (tên phiếu `TRUY_VAN_DOC_LAP.xlsx`, tiêu đề phiếu "Truy vấn độc lập – 30", `scripts/independent_query_check.py`, file `independent_check_*.json`). Lượt này chỉ sửa tài liệu, không đổi tên các file và script này. Đọc chúng theo nguồn ghi ở WEEK13_ACCEPTANCE L7-8.
