@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { CheckCircle2, Clock, Dumbbell, Home, X } from 'lucide-react'
+import { CheckCircle2, Clock, Dumbbell, Home, MessageCircleQuestion, X } from 'lucide-react'
 import { api } from '../api/client'
 import { ExerciseRunner } from '../components/ExerciseRunner'
 import { QuickLessonCard } from '../components/QuickLessonCard'
@@ -17,7 +17,7 @@ import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { isTypingTarget, mayNeedAi, reasonText } from '../lib/exercises'
 import {
-  END_REASON_TEXT, isRepeat, LESSON_SIZE, practiceTopic, recordEntry, summarize,
+  END_REASON_TEXT, isRepeat, LESSON_SIZE, practiceTopic, recordEntry, sessionErrorTypes, summarize,
   type EndReason, type LessonEntry,
 } from '../lib/lessonSession'
 import { lessonTitle } from '../lib/progress'
@@ -250,18 +250,20 @@ export function LessonPage() {
         </>
       )}
 
-      {phase === 'summary' && <LessonSummaryView entries={entries} endReason={endReason} topic={topic} headingRef={summaryRef} />}
+      {phase === 'summary' && <LessonSummaryView entries={entries} endReason={endReason} topic={topic} headingRef={summaryRef} errorNames={errorNames} />}
     </div>
   )
 }
 
-function LessonSummaryView({ entries, endReason, topic, headingRef }: {
+function LessonSummaryView({ entries, endReason, topic, headingRef, errorNames }: {
   entries: LessonEntry[]
   endReason: EndReason
   topic: string | null
   headingRef: React.RefObject<HTMLHeadingElement | null>
+  errorNames: Record<string, string>
 }) {
   const s = summarize(entries)
+  const errors = sessionErrorTypes(entries)
   const practice = practiceTopic(entries, topic)
   const graded = s.total - s.pending
   return (
@@ -285,10 +287,35 @@ function LessonSummaryView({ entries, endReason, topic, headingRef }: {
         </div>
       )}
       {s.pending > 0 && <p className="text-xs muted-text">Bài đang chấm không tính là chưa đúng. Kết quả sẽ có ở trang Lỗi của tôi khi chấm xong.</p>}
+      {errors.length > 0 && (
+        <section aria-label="Điểm cần luyện thêm" className="space-y-3 rounded-2xl border-2 border-[var(--base-border)] bg-[var(--base-page)] p-4 text-left">
+          <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">Điểm cần luyện thêm</h2>
+          <ul className="space-y-3">
+            {errors.map((err) => (
+              <li key={err.code} data-testid={`lesson-error-${err.code}`} className="space-y-2">
+                <p className="font-bold text-[var(--base-text)]">
+                  {errorNames[err.code] ?? err.code}
+                  <span className="ml-2 text-sm font-semibold text-[var(--base-muted)]">{err.count} bài</span>
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Link to={`/practice?error=${encodeURIComponent(err.code)}&size=5`} className="feature-button min-h-11 text-sm"
+                    aria-label={`Luyện 5 câu: ${errorNames[err.code] ?? err.code}`}>
+                    <Dumbbell size={15} aria-hidden="true" /> Luyện 5 câu
+                  </Link>
+                  <Link to={`/chat?attempt=${encodeURIComponent(err.attemptId)}`} className="ghost-button min-h-11 text-sm"
+                    aria-label={`Hỏi gia sư: ${errorNames[err.code] ?? err.code}`}>
+                    <MessageCircleQuestion size={15} aria-hidden="true" /> Hỏi gia sư
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className="flex flex-wrap justify-center gap-3 pt-2">
         {practice && (
           <Link to={`/practice?topic=${encodeURIComponent(practice)}&size=5`} className="feature-button">
-            <Dumbbell size={16} aria-hidden="true" /> Luyện 5 câu
+            <Dumbbell size={16} aria-hidden="true" /> Luyện 5 câu cùng chủ điểm
           </Link>
         )}
         <Link to="/learn" className="ghost-button"><Home size={16} aria-hidden="true" /> Về trang Học</Link>

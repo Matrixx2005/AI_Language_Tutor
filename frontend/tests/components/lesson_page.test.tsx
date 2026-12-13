@@ -1,10 +1,11 @@
 // Tuần 14 – màn làm bài /lesson: lượt 5 bài, đúng/sai → thử lại, pending, lỗi mạng, hết bài, lặp bài, bài 404, phím N (API giả, không mạng).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { api, ApiRequestError } from '../../src/api/client'
 import { COPY } from '../../src/copy/vi'
-import { END_REASON_TEXT, isRepeat, practiceTopic, recordEntry, summarize, type LessonEntry } from '../../src/lib/lessonSession'
+import { clearLanguageCache } from '../../src/hooks/useLanguageInfo'
+import { END_REASON_TEXT, isRepeat, practiceTopic, recordEntry, sessionErrorTypes, summarize, type LessonEntry } from '../../src/lib/lessonSession'
 import { LessonPage } from '../../src/pages/LessonPage'
 import type { Attempt, Exercise, RetryAttemptResponse } from '../../src/types'
 
@@ -48,12 +49,15 @@ async function answerTrueFalse() {
 const progress = () => screen.getByRole('progressbar', { name: 'Tiến độ lượt học' })
 
 beforeEach(() => {
+  clearLanguageCache()
+  vi.spyOn(api, 'getMyProfile').mockResolvedValue({ language_code: 'en' } as never)
   let n = 0
   vi.spyOn(api, 'nextExercise').mockImplementation(async () => ex(`ex-${++n}`))
   vi.spyOn(api, 'getExercise').mockImplementation(async (id: string) => ex(id))
   vi.spyOn(api, 'submitRetryAttempt').mockImplementation(async (id: string) => retryRes(id))
   vi.spyOn(api, 'getLanguage').mockResolvedValue({
-    language_code: 'en', display_name: 'English', display_name_vi: 'Tiếng Anh', levels: [], error_types: [],
+    language_code: 'en', display_name: 'English', display_name_vi: 'Tiếng Anh', levels: [],
+    error_types: [{ id: 'verb_form', name_vi: 'Dạng động từ', description_vi: '', topics: [], example_wrong: '', example_right: '' }],
     lessons: [{ document_id: DOC, title: 'Động từ to be', level: 'A1' }],
   })
 })
@@ -83,6 +87,37 @@ describe('Màn làm bài /lesson', () => {
     expect(api.nextExercise).toHaveBeenNthCalledWith(5, { topic: null, exclude: ['ex-1', 'ex-2', 'ex-3', 'ex-4'] })
     expect(screen.getByRole('link', { name: /Luyện 5 câu/ }).getAttribute('href')).toBe(`/practice?topic=${DOC}&size=5`)
     expect(screen.getByRole('link', { name: /Về trang Học/ }).getAttribute('href')).toBe('/learn')
+    expect(screen.queryByRole('region', { name: 'Điểm cần luyện thêm' })).toBeNull()  // không có lỗi thì không hiện
+  })
+
+  it('E: tổng kết có loại lỗi (tên tiếng Việt), Luyện 5 câu theo mã lỗi và Hỏi gia sư; bài đang chấm không vào danh sách', async () => {
+    vi.mocked(api.nextExercise)
+      .mockResolvedValueOnce(ex('w1'))
+      .mockResolvedValueOnce(ex('w2'))
+      .mockResolvedValueOnce(ex('ai-1', 'translate_vi_en'))
+      .mockRejectedValueOnce(new ApiRequestError('Hết bài.', 404, 'exercise_not_available'))
+    vi.mocked(api.submitRetryAttempt).mockImplementation(async (id: string) => retryRes(id, { is_correct: false, score: 0, error_type: 'verb_form', attempt_index: 3 }))
+    vi.spyOn(api, 'submitAttempt').mockRejectedValue(new ApiRequestError('AI bận.', 503, 'llm_unavailable', [{ attempt_id: 'att-p' }] as never))
+    vi.spyOn(api, 'regradeAttempt').mockRejectedValue(new ApiRequestError('AI bận.', 503, 'llm_unavailable'))
+    renderAt('/lesson')
+    for (const id of ['w1', 'w2']) {
+      await screen.findByText(`Statement ${id}.`)
+      await answerTrueFalse()
+      fireEvent.click(await screen.findByRole('button', { name: /Tiếp tục/ }))
+    }
+    fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'x' } })
+    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /Tiếp tục/ }))
+
+    const box = await screen.findByRole('region', { name: 'Điểm cần luyện thêm' })
+    const row = within(box).getByTestId('lesson-error-verb_form')
+    expect(row.textContent).toContain('Dạng động từ')
+    expect(row.textContent).toContain('2 bài')
+    expect(within(row).getByRole('link', { name: 'Luyện 5 câu: Dạng động từ' }).getAttribute('href')).toBe('/practice?error=verb_form&size=5')
+    expect(within(row).getByRole('link', { name: 'Hỏi gia sư: Dạng động từ' }).getAttribute('href')).toBe('/chat?attempt=att-w1')
+    expect(within(box).getAllByRole('listitem')).toHaveLength(1)
+    expect(screen.getByText('1 bài đang chấm')).toBeTruthy()
+    expect(screen.getByText('Đúng 0/2')).toBeTruthy()
   })
 
   it('sai → gợi ý thử lại (submitRetryAttempt), lần cuối chưa đúng thì hiện kết quả, Hỏi gia sư mang attempt', async () => {
@@ -213,5 +248,15 @@ describe('lessonSession (thuần)', () => {
     expect(isRepeat(list, 'b1')).toBe(true)
     expect(practiceTopic(list, null)).toBe('doc-b')
     expect(practiceTopic(list, 'doc-x')).toBe('doc-x')
+    // Lỗi chỉ lấy từ bài đã chấm chưa đúng; bài đúng và bài đang chấm bỏ qua.
+    const withErr = [
+      att('x1', { is_correct: false, score: 0, error_types: ['article', 'verb_form'] }),
+      att('x2', { is_correct: false, score: 0, error_types: ['article'] }),
+      att('x3', { is_correct: true, error_types: ['tense'] }),
+      att('x4', { grading_status: 'pending', is_correct: null, score: null, error_types: ['spelling'] }),
+    ]
+    expect(sessionErrorTypes(withErr)).toEqual([
+      { code: 'article', count: 2, attemptId: 'a-x1' }, { code: 'verb_form', count: 1, attemptId: 'a-x1' },
+    ])
   })
 })
