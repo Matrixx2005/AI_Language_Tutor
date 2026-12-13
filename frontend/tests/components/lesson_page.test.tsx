@@ -205,6 +205,16 @@ describe('Màn làm bài /lesson', () => {
     expect(screen.getByTestId('loc').textContent).toBe('/lesson')
   })
 
+  it('bài 404 khi đang lọc chủ điểm: "Làm bài khác" giữ chủ điểm', async () => {
+    vi.mocked(api.getExercise).mockRejectedValue(new ApiRequestError('Không tìm thấy bài tập.', 404, 'exercise_not_found'))
+    renderAt('/lesson?topic=gram-en-a1-be&exercise=gone')
+    expect(await screen.findByText('Bài này hiện không mở được')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Làm bài khác' }))
+    expect(await screen.findByText('Statement ex-1.')).toBeTruthy()
+    expect(screen.getByTestId('loc').textContent).toBe('/lesson?topic=gram-en-a1-be')
+    expect(api.nextExercise).toHaveBeenCalledWith({ topic: 'gram-en-a1-be' })
+  })
+
   it('link mở bài sai mã (422) cũng báo "không mở được", không hiện lỗi kỹ thuật', async () => {
     vi.mocked(api.getExercise).mockRejectedValue(new ApiRequestError('Dữ liệu gửi lên không hợp lệ.', 422, 'validation_error'))
     renderAt('/lesson?exercise=khong-hop-le')

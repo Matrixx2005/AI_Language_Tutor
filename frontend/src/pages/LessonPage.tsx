@@ -17,7 +17,7 @@ import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { isTypingTarget, mayNeedAi, reasonText } from '../lib/exercises'
 import {
-  END_REASON_TEXT, isRepeat, LESSON_SIZE, practiceTopic, recordEntry, sessionErrorTypes, summarize,
+  END_REASON_TEXT, isRepeat, LESSON_SIZE, lessonPathForTopic, practiceTopic, recordEntry, sessionErrorTypes, summarize,
   type EndReason, type LessonEntry,
 } from '../lib/lessonSession'
 import { lessonTitle } from '../lib/progress'
@@ -177,7 +177,7 @@ export function LessonPage() {
           title="Bài này hiện không mở được"
           action={
             <div className="flex flex-wrap justify-center gap-3">
-              <button type="button" className="feature-button" onClick={() => navigate('/lesson', { replace: true })}>Làm bài khác</button>
+              <button type="button" className="feature-button" onClick={() => navigate(topic ? lessonPathForTopic(topic) : '/lesson', { replace: true })}>Làm bài khác</button>
               <Link to="/learn" className="ghost-button">Về trang Học</Link>
             </div>
           }

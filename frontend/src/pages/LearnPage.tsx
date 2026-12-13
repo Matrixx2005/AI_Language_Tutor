@@ -150,7 +150,6 @@ export function LearnPage() {
           >
             Chép chính tả
           </button>
-          <Link to="/packs" className="ghost-button ml-auto min-h-11 text-sm font-semibold">Gói bài ngắn</Link>
         </div>
 
         {activeTab === 'dictation' ? (

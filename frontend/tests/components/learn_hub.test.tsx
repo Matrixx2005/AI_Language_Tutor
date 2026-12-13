@@ -99,6 +99,9 @@ describe('Trang Học – Bài hôm nay', () => {
     for (const s of STEPS) expect(within(card).getByText(s.title)).toBeTruthy()
     expect(within(card).getAllByRole('button', { name: /^Mở: / }).length + within(card).getAllByRole('link', { name: /^Mở: / }).length).toBe(8)
     expect(within(card).getAllByText('Học tiếp')).toHaveLength(1)
+    // "Gói bài ngắn" chỉ còn một lối trên trang (trong thẻ Bài hôm nay), không lặp ở hàng tab
+    expect(screen.getAllByRole('link', { name: 'Gói bài ngắn' })).toHaveLength(1)
+    expect(within(card).getByRole('link', { name: 'Gói bài ngắn' }).getAttribute('href')).toBe('/packs')
   })
 
   it('bước từ mới/ôn sang /review, bước bài tập sang /lesson, bước chính tả mở tab chép chính tả', async () => {
