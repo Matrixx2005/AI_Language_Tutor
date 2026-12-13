@@ -124,9 +124,9 @@ class Settings(BaseSettings):
     week10_action_per_minute: int = Field(default=30, ge=0, le=1000)
     # Tuần 11B: ẩn nội dung mở rộng Tuần 10 chưa duyệt (mặc định false; chỉ bật true trên máy dev).
     show_unreviewed_content: bool = False
-    # Sau đăng ký – sản phẩm: người học adult/teen được thấy nội dung Tuần 10 chưa duyệt (từ vựng, chép chính tả, gói bài);
-    # nhóm tuổi child chỉ thấy nội dung đã duyệt trừ khi SHOW_UNREVIEWED_CONTENT=true.
-    show_unreviewed_content_adults: bool = True
+    # Sau đăng ký – sản phẩm: bật true thì người học adult/teen được thấy nội dung Tuần 10 chưa duyệt (từ vựng, chép chính tả,
+    # gói bài). Mặc định false: mọi nhóm tuổi chỉ thấy nội dung đã duyệt (trừ khi SHOW_UNREVIEWED_CONTENT=true).
+    show_unreviewed_content_adults: bool = False
     # Tuần 11B (Hướng 2): tách cờ riêng cho ngân hàng bài tập cốt lõi đã qua validator.
     # Mặc định true trong giai đoạn chưa duyệt hết 162 bài; đặt false khi đã duyệt xong để chỉ phục vụ bài approved.
     show_unreviewed_exercises: bool = True

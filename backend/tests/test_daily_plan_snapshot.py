@@ -105,3 +105,86 @@ def test_export_and_delete_cover_snapshots(client, register_and_login, db_sessio
     assert len(exp["daily_plan_snapshots"]) == 1 and exp["daily_plan_snapshots"][0]["steps"]
     assert client.post("/api/v1/account/delete", headers=headers, json={"password": "mat-khau-an-toan"}).status_code == 204
     assert db_session.scalar(select(func.count()).select_from(DailyPlanSnapshot)) == 1  # của người kia còn nguyên
+
+
+def _flags(monkeypatch, *, adults: bool) -> None:
+    """Nội dung Tuần 10 chưa duyệt: chỉ cờ adults quyết định (SHOW_UNREVIEWED_CONTENT tắt)."""
+    patched = get_settings().model_copy(update={
+        "show_unreviewed_exercises": False, "show_unreviewed_content": False, "show_unreviewed_content_adults": adults,
+    })
+    for mod in ("app.services.week10", "app.services.exercises", "app.services.learning"):
+        monkeypatch.setattr(f"{mod}.get_settings", lambda: patched)
+
+
+def test_pinned_plan_drops_dictation_and_new_word_steps_learner_can_no_longer_see(client, register_and_login, db_session, monkeypatch):
+    """Kế hoạch chốt khi người lớn còn thấy nội dung chưa duyệt; tắt cờ → bước chép chính tả / từ mới bị bỏ,
+    bước bài tập giữ nguyên, số bước tối thiểu không vượt số bước còn lại, vẫn hoàn thành được."""
+    from app.services import week10
+
+    _flags(monkeypatch, adults=True)
+    headers = register_and_login("snap-hidden@example.com", age_group="adult")
+    db_session.add_all([_ex(d, f"h{i}") for i, d in enumerate(DOCS)])
+    db_session.flush()
+    first = client.get("/api/v1/today", headers=headers).json()
+    kinds = [s["kind"] for s in first["steps"]]
+    assert {"dictation", "vocab"} & set(kinds), kinds  # có bước Tuần 10 trong kế hoạch chốt
+    pinned = db_session.scalar(select(DailyPlanSnapshot))
+    stored_ids = [s["step_id"] for s in pinned.steps]
+
+    _flags(monkeypatch, adults=False)
+    user = db_session.scalar(select(DailyPlanSnapshot.user_id))
+    from app.models import User
+    learner = db_session.get(User, user)
+    visible = week10._visible_plan_steps(db_session, learner, list(pinned.steps))
+    later = client.get("/api/v1/today", headers=headers).json()
+    assert [s["step_id"] for s in later["steps"]] == [s["step_id"] for s in visible]
+    hidden = [s for s in first["steps"] if s["step_id"] not in {x["step_id"] for x in later["steps"]}]
+    assert hidden and all(s["kind"] in ("dictation", "vocab", "review") for s in hidden)
+    # bước còn lại: bài tập + nội dung ĐÃ duyệt (nếu có); không có bước chưa duyệt nào
+    assert all(s["kind"] != "exercise" or s["step_id"] in stored_ids for s in later["steps"])
+    assert [s["step_id"] for s in first["steps"] if s["kind"] == "exercise"] == [s["step_id"] for s in later["steps"] if s["kind"] == "exercise"]
+    assert later["total_steps"] == len(later["steps"])
+    assert later["min_steps_to_complete"] == min(first["min_steps_to_complete"], len(later["steps"]))
+    # bản chốt trong DB không bị sửa (bật lại cờ thì các bước quay lại)
+    db_session.refresh(pinned)
+    assert [s["step_id"] for s in pinned.steps] == stored_ids
+
+    # Dữ liệu kiểm thử: mọi câu chép / từ mới trong kế hoạch đều chưa duyệt → chỉ còn bài tập.
+    assert {s["kind"] for s in later["steps"]} == {"exercise"}
+    need = later["min_steps_to_complete"]
+    assert need == len(later["steps"]) < first["min_steps_to_complete"]
+    # Không bị đòi làm bước đã ẩn: làm thiếu 1 bước → 409; làm đủ các bước CÒN LẠI → được huy hiệu.
+    for st in later["steps"][:-1]:
+        _attempt(client, headers, st["ref_id"], "is")
+    assert client.post("/api/v1/today/complete", headers=headers).status_code == 409
+    _attempt(client, headers, later["steps"][-1]["ref_id"], "is")
+    assert client.post("/api/v1/today/complete", headers=headers).status_code == 200
+    row = db_session.scalar(select(DailyPlanCompletion))
+    assert row.steps_completed == need and row.steps_total == need
+
+
+def test_visible_plan_steps_rules(db_session, register_and_login, monkeypatch):
+    """Quy tắc lọc: bỏ câu chép chưa duyệt / bị báo, từ mới & ôn từ chưa duyệt; giữ bài tập."""
+    from app.models import User
+    from app.retrieval.extended import load_tatoeba
+    from app.services import week10
+
+    _flags(monkeypatch, adults=False)
+    register_and_login("snap-rules@example.com", age_group="adult")
+    learner = db_session.scalar(select(User).where(User.email == "snap-rules@example.com"))
+    pairs = load_tatoeba()
+    unrev = next(p for p in pairs if p.review_status != "approved")
+    glosses = week10.load_vocab_glosses()
+    unrev_word = next((w for w, g in glosses.items() if g.get("review_status") != "approved"), "zzzz-no-gloss")
+    steps = [
+        {"step_id": "exercise:e1", "kind": "exercise", "ref_id": "e1"},
+        {"step_id": f"dictation:{unrev.pair_id}", "kind": "dictation", "ref_id": unrev.pair_id},
+        {"step_id": f"vocab:{unrev_word}", "kind": "vocab", "ref_id": unrev_word},
+        {"step_id": f"review:v-{unrev_word}", "kind": "review", "ref_id": f"v-{unrev_word}"},
+        {"step_id": "review:ex-9", "kind": "review", "ref_id": "ex-9"},
+    ]
+    kept = [s["step_id"] for s in week10._visible_plan_steps(db_session, learner, steps)]
+    assert kept == ["exercise:e1", "review:ex-9"]
+    # Bật cờ người lớn: chính các bước đó hiện lại.
+    _flags(monkeypatch, adults=True)
+    assert len(week10._visible_plan_steps(db_session, learner, steps)) == 5

@@ -110,7 +110,7 @@ def _is_content_approved(status: str | None, show_unreviewed: bool) -> bool:
 def show_unreviewed_for(user: User | None) -> bool:
     """Nội dung Tuần 10 chưa duyệt có được hiện cho người này không.
 
-    SHOW_UNREVIEWED_CONTENT=true: hiện cho mọi người. Ngoài ra SHOW_UNREVIEWED_CONTENT_ADULTS=true (mặc định) cho phép
+    SHOW_UNREVIEWED_CONTENT=true: hiện cho mọi người. Ngoài ra SHOW_UNREVIEWED_CONTENT_ADULTS=true (mặc định false) cho phép
     nhóm adult/teen; nhóm child (và khi không rõ người dùng) chỉ thấy nội dung đã duyệt.
     """
     settings = get_settings()
@@ -686,6 +686,44 @@ def _apply_done(steps: list[dict], done_refs: set[str]) -> list[dict]:
     return out
 
 
+def _visible_plan_steps(db: Session, user: User, steps: list[dict]) -> list[dict]:
+    """Bỏ khỏi kế hoạch ĐÃ CHỐT các bước chép chính tả / từ mới (kể cả "Ôn từ") mà người học không còn được xem.
+
+    Ví dụ: kế hoạch chốt lúc nội dung chưa duyệt còn hiện, sau đó cờ SHOW_UNREVIEWED_CONTENT(_ADULTS) tắt, câu chép bị
+    báo/ẩn, hoặc đổi nhóm tuổi. Bước bài tập giữ nguyên. Chỉ lọc khi trả kết quả — bản chốt trong DB không đổi.
+    """
+    kinds = {st.get("kind") for st in steps}
+    if not kinds & {"dictation", "vocab", "review"}:
+        return steps
+    show_unreviewed = show_unreviewed_for(user)
+    dict_ok: set[str] = set()
+    if "dictation" in kinds:
+        hidden = _hidden_dictation_ids(db, user)
+        dict_ok = {
+            p.pair_id for p in load_tatoeba()
+            if p.pair_id not in hidden and _is_content_approved(p.review_status, show_unreviewed)
+            and dict_fn.is_child_safe_dictation(p.en, p.vi)
+        }
+    glosses = load_vocab_glosses()
+    ex_idx = _vocab_example_index()
+
+    def new_word_ok(word: str) -> bool:
+        return _vocab_word_visible(glosses.get(word), show_unreviewed) and any(
+            _is_content_approved(ex.review_status, show_unreviewed) for ex in ex_idx.get(word, []))
+
+    out = []
+    for st in steps:
+        kind, ref = st.get("kind"), str(st.get("ref_id") or "")
+        if kind == "dictation" and ref not in dict_ok:
+            continue
+        if kind == "vocab" and not new_word_ok(ref):
+            continue
+        if kind == "review" and ref.startswith("v-") and not _vocab_word_visible(glosses.get(ref[2:]), show_unreviewed):
+            continue
+        out.append(st)
+    return out
+
+
 def _pin_today_plan(db: Session, user: User, lang: str, plan_date: str, fresh: dict, done_refs: set[str]) -> dict:
     """Chốt kế hoạch của ngày: lần tải đầu tiên lưu danh sách bước, các lần sau dùng lại đúng danh sách đó.
 
@@ -727,11 +765,12 @@ def _pin_today_plan(db: Session, user: User, lang: str, plan_date: str, fresh: d
             )
             if snap is None:  # pragma: no cover
                 return fresh
-    steps = _apply_done(list(snap.steps or []), done_refs)
+    steps = _apply_done(_visible_plan_steps(db, user, list(snap.steps or [])), done_refs)
+    # Bước bị bỏ không tính vào số bước tối thiểu: không bao giờ đòi nhiều bước hơn số bước còn lại.
     return {
         "steps": steps,
         "estimated_minutes": float(snap.estimated_minutes),
-        "min_steps_to_complete": int(snap.min_steps_to_complete),
+        "min_steps_to_complete": min(int(snap.min_steps_to_complete), len(steps)),
         "completed_steps": sum(1 for st in steps if st["completed"]),
         "total_steps": len(steps),
     }
