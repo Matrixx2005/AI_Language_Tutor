@@ -4,14 +4,14 @@
  * (aria-expanded), Esc để đóng — không bẫy Tab.
  */
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AlertTriangle, BookOpenCheck, ChevronsLeft, ChevronsRight, Ellipsis, MessagesSquare, Repeat, Sprout } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { AlertTriangle, BookOpenCheck, ChevronsLeft, ChevronsRight, Compass, Ellipsis, MessagesSquare, Repeat, Sprout } from 'lucide-react'
 import { activeMainNav, badgeText, MAIN_NAV, moreNavItems, type NavItem } from '../../lib/nav'
 import { useTeacherFeature } from '../../hooks/useFeatures'
 import { useBuddy } from '../../lib/buddy'
 import { Buddy } from '../buddy/Buddy'
 
-const ICONS = { chat: MessagesSquare, learn: BookOpenCheck, review: Repeat, progress: Sprout, errors: AlertTriangle } as const
+const ICONS = { chat: MessagesSquare, learn: BookOpenCheck, review: Repeat, progress: Sprout, errors: AlertTriangle, explore: Compass } as const
 
 function NavEntry({ item, dueToday, compact, variant }: { item: NavItem; dueToday: number | null; compact: boolean; variant: 'side' | 'bottom' }) {
   const location = useLocation()
@@ -20,14 +20,15 @@ function NavEntry({ item, dueToday, compact, variant }: { item: NavItem; dueToda
   const badge = item.badge === 'review' ? badgeText(dueToday) : null
   const label = badge ? `${item.title} (${badge} bài đến hạn)` : item.title
   return (
-    <NavLink to={item.to} data-feature={item.feature} aria-current={current ? 'page' : undefined} aria-label={label} title={compact ? item.title : undefined}
+    // Link (không phải NavLink): NavLink tự đặt aria-current theo route của chính nó, đè giá trị đã tính cho trang con.
+    <Link to={item.to} data-feature={item.feature} aria-current={current ? 'page' : undefined} aria-label={label} title={compact ? item.title : undefined}
       className={`nav-item nav-item-${variant} ${current ? 'is-current' : ''} ${compact ? 'is-compact' : ''}`}>
       <span className="nav-icon" aria-hidden="true">
         <Icon size={variant === 'side' ? 24 : 22} />
         {badge && <span className="nav-badge">{badge}</span>}
       </span>
       {(!compact || variant === 'bottom') && <span className="nav-label">{item.label}</span>}
-    </NavLink>
+    </Link>
   )
 }
 
@@ -71,7 +72,7 @@ export function SideNav({ dueToday, collapsed, learnerName = '', onToggle, onAct
   const buddy = useBuddy()
   return (
     <aside className={`side-nav ${collapsed ? 'is-collapsed' : ''}`}>
-      <Link to="/learn" className="side-brand" aria-label="Học cùng bạn — trang bài tập">
+      <Link to="/learn" className="side-brand" aria-label="Học cùng bạn — trang Học">
         <span className="side-brand-icon" aria-hidden="true">
           <Buddy kind={buddy.kind} color={buddy.color} size={34} title={buddy.name} />
         </span>

@@ -69,10 +69,18 @@ test('chớp mắt tất định theo hạt giống, khoảng 3–6 s', () => {
   assert.ok(Array.from({ length: 100 }, r).every((x) => x >= 0 && x < 1))
 })
 
-test('điều hướng: 5 mục chính, mục phụ trong "Xem thêm", khớp đường dẫn', () => {
-  assert.equal(MAIN_NAV.length, 5)
-  assert.deepEqual(MAIN_NAV.map((i) => i.label), ['Học', 'Bài tập', 'Ôn tập', 'Tiến bộ', 'Lỗi của tôi'])
-  assert.deepEqual(MORE_NAV.map((i) => i.label), ['Đổi bạn đồng hành', 'Hồ sơ', 'Kiểm tra đầu vào', 'Xuất dữ liệu', 'Xóa tài khoản', 'Đăng xuất'])
+test('điều hướng (Tuần 14 – D): 4 mục chính, Tiến bộ + Lỗi của tôi vào "Xem thêm", khớp đường dẫn', () => {
+  assert.equal(MAIN_NAV.length, 4)
+  assert.deepEqual(MAIN_NAV.map((i) => i.label), ['Học', 'Ôn tập', 'Gia sư', 'Khám phá'])
+  assert.deepEqual(MAIN_NAV.map((i) => i.to), ['/learn', '/review', '/chat', '/explore'])
+  assert.deepEqual(MORE_NAV.map((i) => i.label), ['Tiến bộ', 'Lỗi của tôi', 'Đổi bạn đồng hành', 'Hồ sơ', 'Kiểm tra đầu vào', 'Xuất dữ liệu', 'Xóa tài khoản', 'Đăng xuất'])
+  // Trang con tô đúng mục chính; trang tài khoản thì không tô mục nào.
+  assert.equal(activeMainNav('/lesson'), '/learn')
+  assert.equal(activeMainNav('/practice'), '/learn')
+  assert.equal(activeMainNav('/packs/pack-a1'), '/explore')
+  assert.equal(activeMainNav('/dashboard'), '/explore')
+  assert.equal(activeMainNav('/errors'), '/explore')
+  assert.equal(activeMainNav('/explore'), '/explore')
   assert.equal(MAIN_NAV.find((i) => i.to === '/review')?.badge, 'review')
   assert.equal(activeMainNav('/learn'), '/learn')
   assert.equal(activeMainNav('/chat'), '/chat')

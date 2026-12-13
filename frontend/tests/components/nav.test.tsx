@@ -40,17 +40,18 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('SideNav (màn rộng)', () => {
-  it('5 mục chính có nhãn, aria-current đúng mục, huy hiệu 9+ ở Ôn tập; không có thanh tab đáy', async () => {
+  it('4 mục chính có nhãn (Tuần 14 – D), aria-current đúng mục, huy hiệu 9+ ở Ôn tập; không có thanh tab đáy', async () => {
     screenWidth(1280)
     renderAt('/learn')
     const nav = screen.getByRole('navigation', { name: 'Điều hướng chính' })
     const links = within(nav).getAllByRole('link')
-    expect(links.map((l) => l.textContent?.replace(/\d|\+/g, '').trim())).toEqual(['Học', 'Bài tập', 'Ôn tập', 'Tiến bộ', 'Lỗi của tôi'])
-    expect(within(nav).getByRole('link', { name: 'Bài tập hôm nay' }).getAttribute('aria-current')).toBe('page')
-    expect(within(nav).getByRole('link', { name: 'Học cùng gia sư AI' }).getAttribute('aria-current')).toBeNull()
+    expect(links.map((l) => l.textContent?.replace(/\d|\+/g, '').trim())).toEqual(['Học', 'Ôn tập', 'Gia sư', 'Khám phá'])
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/learn', '/review', '/chat', '/explore'])
+    expect(within(nav).getByRole('link', { name: 'Học hôm nay' }).getAttribute('aria-current')).toBe('page')
+    expect(within(nav).getByRole('link', { name: 'Hỏi gia sư AI' }).getAttribute('aria-current')).toBeNull()
     // Mục đang chọn được tô nền theo màu tính năng (lớp is-current + data-feature), các mục khác thì không.
-    expect(within(nav).getByRole('link', { name: 'Bài tập hôm nay' }).className).toContain('is-current')
-    expect(within(nav).getByRole('link', { name: 'Bài tập hôm nay' }).getAttribute('data-feature')).toBe('learn')
+    expect(within(nav).getByRole('link', { name: 'Học hôm nay' }).className).toContain('is-current')
+    expect(within(nav).getByRole('link', { name: 'Học hôm nay' }).getAttribute('data-feature')).toBe('learn')
     expect(within(nav).getAllByRole('link').filter((l) => l.className.includes('is-current'))).toHaveLength(1)
     expect(await within(nav).findByRole('link', { name: 'Ôn tập hôm nay (9+ bài đến hạn)' })).toBeTruthy()
     expect(document.querySelector('.bottom-tabs')).toBeNull()
@@ -64,8 +65,11 @@ describe('SideNav (màn rộng)', () => {
     expect(more.getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(more)
     const menu = document.getElementById('more-menu')!
-    for (const label of ['Hồ sơ', 'Kiểm tra đầu vào', 'Xuất dữ liệu', 'Xóa tài khoản', 'Đăng xuất']) expect(within(menu).getByText(label)).toBeTruthy()
+    for (const label of ['Tiến bộ', 'Lỗi của tôi', 'Hồ sơ', 'Kiểm tra đầu vào', 'Xuất dữ liệu', 'Xóa tài khoản', 'Đăng xuất']) expect(within(menu).getByText(label)).toBeTruthy()
+    expect(within(menu).getByRole('link', { name: 'Tiến bộ' }).getAttribute('href')).toBe('/dashboard')
+    expect(within(menu).getByRole('link', { name: 'Lỗi của tôi' }).getAttribute('href')).toBe('/errors')
     expect(within(screen.getByRole('navigation', { name: 'Điều hướng chính' })).queryByText('Hồ sơ')).toBeNull()
+    expect(within(screen.getByRole('navigation', { name: 'Điều hướng chính' })).queryByText('Tiến bộ')).toBeNull()
     fireEvent.keyDown(window, { key: 'Escape' })
     expect(document.getElementById('more-menu')).toBeNull()
   })
@@ -74,8 +78,8 @@ describe('SideNav (màn rộng)', () => {
     screenWidth(1280)
     renderAt('/learn')
     fireEvent.click(screen.getByRole('button', { name: 'Thu gọn thanh điều hướng' }))
-    expect(screen.queryByText('Bài tập')).toBeNull() // chỉ còn icon (nhãn nằm ở aria-label)
-    expect(screen.getByRole('link', { name: 'Bài tập hôm nay' })).toBeTruthy()
+    expect(within(screen.getByRole('navigation', { name: 'Điều hướng chính' })).queryByText('Khám phá')).toBeNull() // chỉ còn icon (nhãn nằm ở aria-label)
+    expect(screen.getByRole('link', { name: 'Khám phá thêm' })).toBeTruthy()
     expect(localStorage.getItem('alt_pref_nav_collapsed')).toBe('1')
     cleanup()
     renderAt('/learn')
@@ -117,13 +121,23 @@ describe('SideNav (màn rộng)', () => {
   })
 })
 
+describe('Tuần 14 – D: trang con tô đúng mục chính', () => {
+  it.each([['/dashboard', 'Khám phá thêm'], ['/errors', 'Khám phá thêm'], ['/practice', 'Học hôm nay']])('%s → aria-current ở "%s"', (path, name) => {
+    screenWidth(1280)
+    renderAt(path)
+    const nav = screen.getByRole('navigation', { name: 'Điều hướng chính' })
+    expect(within(nav).getByRole('link', { name }).getAttribute('aria-current')).toBe('page')
+    expect(within(nav).getAllByRole('link').filter((l) => l.getAttribute('aria-current') === 'page')).toHaveLength(1)
+  })
+})
+
 describe('Màn hẹp (< 768 px)', () => {
-  it('thanh tab dưới đáy với 5 mục, không có thanh dọc; "Xem thêm" ở thanh trên; đăng xuất xóa token', async () => {
+  it('thanh tab dưới đáy với 4 mục, không có thanh dọc; "Xem thêm" ở thanh trên; đăng xuất xóa token', async () => {
     screenWidth(360)
     renderAt('/review')
     const tabs = screen.getByRole('navigation', { name: 'Điều hướng chính' })
     expect(tabs.className).toContain('bottom-tabs')
-    expect(within(tabs).getAllByRole('link')).toHaveLength(5)
+    expect(within(tabs).getAllByRole('link')).toHaveLength(4)
     expect(within(tabs).getByRole('link', { name: /Ôn tập hôm nay/ }).getAttribute('aria-current')).toBe('page')
     expect(document.querySelector('.side-nav')).toBeNull()
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Xem thêm' })) })

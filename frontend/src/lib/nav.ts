@@ -7,23 +7,24 @@ export interface NavItem {
   /** Tên đầy đủ cho trình đọc màn hình / chú thích khi thu gọn. */
   title: string
   feature: Feature
-  icon: 'chat' | 'learn' | 'review' | 'progress' | 'errors'
+  icon: 'chat' | 'learn' | 'review' | 'progress' | 'errors' | 'explore'
   badge?: 'review'
 }
 
-/** Tối đa 5 mục chính. */
+/** Tuần 14 – D: 4 mục chính, một lối học rõ ràng. (Trước đây /chat mang nhãn "Học", /learn là "Bài tập".) */
 export const MAIN_NAV: NavItem[] = [
-  { to: '/chat', label: 'Học', title: 'Học cùng gia sư AI', feature: 'chat', icon: 'chat' },
-  { to: '/learn', label: 'Bài tập', title: 'Bài tập hôm nay', feature: 'learn', icon: 'learn' },
+  { to: '/learn', label: 'Học', title: 'Học hôm nay', feature: 'learn', icon: 'learn' },
   { to: '/review', label: 'Ôn tập', title: 'Ôn tập hôm nay', feature: 'review', icon: 'review', badge: 'review' },
-  { to: '/dashboard', label: 'Tiến bộ', title: 'Tiến bộ của bạn', feature: 'progress', icon: 'progress' },
-  { to: '/errors', label: 'Lỗi của tôi', title: 'Lỗi của tôi', feature: 'learn', icon: 'errors' },
+  { to: '/chat', label: 'Gia sư', title: 'Hỏi gia sư AI', feature: 'chat', icon: 'chat' },
+  { to: '/explore', label: 'Khám phá', title: 'Khám phá thêm', feature: 'progress', icon: 'explore' },
 ]
 
 export type MoreAction = { kind: 'link'; to: string; label: string } | { kind: 'action'; id: 'export' | 'logout'; label: string }
 
 /** Mục phụ, gom vào "Xem thêm" ở cuối thanh. */
 export const MORE_NAV: MoreAction[] = [
+  { kind: 'link', to: '/dashboard', label: 'Tiến bộ' },
+  { kind: 'link', to: '/errors', label: 'Lỗi của tôi' },
   { kind: 'link', to: '/buddy', label: 'Đổi bạn đồng hành' },
   { kind: 'link', to: '/profile', label: 'Hồ sơ' },
   { kind: 'link', to: '/placement', label: 'Kiểm tra đầu vào' },
@@ -32,12 +33,24 @@ export const MORE_NAV: MoreAction[] = [
   { kind: 'action', id: 'logout', label: 'Đăng xuất' },
 ]
 
-/** Mục chính đang chọn cho đường dẫn hiện tại (khớp tiền tố). */
-export function activeMainNav(pathname: string): string | null {
-  return MAIN_NAV.find((i) => pathname === i.to || pathname.startsWith(`${i.to}/`))?.to ?? null
+/** Trang con thuộc mục chính nào (để tô đúng mục khi đang ở trang không có trên thanh). */
+const NAV_PARENT: Record<string, string> = {
+  '/lesson': '/learn', '/practice': '/learn',
+  '/packs': '/explore', '/teacher': '/explore', '/dashboard': '/explore', '/errors': '/explore',
 }
 
-/** Dưới 900 px: thanh tab dưới đáy 5 nút có chữ thay cho thanh dọc. */
+function matches(pathname: string, to: string): boolean {
+  return pathname === to || pathname.startsWith(`${to}/`)
+}
+
+/** Mục chính đang chọn cho đường dẫn hiện tại (khớp tiền tố, rồi trang con). */
+export function activeMainNav(pathname: string): string | null {
+  const direct = MAIN_NAV.find((i) => matches(pathname, i.to))?.to
+  if (direct) return direct
+  return Object.entries(NAV_PARENT).find(([child]) => matches(pathname, child))?.[1] ?? null
+}
+
+/** Dưới 900 px: thanh tab dưới đáy 4 nút có chữ thay cho thanh dọc. */
 export const NARROW_MAX_PX = 899
 /** Cột phải chỉ hiện khi rộng ≥ 1100 px. */
 export const RIGHT_RAIL_MIN_PX = 1100
