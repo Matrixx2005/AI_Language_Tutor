@@ -1,5 +1,5 @@
 /** "Học hôm nay" (Tuần 7A): bài tiếp theo + lý do đề xuất, làm bài 5 dạng, kết quả sau khi chấm, hỏi gia sư về bài này. */
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Check, Lightbulb, Lock, Sparkles, X } from 'lucide-react'
 import { api } from '../api/client'
@@ -21,11 +21,13 @@ import { isTypingTarget, mayNeedAi, reasonText } from '../lib/exercises'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { useIdle } from '../hooks/useIdle'
 import { lessonTitle } from '../lib/progress'
-import type { Dashboard, Exercise, KidsTopicItem, LessonRecommendationItem, QuickLessonCard as QuickLessonCardData, WeeklyLetterResponse } from '../types'
+import { scrollAndFocus } from '../lib/scroll'
+import type { DailyPlanStep, Dashboard, Exercise, KidsTopicItem, LessonRecommendationItem, QuickLessonCard as QuickLessonCardData, WeeklyLetterResponse } from '../types'
 
 export function LearnPage() {
   const [params, setParams] = useSearchParams()
   const topic = params.get('topic')
+  const exerciseParam = params.get('exercise')  // mở đúng bài từ bước "Bài hôm nay"
   const activeTab = params.get('tab') === 'dictation' ? 'dictation' : 'exercise'
   const navigate = useNavigate()
   const { errorNames, lessons } = useLanguageInfo()
@@ -35,6 +37,17 @@ export function LearnPage() {
   const [kidsTopics, setKidsTopics] = useState<KidsTopicItem[]>([])
   const [weeklyLetter, setWeeklyLetter] = useState<WeeklyLetterResponse | null>(null)
   const [lessonCard, setLessonCard] = useState<QuickLessonCardData | null>(null)
+  const [cardStatus, setCardStatus] = useState<'idle' | 'loading' | 'error'>('idle')
+  const [cardLessonId, setCardLessonId] = useState<string | null>(null)
+  const [cardFocusTick, setCardFocusTick] = useState(0)
+  const cardSeq = useRef(0)
+  const cardAreaRef = useRef<HTMLDivElement>(null)
+  const cardHeadingRef = useRef<HTMLHeadingElement>(null)
+  const exerciseAreaRef = useRef<HTMLDivElement>(null)
+  // Mỗi lần bấm "Mở"/"Học tiếp"/"Bắt đầu làm bài" tăng tick -> cuộn tới vùng bài tập, kể cả khi URL không đổi.
+  const [scrollTick, setScrollTick] = useState(() => (params.get('exercise') ? 1 : 0))
+  const handledScroll = useRef(0)
+  const loadSeq = useRef(0)
   const [state, setState] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading')
   const [loadError, setLoadError] = useState<UiError | null>(null)
   const buddy = useBuddy()
@@ -59,28 +72,85 @@ export function LearnPage() {
   }, [])
 
   async function openQuickCard(lessonId: string) {
+    const seq = ++cardSeq.current
+    setCardLessonId(lessonId)
+    setLessonCard(null)
+    setCardStatus('loading')
     try {
       const card = await api.getLessonCard(lessonId)
+      if (seq !== cardSeq.current) return
       setLessonCard(card)
-    } catch {
-      setLessonCard(null)
+      setCardStatus('idle')
+      setCardFocusTick((t) => t + 1)
+    } catch (caught) {
+      if (seq !== cardSeq.current) return
+      const ui = toUiError(caught)
+      console.error('[thẻ học nhanh] chưa mở được', { lesson_id: lessonId, code: ui.code, status: ui.status })
+      setCardStatus('error')
     }
   }
 
+  function closeQuickCard() {
+    cardSeq.current += 1
+    setLessonCard(null)
+    setCardStatus('idle')
+    setCardLessonId(null)
+  }
+
+  useEffect(() => { if (cardStatus === 'loading') scrollAndFocus(cardAreaRef.current) }, [cardStatus])
+  // Cuộn cả thẻ (thấy cấp độ, nút Đóng), focus vào tiêu đề.
+  useEffect(() => { if (cardFocusTick > 0) scrollAndFocus(cardAreaRef.current, cardHeadingRef.current) }, [cardFocusTick])
+
+  const requestExerciseScroll = useCallback(() => setScrollTick((t) => t + 1), [])
+
   const load = useCallback(async () => {
+    const seq = ++loadSeq.current
     reset()
     setState('loading')
     try {
-      setExercise(await api.nextExercise({ topic }))
+      const next = exerciseParam ? await api.getExercise(exerciseParam) : await api.nextExercise({ topic })
+      if (seq !== loadSeq.current) return
+      setExercise(next)
       setState('ready')
     } catch (caught) {
+      if (seq !== loadSeq.current) return
       const ui = toUiError(caught)
-      if (ui.code === 'exercise_not_available') setState('empty')
+      if (ui.code === 'exercise_not_available' || ui.code === 'exercise_not_found') setState('empty')
       else { setLoadError(ui); setState('error') }
     }
-  }, [topic, reset])
+  }, [topic, exerciseParam, reset])
 
   useEffect(() => { load() }, [load])
+
+  // "Bài tiếp theo": bỏ tham số exercise (nếu có) để hệ thống chọn bài kế tiếp.
+  const goNext = useCallback(() => {
+    if (!exerciseParam) { load(); return }
+    const next = new URLSearchParams(params)
+    next.delete('exercise')
+    setParams(next)
+  }, [exerciseParam, params, setParams, load])
+
+  // Cuộn khi bài cần mở đã tải xong (bỏ qua khung hình còn bài cũ).
+  useEffect(() => {
+    if (scrollTick === handledScroll.current) return
+    if (activeTab === 'exercise') {
+      if (state === 'loading') return
+      if (exerciseParam && state === 'ready' && exercise?.exercise_id !== exerciseParam) return
+    }
+    handledScroll.current = scrollTick
+    scrollAndFocus(exerciseAreaRef.current)
+  }, [scrollTick, state, exercise, exerciseParam, activeTab])
+
+  function openStep(step: DailyPlanStep) {
+    const target = new URL(step.target_path, window.location.origin).searchParams
+    setParams(target, { replace: target.toString() === params.toString() })
+    requestExerciseScroll()
+  }
+
+  function startTopic(lessonId: string) {
+    setParams({ topic: lessonId })
+    requestExerciseScroll()
+  }
 
   // Phím N: bài tiếp theo (khi đã có kết quả và không đang gõ).
   useEffect(() => {
@@ -88,12 +158,12 @@ export function LearnPage() {
     function onKey(event: KeyboardEvent) {
       if ((event.key === 'n' || event.key === 'N') && !event.ctrlKey && !event.metaKey && !event.altKey && !isTypingTarget(event.target)) {
         event.preventDefault()
-        load()
+        goNext()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [flow.result, load])
+  }, [flow.result, goNext])
 
   const reason = reasonText(exercise?.reason)
   const idle = useIdle(IDLE_LONG_MS)
@@ -122,6 +192,8 @@ export function LearnPage() {
           else next.delete('tab')
           setParams(next)
         }}
+        onOpenStep={openStep}
+        refreshKey={flow.result?.attempt_id ?? null}
       />
 
       {recommendations.length > 0 && (
@@ -136,22 +208,35 @@ export function LearnPage() {
             <BrickButton variant="blue" onClick={() => openQuickCard(recommendations[0].lesson_id)}>
               {COPY.QUICK_CARD_OPEN}
             </BrickButton>
-            <BrickButton variant="green" onClick={() => setParams({ topic: recommendations[0].lesson_id })}>
+            <BrickButton variant="green" onClick={() => startTopic(recommendations[0].lesson_id)}>
               {COPY.QUICK_CARD_START_PRACTICE}
             </BrickButton>
           </div>
         </BrickCard>
       )}
 
-      {lessonCard && (
-        <QuickLessonCard
-          card={lessonCard}
-          onStartPractice={() => {
-            setParams({ topic: lessonCard.lesson_id })
-            setLessonCard(null)
-          }}
-          onClose={() => setLessonCard(null)}
-        />
+      {(cardStatus !== 'idle' || lessonCard) && (
+        <div ref={cardAreaRef} tabIndex={-1} aria-label="Thẻ học nhanh" className="scroll-mt-4 outline-none">
+          {cardStatus === 'loading' && <LoadingState label={COPY.QUICK_CARD_LOADING} />}
+          {cardStatus === 'error' && (
+            <ErrorState
+              compact
+              error={{ status: 0, code: 'quick_card_failed', message: COPY.QUICK_CARD_ERROR, busy: false }}
+              onRetry={cardLessonId ? () => openQuickCard(cardLessonId) : undefined}
+            />
+          )}
+          {lessonCard && (
+            <QuickLessonCard
+              card={lessonCard}
+              headingRef={cardHeadingRef}
+              onStartPractice={() => {
+                startTopic(lessonCard.lesson_id)
+                closeQuickCard()
+              }}
+              onClose={closeQuickCard}
+            />
+          )}
+        </div>
       )}
 
       {kidsTopics.length > 0 && (
@@ -194,7 +279,7 @@ export function LearnPage() {
                   <button
                     type="button"
                     disabled={locked}
-                    onClick={() => setParams({ topic: item.document_id })}
+                    onClick={() => startTopic(item.document_id)}
                     className={`flex w-full min-h-16 items-center justify-between gap-3 rounded-2xl border-2 px-4 py-3 text-left font-display font-extrabold ${
                       done
                         ? 'border-[var(--brick-green-shadow)] bg-[var(--brick-green)] text-white shadow-[0_5px_0_var(--brick-green-shadow)]'
@@ -226,6 +311,7 @@ export function LearnPage() {
         </BrickCard>
       )}
 
+      <div ref={exerciseAreaRef} tabIndex={-1} aria-label="Vùng bài tập" className="scroll-mt-4 space-y-6 outline-none">
       <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-2" role="tablist" aria-label="Chế độ học">
         <button
           type="button"
@@ -272,7 +358,7 @@ export function LearnPage() {
           {state === 'loading' && <LoadingState label="Đang chọn bài cho bạn…" />}
           {state === 'error' && loadError && <ErrorState error={loadError} onRetry={load} />}
           {state === 'empty' && (
-            <EmptyState title="Chưa có bài phù hợp lúc này" action={topic ? <button type="button" className="feature-button" onClick={() => setParams({})}>Học chủ đề khác</button> : undefined}>
+            <EmptyState title="Chưa có bài phù hợp lúc này" action={exerciseParam ? <button type="button" className="feature-button" onClick={goNext}>Bài tiếp theo</button> : topic ? <button type="button" className="feature-button" onClick={() => setParams({})}>Học chủ đề khác</button> : undefined}>
               Ngân hàng bài tập chưa có bài cho lựa chọn này. Hãy thử lại sau hoặc trò chuyện với gia sư AI.
             </EmptyState>
           )}
@@ -291,7 +377,7 @@ export function LearnPage() {
               <section className="card px-5 py-6 sm:px-7" aria-label="Bài tập">
                 {flow.result ? (
                   <ResultPanel attempt={flow.result} errorNames={errorNames} pending={flow.pending} withMascot
-                    onNext={load} onRegrade={flow.regradeNow}
+                    onNext={goNext} onRegrade={flow.regradeNow}
                     onOpenLessonCard={() => openQuickCard(exercise.document_id)}
                     onAskTutor={() => navigate(`/chat?attempt=${encodeURIComponent(flow.result!.attempt_id)}`)} />
                 ) : (
@@ -323,6 +409,7 @@ export function LearnPage() {
           )}
         </>
       )}
+      </div>
     </div>
   )
 }

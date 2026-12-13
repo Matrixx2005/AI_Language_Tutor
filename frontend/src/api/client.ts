@@ -254,6 +254,11 @@ class ApiClient {
     return this.request<Exercise>(`/exercises/next${query ? `?${query}` : ''}`)
   }
 
+  /** Đúng một bài (mở từ bước "Bài hôm nay"); máy chủ chỉ trả bài được phép hiện, không kèm đáp án. */
+  getExercise(exerciseId: string) {
+    return this.request<Exercise>(`/exercises/${encodeURIComponent(exerciseId)}`)
+  }
+
   submitAttempt(exerciseId: string, text: string) {
     return this.request<Attempt>(`/exercises/${encodeURIComponent(exerciseId)}/attempts`, {
       method: 'POST', body: JSON.stringify({ answer: { text } }),

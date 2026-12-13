@@ -148,7 +148,9 @@ test('header có bạn đồng hành + bong bóng được xuống dòng (không
 test('nút "Mở" của Bài hôm nay: vùng chạm >= 44px và tên riêng cho trình đọc màn hình', () => {
   const t = read('components/TodayCard.tsx')
   assert.match(t, /const OPEN_STEP_CLASS = '[^']*\bmin-h-11\b[^']*\bmin-w-11\b/)
-  assert.equal((t.match(/aria-label=\{`Mở: \$\{step\.title\}`\} className=\{OPEN_STEP_CLASS\}/g) || []).length, 2)
+  // Mọi nút "Mở" đi qua openControl với tên riêng; cả 3 nhánh (nút mở tại chỗ, tab chép chính tả, Link) đều nhận đủ aria-label + class.
+  assert.match(t, /openControl\(step, 'Mở', OPEN_STEP_CLASS, `Mở: \$\{step\.title\}`\)/)
+  assert.equal((t.match(/aria-label=\{ariaLabel\} className=\{className\}/g) || []).length, 3)
 })
 
 test('chữ hiển thị cho người học KHÔNG có "sai/kém/yếu" (trừ đáp án Đúng/Sai và "máy yếu" nói về thiết bị)', () => {

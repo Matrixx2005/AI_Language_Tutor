@@ -7,14 +7,22 @@ import { Link } from 'react-router-dom'
 import { Award, CheckCircle2, Clock, Sparkles } from 'lucide-react'
 import { api } from '../api/client'
 import { useBuddy } from '../lib/buddy'
-import type { DailyPlan } from '../types'
+import type { DailyPlan, DailyPlanStep } from '../types'
 import { Buddy } from './buddy/Buddy'
 import { BrickButton, BrickCard, ProgressBar } from './ui'
 
 // Vùng chạm 44px (lề âm giữ nguyên độ cao dòng) + tên đầy đủ cho trình đọc màn hình (4 nút "Mở" cạnh nhau).
 const OPEN_STEP_CLASS = '-my-2.5 -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl px-2 font-extrabold text-[var(--brick-blue-shadow)] underline-offset-2 hover:underline'
 
-export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'dictation') => void }) {
+interface Props {
+  onSelectTab?: (tab: 'exercise' | 'dictation') => void
+  /** Có thì bước trỏ vào /learn mở ngay trên trang (đổi tham số + cuộn tới vùng bài), kể cả khi URL không đổi. */
+  onOpenStep?: (step: DailyPlanStep) => void
+  /** Đổi giá trị để tải lại kế hoạch (ví dụ sau khi nộp bài) cho bước vừa làm được tích. */
+  refreshKey?: string | number | null
+}
+
+export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
   const [plan, setPlan] = useState<DailyPlan | null>(null)
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
@@ -28,12 +36,22 @@ export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'd
     }
   }, [])
 
-  useEffect(() => { void load() }, [load])
+  useEffect(() => { void load() }, [load, refreshKey])
 
   if (!plan || plan.steps.length === 0) return null
 
   const canComplete = !plan.completed_today && plan.actual_actions_today >= plan.min_steps_to_complete
   const nextStep = plan.steps.find((s) => !s.completed) ?? plan.steps[0]
+
+  function openControl(step: DailyPlanStep, label: string, className: string, ariaLabel?: string) {
+    if (onOpenStep && step.target_path.startsWith('/learn')) {
+      return <button type="button" onClick={() => onOpenStep(step)} aria-label={ariaLabel} className={className}>{label}</button>
+    }
+    if (step.kind === 'dictation' && onSelectTab) {
+      return <button type="button" onClick={() => onSelectTab('dictation')} aria-label={ariaLabel} className={className}>{label}</button>
+    }
+    return <Link to={step.target_path} aria-label={ariaLabel} className={className}>{label}</Link>
+  }
 
   async function markComplete() {
     setBusy(true)
@@ -96,15 +114,7 @@ export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'd
                   {step.title}
                 </span>
               </span>
-              {step.kind === 'dictation' && onSelectTab ? (
-                <button type="button" onClick={() => onSelectTab('dictation')} aria-label={`Mở: ${step.title}`} className={OPEN_STEP_CLASS}>
-                  Mở
-                </button>
-              ) : (
-                <Link to={step.target_path} aria-label={`Mở: ${step.title}`} className={OPEN_STEP_CLASS}>
-                  Mở
-                </Link>
-              )}
+              {openControl(step, 'Mở', OPEN_STEP_CLASS, `Mở: ${step.title}`)}
             </li>
           ))}
         </ul>
@@ -118,14 +128,8 @@ export function TodayCard({ onSelectTab }: { onSelectTab?: (tab: 'exercise' | 'd
             <BrickButton variant="yellow" disabled={busy} onClick={markComplete}>
               {busy ? 'Đang ghi nhận…' : 'Hoàn thành Bài hôm nay'}
             </BrickButton>
-          ) : nextStep.kind === 'dictation' && onSelectTab ? (
-            <BrickButton variant="yellow" onClick={() => onSelectTab('dictation')}>
-              Học tiếp
-            </BrickButton>
           ) : (
-            <Link to={nextStep.target_path} className="brick-btn brick-btn--yellow">
-              Học tiếp
-            </Link>
+            openControl(nextStep, 'Học tiếp', 'brick-btn brick-btn--yellow')
           )}
           <Link to="/packs" className="brick-btn brick-btn--soft text-base">
             Gói bài ngắn

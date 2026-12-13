@@ -16,6 +16,8 @@ export const COPY = {
   RECOMMENDED_HEADING: 'Gợi ý học tiếp cho bạn',
   QUICK_CARD_OPEN: 'Xem thẻ học nhanh (2 phút)',
   QUICK_CARD_START_PRACTICE: 'Bắt đầu làm bài nhé',
+  QUICK_CARD_LOADING: 'Đang mở thẻ học nhanh…',
+  QUICK_CARD_ERROR: 'Chưa mở được thẻ. Bạn thử lại nhé!',
   PRACTICE_5_FOR_ERROR: 'Luyện 5 câu về lỗi này',
   ASK_TUTOR_ABOUT_ERROR: 'Hỏi gia sư về lỗi này',
   NOT_UNDERSTOOD_BTN: 'Chưa hiểu',

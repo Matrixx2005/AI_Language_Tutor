@@ -14,6 +14,7 @@ from __future__ import annotations
 import random
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from urllib.parse import quote
 
 from app.learning.recommendations import (
     LEVEL_RANK,
@@ -167,6 +168,11 @@ def _pick_unique(
     return picked
 
 
+def exercise_target_path(exercise_id: object) -> str:
+    """Đường mở đúng bài tập của bước kế hoạch (LearnPage đọc tham số `exercise`)."""
+    return f"/learn?exercise={quote(str(exercise_id), safe='')}"
+
+
 def build_daily_plan(
     *,
     seed: int,
@@ -251,7 +257,7 @@ def build_daily_plan(
                 ref_id=str(it["id"]),
                 title=str(it.get("title", "Luyện lỗi hay mắc")),
                 estimated_minutes=STEP_MINUTES["exercise"],
-                target_path="/learn",
+                target_path=exercise_target_path(it["id"]),
                 completed=f"exercise:{it['id']}" in done,
             )
             for it in exercises
@@ -296,7 +302,7 @@ def build_daily_plan(
                             ref_id=str(it["id"]),
                             title=str(it.get("title", default_title)),
                             estimated_minutes=dur,
-                            target_path=path,
+                            target_path=exercise_target_path(it["id"]) if kind == "exercise" else path,
                             completed=step_id in done,
                         )
                     )

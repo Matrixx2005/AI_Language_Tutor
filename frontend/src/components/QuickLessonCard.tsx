@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import { BrickBadge, BrickButton, BrickCard } from './ui'
 import { COPY } from '../copy/vi'
 import type { QuickLessonCard as QuickLessonCardData } from '../types'
@@ -6,13 +7,15 @@ interface Props {
   card: QuickLessonCardData
   onStartPractice?: () => void
   onClose?: () => void
+  /** Để trang đưa focus vào tiêu đề sau khi mở thẻ. */
+  headingRef?: Ref<HTMLHeadingElement>
 }
 
 /**
  * Thẻ học nhanh 2–3 phút (Tuần 12 — Mục 3B, rút gọn tất định từ corpus, 0 LLM).
  * Dùng hoàn toàn hệ thống Brick*, không nhãn "chưa duyệt"/"AI soạn".
  */
-export function QuickLessonCard({ card, onStartPractice, onClose }: Props) {
+export function QuickLessonCard({ card, onStartPractice, onClose, headingRef }: Props) {
   return (
     <BrickCard
       studs
@@ -36,7 +39,7 @@ export function QuickLessonCard({ card, onStartPractice, onClose }: Props) {
         )}
       </div>
 
-      <h3 className="font-display text-lg font-extrabold text-ink">{card.title}</h3>
+      <h3 ref={headingRef} tabIndex={-1} className="font-display text-lg font-extrabold text-ink">{card.title}</h3>
       <p className="text-sm leading-relaxed text-ink">{card.explanation_vi}</p>
 
       {card.examples.length > 0 && (

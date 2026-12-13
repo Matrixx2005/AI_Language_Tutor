@@ -519,7 +519,13 @@ def get_today_plan(db: Session, user: User) -> dict:
     )
     if not settings.show_unreviewed_exercises:
         ex_query = ex_query.where(Exercise.review_status == "approved")
-    ex_rows = list(db.scalars(ex_query.order_by(Exercise.document_id, Exercise.exercise_id)))
+    # Cùng điều kiện hiển thị với GET /exercises/{id}: bước "Mở" không bao giờ trỏ tới bài người học không mở được.
+    from app.services.exercises import is_kids_topic_exercise_allowed
+
+    ex_rows = [
+        e for e in db.scalars(ex_query.order_by(Exercise.document_id, Exercise.exercise_id))
+        if is_kids_topic_exercise_allowed(e, show_unreviewed_content=settings.show_unreviewed_content)
+    ]
 
     error_exercises: list[dict] = []
     for err_rank, err_code in enumerate(ranked_errs):
