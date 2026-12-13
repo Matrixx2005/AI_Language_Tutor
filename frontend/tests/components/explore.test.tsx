@@ -1,0 +1,83 @@
+// Tuần 14 – C: trang Khám phá. Đủ ô và đúng đường dẫn, Giáo viên ảo chỉ khi máy chủ bật,
+// ô không có nội dung cho người này ghi "Đang chuẩn bị", gợi ý bài + chủ đề trẻ em chuyển sang đây (API giả, không mạng).
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { api, ApiRequestError } from '../../src/api/client'
+import { COPY } from '../../src/copy/vi'
+import { resetFeatureCache } from '../../src/hooks/useFeatures'
+import { ExplorePage, PREPARING } from '../../src/pages/ExplorePage'
+
+const tile = (id: string) => screen.getByTestId(`explore-tile-${id}`)
+const href = (id: string) => within(tile(id)).queryByRole('link')?.getAttribute('href') ?? null
+
+function show() {
+  return render(<MemoryRouter><ExplorePage /></MemoryRouter>)
+}
+
+beforeEach(() => {
+  resetFeatureCache()
+  vi.spyOn(api, 'getFeatures').mockResolvedValue({ teacher: true } as never)
+  vi.spyOn(api, 'vocabSummary').mockResolvedValue({ total_started: 2, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 2 })
+  vi.spyOn(api, 'vocabNew').mockResolvedValue([])
+  vi.spyOn(api, 'dictationNext').mockResolvedValue({ pair_id: 'p1' } as never)
+  vi.spyOn(api, 'listPacks').mockResolvedValue([{ id: 'pack-1' }] as never)
+  vi.spyOn(api, 'learnRecommendations').mockResolvedValue({
+    level: 'A1', lesson_statuses: {},
+    recommendations: [{ lesson_id: 'a1-be', title: 'Động từ to be', level: 'A1', reason_code: 'next_unlocked', reason_vi: 'Bài nền tảng.', mastery: 0, due_count: 0 }],
+  })
+  vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [{ id: 'animals', title_vi: 'Con vật', words: [{ word: 'cat', icon_key: 'cat' }, { word: 'dog', icon_key: 'dog' }] }] } as never)
+})
+
+afterEach(() => { cleanup(); vi.restoreAllMocks() })
+
+describe('Khám phá', () => {
+  it('người lớn, máy chủ bật giáo viên: đủ 7 ô, đúng đường dẫn', async () => {
+    show()
+    await waitFor(() => expect(screen.queryByTestId('explore-tile-teacher')).toBeTruthy())
+    expect(href('topics')).toBe('/learn?section=path')
+    expect(href('vocab')).toBe('/review?tab=vocab')
+    expect(href('dictation')).toBe('/learn?tab=dictation')
+    expect(href('packs')).toBe('/packs')
+    expect(href('teacher')).toBe('/teacher')
+    expect(href('errors')).toBe('/errors')
+    expect(href('progress')).toBe('/dashboard')
+    expect(screen.getAllByRole('listitem').filter((li) => li.dataset.testid?.startsWith('explore-tile-'))).toHaveLength(7)
+  })
+
+  it('máy chủ tắt giáo viên ảo → không có ô Giáo viên ảo', async () => {
+    vi.mocked(api.getFeatures).mockResolvedValue({ teacher: false } as never)
+    show()
+    await waitFor(() => expect(api.getFeatures).toHaveBeenCalled())
+    await screen.findByTestId('explore-tile-progress')
+    expect(screen.queryByTestId('explore-tile-teacher')).toBeNull()
+  })
+
+  it('nhóm bé không có nội dung chưa duyệt: Từ vựng, Chép chính tả, Gói bài ghi "Đang chuẩn bị", không có link', async () => {
+    vi.mocked(api.vocabSummary).mockResolvedValue({ total_started: 0, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 0 })
+    vi.mocked(api.vocabNew).mockResolvedValue([])
+    vi.mocked(api.dictationNext).mockRejectedValue(new ApiRequestError('none', 404, 'not_found'))
+    vi.mocked(api.listPacks).mockResolvedValue([])
+    show()
+    for (const id of ['vocab', 'dictation', 'packs']) {
+      await waitFor(() => expect(within(tile(id)).getByText(PREPARING)).toBeTruthy())
+      expect(href(id)).toBeNull()
+    }
+    expect(href('topics')).toBe('/learn?section=path')  // ô khác vẫn vào được
+  })
+
+  it('đã hết hạn mức từ mới hôm nay vẫn tính là có Từ vựng; lỗi mạng khi kiểm tra thì vẫn cho bấm', async () => {
+    vi.mocked(api.dictationNext).mockRejectedValue(new ApiRequestError('mất mạng', 0, 'network_error'))
+    show()
+    await waitFor(() => expect(api.dictationNext).toHaveBeenCalled())
+    expect(href('vocab')).toBe('/review?tab=vocab')
+    expect(href('dictation')).toBe('/learn?tab=dictation')
+  })
+
+  it('gợi ý bài và chủ đề trẻ em hiện ở Khám phá', async () => {
+    show()
+    expect(await screen.findByRole('region', { name: COPY.RECOMMENDED_HEADING })).toBeTruthy()
+    expect(await screen.findByRole('region', { name: COPY.KIDS_TOPICS_HEADING })).toBeTruthy()
+    expect(screen.getByText('Con vật')).toBeTruthy()
+  })
+})

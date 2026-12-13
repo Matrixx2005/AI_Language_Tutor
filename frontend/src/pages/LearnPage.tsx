@@ -6,17 +6,14 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { BookOpen, Check, Flame, Play, Sparkles } from 'lucide-react'
+import { BookOpen, Check, Compass, Flame, Play, Sparkles } from 'lucide-react'
 import { api } from '../api/client'
 import { DictationPanel } from '../components/DictationPanel'
 import { MascotSlot } from '../components/MascotSlot'
-import { QuickLessonCard } from '../components/QuickLessonCard'
-import { ErrorState, LoadingState, toUiError } from '../components/States'
+import { useQuickCard } from '../components/QuickCardArea'
 import { TodayCard } from '../components/TodayCard'
 import { WeeklyLetterCard } from '../components/WeeklyLetterCard'
-import { isTopicIconName, TopicBlockSvg } from '../components/buddy/TopicBlockSvg'
-import { BrickBadge, BrickButton, BrickCard } from '../components/ui'
-import { COPY } from '../copy/vi'
+import { BrickCard } from '../components/ui'
 import { useIdle } from '../hooks/useIdle'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { useBuddy } from '../lib/buddy'
@@ -24,9 +21,7 @@ import { buildLearnPath, PATH_STATUS_TEXT, weekStrip, type PathStatus } from '..
 import { lessonPathForExercise, lessonPathForTopic } from '../lib/lessonSession'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { scrollAndFocus } from '../lib/scroll'
-import type {
-  DailyPlanStep, Dashboard, KidsTopicItem, LessonRecommendationsResponse, QuickLessonCard as QuickLessonCardData, WeeklyLetterResponse,
-} from '../types'
+import type { DailyPlanStep, Dashboard, LessonRecommendationsResponse, WeeklyLetterResponse } from '../types'
 
 const STATUS_CLASS: Record<PathStatus, string> = {
   done: 'bg-[var(--brick-green)] text-white',
@@ -43,17 +38,10 @@ export function LearnPage() {
   const { language, lessons } = useLanguageInfo()
   const [dashboard, setDashboard] = useState<Dashboard | null>(null)
   const [recs, setRecs] = useState<LessonRecommendationsResponse | null>(null)
-  const [kidsTopics, setKidsTopics] = useState<KidsTopicItem[]>([])
   const [weeklyLetter, setWeeklyLetter] = useState<WeeklyLetterResponse | null>(null)
-  const [lessonCard, setLessonCard] = useState<QuickLessonCardData | null>(null)
-  const [cardStatus, setCardStatus] = useState<'idle' | 'loading' | 'error'>('idle')
-  const [cardLessonId, setCardLessonId] = useState<string | null>(null)
-  const [cardFocusTick, setCardFocusTick] = useState(0)
-  const cardSeq = useRef(0)
-  const cardAreaRef = useRef<HTMLDivElement>(null)
-  const cardHeadingRef = useRef<HTMLHeadingElement>(null)
   const tabsAreaRef = useRef<HTMLDivElement>(null)
   const [scrollTick, setScrollTick] = useState(0)
+  const pathRef = useRef<HTMLDivElement>(null)
   const buddy = useBuddy()
 
   useEffect(() => {
@@ -64,46 +52,16 @@ export function LearnPage() {
     Promise.resolve(api.learnRecommendations?.()).then((res) => {
       if (active && res && Array.isArray(res.recommendations)) setRecs(res)
     }).catch(() => { /* gợi ý bài học là bổ sung */ })
-    Promise.resolve(api.listKidsTopics?.()).then((res) => {
-      if (active && Array.isArray(res?.items)) setKidsTopics(res.items)
-    }).catch(() => { /* chủ đề trẻ em tự rút gọn khi ẩn */ })
     Promise.resolve(api.weeklyLetter?.()).then((letter) => {
       if (active && letter) setWeeklyLetter(letter)
     }).catch(() => { /* cờ tắt -> không hiện, không lỗi */ })
     return () => { active = false }
   }, [])
 
-  async function openQuickCard(lessonId: string) {
-    const seq = ++cardSeq.current
-    setCardLessonId(lessonId)
-    setLessonCard(null)
-    setCardStatus('loading')
-    try {
-      const card = await api.getLessonCard(lessonId)
-      if (seq !== cardSeq.current) return
-      setLessonCard(card)
-      setCardStatus('idle')
-      setCardFocusTick((t) => t + 1)
-    } catch (caught) {
-      if (seq !== cardSeq.current) return
-      const ui = toUiError(caught)
-      console.error('[thẻ học nhanh] chưa mở được', { lesson_id: lessonId, code: ui.code, status: ui.status })
-      setCardStatus('error')
-    }
-  }
-
-  function closeQuickCard() {
-    cardSeq.current += 1
-    setLessonCard(null)
-    setCardStatus('idle')
-    setCardLessonId(null)
-  }
-
-  useEffect(() => { if (cardStatus === 'loading') scrollAndFocus(cardAreaRef.current) }, [cardStatus])
-  useEffect(() => { if (cardFocusTick > 0) scrollAndFocus(cardAreaRef.current, cardHeadingRef.current) }, [cardFocusTick])
   useEffect(() => { if (scrollTick > 0) scrollAndFocus(tabsAreaRef.current) }, [scrollTick])
 
   const startTopic = useCallback((lessonId: string) => navigate(lessonPathForTopic(lessonId)), [navigate])
+  const { openQuickCard, area: quickCardArea } = useQuickCard(startTopic)
 
   function selectTab(tab: 'exercise' | 'dictation') {
     const next = new URLSearchParams(params)
@@ -132,6 +90,11 @@ export function LearnPage() {
     (language?.levels ?? []).map((l) => l.code),
   )
   const myLevel = recs?.level ?? null
+
+  // Ô "Chủ điểm" ở Khám phá mở /learn?section=path → cuộn tới đường học khi đã có dữ liệu.
+  const wantPath = params.get('section') === 'path'
+  const pathReady = path.length > 0
+  useEffect(() => { if (wantPath && pathReady) scrollAndFocus(pathRef.current) }, [wantPath, pathReady])
 
   return (
     <div data-feature="learn" className="mx-auto max-w-3xl space-y-6">
@@ -201,68 +164,18 @@ export function LearnPage() {
               <Link to="/errors" className="inline-touch-link font-semibold accent-text underline-offset-2 hover:underline">
                 Lỗi của tôi
               </Link>
+              <Link to="/explore" className="inline-touch-link inline-flex items-center gap-1 font-semibold accent-text underline-offset-2 hover:underline">
+                <Compass size={15} aria-hidden="true" /> Khám phá thêm
+              </Link>
             </div>
           </BrickCard>
         )}
       </div>
 
-      {recommendations.length > 0 && (
-        <BrickCard as="section" aria-label={COPY.RECOMMENDED_HEADING} className="space-y-3 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">{COPY.RECOMMENDED_HEADING}</h2>
-            <BrickBadge variant="blue">{recommendations[0].level}</BrickBadge>
-          </div>
-          <p className="text-sm font-semibold text-[var(--base-text)]">{recommendations[0].title}</p>
-          <p className="text-sm text-[var(--base-muted)]">{recommendations[0].reason_vi}</p>
-          <div className="flex flex-wrap gap-2">
-            <BrickButton variant="blue" onClick={() => openQuickCard(recommendations[0].lesson_id)}>{COPY.QUICK_CARD_OPEN}</BrickButton>
-            <BrickButton variant="green" onClick={() => startTopic(recommendations[0].lesson_id)}>{COPY.QUICK_CARD_START_PRACTICE}</BrickButton>
-          </div>
-        </BrickCard>
-      )}
-
-      {(cardStatus !== 'idle' || lessonCard) && (
-        <div ref={cardAreaRef} tabIndex={-1} aria-label="Thẻ học nhanh" className="scroll-mt-4 outline-none">
-          {cardStatus === 'loading' && <LoadingState label={COPY.QUICK_CARD_LOADING} />}
-          {cardStatus === 'error' && (
-            <ErrorState
-              compact
-              error={{ status: 0, code: 'quick_card_failed', message: COPY.QUICK_CARD_ERROR, busy: false }}
-              onRetry={cardLessonId ? () => openQuickCard(cardLessonId) : undefined}
-            />
-          )}
-          {lessonCard && (
-            <QuickLessonCard
-              card={lessonCard}
-              headingRef={cardHeadingRef}
-              onStartPractice={() => startTopic(lessonCard.lesson_id)}
-              onClose={closeQuickCard}
-            />
-          )}
-        </div>
-      )}
-
-      {kidsTopics.length > 0 && (
-        <BrickCard as="section" aria-label={COPY.KIDS_TOPICS_HEADING} className="space-y-3 p-5">
-          <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">{COPY.KIDS_TOPICS_HEADING}</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {kidsTopics.slice(0, 4).map((kt) => {
-              const firstIcon = kt.words.find((w) => isTopicIconName(w.icon_key))?.icon_key
-              return (
-                <div key={kt.id} className="flex items-center gap-3 rounded-2xl border border-[var(--base-border)] bg-[var(--base-page)] p-3">
-                  {isTopicIconName(firstIcon) && <TopicBlockSvg name={firstIcon} size={44} label={kt.title_vi} />}
-                  <div className="min-w-0">
-                    <p className="font-display font-bold text-[var(--base-text)]">{kt.title_vi}</p>
-                    <p className="truncate text-xs text-[var(--base-muted)]">{kt.words.slice(0, 3).map((w) => w.word).join(', ')}</p>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </BrickCard>
-      )}
+      {quickCardArea}
 
       {path.length > 0 && (
+        <div ref={pathRef} tabIndex={-1} className="scroll-mt-4 outline-none">
         <BrickCard studs as="section" aria-label="Đường học theo trình độ" className="space-y-4 p-5">
           <div>
             <h2 className="text-xl font-extrabold text-[var(--base-text)]">Đường học của mình</h2>
@@ -306,6 +219,7 @@ export function LearnPage() {
             </details>
           ))}
         </BrickCard>
+        </div>
       )}
     </div>
   )

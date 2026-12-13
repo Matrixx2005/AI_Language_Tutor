@@ -6,6 +6,7 @@ import { RightRail } from '../../src/components/nav/Bars'
 import { api, ApiRequestError } from '../../src/api/client'
 import { COPY } from '../../src/copy/vi'
 import { scrollAndFocus } from '../../src/lib/scroll'
+import { ExplorePage } from '../../src/pages/ExplorePage'
 import { LearnEntry } from '../../src/pages/LearnEntry'
 import type { DailyPlan, Exercise, QuickLessonCard } from '../../src/types'
 
@@ -44,6 +45,7 @@ function renderAt(path = '/learn', rail = false) {
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route path="/learn" element={<><LearnEntry /><LocationProbe />{rail && <RightRail status={status} />}</>} />
+        <Route path="/explore" element={<><ExplorePage /><LocationProbe /></>} />
         <Route path="/lesson" element={<LocationProbe />} />
       </Routes>
     </MemoryRouter>,
@@ -64,6 +66,11 @@ beforeEach(() => {
   } as never)
   vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
   vi.spyOn(api, 'weeklyLetter').mockResolvedValue(null as never)
+  // Khám phá (Tuần 14 – C): kiểm tra có nội dung cho từng ô.
+  vi.spyOn(api, 'vocabSummary').mockResolvedValue({ total_started: 0, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 0 })
+  vi.spyOn(api, 'vocabNew').mockResolvedValue([])
+  vi.spyOn(api, 'dictationNext').mockRejectedValue(new ApiRequestError('none', 404, 'not_found'))
+  vi.spyOn(api, 'listPacks').mockResolvedValue([])
   vi.spyOn(api, 'getLanguage').mockResolvedValue({
     language_code: 'en', display_name: 'English', display_name_vi: 'Tiếng Anh', levels: [], error_types: [],
     lessons: [{ document_id: 'gram-en-a1-be-001', title: 'Động từ to be', level: 'A1' }],
@@ -94,8 +101,8 @@ describe('Nút "Mở" và "Học tiếp" của Bài hôm nay', () => {
     expect(api.nextExercise).not.toHaveBeenCalled()
   })
 
-  it('"Bắt đầu làm bài" của gợi ý mở lượt học theo chủ điểm ở /lesson', async () => {
-    renderAt('/learn')
+  it('"Bắt đầu làm bài" của gợi ý (nay ở Khám phá) mở lượt học theo chủ điểm ở /lesson', async () => {
+    renderAt('/explore')
     fireEvent.click(await screen.findByRole('button', { name: COPY.QUICK_CARD_START_PRACTICE }))
     await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe(`/lesson?topic=${CARD.lesson_id}`))
   })
@@ -111,11 +118,12 @@ describe('Cột phải "Bài nên làm tiếp"', () => {
   })
 })
 
+// Tuần 14 – C: thẻ gợi ý bài chuyển sang Khám phá; thẻ học nhanh giữ nguyên hành vi (dùng chung useQuickCard).
 describe('Thẻ học nhanh', () => {
   it('thành công: hiện đang tải, rồi cuộn tới thẻ và focus tiêu đề', async () => {
     let resolve!: (c: QuickLessonCard) => void
     vi.spyOn(api, 'getLessonCard').mockReturnValue(new Promise((r) => { resolve = r }))
-    renderAt('/learn')
+    renderAt('/explore')
     fireEvent.click(await screen.findByRole('button', { name: COPY.QUICK_CARD_OPEN }))
     expect(await screen.findByText(COPY.QUICK_CARD_LOADING)).toBeTruthy()
     const area = screen.getByLabelText('Thẻ học nhanh')
@@ -133,7 +141,7 @@ describe('Thẻ học nhanh', () => {
     const getCard = vi.spyOn(api, 'getLessonCard')
       .mockRejectedValueOnce(new ApiRequestError('Không tìm thấy bài học.', 404, 'lesson_not_found'))
       .mockResolvedValueOnce(CARD)
-    renderAt('/learn')
+    renderAt('/explore')
     fireEvent.click(await screen.findByRole('button', { name: COPY.QUICK_CARD_OPEN }))
     expect(await screen.findByText(COPY.QUICK_CARD_ERROR)).toBeTruthy()
     expect(logged).toHaveBeenCalledWith(expect.stringContaining('thẻ học nhanh'), expect.objectContaining({ code: 'lesson_not_found', status: 404 }))

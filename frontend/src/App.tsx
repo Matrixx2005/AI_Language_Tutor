@@ -8,6 +8,7 @@ import { BuddyPickerPage } from './pages/BuddyPickerPage'
 import { ChatPage } from './pages/ChatPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { ErrorsPage } from './pages/ErrorsPage'
+import { ExplorePage } from './pages/ExplorePage'
 import { LearnEntry } from './pages/LearnEntry'
 import { LessonPage } from './pages/LessonPage'
 import { PackDetailPage, PackPrintPage, PacksListPage } from './pages/PacksPage'
@@ -34,6 +35,7 @@ export default function App() {
     <Route path="/placement" element={<ProtectedRoute><PlacementPage /></ProtectedRoute>} />
     <Route path="/learn" element={<ProtectedRoute><LearnEntry /></ProtectedRoute>} />
     <Route path="/lesson" element={<ProtectedRoute><LessonPage /></ProtectedRoute>} />
+    <Route path="/explore" element={<ProtectedRoute><ExplorePage /></ProtectedRoute>} />
     <Route path="/practice" element={<ProtectedRoute><PracticeSetPage /></ProtectedRoute>} />
     <Route path="/review" element={<ProtectedRoute><ReviewPage /></ProtectedRoute>} />
     <Route path="/packs" element={<ProtectedRoute><PacksListPage /></ProtectedRoute>} />

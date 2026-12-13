@@ -173,6 +173,21 @@ describe('Trang Học – đường học theo trình độ', () => {
   })
 })
 
+describe('Trang Học – lối vào từ ô "Chủ điểm" ở Khám phá', () => {
+  it('/learn?section=path cuộn và focus vào đường học', async () => {
+    renderLearn('/learn?section=path')
+    const path = await screen.findByRole('region', { name: 'Đường học theo trình độ' })
+    const anchor = path.parentElement!
+    await waitFor(() => expect(vi.mocked(Element.prototype.scrollIntoView).mock.contexts).toContain(anchor))
+    expect(document.activeElement).toBe(anchor)
+  })
+
+  it('trang Học có lối sang Khám phá', async () => {
+    renderLearn()
+    expect((await screen.findByRole('link', { name: /Khám phá thêm/ })).getAttribute('href')).toBe('/explore')
+  })
+})
+
 describe('learnPath (thuần)', () => {
   it('trạng thái chủ điểm và dải 7 ngày', () => {
     const path = buildLearnPath(LESSONS, DASH.mastery, [{ lesson_id: 'a1-can' } as never], { 'b1-cond': 'locked', 'a2-past': 'mastered' }, ['A1', 'A2', 'B1'])
