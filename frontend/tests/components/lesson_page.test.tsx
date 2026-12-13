@@ -463,3 +463,44 @@ describe('Lượt học được lưu khi sang trang khác', () => {
     spy.mockRestore()
   })
 })
+
+describe('Hoàn thiện: thử lại giữa chừng và tên loại lỗi', () => {
+  beforeEach(() => {
+    sessionStorage.clear()
+    vi.mocked(api.getMyProfile).mockResolvedValue({ user_id: USER, language_code: 'en' } as never)
+  })
+
+  it('tải lại trang giữa luồng thử lại: giữ gợi ý và lần thử kế tiếp (không được thêm lượt thử), không lưu đáp án', async () => {
+    vi.mocked(api.submitRetryAttempt)
+      .mockResolvedValueOnce(retryRes('ex-1', { is_correct: false, score: 0, is_final: false, can_retry: true, hint_level: 1, hint_vi: 'Nhìn chủ ngữ nhé.', retries_left: 2 }))
+      .mockResolvedValueOnce(retryRes('ex-1', { attempt_index: 2 }))
+    renderWithChat('/lesson')
+    await answerTrueFalse()
+    expect(await screen.findByText('Nhìn chủ ngữ nhé.')).toBeTruthy()
+    await waitFor(() => expect(sessionStorage.getItem(sessionKey(USER, null, null)) ?? '').toContain('Nhìn chủ ngữ nhé.'))
+    expect(sessionStorage.getItem(sessionKey(USER, null, null))).not.toContain('"text"')
+    cleanup()
+
+    renderWithChat({ pathname: '/lesson', state: { lessonResume: true } })
+    expect(await screen.findByText('Nhìn chủ ngữ nhé.')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Bài 1/5' })).toBeTruthy()
+    await answerTrueFalse()
+    expect(await screen.findByText('Chính xác!')).toBeTruthy()
+    expect(vi.mocked(api.submitRetryAttempt).mock.calls.at(-1)![2]).toBe(2)  // lần thử 2, không quay về 1
+  })
+
+  it('mã lỗi ngoài bảng phân loại (dữ liệu cũ, vd. "grammar") hiện tên tiếng Việt, không hiện mã thô', async () => {
+    vi.mocked(api.nextExercise)
+      .mockResolvedValueOnce(ex('g1'))
+      .mockRejectedValueOnce(new ApiRequestError('Hết bài.', 404, 'exercise_not_available'))
+    vi.mocked(api.submitRetryAttempt).mockResolvedValue(retryRes('g1', { is_correct: false, score: 0, error_type: 'grammar', attempt_index: 3 }))
+    renderAt('/lesson')
+    await answerTrueFalse()
+    expect(await screen.findByText('Ngữ pháp')).toBeTruthy()  // chip ở kết quả bài
+    fireEvent.click(screen.getByRole('button', { name: /Tiếp tục/ }))
+    const row = await screen.findByTestId('lesson-error-grammar')
+    expect(row.textContent).toContain('Ngữ pháp')
+    expect(row.textContent).not.toMatch(/grammar/)
+    expect(within(row).getByRole('link', { name: 'Luyện 5 câu: Ngữ pháp' })).toBeTruthy()
+  })
+})

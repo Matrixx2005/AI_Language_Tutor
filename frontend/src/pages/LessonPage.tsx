@@ -20,7 +20,7 @@ import {
   clearLesson, END_REASON_TEXT, isRepeat, LESSON_SIZE, lessonPathForTopic, loadLesson, practiceTopic, recordEntry, saveLesson,
   sessionErrorTypes, sessionKey, summarize, type EndReason, type LessonEntry, type StoredLesson,
 } from '../lib/lessonSession'
-import { lessonTitle } from '../lib/progress'
+import { errorLabel, lessonTitle } from '../lib/progress'
 import { scrollAndFocus } from '../lib/scroll'
 import type { Attempt, Exercise, QuickLessonCard as QuickLessonCardData } from '../types'
 
@@ -36,7 +36,7 @@ export function LessonPage() {
   const location = useLocation()
   const { errorNames, lessons } = useLanguageInfo()
   const flow = useAttemptFlow()
-  const { reset, restore } = flow
+  const { reset, restore, restoreRetry } = flow
   /** Khóa sessionStorage của lượt này (null = chưa biết người dùng → không lưu). */
   const [storeKey, setStoreKey] = useState<string | null>(null)
 
@@ -115,11 +115,12 @@ export function LessonPage() {
       setExercise(ex)
       setPhase('ready')
       if (attempt) restore(attempt)
+      else if (saved.current.retry) restoreRetry(saved.current.retry.attemptIndex, saved.current.retry.hint)
     } catch {
       if (seq !== loadSeq.current) return
       void loadExercise(false, entriesNow)
     }
-  }, [reset, restore, loadExercise])
+  }, [reset, restore, restoreRetry, loadExercise])
 
   useEffect(() => {
     let active = true
@@ -153,8 +154,11 @@ export function LessonPage() {
   useEffect(() => {
     if (!storeKey) return
     if (phase === 'summary') saveLesson(storeKey, { entries, current: null, endReason })
-    else if (phase === 'ready' && exercise) saveLesson(storeKey, { entries, current: { exerciseId: exercise.exercise_id, attempt: flow.result }, endReason: null })
-  }, [storeKey, phase, exercise, entries, endReason, flow.result])
+    else if (phase === 'ready' && exercise) {
+      const retry = !flow.result && flow.retryHint ? { attemptIndex: flow.attemptIndex, hint: flow.retryHint } : null
+      saveLesson(storeKey, { entries, current: { exerciseId: exercise.exercise_id, attempt: flow.result, retry }, endReason: null })
+    }
+  }, [storeKey, phase, exercise, entries, endReason, flow.result, flow.retryHint, flow.attemptIndex])
 
   const forget = useCallback(() => { if (storeKey) clearLesson(storeKey) }, [storeKey])
 
@@ -406,16 +410,16 @@ function LessonSummaryView({ entries, endReason, topic, headingRef, errorNames, 
             {errors.map((err) => (
               <li key={err.code} data-testid={`lesson-error-${err.code}`} className="space-y-2">
                 <p className="font-bold text-[var(--base-text)]">
-                  {errorNames[err.code] ?? err.code}
+                  {errorLabel(errorNames, err.code)}
                   <span className="ml-2 text-sm font-semibold text-[var(--base-muted)]">{err.count} bài</span>
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <Link to={`/practice?error=${encodeURIComponent(err.code)}&size=5`} className="feature-button min-h-11 text-sm"
-                    aria-label={`Luyện 5 câu: ${errorNames[err.code] ?? err.code}`}>
+                    aria-label={`Luyện 5 câu: ${errorLabel(errorNames, err.code)}`}>
                     <Dumbbell size={15} aria-hidden="true" /> Luyện 5 câu
                   </Link>
                   <Link to={`/chat?attempt=${encodeURIComponent(err.attemptId)}`} className="ghost-button min-h-11 text-sm"
-                    aria-label={`Hỏi gia sư: ${errorNames[err.code] ?? err.code}`}>
+                    aria-label={`Hỏi gia sư: ${errorLabel(errorNames, err.code)}`}>
                     <MessageCircleQuestion size={15} aria-hidden="true" /> Hỏi gia sư
                   </Link>
                 </div>

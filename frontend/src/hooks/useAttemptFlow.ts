@@ -177,6 +177,12 @@ export function useAttemptFlow() {
     else setPending(null)
   }, [])
 
+  /** Đưa lại trạng thái thử lại (lần thử thứ mấy + gợi ý) sau khi tải lại trang. Không có đáp án trong đó. */
+  const restoreRetry = useCallback((index: number, hint: RetryHintState) => {
+    setAttemptIndex(index)
+    setRetryHint(hint)
+  }, [])
+
   const pendingInfo: PendingInfo | null = pending
     ? { nextInSeconds: pending.nextIn, autoTriesLeft: Math.max(0, MAX_AUTO_REGRADES - pending.tries), checking: pending.checking, message: pending.message }
     : null
@@ -184,7 +190,7 @@ export function useAttemptFlow() {
   return {
     result, submitting, error, pending: pendingInfo,
     attemptIndex, retryHint, focusTick,
-    submit, submitRetry, triggerRetryFocus, reset, restore,
+    submit, submitRetry, triggerRetryFocus, reset, restore, restoreRetry,
     regradeNow: pending ? () => regrade(pending.attemptId, pending.tries) : undefined,
   }
 }

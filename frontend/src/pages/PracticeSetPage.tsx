@@ -18,6 +18,7 @@ import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { useBuddy } from '../lib/buddy'
 import { mayNeedAi } from '../lib/exercises'
+import { errorLabel } from '../lib/progress'
 import type {
   Dashboard,
   Exercise,
@@ -154,7 +155,7 @@ export function PracticeSetPage() {
           <h1 className="font-display text-2xl font-extrabold text-[var(--base-text)]">{COPY.PRACTICE_SESSION_TITLE}</h1>
           {targetError && (
             <p className="text-sm text-[var(--base-muted)]">
-              Tập trung vào lỗi: <strong>{errorNames[targetError] ?? targetError}</strong>
+              Tập trung vào lỗi: <strong>{errorLabel(errorNames, targetError)}</strong>
             </p>
           )}
         </div>
@@ -258,7 +259,7 @@ export function PracticeSetPage() {
               <p className="text-sm font-semibold text-[var(--base-text)]">Lỗi cần chú ý thêm:</p>
               <div className="flex flex-wrap gap-2">
                 {remainingErrors.map((err) => (
-                  <BrickBadge key={err} variant="yellow">{errorNames[err] ?? err}</BrickBadge>
+                  <BrickBadge key={err} variant="yellow">{errorLabel(errorNames, err)}</BrickBadge>
                 ))}
               </div>
             </div>

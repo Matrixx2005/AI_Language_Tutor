@@ -4,6 +4,7 @@
  */
 import { ArrowRight, BookOpen, CheckCircle2, Clock, MessageCircleQuestion, RotateCcw, Star, XCircle } from 'lucide-react'
 import { boxChangeText, RESULT_TITLES, resultTone, starsText, visibleSolution } from '../lib/exercises'
+import { errorLabel } from '../lib/progress'
 import { COPY } from '../copy/vi'
 import type { Attempt } from '../types'
 import { FeedbackButtons } from './FeedbackButtons'
@@ -79,7 +80,7 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
           {solution.explanation && <p className="leading-relaxed">{solution.explanation}</p>}
           {attempt.error_types.length > 0 && tone !== 'correct' && (
             <p className="flex flex-wrap gap-1.5"><span className="muted-text">Loại lỗi:</span>
-              {attempt.error_types.map((t) => <span key={t} className="chip status-warning">{errorNames[t] ?? t}</span>)}</p>
+              {attempt.error_types.map((t) => <span key={t} className="chip status-warning">{errorLabel(errorNames, t)}</span>)}</p>
           )}
           {solution.source?.title && <p className="muted-text">Bài học liên quan: {solution.source.title}</p>}
           {onOpenLessonCard && (

@@ -1,7 +1,7 @@
 // A3/A4: định dạng tiến bộ, nhóm lỗi từ lịch sử của chính người dùng.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { barHeights, clampGoal, goalText, groupErrors, lessonTitle, masteryLabel, percent, shortDate, streakText } from '../src/lib/progress.ts'
+import { barHeights, clampGoal, goalText, groupErrors, lessonTitle, masteryLabel, percent, shortDate, streakText, errorLabel } from '../src/lib/progress.ts'
 import type { Attempt, ErrorTypeInfo } from '../src/types.ts'
 
 test('định dạng phần trăm, ngày, chuỗi ngày, mục tiêu', () => {
@@ -56,8 +56,16 @@ test('nhóm lỗi: chỉ bài đã chấm và sai; ví dụ của chính ngườ
   assert.equal(tense.examples[0].answer, 'I go')
   assert.equal(groups[0].examples[0].prompt, 'I eat ___ apple.')
   assert.equal(groups[0].examples[0].correct, 'an apple')
-  assert.equal(groups.find((g) => g.id === 'zzz')!.name, 'zzz') // loại lạ vẫn hiển thị, không lỗi
+  assert.equal(groups.find((g) => g.id === 'zzz')!.name, 'Lỗi khác') // loại lạ vẫn hiển thị, không lỗi, không lộ mã thô
   assert.equal(groupErrors([], TYPES, [{ error_type: 'article', count: 1 }])[0].practiceTopic, 'gram-en-a1-articles-003')
   assert.equal(lessonTitle([{ document_id: 'x', title: 'Tiêu đề', level: 'A1' }], 'x'), 'Tiêu đề')
   assert.equal(lessonTitle([], 'y'), 'y')
+})
+
+test('errorLabel: tên tiếng Việt theo ngôn ngữ; mã ngoài bảng (dữ liệu cũ) có tên dự phòng; không bao giờ hiện mã thô', () => {
+  const names = { article: 'Mạo từ' }
+  assert.equal(errorLabel(names, 'article'), 'Mạo từ')
+  assert.equal(errorLabel(names, 'grammar'), 'Ngữ pháp')
+  assert.equal(errorLabel(names, 'other'), 'Lỗi khác')
+  assert.equal(errorLabel({}, 'zzz_unknown'), 'Lỗi khác')
 })

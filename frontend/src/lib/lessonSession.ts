@@ -1,4 +1,5 @@
 /** Tuần 14 – màn làm bài /lesson: logic phiên 5 bài (thuần, test được). Không chấm, không chọn bài: chỉ đếm và tổng kết. */
+import type { RetryHintState } from '../hooks/useAttemptFlow'
 import type { Attempt } from '../types'
 import { resultTone } from './exercises'
 
@@ -103,10 +104,13 @@ export interface StoredLesson {
   day: string
   entries: LessonEntry[]
   /** Bài đang làm (và kết quả nếu đã nộp). */
-  current: { exerciseId: string; attempt: Attempt | null } | null
+  current: { exerciseId: string; attempt: Attempt | null; retry?: StoredRetry | null } | null
   /** Có giá trị = đang ở màn tổng kết. */
   endReason: EndReason | null
 }
+
+/** Đang ở giữa luồng thử lại: lần thử kế tiếp + gợi ý đang hiện (gợi ý, không phải đáp án). */
+export interface StoredRetry { attemptIndex: number; hint: RetryHintState }
 
 export function sessionKey(userId: string, topic: string | null, exercise: string | null): string {
   return `${SESSION_PREFIX}${userId}:${topic ?? ''}:${exercise ?? ''}`
@@ -135,7 +139,11 @@ export function saveLesson(key: string, data: Omit<StoredLesson, 'day'>, day: st
     const slim: StoredLesson = {
       day,
       entries: data.entries.map((e) => ({ ...e, attempt: slimAttempt(e.attempt) })),
-      current: data.current ? { exerciseId: data.current.exerciseId, attempt: data.current.attempt ? slimAttempt(data.current.attempt) : null } : null,
+      current: data.current ? {
+        exerciseId: data.current.exerciseId,
+        attempt: data.current.attempt ? slimAttempt(data.current.attempt) : null,
+        retry: !data.current.attempt && data.current.retry ? { attemptIndex: data.current.retry.attemptIndex, hint: { ...data.current.retry.hint } } : null,
+      } : null,
       endReason: data.endReason,
     }
     storage()?.setItem(key, JSON.stringify(slim))

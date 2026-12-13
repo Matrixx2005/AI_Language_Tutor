@@ -70,7 +70,7 @@ export function groupErrors(history: Attempt[], types: ErrorTypeInfo[], counts: 
     let g = groups.get(id)
     if (!g) {
       const t = info.get(id)
-      g = { id, name: t?.name_vi ?? (id === 'other' ? 'Lỗi khác' : id), description: t?.description_vi ?? '', count: 0, examples: [],
+      g = { id, name: t?.name_vi ?? errorLabel({}, id), description: t?.description_vi ?? '', count: 0, examples: [],
         practiceTopic: t?.topics[0] ?? null, example: t ? { wrong: t.example_wrong, right: t.example_right } : null }
       groups.set(id, g)
     }
@@ -102,4 +102,14 @@ export function groupErrors(history: Attempt[], types: ErrorTypeInfo[], counts: 
 export function lessonTitle(lessons: LessonInfo[], documentId: string | null | undefined): string {
   if (!documentId) return ''
   return lessons.find((l) => l.document_id === documentId)?.title ?? documentId
+}
+
+/** Mã lỗi không có trong bảng phân loại của ngôn ngữ (dữ liệu bài tập cũ) — tên tiếng Việt dự phòng. */
+const FALLBACK_ERROR_NAMES: Record<string, string> = {
+  other: 'Lỗi khác', grammar: 'Ngữ pháp', vocabulary: 'Từ vựng', spelling: 'Chính tả', word_order: 'Trật tự từ',
+}
+
+/** Tên tiếng Việt của một loại lỗi; không bao giờ hiện mã thô (vd. "grammar") cho người học. */
+export function errorLabel(names: Record<string, string>, code: string): string {
+  return names[code] ?? FALLBACK_ERROR_NAMES[code] ?? 'Lỗi khác'
 }

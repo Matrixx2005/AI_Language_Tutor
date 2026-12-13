@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { api } from '../../src/api/client'
 import { ExerciseRunner } from '../../src/components/ExerciseRunner'
 import { COPY } from '../../src/copy/vi'
+import { clearLanguageCache } from '../../src/hooks/useLanguageInfo'
 import { LessonPage } from '../../src/pages/LessonPage'
 import { PracticeSetPage } from '../../src/pages/PracticeSetPage'
 import type { Exercise } from '../../src/types'
@@ -35,6 +36,8 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
     vi.spyOn(api, 'learnRecommendations').mockResolvedValue({ level: 'A1', recommendations: [], lesson_statuses: {} })
     vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
     vi.spyOn(api, 'todayPlan').mockRejectedValue(new Error('skip'))
+    clearLanguageCache()
+    vi.spyOn(api, 'getMyProfile').mockResolvedValue({ language_code: 'en' } as never)
     vi.spyOn(api, 'getLanguage').mockResolvedValue({
       language_code: 'en', display_name: 'English', display_name_vi: 'Tiếng Anh',
       levels: [], error_types: [{ id: 'verb_tense', name_vi: 'Thì động từ', description_vi: '', topics: [], example_wrong: '', example_right: '' }],
@@ -82,7 +85,7 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
     // Lần 3 -> chốt cuối, hiện ResultPanel với đáp án & loại lỗi & nút thẻ học nhanh
     fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
     expect(await screen.findByTestId('solution')).toBeTruthy()
-    expect(screen.getByText(/Thì động từ|verb_tense/)).toBeTruthy()
+    expect(await screen.findByText('Thì động từ')).toBeTruthy()  // tên tiếng Việt, không hiện mã thô
     expect(screen.getByRole('button', { name: COPY.QUICK_CARD_OPEN })).toBeTruthy()
     expect(retryMock).toHaveBeenCalledTimes(3)
   })

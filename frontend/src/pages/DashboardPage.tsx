@@ -11,7 +11,7 @@ import { directMascot } from '../lib/mascot'
 import { ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { TYPE_LABELS } from '../lib/exercises'
-import { clampGoal, goalText, percent, streakText } from '../lib/progress'
+import { clampGoal, errorLabel, goalText, percent, streakText } from '../lib/progress'
 import type { Dashboard, ErrorSummary, ExerciseType, WeaknessReportResponse } from '../types'
 
 export function DashboardPage() {
@@ -145,7 +145,7 @@ export function DashboardPage() {
         </div>
         {topErrors.length ? (
           <ol className="space-y-2 text-sm">
-            {topErrors.map((e) => <li key={e.error_type} className="flex justify-between gap-3"><span>{errorNames[e.error_type] ?? e.error_type}</span><span className="tabular-nums muted-text">{e.count} lần</span></li>)}
+            {topErrors.map((e) => <li key={e.error_type} className="flex justify-between gap-3"><span>{errorLabel(errorNames, e.error_type)}</span><span className="tabular-nums muted-text">{e.count} lần</span></li>)}
           </ol>
         ) : <p className="text-sm muted-text">Chưa có lỗi nào được ghi nhận. Tuyệt!</p>}
       </section>
