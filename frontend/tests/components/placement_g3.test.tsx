@@ -104,6 +104,50 @@ describe('/placement — làm bài từng câu (mẫu LamBai)', () => {
   })
 })
 
+describe('/placement — "Thoát" khi đang làm', () => {
+  async function startTest() {
+    window.scrollTo = vi.fn()
+    vi.spyOn(api, 'listPlacementAttempts').mockResolvedValue([])
+    vi.spyOn(api, 'startPlacement').mockResolvedValue(make30Attempt())
+    renderPage()
+    fireEvent.click(await screen.findByRole('button', { name: 'Bắt đầu' }))
+    await screen.findByText('Câu 1/30')
+  }
+
+  it('chưa chọn đáp án nào: "Thoát" là liên kết thẳng về /learn, không hỏi', async () => {
+    await startTest()
+    expect(screen.getByRole('link', { name: 'Thoát' }).getAttribute('href')).toBe('/learn')
+    expect(screen.queryByRole('alertdialog')).toBeNull()
+  })
+
+  it('đã chọn ít nhất một đáp án: hỏi xác nhận ngay trong trang (không dùng window.confirm), "Ở lại" giữ bài, "Thoát" về /learn', async () => {
+    const confirmSpy = vi.spyOn(window, 'confirm')
+    await startTest()
+    pick('went')
+    const exit = screen.getByRole('button', { name: 'Thoát' })
+    fireEvent.click(exit)
+    const dialog = screen.getByRole('alertdialog', { name: 'Thoát bài kiểm tra?' })
+    expect(dialog.textContent).toContain('Bạn đã chọn 1/30 câu')
+    expect(document.activeElement?.textContent).toBe('Ở lại làm tiếp')
+    expect(confirmSpy).not.toHaveBeenCalled()
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Ở lại làm tiếp' }))
+    expect(screen.queryByRole('alertdialog')).toBeNull()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Thoát' }))
+    expect(screen.getByText('Câu 1/30')).toBeTruthy()
+    expect(within(screen.getByRole('group')).getByRole('button', { name: 'went' }).getAttribute('aria-pressed')).toBe('true')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Thoát' }))
+    fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' })
+    expect(screen.queryByRole('alertdialog')).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Thoát' }))
+    fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Thoát' }))
+    expect(screen.getByTestId('loc').textContent).toBe('/learn')
+    expect(confirmSpy).not.toHaveBeenCalled()
+  })
+})
+
 describe('/placement — kết quả (mẫu KetQua)', () => {
   function completed(over: Partial<PlacementOutcome> = {}): PlacementAttempt {
     return { ...make30Attempt(), status: 'completed', completed_at: '2026-12-09T10:10:00Z', questions: null, result: { ...RESULT, ...over } }

@@ -39,6 +39,11 @@ export function PlacementPage() {
   const [appliedLevel, setAppliedLevel] = useState('')
   const promptRef = useRef<HTMLHeadingElement>(null)
   const movedRef = useRef(false)
+  /** Hỏi xác nhận "Thoát" ngay trong trang (không dùng window.confirm) khi đã chọn ít nhất một đáp án. */
+  const [confirmExit, setConfirmExit] = useState(false)
+  const exitBtnRef = useRef<HTMLButtonElement>(null)
+  const stayBtnRef = useRef<HTMLButtonElement>(null)
+  const reopenExitRef = useRef(false)
 
   const refreshSummaries = useCallback(async () => {
     const list = await api.listPlacementAttempts()
@@ -71,6 +76,16 @@ export function PlacementPage() {
     if (movedRef.current) { movedRef.current = false; promptRef.current?.focus() }
   }, [index])
 
+  useEffect(() => {
+    if (confirmExit) stayBtnRef.current?.focus()
+    else if (reopenExitRef.current) { reopenExitRef.current = false; exitBtnRef.current?.focus() }
+  }, [confirmExit])
+
+  function stayInTest() {
+    reopenExitRef.current = true
+    setConfirmExit(false)
+  }
+
   function goTo(next: number) {
     movedRef.current = true
     setIndex(next)
@@ -85,6 +100,7 @@ export function PlacementPage() {
       setAttempt(started)
       setAnswers({})
       setIndex(0)
+      setConfirmExit(false)
       setView('taking')
       window.scrollTo({ top: 0 })
       await refreshSummaries()
@@ -191,8 +207,27 @@ export function PlacementPage() {
     return <div className="onb-shell" data-feature="learn">
       <div className="flex items-center justify-between font-extrabold">
         <span>Câu {i + 1}/{total}</span>
-        <Link to="/learn" className="inline-touch-link text-[var(--base-muted)] underline">Thoát</Link>
+        {answered > 0 ? (
+          <button ref={exitBtnRef} type="button" aria-expanded={confirmExit} aria-controls="placement-exit-confirm"
+            className="inline-touch-link font-extrabold text-[var(--base-muted)] underline" onClick={() => setConfirmExit(true)}>
+            Thoát
+          </button>
+        ) : <Link to="/learn" className="inline-touch-link text-[var(--base-muted)] underline">Thoát</Link>}
       </div>
+      {confirmExit && (
+        <section id="placement-exit-confirm" role="alertdialog" aria-labelledby="placement-exit-title" aria-describedby="placement-exit-desc"
+          className="brick-card flex flex-col gap-3 p-[18px]"
+          onKeyDown={(e) => { if (e.key === 'Escape') stayInTest() }}>
+          <h2 id="placement-exit-title" className="font-display text-lg font-extrabold">Thoát bài kiểm tra?</h2>
+          <p id="placement-exit-desc" className="text-[15px] text-[var(--base-muted)]">
+            Bạn đã chọn {answered}/{total} câu. Các lựa chọn chưa nộp sẽ không được lưu.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button ref={stayBtnRef} type="button" className="brick-btn brick-btn--green flex-1" onClick={stayInTest}>Ở lại làm tiếp</button>
+            <button type="button" className="brick-btn brick-btn--soft flex-1" onClick={() => navigate('/learn')}>Thoát</button>
+          </div>
+        </section>
+      )}
       <div aria-hidden="true" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${BLOCKS}, 1fr)` }}>
         {Array.from({ length: BLOCKS }, (_, b) => (
           <span key={b} className="h-3 rounded transition-colors duration-[400ms]" style={{ background: b < filled ? 'var(--brick-green)' : 'var(--base-border)' }} />

@@ -11,7 +11,7 @@ vi.mock('../../src/api/client', async (importOriginal) => ({
 const { PlacementReminderCard } = await import('../../src/components/PlacementReminderCard')
 
 const profile = (over: Record<string, unknown> = {}) => ({ user_id: 'u1', current_level_code: 'A1', age_group: 'adult', ...over })
-const attempt = (applied_at: string | null) => ({ attempt_id: 'a', status: 'completed', applied_at })
+const attempt = (status: 'in_progress' | 'completed', applied_at: string | null = null) => ({ attempt_id: 'a', status, applied_at })
 
 async function renderCard() {
   const view = render(<MemoryRouter><PlacementReminderCard /></MemoryRouter>)
@@ -31,7 +31,7 @@ beforeEach(() => {
 describe('Thẻ nhắc kiểm tra đầu vào — mẫu C', () => {
   it('hiện mức tự chọn, nút "Kiểm tra ngay" tới /placement', async () => {
     mockApi.getMyProfile.mockResolvedValue(profile({ current_level_code: 'A2' }))
-    mockApi.listPlacementAttempts.mockResolvedValue([attempt(null)])
+    mockApi.listPlacementAttempts.mockResolvedValue([attempt('in_progress')])
     await renderCard()
     expect(screen.getByRole('region', { name: 'Mình chưa biết trình độ của bạn' })).toBeTruthy()
     expect(screen.getByText('Bạn đang học ở mức tự chọn: A2.')).toBeTruthy()
@@ -39,7 +39,13 @@ describe('Thẻ nhắc kiểm tra đầu vào — mẫu C', () => {
   })
 
   it('đã dùng kết quả bài kiểm tra → không hiện', async () => {
-    mockApi.listPlacementAttempts.mockResolvedValue([attempt('2026-12-01T00:00:00Z')])
+    mockApi.listPlacementAttempts.mockResolvedValue([attempt('completed', '2026-12-01T00:00:00Z')])
+    await renderCard()
+    expect(screen.queryByText('Mình chưa biết trình độ của bạn')).toBeNull()
+  })
+
+  it('đã làm xong bài kiểm tra nhưng giữ mức cũ (chưa áp dụng) → không hiện', async () => {
+    mockApi.listPlacementAttempts.mockResolvedValue([attempt('completed', null)])
     await renderCard()
     expect(screen.queryByText('Mình chưa biết trình độ của bạn')).toBeNull()
   })

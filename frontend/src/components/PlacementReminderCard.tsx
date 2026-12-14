@@ -1,5 +1,5 @@
 /**
- * Thẻ nhắc ở trang Học (mẫu C): người lớn/teen chưa từng dùng kết quả bài kiểm tra đầu vào.
+ * Thẻ nhắc ở trang Học (mẫu C): người lớn/teen chưa có lượt kiểm tra đầu vào nào hoàn thành.
  * Dùng API sẵn có (GET /profile/me, GET /placement/attempts); lỗi mạng → không hiện, trang vẫn chạy.
  */
 import { useEffect, useState } from 'react'

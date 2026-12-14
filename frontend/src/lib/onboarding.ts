@@ -37,7 +37,7 @@ export function welcomeStep(raw: string | null): 1 | 3 {
 }
 
 interface AttemptLike {
-  applied_at: string | null
+  status: string
 }
 
 const DISMISS_KEY = 'alt_placement_reminder_dismissed'
@@ -66,8 +66,8 @@ export function dismissReminder(userId: string): void {
   }
 }
 
-/** Thẻ "Mình chưa biết trình độ của bạn": người lớn/teen, chưa từng dùng kết quả bài kiểm tra, chưa ẩn. */
+/** Thẻ "Mình chưa biết trình độ của bạn": người lớn/teen, chưa có lượt kiểm tra nào hoàn thành (dù có dùng kết quả hay giữ mức cũ), chưa ẩn. */
 export function shouldShowReminder(ageGroup: AgeGroupLike, attempts: readonly AttemptLike[], dismissed: boolean): boolean {
   if (!onboardingEnabled(ageGroup) || dismissed) return false
-  return !attempts.some((a) => Boolean(a.applied_at))
+  return !attempts.some((a) => a.status === 'completed')
 }

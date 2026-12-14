@@ -19,13 +19,14 @@ test('bước /welcome: chỉ 1 hoặc 3 (bước 2 là /buddy)', () => {
   assert.equal(welcomeStep('abc'), 1)
 })
 
-test('thẻ nhắc: ẩn khi đã dùng kết quả bài kiểm tra, khi là bé hoặc khi đã bấm "Ẩn lời nhắc"', () => {
-  const none: { applied_at: string | null }[] = []
-  const notApplied = [{ applied_at: null }]
-  const applied = [{ applied_at: null }, { applied_at: '2026-12-01T00:00:00Z' }]
+test('thẻ nhắc: ẩn khi đã có lượt kiểm tra hoàn thành (dù giữ mức cũ), khi là bé hoặc khi đã bấm "Ẩn lời nhắc"', () => {
+  const none: { status: string }[] = []
+  const inProgress = [{ status: 'in_progress' }]
+  const completedKeptLevel = [{ status: 'completed' }] // hoàn thành nhưng không áp dụng (giữ mức cũ)
   assert.equal(shouldShowReminder('adult', none, false), true)
-  assert.equal(shouldShowReminder('adult', notApplied, false), true)
-  assert.equal(shouldShowReminder('adult', applied, false), false)
+  assert.equal(shouldShowReminder('adult', inProgress, false), true)
+  assert.equal(shouldShowReminder('adult', completedKeptLevel, false), false)
+  assert.equal(shouldShowReminder('adult', [{ status: 'in_progress' }, { status: 'completed' }], false), false)
   assert.equal(shouldShowReminder('child', none, false), false)
   assert.equal(shouldShowReminder('teen', none, true), false)
 })

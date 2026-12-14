@@ -112,7 +112,7 @@ export function LearnPage() {
         </div>
       </header>
 
-      {/* Mẫu C: nhắc làm bài kiểm tra đầu vào (người lớn/teen chưa dùng kết quả); ẩn được. */}
+      {/* Mẫu C: nhắc làm bài kiểm tra đầu vào (người lớn/teen chưa làm xong lượt nào); ẩn được. */}
       <PlacementReminderCard />
 
       {dashboard && strip.length > 0 && (
