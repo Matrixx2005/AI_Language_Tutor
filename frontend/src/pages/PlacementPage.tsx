@@ -222,7 +222,6 @@ export function PlacementPage() {
           ))}
         </div>
       </div>
-      <div className="flex-grow" />
       {isLast && unanswered > 0 && (
         <p role="status" data-testid="placement-unanswered-status" className="text-sm font-semibold text-[var(--warning-text)]">
           Còn {unanswered} câu chưa trả lời

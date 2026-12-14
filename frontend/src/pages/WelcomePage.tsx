@@ -78,16 +78,13 @@ export function WelcomePage() {
     return (
       <div className="onb-shell" data-feature="learn">
         <StepDots step={3} />
-        <div className="flex-grow" />
         <div className="onb-pop rounded-[24px_24px_24px_6px] border-2 border-[var(--base-border)] bg-[var(--base-surface)] p-[18px] shadow-[0_4px_0_var(--base-border)]">
           <h1 className="font-display text-2xl font-extrabold leading-tight text-[var(--base-text)]">Chào bạn! Mình muốn hiểu bạn hơn.</h1>
           <p className="mt-3 text-[15px] leading-normal text-[var(--base-text)]">30 câu ngắn thôi. Câu nào khó cứ chọn theo cảm nhận nhé.</p>
         </div>
-        <div className="onb-up flex flex-col items-center gap-2" style={{ animationDelay: '.2s' }}>
+        <div className="onb-up flex justify-center" style={{ animationDelay: '.2s' }}>
           <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={190} title={`Bạn đồng hành ${buddy.name}`} />
-          <span aria-hidden="true" className="h-3 w-[130px] rounded-[50%] bg-[var(--base-border)]" />
         </div>
-        <div className="flex-grow" />
         <div className="onb-up flex flex-col gap-4" style={{ animationDelay: '.4s' }}>
           <Link to="/placement" className="brick-btn brick-btn--green w-full">Thử sức nào!</Link>
           <Link to="/learn" className="brick-btn brick-btn--soft w-full">Để sau</Link>
@@ -124,7 +121,6 @@ export function WelcomePage() {
         })}
       </div>
       {error && <FormMessage>{error}</FormMessage>}
-      <div className="flex-grow" />
       <button type="button" className="brick-btn brick-btn--green w-full" onClick={continueFromLevel} disabled={busy}>
         {busy ? 'Đang lưu…' : 'Tiếp tục'}
       </button>
