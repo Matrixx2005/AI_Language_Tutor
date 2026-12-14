@@ -1,14 +1,18 @@
+// /placement theo mẫu LamBai + KetQua: mỗi màn một câu, "Câu trước", chỉ nộp khi đủ câu; kết quả có vòng điểm,
+// "Nên ôn trước", "Dùng <bậc> và vào học" / "Giữ mức tôi đã chọn" và mục "Xem chi tiết". API không đổi.
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { api } from '../../src/api/client'
 import { PlacementPage } from '../../src/pages/PlacementPage'
-import type { PlacementAttempt } from '../../src/types'
+import type { PlacementAttempt, PlacementOutcome } from '../../src/types'
 
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
 })
+
+const NO_WRONG_WORD = /(?<![\p{L}\p{N}_])sai(?![\p{L}\p{N}_])/u
 
 function make30Attempt(): PlacementAttempt {
   return {
@@ -28,71 +32,115 @@ function make30Attempt(): PlacementAttempt {
   }
 }
 
-describe('Tuần 13 Lượt 4 (G3) — PlacementPage chặn nộp thiếu câu', () => {
-  it('khóa nút nộp khi chưa đủ 30 câu, hiện "Còn N câu chưa trả lời", đưa focus tới câu đầu tiên còn thiếu và không chứa chữ "sai"', async () => {
+const RESULT: PlacementOutcome = {
+  score: 18, max_score: 30, percent: 60, suggested_level_code: 'A2', suggested_level_name_vi: 'Sơ trung cấp',
+  applied_at: null, disclaimer: 'Kết quả chỉ là đề xuất.',
+  groups: [],
+  weak_groups: [{ level_code: 'A2', category: 'grammar', correct: 2, total: 5, percent: 40, weak: true }],
+  missed_topics: ['Past simple'],
+  review: [{ question_id: 'q-1', prompt: 'She ___ to school.', options: ['goes', 'go'], selected: 'go', correct_answer: 'goes', is_correct: false, explanation: null }],
+}
+
+function LocationSpy() {
+  return <div data-testid="loc">{useLocation().pathname}</div>
+}
+
+function renderPage() {
+  return render(
+    <MemoryRouter initialEntries={['/placement']}>
+      <Routes>
+        <Route path="/placement" element={<PlacementPage />} />
+        <Route path="*" element={<LocationSpy />} />
+      </Routes>
+    </MemoryRouter>,
+  )
+}
+
+const pick = (option: string) => fireEvent.click(within(screen.getByRole('group')).getByRole('button', { name: option }))
+
+describe('/placement — làm bài từng câu (mẫu LamBai)', () => {
+  it('khóa "Câu tiếp theo" khi chưa chọn, "Câu trước" giữ lựa chọn, chỉ nộp khi đủ 30 câu và không chứa chữ "sai"', async () => {
     window.scrollTo = vi.fn()
     vi.spyOn(api, 'listPlacementAttempts').mockResolvedValue([])
     vi.spyOn(api, 'startPlacement').mockResolvedValue(make30Attempt())
-    const submitSpy = vi.spyOn(api, 'submitPlacement').mockResolvedValue({
-      ...make30Attempt(),
-      status: 'completed',
-      completed_at: '2026-12-09T10:10:00Z',
-      result: {
-        score: 24,
-        max_score: 30,
-        percent: 80,
-        suggested_level_code: 'B1',
-        suggested_level_name_vi: 'Trung cấp',
-        applied_at: null,
-        disclaimer: 'Kết quả chỉ là đề xuất.',
-        groups: [],
-        weak_groups: [],
-        missed_topics: [],
-        review: [],
-      },
-    })
-
-    const { container } = render(
-      <MemoryRouter>
-        <PlacementPage />
-      </MemoryRouter>,
-    )
+    const submitSpy = vi.spyOn(api, 'submitPlacement').mockResolvedValue({ ...make30Attempt(), status: 'completed', completed_at: '2026-12-09T10:10:00Z', result: RESULT })
+    const { container } = renderPage()
 
     fireEvent.click(await screen.findByRole('button', { name: 'Bắt đầu' }))
-    const submitBtn = (await screen.findByTestId('placement-submit-btn')) as HTMLButtonElement
-    expect(submitBtn.disabled).toBe(true)
-    expect(screen.getByTestId('placement-unanswered-status').textContent).toBe('Còn 30 câu chưa trả lời')
-    expect(container.textContent?.toLowerCase()).not.toMatch(/(?<![\p{L}\p{N}_])sai(?![\p{L}\p{N}_])/u)
+    expect(await screen.findByText('Câu 1/30')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Thoát' }).getAttribute('href')).toBe('/learn')
+    expect(screen.queryByRole('button', { name: 'Câu trước' })).toBeNull()
+    const next = () => screen.getByRole('button', { name: 'Câu tiếp theo' }) as HTMLButtonElement
+    expect(next().disabled).toBe(true)
+    expect(container.textContent?.toLowerCase()).not.toMatch(NO_WRONG_WORD)
 
-    // Trả lời 28 câu (bỏ trống câu 5 và câu 19)
-    for (let i = 1; i <= 30; i += 1) {
-      if (i === 5 || i === 19) continue
-      const radio = container.querySelector<HTMLInputElement>(`input[type="radio"][data-question-id="q-${i}"][value="goes"]`)!
-      fireEvent.click(radio)
-    }
+    pick('went')
+    expect(next().disabled).toBe(false)
+    fireEvent.click(next())
+    expect(screen.getByText('Câu 2/30')).toBeTruthy()
+    expect(document.activeElement?.textContent).toContain('Sample question 2')
 
-    expect(submitBtn.disabled).toBe(true)
-    expect(screen.getByTestId('placement-unanswered-status').textContent).toBe('Còn 2 câu chưa trả lời')
+    fireEvent.click(screen.getByRole('button', { name: 'Câu trước' }))
+    expect(screen.getByText('Câu 1/30')).toBeTruthy()
+    expect(within(screen.getByRole('group')).getByRole('button', { name: 'went' }).getAttribute('aria-pressed')).toBe('true')
+    pick('goes') // đổi ý
+    fireEvent.click(next())
 
-    // Bấm nút hỗ trợ bàn phím → đưa focus tới đúng câu đầu tiên còn thiếu (q-5)
-    const focusBtn = screen.getByTestId('placement-focus-missing')
-    fireEvent.click(focusBtn)
-    expect((document.activeElement as HTMLElement | null)?.getAttribute('data-question-id')).toBe('q-5')
-    expect(submitSpy).not.toHaveBeenCalled()
-
-    // Trả lời nốt câu 5 → câu thiếu đầu tiên chuyển sang q-19, nút nộp vẫn khóa
-    fireEvent.click(container.querySelector<HTMLInputElement>('input[type="radio"][data-question-id="q-5"][value="goes"]')!)
+    for (let n = 2; n < 30; n += 1) { pick('goes'); fireEvent.click(next()) }
+    expect(screen.getByText('Câu 30/30')).toBeTruthy()
+    const submitBtn = screen.getByTestId('placement-submit-btn') as HTMLButtonElement
     expect(submitBtn.disabled).toBe(true)
     expect(screen.getByTestId('placement-unanswered-status').textContent).toBe('Còn 1 câu chưa trả lời')
-    fireEvent.click(screen.getByTestId('placement-focus-missing'))
-    expect((document.activeElement as HTMLElement | null)?.getAttribute('data-question-id')).toBe('q-19')
+    expect(screen.getByRole('progressbar', { name: 'Tiến độ làm bài' }).getAttribute('aria-valuenow')).toBe('29')
 
-    // Trả lời đủ 30/30 câu → nút nộp mở, gửi đủ 30 câu
-    fireEvent.click(container.querySelector<HTMLInputElement>('input[type="radio"][data-question-id="q-19"][value="goes"]')!)
+    pick('goes')
     expect(submitBtn.disabled).toBe(false)
     expect(screen.queryByTestId('placement-unanswered-status')).toBeNull()
-    fireEvent.click(submitBtn)
+    await act(async () => { fireEvent.click(submitBtn) })
     expect(submitSpy).toHaveBeenCalledTimes(1)
-    expect(Object.keys(submitSpy.mock.calls[0][1])).toHaveLength(30)
+    const sent = submitSpy.mock.calls[0][1]
+    expect(Object.keys(sent)).toHaveLength(30)
+    expect(sent['q-1']).toBe('goes')
+  })
+})
+
+describe('/placement — kết quả (mẫu KetQua)', () => {
+  function completed(over: Partial<PlacementOutcome> = {}): PlacementAttempt {
+    return { ...make30Attempt(), status: 'completed', completed_at: '2026-12-09T10:10:00Z', questions: null, result: { ...RESULT, ...over } }
+  }
+  const summary = (applied_at: string | null) => ({
+    attempt_id: 'att-g3-1', status: 'completed' as const, language_code: 'en', started_at: '2026-12-09T10:00:00Z',
+    completed_at: '2026-12-09T10:10:00Z', suggested_level_code: 'A2', score: 18, max_score: 30, applied_at,
+  })
+
+  it('vòng điểm, "Nên ôn trước", "Dùng A2 và vào học" áp dụng rồi về /learn; chi tiết cũ nằm trong "Xem chi tiết"', async () => {
+    vi.spyOn(api, 'listPlacementAttempts').mockResolvedValue([summary(null)])
+    vi.spyOn(api, 'getPlacementAttempt').mockResolvedValue(completed())
+    const applySpy = vi.spyOn(api, 'applyPlacement').mockResolvedValue({ current_level_code: 'A2' } as never)
+    renderPage()
+
+    expect(await screen.findByRole('heading', { name: 'Bạn hợp với bậc A2!' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Đúng 18 trên 30 câu' })).toBeTruthy()
+    const weak = screen.getByRole('heading', { name: 'Nên ôn trước' }).parentElement!
+    expect(weak.textContent).toContain('Ngữ pháp A2')
+    expect(weak.textContent).toContain('2/5')
+    expect(screen.getByRole('link', { name: 'Giữ mức tôi đã chọn' }).getAttribute('href')).toBe('/learn')
+    const details = screen.getByText('Xem chi tiết').closest('details')!
+    expect(details.open).toBe(false)
+    expect(within(details).getByRole('heading', { name: 'Xem lại từng câu' })).toBeTruthy()
+    expect(within(details).getByRole('button', { name: /Làm lại bài kiểm tra/ })).toBeTruthy()
+
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Dùng A2 và vào học' })) })
+    expect(applySpy).toHaveBeenCalledWith('att-g3-1')
+    expect(screen.getByTestId('loc').textContent).toBe('/learn')
+  })
+
+  it('đã dùng kết quả: không còn nút áp dụng, chỉ "Vào học"', async () => {
+    vi.spyOn(api, 'listPlacementAttempts').mockResolvedValue([summary('2026-12-09T10:11:00Z')])
+    vi.spyOn(api, 'getPlacementAttempt').mockResolvedValue(completed({ applied_at: '2026-12-09T10:11:00Z' }))
+    renderPage()
+    expect(await screen.findByRole('link', { name: 'Vào học' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /và vào học/ })).toBeNull()
+    expect(screen.getByText('Bạn đã dùng trình độ này cho hồ sơ.')).toBeTruthy()
   })
 })

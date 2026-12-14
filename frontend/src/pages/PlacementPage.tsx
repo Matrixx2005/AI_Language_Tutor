@@ -1,18 +1,25 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { CheckCircle2, ClipboardCheck, RotateCcw, XCircle } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
 import { ApiRequestError, api } from '../api/client'
 import { FormMessage } from '../components/FormMessage'
 import { Loading } from '../components/Loading'
 import { messageForCode } from '../lib/apiErrors'
-import { canApply, categoryLabel, countAnswered, firstUnansweredId, inProgressId, latestCompletedId } from '../lib/placement'
-import type { PlacementAttempt, PlacementAttemptSummary } from '../types'
+import {
+  canApply, categoryLabel, countAnswered, filledBlocks, firstUnansweredIndex, inProgressId, latestCompletedId, ringDash,
+} from '../lib/placement'
+import type { PlacementAttempt, PlacementAttemptSummary, PlacementOutcome } from '../types'
 
 /**
- * Làm bài CẢ TRANG (30 câu trắc nghiệm ngắn trên một trang): thấy toàn bộ đề, bỏ qua rồi quay lại dễ,
- * tiến độ luôn hiển thị, ít thao tác hơn làm từng câu. Đáp án chỉ nằm trong state của trang (không lưu
- * localStorage/sessionStorage); máy chủ không gửi đáp án đúng trước khi nộp.
+ * Kiểm tra đầu vào theo mẫu LamBai + KetQua (docs/design/onboarding-mau.zip).
+ * Làm bài: mỗi màn một câu, có "Câu trước" để sửa; không báo đúng/sai khi đang làm; chỉ nộp khi đủ câu.
+ * Đáp án chỉ nằm trong state của trang (không lưu localStorage/sessionStorage); máy chủ không gửi đáp án đúng trước khi nộp.
+ * Không đổi API, cách chấm hay bộ câu hỏi.
  */
 type View = 'loading' | 'intro' | 'taking' | 'result' | 'error'
+
+const BLOCKS = 10
+const CONFETTI = ['--brick-orange', '--brick-blue', '--brick-yellow', '--brick-red', '--brick-green', '--brick-blue']
 
 function errorOf(caught: unknown): { code: string; message: string } {
   if (caught instanceof ApiRequestError) return { code: caught.code, message: messageForCode(caught.code, caught.message) }
@@ -20,14 +27,18 @@ function errorOf(caught: unknown): { code: string; message: string } {
 }
 
 export function PlacementPage() {
+  const navigate = useNavigate()
   const [view, setView] = useState<View>('loading')
   const [summaries, setSummaries] = useState<PlacementAttemptSummary[]>([])
   const [attempt, setAttempt] = useState<PlacementAttempt | null>(null)
   const [answers, setAnswers] = useState<Record<string, string>>({})
+  const [index, setIndex] = useState(0)
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const [appliedLevel, setAppliedLevel] = useState('')
+  const promptRef = useRef<HTMLHeadingElement>(null)
+  const movedRef = useRef(false)
 
   const refreshSummaries = useCallback(async () => {
     const list = await api.listPlacementAttempts()
@@ -55,6 +66,17 @@ export function PlacementPage() {
     })()
   }, [refreshSummaries, showAttempt])
 
+  // Sang câu khác bằng nút: đưa focus tới đề câu mới để trình đọc màn hình đọc ngay.
+  useEffect(() => {
+    if (movedRef.current) { movedRef.current = false; promptRef.current?.focus() }
+  }, [index])
+
+  function goTo(next: number) {
+    movedRef.current = true
+    setIndex(next)
+    window.scrollTo({ top: 0 })
+  }
+
   /** `keepNotice`: thông báo hiển thị cùng bài mới (ví dụ bộ câu hỏi vừa đổi); mặc định xóa thông báo cũ. */
   async function start(keepNotice = '') {
     setBusy(true); setError(''); setNotice(keepNotice); setAppliedLevel('')
@@ -62,6 +84,7 @@ export function PlacementPage() {
       const started = await api.startPlacement()
       setAttempt(started)
       setAnswers({})
+      setIndex(0)
       setView('taking')
       window.scrollTo({ top: 0 })
       await refreshSummaries()
@@ -72,19 +95,11 @@ export function PlacementPage() {
     }
   }
 
-  function focusQuestion(questionId: string) {
-    const firstRadio = document.querySelector<HTMLInputElement>(`input[type="radio"][data-question-id="${questionId}"]`)
-    if (firstRadio) {
-      firstRadio.scrollIntoView?.({ block: 'center' })
-      firstRadio.focus()
-    }
-  }
-
   async function submit() {
     if (!attempt?.questions) return
-    const missingId = firstUnansweredId(answers, attempt.questions.map((q) => q.question_id))
-    if (missingId) {
-      focusQuestion(missingId)
+    const missing = firstUnansweredIndex(answers, attempt.questions.map((q) => q.question_id))
+    if (missing >= 0) {
+      goTo(missing)
       return
     }
     setBusy(true); setError(''); setNotice('')
@@ -111,14 +126,14 @@ export function PlacementPage() {
     }
   }
 
-  async function apply() {
+  /** "Dùng <bậc> và vào học": áp dụng kết quả rồi về trang Học. Lỗi thì ở lại trang kết quả. */
+  async function applyAndLearn() {
     if (!attempt) return
     setBusy(true); setError(''); setNotice('')
     try {
       const profile = await api.applyPlacement(attempt.attempt_id)
       setAppliedLevel(profile.current_level_code)
-      await showAttempt(attempt.attempt_id)
-      await refreshSummaries()
+      navigate('/learn')
     } catch (caught) {
       const { code, message } = errorOf(caught)
       if (code === 'placement_superseded') {
@@ -140,21 +155,21 @@ export function PlacementPage() {
     {error && <div className="mb-4"><FormMessage>{error}</FormMessage></div>}
   </>
 
-  if (view === 'loading') return <div className="mx-auto max-w-3xl">{header}<Loading label="Đang tải bài kiểm tra…" /></div>
-  if (view === 'error') return <div className="mx-auto max-w-3xl">{header}{messages}<button type="button" className="secondary-button" onClick={() => window.location.reload()}>Tải lại trang</button></div>
+  if (view === 'loading') return <div className="mx-auto max-w-[30rem]">{header}<Loading label="Đang tải bài kiểm tra…" /></div>
+  if (view === 'error') return <div className="mx-auto max-w-[30rem]">{header}{messages}<button type="button" className="secondary-button" onClick={() => window.location.reload()}>Tải lại trang</button></div>
 
   if (view === 'intro') {
     const resuming = Boolean(inProgressId(summaries))
-    return <div className="mx-auto max-w-3xl">{header}{messages}
-      <section className="rounded-[1.5rem] bg-white p-6 sm:p-8">
-        <ClipboardCheck className="text-[var(--chat-accent)]" size={32} />
-        <h2 className="mt-4 text-xl font-semibold">{resuming ? 'Bạn đang có một bài làm dở' : 'Bài kiểm tra 30 câu trắc nghiệm'}</h2>
-        <p className="mt-2 text-sm leading-6 text-[var(--base-muted)]">
-          Gồm ngữ pháp và từ vựng ở nhiều mức độ. Mất khoảng 10–15 phút. Kết quả chỉ là <strong>đề xuất</strong> trình độ;
-          bạn tự quyết định có cập nhật hồ sơ hay không. Chấm điểm tự động trên máy chủ, không dùng AI.
+    return <div className="mx-auto max-w-[30rem]">{header}{messages}
+      <section className="brick-card flex flex-col gap-3 p-6">
+        <ClipboardCheck className="text-[var(--chat-accent)]" size={32} aria-hidden="true" />
+        <h2 className="font-display text-xl font-extrabold">{resuming ? 'Bạn đang có một bài làm dở' : 'Bài kiểm tra 30 câu trắc nghiệm'}</h2>
+        <p className="text-[15px] leading-normal text-[var(--base-muted)]">
+          Ngữ pháp và từ vựng, khoảng 10–15 phút. Kết quả chỉ là <strong>đề xuất</strong>, bạn tự quyết định dùng hay không.
+          Chấm tự động trên máy chủ, không dùng AI.
           {resuming && ' Các lựa chọn chưa nộp không được lưu, bạn sẽ làm lại từ đầu với cùng bộ câu hỏi.'}
         </p>
-        <button type="button" className="primary-button mt-6" onClick={() => start()} disabled={busy}>
+        <button type="button" className="brick-btn brick-btn--green w-full" onClick={() => start()} disabled={busy}>
           {busy ? 'Đang chuẩn bị…' : resuming ? 'Tiếp tục bài đang làm' : 'Bắt đầu'}
         </button>
       </section>
@@ -164,66 +179,70 @@ export function PlacementPage() {
 
   if (view === 'taking' && attempt?.questions) {
     const questions = attempt.questions
-    const questionIds = questions.map((q) => q.question_id)
+    const total = questions.length
+    const i = Math.min(index, total - 1)
+    const q = questions[i]
+    const questionIds = questions.map((x) => x.question_id)
     const answered = countAnswered(answers, questionIds)
-    const unanswered = questions.length - answered
-    const missingId = firstUnansweredId(answers, questionIds)
-    return <div className="mx-auto max-w-3xl">{header}{messages}
-      <div className="sticky top-0 z-10 -mx-2 mb-5 rounded-2xl bg-[var(--base-page)]/95 px-2 py-3 backdrop-blur">
-        <div className="flex items-center justify-between text-sm font-medium">
-          <span>Đã trả lời {answered}/{questions.length}</span>
-          <span className="text-[var(--base-muted)]">{unanswered > 0 ? `Còn ${unanswered} câu chưa trả lời` : 'Đã trả lời đủ câu'}</span>
-        </div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--base-border)]" role="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answered} aria-label="Tiến độ làm bài">
-          <div className="h-full rounded-full bg-[var(--chat-accent)] transition-all" style={{ width: `${(answered / questions.length) * 100}%` }} />
+    const unanswered = total - answered
+    const isLast = i === total - 1
+    const chosen = answers[q.question_id]
+    const filled = filledBlocks(i, total, BLOCKS)
+    return <div className="onb-shell" data-feature="learn">
+      <div className="flex items-center justify-between font-extrabold">
+        <span>Câu {i + 1}/{total}</span>
+        <Link to="/learn" className="inline-touch-link text-[var(--base-muted)] underline">Thoát</Link>
+      </div>
+      <div aria-hidden="true" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${BLOCKS}, 1fr)` }}>
+        {Array.from({ length: BLOCKS }, (_, b) => (
+          <span key={b} className="h-3 rounded transition-colors duration-[400ms]" style={{ background: b < filled ? 'var(--brick-green)' : 'var(--base-border)' }} />
+        ))}
+      </div>
+      <div className="sr-only" role="progressbar" aria-label="Tiến độ làm bài" aria-valuemin={0} aria-valuemax={total} aria-valuenow={answered}>
+        Đã trả lời {answered}/{total}
+      </div>
+      {messages}
+      <div key={q.question_id} className="flex flex-col gap-4">
+        <h1 ref={promptRef} tabIndex={-1} id={`prompt-${q.question_id}`} className="onb-up font-display text-[26px] font-extrabold leading-tight outline-none">
+          {q.prompt}
+        </h1>
+        <div role="group" aria-labelledby={`prompt-${q.question_id}`} className="flex flex-col gap-3">
+          {q.options.map((option, k) => (
+            <div key={option} className="onb-up" style={{ animationDelay: `${0.1 * (k + 1)}s` }}>
+              <button
+                type="button"
+                aria-pressed={chosen === option}
+                data-question-id={q.question_id}
+                className="choice-card px-4 py-3 text-xl font-extrabold"
+                onClick={() => setAnswers((current) => ({ ...current, [q.question_id]: option }))}
+              >
+                {option}
+              </button>
+            </div>
+          ))}
         </div>
       </div>
-      <ol className="space-y-4">
-        {questions.map((q) => <li key={q.question_id}>
-          <fieldset className="rounded-[1.25rem] bg-white p-5">
-            <legend className="block w-full">
-              <span className="block text-xs font-medium text-[var(--base-muted)]">Câu {q.position} · {categoryLabel(q.category)}</span>
-              <span className="mt-1.5 block font-medium">{q.prompt}</span>
-            </legend>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {q.options.map((option) => <label key={option} className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm transition ${answers[q.question_id] === option ? 'border-[var(--chat-accent)] bg-[var(--chat-soft)]' : 'border-[var(--base-border)] hover:bg-[var(--base-surface)]'}`}>
-                <input type="radio" name={q.question_id} data-question-id={q.question_id} value={option} checked={answers[q.question_id] === option}
-                  onChange={() => setAnswers((current) => ({ ...current, [q.question_id]: option }))} className="accent-[var(--chat-accent)]" />
-                {option}
-              </label>)}
-            </div>
-            {answers[q.question_id] && <button type="button" className="mt-2 min-h-11 px-2 text-xs text-[var(--base-muted)] underline"
-              onClick={() => setAnswers((current) => { const next = { ...current }; delete next[q.question_id]; return next })}>Bỏ chọn</button>}
-          </fieldset>
-        </li>)}
-      </ol>
-      <div className="mt-6 rounded-[1.25rem] bg-white p-5">
-        {unanswered > 0 && (
-          <p role="status" data-testid="placement-unanswered-status" className="mb-3 text-sm font-semibold text-[var(--warning-text)]">
-            Còn {unanswered} câu chưa trả lời
-          </p>
+      <div className="flex-grow" />
+      {isLast && unanswered > 0 && (
+        <p role="status" data-testid="placement-unanswered-status" className="text-sm font-semibold text-[var(--warning-text)]">
+          Còn {unanswered} câu chưa trả lời
+        </p>
+      )}
+      <div className="flex gap-3">
+        {i > 0 && (
+          <button type="button" className="brick-btn brick-btn--soft" onClick={() => goTo(i - 1)} disabled={busy}>
+            Câu trước
+          </button>
         )}
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            data-testid="placement-submit-btn"
-            className="primary-button min-h-12 disabled:opacity-50"
-            onClick={submit}
-            disabled={busy || unanswered > 0}
-          >
+        {isLast ? (
+          <button type="button" data-testid="placement-submit-btn" className="brick-btn brick-btn--green flex-1" onClick={submit} disabled={busy || unanswered > 0}>
             {busy ? 'Đang chấm…' : 'Nộp bài'}
           </button>
-          {missingId && (
-            <button
-              type="button"
-              data-testid="placement-focus-missing"
-              className="secondary-button min-h-12"
-              onClick={() => focusQuestion(missingId)}
-            >
-              Đến câu đầu tiên còn thiếu
-            </button>
-          )}
-        </div>
+        ) : (
+          <button type="button" className="brick-btn brick-btn--green flex-1" onClick={() => goTo(i + 1)} disabled={!chosen}>
+            Câu tiếp theo
+          </button>
+        )}
       </div>
     </div>
   }
@@ -232,53 +251,89 @@ export function PlacementPage() {
     const result = attempt.result
     const applicable = canApply(attempt.attempt_id, summaries, result.applied_at)
     const isLatest = latestCompletedId(summaries) === attempt.attempt_id
-    return <div className="mx-auto max-w-3xl">{header}{messages}
-      <section className="rounded-[1.5rem] bg-[var(--chat-strong)] p-6 text-white sm:p-8">
-        <p className="text-sm text-white/70">Trình độ đề xuất</p>
-        <p className="mt-1 text-3xl font-semibold">{result.suggested_level_code} · {result.suggested_level_name_vi}</p>
-        <p className="mt-3 text-sm text-white/80">Đúng {result.score}/{result.max_score} câu ({result.percent}%)</p>
-        {appliedLevel && <p role="status" className="mt-4 rounded-xl bg-white/10 px-4 py-3 text-sm">Đã cập nhật trình độ hồ sơ thành {appliedLevel}.</p>}
-        {!appliedLevel && result.applied_at && <p className="mt-4 text-sm text-white/80">Bạn đã dùng trình độ này cho hồ sơ.</p>}
-        <div className="mt-5 flex flex-wrap gap-3">
-          {applicable && <button type="button" className="primary-button bg-white text-[var(--chat-strong)] hover:bg-[var(--chat-soft)]" onClick={apply} disabled={busy}>{busy ? 'Đang cập nhật…' : 'Dùng trình độ này'}</button>}
-          <button type="button" className="secondary-button border-white/40 bg-transparent text-white hover:bg-white/10" onClick={() => start()} disabled={busy}><RotateCcw size={15} /> Làm lại bài kiểm tra</button>
+    return <div className="onb-shell" data-feature="learn">
+      <div aria-hidden="true" className="flex h-4 justify-around">
+        {CONFETTI.map((c, k) => <span key={k} className="onb-drop size-3.5 rounded" style={{ background: `var(${c})`, animationDelay: `${0.12 * k}s` }} />)}
+      </div>
+      {messages}
+      <h1 className="onb-up font-display text-[28px] font-extrabold leading-tight">Bạn hợp với bậc {result.suggested_level_code}!</h1>
+      <ScoreRing result={result} />
+      <WeakGroups result={result} />
+      <p className="text-[15px] leading-normal text-[var(--base-muted)]">{result.disclaimer}</p>
+      {appliedLevel && <p role="status" className="rounded-xl bg-[var(--chat-soft)] px-4 py-3 text-sm">Đã cập nhật trình độ hồ sơ thành {appliedLevel}.</p>}
+      {!appliedLevel && result.applied_at && <p className="text-sm text-[var(--base-muted)]">Bạn đã dùng trình độ này cho hồ sơ.</p>}
+      {!isLatest && <p className="text-sm text-[var(--base-muted)]">Đây là kết quả cũ; chỉ kết quả mới nhất mới dùng để cập nhật hồ sơ.</p>}
+      <div className="flex flex-col gap-4">
+        {applicable ? <>
+          <button type="button" className="brick-btn brick-btn--green w-full" onClick={applyAndLearn} disabled={busy}>
+            {busy ? 'Đang cập nhật…' : `Dùng ${result.suggested_level_code} và vào học`}
+          </button>
+          <Link to="/learn" className="brick-btn brick-btn--soft w-full">Giữ mức tôi đã chọn</Link>
+        </> : <Link to="/learn" className="brick-btn brick-btn--green w-full">Vào học</Link>}
+      </div>
+
+      <details className="brick-card p-5">
+        <summary className="flex min-h-11 cursor-pointer items-center font-display text-lg font-extrabold">Xem chi tiết</summary>
+        <div className="mt-3 space-y-6">
+          <section>
+            <h2 className="text-lg font-semibold">Chủ đề cần ôn</h2>
+            {result.missed_topics.length === 0 ? <p className="mt-2 text-sm text-[var(--base-muted)]">Không có.</p>
+              : <ul className="mt-3 flex flex-wrap gap-2">{result.missed_topics.map((t) => <li key={t} className="rounded-full bg-[var(--base-page)] px-3 py-1 text-xs">{t}</li>)}</ul>}
+          </section>
+          <section>
+            <h2 className="text-lg font-semibold">Xem lại từng câu</h2>
+            <ol className="mt-3 space-y-2">
+              {result.review.map((item, k) => <li key={item.question_id}>
+                <details className="rounded-xl border border-[var(--base-border)] px-4 py-3">
+                  <summary className="flex cursor-pointer items-start gap-2 text-sm">
+                    {item.is_correct ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[var(--chat-accent)]" aria-label="Đúng" /> : <XCircle size={17} className="mt-0.5 shrink-0 text-[var(--wrong-text)]" aria-label="Chưa đúng" />}
+                    <span>Câu {k + 1}: {item.prompt}</span>
+                  </summary>
+                  <dl className="mt-3 space-y-1 pl-6 text-sm">
+                    <div><dt className="inline text-[var(--base-muted)]">Bạn chọn: </dt><dd className="inline">{item.selected ?? '(bỏ trống)'}</dd></div>
+                    <div><dt className="inline text-[var(--base-muted)]">Đáp án đúng: </dt><dd className="inline font-medium">{item.correct_answer}</dd></div>
+                    {item.explanation && <div><dt className="inline text-[var(--base-muted)]">Giải thích: </dt><dd className="inline">{item.explanation}</dd></div>}
+                  </dl>
+                </details>
+              </li>)}
+            </ol>
+          </section>
+          <button type="button" className="secondary-button" onClick={() => start()} disabled={busy}><RotateCcw size={15} aria-hidden="true" /> Làm lại bài kiểm tra</button>
+          <History summaries={summaries} current={attempt.attempt_id} onView={(id) => { setNotice(''); setAppliedLevel(''); showAttempt(id) }} />
         </div>
-        {!isLatest && <p className="mt-3 text-xs text-white/70">Đây là kết quả cũ; chỉ kết quả mới nhất mới dùng để cập nhật hồ sơ.</p>}
-      </section>
-      <p className="mt-3 text-xs leading-5 text-[var(--base-muted)]">{result.disclaimer}</p>
-
-      <section className="mt-6 rounded-[1.5rem] bg-white p-6">
-        <h2 className="text-lg font-semibold">Nhóm cần cải thiện</h2>
-        {result.weak_groups.length === 0 ? <p className="mt-2 text-sm text-[var(--base-muted)]">Không có nhóm nào dưới 60%.</p>
-          : <ul className="mt-3 space-y-2">{result.weak_groups.map((g) => <li key={`${g.level_code}-${g.category}`} className="flex justify-between rounded-xl bg-[var(--wrong-soft)] px-4 py-2.5 text-sm"><span>{categoryLabel(g.category)} {g.level_code}</span><span>{g.correct}/{g.total} ({g.percent}%)</span></li>)}</ul>}
-        <h2 className="mt-6 text-lg font-semibold">Chủ đề cần ôn</h2>
-        {result.missed_topics.length === 0 ? <p className="mt-2 text-sm text-[var(--base-muted)]">Không có.</p>
-          : <ul className="mt-3 flex flex-wrap gap-2">{result.missed_topics.map((t) => <li key={t} className="rounded-full bg-[var(--base-page)] px-3 py-1 text-xs">{t}</li>)}</ul>}
-      </section>
-
-      <section className="mt-6 rounded-[1.5rem] bg-white p-6">
-        <h2 className="text-lg font-semibold">Xem lại từng câu</h2>
-        <ol className="mt-3 space-y-2">
-          {result.review.map((item, index) => <li key={item.question_id}>
-            <details className="rounded-xl border border-[var(--base-border)] px-4 py-3">
-              <summary className="flex cursor-pointer items-start gap-2 text-sm">
-                {item.is_correct ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[var(--chat-accent)]" aria-label="Đúng" /> : <XCircle size={17} className="mt-0.5 shrink-0 text-[var(--wrong-text)]" aria-label="Chưa đúng" />}
-                <span>Câu {index + 1}: {item.prompt}</span>
-              </summary>
-              <dl className="mt-3 space-y-1 pl-6 text-sm">
-                <div><dt className="inline text-[var(--base-muted)]">Bạn chọn: </dt><dd className="inline">{item.selected ?? '(bỏ trống)'}</dd></div>
-                <div><dt className="inline text-[var(--base-muted)]">Đáp án đúng: </dt><dd className="inline font-medium">{item.correct_answer}</dd></div>
-                {item.explanation && <div><dt className="inline text-[var(--base-muted)]">Giải thích: </dt><dd className="inline">{item.explanation}</dd></div>}
-              </dl>
-            </details>
-          </li>)}
-        </ol>
-      </section>
-      <History summaries={summaries} current={attempt.attempt_id} onView={(id) => { setNotice(''); setAppliedLevel(''); showAttempt(id) }} />
+      </details>
     </div>
   }
 
-  return <div className="mx-auto max-w-3xl">{header}{messages}<button type="button" className="primary-button" onClick={() => start()}>Bắt đầu</button></div>
+  return <div className="mx-auto max-w-[30rem]">{header}{messages}<button type="button" className="brick-btn brick-btn--green" onClick={() => start()}>Bắt đầu</button></div>
+}
+
+/** Vòng điểm (mẫu KetQua): bậc gợi ý ở giữa, số câu đúng bên dưới. */
+function ScoreRing({ result }: { result: PlacementOutcome }) {
+  const { filled, circumference } = ringDash(result.score, result.max_score)
+  return <div className="onb-pop flex justify-center">
+    <svg role="img" aria-label={`Đúng ${result.score} trên ${result.max_score} câu`} width="180" height="180" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="var(--base-surface)" stroke="var(--base-border)" strokeWidth="12" />
+      <circle cx="60" cy="60" r="52" fill="none" stroke="var(--brick-green)" strokeWidth="12" strokeLinecap="round"
+        strokeDasharray={`${filled} ${circumference}`} transform="rotate(-90 60 60)" />
+      <text x="60" y="66" textAnchor="middle" fontFamily="'Baloo 2', sans-serif" fontWeight="800" fontSize="36" fill="var(--chat-strong)">{result.suggested_level_code}</text>
+      <text x="60" y="86" textAnchor="middle" fontSize="12" fontWeight="800" fill="var(--base-muted)">{result.score}/{result.max_score}</text>
+    </svg>
+  </div>
+}
+
+/** "Nên ôn trước": các nhóm dưới ngưỡng (API chỉ có điểm theo nhóm loại câu + bậc). */
+function WeakGroups({ result }: { result: PlacementOutcome }) {
+  return <section className="brick-card flex flex-col gap-3 p-[18px]">
+    <h2 className="font-display text-lg font-extrabold">Nên ôn trước</h2>
+    {result.weak_groups.length === 0 ? <p className="text-[15px] text-[var(--base-muted)]">Không có nhóm nào dưới 60%.</p>
+      : result.weak_groups.map((g) => <div key={`${g.level_code}-${g.category}`} className="flex flex-col gap-1.5">
+        <div className="flex justify-between gap-3 text-[15px]"><span>{categoryLabel(g.category)} {g.level_code}</span><strong>{g.correct}/{g.total}</strong></div>
+        <div aria-hidden="true" className="h-[9px] rounded-full bg-[var(--base-border)]">
+          <div className="h-[9px] rounded-full bg-[var(--brick-orange)]" style={{ width: `${g.percent}%` }} />
+        </div>
+      </div>)}
+  </section>
 }
 
 function History({ summaries, current, onView }: { summaries: PlacementAttemptSummary[]; current: string | null; onView: (id: string) => void }) {

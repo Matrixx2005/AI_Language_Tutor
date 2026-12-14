@@ -40,3 +40,18 @@ test('canApply, countAnswered, categoryLabel', () => {
   assert.equal(categoryLabel('vocabulary'), 'Từ vựng')
   assert.equal(categoryLabel('listening'), 'listening')
 })
+
+test('thanh 10 khối theo câu đang làm; vòng điểm theo tỉ lệ đúng; câu đầu tiên còn thiếu', async () => {
+  const { filledBlocks, ringDash, firstUnansweredIndex } = await import('../src/lib/placement.ts')
+  assert.equal(filledBlocks(0, 30), 1)
+  assert.equal(filledBlocks(2, 30), 1)
+  assert.equal(filledBlocks(3, 30), 2)
+  assert.equal(filledBlocks(29, 30), 10)
+  assert.equal(filledBlocks(0, 3), 4)
+  assert.equal(filledBlocks(0, 0), 0)
+  assert.deepEqual(ringDash(18, 30), { filled: 196, circumference: 327 }) // khớp mẫu KetQua (196 327)
+  assert.equal(ringDash(0, 0).filled, 0)
+  assert.equal(ringDash(40, 30).filled, 327)
+  assert.equal(firstUnansweredIndex({ a: 'x', c: 'y' }, ['a', 'b', 'c']), 1)
+  assert.equal(firstUnansweredIndex({ a: 'x' }, ['a']), -1)
+})
