@@ -70,7 +70,7 @@ def test_console_source_never_enables_html_or_contains_secrets():
         assert not re.search(r"AIza[0-9A-Za-z_-]{20,}", text), path
         assert "STREAMLIT_ACCESS_CODE\"," not in text.replace(" ", "") or path.name == "logic.py"
     # Chat và nguồn hiển thị qua plain() (escape), không st.markdown trực tiếp nội dung LLM.
-    chat = sources[APP_DIR / "pages" / "2_chat.py"]
+    chat = sources[APP_DIR / "views" / "2_chat.py"]
     assert "plain(m[\"content\"])" in chat and "plain(s[\"text\"])" in chat
 
 
@@ -105,7 +105,7 @@ def test_app_does_not_crash_when_backend_is_down(monkeypatch):
     monkeypatch.setenv("STREAMLIT_API_BASE_URL", "http://127.0.0.1:9/api/v1")  # cổng chết
     at = AppTest.from_file(str(APP_DIR / "app.py"), default_timeout=30).run()
     assert not at.exception and at.title[0].value == "Tài khoản"
-    at.switch_page("pages/7_he_thong.py").run()
+    at.switch_page("views/7_he_thong.py").run()
     assert not at.exception
     assert any("Không kết nối được backend" in e.value for e in at.error)
 
@@ -122,10 +122,10 @@ def test_new_exercise_pages_do_not_crash_when_backend_down(monkeypatch):
     monkeypatch.setenv("STREAMLIT_API_BASE_URL", "http://127.0.0.1:9/api/v1")
     at = AppTest.from_file(str(APP_DIR / "app.py"), default_timeout=30).run()
     at.session_state["token"] = "khong-hop-le"
-    for page in ("pages/8_bai_tap.py", "pages/9_loi_cua_toi.py", "pages/10_duyet_bai_tap.py", "pages/11_chat_luong_bai_tap.py"):
+    for page in ("views/8_bai_tap.py", "views/9_loi_cua_toi.py", "views/10_duyet_bai_tap.py", "views/11_chat_luong_bai_tap.py"):
         at.switch_page(page).run()
         assert not at.exception, page
-    at.switch_page("pages/10_duyet_bai_tap.py").run()
+    at.switch_page("views/10_duyet_bai_tap.py").run()
     assert any("STREAMLIT_ACCESS_CODE" in i.value for i in at.info)  # trang duyệt bị ẩn khi chưa có mã
 
 
@@ -144,7 +144,7 @@ def test_review_page_renders_queue_without_duplicate_widget_keys(monkeypatch):
     at.text_input[0].input("ma")
     at.button[0].click().run()
     at.session_state["token"] = "t"
-    at.switch_page("pages/10_duyet_bai_tap.py").run()
+    at.switch_page("views/10_duyet_bai_tap.py").run()
     assert not at.exception
     assert len(at.expander) == 2 and len([b for b in at.button if b.label in ("Duyệt", "Từ chối", "Sửa và duyệt")]) == 6
     assert not [t for t in at.text_input if "Người duyệt" in t.label]  # người duyệt lấy từ tài khoản
@@ -181,7 +181,7 @@ def test_dashboard_page_renders_metrics(monkeypatch):
 
     monkeypatch.setattr(api.ApiClient, "dashboard", lambda self: DASH)
     at = _logged_in_app(monkeypatch)
-    at.switch_page("pages/12_dashboard.py").run()
+    at.switch_page("views/12_dashboard.py").run()
     assert not at.exception
     labels = {m.label: m.value for m in at.metric}
     assert labels["Chuỗi ngày học"] == "3 ngày" and labels["Hôm nay"] == "4/10 bài" and labels["Đến hạn ôn hôm nay"] == "1"
@@ -198,9 +198,9 @@ def test_review_page_public_gemini_hides_llm_types_and_submits(monkeypatch):
     monkeypatch.setattr(api.ApiClient, "submit_exercise", lambda self, ex_id, text: sent.append((ex_id, text)) or
                         {"grading_status": "graded", "is_correct": True, "solution": {"correct_answers": ["am"]}})
     at = _logged_in_app(monkeypatch)
-    at.switch_page("pages/13_on_tap.py").run()
+    at.switch_page("views/13_on_tap.py").run()
     assert not at.exception
-    assert at.subheader[0].value.startswith("Trắc nghiệm") and "Đến hạn ôn" in at.caption[-1].value
+    assert at.subheader[0].value.startswith("Trắc nghiệm") and any("Đến hạn ôn" in c.value for c in at.caption)
     assert not at.text_input  # bài dịch (cần LLM) bị ẩn ở chế độ công khai + gemini
     at.radio[0].set_value("am").run()
     next(b for b in at.button if b.label == "Nộp").click().run()
@@ -213,7 +213,7 @@ def test_review_page_public_gemini_hides_llm_types_and_submits(monkeypatch):
 def test_new_week6_pages_do_not_crash_when_backend_down(monkeypatch):
     monkeypatch.setenv("STREAMLIT_API_BASE_URL", "http://127.0.0.1:9/api/v1")
     at = _logged_in_app(monkeypatch)
-    for page in ("pages/12_dashboard.py", "pages/13_on_tap.py"):
+    for page in ("views/12_dashboard.py", "views/13_on_tap.py"):
         at.switch_page(page).run()
         assert not at.exception, page
 
@@ -226,3 +226,13 @@ def test_web_url_only_accepts_safe_links():
     for bad in ("", "   ", "javascript:alert(1)", "http://example.com", "example.com", "https://a.com/\"><script>", "ftp://x.y"):
         assert logic.web_url({"STREAMLIT_WEB_URL": bad}) is None, bad
     assert logic.web_url({}) is None
+
+
+
+def test_pages_folder_is_not_auto_discovered():
+    """Thư mục pages/ làm Streamlit tự tạo menu + đường dẫn (/tai_khoan…) chạy thẳng trang, vượt cổng mã truy cập.
+    Các trang phải nằm ngoài pages/ và chỉ mở qua st.navigation đặt SAU access_gate()."""
+    assert not (APP_DIR / "pages").exists()
+    src = (APP_DIR / "app.py").read_text(encoding="utf-8")
+    assert src.index("\naccess_gate()") < src.index("st.navigation(")
+    assert all(p.startswith("views/") for p in __import__("re").findall(r'st\.Page\("([^"]+)"', src))

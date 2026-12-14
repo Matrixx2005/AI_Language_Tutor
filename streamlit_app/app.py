@@ -28,22 +28,24 @@ def access_gate() -> None:
     st.stop()
 
 
+# Các trang nằm ở views/ (KHÔNG phải pages/): thư mục pages/ khiến Streamlit tự tạo menu và đường dẫn riêng cho từng
+# file (vd. /tai_khoan) chạy thẳng trang, VƯỢT cổng mã truy cập. Mọi trang chỉ được mở qua st.navigation sau cổng.
 access_gate()
 
 pages = [
-    st.Page("pages/1_tai_khoan.py", title="Tài khoản", icon="👤", default=True),
-    st.Page("pages/2_chat.py", title="Chat", icon="💬"),
-    st.Page("pages/3_placement.py", title="Kiểm tra đầu vào", icon="📝"),
-    st.Page("pages/4_retrieval_lab.py", title="Retrieval Lab", icon="🔎"),
-    st.Page("pages/5_thi_nghiem.py", title="Thí nghiệm", icon="📊"),
-    st.Page("pages/6_corpus.py", title="Corpus", icon="📚"),
-    st.Page("pages/8_bai_tap.py", title="Bài tập", icon="✏️"),
-    st.Page("pages/9_loi_cua_toi.py", title="Lỗi của tôi", icon="📉"),
-    st.Page("pages/10_duyet_bai_tap.py", title="Duyệt bài tập", icon="✅"),
-    st.Page("pages/11_chat_luong_bai_tap.py", title="Chất lượng bài tập", icon="🧪"),
-    st.Page("pages/12_dashboard.py", title="Dashboard", icon="🏠"),
-    st.Page("pages/13_on_tap.py", title="Ôn tập hôm nay", icon="🔁"),
-    st.Page("pages/7_he_thong.py", title="Hệ thống", icon="⚙️"),
+    st.Page("views/1_tai_khoan.py", title="Tài khoản", icon="👤", default=True),
+    st.Page("views/2_chat.py", title="Chat", icon="💬"),
+    st.Page("views/3_placement.py", title="Kiểm tra đầu vào", icon="📝"),
+    st.Page("views/4_retrieval_lab.py", title="Retrieval Lab", icon="🔎"),
+    st.Page("views/5_thi_nghiem.py", title="Thí nghiệm", icon="📊"),
+    st.Page("views/6_corpus.py", title="Corpus", icon="📚"),
+    st.Page("views/8_bai_tap.py", title="Bài tập", icon="✏️"),
+    st.Page("views/9_loi_cua_toi.py", title="Lỗi của tôi", icon="📉"),
+    st.Page("views/10_duyet_bai_tap.py", title="Duyệt bài tập", icon="✅"),
+    st.Page("views/11_chat_luong_bai_tap.py", title="Chất lượng bài tập", icon="🧪"),
+    st.Page("views/12_dashboard.py", title="Dashboard", icon="🏠"),
+    st.Page("views/13_on_tap.py", title="Ôn tập hôm nay", icon="🔁"),
+    st.Page("views/7_he_thong.py", title="Hệ thống", icon="⚙️"),
 ]
 with st.sidebar:
     # Web học đầy đủ (React: Học, Bài hôm nay, lượt 5 bài, Khám phá…) — bảng điều khiển này chỉ là công cụ thử API.
