@@ -3,10 +3,11 @@
 Chạy: streamlit run streamlit_app/app.py --server.address 127.0.0.1 --server.port 8501
 Lớp mỏng: mọi nghiệp vụ qua REST API (streamlit_app/api.py); riêng Retrieval Lab import backend/app/retrieval.
 Cổng mã truy cập (STREAMLIT_ACCESS_CODE) chặn MỌI trang; STREAMLIT_PUBLIC_MODE=true ẩn cấu hình và chặn Gemini.
+STREAMLIT_WEB_URL (tùy chọn): link web học đầy đủ (React), hiện nút ở thanh bên.
 """
 import streamlit as st
 
-from logic import access_code_required, check_access_code, public_mode
+from logic import access_code_required, check_access_code, public_mode, web_url
 
 st.set_page_config(page_title="AI Language Tutor — Console", page_icon="📘", layout="wide")
 
@@ -45,6 +46,11 @@ pages = [
     st.Page("pages/7_he_thong.py", title="Hệ thống", icon="⚙️"),
 ]
 with st.sidebar:
+    # Web học đầy đủ (React: Học, Bài hôm nay, lượt 5 bài, Khám phá…) — bảng điều khiển này chỉ là công cụ thử API.
+    full_web = web_url()
+    if full_web:
+        st.link_button("🌐 Mở web học đầy đủ", full_web, width="stretch")
+        st.caption("Web học đầy đủ có trang Học, Bài hôm nay, lượt 5 bài và Khám phá. Đăng ký ở đó cần mã mời.")
     if public_mode():
         st.caption("Chế độ công khai: chỉ cho phép LLM giả lập (fake); cấu hình bị ẩn.")
     st.caption("Đã đăng nhập" if st.session_state.get("token") else "Chưa đăng nhập")

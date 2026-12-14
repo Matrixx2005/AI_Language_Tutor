@@ -110,6 +110,17 @@ def chat_allowed(is_public: bool, llm_provider: str | None) -> tuple[bool, str]:
                    "Chat bị chặn để không tiêu hạn mức Gemini; hãy chạy backend với LLM_PROVIDER=fake.")
 
 
+def web_url(env: Mapping[str, str] | None = None) -> str | None:
+    """Link web học đầy đủ (giao diện React) để hiện nút "Mở web học đầy đủ". Chỉ nhận https://, hoặc http:// trên máy
+    (127.0.0.1/localhost); giá trị khác (javascript:, thiếu giao thức…) → None, không hiện nút."""
+    env = os.environ if env is None else env
+    url = (env.get("STREAMLIT_WEB_URL") or "").strip()
+    if re.fullmatch(r"https://[A-Za-z0-9.-]+(?::\d+)?(?:/[^\s<>\"']*)?", url) or re.fullmatch(
+            r"http://(?:127\.0\.0\.1|localhost)(?::\d+)?(?:/[^\s<>\"']*)?", url):
+        return url.rstrip("/")
+    return None
+
+
 def api_base_url(env: Mapping[str, str] | None = None) -> str:
     env = os.environ if env is None else env
     return (env.get("STREAMLIT_API_BASE_URL") or DEFAULT_API_BASE_URL).rstrip("/")

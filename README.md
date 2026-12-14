@@ -356,6 +356,7 @@ Console đọc **biến môi trường của shell**, không đọc `.env`. Có 
 | `STREAMLIT_API_BASE_URL` | `http://127.0.0.1:8000/api/v1` | Địa chỉ API mà console gọi |
 | `STREAMLIT_ACCESS_CODE` | (trống = tắt) | Bắt nhập mã trước **mọi** trang (so sánh hằng thời gian). Không đặt mã trong mã nguồn hay Git |
 | `STREAMLIT_PUBLIC_MODE` | `false` | `true`: chặn chat nếu backend đang dùng Gemini, ẩn cấu hình ở trang Hệ thống |
+| `STREAMLIT_WEB_URL` | (trống = ẩn nút) | Link web học đầy đủ (React); có thì thanh bên hiện nút "Mở web học đầy đủ". Chỉ nhận `https://` (hoặc `http://127.0.0.1`/`localhost`) |
 
 ```powershell
 $env:STREAMLIT_ACCESS_CODE = "<mã bạn tự đặt>"; $env:STREAMLIT_PUBLIC_MODE = "true"

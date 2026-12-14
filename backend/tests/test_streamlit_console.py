@@ -216,3 +216,13 @@ def test_new_week6_pages_do_not_crash_when_backend_down(monkeypatch):
     for page in ("pages/12_dashboard.py", "pages/13_on_tap.py"):
         at.switch_page(page).run()
         assert not at.exception, page
+
+
+def test_web_url_only_accepts_safe_links():
+    """Nút "Mở web học đầy đủ": chỉ https:// hoặc http:// trên máy; không có / giá trị lạ → không hiện nút."""
+    ok = "https://scope-excellent-parameter-duncan.trycloudflare.com/"
+    assert logic.web_url({"STREAMLIT_WEB_URL": ok}) == ok.rstrip("/")
+    assert logic.web_url({"STREAMLIT_WEB_URL": "http://127.0.0.1:5173"}) == "http://127.0.0.1:5173"
+    for bad in ("", "   ", "javascript:alert(1)", "http://example.com", "example.com", "https://a.com/\"><script>", "ftp://x.y"):
+        assert logic.web_url({"STREAMLIT_WEB_URL": bad}) is None, bad
+    assert logic.web_url({}) is None
