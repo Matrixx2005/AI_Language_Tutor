@@ -10,6 +10,7 @@ import { BookOpen, Check, Compass, Flame, Play, Sparkles } from 'lucide-react'
 import { api } from '../api/client'
 import { DictationPanel } from '../components/DictationPanel'
 import { MascotSlot } from '../components/MascotSlot'
+import { PlacementReminderCard } from '../components/PlacementReminderCard'
 import { useQuickCard } from '../components/QuickCardArea'
 import { TodayCard } from '../components/TodayCard'
 import { WeeklyLetterCard } from '../components/WeeklyLetterCard'
@@ -110,6 +111,9 @@ export function LearnPage() {
           <p className="text-sm muted-text">Mỗi ngày một chút: làm Bài hôm nay, rồi học tiếp theo đường học của bạn.</p>
         </div>
       </header>
+
+      {/* Mẫu C: nhắc làm bài kiểm tra đầu vào (người lớn/teen chưa dùng kết quả); ẩn được. */}
+      <PlacementReminderCard />
 
       {dashboard && strip.length > 0 && (
         <section aria-label="Bảy ngày gần đây" className="feature-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
