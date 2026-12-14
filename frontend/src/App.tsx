@@ -17,6 +17,7 @@ import { PracticeSetPage } from './pages/PracticeSetPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { ReviewPage } from './pages/ReviewPage'
+import { WelcomePage } from './pages/WelcomePage'
 
 // Tách chunk riêng cho trang đăng nhập/đăng ký để đo dung lượng và tải nhanh khi chưa đăng nhập.
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })))
@@ -30,6 +31,7 @@ export default function App() {
     <Route path="/register" element={<Suspense fallback={null}><AuthPage defaultMode="register" /></Suspense>} />
     <Route path="/privacy" element={<PrivacyPage />} />
     <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+    <Route path="/welcome" element={<ProtectedRoute><WelcomePage /></ProtectedRoute>} />
     <Route path="/buddy" element={<ProtectedRoute><BuddyPickerPage /></ProtectedRoute>} />
     <Route path="/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
     <Route path="/placement" element={<ProtectedRoute><PlacementPage /></ProtectedRoute>} />

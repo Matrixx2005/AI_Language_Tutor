@@ -28,6 +28,7 @@ import {
 } from '../lib/auth'
 import { messageForCode } from '../lib/apiErrors'
 import { useBuddy } from '../lib/buddy'
+import { afterRegisterPath } from '../lib/onboarding'
 import { IDLE_LONG_MS, REACTION_MS } from '../lib/mascot'
 import { formatWait } from '../lib/time'
 
@@ -208,11 +209,13 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
           age_group: ageGroup,
           ...(inviteRequired ? { invite_code: inviteCode.trim() } : {}),
         })
+        const nextPath = afterRegisterPath(ageGroup)
         setPassword('')
         setAgeGroup('')
         setInviteCode('')
         setStatusNotice('Tài khoản đã được tạo! Hãy đăng nhập để chọn bạn đồng hành và vào học.')
-        switchMode('login', false, '/buddy?first=1')
+        // Người lớn/teen: /welcome (chọn bậc → bạn đồng hành → mời kiểm tra). Bé: chọn bạn đồng hành rồi vào học.
+        switchMode('login', false, nextPath)
       }
     } catch (caught) {
       const errObj = caught instanceof ApiRequestError

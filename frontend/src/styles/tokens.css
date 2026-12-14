@@ -245,6 +245,27 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
   .buddy-animated { animation: none !important; transform: none !important; }
 }
 
+/* ---------- Chào mừng + kiểm tra đầu vào (mẫu B + C) ---------- */
+@keyframes onb-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes onb-pop { 0% { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+.onb-up { animation: onb-up .5s ease-out both; }
+.onb-pop { animation: onb-pop .5s ease-out both; }
+.onb-shell { display: flex; flex-direction: column; gap: 1rem; max-width: 30rem; margin: 0 auto; min-height: calc(100vh - 8rem); }
+.onb-steps { display: flex; gap: .5rem; }
+.onb-steps > span { height: 10px; width: 10px; border-radius: 9px; background: var(--base-border); }
+.onb-steps > span.is-done { background: var(--brick-green); }
+.onb-steps > span.is-current { width: 36px; background: var(--brick-green); }
+/* Thẻ chọn (bậc, đáp án): nút thật, aria-pressed quyết định màu. */
+.choice-card {
+  width: 100%; min-height: 76px; border-radius: 20px; cursor: pointer; font-family: inherit; color: var(--base-text);
+  border: 3px solid var(--base-border); background: var(--base-surface); box-shadow: 0 5px 0 var(--base-border);
+  transition: transform .15s, background-color .2s, border-color .2s;
+}
+.choice-card:hover { transform: translateY(-2px); }
+.choice-card:active { transform: translateY(3px); }
+.choice-card[aria-pressed="true"] { border-color: var(--brick-green); background: var(--chat-soft); box-shadow: 0 5px 0 var(--brick-green-shadow); }
+.choice-card:focus-visible { outline: 4px solid var(--base-text); outline-offset: 3px; }
+
 /* ---------- Khung ứng dụng Tuần 11: sidebar 232px / tab đáy <900px ---------- */
 /* H2: chiều cao tab đáy (chưa gồm safe-area) — dùng chung cho tab đáy, khung soạn Chat và khoảng cuộn để chúng không lệch nhau. */
 :root { --bottom-tabs-h: 5.75rem; }
