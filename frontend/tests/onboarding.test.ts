@@ -37,8 +37,8 @@ test('PATCH chỉ gồm trường đã chọn và khác giá trị cũ; "Mình c
 })
 
 test('thẻ tóm tắt mẫu B: lựa chọn vừa chọn, chưa chọn thì giá trị đang dùng, không có thì bỏ', () => {
-  assert.deepEqual(summaryChips({ reached: 5, level: 'A2', goal: 'Giao tiếp', daily: 5 }, profile), ['Trình độ A2', 'Giao tiếp', '5 câu/ngày'])
-  assert.deepEqual(summaryChips({ reached: 5, level: '?' }, profile), ['Chưa biết trình độ', 'Luyện thi IELTS', '10 câu/ngày'])
+  assert.deepEqual(summaryChips({ reached: 5, level: 'A2', goal: 'Giao tiếp', daily: 5 }, profile), ['Trình độ A2', 'Giao tiếp', '5 bài/ngày'])
+  assert.deepEqual(summaryChips({ reached: 5, level: '?' }, profile), ['Chưa biết trình độ', 'Luyện thi IELTS', '10 bài/ngày'])
   assert.deepEqual(summaryChips({ reached: 5 }, { current_level_code: 'A1', learning_goal: null }), ['Trình độ A1'])
 })
 

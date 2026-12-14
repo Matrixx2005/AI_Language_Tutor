@@ -117,7 +117,7 @@ export function summaryChips(choices: WelcomeChoices, profile: ProfileLike): str
   const goal = choices.goal ?? profile.learning_goal
   if (goal) chips.push(goal)
   const daily = choices.daily ?? profile.daily_goal
-  if (daily) chips.push(`${daily} câu/ngày`)
+  if (daily) chips.push(`${daily} bài/ngày`)
   return chips
 }
 

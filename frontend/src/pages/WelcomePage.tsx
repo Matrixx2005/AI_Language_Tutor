@@ -1,6 +1,6 @@
 /**
  * Luồng người mới (/welcome) theo docs/design/onboarding-day-du.zip:
- * 1 Main (bậc) → 2 MucTieu (mục tiêu) → 3 MoiNgay (số câu mỗi ngày) → 4 RiengTu (dữ liệu gửi cho AI)
+ * 1 Main (bậc) → 2 MucTieu (mục tiêu) → 3 MoiNgay (số bài mỗi ngày) → 4 RiengTu (dữ liệu gửi cho AI)
  * → /buddy?first=1 (có sẵn) → 5 MauB (bạn đồng hành mời làm bài, kèm 3 lựa chọn vừa chọn).
  * Lưu bằng PATCH /profile/me sẵn có (current_level_code, learning_goal, daily_goal); chưa chọn thì không ghi đè.
  * Bước nằm trên URL (?step=n) + bước xa nhất đã tới lưu theo phiên → tải lại không nhảy bước sai.
@@ -181,21 +181,21 @@ export function WelcomePage() {
     )
   }
 
-  // ---------- Bước 3 (MoiNgay): số câu mỗi ngày ----------
+  // ---------- Bước 3 (MoiNgay): số bài mỗi ngày ----------
   if (step === 3) {
     const selected = choices.daily ?? (DAILY_OPTIONS.some((o) => o.value === profile.daily_goal) ? profile.daily_goal : undefined)
     const shown = choices.daily ?? profile.daily_goal ?? 10
     return (
       <div className="onb-shell" data-feature="learn">
         <StepDots step={3} total={WELCOME_STEPS} />
-        {title('Mỗi ngày bạn làm mấy câu?')}
+        {title('Mỗi ngày bạn làm mấy bài?')}
         <div className="onb-pop flex justify-center">
           <div aria-live="polite" className="flex size-[190px] flex-col items-center justify-center rounded-full border-[14px] border-[var(--brick-green)] bg-[var(--base-surface)] shadow-[0_6px_0_var(--brick-green-shadow)]">
             <strong className="font-display text-[64px] font-extrabold leading-none">{shown}</strong>
-            <span className="text-sm font-extrabold">câu mỗi ngày</span>
+            <span className="text-sm font-extrabold">bài mỗi ngày</span>
           </div>
         </div>
-        <div role="group" aria-label="Số câu" className="grid grid-cols-3 gap-3">
+        <div role="group" aria-label="Số bài" className="grid grid-cols-3 gap-3">
           {DAILY_OPTIONS.map((o, k) => (
             <div key={o.value} className="onb-up" style={{ animationDelay: `${0.1 * (k + 1)}s` }}>
               <button type="button" aria-pressed={selected === o.value} onClick={() => choose({ daily: o.value })}
