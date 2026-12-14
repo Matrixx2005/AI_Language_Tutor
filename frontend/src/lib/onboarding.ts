@@ -31,9 +31,94 @@ export const LEVEL_SHORT_LABELS: Record<string, string> = {
 
 export const UNKNOWN_LEVEL = '?'
 
-/** Bước của /welcome: 1 = chọn bậc, 3 = mời làm bài (bước 2 là /buddy). */
-export function welcomeStep(raw: string | null): 1 | 3 {
-  return raw === '3' ? 3 : 1
+/** /welcome có 5 bước: 1 bậc · 2 mục tiêu · 3 mỗi ngày · 4 riêng tư · (/buddy?first=1) · 5 mời làm bài. */
+export const WELCOME_STEPS = 5
+
+export function welcomeStep(raw: string | null): number {
+  const n = Number(raw)
+  return Number.isInteger(n) && n >= 1 && n <= WELCOME_STEPS ? n : 1
+}
+
+/** Không cho mở bước chưa tới (vd. gõ ?step=5 khi mới bắt đầu); tải lại trang thì giữ nguyên bước đang ở. */
+export function allowedStep(requested: number, reached: number): number {
+  return Math.min(requested, Math.max(1, reached))
+}
+
+/** Mục tiêu (mẫu MucTieu). Lưu vào learning_goal (chữ tự do sẵn có) bằng nhãn tiếng Việt. */
+export const GOAL_OPTIONS = [
+  { label: 'Giao tiếp', hint: 'hằng ngày' },
+  { label: 'Du lịch', hint: 'hỏi đường, gọi món' },
+  { label: 'Học ở trường', hint: 'ngữ pháp, bài thi' },
+  { label: 'Công việc', hint: 'email, họp ngắn' },
+] as const
+
+/** Mục tiêu mỗi ngày (mẫu MoiNgay). Lưu vào daily_goal (1–50). */
+export const DAILY_OPTIONS = [
+  { value: 5, label: 'Nhẹ nhàng' },
+  { value: 10, label: 'Đều đặn' },
+  { value: 20, label: 'Quyết tâm' },
+] as const
+
+/** Lựa chọn người dùng đã CHẠM vào trong lượt chào mừng này (chưa chạm = không ghi đè giá trị cũ). */
+export interface WelcomeChoices {
+  level?: string
+  goal?: string
+  daily?: number
+  privacyRead?: boolean
+  /** Bước xa nhất đã được phép mở. */
+  reached: number
+}
+
+const WIZARD_KEY = 'alt_welcome_choices'
+
+export function readChoices(userId: string): WelcomeChoices {
+  try {
+    const raw = globalThis.sessionStorage?.getItem(`${WIZARD_KEY}:${userId}`)
+    const parsed = raw ? (JSON.parse(raw) as Partial<WelcomeChoices>) : {}
+    const out: WelcomeChoices = { reached: Number.isInteger(parsed.reached) ? Math.min(Math.max(parsed.reached as number, 1), WELCOME_STEPS) : 1 }
+    if (typeof parsed.level === 'string') out.level = parsed.level
+    if (typeof parsed.goal === 'string') out.goal = parsed.goal
+    if (typeof parsed.daily === 'number') out.daily = parsed.daily
+    if (parsed.privacyRead === true) out.privacyRead = true
+    return out
+  } catch {
+    return { reached: 1 }
+  }
+}
+
+export function saveChoices(userId: string, next: WelcomeChoices): void {
+  try {
+    globalThis.sessionStorage?.setItem(`${WIZARD_KEY}:${userId}`, JSON.stringify(next))
+  } catch {
+    // sessionStorage bị chặn: vẫn đi tiếp được, chỉ mất khả năng giữ bước khi tải lại
+  }
+}
+
+interface ProfileLike {
+  current_level_code: string
+  learning_goal: string | null
+  daily_goal?: number
+}
+
+/** Những gì cần PATCH /profile/me: chỉ trường người dùng đã chọn và khác giá trị hiện có. */
+export function profilePatch(choices: WelcomeChoices, profile: ProfileLike): { current_level_code?: string; learning_goal?: string; daily_goal?: number } {
+  const patch: { current_level_code?: string; learning_goal?: string; daily_goal?: number } = {}
+  if (choices.level && choices.level !== UNKNOWN_LEVEL && choices.level !== profile.current_level_code) patch.current_level_code = choices.level
+  if (choices.goal && choices.goal !== profile.learning_goal) patch.learning_goal = choices.goal
+  if (choices.daily && choices.daily !== profile.daily_goal) patch.daily_goal = choices.daily
+  return patch
+}
+
+/** 3 thẻ tóm tắt ở mẫu B: lựa chọn vừa chọn; chưa chọn thì giá trị đang dùng; không có gì thì bỏ thẻ đó. */
+export function summaryChips(choices: WelcomeChoices, profile: ProfileLike): string[] {
+  const chips: string[] = []
+  const level = choices.level ?? profile.current_level_code
+  chips.push(level === UNKNOWN_LEVEL ? 'Chưa biết trình độ' : `Trình độ ${level}`)
+  const goal = choices.goal ?? profile.learning_goal
+  if (goal) chips.push(goal)
+  const daily = choices.daily ?? profile.daily_goal
+  if (daily) chips.push(`${daily} câu/ngày`)
+  return chips
 }
 
 interface AttemptLike {

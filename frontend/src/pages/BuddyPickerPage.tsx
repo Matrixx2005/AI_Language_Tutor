@@ -2,11 +2,11 @@
  * Màn hình "Chọn bạn đồng hành" (/buddy — Tuần 11 Mục 5.4).
  * - Trái: sân khấu với nhân vật lớn + bong bóng "Mình là <tên>!"
  * - Phải: 3 bước: (1) chọn bạn (3 thẻ đúng màu đang chọn), (2) chọn màu (6 nút vuông), (3) đặt tên (≤ 14 ký tự).
- * - Nút "Ngẫu nhiên" và "Chọn bạn này" → gọi PATCH /me/buddy, lưu và về /learn (lần đầu ?first=1: sang /welcome?step=3).
+ * - Nút "Ngẫu nhiên" và "Chọn bạn này" → gọi PATCH /me/buddy, lưu và về /learn (lần đầu ?first=1: sang /welcome?step=5, có nút Quay lại bước 4).
  */
 import { useState, type FormEvent } from 'react'
 import { Shuffle, Sparkles } from 'lucide-react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ApiRequestError, api } from '../api/client'
 import { AnimatedBuddy } from '../components/buddy/AnimatedBuddy'
 import {
@@ -17,7 +17,6 @@ import {
   type BuddyColor,
   type BuddyKind,
 } from '../components/buddy/Buddy'
-import { StepDots } from '../components/StepDots'
 import { BrickButton, BrickCard, BrickInput, SpeechBubble } from '../components/ui'
 import { readStoredBuddy, saveStoredBuddy } from '../lib/buddy'
 
@@ -27,7 +26,7 @@ const MAX_NAME_LEN = 14
 
 export function BuddyPickerPage() {
   const navigate = useNavigate()
-  // ?first=1: bước 2/3 của /welcome (chỉ người lớn/teen mới tới đây với cờ này) → lưu xong sang lời mời làm bài.
+  // ?first=1: nằm giữa bước 4 (Riêng tư) và bước 5 (lời mời) của /welcome (chỉ người lớn/teen tới đây với cờ này).
   const firstRun = useSearchParams()[0].get('first') === '1'
   const initial = readStoredBuddy()
   const [kind, setKind] = useState<BuddyKind>(initial.kind)
@@ -80,7 +79,7 @@ export function BuddyPickerPage() {
         color: updated.buddy_color ?? color,
         name: updated.buddy_name ?? trimmed,
       })
-      navigate(firstRun ? '/welcome?step=3' : '/learn', { replace: true })
+      navigate(firstRun ? '/welcome?step=5' : '/learn', { replace: true })
     } catch (caught) {
       if (caught instanceof ApiRequestError) {
         setError(caught.message)
@@ -95,7 +94,6 @@ export function BuddyPickerPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6" data-feature="chat">
       <header>
-        {firstRun && <div className="mb-3"><StepDots step={2} /></div>}
         <h1 className="text-3xl font-extrabold tracking-tight text-[var(--base-text)] sm:text-4xl">
           Chọn bạn đồng hành
         </h1>
@@ -201,6 +199,11 @@ export function BuddyPickerPage() {
                 {busy ? 'Đang lưu…' : 'Chọn bạn này'}
               </BrickButton>
             </div>
+            {firstRun && (
+              <div className="flex justify-center">
+                <Link to="/welcome?step=4" className="inline-touch-link font-display font-extrabold text-[var(--base-muted)] underline">Quay lại</Link>
+              </div>
+            )}
           </form>
         </BrickCard>
       </div>
