@@ -4,8 +4,9 @@ Admin tải đề bằng Excel, tự duyệt rồi xuất bản. Học viên tee
 
 ## Mở trang quản lý
 
-1. Đăng ký một tài khoản trên web học (chỉ cần một lần). Tài khoản này sẽ là admin.
-2. Bấm đúp `quan_ly_de.bat` ở thư mục dự án và nhập email của tài khoản đó.
+1. Bấm đúp `quan_ly_de.bat` ở thư mục dự án và nhập email admin.
+2. Nếu email chưa có tài khoản, gõ `c` để tạo rồi đặt mật khẩu ngay trong cửa sổ lệnh (chỉ cần một lần).
+   Email đã đăng ký trên web học thì dùng luôn, mật khẩu giữ nguyên.
 3. Trang quản lý mở ở http://127.0.0.1:8501. Nhập **mã truy cập** hiện trong cửa sổ lệnh.
 4. Đăng nhập ở trang **Tài khoản**, rồi mở trang **Đề luyện**.
 

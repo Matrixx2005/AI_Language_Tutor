@@ -45,7 +45,7 @@ function Invoke-Docker([string[]]$DockerArgs) {
 
 # 0) Chế độ quản lý đề: quyền admin và mã truy cập chỉ có hiệu lực cho các cửa sổ mở lần này (biến môi trường, không sửa .env)
 if ($Admin) {
-    while ($AdminEmail -notmatch '^[^\s,@]+@[^\s,@]+\.[^\s,@]+$') { $AdminEmail = (Read-Host 'Email tài khoản admin (tài khoản đã đăng ký trên web học)').Trim() }
+    while ($AdminEmail -notmatch '^[^\s,@]+@[^\s,@]+\.[^\s,@]+$') { $AdminEmail = (Read-Host 'Email admin (chưa có tài khoản thì tạo ở bước sau)').Trim() }
     if ((Test-Port 8000) -or (Test-Port 8501)) {
         Write-Host 'Backend hoặc Streamlit đang chạy từ trước nên chưa có quyền admin.' -ForegroundColor Yellow
         if ((Read-Host 'Tắt và mở lại hai dịch vụ này? (c/k)') -notmatch '^[cCyY]') { throw 'Đã hủy. Chạy stop.bat rồi mở lại quan_ly_de.bat.' }
@@ -80,6 +80,13 @@ if ($dockerCode -ne 0) {
 Write-Step 'Khởi động PostgreSQL + Qdrant (docker compose)'
 $composeCode = Invoke-Docker @('compose', 'up', '-d', '--wait')
 if ($composeCode -ne 0) { throw 'docker compose up thất bại (xem thông báo ở trên).' }
+
+# 2b) Quản lý đề: email chưa có tài khoản thì tạo ngay tại đây (cần PostgreSQL đã chạy)
+if ($Admin) {
+    Write-Step 'Kiểm tra tài khoản admin'
+    & $Python (Join-Path $Root 'scripts\create_admin.py') $AdminEmail
+    if ($LASTEXITCODE -ne 0) { throw 'Chưa có tài khoản admin. Mở lại quan_ly_de.bat để thử lại.' }
+}
 
 # 3) Backend
 if (Test-Port 8000) { Write-Step 'Backend đã chạy ở cổng 8000 — bỏ qua' }
