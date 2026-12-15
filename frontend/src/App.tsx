@@ -22,6 +22,8 @@ import { WelcomePage } from './pages/WelcomePage'
 // Tách chunk riêng cho trang đăng nhập/đăng ký để đo dung lượng và tải nhanh khi chưa đăng nhập.
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })))
 // Tuần 13 (sau đăng ký): Giáo viên ảo tách chunk riêng, chỉ tải khi mở /teacher.
+const ExamsPage = lazy(() => import('./pages/ExamsPage').then((m) => ({ default: m.ExamsPage })))
+const ExamAttemptPage = lazy(() => import('./pages/ExamAttemptPage').then((m) => ({ default: m.ExamAttemptPage })))
 const TeacherPage = lazy(() => import('./pages/TeacherPage').then((m) => ({ default: m.TeacherPage })))
 
 export default function App() {
@@ -40,6 +42,8 @@ export default function App() {
     <Route path="/explore" element={<ProtectedRoute><ExplorePage /></ProtectedRoute>} />
     <Route path="/practice" element={<ProtectedRoute><PracticeSetPage /></ProtectedRoute>} />
     <Route path="/review" element={<ProtectedRoute><ReviewPage /></ProtectedRoute>} />
+    <Route path="/exams" element={<ProtectedRoute><Suspense fallback={null}><ExamsPage /></Suspense></ProtectedRoute>} />
+    <Route path="/exams/:attemptId" element={<ProtectedRoute><Suspense fallback={null}><ExamAttemptPage /></Suspense></ProtectedRoute>} />
     <Route path="/packs" element={<ProtectedRoute><PacksListPage /></ProtectedRoute>} />
     <Route path="/packs/:packId" element={<ProtectedRoute><PackDetailPage /></ProtectedRoute>} />
     <Route path="/packs/:packId/print" element={<ProtectedRoute><PackPrintPage /></ProtectedRoute>} />

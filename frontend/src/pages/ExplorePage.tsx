@@ -1,12 +1,12 @@
 /**
  * Khám phá (Tuần 14 – C): mọi chỗ học thêm gom một nơi.
- * Ô: Chủ điểm, Từ vựng, Chép chính tả, Gói bài, Giáo viên ảo (chỉ khi máy chủ bật), Lỗi của tôi, Tiến bộ.
+ * Ô: Chủ điểm, Từ vựng, Chép chính tả, Gói bài, Luyện đề (không hiện với tài khoản trẻ em), Giáo viên ảo (chỉ khi máy chủ bật), Lỗi của tôi, Tiến bộ.
  * Ô nào không có nội dung cho người này (ví dụ nhóm bé khi nội dung chưa duyệt) thì ghi "Đang chuẩn bị", không dẫn vào trang trống.
  * Gợi ý bài và Chủ đề trẻ em chuyển từ trang Học sang đây, giữ nguyên hành vi.
  */
 import { useEffect, useState, type ComponentType } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { BarChart3, BookMarked, BookOpenText, Compass, Ear, GraduationCap, Map, SearchCheck } from 'lucide-react'
+import { BarChart3, BookMarked, BookOpenText, ClipboardList, Compass, Ear, GraduationCap, Map, SearchCheck } from 'lucide-react'
 import { api } from '../api/client'
 import { useQuickCard } from '../components/QuickCardArea'
 import { isTopicIconName, TopicBlockSvg } from '../components/buddy/TopicBlockSvg'
@@ -35,6 +35,8 @@ function useContentAvailability() {
   const [vocab, setVocab] = useState<Availability>(null)
   const [dictation, setDictation] = useState<Availability>(null)
   const [packs, setPacks] = useState<Availability>(null)
+  /** null = chưa biết hoặc máy chủ không cho (tài khoản trẻ em) → không hiện ô. */
+  const [exams, setExams] = useState<Availability>(null)
   useEffect(() => {
     let active = true
     const set = (fn: (v: Availability) => void) => (v: Availability) => { if (active) fn(v) }
@@ -48,15 +50,18 @@ function useContentAvailability() {
     api.listPacks()
       .then((list) => set(setPacks)(Array.isArray(list) && list.length > 0))
       .catch(() => set(setPacks)(null))
+    Promise.resolve(api.listExams?.())
+      .then((list) => set(setExams)(Array.isArray(list) ? list.length > 0 : null))
+      .catch(() => set(setExams)(null))
     return () => { active = false }
   }, [])
-  return { vocab, dictation, packs }
+  return { vocab, dictation, packs, exams }
 }
 
 export function ExplorePage() {
   const navigate = useNavigate()
   const teacher = useTeacherFeature()
-  const { vocab, dictation, packs } = useContentAvailability()
+  const { vocab, dictation, packs, exams } = useContentAvailability()
   const [recommendations, setRecommendations] = useState<LessonRecommendationItem[]>([])
   const [kidsTopics, setKidsTopics] = useState<KidsTopicItem[]>([])
   const startTopic = (lessonId: string) => navigate(lessonPathForTopic(lessonId))
@@ -78,6 +83,7 @@ export function ExplorePage() {
     { id: 'vocab', to: '/review?tab=vocab', title: 'Từ vựng', desc: 'Thẻ từ lật, nghe phát âm, ví dụ thật.', Icon: BookMarked, available: vocab },
     { id: 'dictation', to: '/learn?tab=dictation', title: 'Chép chính tả', desc: 'Nghe câu tiếng Anh và chép lại.', Icon: Ear, available: dictation },
     { id: 'packs', to: '/packs', title: 'Gói bài', desc: 'Truyện và hội thoại ngắn kèm câu đố.', Icon: BookOpenText, available: packs },
+    ...(exams !== null ? [{ id: 'exams', to: '/exams', title: 'Luyện đề', desc: 'Đề A1, A2, B1 — tự chọn trình độ.', Icon: ClipboardList, available: exams }] : []),
     ...(teacher ? [{ id: 'teacher', to: '/teacher', title: 'Giáo viên ảo', desc: 'Nói chuyện theo tình huống.', Icon: GraduationCap, available: true as Availability }] : []),
     { id: 'errors', to: '/errors', title: 'Lỗi của tôi', desc: 'Lỗi hay gặp và cách luyện lại.', Icon: SearchCheck, available: true },
     { id: 'progress', to: '/dashboard', title: 'Tiến bộ', desc: 'Biểu đồ, chuỗi ngày, mục tiêu.', Icon: BarChart3, available: true },

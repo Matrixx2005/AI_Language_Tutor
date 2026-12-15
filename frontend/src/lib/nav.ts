@@ -36,7 +36,7 @@ export const MORE_NAV: MoreAction[] = [
 /** Trang con thuộc mục chính nào (để tô đúng mục khi đang ở trang không có trên thanh). */
 const NAV_PARENT: Record<string, string> = {
   '/lesson': '/learn', '/practice': '/learn',
-  '/packs': '/explore', '/teacher': '/explore', '/dashboard': '/explore', '/errors': '/explore',
+  '/exams': '/explore', '/packs': '/explore', '/teacher': '/explore', '/dashboard': '/explore', '/errors': '/explore',
 }
 
 function matches(pathname: string, to: string): boolean {

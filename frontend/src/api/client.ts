@@ -475,6 +475,33 @@ class ApiClient {
   listKidsTopics() {
     return this.request<{ items: import('../types').KidsTopicItem[] }>('/kids-topics')
   }
+
+  // ---------- Đề luyện ----------
+
+  listExams() {
+    return this.request<import('../types').ExamPaper[]>('/exams/papers')
+  }
+
+  /** Bắt đầu làm đề; đang có bài dở thì máy chủ trả lại đúng bài đó. */
+  startExam(paperId: string) {
+    return this.request<import('../types').ExamAttempt>(`/exams/papers/${encodeURIComponent(paperId)}/attempts`, { method: 'POST' })
+  }
+
+  getExamAttempt(attemptId: string) {
+    return this.request<import('../types').ExamAttempt>(`/exams/attempts/${encodeURIComponent(attemptId)}`)
+  }
+
+  saveExamAnswers(attemptId: string, answers: Record<string, string>) {
+    return this.request<void>(`/exams/attempts/${encodeURIComponent(attemptId)}/answers`, { method: 'PATCH', body: JSON.stringify({ answers }) })
+  }
+
+  submitExam(attemptId: string, answers: Record<string, string>) {
+    return this.request<import('../types').ExamAttempt>(`/exams/attempts/${encodeURIComponent(attemptId)}/submit`, { method: 'POST', body: JSON.stringify({ answers }) })
+  }
+
+  examHistory() {
+    return this.request<import('../types').ExamHistoryItem[]>('/exams/attempts')
+  }
 }
 
 export const api = new ApiClient()

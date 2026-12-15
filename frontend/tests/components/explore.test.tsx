@@ -22,6 +22,7 @@ beforeEach(() => {
   vi.spyOn(api, 'vocabNew').mockResolvedValue([])
   vi.spyOn(api, 'dictationNext').mockResolvedValue({ pair_id: 'p1' } as never)
   vi.spyOn(api, 'listPacks').mockResolvedValue([{ id: 'pack-1' }] as never)
+  vi.spyOn(api, 'listExams').mockResolvedValue([{ paper_id: 'p1' }] as never)
   vi.spyOn(api, 'learnRecommendations').mockResolvedValue({
     level: 'A1', lesson_statuses: {},
     recommendations: [{ lesson_id: 'a1-be', title: 'Động từ to be', level: 'A1', reason_code: 'next_unlocked', reason_vi: 'Bài nền tảng.', mastery: 0, due_count: 0 }],
@@ -32,17 +33,19 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 describe('Khám phá', () => {
-  it('người lớn, máy chủ bật giáo viên: đủ 7 ô, đúng đường dẫn', async () => {
+  it('người lớn, máy chủ bật giáo viên: đủ 8 ô, đúng đường dẫn', async () => {
     show()
     await waitFor(() => expect(screen.queryByTestId('explore-tile-teacher')).toBeTruthy())
     expect(href('topics')).toBe('/learn?section=path')
     expect(href('vocab')).toBe('/review?tab=vocab')
     expect(href('dictation')).toBe('/learn?tab=dictation')
     expect(href('packs')).toBe('/packs')
+    await waitFor(() => expect(screen.queryByTestId('explore-tile-exams')).toBeTruthy())
+    expect(href('exams')).toBe('/exams')
     expect(href('teacher')).toBe('/teacher')
     expect(href('errors')).toBe('/errors')
     expect(href('progress')).toBe('/dashboard')
-    expect(screen.getAllByRole('listitem').filter((li) => li.dataset.testid?.startsWith('explore-tile-'))).toHaveLength(7)
+    expect(screen.getAllByRole('listitem').filter((li) => li.dataset.testid?.startsWith('explore-tile-'))).toHaveLength(8)
   })
 
   it('máy chủ tắt giáo viên ảo → không có ô Giáo viên ảo', async () => {
@@ -72,6 +75,17 @@ describe('Khám phá', () => {
     await waitFor(() => expect(api.dictationNext).toHaveBeenCalled())
     expect(href('vocab')).toBe('/review?tab=vocab')
     expect(href('dictation')).toBe('/learn?tab=dictation')
+  })
+
+  it('Luyện đề: chưa có đề thì ghi "Đang chuẩn bị"; tài khoản trẻ em (máy chủ từ chối) thì không có ô', async () => {
+    vi.mocked(api.listExams).mockResolvedValue([])
+    show()
+    await waitFor(() => expect(within(tile('exams')).getByText(PREPARING)).toBeTruthy())
+    cleanup()
+    vi.mocked(api.listExams).mockRejectedValue(new ApiRequestError('không', 403, 'exam_not_for_child'))
+    show()
+    await waitFor(() => expect(screen.queryByTestId('explore-tile-teacher')).toBeTruthy())
+    expect(screen.queryByTestId('explore-tile-exams')).toBeNull()
   })
 
   it('gợi ý bài và chủ đề trẻ em hiện ở Khám phá', async () => {

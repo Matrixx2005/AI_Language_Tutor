@@ -12,6 +12,7 @@ export const LIMIT_CODES = [
   'exercise_daily_limit_reached',
   'teacher_rate_limited',
   'teacher_daily_limit',
+  'exam_rate_limited',
 ] as const
 
 /** Lỗi phía gia sư AI (nhà cung cấp LLM). */
@@ -64,6 +65,11 @@ const MESSAGES: Record<string, string> = {
   exercise_attempt_not_found: 'Không tìm thấy bài làm.',
   attempt_not_graded: 'Bài làm chưa chấm xong nên gia sư chưa thể giải thích.',
   level_up_not_eligible: 'Chưa đủ điều kiện lên trình độ tiếp theo.',
+  exam_rate_limited: 'Bạn thao tác hơi nhanh, đợi một chút nhé.',
+  exam_not_for_child: 'Luyện đề hiện dành cho teen và người lớn.',
+  exam_not_found: 'Đề này hiện không mở được.',
+  exam_attempt_not_found: 'Không tìm thấy bài làm.',
+  exam_already_submitted: 'Bài này đã được nộp.',
   feedback_rate_limited: 'Bạn gửi góp ý hơi nhanh, đợi một chút nhé.',
   feedback_target_not_found: 'Không tìm thấy nội dung để góp ý.',
 }

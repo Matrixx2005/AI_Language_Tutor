@@ -637,3 +637,68 @@ export interface ErrorMiniLessonResponse {
   examples: { wrong: string; right: string; label_tag: string }[]
   practice_path: string
 }
+
+// ---------- Đề luyện ----------
+
+export interface ExamPaper {
+  paper_id: string
+  title: string
+  level_code: string
+  source: string
+  duration_minutes: number | null
+  question_count: number
+  best_score: number | null
+  times_done: number
+  in_progress_attempt_id: string | null
+}
+
+export interface ExamQuestion {
+  question_id: string
+  position: number
+  question_type: 'mcq' | 'fill'
+  prompt: string
+  options: string[]
+}
+
+export interface ExamResult {
+  score: number
+  max_score: number
+  percent: number
+  review_topics: { topic: string; correct: number; total: number; percent: number }[]
+  review: {
+    question_id: string
+    position: number
+    prompt: string
+    options: string[]
+    answer: string | null
+    correct_answers: string[]
+    is_correct: boolean
+    explanation: string
+    topic: string
+  }[]
+}
+
+export interface ExamAttempt {
+  attempt_id: string
+  paper_id: string
+  title: string
+  level_code: string
+  duration_minutes: number | null
+  status: 'in_progress' | 'completed'
+  started_at: string
+  completed_at: string | null
+  can_retry: boolean
+  questions: ExamQuestion[] | null
+  answers: Record<string, string>
+  result: ExamResult | null
+}
+
+export interface ExamHistoryItem {
+  attempt_id: string
+  paper_id: string
+  title: string
+  level_code: string
+  score: number
+  max_score: number
+  completed_at: string
+}
