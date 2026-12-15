@@ -3,9 +3,11 @@
 #   start.bat -Streamlit      # thêm Streamlit console (8501)
 #   start.bat -Fake           # backend dùng LLM_PROVIDER=fake (không tốn lượt Gemini), không sửa .env
 #   start.bat -NoFrontend -NoBrowser
+#   start.bat -Admin -AdminEmail ban@example.com   # quản lý Đề luyện (quan_ly_de.bat): mở thêm Streamlit, cấp quyền admin cho email này
 # Mỗi dịch vụ chạy trong một cửa sổ riêng (đóng cửa sổ = tắt dịch vụ). Dịch vụ đã chạy (cổng đang mở) thì bỏ qua.
 # Mọi cổng chỉ mở trên 127.0.0.1. Script KHÔNG chạy tunnel, KHÔNG đọc hay in .env.
-param([switch]$Fake, [switch]$NoFrontend, [switch]$Streamlit, [switch]$NoBrowser)
+param([switch]$Fake, [switch]$NoFrontend, [switch]$Streamlit, [switch]$NoBrowser, [switch]$Admin, [string]$AdminEmail)
+if ($Admin) { $Streamlit = $true }
 $NoStreamlit = -not $Streamlit  # Streamlit chỉ mở khi có -Streamlit
 
 $ErrorActionPreference = 'Stop'
@@ -39,6 +41,25 @@ function Invoke-Docker([string[]]$DockerArgs) {
     } finally {
         $ErrorActionPreference = $prev
     }
+}
+
+# 0) Chế độ quản lý đề: quyền admin và mã truy cập chỉ có hiệu lực cho các cửa sổ mở lần này (biến môi trường, không sửa .env)
+if ($Admin) {
+    while ($AdminEmail -notmatch '^[^\s,@]+@[^\s,@]+\.[^\s,@]+$') { $AdminEmail = (Read-Host 'Email tài khoản admin (tài khoản đã đăng ký trên web học)').Trim() }
+    if ((Test-Port 8000) -or (Test-Port 8501)) {
+        Write-Host 'Backend hoặc Streamlit đang chạy từ trước nên chưa có quyền admin.' -ForegroundColor Yellow
+        if ((Read-Host 'Tắt và mở lại hai dịch vụ này? (c/k)') -notmatch '^[cCyY]') { throw 'Đã hủy. Chạy stop.bat rồi mở lại quan_ly_de.bat.' }
+        foreach ($port in 8000, 8501) {
+            Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique |
+                ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }
+        }
+        $deadline = (Get-Date).AddSeconds(10)
+        while (((Test-Port 8000) -or (Test-Port 8501)) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
+    }
+    $env:EXERCISE_ADMIN_ENABLED = 'true'
+    $env:EXERCISE_ADMIN_EMAILS = $AdminEmail
+    $env:STREAMLIT_PUBLIC_MODE = 'false'
+    if (-not $env:STREAMLIT_ACCESS_CODE) { $env:STREAMLIT_ACCESS_CODE = [string](Get-Random -Minimum 100000 -Maximum 1000000) }
 }
 
 # 1) Docker Desktop
@@ -99,5 +120,12 @@ foreach ($name in $ok.Keys) {
 if (-not $NoBrowser) {
     if (-not $NoStreamlit -and $ok['Streamlit http://127.0.0.1:8501']) { Start-Process 'http://127.0.0.1:8501' }
     if ($ok.ContainsKey('Frontend http://127.0.0.1:5173') -and $ok['Frontend http://127.0.0.1:5173']) { Start-Process 'http://127.0.0.1:5173' }
+}
+if ($Admin) {
+    Write-Host ''
+    Write-Host "  Trang quản lý đề: http://127.0.0.1:8501" -ForegroundColor Green
+    Write-Host "  Mã truy cập:      $($env:STREAMLIT_ACCESS_CODE)" -ForegroundColor Green
+    Write-Host "  Đăng nhập bằng $AdminEmail ở trang Tài khoản, rồi mở trang Đề luyện." -ForegroundColor Green
+    Write-Host ''
 }
 Write-Host 'Xong. Tắt tất cả: stop.bat (hoặc đóng các cửa sổ dịch vụ).' -ForegroundColor Cyan

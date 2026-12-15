@@ -236,3 +236,73 @@ def test_pages_folder_is_not_auto_discovered():
     src = (APP_DIR / "app.py").read_text(encoding="utf-8")
     assert src.index("\naccess_gate()") < src.index("st.navigation(")
     assert all(p.startswith("views/") for p in __import__("re").findall(r'st\.Page\("([^"]+)"', src))
+
+
+# ---------- Đề luyện (admin) ----------
+
+
+def _exam_paper(status: str, attempts: int = 0) -> dict:
+    return {"paper_id": "p1", "version": 1, "level_code": "A2", "title": "Đề <b>số</b> 1", "source": "", "duration_minutes": None, "status": status,
+            "created_by": "a", "reviewer": None, "reviewed_at": None, "published_at": None, "created_at": "2026-12-15T00:00:00Z",
+            "question_count": 2, "attempt_count": attempts, "questions": [
+                {"question_id": "q1", "position": 1, "question_type": "mcq", "prompt": "She ___ <i>here</i>.", "options": ["is", "are"],
+                 "answers": ["is"], "explanation": "vì", "topic": "to be"},
+                {"question_id": "q2", "position": 2, "question_type": "fill", "prompt": "They ___.", "options": [], "answers": ["are", "'re"],
+                 "explanation": "", "topic": ""}]}
+
+
+def _exam_page(monkeypatch, paper: dict | None):
+    import api
+
+    monkeypatch.setattr(api.ApiClient, "exam_template", lambda self: b"x")
+    monkeypatch.setattr(api.ApiClient, "exam_admin_list", lambda self: [paper] if paper else [])
+    monkeypatch.setattr(api.ApiClient, "exam_admin_get", lambda self, paper_id: paper)
+    monkeypatch.setenv("STREAMLIT_ACCESS_CODE", "ma")
+    monkeypatch.delenv("STREAMLIT_PUBLIC_MODE", raising=False)
+    at = AppTest.from_file(str(APP_DIR / "app.py"), default_timeout=30).run()
+    at.text_input[0].input("ma")
+    at.button[0].click().run()
+    at.session_state["token"] = "t"
+    at.switch_page("views/14_de_luyen.py").run()
+    assert not at.exception
+    return at
+
+
+def _labels(at) -> set[str]:
+    return {b.label for b in at.button}
+
+
+def test_exam_page_hidden_without_access_code(monkeypatch):
+    at = _logged_in_app(monkeypatch)
+    at.switch_page("views/14_de_luyen.py").run()
+    assert not at.exception and any("quan_ly_de.bat" in i.value for i in at.info) and not at.button
+
+
+def test_exam_page_shows_only_steps_allowed_by_status(monkeypatch):
+    assert "Tải lên và kiểm tra" in _labels(_exam_page(monkeypatch, None))
+    draft = _labels(_exam_page(monkeypatch, _exam_paper("draft")))
+    assert {"Duyệt đề", "Xóa đề này", "Lưu câu này", "Chấm thử"} <= draft and "Xuất bản" not in draft
+    assert "Xuất bản" in _labels(_exam_page(monkeypatch, _exam_paper("approved")))
+    live = _labels(_exam_page(monkeypatch, _exam_paper("published")))
+    assert "Ẩn đề" in live and not {"Xóa đề này", "Lưu câu này"} & live
+    used = _labels(_exam_page(monkeypatch, _exam_paper("hidden", attempts=3)))
+    assert {"Xuất bản lại", "Tạo bản mới để sửa"} <= used and not {"Xóa đề này", "Lưu câu này"} & used
+
+
+def test_exam_page_sends_edit_and_status(monkeypatch):
+    import api
+
+    calls = []
+    monkeypatch.setattr(api.ApiClient, "exam_status", lambda self, pid, action: calls.append((pid, action)))
+    monkeypatch.setattr(api.ApiClient, "exam_save_question", lambda self, pid, qid, body: calls.append((pid, qid, body)))
+    at = _exam_page(monkeypatch, _exam_paper("draft"))
+    next(b for b in at.button if b.label == "Lưu câu này").click().run()
+    assert not at.exception and calls[0] == ("p1", "q1", {"question_type": "mcq", "prompt": "She ___ <i>here</i>.", "options": ["is", "are"],
+                                                          "answers": ["is"], "explanation": "vì", "topic": "to be"})
+    next(b for b in at.button if b.label == "Duyệt đề").click().run()
+    assert not at.exception and calls[1] == ("p1", "approve") and any("Đã duyệt" in s.value for s in at.success)
+
+
+def test_exam_row_errors_table():
+    assert logic.exam_row_errors([{"row": 3, "message": "Thiếu đáp án."}, {"field": "x"}]) == [{"Dòng trong Excel": "3", "Cần sửa": "Thiếu đáp án."}]
+    assert logic.exam_row_errors(None) == []

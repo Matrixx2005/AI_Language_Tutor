@@ -178,3 +178,21 @@ def exercise_types_allowed(is_public: bool, llm_provider: str | None) -> tuple[s
 def admin_page_enabled(env=None) -> bool:
     """Trang duyệt bài chỉ hiện khi đã đặt mã truy cập (không để lộ khi chia sẻ link không có mã)."""
     return access_code_required(env)
+
+
+# ---------- Đề luyện ----------
+
+EXAM_STATUS_LABELS = {"draft": "Nháp", "approved": "Đã duyệt", "published": "Đang xuất bản", "hidden": "Đang ẩn"}
+EXAM_TYPE_LABELS = {"mcq": "Trắc nghiệm", "fill": "Điền từ"}
+# Trạng thái → các bước làm được: (action gửi API, nhãn nút, lời báo khi xong).
+EXAM_ACTIONS: dict[str, tuple[tuple[str, str, str], ...]] = {
+    "draft": (("approve", "Duyệt đề", "Đã duyệt. Bấm “Xuất bản” để học viên thấy đề."),),
+    "approved": (("publish", "Xuất bản", "Đã xuất bản. Học viên thấy đề trong Khám phá → Luyện đề."),),
+    "published": (("hide", "Ẩn đề", "Đã ẩn đề."),),
+    "hidden": (("publish", "Xuất bản lại", "Đã xuất bản lại."),),
+}
+
+
+def exam_row_errors(details: list | None) -> list[dict]:
+    """Lỗi theo dòng của file Excel → bảng hiển thị; bỏ qua chi tiết lỗi dạng khác."""
+    return [{"Dòng trong Excel": str(d["row"]), "Cần sửa": d["message"]} for d in details or [] if "row" in d and "message" in d]

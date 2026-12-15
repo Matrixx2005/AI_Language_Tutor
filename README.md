@@ -23,6 +23,7 @@ Dịch vụ nào đang chạy thì được bỏ qua.
 | Lệnh | Tác dụng |
 | --- | --- |
 | `.\start.bat -Streamlit` | Mở thêm Streamlit console (Retrieval Lab, Thí nghiệm…) |
+| `.\quan_ly_de.bat` | Quản lý **Đề luyện**: nhập email admin, tải đề Excel, duyệt và xuất bản (xem `docs/DE_LUYEN.md`) |
 | `.\start.bat -Fake` | Backend dùng `LLM_PROVIDER=fake` (không tốn lượt Gemini), không sửa `.env` |
 | `.\start.bat -NoFrontend -NoBrowser` | Không mở frontend, không tự mở trình duyệt |
 | `.\stop.bat` | Tắt backend, Streamlit, frontend (PostgreSQL và Qdrant vẫn chạy) |

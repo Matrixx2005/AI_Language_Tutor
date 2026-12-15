@@ -42,6 +42,7 @@ pages = [
     st.Page("views/8_bai_tap.py", title="Bài tập", icon="✏️"),
     st.Page("views/9_loi_cua_toi.py", title="Lỗi của tôi", icon="📉"),
     st.Page("views/10_duyet_bai_tap.py", title="Duyệt bài tập", icon="✅"),
+    st.Page("views/14_de_luyen.py", title="Đề luyện", icon="🗂️"),
     st.Page("views/11_chat_luong_bai_tap.py", title="Chất lượng bài tập", icon="🧪"),
     st.Page("views/12_dashboard.py", title="Dashboard", icon="🏠"),
     st.Page("views/13_on_tap.py", title="Ôn tập hôm nay", icon="🔁"),

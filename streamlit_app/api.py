@@ -17,6 +17,7 @@ class ApiError(Exception):
     message: str
     status: int = 0
     retry_after: int | None = None
+    details: list | None = None
 
     def __str__(self) -> str:
         return self.message
@@ -27,7 +28,7 @@ class ApiClient:
         self.base_url = (base_url or api_base_url()).rstrip("/")
         self.token = token
 
-    def _request(self, method: str, path: str, **kwargs):
+    def _request(self, method: str, path: str, *, raw: bool = False, **kwargs):
         headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
         try:
             response = httpx.request(method, f"{self.base_url}{path}", headers=headers, timeout=TIMEOUT, **kwargs)
@@ -40,7 +41,9 @@ class ApiClient:
                 error = {}
             code = error.get("code") or f"http_{response.status_code}"
             raise ApiError(code, message_for_code(code, error.get("message")), response.status_code,
-                           parse_retry_after(response.headers.get("Retry-After")))
+                           parse_retry_after(response.headers.get("Retry-After")), error.get("details"))
+        if raw:
+            return response.content
         return response.json() if response.content else None
 
     # Hệ thống
@@ -160,3 +163,51 @@ def _learning_methods():
 
 
 _learning_methods()
+
+
+def _exam_methods():
+    """Đề luyện (admin) — gắn vào ApiClient."""
+    base = "/exams/admin/papers"
+
+    def exam_template(self) -> bytes:
+        return self._request("GET", "/exams/admin/template", raw=True)
+
+    def exam_admin_list(self):
+        return self._request("GET", base)
+
+    def exam_admin_get(self, paper_id: str):
+        return self._request("GET", f"{base}/{paper_id}")
+
+    def exam_import(self, content: bytes, title: str, level_code: str, source: str, duration_minutes: int | None):
+        params = {"title": title, "level_code": level_code, "source": source} | ({"duration_minutes": duration_minutes} if duration_minutes else {})
+        return self._request("POST", base, params=params, content=content)
+
+    def exam_update(self, paper_id: str, **fields):
+        return self._request("PATCH", f"{base}/{paper_id}", json=fields)
+
+    def exam_delete(self, paper_id: str):
+        return self._request("DELETE", f"{base}/{paper_id}")
+
+    def exam_status(self, paper_id: str, action: str):
+        return self._request("POST", f"{base}/{paper_id}/status", json={"action": action})
+
+    def exam_new_version(self, paper_id: str):
+        return self._request("POST", f"{base}/{paper_id}/versions")
+
+    def exam_try(self, paper_id: str, answers: dict[str, str]):
+        return self._request("POST", f"{base}/{paper_id}/try", json={"answers": answers})
+
+    def exam_save_question(self, paper_id: str, question_id: str | None, body: dict):
+        if question_id is None:
+            return self._request("POST", f"{base}/{paper_id}/questions", json=body)
+        return self._request("PATCH", f"{base}/{paper_id}/questions/{question_id}", json=body)
+
+    def exam_delete_question(self, paper_id: str, question_id: str):
+        return self._request("DELETE", f"{base}/{paper_id}/questions/{question_id}")
+
+    for fn in (exam_template, exam_admin_list, exam_admin_get, exam_import, exam_update, exam_delete, exam_status, exam_new_version,
+               exam_try, exam_save_question, exam_delete_question):
+        setattr(ApiClient, fn.__name__, fn)
+
+
+_exam_methods()
