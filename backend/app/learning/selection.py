@@ -6,7 +6,7 @@ Thứ tự ưu tiên:
   3. new_topic    — chủ đề chưa làm thuộc cấp hiện tại
   4. practice     — luyện thêm (mọi bài còn lại)
 Trong mỗi nhóm: tránh 10 bài gần nhất và chủ đề của 2 bài gần nhất (nếu còn lựa chọn), xen kẽ dạng bài (khác dạng bài vừa làm),
-rồi chọn theo seed. (Hai luật "tránh" được thêm sau mô phỏng: thiếu chúng người học bị kẹt ở vài chủ đề.)
+rồi chọn theo seed. Bài chưa từng làm được ưu tiên trước bài đã làm; bài làm trong 24h chỉ quay lại khi không còn bài nào khác. (Hai luật "tránh" được thêm sau mô phỏng: thiếu chúng người học bị kẹt ở vài chủ đề.)
 C0.5: khi prefer_rule_graded, chỉ chọn dạng chấm bằng quy tắc (nếu còn bài).
 """
 from __future__ import annotations
@@ -42,7 +42,9 @@ def prefer_rule_graded(mode: str, used_today: int, daily_cap: int, threshold: fl
 def choose(candidates: list[Item], *, due_review_ids: list[str], mastery: dict[str, float], recent_error_docs: set[str],
            attempted_docs: set[str], current_level: str, recent_exercise_ids: list[str], last_type: str | None,
            weak_threshold: float, rule_graded_types: tuple[str, ...], prefer_rule: bool, seed: int,
-           topic: str | None = None, exercise_type: str | None = None, recent_docs: list[str] | tuple = ()) -> tuple[Item, str] | None:
+           topic: str | None = None, exercise_type: str | None = None, recent_docs: list[str] | tuple = (),
+           done_ids: set[str] | frozenset[str] = frozenset(), done_24h_ids: set[str] | frozenset[str] = frozenset()) -> tuple[Item, str] | None:
+    """`done_ids`: mọi bài đã từng làm; `done_24h_ids`: bài làm trong 24h qua. Bỏ trống cả hai thì chỉ tránh 10 lượt gần nhất."""
     pool = [c for c in candidates if (topic is None or c.document_id == topic) and (exercise_type is None or c.exercise_type == exercise_type)]
     if prefer_rule:
         rule_pool = [c for c in pool if c.exercise_type in rule_graded_types]
@@ -66,10 +68,11 @@ def choose(candidates: list[Item], *, due_review_ids: list[str], mastery: dict[s
     ]
     rng = random.Random(seed)
     for reason, group in groups:
-        fresh = [c for c in group if c.exercise_id not in recent]
+        not_recent = [c for c in group if c.exercise_id not in recent]
+        fresh = [c for c in not_recent if c.exercise_id not in done_24h_ids]
         if not fresh and reason != "practice":
             continue
-        group = fresh or group
+        group = [c for c in fresh if c.exercise_id not in done_ids] or fresh or not_recent or group
         other_topics = [c for c in group if c.document_id not in set(recent_docs[:2])]
         group = other_topics or group
         varied = [c for c in group if c.exercise_type != last_type] or group

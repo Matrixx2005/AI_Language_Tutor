@@ -156,13 +156,11 @@ def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: 
         Exercise.language_code == lang, Exercise.validation_status == "validated", Exercise.review_status != "rejected_by_human")
     if not settings.show_unreviewed_exercises:
         q = q.where(Exercise.review_status == "approved")
-    from app.exercises.kids_types import arrange_diverse_session
     from app.services.exercises import is_kids_topic_exercise_allowed
 
     raw_rows = [
         ex for ex in db.scalars(q)
         if is_kids_topic_exercise_allowed(ex, show_unreviewed_content=settings.show_unreviewed_content)
-        # Loại trước khi sắp xếp đa dạng: bước sắp xếp chỉ giữ một phần kho, loại sau sẽ làm mất bài còn lại.
         and str(ex.exercise_id) not in exclude
     ]
     since_24h = now - timedelta(hours=24)
@@ -175,29 +173,19 @@ def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: 
         )
         if isinstance(meta, dict) and meta.get("source_key")
     }
-    # Sắp xếp đa dạng dạng bài và chống cặp cùng nguồn câu (source_key) trong 24h (Tuần 12C Mục 3)
+    # Chống cặp cùng nguồn câu (source_key) trong 24h (Tuần 12C Mục 3). Xen kẽ dạng bài do selection.choose lo;
+    # không dùng arrange_diverse_session ở đây vì nó bỏ bớt bài khi chỉ còn một dạng, làm bài cũ bị đưa lại.
     filtered_rows = [
         ex for ex in raw_rows
         if not (isinstance(ex.generation_meta, dict) and ex.generation_meta.get("source_key") in recent_24h_sources)
     ] or raw_rows
-    arranged_dicts = arrange_diverse_session(
-        [
-            {
-                "exercise_type": ex.exercise_type,
-                "source_key": (ex.generation_meta or {}).get("source_key") if isinstance(ex.generation_meta, dict) else None,
-                "_ex": ex,
-            }
-            for ex in filtered_rows
-        ],
-        size=max(6, len(filtered_rows)),
-        recent_source_keys=recent_24h_sources,
-    ) or [{"_ex": ex} for ex in filtered_rows]
-    candidates = [
-        selection.Item(str(d["_ex"].exercise_id), d["_ex"].document_id, d["_ex"].exercise_type, d["_ex"].level_code)
-        for d in arranged_dicts
-    ]
+    candidates = [selection.Item(str(ex.exercise_id), ex.document_id, ex.exercise_type, ex.level_code) for ex in filtered_rows]
     recent_attempts = db.execute(select(ExerciseAttempt.exercise_id, Exercise.exercise_type, Exercise.document_id).join(Exercise, Exercise.exercise_id == ExerciseAttempt.exercise_id)
                                  .where(ExerciseAttempt.user_id == user.user_id).order_by(ExerciseAttempt.created_at.desc()).limit(10)).all()
+    # 10 lượt gần nhất tính cả các lần thử lại nên có khi chỉ là 3-4 bài: cần thêm danh sách bài đã làm để không lặp giữa các lượt học.
+    last_done = {str(r[0]): r[1] for r in db.execute(
+        select(ExerciseAttempt.exercise_id, func.max(ExerciseAttempt.created_at))
+        .where(ExerciseAttempt.user_id == user.user_id).group_by(ExerciseAttempt.exercise_id))}
     week_ago = now - timedelta(days=7)
     recent_errors = set(db.scalars(select(ErrorEvent.document_id).where(ErrorEvent.user_id == user.user_id, ErrorEvent.created_at >= week_ago)))
     start, end = local_day_bounds(now, settings.user_timezone)
@@ -211,7 +199,8 @@ def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: 
         last_type=recent_attempts[0][1] if recent_attempts else None, weak_threshold=cfg.weak_threshold if cfg else 0.3,
         rule_graded_types=cfg.rule_graded_types if cfg else (), prefer_rule=prefer,
         seed=int(uuid.UUID(str(user.user_id)).int % 1_000_003) + attempts_count, topic=topic, exercise_type=exercise_type,
-        recent_docs=[r[2] for r in recent_attempts])
+        recent_docs=[r[2] for r in recent_attempts],
+        done_ids=set(last_done), done_24h_ids={i for i, at in last_done.items() if at >= since_24h})
     if picked is None:
         raise AppError(404, "exercise_not_available", "Chưa có bài tập phù hợp với lựa chọn này.")
     item, reason = picked

@@ -4,6 +4,7 @@ import { RotateCw, Volume2 } from 'lucide-react'
 import { api } from '../api/client'
 import { COPY } from '../copy/vi'
 import { speakEnglish } from '../lib/speech'
+import { mergeVocabCards } from '../lib/vocabCards'
 import type { VocabCard, VocabSummary } from '../types'
 
 export function VocabDeck() {
@@ -20,12 +21,7 @@ export function VocabDeck() {
     setNotice('')
     try {
       const [due, fresh, sum] = await Promise.all([api.vocabDue(20), api.vocabNew(), api.vocabSummary()])
-      const seen = new Set<string>()
-      const merged: VocabCard[] = []
-      for (const c of [...due, ...fresh]) {
-        if (!seen.has(c.word)) { seen.add(c.word); merged.push(c) }
-      }
-      setCards(merged)
+      setCards(mergeVocabCards(due, fresh))
       setSummary(sum)
       setIndex(0)
       setFlipped(false)
