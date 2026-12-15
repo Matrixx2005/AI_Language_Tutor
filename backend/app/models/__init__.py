@@ -1,5 +1,6 @@
 """Import mọi model ở đây để Base.metadata đầy đủ (Alembic autogenerate dùng file này)."""
 from app.models.chat import ChatMessageRow, ChatSession
+from app.models.exam import ExamAttempt, ExamPaper, ExamQuestion
 from app.models.exercise import ErrorEvent, Exercise, ExerciseAttempt
 from app.models.feedback import Feedback
 from app.models.invite import InviteCodeUsage
@@ -19,7 +20,7 @@ from app.models.week10 import (
 
 __all__ = [
     "ChatMessageRow", "ChatSession", "DailyPlanCompletion", "DailyPlanSnapshot", "DictationAttempt", "DictationFlag",
-    "ErrorEvent", "Exercise", "ExerciseAttempt", "Feedback", "InviteCodeUsage", "LlmUsage",
+    "ErrorEvent", "ExamAttempt", "ExamPaper", "ExamQuestion", "Exercise", "ExerciseAttempt", "Feedback", "InviteCodeUsage", "LlmUsage",
     "ReviewItem", "StoryPackAttempt", "TopicMastery", "LearnerProfile", "PlacementResult",
     "Question", "TeacherSession", "TeacherTurn", "User", "VocabProgress",
 ]

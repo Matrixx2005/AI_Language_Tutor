@@ -2,7 +2,7 @@
 
 Xóa trong MỘT transaction, theo thứ tự khóa ngoại (các FK tới users phần lớn là RESTRICT):
 feedback → error_events → review_items → topic_mastery → chat_messages → chat_sessions → teacher_turns →
-teacher_sessions (Tuần 13) → exercise_attempts →
+teacher_sessions (Tuần 13) → exercise_attempts → exam_attempts →
 placement_results → learner_profiles → users.
 
 `llm_usage` là sổ hạn mức/ngân sách và KHÔNG chứa nội dung: giữ lại, chỉ bỏ liên kết (`user_id = NULL`), giống
@@ -26,6 +26,8 @@ from app.models import (
     DictationAttempt,
     DictationFlag,
     ErrorEvent,
+    ExamAttempt,
+    ExamPaper,
     ExerciseAttempt,
     Feedback,
     LearnerProfile,
@@ -71,6 +73,7 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
     _delete("teacher_turns", delete(TeacherTurn).where(TeacherTurn.session_id.in_(own_teacher)))
     _delete("teacher_sessions", delete(TeacherSession).where(TeacherSession.user_id == uid))
     _delete("exercise_attempts", delete(ExerciseAttempt).where(ExerciseAttempt.user_id == uid))
+    _delete("exam_attempts", delete(ExamAttempt).where(ExamAttempt.user_id == uid))
     _delete("placement_results", delete(PlacementResult).where(PlacementResult.user_id == uid))
     counts["llm_usage_unlinked"] = session.execute(
         update(LlmUsage).where(LlmUsage.user_id == uid).values(user_id=None)
@@ -111,6 +114,9 @@ def export_account_data(session: Session, user: User) -> dict:
     masteries = list(session.scalars(select(TopicMastery).where(TopicMastery.user_id == uid)))
     reviews = list(session.scalars(select(ReviewItem).where(ReviewItem.user_id == uid)))
     placements = list(session.scalars(select(PlacementResult).where(PlacementResult.user_id == uid).order_by(PlacementResult.started_at.asc())))
+    exam_rows = session.execute(
+        select(ExamAttempt, ExamPaper).join(ExamPaper, ExamPaper.paper_id == ExamAttempt.paper_id)
+        .where(ExamAttempt.user_id == uid).order_by(ExamAttempt.started_at.asc())).all()
     feedbacks = list(session.scalars(select(Feedback).where(Feedback.user_id == uid).order_by(Feedback.created_at.asc())))
     vocab_rows = list(session.scalars(select(VocabProgress).where(VocabProgress.user_id == uid).order_by(VocabProgress.created_at.asc())))
     dictation_rows = list(session.scalars(select(DictationAttempt).where(DictationAttempt.user_id == uid).order_by(DictationAttempt.created_at.asc())))
@@ -182,6 +188,12 @@ def export_account_data(session: Session, user: User) -> dict:
             {"result_id": str(p.result_id), "status": p.status, "level_code": p.level_code,
              "score": float(p.score) if p.score is not None else None, "started_at": _iso(p.started_at)}
             for p in placements
+        ],
+        "exam_attempts": [
+            {"attempt_id": str(ea.attempt_id), "paper_title": ep.title, "level_code": ep.level_code, "status": ea.status,
+             "answers": ea.answers, "score": ea.score, "max_score": ea.max_score, "started_at": _iso(ea.started_at),
+             "completed_at": _iso(ea.completed_at)}
+            for ea, ep in exam_rows
         ],
         "feedback": [
             {"target_type": f.target_type, "rating": f.rating, "comment": f.comment, "created_at": _iso(f.created_at)} for f in feedbacks

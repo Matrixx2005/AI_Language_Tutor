@@ -57,6 +57,7 @@ class AppLimits:
     week10_minute: SlidingWindowLimiter = field(init=False)
     buddy_update_hour: SlidingWindowLimiter = field(init=False)
     practice_set_hour: SlidingWindowLimiter = field(init=False)
+    exam_minute: SlidingWindowLimiter = field(init=False)
     teacher_minute: SlidingWindowLimiter = field(init=False)
     report_minute: SlidingWindowLimiter = field(init=False)
     llm_global_minute: SlidingWindowLimiter = field(init=False)
@@ -76,6 +77,7 @@ class AppLimits:
         self.week10_minute = SlidingWindowLimiter(s.week10_action_per_minute, 60, clock=c)
         self.buddy_update_hour = SlidingWindowLimiter(20, 3600, clock=c)
         self.practice_set_hour = SlidingWindowLimiter(20, 3600, clock=c)
+        self.exam_minute = SlidingWindowLimiter(120, 60, clock=c)  # Đề luyện: lưu nháp sau mỗi câu
         self.teacher_minute = SlidingWindowLimiter(s.teacher_per_minute, 60, clock=c)  # Tuần 13
         self.report_minute = SlidingWindowLimiter(s.report_per_minute, 60, clock=c)  # Tuần 13 – Lượt 2
         self.llm_global_minute = SlidingWindowLimiter(s.llm_global_per_minute, 60, clock=c)
