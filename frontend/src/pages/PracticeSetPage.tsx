@@ -27,6 +27,7 @@ import type {
   PracticeSetResponse,
   QuickLessonCard as QuickLessonCardData,
 } from '../types'
+import { tr } from '../i18n.ts'
 
 interface SessionOutcome {
   exerciseId: string
@@ -155,7 +156,7 @@ export function PracticeSetPage() {
           <h1 className="font-display text-2xl font-extrabold text-[var(--base-text)]">{COPY.PRACTICE_SESSION_TITLE}</h1>
           {targetError && (
             <p className="text-sm text-[var(--base-muted)]">
-              Tập trung vào lỗi: <strong>{errorLabel(errorNames, targetError)}</strong>
+              {tr('Tập trung vào lỗi:')}{' '}<strong>{errorLabel(errorNames, targetError)}</strong>
             </p>
           )}
         </div>
@@ -166,7 +167,7 @@ export function PracticeSetPage() {
         )}
       </header>
 
-      {loading && <LoadingState label="Đang chuẩn bị bộ câu hỏi cho bạn…" />}
+      {loading && <LoadingState label={tr('Đang chuẩn bị bộ câu hỏi cho bạn…')} />}
       {loadError && <ErrorState error={loadError} onRetry={loadSet} />}
 
       {!loading && !loadError && setResp?.notice_vi && (
@@ -182,7 +183,7 @@ export function PracticeSetPage() {
 
       {!loading && !loadError && total === 0 && (
         <EmptyState
-          title="Chưa có thêm câu mới cho phần này"
+          title={tr('Chưa có thêm câu mới cho phần này')}
           action={
             <div className="flex flex-wrap gap-2">
               <Link to="/errors" className="secondary-button">{COPY.PRACTICE_BACK_ERRORS}</Link>
@@ -190,7 +191,7 @@ export function PracticeSetPage() {
             </div>
           }
         >
-          {setResp?.notice_vi ?? 'Bạn đã hoàn thành hết các câu có sẵn trong 24 giờ qua.'}
+          {setResp?.notice_vi ?? tr('Bạn đã hoàn thành hết các câu có sẵn trong 24 giờ qua.')}
         </EmptyState>
       )}
 
@@ -202,13 +203,13 @@ export function PracticeSetPage() {
             label={COPY.PRACTICE_PROGRESS(index + 1, total)}
           />
 
-          <section className="card px-5 py-6 sm:px-7" aria-label="Câu hỏi luyện tập">
+          <section className="card px-5 py-6 sm:px-7" aria-label={tr('Câu hỏi luyện tập')}>
             {flow.result ? (
               <ResultPanel
                 attempt={flow.result}
                 errorNames={errorNames}
                 pending={flow.pending}
-                nextLabel={index + 1 >= total ? 'Xem tổng kết' : 'Câu tiếp theo'}
+                nextLabel={index + 1 >= total ? tr('Xem tổng kết') : tr('Câu tiếp theo')}
                 onNext={handleNext}
                 onRegrade={flow.regradeNow}
                 onOpenLessonCard={() => openCard(currentExercise.document_id)}
@@ -248,7 +249,7 @@ export function PracticeSetPage() {
               </p>
               {todayGoal && (
                 <p className="mt-1 text-sm text-[var(--base-muted)]">
-                  Mục tiêu hôm nay: <strong>{todayGoal.done_today}/{todayGoal.daily_goal}</strong> bài
+                  {tr('Mục tiêu hôm nay:')}{' '}<strong>{todayGoal.done_today}/{todayGoal.daily_goal}</strong>{' '}{tr('bài')}
                 </p>
               )}
             </div>
@@ -256,7 +257,7 @@ export function PracticeSetPage() {
 
           {remainingErrors.length > 0 && (
             <div className="space-y-1.5">
-              <p className="text-sm font-semibold text-[var(--base-text)]">Lỗi cần chú ý thêm:</p>
+              <p className="text-sm font-semibold text-[var(--base-text)]">{tr('Lỗi cần chú ý thêm:')}</p>
               <div className="flex flex-wrap gap-2">
                 {remainingErrors.map((err) => (
                   <BrickBadge key={err} variant="yellow">{errorLabel(errorNames, err)}</BrickBadge>
@@ -267,7 +268,7 @@ export function PracticeSetPage() {
 
           {nextRec && (
             <div className="rounded-2xl bg-[var(--chat-soft)] p-4 text-sm space-y-1">
-              <p className="font-bold text-[var(--base-text)]">Gợi ý học tiếp: {safeLessonTitle(nextRec.title)} ({nextRec.level})</p>
+              <p className="font-bold text-[var(--base-text)]">{tr('Gợi ý học tiếp: {0} ({1})', safeLessonTitle(nextRec.title), nextRec.level)}</p>
               <p className="text-[var(--base-muted)]">{nextRec.reason_vi}</p>
             </div>
           )}

@@ -20,6 +20,7 @@ export const DEFAULT_BUDDY: BuddyState = {
 }
 
 const STORAGE_KEY = 'alt_buddy_state'
+const DEFAULT_NAMES = ['Bé Mèo', 'Rùa Bảo', 'Thỏ Bông', 'Kitty', 'Shelly', 'Fluffy'] // i18n-ignore
 const VALID_KINDS: BuddyKind[] = ['dino', 'turtle', 'bunny']
 const VALID_COLORS: BuddyColor[] = Object.keys(BUDDY_PALETTE) as BuddyColor[]
 
@@ -35,7 +36,8 @@ export function normalizeBuddy(input?: Partial<BuddyState> | null): BuddyState {
   const kind: BuddyKind = isBuddyKind(input?.kind) ? input.kind : DEFAULT_BUDDY.kind
   const color: BuddyColor = isBuddyColor(input?.color) ? input.color : DEFAULT_BUDDY.color
   const rawName = typeof input?.name === 'string' ? input.name.trim() : ''
-  const name = rawName ? rawName.slice(0, 14) : BUDDY_DEFAULT_NAME[kind]
+  // Tên mặc định đi theo ngôn ngữ giao diện; tên người học tự đặt thì giữ nguyên.
+  const name = rawName && !DEFAULT_NAMES.includes(rawName) ? rawName.slice(0, 14) : BUDDY_DEFAULT_NAME[kind]
   return { kind, color, name }
 }
 

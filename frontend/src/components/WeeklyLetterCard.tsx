@@ -12,6 +12,7 @@ import { BrickCard } from './ui'
 import { useBuddy } from '../lib/buddy'
 import { readChatScale } from '../lib/chatCards'
 import type { WeeklyLetterResponse } from '../types'
+import { tr } from '../i18n.ts'
 
 export const WEEKLY_LETTER_STORAGE_KEY = 'ai_tutor_weekly_letter_closed_date'
 
@@ -72,7 +73,7 @@ export function WeeklyLetterCard({ letter }: { letter: WeeklyLetterResponse }) {
         <button
           type="button"
           onClick={handleClose}
-          aria-label="Đóng thư tuần"
+          aria-label={tr('Đóng thư tuần')}
           data-testid="close-weekly-letter-btn"
           className="grid size-12 shrink-0 place-items-center rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] text-[var(--base-text)]"
         >

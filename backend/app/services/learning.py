@@ -19,6 +19,7 @@ from app.core.limits import local_day_bounds
 from app.learning import dashboard as dash
 from app.learning import mastery as mastery_fn
 from app.learning import scheduler, selection
+from app.learning.display_names import lesson_name
 from app.llm.usage import llm_calls_between
 from app.models import ErrorEvent, Exercise, ExerciseAttempt, PlacementResult, ReviewItem, TopicMastery, User
 from app.retrieval.corpus import load_lessons
@@ -260,7 +261,7 @@ def dashboard(db: Session, user: User) -> dict:
         "accuracy_by_type": dash.accuracy_by(rows, "exercise_type"),
         "first_attempts": len(dash.first_attempts(rows)), "total_attempts": len(rows),
         "stars": dash.stars(rows, config.learning.stars if config.learning else {}),
-        "mastery": [{"document_id": d, "title": getattr(lessons.get(d), "title", d), "level": getattr(lessons.get(d), "level", ""),
+        "mastery": [{"document_id": d, "title": lesson_name(lang, d), "level": getattr(lessons.get(d), "level", ""),
                      "mastery": round(m, 4)} for d, m in sorted(masteries.items())],
         "top_errors": [{"error_type": t, "name_vi": names.get(t, t), "count": c} for t, c in errors.most_common(5)],
         "review": review_summary(db, user),

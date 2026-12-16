@@ -19,6 +19,7 @@ import { humanizeLessonCodes } from '../lib/progress'
 import { formatWait, formatWaitApprox } from '../lib/time'
 import { confidenceLabelVi, getQuickMode, splitHighlightSpan } from '../lib/tutorModes'
 import type { ChatMessage, ChatSession, NotUnderstoodResponse, QuickReplyItem, RagConfig, RagMode, TextAnalysisResult, TutorMode, VocabExampleItem } from '../types'
+import { tr } from '../i18n.ts'
 
 const MAX_CHARS = 2000
 const FALLBACK_WAIT_SECONDS = 10
@@ -29,11 +30,11 @@ interface Pending { content: string; state: 'sending' | 'failed'; error?: UiErro
 
 /** 5 chip chế độ thân thiện ánh xạ sang `tutor_mode` hiện có của backend. */
 export const CHAT_MODE_CHIPS: readonly { id: Exclude<TutorMode, 'explain_attempt'>; label: string; hint: string }[] = [
-  { id: 'explain', label: 'Giải thích', hint: 'Hỏi quy tắc ngữ pháp hoặc cách dùng tiếng Anh.' },
-  { id: 'analyze_text', label: 'Kiểm tra câu của mình', hint: 'Gõ câu tiếng Anh của bạn, mình sẽ xem giúp.' },
-  { id: 'vocab', label: 'Từ vựng', hint: 'Hỏi nghĩa, cách dùng và ví dụ dễ nhớ cho từ mới.' },
-  { id: 'compare', label: 'So sánh', hint: 'So sánh hai từ hoặc hai cấu trúc dễ nhầm lẫn.' },
-  { id: 'check_translation', label: 'Dịch', hint: 'Gửi câu tiếng Việt và bản dịch để mình góp ý tự nhiên hơn.' },
+  { id: 'explain', label: tr('Giải thích'), hint: tr('Hỏi quy tắc ngữ pháp hoặc cách dùng tiếng Anh.') },
+  { id: 'analyze_text', label: tr('Kiểm tra câu của mình'), hint: tr('Gõ câu tiếng Anh của bạn, mình sẽ xem giúp.') },
+  { id: 'vocab', label: tr('Từ vựng'), hint: tr('Hỏi nghĩa, cách dùng và ví dụ dễ nhớ cho từ mới.') },
+  { id: 'compare', label: tr('So sánh'), hint: tr('So sánh hai từ hoặc hai cấu trúc dễ nhầm lẫn.') },
+  { id: 'check_translation', label: tr('Dịch'), hint: tr('Gửi câu tiếng Việt và bản dịch để mình góp ý tự nhiên hơn.') },
 ] as const
 
 function toUiError(caught: unknown): UiError {
@@ -86,7 +87,7 @@ export function ChatPage() {
   const skipNextSelectLoadRef = useRef<string | null>(null)
 
   useEffect(() => {
-    if (attemptId) setText((t) => t || 'Vì sao bài này mình chưa đúng? Giải thích giúp mình nhé.')
+    if (attemptId) setText((t) => t || tr('Vì sao bài này mình chưa đúng? Giải thích giúp mình nhé.'))
   }, [attemptId])
 
   useEffect(() => {
@@ -232,11 +233,11 @@ export function ChatPage() {
       }
       const turn = await api.sendChatMessage(sessionId, trimmed, ragMode || undefined, attemptId ?? undefined, tutorMode)
       if (turn.pii_redacted && turn.output_filtered) {
-        setSafetyNotice('Thông tin cá nhân trong câu hỏi đã được che trước khi gửi AI, và câu trả lời đã được lọc an toàn.')
+        setSafetyNotice(tr('Thông tin cá nhân trong câu hỏi đã được che trước khi gửi AI, và câu trả lời đã được lọc an toàn.'))
       } else if (turn.pii_redacted) {
-        setSafetyNotice('Email hoặc số điện thoại/CCCD trong câu hỏi đã được tự động che trước khi gửi AI.')
+        setSafetyNotice(tr('Email hoặc số điện thoại/CCCD trong câu hỏi đã được tự động che trước khi gửi AI.'))
       } else if (turn.output_filtered) {
-        setSafetyNotice('Câu trả lời gốc đã được bộ lọc an toàn thay thế để phù hợp việc học tiếng Anh.')
+        setSafetyNotice(tr('Câu trả lời gốc đã được bộ lọc an toàn thay thế để phù hợp việc học tiếng Anh.'))
       } else {
         setSafetyNotice('')
       }
@@ -316,7 +317,7 @@ export function ChatPage() {
   const effectiveMaxChars = quickMode.maxChars || MAX_CHARS
   const historyLoading = sessionsState === 'loading' || messagesState === 'loading'
   const sendBlocked = sending || waiting || historyLoading || !text.trim()
-  const blockedReason = sending ? `${buddy.name} đang nghĩ…` : waiting ? `Đợi ${waitText}` : ''
+  const blockedReason = sending ? tr('{0} đang nghĩ…', buddy.name) : waiting ? tr('Đợi {0}', waitText) : ''
   const counter = charCount(text.length, effectiveMaxChars)
   const isComposerCompact = !composerFocused && text.length === 0
   const activeRows = composerRows(text, composerFocused)
@@ -358,20 +359,20 @@ export function ChatPage() {
           />
           <div className="min-w-0">
             <h1 className="font-display truncate text-xl font-extrabold text-[var(--base-text)] sm:text-2xl">
-              Hỏi {buddy.name}
+              {tr('Hỏi {0}', buddy.name)}
             </h1>
             <p className="text-xs font-semibold text-[var(--base-muted)] sm:text-sm">
-              Gia sư tiếng Anh · trình độ {userLevel}
+              {tr('Gia sư tiếng Anh · trình độ {0}', userLevel)}
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="inline-flex items-center gap-1" role="group" aria-label="Điều chỉnh cỡ chữ">
+          <div className="inline-flex items-center gap-1" role="group" aria-label={tr('Điều chỉnh cỡ chữ')}>
             <button
               type="button"
               onClick={() => changeScale(-1)}
               disabled={chatScale <= CHAT_SCALES[0]}
-              aria-label="Giảm cỡ chữ"
+              aria-label={tr('Giảm cỡ chữ')}
               className="grid size-12 place-items-center rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] font-display text-sm font-extrabold text-[var(--base-text)] disabled:opacity-45"
             >
               A-
@@ -380,7 +381,7 @@ export function ChatPage() {
               type="button"
               onClick={() => changeScale(1)}
               disabled={chatScale >= CHAT_SCALES[CHAT_SCALES.length - 1]}
-              aria-label="Tăng cỡ chữ"
+              aria-label={tr('Tăng cỡ chữ')}
               className="grid size-12 place-items-center rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] font-display text-sm font-extrabold text-[var(--base-text)] disabled:opacity-45"
             >
               A+
@@ -393,14 +394,14 @@ export function ChatPage() {
             className="min-h-12 inline-flex items-center gap-1.5 rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] px-3 text-xs font-bold text-[var(--base-text)]"
           >
             <History size={16} aria-hidden="true" />
-            <span className="hidden sm:inline">Lịch sử</span> ({sessions.length})
+            <span className="hidden sm:inline">{tr('Lịch sử')}</span> ({sessions.length})
           </button>
         </div>
       </header>
 
       {/* Ngăn kéo lịch sử trò chuyện (mở khi cần, không chiếm cột riêng) */}
       {showSessions && (
-        <aside className="mb-4 rounded-2xl border-2 border-[var(--base-border)] bg-white p-4 space-y-3" aria-label="Danh sách cuộc trò chuyện">
+        <aside className="mb-4 rounded-2xl border-2 border-[var(--base-border)] bg-white p-4 space-y-3" aria-label={tr('Danh sách cuộc trò chuyện')}>
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
@@ -409,13 +410,13 @@ export function ChatPage() {
               disabled={creating || sending}
               title={sending ? SESSION_SWITCH_LOCKED_REASON : undefined}
             >
-              <MessageSquarePlus size={16} aria-hidden="true" /> {creating ? 'Đang tạo…' : 'Cuộc trò chuyện mới'}
+              <MessageSquarePlus size={16} aria-hidden="true" /> {creating ? tr('Đang tạo…') : tr('Cuộc trò chuyện mới')}
             </button>
             <button type="button" onClick={() => setShowSessions(false)} className="min-h-11 px-3 text-xs font-bold text-[var(--base-muted)]">
-              Đóng
+              {tr('Đóng')}
             </button>
           </div>
-          {sessionsState === 'loading' && <Loading label="Đang tải cuộc trò chuyện…" />}
+          {sessionsState === 'loading' && <Loading label={tr('Đang tải cuộc trò chuyện…')} />}
           {sessionsState === 'ready' && sessions.length > 0 && (
             <ul className="grid max-h-48 gap-1.5 overflow-y-auto sm:grid-cols-2">
               {sessions.map((s) => (
@@ -430,7 +431,7 @@ export function ChatPage() {
                         : 'bg-[var(--base-page)] text-[var(--base-text)]'
                     }`}
                   >
-                    <span className="block truncate">{s.title || 'Cuộc trò chuyện mới'}</span>
+                    <span className="block truncate">{s.title || tr('Cuộc trò chuyện mới')}</span>
                   </button>
                 </li>
               ))}
@@ -443,29 +444,29 @@ export function ChatPage() {
       {attemptId && (
         <div role="status" className="status-info mb-3 flex flex-wrap items-start gap-3 rounded-2xl px-4 py-3 text-sm">
           <FileQuestion size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
-          <p className="min-w-0 flex-1">Câu hỏi tiếp theo sẽ kèm <strong>bài làm đã chấm</strong> của bạn.</p>
-          <button type="button" className="ghost-button min-h-11" onClick={clearAttempt}><X size={14} aria-hidden="true" /> Bỏ đính kèm</button>
+          <p className="min-w-0 flex-1">{tr('Câu hỏi tiếp theo sẽ kèm')}{' '}<strong>{tr('bài làm đã chấm')}</strong>{' '}{tr('của bạn.')}</p>
+          <button type="button" className="ghost-button min-h-11" onClick={clearAttempt}><X size={14} aria-hidden="true" />{' '}{tr('Bỏ đính kèm')}</button>
         </div>
       )}
 
       {/* Vùng hội thoại chính */}
       <section className="flex flex-1 flex-col rounded-3xl border-2 border-[var(--base-border)] bg-[var(--base-page)]/60">
-        <div className="flex-1 space-y-5 overflow-y-auto px-3 py-5 sm:px-5" aria-live="polite" aria-label="Nội dung hội thoại">
-          {messagesState === 'loading' && <Loading label="Đang tải lịch sử trò chuyện…" />}
+        <div className="flex-1 space-y-5 overflow-y-auto px-3 py-5 sm:px-5" aria-live="polite" aria-label={tr('Nội dung hội thoại')}>
+          {messagesState === 'loading' && <Loading label={tr('Đang tải lịch sử trò chuyện…')} />}
           {messagesState === 'error' && (
             <div className="space-y-3 py-8 text-center">
-              <FormMessage>Không tải được lịch sử trò chuyện.</FormMessage>
-              {selectedId && <button type="button" className="secondary-button min-h-11" onClick={() => loadMessages(selectedId)}>Thử lại</button>}
+              <FormMessage>{tr('Không tải được lịch sử trò chuyện.')}</FormMessage>
+              {selectedId && <button type="button" className="secondary-button min-h-11" onClick={() => loadMessages(selectedId)}>{tr('Thử lại')}</button>}
             </div>
           )}
           {messagesState === 'ready' && visible.length === 0 && !pending && (
             <div className="mx-auto max-w-md py-10 text-center space-y-3">
               <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={84} title={buddy.name} />
               <h2 className="font-display text-xl font-extrabold text-[var(--base-text)]">
-                Chào bạn! Mình là {buddy.name}
+                {tr('Chào bạn! Mình là {0}', buddy.name)}
               </h2>
               <p className="text-sm text-[var(--base-muted)]">
-                Hỏi mình bất kỳ điểm ngữ pháp, từ vựng hay câu tiếng Anh nào bạn đang băn khoăn nhé.
+                {tr('Hỏi mình bất kỳ điểm ngữ pháp, từ vựng hay câu tiếng Anh nào bạn đang băn khoăn nhé.')}
               </p>
             </div>
           )}
@@ -489,7 +490,7 @@ export function ChatPage() {
                     <p className="flex items-start gap-2"><AlertTriangle size={16} className="mt-0.5 shrink-0" />{messageForCode(m.error_code)}</p>
                     {prevText && !waiting && (
                       <button type="button" onClick={() => void send(prevText, m.message_id)} className="mt-2 min-h-11 inline-flex items-center gap-1 text-xs font-bold underline">
-                        <RotateCcw size={13} /> Thử lại
+                        <RotateCcw size={13} />{' '}{tr('Thử lại')}
                       </button>
                     )}
                   </div>
@@ -552,7 +553,7 @@ export function ChatPage() {
                 <div className="flex items-start gap-2.5" role="status" aria-live="polite">
                   <span className="mt-1 shrink-0" aria-hidden="true"><Buddy kind={buddy.kind} color={buddy.color} size={36} /></span>
                   <div className="chat-bubble-tutor chat-thinking-pulse px-4 py-3 text-sm font-bold text-[var(--base-muted)]">
-                    {buddy.name} đang nghĩ…
+                    {tr('{0} đang nghĩ…', buddy.name)}
                   </div>
                 </div>
               ) : (
@@ -561,7 +562,7 @@ export function ChatPage() {
                   <div role="alert" className="max-w-[85%] rounded-2xl border-2 border-[var(--wrong-border)] bg-[var(--wrong-soft)] px-4 py-3 text-sm text-[var(--wrong-text)]">
                     <p className="flex items-start gap-2"><AlertTriangle size={16} className="mt-0.5 shrink-0" />{pending.error?.message}</p>
                     <button type="button" disabled={waiting} onClick={() => void send(pending.content)} className="mt-2 min-h-11 inline-flex items-center gap-1 text-xs font-bold underline disabled:opacity-50">
-                      <RotateCcw size={13} /> {waiting ? `Thử lại sau ${waitText}` : 'Thử lại'}
+                      <RotateCcw size={13} /> {waiting ? tr('Thử lại sau {0}', waitText) : tr('Thử lại')}
                     </button>
                   </div>
                 </div>
@@ -584,7 +585,7 @@ export function ChatPage() {
           {limitError && waiting && (
             <div className="mb-2.5">
               <FormMessage>
-                {limitError.message} {dailyLimit ? `Bạn có thể hỏi tiếp sau ${waitText}.` : `Vui lòng thử lại sau ${waitText}.`}
+                {limitError.message} {dailyLimit ? tr('Bạn có thể hỏi tiếp sau {0}.', waitText) : tr('Vui lòng thử lại sau {0}.', waitText)}
               </FormMessage>
             </div>
           )}
@@ -594,7 +595,7 @@ export function ChatPage() {
               <div className="flex items-start justify-between gap-2">
                 <p className="font-bold text-[var(--base-text)]">{notUnderstood.message_vi}</p>
                 <button type="button" onClick={() => setNotUnderstood(null)} className="min-h-11 px-2 text-xs font-bold text-[var(--base-muted)]">
-                  Đóng
+                  {tr('Đóng')}
                 </button>
               </div>
               {notUnderstood.lesson_card && <QuickLessonCard card={notUnderstood.lesson_card} />}
@@ -605,14 +606,14 @@ export function ChatPage() {
                   onClick={() => void askNotUnderstood()}
                   className="min-h-11 rounded-xl bg-white px-3 py-1 text-xs font-extrabold text-[var(--chat-strong)] border border-[var(--chat-border)]"
                 >
-                  Vẫn chưa rõ, xem mức {notUnderstood.next_tier} nhé
+                  {tr('Vẫn chưa rõ, xem mức {0} nhé', notUnderstood.next_tier)}
                 </button>
               )}
             </div>
           )}
 
           {/* 5 chip chế độ cuộn ngang trên mobile */}
-          <div className="mb-1.5 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Chế độ gia sư">
+          <div className="mb-1.5 flex gap-2 overflow-x-auto pb-1" role="group" aria-label={tr('Chế độ gia sư')}>
             {CHAT_MODE_CHIPS.map((m) => (
               <button
                 key={m.id}
@@ -643,7 +644,7 @@ export function ChatPage() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={onKeyDown}
-              placeholder={isComposerCompact ? 'Nhập tin nhắn…' : quickMode.placeholder}
+              placeholder={isComposerCompact ? tr('Nhập tin nhắn…') : quickMode.placeholder}
               aria-describedby="chat-privacy-hint"
             />
             <button
@@ -653,7 +654,7 @@ export function ChatPage() {
               className="brick-btn brick-btn--green min-h-12 min-w-12 shrink-0 px-4 text-sm"
             >
               <Send size={16} aria-hidden="true" />
-              <span>Gửi</span>
+              <span>{tr('Gửi')}</span>
             </button>
           </div>
           <div
@@ -664,19 +665,19 @@ export function ChatPage() {
             }
           >
             <p id="chat-privacy-hint">
-              Đừng gõ thông tin cá nhân nhé. · Enter để gửi ·{' '}
+              {tr('Đừng gõ thông tin cá nhân nhé. · Enter để gửi ·')}{' '}
               <span className={counter.over ? 'font-bold text-[var(--wrong-text)]' : ''}>{counter.label}</span>
             </p>
             {ragConfig && !isComposerCompact && (
               <label className="inline-flex items-center gap-1.5">
-                <span className="sr-only">Chế độ tìm kiếm</span>
+                <span className="sr-only">{tr('Chế độ tìm kiếm')}</span>
                 <select
-                  aria-label="Chế độ trả lời"
+                  aria-label={tr('Chế độ trả lời')}
                   value={ragMode}
                   onChange={(e) => setRagMode(e.target.value as RagMode | '')}
                   className="min-h-11 rounded-xl border-2 border-[var(--base-border)] bg-white px-2.5 py-1.5 text-xs font-bold text-[var(--base-text)]"
                 >
-                  <option value="">Mặc định ({ragModeLabel(ragConfig.default_mode)})</option>
+                  <option value="">{tr('Mặc định ({0})', ragModeLabel(ragConfig.default_mode))}</option>
                   {ragConfig.modes.map((m) => <option key={m} value={m}>{ragModeLabel(m)}</option>)}
                 </select>
               </label>
@@ -704,9 +705,9 @@ function AnalysisCards({
   return (
     <div className="space-y-2.5 text-sm text-[var(--base-text)]" data-testid="analysis-cards">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-display font-extrabold">Phân tích từng câu</p>
+        <p className="font-display font-extrabold">{tr('Phân tích từng câu')}</p>
         <span className="rounded-full border border-[var(--chat-border)] bg-[var(--chat-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--chat-strong)]">
-          Ước lượng CEFR: {analysis.cefr_estimate.level} · {confidenceLabelVi(analysis.cefr_estimate.confidence)}
+          {tr('Ước lượng CEFR: {0} · {1}', analysis.cefr_estimate.level, confidenceLabelVi(analysis.cefr_estimate.confidence))}
         </span>
       </div>
       <p className="text-xs text-[var(--base-muted)]">{analysis.cefr_estimate.disclaimer_vi}</p>
@@ -727,7 +728,7 @@ function AnalysisCards({
                   )}
                 </p>
                 <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${s.is_correct ? 'bg-[var(--chat-soft)] text-[var(--chat-strong)]' : 'bg-[var(--wrong-soft)] text-[var(--wrong-text)]'}`}>
-                  {s.is_correct ? 'Câu này đúng' : `${s.errors.length} lỗi cần sửa`}
+                  {s.is_correct ? tr('Câu này đúng') : tr('{0} lỗi cần sửa', s.errors.length)}
                 </span>
               </div>
               {s.is_correct && s.note_vi && <p className="mt-1 text-xs">{s.note_vi}</p>}
@@ -750,7 +751,7 @@ function AnalysisCards({
                               onClick={() => onSaveError(key, err.error_type, defaultDocId)}
                               className="min-h-11 rounded-lg border border-[var(--chat-border)] bg-[var(--chat-soft)] px-2.5 py-1 text-xs font-bold text-[var(--chat-strong)] disabled:opacity-60"
                             >
-                              {saved ? 'Đã lưu sổ lỗi' : 'Lưu lỗi'}
+                              {saved ? tr('Đã lưu sổ lỗi') : tr('Lưu lỗi')}
                             </button>
                           )}
                         </div>
@@ -761,7 +762,7 @@ function AnalysisCards({
                 </ul>
               )}
               {!s.is_correct && s.corrected_sentence && (
-                <p className="mt-2 text-xs text-[var(--chat-strong)]"><strong>Câu sửa:</strong> {s.corrected_sentence}</p>
+                <p className="mt-2 text-xs text-[var(--chat-strong)]"><strong>{tr('Câu sửa:')}</strong> {s.corrected_sentence}</p>
               )}
             </div>
           )

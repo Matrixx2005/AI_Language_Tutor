@@ -3,8 +3,9 @@ import { AlertCircle, Clock, Inbox, RotateCcw } from 'lucide-react'
 import { ApiRequestError } from '../api/client'
 import { busyMessage, messageForCode } from '../lib/apiErrors'
 import { formatWait } from '../lib/time'
+import { tr } from '../i18n.ts'
 
-export function LoadingState({ label = 'Đang tải…' }: { label?: string }) {
+export function LoadingState({ label = tr('Đang tải…') }: { label?: string }) {
   return (
     <div className="flex items-center justify-center gap-3 py-14 text-sm muted-text" role="status" aria-live="polite">
       <span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-[var(--fborder)] border-t-[var(--accent)] motion-reduce:animate-none" />
@@ -31,9 +32,9 @@ export function ErrorState({ error, onRetry, compact = false }: { error: UiError
       <Icon size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
       <div className="min-w-0 flex-1 text-sm">
         <p className="font-semibold">{error.message}</p>
-        {error.retryAfter ? <p className="mt-0.5">Thử lại sau khoảng {formatWait(error.retryAfter)}.</p> : null}
+        {error.retryAfter ? <p className="mt-0.5">{tr('Thử lại sau khoảng {0}.', formatWait(error.retryAfter))}</p> : null}
       </div>
-      {onRetry ? <button type="button" onClick={onRetry} className="ghost-button"><RotateCcw size={15} aria-hidden="true" />Thử lại</button> : null}
+      {onRetry ? <button type="button" onClick={onRetry} className="ghost-button"><RotateCcw size={15} aria-hidden="true" />{tr('Thử lại')}</button> : null}
     </div>
   )
 }

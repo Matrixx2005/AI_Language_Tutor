@@ -1,0 +1,171 @@
+{
+ "version": "v1",
+ "note": "Bản tiếng Việt của phần giải thích trên thẻ học nhanh (hai câu đầu của bài trong corpus). Chưa duyệt.",
+ "cards": [
+  {
+   "lesson_id": "gram-en-a1-be-001",
+   "explanation_vi": "Động từ be dùng để nói ai đó là ai, làm nghề gì, cảm thấy thế nào hoặc đang ở đâu. Dùng am với I, is với he/she/it hoặc một người, are với you/we/they hoặc danh từ số nhiều.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a1-present-simple-002",
+   "explanation_vi": "Dùng thì hiện tại đơn cho thói quen, việc làm đều đặn và sự thật. Với I/you/we/they, dùng động từ nguyên mẫu: I study English.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a1-articles-003",
+   "explanation_vi": "Dùng a hoặc an trước một danh từ đếm được số ít khi chưa nói rõ là cái nào hoặc nhắc đến lần đầu: a book, an apple. Chọn a hay an theo âm đọc: an hour, a university.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a1-plurals-004",
+   "explanation_vi": "Phần lớn danh từ đếm được thêm -s để thành số nhiều: book/books, student/students. Thêm -es sau nhiều từ tận cùng là s, sh, ch hoặc x: bus/buses, watch/watches, box/boxes.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a1-there-be-005",
+   "explanation_vi": "Dùng there is với danh từ đếm được số ít hoặc danh từ không đếm được: There is a chair in the room. Ví dụ với danh từ không đếm được: There is some milk in the fridge.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-past-simple-006",
+   "explanation_vi": "Dùng thì quá khứ đơn cho việc đã xong vào một thời điểm đã qua: We visited Hue last summer. Động từ có quy tắc thường thêm -ed: clean/cleaned; động từ tận cùng là phụ âm + y đổi y thành -ied: study/studied.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-present-continuous-007",
+   "explanation_vi": "Dùng thì hiện tại tiếp diễn cho việc đang xảy ra lúc này hoặc quanh thời điểm này. Cấu trúc là am/is/are + V-ing: I am reading; Lan is working; They are waiting.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-count-noncount-008",
+   "explanation_vi": "Danh từ đếm được có dạng số ít và số nhiều: one bottle, two bottles. Danh từ không đếm được thường không đếm từng cái: water, rice, information.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-comparatives-009",
+   "explanation_vi": "Dùng tính từ so sánh hơn để so sánh hai người hoặc hai vật. Tính từ ngắn thường thêm -er: small/smaller, fast/faster.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-going-to-010",
+   "explanation_vi": "Dùng be going to + động từ nguyên mẫu cho kế hoạch hoặc dự định đã có từ trước: We are going to visit our aunt. Cũng dùng để dự đoán khi đang thấy dấu hiệu rõ ràng: Look at those clouds.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-present-perfect-011",
+   "explanation_vi": "Dùng thì hiện tại hoàn thành để nói về trải nghiệm tính đến nay, khi không nêu rõ thời điểm. Cấu trúc là have/has + quá khứ phân từ: I have visited Da Nang; She has tried sushi.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-present-perfect-past-012",
+   "explanation_vi": "Dùng thì quá khứ đơn khi nói hoặc hỏi về một thời điểm đã kết thúc: I saw that film last week. Dùng thì hiện tại hoàn thành khi không nêu thời điểm hoặc việc còn kéo dài đến nay: I have seen that film; She has worked here for two years.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-modals-013",
+   "explanation_vi": "Dùng must hoặc have to cho điều bắt buộc phải làm. Have to thay đổi theo chủ ngữ và thì: She has to leave; We had to wait.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-first-conditional-014",
+   "explanation_vi": "Dùng câu điều kiện loại 1 cho việc có thể xảy ra trong tương lai và kết quả của nó. Mệnh đề if thường dùng hiện tại đơn, mệnh đề chính thường dùng will + động từ nguyên mẫu: If it rains, we will stay inside.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-relative-clauses-015",
+   "explanation_vi": "Mệnh đề quan hệ xác định cho biết ta đang nói đến người hoặc vật nào. Dùng who cho người và which cho vật; that thường thay được who hoặc which trong loại mệnh đề này: The person who called is my cousin.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a1-prepositions-time-016",
+   "explanation_vi": "Dùng at cho giờ và thời điểm ngắn: at 7 o'clock, at noon, at night. Dùng on cho thứ và ngày: on Monday, on May 5, on my birthday, on Sunday morning, on the weekend.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a1-prepositions-place-017",
+   "explanation_vi": "Dùng in cho không gian có giới hạn: in the box, in the kitchen, in Hanoi, in Vietnam. Dùng on cho bề mặt: on the table, on the wall, on the second floor.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a1-possessives-018",
+   "explanation_vi": "Tính từ sở hữu đứng trước danh từ: my, your, his, her, its, our, their. Ví dụ: This is my phone.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a1-can-ability-019",
+   "explanation_vi": "Dùng can + động từ nguyên mẫu để nói về khả năng: I can swim. Can không đổi theo chủ ngữ: She can speak three languages.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a1-demonstratives-020",
+   "explanation_vi": "Dùng this và these cho vật ở gần bạn; dùng that và those cho vật ở xa. This và that là số ít: This pen is red.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a1-frequency-adverbs-021",
+   "explanation_vi": "Trạng từ chỉ tần suất cho biết một việc xảy ra thường xuyên đến mức nào: always, usually, often, sometimes, rarely, never. Đặt chúng trước động từ chính: I usually walk to school.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-superlatives-022",
+   "explanation_vi": "Dùng so sánh nhất để so một đối tượng với cả nhóm. Tính từ ngắn thêm -est: tall → the tallest, cheap → the cheapest.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-past-continuous-023",
+   "explanation_vi": "Cấu trúc thì quá khứ tiếp diễn là was hoặc were + V-ing: I was reading. Với chủ ngữ số nhiều dùng were: They were playing football.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-will-future-024",
+   "explanation_vi": "Dùng will + động từ nguyên mẫu để dự đoán theo ý kiến của mình: I think it will rain tomorrow. Cũng dùng will cho quyết định đưa ra ngay lúc nói.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-verb-patterns-025",
+   "explanation_vi": "Một số động từ theo sau là V-ing: enjoy, finish, mind, avoid, practice. Ví dụ: I enjoy swimming.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-a2-adverbs-manner-026",
+   "explanation_vi": "Trạng từ chỉ cách thức cho biết một người làm việc gì đó như thế nào. Phần lớn được tạo bằng cách thêm -ly vào tính từ: slow → slowly, careful → carefully, happy → happily.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-second-conditional-027",
+   "explanation_vi": "Dùng câu điều kiện loại 2 cho tình huống không có thật hoặc khó xảy ra ở hiện tại hay tương lai. Cấu trúc: if + quá khứ đơn, would + động từ nguyên mẫu.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-passive-voice-028",
+   "explanation_vi": "Dùng câu bị động khi hành động quan trọng hơn người thực hiện, hoặc khi không biết ai làm. Cấu trúc: be + quá khứ phân từ.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-reported-speech-029",
+   "explanation_vi": "Câu tường thuật kể lại điều người khác đã nói mà không trích nguyên văn. Sau động từ tường thuật ở quá khứ như said hoặc told, thì thường lùi về quá khứ: hiện tại đơn → quá khứ đơn, hiện tại tiếp diễn → quá khứ tiếp diễn, will → would, can → could.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-used-to-030",
+   "explanation_vi": "Dùng used to + động từ nguyên mẫu cho thói quen hoặc trạng thái trong quá khứ mà nay không còn. Ví dụ: I used to play football every day.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-past-perfect-031",
+   "explanation_vi": "Cấu trúc thì quá khứ hoàn thành là had + quá khứ phân từ: I had finished. Dùng thì này cho việc xảy ra trước một việc khác trong quá khứ.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-too-enough-032",
+   "explanation_vi": "Too đứng trước tính từ hoặc trạng từ, nghĩa là quá mức cần thiết hoặc quá mức chấp nhận được: This coffee is too hot to drink. Với trạng từ cũng vậy: You are driving too fast.",
+   "review_status": "unreviewed"
+  },
+  {
+   "lesson_id": "gram-en-b1-zero-conditional-033",
+   "explanation_vi": "Dùng câu điều kiện loại 0 cho sự thật và những việc luôn đúng mỗi khi điều kiện xảy ra. Cấu trúc: if hoặc when + hiện tại đơn, hiện tại đơn.",
+   "review_status": "unreviewed"
+  }
+ ]
+}

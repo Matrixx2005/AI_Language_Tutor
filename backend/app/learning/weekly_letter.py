@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from app.i18n import localize
 from app.learning.weakness_report import TrendComparison, WeaknessItem
 
 MAX_WORDS_ADULT = 80
@@ -163,7 +164,7 @@ def select_template_index(user_id: object, iso_year: int, iso_week: int, pool_si
 
 
 def _trim_to_max_words(text: str, max_words: int) -> str:
-    words = text.split()
+    words = localize(text).split()  # dịch TRƯỚC khi cắt: câu bị cắt dở không còn khớp bảng dịch
     if len(words) <= max_words:
         return " ".join(words)
     clipped = " ".join(words[:max_words]).rstrip(",;:")

@@ -24,6 +24,7 @@ import {
   type TeacherScenarioList,
   type TeacherSessionState,
 } from '../lib/teacher'
+import { tr } from '../i18n.ts'
 
 type View = 'loading' | 'disabled' | 'error' | 'pick' | 'talk' | 'summary'
 
@@ -71,7 +72,7 @@ export function TeacherPage() {
       const s = await api.createTeacherSession(scenarioId)
       setSession(s)
       setView('talk')
-      setAnnounce(`Bắt đầu: ${s.scenario_title_vi}`)
+      setAnnounce(tr('Bắt đầu: {0}', s.scenario_title_vi))
     } catch (caught) {
       setError(toUiError(caught))
     }
@@ -82,7 +83,7 @@ export function TeacherPage() {
     setSending(true)
     setError(null)
     const text = content.trim()
-    setSession({ ...session, turns: [...session.turns, { role: 'user', content: text || '(Mình bí rồi)', corrections: [] }] })
+    setSession({ ...session, turns: [...session.turns, { role: 'user', content: text || tr('(Mình bí rồi)'), corrections: [] }] })
     try {
       const r = await api.sendTeacherTurn(session.session_id, text)
       setSession((prev) => prev && {
@@ -93,7 +94,7 @@ export function TeacherPage() {
         turns: [...prev.turns, { role: 'teacher', content: r.reply, corrections: r.corrections }],
       })
       setDraft('')
-      setAnnounce(`Giáo viên: ${safeTeacherText(r.reply)}`)
+      setAnnounce(tr('Giáo viên: {0}', safeTeacherText(r.reply)))
     } catch (caught) {
       setSession((prev) => prev && { ...prev, turns: prev.turns.slice(0, -1) })
       const ui = toUiError(caught)
@@ -112,7 +113,7 @@ export function TeacherPage() {
       const s = await api.endTeacherSession(session.session_id)
       setSession(s)
       setView('summary')
-      setAnnounce('Đã kết thúc phiên. Xem tóm tắt bên dưới.')
+      setAnnounce(tr('Đã kết thúc phiên. Xem tóm tắt bên dưới.'))
     } catch (caught) {
       setError(toUiError(caught))
     }
@@ -124,10 +125,10 @@ export function TeacherPage() {
   }
 
   const scaleControls = (
-    <div className="inline-flex items-center gap-1" role="group" aria-label="Điều chỉnh cỡ chữ">
-      <button type="button" onClick={() => changeScale(-1)} disabled={scale <= CHAT_SCALES[0]} aria-label="Giảm cỡ chữ"
+    <div className="inline-flex items-center gap-1" role="group" aria-label={tr('Điều chỉnh cỡ chữ')}>
+      <button type="button" onClick={() => changeScale(-1)} disabled={scale <= CHAT_SCALES[0]} aria-label={tr('Giảm cỡ chữ')}
         className={`grid ${touch} place-items-center rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] font-display tscale-sm font-extrabold disabled:opacity-45`}>A-</button>
-      <button type="button" onClick={() => changeScale(1)} disabled={scale >= CHAT_SCALES[CHAT_SCALES.length - 1]} aria-label="Tăng cỡ chữ"
+      <button type="button" onClick={() => changeScale(1)} disabled={scale >= CHAT_SCALES[CHAT_SCALES.length - 1]} aria-label={tr('Tăng cỡ chữ')}
         className={`grid ${touch} place-items-center rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] font-display tscale-sm font-extrabold disabled:opacity-45`}>A+</button>
     </div>
   )
@@ -139,13 +140,13 @@ export function TeacherPage() {
       className="chat-scaled mx-auto flex max-w-[860px] flex-col gap-4 px-1">
       <p className="sr-only" aria-live="polite" role="status">{announce}</p>
 
-      {view === 'loading' && <LoadingState label="Đang tải kịch bản…" />}
+      {view === 'loading' && <LoadingState label={tr('Đang tải kịch bản…')} />}
 
       {view === 'disabled' && (
-        <BrickCard className="p-6 text-center" aria-label="Tính năng chưa mở">
-          <h1 className="font-display tscale-2xl font-extrabold">Tính năng chưa mở</h1>
-          <p className="mt-2 tscale-sm muted-text">Giáo viên ảo đang được chuẩn bị. Bạn quay lại sau nhé! Trong lúc chờ, hãy hỏi gia sư hoặc làm bài tập.</p>
-          <button type="button" className={`brick-btn brick-btn--blue mt-4 ${touch}`} onClick={() => navigate('/chat')}>Hỏi gia sư</button>
+        <BrickCard className="p-6 text-center" aria-label={tr('Tính năng chưa mở')}>
+          <h1 className="font-display tscale-2xl font-extrabold">{tr('Tính năng chưa mở')}</h1>
+          <p className="mt-2 tscale-sm muted-text">{tr('Giáo viên ảo đang được chuẩn bị. Bạn quay lại sau nhé! Trong lúc chờ, hãy hỏi gia sư hoặc làm bài tập.')}</p>
+          <button type="button" className={`brick-btn brick-btn--blue mt-4 ${touch}`} onClick={() => navigate('/chat')}>{tr('Hỏi gia sư')}</button>
         </BrickCard>
       )}
 
@@ -156,12 +157,12 @@ export function TeacherPage() {
           data-testid="teacher-child-mode-hint"
           className="status-info flex flex-wrap items-center gap-1.5 rounded-2xl px-4 py-2 tscale-sm"
         >
-          <span>Đang dùng chế độ cho bé. Muốn đổi sang người lớn?</span>
+          <span>{tr('Đang dùng chế độ cho bé. Muốn đổi sang người lớn?')}</span>
           <Link
             to="/profile"
             className="inline-flex min-h-12 items-center rounded-xl px-2 font-extrabold underline underline-offset-2"
           >
-            Vào Hồ sơ.
+            {tr('Vào Hồ sơ.')}
           </Link>
         </p>
       )}
@@ -170,9 +171,9 @@ export function TeacherPage() {
         <section aria-labelledby="teacher-pick-title" className="space-y-4">
           <header className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 id="teacher-pick-title" className="font-display tscale-2xl font-extrabold">Nói chuyện với giáo viên</h1>
+              <h1 id="teacher-pick-title" className="font-display tscale-2xl font-extrabold">{tr('Nói chuyện với giáo viên')}</h1>
               <p className="tscale-sm muted-text">
-                Chọn một tình huống. Mỗi phiên tối đa {list.max_turns} lượt · hôm nay {list.sessions_today}/{list.max_sessions_per_day} phiên.
+                {tr('Chọn một tình huống. Mỗi phiên tối đa {0} lượt · hôm nay {1}/{2} phiên.', list.max_turns, list.sessions_today, list.max_sessions_per_day)}
               </p>
             </div>
             {scaleControls}
@@ -180,21 +181,21 @@ export function TeacherPage() {
           {error && <ErrorState error={error} compact />}
           {dayFull && !error && (
             <p role="status" className="status-info rounded-2xl px-4 py-3 tscale-sm font-semibold" data-testid="teacher-day-full">
-              Hôm nay bạn đã luyện đủ {list.max_sessions_per_day} phiên rồi. Mai mình nói tiếp nhé!
+              {tr('Hôm nay bạn đã luyện đủ {0} phiên rồi. Mai mình nói tiếp nhé!', list.max_sessions_per_day)}
             </p>
           )}
           <ul className="grid gap-3 sm:grid-cols-2">
             {list.scenarios.map((s) => (
               <li key={s.scenario_id}>
                 <button type="button" onClick={() => void start(s.scenario_id)} data-testid={`scenario-${s.scenario_id}`} disabled={dayFull}
-                  className={`brick-card w-full p-4 text-left ${touch}`} aria-label={`Bắt đầu kịch bản ${s.title_vi}`}>
+                  className={`brick-card w-full p-4 text-left ${touch}`} aria-label={tr('Bắt đầu kịch bản {0}', s.title_vi)}>
                   <span className="flex items-center gap-3">
                     <span className="tscale-3xl" aria-hidden="true">{s.emoji}</span>
                     <span className="min-w-0">
                       <strong className="block font-display tscale-lg">{s.title_vi}</strong>
-                      <span className="block tscale-xs muted-text">Trình độ {s.levels.join(', ')}</span>
+                      <span className="block tscale-xs muted-text">{tr('Trình độ {0}', s.levels.join(', '))}</span>
                     </span>
-                    {s.suitable && <BrickBadge>Hợp trình độ</BrickBadge>}
+                    {s.suitable && <BrickBadge>{tr('Hợp trình độ')}</BrickBadge>}
                   </span>
                 </button>
               </li>
@@ -204,32 +205,32 @@ export function TeacherPage() {
       )}
 
       {view === 'talk' && session && (
-        <section aria-label="Hội thoại với giáo viên" className="flex flex-col gap-3">
+        <section aria-label={tr('Hội thoại với giáo viên')} className="flex flex-col gap-3">
           <header className="flex flex-wrap items-center justify-between gap-2 rounded-3xl border-2 border-[var(--base-border)] bg-white px-4 py-3">
             <div className="min-w-0">
               <h1 className="font-display truncate tscale-xl font-extrabold">{session.scenario_title_vi}</h1>
-              <p className="tscale-sm font-bold" aria-label={`Lượt ${session.turn_count} trên ${session.max_turns}`} data-testid="turn-counter">
-                Lượt {turnCounterText(session.turn_count, session.max_turns)}
+              <p className="tscale-sm font-bold" aria-label={tr('Lượt {0} trên {1}', session.turn_count, session.max_turns)} data-testid="turn-counter">
+                {tr('Lượt {0}', turnCounterText(session.turn_count, session.max_turns))}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {scaleControls}
               <button type="button" onClick={() => void finish()} className={`brick-btn brick-btn--orange ${touch}`}>
-                <Flag size={16} aria-hidden="true" /> Kết thúc
+                <Flag size={16} aria-hidden="true" />{' '}{tr('Kết thúc')}
               </button>
             </div>
           </header>
 
           {session.goals.length > 0 && (
-            <div className="status-info rounded-2xl px-4 py-2.5 tscale-sm" aria-label="Mục tiêu phiên">
-              <strong>Mục tiêu:</strong>
+            <div className="status-info rounded-2xl px-4 py-2.5 tscale-sm" aria-label={tr('Mục tiêu phiên')}>
+              <strong>{tr('Mục tiêu:')}</strong>
               <ul className="ml-4 list-disc">
                 {session.goals.map((g) => <li key={g.label_vi}>{g.label_vi}{g.words.length > 0 ? ` (${g.words.join(', ')})` : ''}</li>)}
               </ul>
             </div>
           )}
 
-          <div className="space-y-4 rounded-3xl border-2 border-[var(--base-border)] bg-[var(--base-page)]/60 px-3 py-4" aria-live="polite" aria-label="Nội dung hội thoại">
+          <div className="space-y-4 rounded-3xl border-2 border-[var(--base-border)] bg-[var(--base-page)]/60 px-3 py-4" aria-live="polite" aria-label={tr('Nội dung hội thoại')}>
             {session.turns.map((t, i) => t.role === 'user' ? (
               <div key={i} className="flex justify-end">
                 <p className="chat-bubble-user max-w-[85%] whitespace-pre-wrap break-words px-4 py-3 tscale-sm font-bold">{t.content}</p>
@@ -241,21 +242,21 @@ export function TeacherPage() {
                   <p className="whitespace-pre-wrap break-words">{safeTeacherText(t.content)}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     {speech && (
-                      <button type="button" onClick={() => speakEnglish(safeTeacherText(t.content), 0.9)} aria-label="Nghe câu của giáo viên"
+                      <button type="button" onClick={() => speakEnglish(safeTeacherText(t.content), 0.9)} aria-label={tr('Nghe câu của giáo viên')}
                         className={`inline-flex ${touch} items-center justify-center gap-1 rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] px-2 tscale-xs font-bold`}>
-                        <Volume2 size={16} aria-hidden="true" /> Nghe
+                        <Volume2 size={16} aria-hidden="true" /> {tr('Nghe')}
                       </button>
                     )}
                   </div>
                   {t.corrections.length > 0 && (
-                    <ul className="mt-2 space-y-2" aria-label="Sửa lỗi nhẹ nhàng">
+                    <ul className="mt-2 space-y-2" aria-label={tr('Sửa lỗi nhẹ nhàng')}>
                       {t.corrections.map((c) => (
                         <li key={`${c.code}-${c.right}`} data-testid="correction-card"
                           className="rounded-2xl border-2 border-[var(--info-border)] bg-[var(--info-soft)] px-3 py-2 tscale-sm text-[var(--info-text)]">
                           <p data-testid="correction-chip" className="font-bold">{correctionChipText(c)}</p>
                           <p className="mt-0.5">
-                            <span className="muted-text">Bạn viết: </span><span className="line-through decoration-1">{c.wrong}</span>
-                            <span aria-hidden="true"> → </span><span className="sr-only"> nên nói </span><strong>{c.right}</strong>
+                            <span className="muted-text">{tr('Bạn viết:')}{' '}</span><span className="line-through decoration-1">{c.wrong}</span>
+                            <span aria-hidden="true"> → </span><span className="sr-only">{' '}{tr('nên nói')}{' '}</span><strong>{c.right}</strong>
                           </p>
                           {c.explain_vi && <p data-testid="correction-explain" className="mt-0.5">💡 {c.explain_vi}</p>}
                         </li>
@@ -265,24 +266,24 @@ export function TeacherPage() {
                 </div>
               </div>
             ))}
-            {sending && <p role="status" className="tscale-sm font-bold muted-text">Giáo viên đang nghĩ…</p>}
+            {sending && <p role="status" className="tscale-sm font-bold muted-text">{tr('Giáo viên đang nghĩ…')}</p>}
             <div ref={endRef} />
           </div>
 
           {error && <ErrorState error={error} compact />}
-          {locked && <p className="status-info rounded-2xl px-4 py-2.5 tscale-sm" role="status">Hết lượt rồi! Bấm “Kết thúc” để xem tóm tắt nhé.</p>}
+          {locked && <p className="status-info rounded-2xl px-4 py-2.5 tscale-sm" role="status">{tr('Hết lượt rồi! Bấm “Kết thúc” để xem tóm tắt nhé.')}</p>}
 
           <form onSubmit={submit} className="flex flex-wrap items-end gap-2 rounded-3xl border-2 border-[var(--base-border)] bg-white p-3">
-            <label htmlFor="teacher-input" className="sr-only">Câu trả lời của bạn (tiếng Anh)</label>
+            <label htmlFor="teacher-input" className="sr-only">{tr('Câu trả lời của bạn (tiếng Anh)')}</label>
             <textarea id="teacher-input" value={draft} onChange={(e) => setDraft(e.target.value)} disabled={locked || sending}
-              maxLength={list?.max_message_chars ?? 300} rows={2} placeholder={locked ? 'Đã hết lượt' : 'Trả lời bằng tiếng Anh…'}
+              maxLength={list?.max_message_chars ?? 300} rows={2} placeholder={locked ? tr('Đã hết lượt') : tr('Trả lời bằng tiếng Anh…')}
               className="min-w-0 flex-1 basis-56 rounded-xl border-2 border-[var(--base-border)] px-3 py-2 tscale-base disabled:opacity-60" />
             <button type="button" onClick={() => void send('')} disabled={locked || sending}
-              className={`brick-btn brick-btn--yellow ${touch}`} aria-label="Mình bí rồi, gợi ý giúp mình">
-              <Lightbulb size={16} aria-hidden="true" /> Bí rồi
+              className={`brick-btn brick-btn--yellow ${touch}`} aria-label={tr('Mình bí rồi, gợi ý giúp mình')}>
+              <Lightbulb size={16} aria-hidden="true" />{' '}{tr('Bí rồi')}
             </button>
             <button type="submit" disabled={locked || sending || !draft.trim()} className={`brick-btn brick-btn--green ${touch}`}>
-              <Send size={16} aria-hidden="true" /> Gửi
+              <Send size={16} aria-hidden="true" />{' '}{tr('Gửi')}
             </button>
           </form>
         </section>
@@ -291,34 +292,34 @@ export function TeacherPage() {
       {view === 'summary' && session?.summary && (
         <section aria-labelledby="teacher-summary-title" className="space-y-4">
           <header className="flex flex-wrap items-center justify-between gap-2">
-            <h1 id="teacher-summary-title" className="font-display tscale-2xl font-extrabold">Tóm tắt phiên: {session.scenario_title_vi}</h1>
+            <h1 id="teacher-summary-title" className="font-display tscale-2xl font-extrabold">{tr('Tóm tắt phiên: {0}', session.scenario_title_vi)}</h1>
             {scaleControls}
           </header>
           <BrickCard className="space-y-3 p-4">
-            <p className="font-bold">Bạn đã nói {session.summary.turns}/{session.summary.max_turns} lượt. Giỏi lắm!</p>
+            <p className="font-bold">{tr('Bạn đã nói {0}/{1} lượt. Giỏi lắm!', session.summary.turns, session.summary.max_turns)}</p>
             <div>
-              <h2 className="font-display tscale-lg font-extrabold">Điểm cần luyện thêm</h2>
-              {session.summary.top_errors.length === 0 && <p className="tscale-sm muted-text">Chưa thấy lỗi nào cần luyện thêm.</p>}
+              <h2 className="font-display tscale-lg font-extrabold">{tr('Điểm cần luyện thêm')}</h2>
+              {session.summary.top_errors.length === 0 && <p className="tscale-sm muted-text">{tr('Chưa thấy lỗi nào cần luyện thêm.')}</p>}
               <ul className="mt-2 space-y-2">
                 {session.summary.top_errors.slice(0, 3).map((e) => (
                   <li key={e.code} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[var(--info-soft)] px-3 py-2 tscale-sm">
                     <span>
-                      <strong>{e.code}</strong> ({e.label}) · {e.count} lần
-                      {e.example && <span className="block tscale-xs">Nói tự nhiên hơn: “{e.example.right}”{e.example.explain_vi ? ` — ${e.example.explain_vi}` : ''}</span>}
+                      <strong>{e.code}</strong>{' '}{tr('({0}) · {1} lần', e.label, e.count)}
+                      {e.example && <span className="block tscale-xs">{tr('Nói tự nhiên hơn: “{0}”{1}', e.example.right, e.example.explain_vi ? ` — ${e.example.explain_vi}` : '')}</span>}
                     </span>
-                    <button type="button" className={`brick-btn brick-btn--blue ${touch}`} onClick={() => navigate(practiceLink(e.code))}>Luyện 5 câu</button>
+                    <button type="button" className={`brick-btn brick-btn--blue ${touch}`} onClick={() => navigate(practiceLink(e.code))}>{tr('Luyện 5 câu')}</button>
                   </li>
                 ))}
               </ul>
               <p className="mt-1 tscale-xs muted-text">{session.summary.taxonomy_note}</p>
             </div>
             <div>
-              <h2 className="font-display tscale-lg font-extrabold">Từ mục tiêu</h2>
+              <h2 className="font-display tscale-lg font-extrabold">{tr('Từ mục tiêu')}</h2>
               <ul className="mt-1 space-y-1 tscale-sm">
                 {session.summary.goals.map((g) => (
                   <li key={g.label_vi}>
                     {g.achieved === true ? '✅' : g.achieved === false ? '⏳' : '•'} {g.label_vi}
-                    {g.words.length > 0 && <span className="muted-text"> — đã dùng: {g.used_words.length ? g.used_words.join(', ') : 'chưa'}</span>}
+                    {g.words.length > 0 && <span className="muted-text">{' '}{tr('— đã dùng: {0}', g.used_words.length ? g.used_words.join(', ') : tr('chưa'))}</span>}
                   </li>
                 ))}
               </ul>
@@ -326,7 +327,7 @@ export function TeacherPage() {
           </BrickCard>
           <button type="button" className={`brick-btn brick-btn--green ${touch}`}
             onClick={() => { setSession(null); setView('pick'); setError(null); api.teacherScenarios().then(setList).catch(() => undefined) }}>
-            Phiên mới
+            {tr('Phiên mới')}
           </button>
         </section>
       )}

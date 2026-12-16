@@ -6,6 +6,7 @@ import { scrollAndFocus } from '../lib/scroll'
 import type { QuickLessonCard as QuickLessonCardData } from '../types'
 import { QuickLessonCard } from './QuickLessonCard'
 import { ErrorState, LoadingState, toUiError } from './States'
+import { tr } from '../i18n.ts'
 
 export function useQuickCard(onStartPractice: (lessonId: string) => void): { openQuickCard: (lessonId: string) => void; area: ReactNode } {
   const [card, setCard] = useState<QuickLessonCardData | null>(null)
@@ -47,7 +48,7 @@ export function useQuickCard(onStartPractice: (lessonId: string) => void): { ope
   useEffect(() => { if (focusTick > 0) scrollAndFocus(areaRef.current, headingRef.current) }, [focusTick])
 
   const area = status !== 'idle' || card ? (
-    <div ref={areaRef} tabIndex={-1} aria-label="Thẻ học nhanh" className="scroll-mt-4 outline-none">
+    <div ref={areaRef} tabIndex={-1} aria-label={tr('Thẻ học nhanh')} className="scroll-mt-4 outline-none">
       {status === 'loading' && <LoadingState label={COPY.QUICK_CARD_LOADING} />}
       {status === 'error' && (
         <ErrorState

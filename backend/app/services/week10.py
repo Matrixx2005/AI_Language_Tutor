@@ -23,6 +23,7 @@ from app.learning import daily_plan as plan_fn
 from app.learning import dictation as dict_fn
 from app.learning import scheduler
 from app.learning import story_packs as pack_fn
+from app.learning.display_names import topic_name
 from app.learning.recommendations import (
     LEVEL_RANK,
     LearnerRecommendationState,
@@ -634,6 +635,7 @@ def get_today_plan(db: Session, user: User) -> dict:
         lesson_graph=graph,
     )
     plan_dict = _pin_today_plan(db, user, lang, plan_date, plan.to_dict(), done_refs)
+    plan_dict["steps"] = [_step_for_display(st, lang) for st in plan_dict["steps"]]
     already = db.scalar(
         select(DailyPlanCompletion).where(
             DailyPlanCompletion.user_id == user.user_id,
@@ -654,6 +656,14 @@ def get_today_plan(db: Session, user: User) -> dict:
         "actual_actions_today": actual_actions_today,
         **plan_dict,
     }
+
+
+def _step_for_display(step: dict, lang: str) -> dict:
+    """Bước bài tập lưu tên chủ đề gốc ("Luyện lỗi: present simple"); đổi tên lúc trả ra để kế hoạch đã chốt cũng hiện đúng."""
+    head, sep, topic = str(step.get("title") or "").partition(": ")
+    if step.get("kind") != "exercise" or not sep:
+        return step
+    return {**step, "title": f"{head}{sep}{topic_name(lang, topic)}"}
 
 
 _SNAPSHOT_TABLE_READY = False

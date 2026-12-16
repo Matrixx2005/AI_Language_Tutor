@@ -15,6 +15,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
+from app.i18n import is_en
 from app.llm.tutor_v2 import looks_like_raw_json
 from app.teacher.scenarios import CLOSING_QUESTIONS, FREE_TOPIC_ID, PREPARED_ANSWERS, STEP_QUESTIONS, Goal, Scenario, slots_for
 
@@ -598,4 +599,5 @@ def usable_explain_vi(text: str) -> str:
     LLM đôi khi viết không dấu ("Tu near khong di kem voi gioi tu of nhe") → trả "" để service bù bằng gợi ý soạn sẵn
     theo mã lỗi. Câu tiếng Việt thật gần như luôn có dấu, nên quy tắc này hiếm khi loại nhầm."""
     t = (text or "").strip()
-    return t if any(ch in _VI_CHARS for ch in t.casefold()) else ""
+    has_vi = any(ch in _VI_CHARS for ch in t.casefold())
+    return t if has_vi != is_en() else ""  # giao diện tiếng Anh thì ngược lại: chỉ nhận lời giải thích không có chữ Việt

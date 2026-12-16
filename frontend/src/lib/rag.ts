@@ -1,14 +1,15 @@
 /** Logic thuần cho chế độ RAG và nguồn trích dẫn trên trang chat. Không phụ thuộc React. */
 import type { ChatSource, RagMode } from '../types'
+import { tr } from '../i18n.ts'
 
 export const RAG_MODE_LABELS: Record<RagMode, string> = {
-  llm_only: 'Chỉ AI (không dùng tài liệu)',
-  dense: 'Tài liệu — tìm theo nghĩa (dense)',
-  hybrid: 'Tài liệu — kết hợp (hybrid)',
+  llm_only: tr('Chỉ AI (không dùng tài liệu)'),
+  dense: tr('Tài liệu — tìm theo nghĩa (dense)'),
+  hybrid: tr('Tài liệu — kết hợp (hybrid)'),
 }
 
 export function ragModeLabel(mode: string | null | undefined): string {
-  return mode && mode in RAG_MODE_LABELS ? RAG_MODE_LABELS[mode as RagMode] : 'Mặc định của máy chủ'
+  return mode && mode in RAG_MODE_LABELS ? RAG_MODE_LABELS[mode as RagMode] : tr('Mặc định của máy chủ')
 }
 
 /** Chế độ sẽ dùng: lựa chọn của người dùng, nếu bỏ trống thì mặc định của máy chủ (null = chưa biết). */

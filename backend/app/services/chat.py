@@ -27,6 +27,7 @@ from app.core.limits import (
     seconds_until_local_midnight,
 )
 from app.core.prompts import render_prompt
+from app.i18n import TUTOR_ENGLISH, llm_note, localize
 from app.llm.errors import LLMError
 from app.llm.safety import filter_output, make_session_canary, redact_pii, redact_pii_checked, should_regenerate
 from app.llm.service import LLMService
@@ -558,7 +559,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
         system_prompt = _system_prompt_v2(
             tutor_mode, language_code, level_code, active_docs, vocab_block=vocab_block
         )
-    system_prompt += extra_context
+    system_prompt += extra_context + llm_note(TUTOR_ENGLISH)
     # Chỉ ghi CÓ/KHÔNG dùng thẻ — không bao giờ ghi nội dung thẻ.
     logger.info("chat context_card session=%s used=%s", chat_id, card_used)
 
@@ -633,7 +634,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
                         pass
                 analysis_unstructured = True
                 candidate_text = (
-                    ANALYZE_FALLBACK_VI
+                    localize(ANALYZE_FALLBACK_VI)
                     if (result.truncated or looks_like_raw_json(result.text))
                     else result.text
                 )
@@ -645,6 +646,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
 
         raw_answer, blocked_reason = filter_output(candidate_text, canary=canary)
         if blocked_reason is not None:
+            raw_answer = localize(raw_answer)
             logger.warning("chat output_filtered session=%s mode=%s reason=%s", chat_id, tutor_mode, blocked_reason)
             analysis_dict = None
         answer, sources, citations = raw_answer, None, None
@@ -675,7 +677,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
                 "Câu trả lời trước bị cắt giữa chừng. Hãy viết ngắn gọn, đầy đủ trong giới hạn."
                 if result.truncated
                 else "Hãy trả lời dựa trên tài liệu đã cho và nhớ ghi rõ trích dẫn [1], [2]..."
-            )
+            ) + llm_note(" Answer in English.")
             retry_req = LLMRequest(
                 system_prompt=f"{system_prompt}\n{retry_note}",
                 messages=request.messages,

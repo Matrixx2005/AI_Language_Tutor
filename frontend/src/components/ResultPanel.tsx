@@ -10,6 +10,7 @@ import type { Attempt } from '../types'
 import { FeedbackButtons } from './FeedbackButtons'
 import { MascotSlot } from './MascotSlot'
 import { directMascot } from '../lib/mascot'
+import { tr } from '../i18n.ts'
 
 export interface PendingInfo {
   /** Đang chờ lần chấm lại tự động sau N giây (null = đã dừng tự động). */
@@ -37,7 +38,7 @@ interface Props {
 const TONE_CLASS = { correct: 'status-correct', partial: 'status-warning', wrong: 'status-wrong', pending: 'status-info' } as const
 const TONE_ICON = { correct: CheckCircle2, partial: CheckCircle2, wrong: XCircle, pending: Clock } as const
 
-export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTutor, onRegrade, onOpenLessonCard, nextLabel = 'Bài tiếp theo', withMascot = false, stickyActions = false }: Props) {
+export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTutor, onRegrade, onOpenLessonCard, nextLabel = tr('Bài tiếp theo'), withMascot = false, stickyActions = false }: Props) {
   const tone = resultTone(attempt)
   const Icon = TONE_ICON[tone]
   const solution = visibleSolution(attempt)
@@ -55,42 +56,42 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
   const mascot = directMascot(tone === 'pending' ? 'thinking' : tone === 'correct' ? 'answer_correct' : 'answer_wrong')
 
   return (
-    <section aria-live="polite" aria-label="Kết quả bài làm" className="space-y-4">
+    <section aria-live="polite" aria-label={tr('Kết quả bài làm')} className="space-y-4">
       {withMascot && <MascotSlot feature="learn" character state={mascot} reactKey={1} showBubble />}
       <div className={`flex items-start gap-3 rounded-2xl px-5 py-4 ${TONE_CLASS[tone]}`}>
         <Icon size={22} aria-hidden="true" className="mt-0.5 shrink-0" />
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-semibold">{RESULT_TITLES[tone]}</h2>
           {tone === 'pending'
-            ? <p className="mt-1 text-sm">{pending?.message ?? 'Bài làm của bạn đã được lưu an toàn. Đáp án sẽ hiện khi chấm xong.'}</p>
+            ? <p className="mt-1 text-sm">{pending?.message ?? tr('Bài làm của bạn đã được lưu an toàn. Đáp án sẽ hiện khi chấm xong.')}</p>
             : feedback && <p className="mt-1 text-sm">{feedback}</p>}
         </div>
-        {stars && <span className="chip status-correct" aria-label={`Bạn nhận được ${attempt.stars_earned} sao`}><Star size={14} aria-hidden="true" />{stars}</span>}
+        {stars && <span className="chip status-correct" aria-label={tr('Bạn nhận được {0} sao', attempt.stars_earned)}><Star size={14} aria-hidden="true" />{stars}</span>}
       </div>
 
       {tone === 'pending' && pending && (
         <p className="text-sm muted-text" role="status">
-          {pending.checking ? 'Đang thử chấm lại…'
-            : pending.nextInSeconds != null ? `Sẽ tự thử chấm lại sau ${pending.nextInSeconds} giây (còn ${pending.autoTriesLeft} lần tự động).`
-              : 'Đã dừng tự động chấm lại để tiết kiệm lượt AI. Bạn có thể bấm "Chấm lại" hoặc xem sau ở trang Lỗi của tôi.'}
+          {pending.checking ? tr('Đang thử chấm lại…')
+            : pending.nextInSeconds != null ? tr('Sẽ tự thử chấm lại sau {0} giây (còn {1} lần tự động).', pending.nextInSeconds, pending.autoTriesLeft)
+              : tr('Đã dừng tự động chấm lại để tiết kiệm lượt AI. Bạn có thể bấm "Chấm lại" hoặc xem sau ở trang Lỗi của tôi.')}
         </p>
       )}
 
       {attempt.answer?.text && (
-        <p className="text-sm"><span className="muted-text">Bạn trả lời: </span><span className="font-medium">{attempt.answer.text}</span></p>
+        <p className="text-sm"><span className="muted-text">{tr('Bạn trả lời:')}{' '}</span><span className="font-medium">{attempt.answer.text}</span></p>
       )}
 
       {solution && (
         <div className="card space-y-2 px-5 py-4 text-sm" data-testid="solution">
           {answers.length > 0 && (
-            <p><span className="muted-text">Đáp án đúng: </span><strong>{answers.join(' / ')}</strong></p>
+            <p><span className="muted-text">{tr('Đáp án đúng:')}{' '}</span><strong>{answers.join(' / ')}</strong></p>
           )}
           {explanation && <p className="leading-relaxed">{explanation}</p>}
           {attempt.error_types.length > 0 && tone !== 'correct' && (
-            <p className="flex flex-wrap gap-1.5"><span className="muted-text">Loại lỗi:</span>
+            <p className="flex flex-wrap gap-1.5"><span className="muted-text">{tr('Loại lỗi:')}</span>
               {attempt.error_types.map((t) => <span key={t} className="chip status-warning">{errorLabel(errorNames, t)}</span>)}</p>
           )}
-          {sourceTitle && <p className="muted-text">Bài học liên quan: {sourceTitle}</p>}
+          {sourceTitle && <p className="muted-text">{tr('Bài học liên quan: {0}', sourceTitle)}</p>}
           {onOpenLessonCard && (
             <button type="button" className="ghost-button mt-1 inline-flex items-center gap-1.5 text-xs font-semibold" onClick={onOpenLessonCard}>
               <BookOpen size={14} aria-hidden="true" />
@@ -106,10 +107,10 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
       <div className={`flex flex-wrap gap-3${stickyActions ? ' lesson-sticky-actions' : ''}`}>
         {onNext && <button type="button" className="feature-button" onClick={onNext} aria-keyshortcuts="N"><ArrowRight size={16} aria-hidden="true" />{nextLabel} <kbd aria-hidden="true" className="text-[var(--base-text)]">N</kbd></button>}
         {tone === 'pending' && onRegrade && (
-          <button type="button" className="ghost-button" onClick={onRegrade} disabled={pending?.checking}><RotateCcw size={15} aria-hidden="true" />Chấm lại</button>
+          <button type="button" className="ghost-button" onClick={onRegrade} disabled={pending?.checking}><RotateCcw size={15} aria-hidden="true" />{tr('Chấm lại')}</button>
         )}
         {tone !== 'pending' && onAskTutor && (
-          <button type="button" className="ghost-button" onClick={onAskTutor}><MessageCircleQuestion size={16} aria-hidden="true" />Hỏi gia sư về bài này</button>
+          <button type="button" className="ghost-button" onClick={onAskTutor}><MessageCircleQuestion size={16} aria-hidden="true" />{tr('Hỏi gia sư về bài này')}</button>
         )}
       </div>
     </section>

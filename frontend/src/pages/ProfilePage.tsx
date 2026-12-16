@@ -10,6 +10,7 @@ import { COPY } from '../copy/vi'
 import { useBuddy } from '../lib/buddy'
 import type { Dashboard, LevelOption, Profile, VocabSummary, WeeklyLetterResponse } from '../types'
 import { readFlag, writeFlag } from '../lib/prefs'
+import { dateLocale, tr } from '../i18n.ts'
 
 function PrefToggle({ flag, label, hint }: { flag: 'reducedMotion' | 'hideMascot'; label: string; hint: string }) {
   const [on, setOn] = useState(() => readFlag(flag))
@@ -55,7 +56,7 @@ export function ProfilePage() {
         if (wRes.status === 'fulfilled' && wRes.value) setWeeklySummary(wRes.value)
       } catch { /* phụ huynh tóm tắt là tùy chọn */ }
     }).catch((caught: unknown) => {
-      if (!(caught instanceof ApiRequestError && caught.status === 401)) setError(caught instanceof Error ? caught.message : 'Không tải được hồ sơ.')
+      if (!(caught instanceof ApiRequestError && caught.status === 401)) setError(caught instanceof Error ? caught.message : tr('Không tải được hồ sơ.'))
     }).finally(() => setLoading(false))
   }, [])
 
@@ -73,60 +74,60 @@ export function ProfilePage() {
       setProfile(updated); setName(updated.display_name || ''); setGoal(updated.learning_goal || '')
       setVocabLimit(updated.vocab_daily_new_limit ?? clampedLimit)
       setAgeGroup(updated.age_group ?? ageGroup)
-      setNotice('Hồ sơ của bạn đã được cập nhật.')
-    } catch (caught) { setError(caught instanceof Error ? caught.message : 'Chưa lưu được thay đổi.') }
+      setNotice(tr('Hồ sơ của bạn đã được cập nhật.'))
+    } catch (caught) { setError(caught instanceof Error ? caught.message : tr('Chưa lưu được thay đổi.')) }
     finally { setBusy(false) }
   }
 
-  if (loading) return <div className="mx-auto max-w-3xl rounded-[2rem] bg-white p-8"><Loading label="Đang tải hồ sơ của bạn…" /></div>
+  if (loading) return <div className="mx-auto max-w-3xl rounded-[2rem] bg-white p-8"><Loading label={tr('Đang tải hồ sơ của bạn…')} /></div>
   return <div className="mx-auto max-w-5xl">
-    <div className="mb-8"><p className="text-sm font-medium text-[var(--chat-accent)]">KHÔNG GIAN CỦA BẠN</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Hồ sơ học tập</h1><p className="mt-2 text-[var(--base-muted)]">Điều chỉnh thông tin để hành trình học phù hợp với bạn.</p></div>
+    <div className="mb-8"><p className="text-sm font-medium text-[var(--chat-accent)]">{tr('KHÔNG GIAN CỦA BẠN')}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{tr('Hồ sơ học tập')}</h1><p className="mt-2 text-[var(--base-muted)]">{tr('Điều chỉnh thông tin để hành trình học phù hợp với bạn.')}</p></div>
     {error && <div className="mb-5"><FormMessage>{error}</FormMessage></div>}
     <section aria-labelledby="display-prefs" className="card mb-6 px-5 py-4">
-      <h2 id="display-prefs" className="text-lg font-semibold">Hiển thị</h2>
-      <PrefToggle flag="reducedMotion" label="Giảm chuyển động" hint="Bạn đồng hành đứng yên. Hợp với máy yếu hoặc khi bạn thấy rối mắt." />
-      <PrefToggle flag="hideMascot" label="Ẩn nhân vật bạn đồng hành" hint="Thay nhân vật bằng biểu tượng nhỏ." />
+      <h2 id="display-prefs" className="text-lg font-semibold">{tr('Hiển thị')}</h2>
+      <PrefToggle flag="reducedMotion" label={tr('Giảm chuyển động')} hint={tr('Bạn đồng hành đứng yên. Hợp với máy yếu hoặc khi bạn thấy rối mắt.')} />
+      <PrefToggle flag="hideMascot" label={tr('Ẩn nhân vật bạn đồng hành')} hint={tr('Thay nhân vật bằng biểu tượng nhỏ.')} />
     </section>
     <BrickCard studs as="section" aria-labelledby="my-buddy-card" className="mb-6 flex flex-wrap items-center justify-between gap-4 px-5 py-4">
       <div className="flex items-center gap-4">
         <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={72} title={buddy.name} />
         <div>
-          <h2 id="my-buddy-card" className="text-xl font-extrabold">Bạn đồng hành: {buddy.name}</h2>
-          <p className="text-sm text-[var(--base-muted)]">Bạn có thể đổi nhân vật, màu sắc và tên bất cứ lúc nào.</p>
+          <h2 id="my-buddy-card" className="text-xl font-extrabold">{tr('Bạn đồng hành: {0}', buddy.name)}</h2>
+          <p className="text-sm text-[var(--base-muted)]">{tr('Bạn có thể đổi nhân vật, màu sắc và tên bất cứ lúc nào.')}</p>
         </div>
       </div>
-      <Link to="/buddy" className="brick-btn brick-btn--orange">Đổi bạn đồng hành</Link>
+      <Link to="/buddy" className="brick-btn brick-btn--orange">{tr('Đổi bạn đồng hành')}</Link>
     </BrickCard>
-    <nav aria-label="Lối tắt" className="mb-6 flex flex-wrap gap-3">
-      <Link to="/placement" className="secondary-button">Kiểm tra đầu vào</Link>
-      <Link to="/errors" className="secondary-button">Lỗi của tôi</Link>
-      <Link to="/dashboard" className="secondary-button">Tiến bộ &amp; mục tiêu ngày</Link>
-      <Link to="/packs" className="secondary-button">Gói bài ngắn &amp; phiếu in</Link>
+    <nav aria-label={tr('Lối tắt')} className="mb-6 flex flex-wrap gap-3">
+      <Link to="/placement" className="secondary-button">{tr('Kiểm tra đầu vào')}</Link>
+      <Link to="/errors" className="secondary-button">{tr('Lỗi của tôi')}</Link>
+      <Link to="/dashboard" className="secondary-button">{tr('Tiến bộ & mục tiêu ngày')}</Link>
+      <Link to="/packs" className="secondary-button">{tr('Gói bài ngắn & phiếu in')}</Link>
     </nav>
     <section aria-labelledby="parent-area" className="card mb-6 px-5 py-4 space-y-3">
       <div className="flex items-center gap-2">
         <ShieldCheck size={18} className="text-[var(--chat-accent)]" aria-hidden="true" />
-        <h2 id="parent-area" className="text-lg font-semibold">Khu vực phụ huynh</h2>
+        <h2 id="parent-area" className="text-lg font-semibold">{tr('Khu vực phụ huynh')}</h2>
       </div>
       <p className="text-sm text-[var(--base-muted)]">
-        Tóm tắt nhanh tiến độ, giới hạn từ mới mỗi ngày, và quyền xuất hoặc xóa toàn bộ dữ liệu học tập. Không thu âm giọng nói, không quảng cáo.
+        {tr('Tóm tắt nhanh tiến độ, giới hạn từ mới mỗi ngày, và quyền xuất hoặc xóa toàn bộ dữ liệu học tập. Không thu âm giọng nói, không quảng cáo.')}
       </p>
       {(dashSummary || vocabSummary) && (
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-center">
           <div className="rounded-xl bg-[var(--base-page)] p-3">
-            <dt className="text-xs text-[var(--base-muted)]">Bài hôm nay</dt>
+            <dt className="text-xs text-[var(--base-muted)]">{tr('Bài hôm nay')}</dt>
             <dd className="text-lg font-semibold">{dashSummary ? `${dashSummary.done_today}/${dashSummary.daily_goal}` : '—'}</dd>
           </div>
           <div className="rounded-xl bg-[var(--base-page)] p-3">
-            <dt className="text-xs text-[var(--base-muted)]">Chuỗi ngày</dt>
+            <dt className="text-xs text-[var(--base-muted)]">{tr('Chuỗi ngày')}</dt>
             <dd className="text-lg font-semibold">{dashSummary ? dashSummary.streak_days : '—'}</dd>
           </div>
           <div className="rounded-xl bg-[var(--base-page)] p-3">
-            <dt className="text-xs text-[var(--base-muted)]">Từ đã học</dt>
+            <dt className="text-xs text-[var(--base-muted)]">{tr('Từ đã học')}</dt>
             <dd className="text-lg font-semibold">{vocabSummary ? vocabSummary.total_started : '—'}</dd>
           </div>
           <div className="rounded-xl bg-[var(--base-page)] p-3">
-            <dt className="text-xs text-[var(--base-muted)]">Từ đã thuộc</dt>
+            <dt className="text-xs text-[var(--base-muted)]">{tr('Từ đã thuộc')}</dt>
             <dd className="text-lg font-semibold">{vocabSummary ? vocabSummary.mastered : '—'}</dd>
           </div>
         </dl>
@@ -137,41 +138,41 @@ export function ProfilePage() {
           className="rounded-2xl border border-[var(--base-border)] bg-[var(--base-page)] p-3.5 space-y-1 text-sm"
         >
           <p className="font-semibold text-[var(--base-text)]">
-            Tóm tắt tuần ({weeklySummary.iso_week_key} · chỉ đọc)
+            {tr('Tóm tắt tuần ({0} · chỉ đọc)', weeklySummary.iso_week_key)}
           </p>
           <p className="text-[var(--base-muted)]">
-            Đã học <strong>{weeklySummary.active_days_7d}/7</strong> ngày · Hoàn thành{' '}
-            <strong>{weeklySummary.total_exercises_7d}</strong> bài · Xu hướng 14 ngày:{' '}
+            {tr('Đã học')}{' '}<strong>{weeklySummary.active_days_7d}/7</strong>{' '}{tr('ngày · Hoàn thành')}{' '}
+            <strong>{weeklySummary.total_exercises_7d}</strong>{' '}{tr('bài · Xu hướng 14 ngày:')}{' '}
             <strong>{weeklySummary.trend_label_vi}</strong>.
           </p>
         </div>
       )}
       <div className="flex flex-wrap gap-3 pt-1">
-        <Link to="/privacy" className="secondary-button text-sm">Quyền riêng tư &amp; an toàn trẻ em</Link>
-        <Link to="/account/delete" className="secondary-button text-sm">Xuất / Xóa tài khoản</Link>
+        <Link to="/privacy" className="secondary-button text-sm">{tr('Quyền riêng tư & an toàn trẻ em')}</Link>
+        <Link to="/account/delete" className="secondary-button text-sm">{tr('Xuất / Xóa tài khoản')}</Link>
       </div>
     </section>
     <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
-      <aside className="rounded-[1.75rem] bg-[var(--chat-strong)] p-7 text-white sm:p-8"><span className="grid size-12 place-items-center rounded-2xl bg-white/10"><UserRound /></span><p className="mt-7 text-sm text-white/60">Tài khoản</p><h2 className="mt-1 break-all text-xl font-semibold">{profile?.display_name || profile?.email}</h2>{profile?.display_name && <p className="mt-1 break-all text-sm text-white/65">{profile.email}</p>}
-        <div className="mt-8 border-t border-white/15 pt-6"><p className="text-sm text-white/60">Ngôn ngữ đang học</p><p className="mt-2 flex items-center gap-2 font-medium">{profile?.language_code.toUpperCase()} <ArrowUpRight size={16} className="text-[var(--chat-soft)]" /></p></div>
-        <div className="mt-6 rounded-2xl bg-white/10 p-4"><p className="text-xs text-white/60">Hồ sơ được tạo</p><p className="mt-1 text-sm">{profile ? new Date(profile.created_at).toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</p></div>
+      <aside className="rounded-[1.75rem] bg-[var(--chat-strong)] p-7 text-white sm:p-8"><span className="grid size-12 place-items-center rounded-2xl bg-white/10"><UserRound /></span><p className="mt-7 text-sm text-white/60">{tr('Tài khoản')}</p><h2 className="mt-1 break-all text-xl font-semibold">{profile?.display_name || profile?.email}</h2>{profile?.display_name && <p className="mt-1 break-all text-sm text-white/65">{profile.email}</p>}
+        <div className="mt-8 border-t border-white/15 pt-6"><p className="text-sm text-white/60">{tr('Ngôn ngữ đang học')}</p><p className="mt-2 flex items-center gap-2 font-medium">{profile?.language_code.toUpperCase()} <ArrowUpRight size={16} className="text-[var(--chat-soft)]" /></p></div>
+        <div className="mt-6 rounded-2xl bg-white/10 p-4"><p className="text-xs text-white/60">{tr('Hồ sơ được tạo')}</p><p className="mt-1 text-sm">{profile ? new Date(profile.created_at).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</p></div>
       </aside>
       <section className="rounded-[1.75rem] bg-white p-6 shadow-[0_6px_0_var(--base-border)] sm:p-9">
-        <div className="flex items-start gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--chat-soft)] text-[var(--chat-accent)]"><Target size={19} /></span><div><h2 className="text-lg font-semibold">Thông tin học tập</h2><p className="mt-1 text-sm text-[var(--base-muted)]">Các thay đổi sẽ được lưu vào hồ sơ của bạn.</p></div></div>
+        <div className="flex items-start gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--chat-soft)] text-[var(--chat-accent)]"><Target size={19} /></span><div><h2 className="text-lg font-semibold">{tr('Thông tin học tập')}</h2><p className="mt-1 text-sm text-[var(--base-muted)]">{tr('Các thay đổi sẽ được lưu vào hồ sơ của bạn.')}</p></div></div>
         {notice && <div role="status" className="mt-5 flex items-center gap-2 rounded-xl bg-[var(--chat-soft)] px-4 py-3 text-sm text-[var(--chat-accent)]"><Check size={17} />{notice}</div>}
         <form onSubmit={submit} className="mt-7 space-y-5">
-          <label className="field-label">Tên hiển thị<input className="field-input" autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="Tên bạn muốn mọi người gọi" /></label>
-          <label className="field-label">Trình độ hiện tại
+          <label className="field-label">{tr('Tên hiển thị')}<input className="field-input" autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('Tên bạn muốn mọi người gọi')} /></label>
+          <label className="field-label">{tr('Trình độ hiện tại')}
             <select className="field-input" required value={level} onChange={(e) => setLevel(e.target.value)} disabled={levelsError || levels.length === 0}>
               {/* Giữ trình độ đang lưu làm lựa chọn ngay cả khi chưa tải được danh sách. */}
               {!levels.some((option) => option.code === level) && level && <option value={level}>{level}</option>}
               {levels.map((option) => <option key={option.code} value={option.code}>{option.code} — {option.display_name_vi}</option>)}
             </select>
-            <span className="mt-1.5 block text-xs font-normal text-[var(--base-muted)]">{levelsError ? 'Chưa tải được danh sách trình độ; trình độ hiện tại được giữ nguyên.' : 'Chọn trình độ bạn đang học.'}</span>
+            <span className="mt-1.5 block text-xs font-normal text-[var(--base-muted)]">{levelsError ? tr('Chưa tải được danh sách trình độ; trình độ hiện tại được giữ nguyên.') : tr('Chọn trình độ bạn đang học.')}</span>
           </label>
-          <label className="field-label">Số từ mới mỗi ngày (1–20)
+          <label className="field-label">{tr('Số từ mới mỗi ngày (1–20)')}
             <input type="number" min={1} max={20} className="field-input" value={vocabLimit} onChange={(e) => setVocabLimit(Number(e.target.value))} />
-            <span className="mt-1.5 block text-xs font-normal text-[var(--base-muted)]">Giới hạn thẻ từ vựng mới thêm vào mỗi ngày để không quá tải.</span>
+            <span className="mt-1.5 block text-xs font-normal text-[var(--base-muted)]">{tr('Giới hạn thẻ từ vựng mới thêm vào mỗi ngày để không quá tải.')}</span>
           </label>
           <label className="field-label">{COPY.AGE_GROUP_LABEL}
             <select className="field-input" value={ageGroup} onChange={(e) => setAgeGroup(e.target.value as 'child' | 'teen' | 'adult')}>
@@ -179,17 +180,17 @@ export function ProfilePage() {
               <option value="teen">{COPY.AGE_GROUP_TEEN}</option>
               <option value="adult">{COPY.AGE_GROUP_ADULT}</option>
             </select>
-            <span className="mt-1.5 block text-xs font-normal text-[var(--base-muted)]">Không hỏi ngày sinh; bạn có thể đổi bất cứ lúc nào.</span>
+            <span className="mt-1.5 block text-xs font-normal text-[var(--base-muted)]">{tr('Không hỏi ngày sinh; bạn có thể đổi bất cứ lúc nào.')}</span>
           </label>
-          <label className="field-label">Mục tiêu học tập<textarea className="field-input min-h-28 resize-y" maxLength={1000} value={goal} onChange={(e) => setGoal(e.target.value)} placeholder="Bạn muốn đạt được điều gì khi học?" /></label>
-          <button disabled={busy || !profile} className="primary-button">{busy ? 'Đang lưu…' : 'Lưu thay đổi'}</button>
+          <label className="field-label">{tr('Mục tiêu học tập')}<textarea className="field-input min-h-28 resize-y" maxLength={1000} value={goal} onChange={(e) => setGoal(e.target.value)} placeholder={tr('Bạn muốn đạt được điều gì khi học?')} /></label>
+          <button disabled={busy || !profile} className="primary-button">{busy ? tr('Đang lưu…') : tr('Lưu thay đổi')}</button>
         </form>
       </section>
     </div>
     <p className="mt-8 text-center text-sm text-[var(--base-muted)]">
-      Bản demo học tập — vui lòng không nhập thông tin cá nhân thật.{' '}
+      {tr('Bản demo học tập — vui lòng không nhập thông tin cá nhân thật.')}{' '}
       <Link to="/privacy" className="inline-touch-link font-bold text-[var(--review-accent)] underline underline-offset-2">
-        Chính sách riêng tư
+        {tr('Chính sách riêng tư')}
       </Link>
     </p>
   </div>

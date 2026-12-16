@@ -1,4 +1,5 @@
 /** Logic thuần cho trang chat. Không phụ thuộc React. */
+import { tr } from '../i18n.ts'
 
 export interface MessageLike {
   role: string
@@ -55,7 +56,7 @@ export function isForCurrentSession(requestSessionId: string | null, currentSess
 }
 
 /** Lý do khóa nút đổi phiên/tạo phiên mới khi đang chờ trả lời (dùng cho title/aria). */
-export const SESSION_SWITCH_LOCKED_REASON = 'Đang chờ gia sư trả lời — đổi cuộc trò chuyện sau khi có câu trả lời.'
+export const SESSION_SWITCH_LOCKED_REASON = tr('Đang chờ gia sư trả lời — đổi cuộc trò chuyện sau khi có câu trả lời.')
 
 export const COMPOSER_MAX_ROWS = 3
 

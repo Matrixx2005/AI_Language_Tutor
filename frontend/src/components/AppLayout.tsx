@@ -15,6 +15,7 @@ import { NARROW_MAX_PX, RIGHT_RAIL_MIN_PX } from '../lib/nav'
 import { readFlag, writeFlag } from '../lib/prefs'
 import { RightRail, TopBar } from './nav/Bars'
 import { BottomTabs, SideNav } from './nav/Navigation'
+import { tr } from '../i18n.ts'
 
 /** H1: "Bỏ qua điều hướng" — chuyển focus thật vào vùng nội dung (không chỉ đổi #hash trên địa chỉ). */
 function focusMain(event: MouseEvent) {
@@ -40,7 +41,7 @@ async function downloadMyData(): Promise<string> {
   a.download = exportFileName()
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
-  return 'Đã tạo tệp dữ liệu của bạn.'
+  return tr('Đã tạo tệp dữ liệu của bạn.')
 }
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -83,18 +84,18 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       navigate('/login', { replace: true })
       return
     }
-    setNotice('Đang gom dữ liệu…')
+    setNotice(tr('Đang gom dữ liệu…'))
     try {
       setNotice(await downloadMyData())
     } catch {
-      setNotice('Chưa xuất được dữ liệu. Vui lòng thử lại.')
+      setNotice(tr('Chưa xuất được dữ liệu. Vui lòng thử lại.'))
     }
   }
 
   if (!loggedIn) {
     return (
       <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
-        <a href="#main" onClick={focusMain} className="skip-link sr-only focus:not-sr-only">Chuyển tới nội dung chính</a>
+        <a href="#main" onClick={focusMain} className="skip-link sr-only focus:not-sr-only">{tr('Chuyển tới nội dung chính')}</a>
         <div id="main" tabIndex={-1}>{children}</div>
       </div>
     )
@@ -110,7 +111,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
-      <a href="#main" onClick={focusMain} className="skip-link sr-only focus:not-sr-only">Bỏ qua điều hướng</a>
+      <a href="#main" onClick={focusMain} className="skip-link sr-only focus:not-sr-only">{tr('Bỏ qua điều hướng')}</a>
       <div className={`app-shell ${narrow ? 'is-narrow' : ''}`}>
         {!narrow && <SideNav dueToday={status.dueToday} collapsed={collapsed} learnerName={learnerName} onToggle={toggleCollapsed} onAction={onAction} />}
         <div className="app-main">

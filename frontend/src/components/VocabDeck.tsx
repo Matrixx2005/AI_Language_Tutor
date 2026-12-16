@@ -6,6 +6,12 @@ import { COPY } from '../copy/vi'
 import { speakEnglish } from '../lib/speech'
 import { mergeVocabCards } from '../lib/vocabCards'
 import type { VocabCard, VocabSummary } from '../types'
+import { tr } from '../i18n.ts'
+
+/** Từ loại trong danh sách từ (viết tắt tiếng Anh) → tên hiển thị. */
+const POS_LABELS: Record<string, string> = {
+  noun: tr('danh từ'), verb: tr('động từ'), adj: tr('tính từ'), adv: tr('trạng từ'), prep: tr('giới từ'), pron: tr('đại từ'), det: tr('từ hạn định'), conj: tr('liên từ'),
+}
 
 export function VocabDeck() {
   const [cards, setCards] = useState<VocabCard[]>([])
@@ -26,7 +32,7 @@ export function VocabDeck() {
       setIndex(0)
       setFlipped(false)
     } catch (err) {
-      setNotice(err instanceof Error ? err.message : 'Chưa tải được thẻ từ vựng.')
+      setNotice(err instanceof Error ? err.message : tr('Chưa tải được thẻ từ vựng.'))
     } finally {
       setLoading(false)
     }
@@ -46,7 +52,7 @@ export function VocabDeck() {
       setIndex((i) => i + 1)
       setSummary(await api.vocabSummary())
     } catch (err) {
-      setNotice(err instanceof Error ? err.message : 'Chưa lưu được tiến độ từ vựng.')
+      setNotice(err instanceof Error ? err.message : tr('Chưa lưu được tiến độ từ vựng.'))
     } finally {
       setBusy(false)
     }
@@ -64,16 +70,16 @@ export function VocabDeck() {
     return () => window.removeEventListener('keydown', onKey)
   }, [current, flipped, submitAnswer])
 
-  if (loading) return <p className="py-6 text-sm muted-text">Đang tải thẻ từ vựng…</p>
+  if (loading) return <p className="py-6 text-sm muted-text">{tr('Đang tải thẻ từ vựng…')}</p>
 
   return (
-    <section aria-label="Thẻ từ vựng" className="space-y-4">
+    <section aria-label={tr('Thẻ từ vựng')} className="space-y-4">
       {summary && (
         <dl className="grid grid-cols-3 gap-3 text-center">
           {[
-            ['Đã bắt đầu', summary.total_started],
-            ['Đã thuộc', summary.mastered],
-            ['Đến hạn hôm nay', summary.due_today],
+            [tr('Đã bắt đầu'), summary.total_started],
+            [tr('Đã thuộc'), summary.mastered],
+            [tr('Đến hạn hôm nay'), summary.due_today],
           ].map(([label, val]) => (
             <div key={String(label)} className="feature-card px-3 py-3">
               <dt className="text-xs muted-text">{label}</dt>
@@ -89,38 +95,38 @@ export function VocabDeck() {
         <div className="brick-card space-y-3 p-6 text-center">
           <p className="font-display text-lg font-extrabold text-[var(--base-text)]">
             {cards.length > 0
-              ? 'Bạn đã học hết thẻ từ vựng trong phiên này!'
+              ? tr('Bạn đã học hết thẻ từ vựng trong phiên này!')
               : summary && (summary.new_today ?? 0) >= summary.daily_new_limit
                 ? COPY.VOCAB_DAILY_DONE(summary.daily_new_limit)
                 : COPY.CONTENT_PREPARING}
           </p>
-          <button type="button" onClick={load} className="brick-btn brick-btn--blue">Tải lại danh sách</button>
+          <button type="button" onClick={load} className="brick-btn brick-btn--blue">{tr('Tải lại danh sách')}</button>
         </div>
       ) : (
         <div className="card space-y-5 p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs muted-text">
-            <span>Thẻ {index + 1}/{cards.length} · Mức {current.level} (xấp xỉ NGSL #{current.ngsl_rank})</span>
+            <span>{tr('Thẻ {0}/{1} · Mức {2} (xấp xỉ NGSL #{3})', index + 1, cards.length, current.level, current.ngsl_rank)}</span>
           </div>
 
           <div className="rounded-2xl border border-[var(--base-border)] bg-[var(--base-page)] p-6 text-center">
             <p className="text-3xl font-bold tracking-tight strong-text">{current.word}</p>
-            {current.pos && <p className="mt-1 text-xs uppercase tracking-wide muted-text">{current.pos}</p>}
+            {current.pos && <p className="mt-1 text-xs uppercase tracking-wide muted-text">{POS_LABELS[current.pos] ?? current.pos}</p>}
             <div className="mt-4 flex flex-wrap justify-center gap-3">
               <button type="button" onClick={() => speakEnglish(current.word)} className="secondary-button min-h-12 gap-2">
-                <Volume2 size={17} aria-hidden="true" /> Nghe từ
+                <Volume2 size={17} aria-hidden="true" />{' '}{tr('Nghe từ')}
               </button>
               <button type="button" onClick={() => setFlipped((f) => !f)} className="feature-button min-h-12 gap-2">
-                <RotateCw size={16} aria-hidden="true" /> {flipped ? 'Ẩn nghĩa' : 'Lật xem nghĩa (Space)'}
+                <RotateCw size={16} aria-hidden="true" /> {flipped ? tr('Ẩn nghĩa') : tr('Lật xem nghĩa (Space)')}
               </button>
             </div>
 
             {flipped && (
               <div className="mt-5 space-y-3 border-t border-[var(--base-border)] pt-4 text-left text-sm">
-                <p><strong>Nghĩa tiếng Việt:</strong> {current.meaning_vi || 'Chưa có nghĩa tiếng Việt (xem ví dụ bên dưới).'}</p>
-                {current.common_mistake_vi && <p className="text-xs text-[var(--warning-text)]"><strong>Lưu ý dễ nhầm:</strong> {current.common_mistake_vi}</p>}
+                <p><strong>{tr('Nghĩa tiếng Việt:')}</strong> {current.meaning_vi || tr('Chưa có nghĩa tiếng Việt (xem ví dụ bên dưới).')}</p>
+                {current.common_mistake_vi && <p className="text-xs text-[var(--warning-text)]"><strong>{tr('Lưu ý dễ nhầm:')}</strong> {current.common_mistake_vi}</p>}
                 {current.examples.length > 0 && (
                   <div className="space-y-1.5">
-                    <p className="text-xs font-semibold text-[var(--chat-accent)]">Ví dụ (nguồn: Tatoeba):</p>
+                    <p className="text-xs font-semibold text-[var(--chat-accent)]">{tr('Ví dụ (nguồn: Tatoeba):')}</p>
                     <ul className="space-y-1 text-xs">
                       {current.examples.map((ex) => (
                         <li key={ex.id} className="rounded-lg bg-[var(--base-surface)] p-2">
@@ -137,10 +143,10 @@ export function VocabDeck() {
           {flipped && (
             <div className="grid grid-cols-2 gap-3">
               <button type="button" disabled={busy} onClick={() => void submitAnswer(false)} className="secondary-button min-h-12">
-                Chưa nhớ (1)
+                {tr('Chưa nhớ (1)')}
               </button>
               <button type="button" disabled={busy} onClick={() => void submitAnswer(true)} className="primary-button min-h-12">
-                Nhớ rồi (2)
+                {tr('Nhớ rồi (2)')}
               </button>
             </div>
           )}

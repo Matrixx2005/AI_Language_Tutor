@@ -1,5 +1,6 @@
 /** Tuần 14 – trang Học: đường học theo trình độ và dải 7 ngày (thuần, test được). Chỉ dùng dữ liệu API đã có. */
 import type { Dashboard, LessonInfo, LessonRecommendationItem, LessonRecommendationsResponse } from '../types'
+import { tr } from '../i18n.ts'
 
 export const MASTERED_AT = 0.75
 
@@ -10,11 +11,11 @@ export interface PathItem { id: string; title: string; mastery: number | null; s
 export interface PathLevel { level: string; items: PathItem[]; done: number }
 
 export const PATH_STATUS_TEXT: Record<PathStatus, string> = {
-  done: 'Đã xong',
-  suggested: 'Nên học',
-  learning: 'Đang học',
-  later: 'Học sau cũng được',
-  todo: 'Chưa học',
+  done: tr('Đã xong'),
+  suggested: tr('Nên học'),
+  learning: tr('Đang học'),
+  later: tr('Học sau cũng được'),
+  todo: tr('Chưa học'),
 }
 
 export function buildLearnPath(
@@ -48,7 +49,7 @@ export function buildLearnPath(
   })
 }
 
-const WEEKDAY = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
+const WEEKDAY = [tr('CN'), tr('T2'), tr('T3'), tr('T4'), tr('T5'), tr('T6'), tr('T7')]
 
 export interface StripDay { date: string; label: string; active: boolean; attempts: number }
 

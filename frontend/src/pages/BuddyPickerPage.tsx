@@ -19,6 +19,7 @@ import {
 } from '../components/buddy/Buddy'
 import { BrickButton, BrickCard, BrickInput, SpeechBubble } from '../components/ui'
 import { readStoredBuddy, saveStoredBuddy } from '../lib/buddy'
+import { tr } from '../i18n.ts'
 
 const KINDS: BuddyKind[] = ['dino', 'turtle', 'bunny']
 const COLORS = Object.keys(BUDDY_PALETTE) as BuddyColor[]
@@ -59,11 +60,11 @@ export function BuddyPickerPage() {
   async function handleSave(event: FormEvent) {
     event.preventDefault()
     if (!trimmed) {
-      setError('Hãy đặt một cái tên thật dễ thương cho bạn đồng hành (1–14 ký tự).')
+      setError(tr('Hãy đặt một cái tên thật dễ thương cho bạn đồng hành (1–14 ký tự).'))
       return
     }
     if (trimmed.length > MAX_NAME_LEN) {
-      setError(`Tên bạn đồng hành tối đa ${MAX_NAME_LEN} ký tự thôi nhé.`)
+      setError(tr('Tên bạn đồng hành tối đa {0} ký tự thôi nhé.', MAX_NAME_LEN))
       return
     }
     setBusy(true)
@@ -84,7 +85,7 @@ export function BuddyPickerPage() {
       if (caught instanceof ApiRequestError) {
         setError(caught.message)
       } else {
-        setError('Chưa lưu được bạn đồng hành. Hãy thử lại nhé.')
+        setError(tr('Chưa lưu được bạn đồng hành. Hãy thử lại nhé.'))
       }
     } finally {
       setBusy(false)
@@ -95,10 +96,10 @@ export function BuddyPickerPage() {
     <div className="mx-auto max-w-5xl space-y-6" data-feature="chat">
       <header>
         <h1 className="text-3xl font-extrabold tracking-tight text-[var(--base-text)] sm:text-4xl">
-          Chọn bạn đồng hành
+          {tr('Chọn bạn đồng hành')}
         </h1>
         <p className="mt-1 text-base text-[var(--base-muted)]">
-          Chọn nhân vật, màu sắc và đặt tên cho người bạn sẽ học tiếng Anh cùng bạn mỗi ngày.
+          {tr('Chọn nhân vật, màu sắc và đặt tên cho người bạn sẽ học tiếng Anh cùng bạn mỗi ngày.')}
         </p>
       </header>
 
@@ -106,11 +107,11 @@ export function BuddyPickerPage() {
         {/* Sân khấu bên trái */}
         <BrickCard studs className="flex flex-col items-center justify-center p-6 text-center space-y-5 bg-[var(--brick-sky)]/35">
           <SpeechBubble live className="text-lg sm:text-xl">
-            Mình là <strong>{displayName}</strong>!
+            {tr('Mình là')}{' '}<strong>{displayName}</strong>!
           </SpeechBubble>
-          <AnimatedBuddy kind={kind} color={color} size={220} title={`Bạn đồng hành ${displayName}`} />
+          <AnimatedBuddy kind={kind} color={color} size={220} title={tr('Bạn đồng hành {0}', displayName)} />
           <p className="text-sm font-bold text-[var(--base-muted)]">
-            {BUDDY_DEFAULT_NAME[kind]} ({BUDDY_LABEL[kind]}) · Màu {BUDDY_PALETTE[color].label}
+            {tr('{0} ({1}) · Màu {2}', BUDDY_DEFAULT_NAME[kind], BUDDY_LABEL[kind], BUDDY_PALETTE[color].label)}
           </p>
         </BrickCard>
 
@@ -120,7 +121,7 @@ export function BuddyPickerPage() {
             {/* Bước 1: Chọn bạn */}
             <fieldset className="space-y-3">
               <legend className="font-display text-xl font-extrabold text-[var(--base-text)]">
-                1. Chọn bạn đồng hành
+                {tr('1. Chọn bạn đồng hành')}
               </legend>
               <div className="grid grid-cols-3 gap-3">
                 {KINDS.map((k) => {
@@ -148,7 +149,7 @@ export function BuddyPickerPage() {
             {/* Bước 2: Chọn màu */}
             <fieldset className="space-y-3">
               <legend className="font-display text-xl font-extrabold text-[var(--base-text)]">
-                2. Chọn màu yêu thích
+                {tr('2. Chọn màu yêu thích')}
               </legend>
               <div className="flex flex-wrap gap-3">
                 {COLORS.map((c) => {
@@ -158,7 +159,7 @@ export function BuddyPickerPage() {
                     <button
                       key={c}
                       type="button"
-                      aria-label={`Màu ${pal.label}`}
+                      aria-label={tr('Màu {0}', pal.label)}
                       aria-pressed={selected}
                       onClick={() => setColor(c)}
                       className="grid size-14 place-items-center rounded-2xl border-4 font-display text-sm font-extrabold text-white"
@@ -177,14 +178,14 @@ export function BuddyPickerPage() {
 
             {/* Bước 3: Đặt tên */}
             <BrickInput
-              label="3. Đặt tên cho bạn (tối đa 14 ký tự)"
+              label={tr('3. Đặt tên cho bạn (tối đa 14 ký tự)')}
               value={name}
               onChange={(e) => {
                 setName(e.target.value)
                 setCustomName(true)
                 setError('')
               }}
-              hint={`Còn ${Math.max(0, MAX_NAME_LEN - trimmed.length)} ký tự · Đừng nhập tên thật, email hay số điện thoại nhé.`}
+              hint={tr('Còn {0} ký tự · Đừng nhập tên thật, email hay số điện thoại nhé.', Math.max(0, MAX_NAME_LEN - trimmed.length))}
               error={error || undefined}
               placeholder={BUDDY_DEFAULT_NAME[kind]}
             />
@@ -192,16 +193,16 @@ export function BuddyPickerPage() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <BrickButton type="button" variant="yellow" onClick={handleRandom}>
                 <Shuffle size={18} aria-hidden="true" />
-                Ngẫu nhiên
+                {tr('Ngẫu nhiên')}
               </BrickButton>
               <BrickButton type="submit" variant="green" disabled={busy} className="flex-1">
                 <Sparkles size={18} aria-hidden="true" />
-                {busy ? 'Đang lưu…' : 'Chọn bạn này'}
+                {busy ? tr('Đang lưu…') : tr('Chọn bạn này')}
               </BrickButton>
             </div>
             {firstRun && (
               <div className="flex justify-center">
-                <Link to="/welcome?step=4" className="inline-touch-link font-display font-extrabold text-[var(--base-muted)] underline">Quay lại</Link>
+                <Link to="/welcome?step=4" className="inline-touch-link font-display font-extrabold text-[var(--base-muted)] underline">{tr('Quay lại')}</Link>
               </div>
             )}
           </form>

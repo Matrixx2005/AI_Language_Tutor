@@ -150,18 +150,18 @@ test('nút "Mở" của Bài hôm nay: vùng chạm >= 44px và tên riêng cho 
   assert.match(t, /const OPEN_STEP_CLASS = '[^']*\bmin-h-11\b[^']*\bmin-w-11\b/)
   // Mọi nút "Mở" đi qua openControl với tên riêng; cả 3 nhánh (nút mở tại chỗ, tab chép chính tả, Link) đều nhận đủ aria-label + class.
   // Tên riêng dùng tiêu đề ĐÃ phân biệt (bước trùng tên được đánh số), không dùng step.title thô.
-  assert.match(t, /openControl\(step, 'Mở', OPEN_STEP_CLASS, `Mở: \$\{titles\[i\]\}`\)/)
+  assert.match(t, /openControl\(step, tr\('Mở'\), OPEN_STEP_CLASS, tr\('Mở: \{0\}', titles\[i\]\)\)/)
   assert.equal((t.match(/aria-label=\{ariaLabel\} className=\{className\}/g) || []).length, 3)
 })
 
 test('chữ hiển thị cho người học KHÔNG có "sai/kém/yếu" (trừ đáp án Đúng/Sai và "máy yếu" nói về thiết bị)', () => {
   const ALLOWED = [
-    /'Đúng hay Sai'/, /Đúng hoặc Sai/, /choice === 'false' \? 'Sai'/, /\{ value: 'false', text: 'Sai' \}/, // nhãn đáp án bài Đúng/Sai
+    /'Đúng hay Sai'/, /Đúng hoặc Sai/, /choice === 'false' \? tr\('Sai'\)/, /\{ value: 'false', text: tr\('Sai'\) \}/, // nhãn đáp án bài Đúng/Sai
     /máy yếu/, // nói về thiết bị
     /const SOFTEN/, /\(sai\|kém\|yếu\)/, /\(\?:sai\|chưa/, // chính bộ thay chữ / bộ tách câu sửa lỗi
   ]
   const bad: string[] = []
-  for (const f of sources.filter((x) => /\.tsx?$/.test(x.path))) {
+  for (const f of sources.filter((x) => /\.tsx?$/.test(x.path) && !x.path.endsWith('i18n.en.ts'))) { // tệp dịch chỉ lặp lại khóa đã kiểm ở nơi dùng
     const code = f.text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' ')).replace(/(^|[^:'"`])\/\/.*$/gm, '$1')
     code.split('\n').forEach((line, i) => {
       if (/(^|[^\p{L}])(sai|kém|yếu)(?![\p{L}])/iu.test(line) && !ALLOWED.some((re) => re.test(line))) bad.push(`${f.path.replace(/\\/g, '/').split('/src/')[1]}:${i + 1}: ${line.trim().slice(0, 80)}`)
@@ -195,7 +195,7 @@ test('G7: liên kết trong dòng chữ ("Lỗi của tôi", chính sách) dùng
   const minH = block[1].match(/min-height:\s*(\d+)px/)
   assert.ok(minH && Number(minH[1]) >= 44, 'min-height của .inline-touch-link phải >= 44px')
 
-  assert.match(read('pages/LearnPage.tsx'), /<Link to="\/errors" className="[^"]*\binline-touch-link\b[^"]*">\s*Lỗi của tôi\s*<\/Link>/)
+  assert.match(read('pages/LearnPage.tsx'), /<Link to="\/errors" className="[^"]*\binline-touch-link\b[^"]*">\s*\{tr\('Lỗi của tôi'\)\}\s*<\/Link>/)
 })
 
 test('G7: ô soạn tin Chat neo trên tab đáy màn hẹp (safe-area) và giới hạn tối đa 3 dòng', () => {
@@ -252,7 +252,7 @@ test('H1: liên kết bỏ qua hiện rõ khi focus — kích thước, nền, v
 })
 
 test('H2: nút "Xem dạng bảng" có vùng bấm >= 44 px (min-h-11 = 2,75rem)', () => {
-  const m = read('components/Charts.tsx').match(/<summary className="([^"]*)">Xem dạng bảng<\/summary>/)
+  const m = read('components/Charts.tsx').match(/<summary className="([^"]*)">\{tr\('Xem dạng bảng'\)\}<\/summary>/)
   assert.ok(m, 'thiếu <summary>Xem dạng bảng')
   const min = m[1].split(/\s+/).map((c) => c.match(/^min-h-(\d+)$/)?.[1]).find(Boolean)
   assert.ok(min && Number(min) >= 11, m[1])
@@ -270,7 +270,7 @@ test('H2: khung soạn Chat chừa đúng chiều cao tab đáy + safe-area (cù
 })
 
 test('H2: ô soạn trống, chưa focus dùng placeholder ngắn (vừa 1 dòng ở 360 px)', () => {
-  const m = read('pages/ChatPage.tsx').match(/placeholder=\{isComposerCompact \? '([^']+)' : quickMode\.placeholder\}/)
+  const m = read('pages/ChatPage.tsx').match(/placeholder=\{isComposerCompact \? tr\('([^']+)'\) : quickMode\.placeholder\}/)
   assert.ok(m, 'placeholder phải ngắn khi ô soạn thu gọn')
   assert.ok(m[1].length <= 24, m[1])
 })

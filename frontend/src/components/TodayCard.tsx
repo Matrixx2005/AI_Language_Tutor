@@ -12,6 +12,7 @@ import { distinctStepTitles } from '../lib/progress'
 import type { DailyPlan, DailyPlanStep } from '../types'
 import { Buddy } from './buddy/Buddy'
 import { BrickButton, BrickCard, ProgressBar } from './ui'
+import { tr } from '../i18n.ts'
 
 // Vùng chạm 44px (lề âm giữ nguyên độ cao dòng) + tên đầy đủ cho trình đọc màn hình (nhiều nút "Mở" cạnh nhau).
 const OPEN_STEP_CLASS = '-my-2.5 -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl px-2 font-extrabold text-[var(--brick-blue-shadow)] underline-offset-2 hover:underline'
@@ -73,10 +74,10 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
     setNotice('')
     try {
       await api.todayComplete()
-      setNotice('Tuyệt vời! Bạn đã hoàn thành Bài hôm nay!')
+      setNotice(tr('Tuyệt vời! Bạn đã hoàn thành Bài hôm nay!'))
       await load()
     } catch (err) {
-      setNotice(err instanceof Error ? err.message : 'Chưa đủ số bước để hoàn thành Bài hôm nay.')
+      setNotice(err instanceof Error ? err.message : tr('Chưa đủ số bước để hoàn thành Bài hôm nay.'))
     } finally {
       setBusy(false)
     }
@@ -87,7 +88,7 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
       studs
       studColor="rgba(255,255,255,0.28)"
       as="section"
-      aria-label="Bài hôm nay"
+      aria-label={tr('Bài hôm nay')}
       className="border-[var(--brick-blue-shadow)] bg-[var(--brick-blue)] text-white shadow-[0_6px_0_var(--brick-blue-shadow)]"
     >
       <div className="space-y-4 px-5 py-5">
@@ -98,19 +99,19 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
             </div>
             <div>
               <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-white/95">
-                <Sparkles size={14} aria-hidden="true" /> Bài hôm nay · {plan.plan_date}
+                <Sparkles size={14} aria-hidden="true" />{' '}{tr('Bài hôm nay · {0}', plan.plan_date)}
               </p>
               <h2 className="mt-0.5 text-2xl font-extrabold text-white">
-                Vòng học {plan.estimated_minutes} phút cùng {buddy.name}
+                {tr('Vòng học {0} phút cùng {1}', plan.estimated_minutes, buddy.name)}
               </h2>
             </div>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-sm font-extrabold text-[var(--brick-blue-shadow)]">
-            <Clock size={15} aria-hidden="true" /> {plan.completed_steps}/{plan.total_steps} bước
+            <Clock size={15} aria-hidden="true" />{' '}{tr('{0}/{1} bước', plan.completed_steps, plan.total_steps)}
           </span>
         </div>
 
-        <ProgressBar value={plan.completed_steps} max={Math.max(1, plan.total_steps)} label="Tiến độ Bài hôm nay" />
+        <ProgressBar value={plan.completed_steps} max={Math.max(1, plan.total_steps)} label={tr('Tiến độ Bài hôm nay')} />
 
         {/* Tuần 14: hiện ĐỦ mọi bước (trước đây cắt còn 4, bước sau không có lối mở) */}
         <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -129,7 +130,7 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
                   {titles[i]}
                 </span>
               </span>
-              {openControl(step, 'Mở', OPEN_STEP_CLASS, `Mở: ${titles[i]}`)}
+              {openControl(step, tr('Mở'), OPEN_STEP_CLASS, tr('Mở: {0}', titles[i]))}
             </li>
           ))}
         </ul>
@@ -137,18 +138,18 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           {plan.completed_today ? (
             <p role="status" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-[var(--brick-green)]">
-              <Award size={16} aria-hidden="true" /> Huy hiệu hôm nay: Đã hoàn thành vòng học!
+              <Award size={16} aria-hidden="true" />{' '}{tr('Huy hiệu hôm nay: Đã hoàn thành vòng học!')}
             </p>
           ) : canComplete ? (
             <BrickButton variant="yellow" disabled={busy} onClick={markComplete}>
-              {busy ? 'Đang ghi nhận…' : 'Hoàn thành Bài hôm nay'}
+              {busy ? tr('Đang ghi nhận…') : tr('Hoàn thành Bài hôm nay')}
             </BrickButton>
           ) : (
-            openControl(nextStep, 'Học tiếp', 'brick-btn brick-btn--yellow')
+            openControl(nextStep, tr('Học tiếp'), 'brick-btn brick-btn--yellow')
           )}
           {hasPacks !== false && (
             <Link to="/packs" className="brick-btn brick-btn--soft text-base">
-              Gói bài ngắn
+              {tr('Gói bài ngắn')}
             </Link>
           )}
         </div>

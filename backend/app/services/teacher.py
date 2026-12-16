@@ -21,6 +21,7 @@ from app.core.errors import AppError
 from app.core.languages import get_language_config
 from app.core.limits import AppLimits, llm_cooldown_seconds, local_day_bounds, log_rejection, rate_limit_error, seconds_until_local_midnight
 from app.core.prompts import render_prompt
+from app.i18n import TEACHER_ENGLISH, llm_note
 from app.llm.errors import LLMError
 from app.llm.safety import filter_output, make_session_canary, redact_pii, redact_pii_checked
 from app.llm.types import ChatMessage, LLMRequest
@@ -292,7 +293,7 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
     # H5: ô thông tin người học đã nói — tính lại từ các lượt đã lưu + tin hiện tại, không thêm cột DB.
     covered = logic.covered_slots([*(t.content for t in turns if t.role == "user" and t.status == "ok"), safe_content],
                                   scenario.scenario_id)
-    system_prompt = _system_prompt(row, scenario, config, asked, covered) + logic.told_block(covered)
+    system_prompt = _system_prompt(row, scenario, config, asked, covered) + logic.told_block(covered) + llm_note(TEACHER_ENGLISH)
     canary = make_session_canary(row.session_id)
     system_prompt += f"\n<!-- internal:{canary} -->"
     next_index = max((t.turn_index for t in turns), default=0) + 1
@@ -335,7 +336,7 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
             _enforce_llm_limits(db, user, limits, settings, consumes_quota)
             llm_calls = 2
             regen = TrackedLLM(llm, db, purpose="rewrite", user_id=user_id, language_code=lang)  # CHECK purpose: không migration
-            extra = logic.regen_instruction(q_problem, asked, json_broken=(not parsed.structured))
+            extra = logic.regen_instruction(q_problem, asked, json_broken=(not parsed.structured)) + llm_note(" Write explain_vi in English, not Vietnamese.")
             result2 = regen.generate(LLMRequest(system_prompt=system_prompt + extra, messages=request.messages))
             # corrections/explain_vi lấy từ lời gọi được dùng SAU CÙNG (lần sinh lại) — không cộng dồn hai lần.
             result, (parsed, reply, blocked) = result2, _parse_and_filter(result2, codes, row.age_group, canary)

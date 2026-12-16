@@ -12,6 +12,7 @@ import { api } from '../api/client'
 import { CHAT_SCALES, readChatScale, stepChatScale, writeChatScale, type ChatScale } from '../lib/chatCards'
 import type { ErrorMiniLessonResponse, RadarAxisItem, WeaknessReportResponse } from '../types'
 import { safeLessonTitle } from '../lib/progress'
+import { tr } from '../i18n.ts'
 
 interface Props {
   report: WeaknessReportResponse
@@ -126,19 +127,19 @@ export function FiveAxisRadarChart({ axes }: { axes: RadarAxisItem[] }) {
           ))}
         </svg>
         <figcaption className="mt-1 text-center tscale-xs muted-text">
-          5 nhóm gợi ý (trục nét đứt = chưa có dữ liệu)
+          {tr('5 nhóm gợi ý (trục nét đứt = chưa có dữ liệu)')}
         </figcaption>
       </figure>
 
       <div className="min-w-0 overflow-x-auto">
-        <table className="w-full text-left tscale-sm" aria-label="Bảng mức nắm bài theo 5 nhóm gợi ý">
+        <table className="w-full text-left tscale-sm" aria-label={tr('Bảng mức nắm bài theo 5 nhóm gợi ý')}>
           <caption className="sr-only">
-            Bảng chữ thay thế cho biểu đồ 5 trục: mức nắm bài trung bình (0 đến 100) của từng nhóm gợi ý
+            {tr('Bảng chữ thay thế cho biểu đồ 5 trục: mức nắm bài trung bình (0 đến 100) của từng nhóm gợi ý')}
           </caption>
           <thead>
             <tr className="border-b border-[var(--base-border)]">
-              <th scope="col" className="py-1.5 pr-2 font-semibold muted-text">Nhóm (gợi ý)</th>
-              <th scope="col" className="py-1.5 text-right font-semibold muted-text">Mức nắm bài</th>
+              <th scope="col" className="py-1.5 pr-2 font-semibold muted-text">{tr('Nhóm (gợi ý)')}</th>
+              <th scope="col" className="py-1.5 text-right font-semibold muted-text">{tr('Mức nắm bài')}</th>
             </tr>
           </thead>
           <tbody>
@@ -152,7 +153,7 @@ export function FiveAxisRadarChart({ axes }: { axes: RadarAxisItem[] }) {
                   <span className="tscale-xs muted-text">({ax.label_tag})</span>
                 </td>
                 <td className="py-2 text-right tabular-nums font-semibold text-[var(--base-text)]">
-                  {ax.score !== null && ax.score !== undefined ? `${ax.score}%` : 'Chưa có dữ liệu'}
+                  {ax.score !== null && ax.score !== undefined ? `${ax.score}%` : tr('Chưa có dữ liệu')}
                 </td>
               </tr>
             ))}
@@ -189,7 +190,7 @@ export function WeaknessReportPanel({ report }: Props) {
       const data = await api.errorMiniLesson(code)
       setMiniLesson(data)
     } catch {
-      setMiniError('Chưa tải được bài học nhỏ lúc này. Bạn thử lại sau nhé.')
+      setMiniError(tr('Chưa tải được bài học nhỏ lúc này. Bạn thử lại sau nhé.'))
     } finally {
       setLoadingCode(null)
     }
@@ -206,9 +207,9 @@ export function WeaknessReportPanel({ report }: Props) {
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 id="weakness-report-heading" className="font-display tscale-xl font-extrabold text-[var(--base-text)]">
-              Điểm cần luyện
+              {tr('Điểm cần luyện')}
             </h2>
-            <span className="chip status-info tscale-xs">gợi ý</span>
+            <span className="chip status-info tscale-xs">{tr('gợi ý')}</span>
           </div>
           <p className="tscale-xs muted-text">{report.taxonomy_note}</p>
         </div>
@@ -218,14 +219,14 @@ export function WeaknessReportPanel({ report }: Props) {
             data-testid="weakness-trend-badge"
             className="rounded-full border-2 border-[var(--review-border)] bg-[var(--review-soft)] px-3 py-1 tscale-xs font-bold text-[var(--review-strong)]"
           >
-            So với 14 ngày trước: {report.trend_14d.label_vi}
+            {tr('So với 14 ngày trước: {0}', report.trend_14d.label_vi)}
           </span>
-          <div className="inline-flex items-center gap-1" role="group" aria-label="Cỡ chữ báo cáo">
+          <div className="inline-flex items-center gap-1" role="group" aria-label={tr('Cỡ chữ báo cáo')}>
             <button
               type="button"
               onClick={() => changeScale(-1)}
               disabled={scale <= CHAT_SCALES[0]}
-              aria-label="Giảm cỡ chữ báo cáo"
+              aria-label={tr('Giảm cỡ chữ báo cáo')}
               className="grid size-12 place-items-center rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] font-display text-sm font-extrabold text-[var(--base-text)] disabled:opacity-45"
             >
               A-
@@ -234,7 +235,7 @@ export function WeaknessReportPanel({ report }: Props) {
               type="button"
               onClick={() => changeScale(1)}
               disabled={scale >= CHAT_SCALES[CHAT_SCALES.length - 1]}
-              aria-label="Tăng cỡ chữ báo cáo"
+              aria-label={tr('Tăng cỡ chữ báo cáo')}
               className="grid size-12 place-items-center rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] font-display text-sm font-extrabold text-[var(--base-text)] disabled:opacity-45"
             >
               A+
@@ -245,16 +246,16 @@ export function WeaknessReportPanel({ report }: Props) {
 
       {report.is_empty ? (
         <p data-testid="weakness-empty-msg" className="rounded-2xl bg-[var(--base-page)] p-4 tscale-base font-medium text-[var(--base-text)]">
-          {report.empty_message_vi ?? 'Mình chưa có đủ dữ liệu, hãy làm vài bài nhé'}
+          {report.empty_message_vi ?? tr('Mình chưa có đủ dữ liệu, hãy làm vài bài nhé')}
         </p>
       ) : visibleWeaknesses.length === 0 ? (
         <p className="rounded-2xl bg-[var(--correct-soft)] p-4 tscale-base font-semibold text-[var(--correct-text)]">
-          Các chủ điểm gần đây của bạn đang ổn định. Hãy tiếp tục duy trì nhịp học nhé!
+          {tr('Các chủ điểm gần đây của bạn đang ổn định. Hãy tiếp tục duy trì nhịp học nhé!')}
         </p>
       ) : (
-        <ul className="space-y-3" aria-label="Danh sách điểm cần luyện">
+        <ul className="space-y-3" aria-label={tr('Danh sách điểm cần luyện')}>
           {visibleWeaknesses.map((item) => {
-            const statusText = isChild ? 'Cần luyện thêm' : item.status_vi
+            const statusText = isChild ? tr('Cần luyện thêm') : item.status_vi
             return (
               <li
                 key={item.error_code}
@@ -277,7 +278,7 @@ export function WeaknessReportPanel({ report }: Props) {
                 {/* Thanh tiến độ màu dịu (xanh lam dịu trên nền kem, không đỏ gắt) */}
                 <div
                   role="progressbar"
-                  aria-label={`Mức độ nắm bài ${item.name_vi}: ${statusText}`}
+                  aria-label={tr('Mức độ nắm bài {0}: {1}', item.name_vi, statusText)}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={item.progress_percent}
@@ -296,7 +297,7 @@ export function WeaknessReportPanel({ report }: Props) {
                     className="min-h-12 min-w-12 inline-flex items-center gap-1.5 rounded-xl bg-[var(--brick-green)] px-3.5 py-2 tscale-xs font-extrabold text-white shadow-[0_3px_0_var(--brick-green-shadow)]"
                   >
                     <Play size={14} aria-hidden="true" />
-                    <span>Luyện 5 câu</span>
+                    <span>{tr('Luyện 5 câu')}</span>
                   </button>
                   <button
                     type="button"
@@ -305,7 +306,7 @@ export function WeaknessReportPanel({ report }: Props) {
                     className="min-h-12 min-w-12 inline-flex items-center gap-1.5 rounded-xl border-2 border-[var(--base-border)] bg-white px-3.5 py-2 tscale-xs font-bold text-[var(--base-text)]"
                   >
                     <BookOpen size={14} aria-hidden="true" />
-                    <span>{loadingCode === item.error_code ? 'Đang mở…' : 'Xem bài học nhỏ'}</span>
+                    <span>{loadingCode === item.error_code ? tr('Đang mở…') : tr('Xem bài học nhỏ')}</span>
                   </button>
                 </div>
               </li>
@@ -324,13 +325,13 @@ export function WeaknessReportPanel({ report }: Props) {
         <div
           data-testid="error-minilesson-panel"
           role="region"
-          aria-label={`Bài học nhỏ: ${miniLesson.title_vi}`}
+          aria-label={tr('Bài học nhỏ: {0}', miniLesson.title_vi)}
           className="rounded-2xl border-2 border-[var(--review-border)] bg-[var(--review-soft)]/55 p-4 space-y-3"
         >
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-display tscale-lg font-extrabold text-[var(--base-text)]">
-                Bài học nhỏ: {miniLesson.title_vi}{' '}
+                {tr('Bài học nhỏ: {0}', miniLesson.title_vi)}{' '}
                 <span className="tscale-xs font-semibold muted-text">({miniLesson.label_tag})</span>
               </p>
               <p className="tscale-xs muted-text">{miniLesson.taxonomy_note}</p>
@@ -338,7 +339,7 @@ export function WeaknessReportPanel({ report }: Props) {
             <button
               type="button"
               onClick={() => setMiniLesson(null)}
-              aria-label="Đóng bài học nhỏ"
+              aria-label={tr('Đóng bài học nhỏ')}
               className="grid size-12 shrink-0 place-items-center rounded-xl border border-[var(--base-border)] bg-white text-[var(--base-text)]"
             >
               <X size={16} aria-hidden="true" />
@@ -349,16 +350,16 @@ export function WeaknessReportPanel({ report }: Props) {
           {miniLesson.tip_vi && (
             <p className="inline-flex items-start gap-1.5 tscale-xs text-[var(--review-strong)] font-bold">
               <Sparkles size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
-              <span>Mẹo nhỏ: {miniLesson.tip_vi}</span>
+              <span>{tr('Mẹo nhỏ: {0}', miniLesson.tip_vi)}</span>
             </p>
           )}
 
           {miniLesson.examples.length > 0 && (
-            <ul className="space-y-2" aria-label="Ví dụ đối chiếu gợi ý">
+            <ul className="space-y-2" aria-label={tr('Ví dụ đối chiếu gợi ý')}>
               {miniLesson.examples.map((ex, idx) => (
                 <li key={idx} className="rounded-xl bg-white p-3 tscale-sm space-y-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="tscale-xs font-bold muted-text">Ví dụ {idx + 1} ({ex.label_tag})</span>
+                    <span className="tscale-xs font-bold muted-text">{tr('Ví dụ {0} ({1})', idx + 1, ex.label_tag)}</span>
                   </div>
                   <p className="font-example text-[var(--base-muted)] line-through">{ex.wrong}</p>
                   <p className="font-example font-bold text-[var(--correct-text)]">→ {ex.right}</p>
@@ -374,7 +375,7 @@ export function WeaknessReportPanel({ report }: Props) {
               className="min-h-12 min-w-12 inline-flex items-center gap-1.5 rounded-xl bg-[var(--brick-green)] px-4 py-2 tscale-sm font-extrabold text-white shadow-[0_3px_0_var(--brick-green-shadow)]"
             >
               <Play size={15} aria-hidden="true" />
-              <span>Luyện 5 câu</span>
+              <span>{tr('Luyện 5 câu')}</span>
             </button>
           </div>
         </div>
@@ -382,7 +383,7 @@ export function WeaknessReportPanel({ report }: Props) {
 
       {!isChild && report.strengths.length > 0 && (
         <div className="rounded-2xl border border-[var(--correct-border)] bg-[var(--correct-soft)]/60 p-3.5 space-y-1.5">
-          <h3 className="font-display tscale-sm font-extrabold text-[var(--correct-text)]">Điểm bạn đang nắm vững</h3>
+          <h3 className="font-display tscale-sm font-extrabold text-[var(--correct-text)]">{tr('Điểm bạn đang nắm vững')}</h3>
           <ul className="space-y-1 tscale-xs text-[var(--base-text)]">
             {report.strengths.map((st) => (
               <li key={st.document_id}>
@@ -395,7 +396,7 @@ export function WeaknessReportPanel({ report }: Props) {
 
       <div className="border-t border-[var(--base-border)] pt-4 space-y-2">
         <h3 className="font-display tscale-base font-extrabold text-[var(--base-text)]">
-          Biểu đồ 5 nhóm chủ điểm (gợi ý)
+          {tr('Biểu đồ 5 nhóm chủ điểm (gợi ý)')}
         </h3>
         <FiveAxisRadarChart axes={report.radar_axes} />
       </div>

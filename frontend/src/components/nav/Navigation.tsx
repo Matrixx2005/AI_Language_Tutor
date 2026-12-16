@@ -10,6 +10,7 @@ import { activeMainNav, badgeText, MAIN_NAV, moreNavItems, type NavItem } from '
 import { useTeacherFeature } from '../../hooks/useFeatures'
 import { useBuddy } from '../../lib/buddy'
 import { Buddy } from '../buddy/Buddy'
+import { tr } from '../../i18n.ts'
 
 const ICONS = { chat: MessagesSquare, learn: BookOpenCheck, review: Repeat, progress: Sprout, errors: AlertTriangle, explore: Compass } as const
 
@@ -18,7 +19,7 @@ function NavEntry({ item, dueToday, compact, variant }: { item: NavItem; dueToda
   const current = activeMainNav(location.pathname) === item.to
   const Icon = ICONS[item.icon]
   const badge = item.badge === 'review' ? badgeText(dueToday) : null
-  const label = badge ? `${item.title} (${badge} bài đến hạn)` : item.title
+  const label = badge ? tr('{0} ({1} bài đến hạn)', item.title, badge) : item.title
   return (
     // Link (không phải NavLink): NavLink tự đặt aria-current theo route của chính nó, đè giá trị đã tính cho trang con.
     <Link to={item.to} data-feature={item.feature} aria-current={current ? 'page' : undefined} aria-label={label} title={compact ? item.title : undefined}
@@ -49,9 +50,9 @@ export function MoreMenu({ onAction, compact = false, placement = 'up' }: { onAc
   return (
     <div ref={ref} className="relative">
       <button type="button" className={`nav-item nav-item-side ${compact ? 'is-compact' : ''}`} aria-expanded={open} aria-controls="more-menu"
-        aria-label="Xem thêm" title={compact ? 'Xem thêm' : undefined} onClick={() => setOpen((v) => !v)}>
+        aria-label={tr('Xem thêm')} title={compact ? tr('Xem thêm') : undefined} onClick={() => setOpen((v) => !v)}>
         <span className="nav-icon" aria-hidden="true"><Ellipsis size={24} /></span>
-        {!compact && <span className="nav-label">Xem thêm</span>}
+        {!compact && <span className="nav-label">{tr('Xem thêm')}</span>}
       </button>
       {open && (
         <ul id="more-menu" className={`more-menu ${placement === 'up' ? 'more-menu-up' : 'more-menu-down'}`}>
@@ -72,26 +73,26 @@ export function SideNav({ dueToday, collapsed, learnerName = '', onToggle, onAct
   const buddy = useBuddy()
   return (
     <aside className={`side-nav ${collapsed ? 'is-collapsed' : ''}`}>
-      <Link to="/learn" className="side-brand" aria-label="Học cùng bạn — trang Học">
+      <Link to="/learn" className="side-brand" aria-label={tr('Học cùng bạn — trang Học')}>
         <span className="side-brand-icon" aria-hidden="true">
           <Buddy kind={buddy.kind} color={buddy.color} size={34} title={buddy.name} />
         </span>
         {!collapsed && (
           <span className="min-w-0">
-            <strong className="block truncate font-display text-lg leading-tight">Học cùng bạn</strong>
+            <strong className="block truncate font-display text-lg leading-tight">{tr('Học cùng bạn')}</strong>
             <span className="block truncate text-xs muted-text">{learnerName ? `${learnerName} & ${buddy.name}` : buddy.name}</span>
           </span>
         )}
       </Link>
-      <nav aria-label="Điều hướng chính" className="flex flex-1 flex-col gap-1.5">
+      <nav aria-label={tr('Điều hướng chính')} className="flex flex-1 flex-col gap-1.5">
         {MAIN_NAV.map((item) => <NavEntry key={item.to} item={item} dueToday={dueToday} compact={collapsed} variant="side" />)}
       </nav>
       <div className="flex flex-col gap-1.5">
         <MoreMenu onAction={onAction} compact={collapsed} />
         <button type="button" className={`nav-item nav-item-side ${collapsed ? 'is-compact' : ''}`} onClick={onToggle} aria-pressed={collapsed}
-          aria-label={collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}>
+          aria-label={collapsed ? tr('Mở rộng thanh điều hướng') : tr('Thu gọn thanh điều hướng')}>
           <span className="nav-icon" aria-hidden="true">{collapsed ? <ChevronsRight size={22} /> : <ChevronsLeft size={22} />}</span>
-          {!collapsed && <span className="nav-label">Thu gọn</span>}
+          {!collapsed && <span className="nav-label">{tr('Thu gọn')}</span>}
         </button>
       </div>
     </aside>
@@ -100,7 +101,7 @@ export function SideNav({ dueToday, collapsed, learnerName = '', onToggle, onAct
 
 export function BottomTabs({ dueToday }: { dueToday: number | null }) {
   return (
-    <nav aria-label="Điều hướng chính" className="bottom-tabs">
+    <nav aria-label={tr('Điều hướng chính')} className="bottom-tabs">
       {MAIN_NAV.map((item) => <NavEntry key={item.to} item={item} dueToday={dueToday} compact={false} variant="bottom" />)}
     </nav>
   )

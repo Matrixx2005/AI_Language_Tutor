@@ -23,6 +23,7 @@ import {
 import { errorLabel, lessonTitle } from '../lib/progress'
 import { scrollAndFocus } from '../lib/scroll'
 import type { Attempt, Exercise, QuickLessonCard as QuickLessonCardData } from '../types'
+import { tr } from '../i18n.ts'
 
 type Phase = 'loading' | 'ready' | 'error' | 'empty' | 'unavailable' | 'summary'
 
@@ -234,46 +235,46 @@ export function LessonPage() {
   return (
     <div data-feature="learn" className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-2xl flex-col gap-5">
       <header className="flex items-center gap-3">
-        <Link to="/learn" onClick={forget} className="ghost-button min-h-11 min-w-11 shrink-0" aria-label="Thoát lượt học, về trang Học">
+        <Link to="/learn" onClick={forget} className="ghost-button min-h-11 min-w-11 shrink-0" aria-label={tr('Thoát lượt học, về trang Học')}>
           <X size={20} aria-hidden="true" />
         </Link>
         <div
           className="lesson-progress flex-1"
           role="progressbar"
-          aria-label="Tiến độ lượt học"
+          aria-label={tr('Tiến độ lượt học')}
           aria-valuemin={0}
           aria-valuemax={LESSON_SIZE}
           aria-valuenow={doneCount}
-          aria-valuetext={`Đã làm ${doneCount}/${LESSON_SIZE} bài`}
+          aria-valuetext={tr('Đã làm {0}/{1} bài', doneCount, LESSON_SIZE)}
         >
           <span style={{ width: `${(doneCount / LESSON_SIZE) * 100}%` }} />
         </div>
         <span className="shrink-0 text-sm font-extrabold text-[var(--base-text)]">{doneCount}/{LESSON_SIZE}</span>
       </header>
 
-      {phase === 'loading' && <LoadingState label="Đang chọn bài cho bạn…" />}
+      {phase === 'loading' && <LoadingState label={tr('Đang chọn bài cho bạn…')} />}
 
       {phase === 'error' && loadError && (
         <ErrorState error={loadError} onRetry={() => void loadExercise(entries.length === 0, entries)} />
       )}
 
       {phase === 'empty' && (
-        <EmptyState title="Chưa có bài phù hợp lúc này" action={<Link to="/learn" onClick={forget} className="feature-button">Về trang Học</Link>}>
-          Ngân hàng bài tập chưa có bài cho lựa chọn này. Hãy thử chủ điểm khác hoặc trò chuyện với gia sư AI.
+        <EmptyState title={tr('Chưa có bài phù hợp lúc này')} action={<Link to="/learn" onClick={forget} className="feature-button">{tr('Về trang Học')}</Link>}>
+          {tr('Ngân hàng bài tập chưa có bài cho lựa chọn này. Hãy thử chủ điểm khác hoặc trò chuyện với gia sư AI.')}
         </EmptyState>
       )}
 
       {phase === 'unavailable' && (
         <EmptyState
-          title="Bài này hiện không mở được"
+          title={tr('Bài này hiện không mở được')}
           action={
             <div className="flex flex-wrap justify-center gap-3">
-              <button type="button" className="feature-button" onClick={() => navigate(topic ? lessonPathForTopic(topic) : '/lesson', { replace: true })}>Làm bài khác</button>
-              <Link to="/learn" onClick={forget} className="ghost-button">Về trang Học</Link>
+              <button type="button" className="feature-button" onClick={() => navigate(topic ? lessonPathForTopic(topic) : '/lesson', { replace: true })}>{tr('Làm bài khác')}</button>
+              <Link to="/learn" onClick={forget} className="ghost-button">{tr('Về trang Học')}</Link>
             </div>
           }
         >
-          Có thể bài đã được ẩn hoặc không còn phù hợp. Bạn có thể học tiếp với bài khác.
+          {tr('Có thể bài đã được ẩn hoặc không còn phù hợp. Bạn có thể học tiếp với bài khác.')}
         </EmptyState>
       )}
 
@@ -281,20 +282,20 @@ export function LessonPage() {
         <>
           <div>
             <h1 ref={headingRef} tabIndex={-1} className="font-display text-xl font-extrabold text-[var(--base-text)] outline-none">
-              Bài {position}/{LESSON_SIZE}
+              {tr('Bài {0}/{1}', position, LESSON_SIZE)}
             </h1>
             <p className="text-sm muted-text">
-              {lessonTitle(lessons, exercise.document_id) || exercise.topic} · Trình độ {exercise.level_code}
+              {tr('{0} · Trình độ {1}', lessonTitle(lessons, exercise.document_id) || exercise.topic, exercise.level_code)}
             </p>
             {exercise.reason && (
-              <p className="mt-1 text-sm" role="note" aria-label="Vì sao có bài này">
+              <p className="mt-1 text-sm" role="note" aria-label={tr('Vì sao có bài này')}>
                 <span className="font-semibold strong-text">{reasonText(exercise.reason).title}</span>
                 <span className="muted-text"> · {reasonText(exercise.reason).detail}</span>
               </p>
             )}
           </div>
 
-          <section className="card px-5 pt-6 sm:px-7" aria-label="Bài tập">
+          <section className="card px-5 pt-6 sm:px-7" aria-label={tr('Bài tập')}>
             {flow.result ? (
               <ResultPanel
                 attempt={flow.result}
@@ -302,7 +303,7 @@ export function LessonPage() {
                 pending={flow.pending}
                 withMascot
                 stickyActions
-                nextLabel={isLast ? 'Xem tổng kết' : 'Tiếp tục'}
+                nextLabel={isLast ? tr('Xem tổng kết') : tr('Tiếp tục')}
                 onNext={goNext}
                 onRegrade={flow.regradeNow}
                 onOpenLessonCard={() => void openQuickCard(exercise.document_id)}
@@ -329,7 +330,7 @@ export function LessonPage() {
           </section>
 
           {(cardStatus !== 'idle' || card) && (
-            <div ref={cardRef} tabIndex={-1} aria-label="Thẻ học nhanh" className="outline-none">
+            <div ref={cardRef} tabIndex={-1} aria-label={tr('Thẻ học nhanh')} className="outline-none">
               {cardStatus === 'loading' && <LoadingState label={COPY.QUICK_CARD_LOADING} />}
               {cardStatus === 'error' && (
                 <ErrorState compact error={{ status: 0, code: 'quick_card_failed', message: COPY.QUICK_CARD_ERROR, busy: false }}
@@ -365,28 +366,28 @@ function LessonSummaryView({ entries, endReason, topic, headingRef, errorNames, 
     setRegradeNote('')
     const left = await onRegradePending()
     setRegrading(false)
-    setRegradeNote(left > 0 ? `Còn ${left} bài chưa chấm được. Bạn thử lại sau ít phút, hoặc chấm lại ở trang Lỗi của tôi.` : 'Đã chấm xong.')
+    setRegradeNote(left > 0 ? tr('Còn {0} bài chưa chấm được. Bạn thử lại sau ít phút, hoặc chấm lại ở trang Lỗi của tôi.', left) : tr('Đã chấm xong.'))
   }
   const s = summarize(entries)
   const errors = sessionErrorTypes(entries)
   const practice = practiceTopic(entries, topic)
   const graded = s.total - s.pending
   return (
-    <BrickCard as="section" aria-label="Tổng kết lượt học" className="space-y-4 p-6 text-center">
+    <BrickCard as="section" aria-label={tr('Tổng kết lượt học')} className="space-y-4 p-6 text-center">
       <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-extrabold text-[var(--base-text)] outline-none">
-        {s.total === 0 ? 'Lượt học dừng lại' : 'Xong lượt học!'}
+        {s.total === 0 ? tr('Lượt học dừng lại') : tr('Xong lượt học!')}
       </h1>
       {endReason !== 'complete' && <p role="status" className="text-sm font-semibold text-[var(--base-text)]">{END_REASON_TEXT[endReason]}</p>}
       {s.total > 0 && (
         <div className="flex flex-wrap justify-center gap-3">
           {graded > 0 && (
             <p className="inline-flex items-center gap-2 rounded-2xl status-correct px-4 py-3 text-lg font-extrabold">
-              <CheckCircle2 size={20} aria-hidden="true" /> Đúng {s.correct}/{graded}
+              <CheckCircle2 size={20} aria-hidden="true" />{' '}{tr('Đúng {0}/{1}', s.correct, graded)}
             </p>
           )}
           {s.pending > 0 && (
             <p className="inline-flex items-center gap-2 rounded-2xl status-info px-4 py-3 text-base font-bold">
-              <Clock size={18} aria-hidden="true" /> {s.pending} bài đang chấm
+              <Clock size={18} aria-hidden="true" />{' '}{tr('{0} bài đang chấm', s.pending)}
             </p>
           )}
         </div>
@@ -394,33 +395,33 @@ function LessonSummaryView({ entries, endReason, topic, headingRef, errorNames, 
       {s.pending > 0 && (
         <div className="space-y-2">
           <p className="text-xs muted-text">
-            Bài đang chấm chưa tính vào kết quả và sẽ không tự chấm khi bạn rời trang này. Bấm “Chấm lại” để chấm ngay; chưa được thì thử lại sau ở trang Lỗi của tôi.
+            {tr('Bài đang chấm chưa tính vào kết quả và sẽ không tự chấm khi bạn rời trang này. Bấm “Chấm lại” để chấm ngay; chưa được thì thử lại sau ở trang Lỗi của tôi.')}
           </p>
           <button type="button" className="secondary-button inline-flex min-h-11 items-center gap-1.5 text-sm" disabled={regrading} onClick={() => void regrade()}
-            aria-label={`Chấm lại ${s.pending} bài đang chấm`}>
-            <RefreshCw size={15} aria-hidden="true" /> {regrading ? 'Đang chấm lại…' : 'Chấm lại'}
+            aria-label={tr('Chấm lại {0} bài đang chấm', s.pending)}>
+            <RefreshCw size={15} aria-hidden="true" /> {regrading ? tr('Đang chấm lại…') : tr('Chấm lại')}
           </button>
         </div>
       )}
       {regradeNote && <p role="status" className="text-sm font-semibold text-[var(--base-text)]">{regradeNote}</p>}
       {errors.length > 0 && (
-        <section aria-label="Điểm cần luyện thêm" className="space-y-3 rounded-2xl border-2 border-[var(--base-border)] bg-[var(--base-page)] p-4 text-left">
-          <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">Điểm cần luyện thêm</h2>
+        <section aria-label={tr('Điểm cần luyện thêm')} className="space-y-3 rounded-2xl border-2 border-[var(--base-border)] bg-[var(--base-page)] p-4 text-left">
+          <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">{tr('Điểm cần luyện thêm')}</h2>
           <ul className="space-y-3">
             {errors.map((err) => (
               <li key={err.code} data-testid={`lesson-error-${err.code}`} className="space-y-2">
                 <p className="font-bold text-[var(--base-text)]">
                   {errorLabel(errorNames, err.code)}
-                  <span className="ml-2 text-sm font-semibold text-[var(--base-muted)]">{err.count} bài</span>
+                  <span className="ml-2 text-sm font-semibold text-[var(--base-muted)]">{tr('{0} bài', err.count)}</span>
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <Link to={`/practice?error=${encodeURIComponent(err.code)}&size=5`} className="feature-button min-h-11 text-sm"
-                    aria-label={`Luyện 5 câu: ${errorLabel(errorNames, err.code)}`}>
-                    <Dumbbell size={15} aria-hidden="true" /> Luyện 5 câu
+                    aria-label={tr('Luyện 5 câu: {0}', errorLabel(errorNames, err.code))}>
+                    <Dumbbell size={15} aria-hidden="true" />{' '}{tr('Luyện 5 câu')}
                   </Link>
                   <Link to={`/chat?attempt=${encodeURIComponent(err.attemptId)}`} className="ghost-button min-h-11 text-sm"
-                    aria-label={`Hỏi gia sư: ${errorLabel(errorNames, err.code)}`}>
-                    <MessageCircleQuestion size={15} aria-hidden="true" /> Hỏi gia sư
+                    aria-label={tr('Hỏi gia sư: {0}', errorLabel(errorNames, err.code))}>
+                    <MessageCircleQuestion size={15} aria-hidden="true" />{' '}{tr('Hỏi gia sư')}
                   </Link>
                 </div>
               </li>
@@ -431,10 +432,10 @@ function LessonSummaryView({ entries, endReason, topic, headingRef, errorNames, 
       <div className="flex flex-wrap justify-center gap-3 pt-2">
         {practice && (
           <Link to={`/practice?topic=${encodeURIComponent(practice)}&size=5`} className="feature-button">
-            <Dumbbell size={16} aria-hidden="true" /> Luyện 5 câu cùng chủ điểm
+            <Dumbbell size={16} aria-hidden="true" />{' '}{tr('Luyện 5 câu cùng chủ điểm')}
           </Link>
         )}
-        <Link to="/learn" onClick={onLeave} className="ghost-button"><Home size={16} aria-hidden="true" /> Về trang Học</Link>
+        <Link to="/learn" onClick={onLeave} className="ghost-button"><Home size={16} aria-hidden="true" />{' '}{tr('Về trang Học')}</Link>
       </div>
     </BrickCard>
   )

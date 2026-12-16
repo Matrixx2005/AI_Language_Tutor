@@ -1,4 +1,5 @@
 /** Thời gian chờ: đọc Retry-After, đếm ngược theo mốc kết thúc, định dạng tiếng Việt. Không phụ thuộc React. */
+import { tr } from '../i18n.ts'
 
 /**
  * Retry-After (RFC 9110): số giây nguyên hoặc ngày giờ HTTP. Trả số giây nguyên (≥ 0) hoặc undefined
@@ -24,22 +25,22 @@ export function secondsLeft(endMs: number, nowMs: number): number {
 /** "12 giây", "2 phút 5 giây", "1 giờ 3 phút". */
 export function formatWait(seconds: number): string {
   const s = Math.max(0, Math.ceil(seconds))
-  if (s < 60) return `${s} giây`
+  if (s < 60) return tr('{0} giây', s)
   if (s < 3600) {
     const minutes = Math.floor(s / 60)
     const rest = s % 60
-    return rest ? `${minutes} phút ${rest} giây` : `${minutes} phút`
+    return rest ? tr('{0} phút {1} giây', minutes, rest) : tr('{0} phút', minutes)
   }
   const hours = Math.floor(s / 3600)
   const minutes = Math.ceil((s % 3600) / 60)
-  if (minutes === 60) return `${hours + 1} giờ`
-  return minutes ? `${hours} giờ ${minutes} phút` : `${hours} giờ`
+  if (minutes === 60) return tr('{0} giờ', hours + 1)
+  return minutes ? tr('{0} giờ {1} phút', hours, minutes) : tr('{0} giờ', hours)
 }
 
 /** Dạng xấp xỉ cho thời gian dài (ví dụ hết lượt trong ngày): "khoảng 5 giờ 12 phút". */
 export function formatWaitApprox(seconds: number): string {
   const s = Math.max(0, Math.ceil(seconds))
-  if (s < 60) return `khoảng ${Math.max(1, s)} giây`
-  if (s < 3600) return `khoảng ${Math.ceil(s / 60)} phút`
-  return `khoảng ${formatWait(s)}`
+  if (s < 60) return tr('khoảng {0} giây', Math.max(1, s))
+  if (s < 3600) return tr('khoảng {0} phút', Math.ceil(s / 60))
+  return tr('khoảng {0}', formatWait(s))
 }

@@ -18,6 +18,7 @@ from app.core.errors import AppError
 from app.core.languages import get_language_config
 from app.learning import dashboard as dash_fn
 from app.learning import recommendations as rec_fn
+from app.learning.display_names import lesson_name, lesson_names
 from app.learning.weakness_report import (
     ErrorEventInput,
     MasteryRowInput,
@@ -34,7 +35,6 @@ from app.models import (
     User,
     VocabProgress,
 )
-from app.retrieval.corpus import load_lessons
 from app.services import learning as learning_svc
 
 
@@ -62,7 +62,7 @@ def _age(user: User) -> str:
 def _build_report_from_db(db: Session, user: User, now):
     lang = _lang(user)
     config = get_language_config(lang)
-    titles = {l.document_id: l.title for l in load_lessons(lang)}
+    titles = lesson_names(lang)
     decayed = learning_svc.decayed_mastery(db, user, lang, now)
     m_rows = [
         MasteryRowInput(document_id=doc_id, mastery=val, title=titles.get(doc_id, doc_id))
@@ -171,8 +171,7 @@ def get_weekly_letter(db: Session, user: User) -> dict:
         recs = rec_fn.recommend_lessons(state, graph, seed=0, max_items=1)
         if recs:
             rec_id = recs[0].lesson_id
-            titles = {l.document_id: l.title for l in load_lessons(lang)}
-            rec_title = titles.get(rec_id, rec_id)
+            rec_title = lesson_name(lang, rec_id)
     except Exception:
         rec_id = None
 

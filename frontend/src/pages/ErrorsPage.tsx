@@ -10,6 +10,7 @@ import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { softenFeedbackVi } from '../lib/exercises'
 import type { Attempt } from '../types'
 import { groupErrors, lessonTitle, type ErrorGroup } from '../lib/progress'
+import { dateLocale, tr } from '../i18n.ts'
 
 export function ErrorsPage() {
   const navigate = useNavigate()
@@ -50,7 +51,7 @@ export function ErrorsPage() {
         setPending((list) => list.filter((a) => a.attempt_id !== attemptId))
         await load()
       } else {
-        setRegradeNote((n) => ({ ...n, [attemptId]: 'Chưa chấm được. Bạn thử lại sau ít phút nhé.' }))
+        setRegradeNote((n) => ({ ...n, [attemptId]: tr('Chưa chấm được. Bạn thử lại sau ít phút nhé.') }))
       }
     } catch (caught) {
       setRegradeNote((n) => ({ ...n, [attemptId]: toUiError(caught).message }))
@@ -66,8 +67,8 @@ export function ErrorsPage() {
       <header className="flex items-center gap-4">
         <MascotSlot feature="learn" mood="think" />
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight strong-text">Lỗi của tôi</h1>
-          <p className="text-sm muted-text">Vấp là một phần của học. Đây là những lỗi bạn hay gặp và cách luyện lại.</p>
+          <h1 className="text-2xl font-semibold tracking-tight strong-text">{tr('Lỗi của tôi')}</h1>
+          <p className="text-sm muted-text">{tr('Vấp là một phần của học. Đây là những lỗi bạn hay gặp và cách luyện lại.')}</p>
         </div>
       </header>
 
@@ -75,20 +76,20 @@ export function ErrorsPage() {
 
       {pending.length > 0 && (
         <section className="card space-y-3 px-5 py-5" aria-labelledby="pending-heading">
-          <h2 id="pending-heading" className="flex items-center gap-2 text-lg font-semibold"><Clock size={18} aria-hidden="true" /> Bài đang chờ chấm</h2>
-          <p className="text-sm muted-text">Bài làm đã được lưu nhưng chưa chấm xong. Bấm “Chấm lại” để chấm ngay.</p>
+          <h2 id="pending-heading" className="flex items-center gap-2 text-lg font-semibold"><Clock size={18} aria-hidden="true" />{' '}{tr('Bài đang chờ chấm')}</h2>
+          <p className="text-sm muted-text">{tr('Bài làm đã được lưu nhưng chưa chấm xong. Bấm “Chấm lại” để chấm ngay.')}</p>
           <ul className="space-y-2">
             {pending.map((a) => {
-              const label = lessonTitle(lessons, a.document_id ?? '') || 'Bài tập'
+              const label = lessonTitle(lessons, a.document_id ?? '') || tr('Bài tập')
               return (
                 <li key={a.attempt_id} data-testid={`pending-${a.attempt_id}`} className="feature-card flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm">
                   <span className="min-w-0">
                     <span className="font-medium">{label}</span>
-                    <span className="muted-text"> · {new Date(a.created_at).toLocaleString('vi-VN')}</span>
+                    <span className="muted-text"> · {new Date(a.created_at).toLocaleString(dateLocale)}</span>
                   </span>
                   <button type="button" className="secondary-button inline-flex min-h-11 items-center gap-1.5 text-sm"
-                    disabled={regrading === a.attempt_id} onClick={() => void regrade(a.attempt_id)} aria-label={`Chấm lại: ${label}`}>
-                    <RefreshCw size={15} aria-hidden="true" /> {regrading === a.attempt_id ? 'Đang chấm lại…' : 'Chấm lại'}
+                    disabled={regrading === a.attempt_id} onClick={() => void regrade(a.attempt_id)} aria-label={tr('Chấm lại: {0}', label)}>
+                    <RefreshCw size={15} aria-hidden="true" /> {regrading === a.attempt_id ? tr('Đang chấm lại…') : tr('Chấm lại')}
                   </button>
                   {regradeNote[a.attempt_id] && <p role="status" className="w-full text-sm">{regradeNote[a.attempt_id]}</p>}
                 </li>
@@ -99,8 +100,8 @@ export function ErrorsPage() {
       )}
       {!loadError && !groups && <LoadingState />}
       {groups && groups.length === 0 && (
-        <EmptyState title="Chưa có lỗi nào" action={<button type="button" className="feature-button" onClick={() => navigate('/learn')}>Làm bài ngay</button>}>
-          Khi bạn vấp ở một bài đã chấm, lỗi sẽ được ghi lại ở đây kèm ví dụ của chính bạn.
+        <EmptyState title={tr('Chưa có lỗi nào')} action={<button type="button" className="feature-button" onClick={() => navigate('/learn')}>{tr('Làm bài ngay')}</button>}>
+          {tr('Khi bạn vấp ở một bài đã chấm, lỗi sẽ được ghi lại ở đây kèm ví dụ của chính bạn.')}
         </EmptyState>
       )}
 
@@ -111,15 +112,15 @@ export function ErrorsPage() {
               <h2 id={`err-${g.id}`} className="text-lg font-semibold">{g.name}</h2>
               {g.description && <p className="mt-1 text-sm muted-text">{softenFeedbackVi(g.description)}</p>}
             </div>
-            <span className="chip status-warning">{g.count} lần</span>
+            <span className="chip status-warning">{tr('{0} lần', g.count)}</span>
           </div>
-          {g.example && <p className="mt-3 text-sm"><span className="muted-text">Ví dụ chung: </span><s>{g.example.wrong}</s> → <strong>{g.example.right}</strong></p>}
+          {g.example && <p className="mt-3 text-sm"><span className="muted-text">{tr('Ví dụ chung:')}{' '}</span><s>{g.example.wrong}</s> → <strong>{g.example.right}</strong></p>}
           {g.examples.length > 0 && (
-            <ul className="mt-3 space-y-2 text-sm" aria-label="Ví dụ từ bài làm của bạn">
+            <ul className="mt-3 space-y-2 text-sm" aria-label={tr('Ví dụ từ bài làm của bạn')}>
               {g.examples.map((e, i) => (
                 <li key={`${e.at}-${i}`} className="feature-card px-3 py-2">
                   {e.prompt && <p className="muted-text">{e.prompt}</p>}
-                  <p>Bạn viết: <span className="font-medium">{e.answer}</span>{e.correct && <> · Đúng là: <strong>{e.correct}</strong></>}</p>
+                  <p>{tr('Bạn viết:')}{' '}<span className="font-medium">{e.answer}</span>{e.correct && <>{' '}{tr('· Đúng là:')}{' '}<strong>{e.correct}</strong></>}</p>
                 </li>
               ))}
             </ul>

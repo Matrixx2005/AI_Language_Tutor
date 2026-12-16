@@ -5,6 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
+from app.i18n import is_en
 from app.learning.error_hints import get_error_hint
 from app.learning.lesson_cards import build_quick_lesson_card
 
@@ -106,9 +107,9 @@ def explain_not_understood(
             message_vi = f"Xem thêm ví dụ dễ nhớ này nhé: {ex_lines}."
         elif hint is not None:
             message_vi = f"Gợi ý cụ thể hơn: {hint.hint_l2_vi}"
-            examples = [{"en": hint.hint_l2_vi, "vi": hint.explain_vi}]
+            examples = [{"en": hint.hint_l2_vi, "vi": "" if is_en() else hint.explain_vi}]
         else:
-            examples = [{"en": "She plays football every day.", "vi": "Cô ấy chơi bóng đá mỗi ngày."}]
+            examples = [{"en": "She plays football every day.", "vi": "" if is_en() else "Cô ấy chơi bóng đá mỗi ngày."}]
             message_vi = "Ví dụ: She plays football every day. (Cô ấy chơi bóng đá mỗi ngày — thêm 's' sau 'play' vì chủ ngữ là 'She'.)"
         return {
             "tier": 2,

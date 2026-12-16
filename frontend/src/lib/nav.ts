@@ -1,5 +1,6 @@
 /** Cấu hình điều hướng (Tuần 8 UI) — thuần, test bằng node:test. */
 import type { Feature } from '../styles/tokens'
+import { tr } from '../i18n.ts'
 
 export interface NavItem {
   to: string
@@ -13,24 +14,24 @@ export interface NavItem {
 
 /** Tuần 14 – D: 4 mục chính, một lối học rõ ràng. (Trước đây /chat mang nhãn "Học", /learn là "Bài tập".) */
 export const MAIN_NAV: NavItem[] = [
-  { to: '/learn', label: 'Học', title: 'Học hôm nay', feature: 'learn', icon: 'learn' },
-  { to: '/review', label: 'Ôn tập', title: 'Ôn tập hôm nay', feature: 'review', icon: 'review', badge: 'review' },
-  { to: '/chat', label: 'Gia sư', title: 'Hỏi gia sư AI', feature: 'chat', icon: 'chat' },
-  { to: '/explore', label: 'Khám phá', title: 'Khám phá thêm', feature: 'progress', icon: 'explore' },
+  { to: '/learn', label: tr('Học'), title: tr('Học hôm nay'), feature: 'learn', icon: 'learn' },
+  { to: '/review', label: tr('Ôn tập'), title: tr('Ôn tập hôm nay'), feature: 'review', icon: 'review', badge: 'review' },
+  { to: '/chat', label: tr('Gia sư'), title: tr('Hỏi gia sư AI'), feature: 'chat', icon: 'chat' },
+  { to: '/explore', label: tr('Khám phá'), title: tr('Khám phá thêm'), feature: 'progress', icon: 'explore' },
 ]
 
 export type MoreAction = { kind: 'link'; to: string; label: string } | { kind: 'action'; id: 'export' | 'logout'; label: string }
 
 /** Mục phụ, gom vào "Xem thêm" ở cuối thanh. */
 export const MORE_NAV: MoreAction[] = [
-  { kind: 'link', to: '/dashboard', label: 'Tiến bộ' },
-  { kind: 'link', to: '/errors', label: 'Lỗi của tôi' },
-  { kind: 'link', to: '/buddy', label: 'Đổi bạn đồng hành' },
-  { kind: 'link', to: '/profile', label: 'Hồ sơ' },
-  { kind: 'link', to: '/placement', label: 'Kiểm tra đầu vào' },
-  { kind: 'action', id: 'export', label: 'Xuất dữ liệu' },
-  { kind: 'link', to: '/account/delete', label: 'Xóa tài khoản' },
-  { kind: 'action', id: 'logout', label: 'Đăng xuất' },
+  { kind: 'link', to: '/dashboard', label: tr('Tiến bộ') },
+  { kind: 'link', to: '/errors', label: tr('Lỗi của tôi') },
+  { kind: 'link', to: '/buddy', label: tr('Đổi bạn đồng hành') },
+  { kind: 'link', to: '/profile', label: tr('Hồ sơ') },
+  { kind: 'link', to: '/placement', label: tr('Kiểm tra đầu vào') },
+  { kind: 'action', id: 'export', label: tr('Xuất dữ liệu') },
+  { kind: 'link', to: '/account/delete', label: tr('Xóa tài khoản') },
+  { kind: 'action', id: 'logout', label: tr('Đăng xuất') },
 ]
 
 /** Trang con thuộc mục chính nào (để tô đúng mục khi đang ở trang không có trên thanh). */
@@ -62,7 +63,7 @@ export function badgeText(count: number | null | undefined): string | null {
 }
 
 /** Tuần 13 (sau đăng ký): mục "Giáo viên ảo" chỉ xuất hiện trong "Xem thêm" khi máy chủ bật TEACHER_ENABLED. */
-export const TEACHER_NAV: MoreAction = { kind: 'link', to: '/teacher', label: 'Giáo viên ảo (nói chuyện)' }
+export const TEACHER_NAV: MoreAction = { kind: 'link', to: '/teacher', label: tr('Giáo viên ảo (nói chuyện)') }
 
 export function moreNavItems(teacherEnabled: boolean): MoreAction[] {
   return teacherEnabled ? [TEACHER_NAV, ...MORE_NAV] : MORE_NAV

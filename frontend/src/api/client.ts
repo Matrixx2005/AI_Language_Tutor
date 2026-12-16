@@ -18,6 +18,7 @@ import type {
   RagConfig,
   RagMode,
 } from '../types'
+import { tr, UI_LANGUAGE_HEADER, uiLanguage } from '../i18n.ts'
 
 const CSRF_COOKIE_NAME = 'alt_csrf'
 const CSRF_HEADER_NAME = 'X-CSRF-Token'
@@ -68,6 +69,7 @@ class ApiClient {
   async request<T>(path: string, init: RequestInit = {}): Promise<T> {
     const headers = new Headers(init.headers)
     headers.set('Accept', 'application/json')
+    headers.set(UI_LANGUAGE_HEADER, uiLanguage)
     if (init.body) headers.set('Content-Type', 'application/json')
     const method = (init.method || 'GET').toUpperCase()
     if (MUTATING_METHODS.has(method) && typeof document !== 'undefined') {
@@ -79,7 +81,7 @@ class ApiClient {
     try {
       response = await fetch(`${API_BASE_URL}${path}`, { ...init, credentials: 'include', headers })
     } catch {
-      throw new ApiRequestError('Không thể kết nối máy chủ. Vui lòng thử lại.', 0, 'network_error')
+      throw new ApiRequestError(tr('Không thể kết nối máy chủ. Vui lòng thử lại.'), 0, 'network_error')
     }
 
     if (response.status === 401) {
@@ -91,7 +93,7 @@ class ApiClient {
       const payload = (await response.json().catch(() => null)) as { error?: ApiError } | null
       const error = payload?.error
       throw new ApiRequestError(
-        error?.message || 'Yêu cầu chưa thành công. Vui lòng thử lại.',
+        error?.message || tr('Yêu cầu chưa thành công. Vui lòng thử lại.'),
         response.status,
         error?.code || 'http_error',
         error?.details,

@@ -188,3 +188,19 @@ def test_visible_plan_steps_rules(db_session, register_and_login, monkeypatch):
     # Bật cờ người lớn: chính các bước đó hiện lại.
     _flags(monkeypatch, adults=True)
     assert len(week10._visible_plan_steps(db_session, learner, steps)) == 5
+
+
+def test_step_titles_use_vietnamese_topic_names_even_for_a_pinned_plan(client, register_and_login, db_session, monkeypatch):
+    """Lỗi thật: "Luyện lỗi: present simple" ở chế độ tiếng Việt, kể cả khi kế hoạch đã chốt trước lúc sửa."""
+    _only_exercises(monkeypatch)
+    headers = register_and_login("snap-vi-title@example.com")
+    ex = _ex("gram-en-a1-present-simple-002", "vi")
+    ex.topic = "present simple"
+    db_session.add(ex)
+    db_session.flush()
+    first = client.get("/api/v1/today", headers=headers).json()
+    again = client.get("/api/v1/today", headers=headers).json()
+    pinned = db_session.scalar(select(DailyPlanSnapshot))
+    assert [s["title"] for s in pinned.steps] == ["Bài luyện: present simple"]  # bản chốt giữ tên gốc
+    for plan in (first, again):
+        assert [s["title"] for s in plan["steps"]] == ["Bài luyện: Thì hiện tại đơn"]

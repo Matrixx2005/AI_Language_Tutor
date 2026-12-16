@@ -23,6 +23,7 @@ import { lessonPathForExercise, lessonPathForTopic } from '../lib/lessonSession'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { scrollAndFocus } from '../lib/scroll'
 import type { DailyPlanStep, Dashboard, LessonRecommendationsResponse, WeeklyLetterResponse } from '../types'
+import { tr } from '../i18n.ts'
 
 const STATUS_CLASS: Record<PathStatus, string> = {
   done: 'bg-[var(--brick-green)] text-white',
@@ -87,7 +88,7 @@ export function LearnPage() {
 
   const idle = useIdle(IDLE_LONG_MS)
   const headerMascot = idle ? directMascot('idle_long')
-    : { expression: 'idle' as const, reaction: null, bubble: `Chào bạn! Mình là ${buddy.name}. Học tiếp nhé!` }
+    : { expression: 'idle' as const, reaction: null, bubble: tr('Chào bạn! Mình là {0}. Học tiếp nhé!', buddy.name) }
 
   const strip = weekStrip(dashboard?.activity_14d)
   const recommendations = recs?.recommendations ?? []
@@ -107,8 +108,8 @@ export function LearnPage() {
       <header className="flex flex-wrap items-center gap-4">
         <MascotSlot feature="learn" character state={headerMascot} reactKey={0} showBubble />
         <div className="min-w-0 flex-1 basis-56">
-          <h1 className="text-2xl font-semibold tracking-tight strong-text">Học hôm nay</h1>
-          <p className="text-sm muted-text">Mỗi ngày một chút: làm Bài hôm nay, rồi học tiếp theo đường học của bạn.</p>
+          <h1 className="text-2xl font-semibold tracking-tight strong-text">{tr('Học hôm nay')}</h1>
+          <p className="text-sm muted-text">{tr('Mỗi ngày một chút: làm Bài hôm nay, rồi học tiếp theo đường học của bạn.')}</p>
         </div>
       </header>
 
@@ -116,12 +117,12 @@ export function LearnPage() {
       <PlacementReminderCard />
 
       {dashboard && strip.length > 0 && (
-        <section aria-label="Bảy ngày gần đây" className="feature-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <section aria-label={tr('Bảy ngày gần đây')} className="feature-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
           <p className="inline-flex items-center gap-2 font-display text-base font-extrabold text-[var(--base-text)]">
             <Flame size={20} aria-hidden="true" className="text-[var(--learn-accent)]" />
-            Chuỗi {dashboard.streak_days} ngày
+            {tr('Chuỗi {0} ngày', dashboard.streak_days)}
           </p>
-          <ol className="flex gap-1.5" aria-label="Học trong 7 ngày gần đây">
+          <ol className="flex gap-1.5" aria-label={tr('Học trong 7 ngày gần đây')}>
             {strip.map((d) => (
               <li key={d.date} className="flex flex-col items-center gap-1 text-xs font-bold text-[var(--base-muted)]">
                 <span
@@ -132,7 +133,7 @@ export function LearnPage() {
                   {d.active ? <Check size={16} aria-hidden="true" /> : null}
                 </span>
                 <span aria-hidden="true">{d.label}</span>
-                <span className="sr-only">{d.date}: {d.active ? `có học (${d.attempts} bài)` : 'chưa học'}</span>
+                <span className="sr-only">{d.date}: {d.active ? tr('có học ({0} bài)', d.attempts) : tr('chưa học')}</span>
               </li>
             ))}
           </ol>
@@ -143,14 +144,14 @@ export function LearnPage() {
 
       <TodayCard onSelectTab={selectTab} onOpenStep={openStep} />
 
-      <div ref={tabsAreaRef} tabIndex={-1} aria-label="Vùng học" className="scroll-mt-4 space-y-4 outline-none">
-        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-2" role="tablist" aria-label="Chế độ học">
+      <div ref={tabsAreaRef} tabIndex={-1} aria-label={tr('Vùng học')} className="scroll-mt-4 space-y-4 outline-none">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-2" role="tablist" aria-label={tr('Chế độ học')}>
           <button
             type="button" role="tab" aria-selected={activeTab === 'exercise'}
             className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === 'exercise' ? 'feature-button' : 'ghost-button'}`}
             onClick={() => selectTab('exercise')}
           >
-            Bài tập
+            {tr('Bài tập')}
           </button>
           {/* Không có câu chép chính tả nào cho tài khoản này (thường gặp ở nhóm bé) → ẩn tab, không để tab rỗng. */}
           {hasDictation !== false && (
@@ -159,7 +160,7 @@ export function LearnPage() {
               className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === 'dictation' ? 'feature-button' : 'ghost-button'}`}
               onClick={() => selectTab('dictation')}
             >
-              Chép chính tả
+              {tr('Chép chính tả')}
             </button>
           )}
         </div>
@@ -167,16 +168,16 @@ export function LearnPage() {
         {activeTab === 'dictation' ? (
           <DictationPanel />
         ) : (
-          <BrickCard as="section" aria-label="Lượt 5 bài" className="space-y-3 p-5">
-            <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">Lượt 5 bài</h2>
-            <p className="text-sm text-[var(--base-muted)]">Hệ thống chọn 5 bài hợp với bạn, xen kẽ nhiều dạng. Làm xong có tổng kết.</p>
+          <BrickCard as="section" aria-label={tr('Lượt 5 bài')} className="space-y-3 p-5">
+            <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">{tr('Lượt 5 bài')}</h2>
+            <p className="text-sm text-[var(--base-muted)]">{tr('Hệ thống chọn 5 bài hợp với bạn, xen kẽ nhiều dạng. Làm xong có tổng kết.')}</p>
             <div className="flex flex-wrap items-center gap-3">
-              <Link to="/lesson" className="brick-btn brick-btn--green"><Play size={18} aria-hidden="true" /> Bắt đầu lượt 5 bài</Link>
+              <Link to="/lesson" className="brick-btn brick-btn--green"><Play size={18} aria-hidden="true" />{' '}{tr('Bắt đầu lượt 5 bài')}</Link>
               <Link to="/errors" className="inline-touch-link font-semibold accent-text underline-offset-2 hover:underline">
-                Lỗi của tôi
+                {tr('Lỗi của tôi')}
               </Link>
               <Link to="/explore" className="inline-touch-link inline-flex items-center gap-1 font-semibold accent-text underline-offset-2 hover:underline">
-                <Compass size={15} aria-hidden="true" /> Khám phá thêm
+                <Compass size={15} aria-hidden="true" />{' '}{tr('Khám phá thêm')}
               </Link>
             </div>
           </BrickCard>
@@ -187,16 +188,16 @@ export function LearnPage() {
 
       {path.length > 0 && (
         <div ref={pathRef} tabIndex={-1} className="scroll-mt-4 outline-none">
-        <BrickCard studs as="section" aria-label="Đường học theo trình độ" className="space-y-4 p-5">
+        <BrickCard studs as="section" aria-label={tr('Đường học theo trình độ')} className="space-y-4 p-5">
           <div>
-            <h2 className="text-xl font-extrabold text-[var(--base-text)]">Đường học của mình</h2>
-            <p className="text-sm text-[var(--base-muted)]">Học theo thứ tự gợi ý, hoặc chọn bất kỳ chủ điểm nào bạn muốn.</p>
+            <h2 className="text-xl font-extrabold text-[var(--base-text)]">{tr('Đường học của mình')}</h2>
+            <p className="text-sm text-[var(--base-muted)]">{tr('Học theo thứ tự gợi ý, hoặc chọn bất kỳ chủ điểm nào bạn muốn.')}</p>
           </div>
           {path.map((lv) => (
             <details key={lv.level} open={lv.level === (myLevel ?? path[0].level)} className="rounded-2xl border-2 border-[var(--base-border)] bg-[var(--base-surface)]">
               <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 py-2 font-display text-lg font-extrabold text-[var(--base-text)]">
-                <span>Trình độ {lv.level}{lv.level === myLevel ? ' · trình độ của bạn' : ''}</span>
-                <span className="text-sm font-bold text-[var(--base-muted)]">Đã xong {lv.done}/{lv.items.length}</span>
+                <span>{tr('Trình độ {0}{1}', lv.level, lv.level === myLevel ? tr(' · trình độ của bạn') : '')}</span>
+                <span className="text-sm font-bold text-[var(--base-muted)]">{tr('Đã xong {0}/{1}', lv.done, lv.items.length)}</span>
               </summary>
               <div className="px-3 pb-3">
               <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -209,18 +210,18 @@ export function LearnPage() {
                         {PATH_STATUS_TEXT[item.status]}
                       </span>
                     </div>
-                    {item.mastery != null && <p className="text-xs font-bold text-[var(--base-muted)]">Nắm được {Math.round(item.mastery * 100)}%</p>}
+                    {item.mastery != null && <p className="text-xs font-bold text-[var(--base-muted)]">{tr('Nắm được {0}%', Math.round(item.mastery * 100))}</p>}
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
                         className="ghost-button min-h-11 text-sm"
-                        aria-label={`Xem thẻ học nhanh: ${item.title}`}
+                        aria-label={tr('Xem thẻ học nhanh: {0}', item.title)}
                         onClick={() => openQuickCard(item.id)}
                       >
-                        <BookOpen size={15} aria-hidden="true" /> Thẻ học nhanh
+                        <BookOpen size={15} aria-hidden="true" />{' '}{tr('Thẻ học nhanh')}
                       </button>
-                      <Link to={lessonPathForTopic(item.id)} className="feature-button min-h-11 text-sm" aria-label={`Bắt đầu: ${item.title}`}>
-                        <Play size={15} aria-hidden="true" /> Bắt đầu
+                      <Link to={lessonPathForTopic(item.id)} className="feature-button min-h-11 text-sm" aria-label={tr('Bắt đầu: {0}', item.title)}>
+                        <Play size={15} aria-hidden="true" />{' '}{tr('Bắt đầu')}
                       </Link>
                     </div>
                   </li>

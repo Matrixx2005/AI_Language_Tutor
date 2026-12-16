@@ -15,6 +15,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from app.i18n import localize
+
 logger = logging.getLogger("app.tutor_v2")
 
 TutorMode = Literal["explain", "analyze_text", "vocab", "compare", "check_translation", "explain_attempt"]
@@ -220,7 +222,7 @@ def parse_and_validate_analysis(
         "Bạn đã cố gắng diễn đạt ý bằng tiếng Anh rất rõ ràng!"
     ]
     disclaimer = _clean_plain(parsed.cefr_estimate.disclaimer_vi)
-    if "ước lượng" not in disclaimer.lower():
+    if "ước lượng" not in disclaimer.lower() and "estimate" not in disclaimer.lower():
         disclaimer = f"Ước lượng tham khảo: {disclaimer}" if disclaimer else "Đây chỉ là ước lượng tham khảo dựa trên đoạn ngắn bạn gửi."
 
     result = TextAnalysisResult(
@@ -241,6 +243,12 @@ _CONFIDENCE_VI = {"low": "thấp", "medium": "vừa", "high": "cao"}
 
 
 def render_analysis_plain_text(analysis: TextAnalysisResult, *, level_code: str = "A2") -> str:
+    """Văn bản thuần theo ngôn ngữ người học đang chọn (nội dung tin nhắn được lưu nên dịch ngay tại đây)."""
+    text = _render_analysis_vi(analysis, level_code=level_code)
+    return "\n".join(localize(line) for line in text.split("\n"))
+
+
+def _render_analysis_vi(analysis: TextAnalysisResult, *, level_code: str) -> str:
     """Dựng văn bản thuần (không Markdown) từ kết quả phân tích đã kiểm lược đồ."""
     short_mode = level_code in ("A1", "A2")
     lines: list[str] = ["Phân tích từng câu:"]

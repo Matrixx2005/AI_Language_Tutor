@@ -6,7 +6,7 @@
 """
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from app.api import health
 from app.api.router import api_router
@@ -16,6 +16,18 @@ from app.core.errors import error_body, register_error_handlers
 from app.core.limits import AppLimits
 from app.core.log_config import configure_logging
 from app.core.startup import check_multi_worker_guard, check_production_llm_cap
+from app.i18n import UI_LANGUAGE_HEADER, localize, set_ui_language, translate_body
+
+
+async def _to_english_response(path: str, response: Response) -> Response:
+    """Dịch thân JSON, giữ nguyên mã trạng thái và mọi tiêu đề (kể cả nhiều Set-Cookie)."""
+    body = b"".join([chunk async for chunk in response.body_iterator])
+    out = Response(translate_body(path, body), status_code=response.status_code)
+    out.raw_headers = [h for h in response.raw_headers if h[0].lower() != b"content-length"] + [
+        (b"content-length", str(len(out.body)).encode("ascii"))
+    ]
+    out.background = response.background
+    return out
 
 
 def create_app() -> FastAPI:
@@ -37,7 +49,7 @@ def create_app() -> FastAPI:
             allow_origins=cors_origins,
             allow_credentials=True,
             allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-            allow_headers=["Authorization", "Content-Type", CSRF_HEADER],
+            allow_headers=["Authorization", "Content-Type", CSRF_HEADER, UI_LANGUAGE_HEADER],
             # Retry-After không thuộc nhóm header "an toàn" của CORS: phải expose thì JavaScript khác
             # origin (Vite :5173 → API :8000) mới đọc được số giây chờ khi bị 429.
             expose_headers=["Retry-After"],
@@ -47,6 +59,8 @@ def create_app() -> FastAPI:
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
         """Tuần 7B (B5) + Tuần 8 (A4): kiểm tra CSRF cho phiên cookie HttpOnly và gắn tiêu đề bảo mật."""
+        # Ngôn ngữ giao diện của request này; contextvar đi theo cả các hàm chạy trong threadpool.
+        english = set_ui_language(request.headers.get(UI_LANGUAGE_HEADER)) == "en"
         has_cookie = bool(request.cookies.get(SESSION_COOKIE))
         has_bearer = request.headers.get("authorization", "").lower().startswith("bearer ")
         if not verify_csrf(
@@ -58,10 +72,12 @@ def create_app() -> FastAPI:
             header_csrf=request.headers.get(CSRF_HEADER),
         ):
             return JSONResponse(
-                error_body("csrf_failed", "Phiên làm việc không hợp lệ (CSRF). Vui lòng tải lại trang."),
+                error_body("csrf_failed", localize("Phiên làm việc không hợp lệ (CSRF). Vui lòng tải lại trang.")),
                 status_code=403,
             )
         response = await call_next(request)
+        if english and response.headers.get("content-type", "").startswith("application/json"):
+            response = await _to_english_response(request.url.path, response)
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("Referrer-Policy", "no-referrer")
