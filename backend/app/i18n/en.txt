@@ -69,7 +69,6 @@ Bạn đã cố gắng diễn đạt ý bằng tiếng Anh rất rõ ràng! => Y
 thấp => low
 vừa => medium
 Mình mở thẻ học nhanh cho bài "{}" để bạn xem lại trong 2 phút nhé. => Here is the quick card for "{0}" so you can review it in 2 minutes.
-Mình mở phần tóm tắt quy tắc để bạn xem lại từng bước nhé. => Here is a summary of the rule so you can go over it step by step.
 Cho mình thêm 1 ví dụ nữa nhé => Give me one more example
 Giải thích đơn giản hơn được không? => Can you explain it more simply?
 Luyện 5 câu về lỗi này => Practise 5 questions on this mistake
@@ -82,9 +81,9 @@ Mình nói thật ngắn gọn nhé: {} Mẹo nhớ nhanh: {} => In short: {0} Q
 Mình nói thật ngắn gọn nhé: {} => In short: {0}
 Mẹo nhớ nhanh: {} => Quick tip: {0}
 Xem thêm ví dụ dễ nhớ này nhé: {}. => Here are some easy examples: {0}.
+Câu trả lời này chưa gắn với bài học nào nên chưa có thẻ học nhanh. Bạn hỏi gia sư thêm ví dụ nhé. => This answer is not linked to a lesson, so there is no quick card yet. Ask the tutor for more examples.
 Mình cùng đi từng bước thật chậm nhé: nhìn chủ ngữ trước, rồi chọn động từ hoặc từ nối cho khớp. => Let's take it slowly, step by step: look at the subject first, then choose the verb or linking word that matches.
 Gợi ý cụ thể hơn: {} => A more specific hint: {0}
-Ví dụ: She plays football every day. (Cô ấy chơi bóng đá mỗi ngày — thêm 's' sau 'play' vì chủ ngữ là 'She'.) => Example: She plays football every day. (Add 's' to 'play' because the subject is 'She'.)
 
 # --- bài tập ---
 Chỉ loại trừ tối đa {} bài mỗi lần. => You can exclude at most {0} exercises at a time.
@@ -165,6 +164,8 @@ Tính năng thư tuần chưa mở. => The weekly letter is not available yet.
 Không tìm thấy bài học nhỏ cho mục này. => No mini lesson was found for this item.
 Bài học ngắn giúp bạn nắm chắc chủ điểm {} ở mức {}. => A short lesson to help you master {0} at level {1}.
 Đọc to 3 ví dụ trên rồi thử đặt 1 câu ngắn của riêng bạn về {} nhé! => Read the examples above aloud, then write one short sentence of your own about {0}!
+Thử đặt 1 câu ngắn của riêng bạn về {} nhé! => Try writing one short sentence of your own about {0}!
+Bài này chưa có ví dụ soạn sẵn. Bạn hỏi gia sư thêm ví dụ nhé. => This lesson has no ready-made examples yet. Ask the tutor for more examples.
 
 # --- bài hôm nay, từ vựng, chép chính tả, gói bài ---
 Ôn lại: {} => Review: {0}
@@ -196,6 +197,7 @@ Gia đình => Family
 Trường học => School
 Cơ thể => Body
 Thời tiết => Weather
+Thiên nhiên và thời tiết => Nature and weather
 Đồ chơi => Toys
 
 # --- bài xếp trình độ ---
@@ -420,3 +422,23 @@ Một số cụm từ tiếng Anh có cách dùng riêng khác với dịch từ
 Đọc lại câu thật chậm và kiểm tra các từ khóa chính trong đề nhé. => Read the sentence again slowly and check the key words in the question.
 Thử đối chiếu câu của bạn với mẫu câu quen thuộc trong thẻ học nhanh nhé. => Compare your sentence with a familiar pattern on the quick card.
 Mỗi lần thử lại giúp bạn nhận ra điểm cần chú ý và nhớ bài lâu hơn. => Every new try helps you notice what matters and remember the lesson longer.
+# Trang Từ vựng
+Không tìm thấy bộ từ này. => We could not find this word set.
+Hãy nhập một từ hoặc cụm từ tiếng Anh ngắn (tối đa 4 chữ). => Please type one English word or a short phrase (up to 4 words).
+Đừng lưu email, số điện thoại hay đường dẫn vào từ vựng nhé. => Please do not save emails, phone numbers or links as words.
+Từ này chưa lưu được. Bạn thử một từ khác nhé. => This word cannot be saved. Please try another one.
+Từ này đã có trong danh sách của bạn rồi. => This word is already in your list.
+Bạn đã lưu đủ {} từ. Hãy xóa bớt từ cũ trước nhé. => You have saved {0} words, which is the limit. Please remove some old words first.
+Từ này chưa có nghĩa trong danh mục. Bạn nhập thêm nghĩa tiếng Việt nhé. => We do not have a meaning for this word yet. Please add its Vietnamese meaning.
+Bạn chưa học từ nào trong bộ này. Hãy học vài từ trước nhé. => You have not learned any words in this set yet. Learn a few words first.
+Không tìm thấy câu hỏi này. Bạn mở lại trang Từ vựng nhé. => We could not find this question. Please open the Vocabulary page again.
+Từ thông dụng {} => Common words {0}
+Từ tôi đã lưu => My saved words
+Du lịch => Travel
+Đời sống hằng ngày => Daily life
+Ẩm thực => Food and cooking
+Sức khỏe => Health
+Giáo dục => Education
+Công nghệ => Technology
+Công việc => Work
+Môi trường => Environment

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { AlertTriangle, FileQuestion, History, MessageSquarePlus, RotateCcw, Send, X } from 'lucide-react'
+import { AlertTriangle, FileQuestion, History, Info, MessageSquarePlus, RotateCcw, Send, X } from 'lucide-react'
 import { ApiRequestError, api } from '../api/client'
 import { AnimatedBuddy } from '../components/buddy/AnimatedBuddy'
 import { Buddy } from '../components/buddy/Buddy'
@@ -12,13 +12,15 @@ import { QuickLessonCard } from '../components/QuickLessonCard'
 import { useCountdown } from '../hooks/useCountdown'
 import { canRetry, isLimitCode, isLlmCode, messageForCode } from '../lib/apiErrors'
 import { useBuddy } from '../lib/buddy'
-import { SESSION_SWITCH_LOCKED_REASON, charCount, collapseRetriedTurns, composerRows, isForCurrentSession, pickSession, precedingUserContent } from '../lib/chat'
+import { useLanguageInfo } from '../hooks/useLanguageInfo'
+import { SESSION_SWITCH_LOCKED_REASON, charCount, collapseRetriedTurns, composerRows, isForCurrentSession, pickSession, planQuickReply, practiceTarget, practiceUrl, precedingUserContent, visibleQuickReplies, analysisErrorTypes } from '../lib/chat'
 import { CHAT_SCALES, isSourceQuery, readChatScale, stepChatScale, writeChatScale, type ChatScale } from '../lib/chatCards'
-import { orderSources, ragModeLabel } from '../lib/rag'
+import { answerBasis, orderSources, ragModeLabel } from '../lib/rag'
 import { humanizeLessonCodes } from '../lib/progress'
 import { formatWait, formatWaitApprox } from '../lib/time'
 import { confidenceLabelVi, getQuickMode, splitHighlightSpan } from '../lib/tutorModes'
 import type { ChatMessage, ChatSession, NotUnderstoodResponse, QuickReplyItem, RagConfig, RagMode, TextAnalysisResult, TutorMode, VocabExampleItem } from '../types'
+import { SaveWordButton } from '../components/vocab/SaveWordButton'
 import { tr } from '../i18n.ts'
 
 const MAX_CHARS = 2000
@@ -45,12 +47,14 @@ function toUiError(caught: unknown): UiError {
 export function ChatPage() {
   const navigate = useNavigate()
   const buddy = useBuddy()
+  const { errorNames } = useLanguageInfo()
   const [userLevel, setUserLevel] = useState('A1')
   const [chatScale, setChatScale] = useState<ChatScale>(() => readChatScale())
   const [sessions, setSessions] = useState<ChatSession[]>([])
   const [sessionsState, setSessionsState] = useState<LoadState>('loading')
   const [notUnderstood, setNotUnderstood] = useState<NotUnderstoodResponse | null>(null)
   const [notUnderstoodBusy, setNotUnderstoodBusy] = useState(false)
+  const notUnderstoodLessonRef = useRef<string | null>(null)
   const [quickReplies, setQuickReplies] = useState<QuickReplyItem[]>([])
   const [forceSourcesForId, setForceSourcesForId] = useState<string | null>(null)
   const [selectedId, setSelectedIdState] = useState<string | null>(null)
@@ -75,7 +79,7 @@ export function ChatPage() {
   const [ragConfig, setRagConfig] = useState<RagConfig | null>(null)
   const [ragMode, setRagMode] = useState<RagMode | ''>('')
   const [tutorMode, setTutorMode] = useState<TutorMode>('explain')
-  const [turnMeta, setTurnMeta] = useState<Record<string, { analysis?: TextAnalysisResult | null; analysisUnstructured?: boolean; vocabExamples?: VocabExampleItem[] | null }>>({})
+  const [turnMeta, setTurnMeta] = useState<Record<string, { analysis?: TextAnalysisResult | null; analysisUnstructured?: boolean; vocabExamples?: VocabExampleItem[] | null; vocabWord?: string | null }>>({})
   const [savedErrors, setSavedErrors] = useState<Record<string, boolean>>({})
   const [safetyNotice, setSafetyNotice] = useState('')
   const countdown = useCountdown()
@@ -112,8 +116,16 @@ export function ChatPage() {
   async function askNotUnderstood(tierOverride?: number, lessonId?: string | null) {
     setNotUnderstoodBusy(true)
     const nextTier = tierOverride ?? (notUnderstood?.next_tier ?? 1)
+    // Nút "Vẫn chưa rõ, xem mức n" không biết bài nào: dùng lại bài của lần bấm trước.
+    if (lessonId !== undefined) notUnderstoodLessonRef.current = lessonId
     try {
-      const res = await api.chatNotUnderstood({ tier: nextTier, lesson_id: lessonId ?? null })
+      const res = await api.chatNotUnderstood({ tier: nextTier, lesson_id: notUnderstoodLessonRef.current ?? null })
+      if (res.tier === 2 && (res.examples ?? []).length === 0 && !sendingRef.current) {
+        // Bài chưa có ví dụ soạn sẵn: nhờ gia sư cho ví dụ đúng chủ đề thay vì hiện một ô trống.
+        setNotUnderstood(null)
+        void send(tr('Cho mình thêm ví dụ dễ hiểu về điều bạn vừa giải thích nhé.'))
+        return
+      }
       setNotUnderstood(res)
     } catch {
       /* giữ nguyên nếu mất kết nối */
@@ -241,13 +253,14 @@ export function ChatPage() {
       } else {
         setSafetyNotice('')
       }
-      if (turn.analysis || turn.analysis_unstructured || (turn.vocab_examples && turn.vocab_examples.length > 0)) {
+      if (turn.analysis || turn.analysis_unstructured || turn.vocab_word || (turn.vocab_examples && turn.vocab_examples.length > 0)) {
         setTurnMeta((prev) => ({
           ...prev,
           [turn.assistant_message.message_id]: {
             analysis: turn.analysis ?? null,
             analysisUnstructured: Boolean(turn.analysis_unstructured),
             vocabExamples: turn.vocab_examples ?? null,
+            vocabWord: turn.vocab_word ?? null,
           },
         }))
       }
@@ -499,9 +512,19 @@ export function ChatPage() {
             }
 
             const orderedSources = orderSources(m.sources ?? [])
-            const firstSrc = orderedSources[0] ?? null
+            // Bài tìm được nhưng câu trả lời không dùng tới thì không đem làm chủ đề luyện tập.
+            const firstSrc = orderedSources.find((s) => s.cited) ?? null
+            const basis = answerBasis(m)
             const meta = turnMeta[m.message_id]
             const isLastAssistant = idx === visible.length - 1
+            // Luyện đúng điều vừa hỏi: loại lỗi trong câu vừa phân tích, nếu không thì bài học đã dùng để trả lời.
+            const practice = practiceTarget({
+              errorTypes: meta?.analysis
+                ? meta.analysis.sentences.flatMap((s) => s.errors.map((e) => e.error_type))
+                : analysisErrorTypes(m.content),
+              lessonId: firstSrc?.document_id,
+            })
+            const practiceLabel = practice?.errorType ? (errorNames[practice.errorType] ?? '') : firstSrc?.title
 
             return (
               <div key={m.message_id} className="flex items-start gap-2.5">
@@ -523,20 +546,27 @@ export function ChatPage() {
                       content={m.content}
                       sources={orderedSources}
                       forceOpenSources={forceSourcesForId === m.message_id}
-                      topicLabel={firstSrc?.title}
-                      quickReplies={isLastAssistant ? quickReplies : []}
-                      onNotUnderstood={() => void askNotUnderstood(undefined, firstSrc?.document_id)}
-                      onMoreExamples={() => void askNotUnderstood(2, firstSrc?.document_id)}
-                      onStartPractice5={() => navigate(firstSrc ? `/practice?topic=${encodeURIComponent(firstSrc.document_id)}&size=5` : '/practice?size=5')}
+                      topicLabel={practiceLabel}
+                      quickReplies={isLastAssistant ? visibleQuickReplies(quickReplies, firstSrc?.document_id) : []}
+                      onNotUnderstood={() => {
+                        if (firstSrc) void askNotUnderstood(undefined, firstSrc.document_id)
+                        else if (!sending && !waiting) void send(tr('Mình chưa hiểu, giải thích đơn giản hơn giúp mình nhé.'))
+                      }}
+                      onMoreExamples={() => {
+                        if (firstSrc) void askNotUnderstood(2, firstSrc.document_id)
+                        else if (!sending && !waiting) void send(tr('Cho mình thêm ví dụ dễ hiểu về điều bạn vừa giải thích nhé.'))
+                      }}
+                      onStartPractice5={practice ? () => navigate(practiceUrl(practice)) : undefined}
                       onQuickReply={(qr) => {
-                        if (qr.action === 'not_understood_tier_1') void askNotUnderstood(1, firstSrc?.document_id)
-                        else if (qr.action === 'not_understood_tier_2') void askNotUnderstood(2, firstSrc?.document_id)
-                        else if (qr.action === 'not_understood_tier_3') void askNotUnderstood(3, firstSrc?.document_id)
-                        else if (qr.action === 'open_practice_set') navigate('/practice?size=5')
-                        else void send(qr.label_vi)
+                        const plan = planQuickReply(qr, firstSrc?.document_id)
+                        if (plan.kind === 'tier') void askNotUnderstood(plan.tier, plan.lessonId)
+                        else if (plan.kind === 'practice') { if (practice) navigate(practiceUrl(practice)) }
+                        else if (!sending && !waiting) void send(plan.text)
                       }}
                     />
                   )}
+                  {basis && <p className="mt-3 flex items-start gap-1.5 text-xs font-semibold text-[var(--base-muted)]"><Info size={14} aria-hidden="true" className="mt-0.5 shrink-0" />{basis}</p>}
+                  {meta?.vocabWord && <div className="mt-3"><SaveWordButton word={meta.vocabWord} /></div>}
                 </div>
               </div>
             )
@@ -668,7 +698,7 @@ export function ChatPage() {
               {tr('Đừng gõ thông tin cá nhân nhé. · Enter để gửi ·')}{' '}
               <span className={counter.over ? 'font-bold text-[var(--wrong-text)]' : ''}>{counter.label}</span>
             </p>
-            {ragConfig && !isComposerCompact && (
+            {ragConfig?.show_picker && !isComposerCompact && (
               <label className="inline-flex items-center gap-1.5">
                 <span className="sr-only">{tr('Chế độ tìm kiếm')}</span>
                 <select
@@ -677,7 +707,7 @@ export function ChatPage() {
                   onChange={(e) => setRagMode(e.target.value as RagMode | '')}
                   className="min-h-11 rounded-xl border-2 border-[var(--base-border)] bg-white px-2.5 py-1.5 text-xs font-bold text-[var(--base-text)]"
                 >
-                  <option value="">{tr('Mặc định ({0})', ragModeLabel(ragConfig.default_mode))}</option>
+                  <option value="">{tr('Máy tự chọn')}</option>
                   {ragConfig.modes.map((m) => <option key={m} value={m}>{ragModeLabel(m)}</option>)}
                 </select>
               </label>

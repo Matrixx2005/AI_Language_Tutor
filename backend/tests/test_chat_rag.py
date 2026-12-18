@@ -101,7 +101,7 @@ def test_server_default_mode_is_used_when_request_has_none(client, register_and_
     sid = session(client, headers)
     assert send(client, headers, sid, "hello").json()["assistant_message"]["rag_mode"] == get_settings().rag_mode == "llm_only"
     assert client.get("/api/v1/chat/rag-config", headers=headers).json() == {
-        "default_mode": "llm_only", "modes": ["llm_only", "dense", "hybrid"], "top_k": 3}
+        "default_mode": "llm_only", "modes": ["llm_only", "dense", "hybrid"], "top_k": 3, "show_picker": False}
 
 
 def test_retrieval_failure_falls_back_to_llm_only_and_is_flagged(client, register_and_login, fake_llm, rag, caplog):

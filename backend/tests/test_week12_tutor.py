@@ -47,7 +47,8 @@ def test_quick_replies_deterministic_and_not_understood_3_tiers() -> None:
 
     t2 = explain_not_understood(2, lesson_id=lesson_id, llm_available=False)
     assert t2["tier"] == 2 and t2["fallback_used"] is True and t2["source"] == "deterministic_card"
-    assert len(t2["examples"]) >= 1
+    # Bài chưa có ví dụ soạn sẵn: không đưa ví dụ cố định lạc đề (trước đây là "She plays football").
+    assert all(e["en"] for e in t2["examples"]) and "She plays" not in t2["message_vi"]
 
     t3 = explain_not_understood(3, lesson_id=lesson_id, llm_available=False)
     assert t3["tier"] == 3 and t3["fallback_used"] is True and t3["lesson_card"] is not None
@@ -87,3 +88,10 @@ def test_week12_tutor_endpoints_and_profile_age_group(client, register_and_login
 
     r_bad_age = client.patch("/api/v1/profile/me", headers=headers, json={"age_group": "senior"})
     assert r_bad_age.status_code == 422
+
+
+def test_not_understood_without_lesson_gives_no_unrelated_example() -> None:
+    t2 = explain_not_understood(2, llm_available=False)
+    assert t2["examples"] == [] and "She plays" not in t2["message_vi"]
+    t3 = explain_not_understood(3, llm_available=False)
+    assert t3["lesson_card"] is None and "chưa gắn với bài học" in t3["message_vi"]

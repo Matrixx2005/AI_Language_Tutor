@@ -1,7 +1,7 @@
 // Logic RAG trên giao diện (src/lib/rag.ts).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { hasNoValidCitation, orderSources, ragModeLabel, resolveMode, showNoSourceNotice } from '../src/lib/rag.ts'
+import { answerBasis, hasNoValidCitation, orderSources, ragModeLabel, resolveMode, showNoSourceNotice } from '../src/lib/rag.ts'
 
 const src = (n: number, cited: boolean) => ({ n, document_id: `d${n}`, title: `Bài ${n}`, level: 'A1', rank: n, score: 1, text: 't', cited })
 
@@ -33,4 +33,12 @@ test('hasNoValidCitation và ragModeLabel', () => {
   assert.equal(ragModeLabel('hybrid'), 'Tài liệu — kết hợp (hybrid)')
   assert.equal(ragModeLabel(null), 'Mặc định của máy chủ')
   assert.equal(ragModeLabel('khac'), 'Mặc định của máy chủ')
+})
+
+test('answerBasis: nói rõ câu trả lời dựa vào đâu, không dùng từ kỹ thuật', () => {
+  assert.equal(answerBasis({ rag_mode: 'dense', sources: [src(1, false), src(2, true)] }), 'Dựa trên bài: Bài 2')
+  assert.equal(answerBasis({ rag_mode: 'dense', sources: [src(1, false)] }), '')
+  assert.equal(answerBasis({ rag_mode: 'llm_only', sources: null }), '')
+  assert.match(answerBasis({ rag_mode: 'llm_only', rag_fallback: true, sources: null }), /chưa mở được kho bài học/)
+  assert.equal(answerBasis({ rag_mode: null, sources: null }), '')
 })

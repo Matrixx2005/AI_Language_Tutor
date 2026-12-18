@@ -192,7 +192,7 @@ Chạy được trên **CPU** (không cần CUDA). Đã đo trên Core Ultra 7 1
    python scripts/index_corpus.py                  # theo RAG_INDEX_KEYWORDS_VI; --keywords both để nạp cả hai cấu hình
    ```
 
-5. **Bật RAG:** đặt `RAG_MODE=hybrid` (hoặc `dense`) trong `.env` rồi khởi động lại backend. Không đặt thì mặc định là `llm_only`. Trên giao diện chat vẫn chọn được chế độ cho từng tin.
+5. **Bật RAG:** đặt `RAG_MODE=hybrid` (hoặc `dense`) trong `.env` rồi khởi động lại backend. Không đặt thì mặc định là `llm_only`. Khi RAG đã bật, máy tự chọn cho từng câu hỏi (tra bài học bằng `dense`, hoặc AI trả lời thẳng; xem `backend/app/retrieval/auto.py`). Đặt `RAG_AUTO=false` để luôn dùng đúng `RAG_MODE`; đặt `RAG_MODE_PICKER=true` để hiện ô chọn chế độ khi demo. Có `TYPESAFE_API_KEY` thì Jev (TypeSafe AI) chọn bài học cho câu hỏi của người lớn, đo bằng `python scripts/eval_jev_lessons.py`.
    - Nếu Qdrant, model hoặc index lỗi, chat **không chết**: câu trả lời chuyển sang `llm_only` và có ghi chú "Không truy xuất được tài liệu".
    - Lần hỏi RAG đầu tiên sau khi khởi động mất khoảng 10–15 giây để tải model.
 6. **Đánh giá truy xuất** (chỉ dev split; test split bị từ chối nếu không có cờ riêng):

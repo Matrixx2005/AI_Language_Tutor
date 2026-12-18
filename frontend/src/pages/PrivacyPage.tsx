@@ -26,6 +26,7 @@ export function PrivacyPage() {
       <section className="card space-y-3 p-5 text-sm">
         <h2 className="text-lg font-bold">{tr('1. Dữ liệu gửi tới dịch vụ AI')}</h2>
         <p>{tr('Khi hỏi gia sư AI hoặc nộp bài dịch/sửa lỗi, máy chủ gửi câu hỏi, câu trả lời bài tập và ngữ cảnh học tập tóm tắt (trình độ, tên chủ đề cần luyện thêm) tới Gemini. Máy chủ')}{' '}<strong>{tr('không')}</strong>{' '}{tr('gửi email, mật khẩu hay tên hiển thị của bạn.')}</p>
+        <p>{tr('Với tài khoản người lớn, câu hỏi (đã che email, số điện thoại) có thể được gửi thêm tới Jev của TypeSafe AI để chọn bài học phù hợp.')}</p>
       </section>
 
       <section className="card space-y-3 p-5 text-sm">

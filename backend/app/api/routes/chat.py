@@ -37,6 +37,7 @@ def rag_config(user: CurrentUser) -> RagConfigRead:
         default_mode=settings.rag_mode,
         modes=list(RAG_MODES),
         top_k=settings.rag_top_k,
+        show_picker=settings.rag_mode_picker,
     )
 
 
@@ -85,4 +86,5 @@ def send_message(
         analysis=getattr(assistant_row, "_analysis", None),
         analysis_unstructured=bool(getattr(assistant_row, "_analysis_unstructured", False)),
         vocab_examples=getattr(assistant_row, "_vocab_examples", None),
+        vocab_word=getattr(assistant_row, "_vocab_word", None),
     )

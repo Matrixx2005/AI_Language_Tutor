@@ -52,3 +52,42 @@ test('isForCurrentSession: chỉ áp dụng phản hồi/lịch sử khi phiên 
   assert.equal(isForCurrentSession(null, null), false) // yêu cầu không gắn phiên nào
   assert.equal(isForCurrentSession(null, 's1'), false)
 })
+
+test('quick replies: no lesson hides the quick card and asks the tutor instead of a fixed example', async () => {
+  const { planQuickReply, visibleQuickReplies } = await import('../src/lib/chat.ts')
+  const replies = [
+    { id: 'example', label_vi: 'Cho mình xem ví dụ dễ hiểu nhé', action: 'not_understood_tier_2' },
+    { id: 'lesson_card', label_vi: 'Mở thẻ học nhanh của bài này', action: 'not_understood_tier_3' },
+  ]
+  assert.deepEqual(visibleQuickReplies(replies, null).map((r) => r.id), ['example'])
+  assert.deepEqual(visibleQuickReplies(replies, 'gram-a1').map((r) => r.id), ['example', 'lesson_card'])
+  assert.deepEqual(planQuickReply(replies[0], null), { kind: 'ask', text: 'Cho mình xem ví dụ dễ hiểu nhé' })
+  assert.deepEqual(planQuickReply(replies[0], 'gram-a1'), { kind: 'tier', tier: 2, lessonId: 'gram-a1' })
+  assert.deepEqual(planQuickReply(replies[1], 'gram-a1'), { kind: 'tier', tier: 3, lessonId: 'gram-a1' })
+  assert.deepEqual(planQuickReply({ label_vi: 'x', action: 'open_practice_set' }, null), { kind: 'practice' })
+})
+
+test('practice target: luyện đúng loại lỗi vừa phân tích, rồi tới bài học, không có thì ẩn nút', async () => {
+  const { analysisErrorTypes, practiceTarget, practiceUrl } = await import('../src/lib/chat.ts')
+  const text = [
+    'Phân tích từng câu:',
+    '- Câu 1: "the children is in the garden"',
+    '  + Lỗi (subject_verb_agreement): "is" -> "are" (Danh từ children là số nhiều)',
+    '- Câu 2: "I go school yesterday"',
+    '  + Lỗi (tense_form): "go" -> "went" (...)',
+    '  + Lỗi (preposition): "school" -> "to school" (...)',
+    '- Câu 3: "She have a cat"',
+    '  + Lỗi (subject_verb_agreement): "have" -> "has" (...)',
+  ].join('\n')
+  assert.deepEqual(analysisErrorTypes(text), ['subject_verb_agreement', 'tense_form', 'preposition', 'subject_verb_agreement'])
+  assert.deepEqual(analysisErrorTypes('  + Mistake (article): "a" -> "an" (x)'), ['article'])
+  assert.deepEqual(analysisErrorTypes('Bạn dùng (article) đúng rồi.'), [])
+
+  assert.deepEqual(practiceTarget({ errorTypes: analysisErrorTypes(text), lessonId: 'gram-a1' }), { errorType: 'subject_verb_agreement' })
+  assert.deepEqual(practiceTarget({ errorTypes: ['tense_form', 'article'] }), { errorType: 'tense_form' })
+  assert.deepEqual(practiceTarget({ errorTypes: [], lessonId: 'gram-a1' }), { lessonId: 'gram-a1' })
+  assert.equal(practiceTarget({ errorTypes: [], lessonId: null }), null)
+
+  assert.equal(practiceUrl({ errorType: 'subject_verb_agreement' }), '/practice?error=subject_verb_agreement&size=5')
+  assert.equal(practiceUrl({ lessonId: 'gram-en-a1-be-001' }), '/practice?topic=gram-en-a1-be-001&size=5')
+})
