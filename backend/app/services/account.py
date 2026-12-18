@@ -40,6 +40,8 @@ from app.models import (
     TopicMastery,
     User,
     VocabProgress,
+    VocabQuiz,
+    VocabUserWord,
 )
 
 logger = logging.getLogger("app.account")
@@ -55,8 +57,11 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
 
     _delete("feedback", delete(Feedback).where(Feedback.user_id == uid))
     _delete("daily_plan_completions", delete(DailyPlanCompletion).where(DailyPlanCompletion.user_id == uid))
-    from app.services.week10 import _snapshot_table_ready
+    from app.services.week10 import _snapshot_table_ready, _table_ready
 
+    for name, model in (("vocab_quizzes", VocabQuiz), ("vocab_user_words", VocabUserWord)):
+        if _table_ready(session, name):
+            _delete(name, delete(model).where(model.user_id == uid))
     if _snapshot_table_ready(session):
         _delete("daily_plan_snapshots", delete(DailyPlanSnapshot).where(DailyPlanSnapshot.user_id == uid))
     _delete("story_pack_attempts", delete(StoryPackAttempt).where(StoryPackAttempt.user_id == uid))
@@ -133,8 +138,9 @@ def export_account_data(session: Session, user: User) -> dict:
                        "created_at": _iso(t.created_at)} for t in turns],
         })
     daily_rows = list(session.scalars(select(DailyPlanCompletion).where(DailyPlanCompletion.user_id == uid).order_by(DailyPlanCompletion.completed_at.asc())))
-    from app.services.week10 import _snapshot_table_ready
+    from app.services.week10 import _snapshot_table_ready, user_vocab_words
 
+    user_word_rows = list(user_vocab_words(session, user).values())
     snapshot_rows = (
         list(session.scalars(select(DailyPlanSnapshot).where(DailyPlanSnapshot.user_id == uid).order_by(DailyPlanSnapshot.plan_date.asc())))
         if _snapshot_table_ready(session)
@@ -201,6 +207,10 @@ def export_account_data(session: Session, user: User) -> dict:
         "vocab_progress": [
             {"word": v.word, "language_code": v.language_code, "box": v.box, "due_at": _iso(v.due_at), "lapses": v.lapses, "last_result": v.last_result}
             for v in vocab_rows
+        ],
+        "vocab_user_words": [
+            {"word": uw.word, "language_code": uw.language_code, "meaning_vi": uw.meaning_vi, "example_en": uw.example_en, "created_at": _iso(uw.created_at)}
+            for uw in user_word_rows
         ],
         "dictation_attempts": [
             {"pair_id": d.pair_id, "user_text": d.user_text, "score": d.score, "is_correct": d.is_correct, "listen_count": d.listen_count, "created_at": _iso(d.created_at)}

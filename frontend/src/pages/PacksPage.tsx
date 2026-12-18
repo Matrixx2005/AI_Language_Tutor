@@ -6,6 +6,7 @@ import { api } from '../api/client'
 import { COPY } from '../copy/vi'
 import { speakEnglish } from '../lib/speech'
 import type { StoryPackDetail, StoryPackSummary, StoryQuizResult } from '../types'
+import { SaveWordButton } from '../components/vocab/SaveWordButton'
 import { tr } from '../i18n.ts'
 
 export function PacksListPage() {
@@ -144,15 +145,18 @@ export function PackDetailPage() {
       <section aria-label={tr('Từ mới')} className="card space-y-3 p-5">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-semibold strong-text">{tr('Từ mới trong bài')}</h2>
-          <Link to="/review?tab=vocab" className="text-xs font-semibold accent-text hover:underline">{tr('Mở thẻ từ vựng →')}</Link>
+          <Link to="/vocab?tab=mine" className="-my-2.5 inline-flex min-h-11 shrink-0 items-center text-xs font-semibold accent-text hover:underline">{tr('Mở Từ vựng →')}</Link>
         </div>
         <ul className="grid gap-2 sm:grid-cols-2">
           {pack.new_words.map((nw, i) => (
-            <li key={i} className="flex items-center justify-between rounded-xl border border-[var(--base-border)] px-3 py-2 text-sm">
+            <li key={i} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--base-border)] px-3 py-2 text-sm">
               <span><strong>{nw.word}</strong> — {nw.meaning_vi}</span>
-              <button type="button" onClick={() => speakEnglish(nw.word)} className="ghost-button" aria-label={tr('Nghe từ {0}', nw.word)}>
-                <Volume2 size={15} aria-hidden="true" />
-              </button>
+              <span className="flex flex-wrap items-center gap-2">
+                <button type="button" onClick={() => speakEnglish(nw.word)} className="ghost-button" aria-label={tr('Nghe từ {0}', nw.word)}>
+                  <Volume2 size={15} aria-hidden="true" />
+                </button>
+                <SaveWordButton word={nw.word} meaning={nw.meaning_vi} />
+              </span>
             </li>
           ))}
         </ul>

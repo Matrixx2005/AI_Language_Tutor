@@ -8,14 +8,15 @@ export interface NavItem {
   /** Tên đầy đủ cho trình đọc màn hình / chú thích khi thu gọn. */
   title: string
   feature: Feature
-  icon: 'chat' | 'learn' | 'review' | 'progress' | 'errors' | 'explore'
+  icon: 'chat' | 'learn' | 'review' | 'vocab' | 'progress' | 'errors' | 'explore'
   badge?: 'review'
 }
 
-/** Tuần 14 – D: 4 mục chính, một lối học rõ ràng. (Trước đây /chat mang nhãn "Học", /learn là "Bài tập".) */
+/** Tuần 14 – D: các mục chính, một lối học rõ ràng; Từ vựng tách khỏi Ôn tập thành mục riêng. (Trước đây /chat mang nhãn "Học", /learn là "Bài tập".) */
 export const MAIN_NAV: NavItem[] = [
   { to: '/learn', label: tr('Học'), title: tr('Học hôm nay'), feature: 'learn', icon: 'learn' },
   { to: '/review', label: tr('Ôn tập'), title: tr('Ôn tập hôm nay'), feature: 'review', icon: 'review', badge: 'review' },
+  { to: '/vocab', label: tr('Từ vựng'), title: tr('Từ vựng theo chủ đề'), feature: 'progress', icon: 'vocab' },
   { to: '/chat', label: tr('Gia sư'), title: tr('Hỏi gia sư AI'), feature: 'chat', icon: 'chat' },
   { to: '/explore', label: tr('Khám phá'), title: tr('Khám phá thêm'), feature: 'progress', icon: 'explore' },
 ]
@@ -51,7 +52,7 @@ export function activeMainNav(pathname: string): string | null {
   return Object.entries(NAV_PARENT).find(([child]) => matches(pathname, child))?.[1] ?? null
 }
 
-/** Dưới 900 px: thanh tab dưới đáy 4 nút có chữ thay cho thanh dọc. */
+/** Dưới 900 px: thanh tab dưới đáy có chữ thay cho thanh dọc. */
 export const NARROW_MAX_PX = 899
 /** Cột phải chỉ hiện khi rộng ≥ 1100 px. */
 export const RIGHT_RAIL_MIN_PX = 1100

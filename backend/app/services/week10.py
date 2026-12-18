@@ -22,6 +22,7 @@ from app.core.limits import local_day_bounds
 from app.learning import daily_plan as plan_fn
 from app.learning import dictation as dict_fn
 from app.learning import scheduler
+from app.learning import vocab_catalog
 from app.learning import story_packs as pack_fn
 from app.learning.display_names import topic_name
 from app.learning.recommendations import (
@@ -44,6 +45,7 @@ from app.models import (
     TopicMastery,
     User,
     VocabProgress,
+    VocabUserWord,
 )
 from app.retrieval.extended import TatoebaPair, load_ngsl, load_tatoeba
 
@@ -59,6 +61,15 @@ def _lang(user: User) -> str:
 
 def _level(user: User) -> str:
     return user.profile.current_level_code if user.profile else "A1"
+
+
+def level_preference(level: str, target: str) -> tuple[int, int]:
+    """Thứ tự cấp độ khi chọn từ mới: đúng trình độ trước, rồi các cấp thấp hơn (gần trước), cuối cùng mới tới cấp cao hơn."""
+    order = {lv: i for i, lv in enumerate(("A1", "A2", "B1"))}
+    have, want = order.get(level, 0), order.get(target, 0)
+    if have == want:
+        return (0, 0)
+    return (1, want - have) if have < want else (2, have - want)
 
 
 def ngsl_approx_level(rank: int) -> str:
@@ -87,9 +98,11 @@ def load_vocab_glosses(path: Path = VOCAB_GLOSSES_PATH) -> dict[str, dict]:
 def _vocab_example_index() -> dict[str, list[TatoebaPair]]:
     """Ánh xạ từ tiếng Anh (lowercase) → tối đa 2 câu Tatoeba đã lọc an toàn trẻ em."""
     idx: dict[str, list[TatoebaPair]] = {}
+    # Câu dịch thô ("Im mồm vào…") không hợp làm ví dụ cho trẻ.
+    rude_vi = re.compile(r"\b(mồm|câm|ngu|chết|giết|đồ khốn)\b", re.IGNORECASE)
     word_re = re.compile(r"[a-zA-Z]+")
     for pair in load_tatoeba():
-        if not dict_fn.is_child_safe_dictation(pair.en, pair.vi):
+        if not dict_fn.is_child_safe_dictation(pair.en, pair.vi) or rude_vi.search(pair.vi):
             continue
         seen_in_pair: set[str] = set()
         for w in word_re.findall(pair.en):
@@ -123,35 +136,6 @@ def show_unreviewed_for(user: User | None) -> bool:
     return age in ("adult", "teen")
 
 
-def _build_vocab_card(
-    word: str,
-    rank: int,
-    examples: list[TatoebaPair],
-    gloss: dict | None,
-    progress: VocabProgress | None = None,
-    *,
-    show_unreviewed: bool = False,
-) -> dict:
-    visible_examples = [ex for ex in examples if _is_content_approved(ex.review_status, show_unreviewed)]
-    return {
-        "word": word,
-        "ngsl_rank": rank,
-        "level": ngsl_approx_level(rank),
-        "level_note": APPROX_LEVEL_NOTE,
-        "pos": (gloss or {}).get("pos", ""),
-        "meaning_vi": (gloss or {}).get("meaning_vi", ""),
-        "common_mistake_vi": (gloss or {}).get("common_mistake_vi", ""),
-        "examples": [
-            {"id": ex.pair_id, "en": ex.en, "vi": ex.vi, "source": "Tatoeba", "review_status": ex.review_status}
-            for ex in visible_examples[:2]
-        ],
-        "review_status": (gloss or {}).get("review_status", "unreviewed"),
-        "box": progress.box if progress else 0,
-        "due_at": progress.due_at.isoformat() if (progress and progress.due_at) else None,
-        "lapses": progress.lapses if progress else 0,
-    }
-
-
 # ---------- A1: Từ vựng ----------
 
 
@@ -160,181 +144,243 @@ def _vocab_word_visible(gloss: dict | None, show_unreviewed: bool) -> bool:
     return show_unreviewed or (gloss is not None and _is_content_approved(gloss.get("review_status"), False))
 
 
-def get_new_vocab_cards(db: Session, user: User, limit: int | None = None) -> list[dict]:
-    """Lấy tối đa N thẻ từ mới chưa học cho người dùng (chỉ từ có ≥ 1 câu ví dụ Tatoeba đã lọc)."""
-    lang = _lang(user)
-    if lang != "en":
+def user_vocab_words(db: Session, user: User) -> dict[str, VocabUserWord]:
+    """Từ người học tự lưu (từ → dòng), cũ trước. Chưa chạy migration thì coi như chưa lưu từ nào."""
+    if not _table_ready(db, "vocab_user_words"):
+        return {}
+    rows = db.scalars(
+        select(VocabUserWord)
+        .where(VocabUserWord.user_id == user.user_id, VocabUserWord.language_code == _lang(user))
+        .order_by(VocabUserWord.created_at, VocabUserWord.word)
+    )
+    return {r.word: r for r in rows}
+
+
+class VocabBook:
+    """Danh mục từ một người học được thấy: bộ chủ đề + NGSL + từ tự lưu, đã lọc theo trạng thái duyệt.
+
+    Mọi danh sách, bộ đếm và câu hỏi đều hỏi qua đây nên luôn khớp nhau.
+    """
+
+    def __init__(self, show_unreviewed: bool, own: dict[str, VocabUserWord] | None = None) -> None:
+        self.show_unreviewed = show_unreviewed
+        self.own = own or {}
+        self.topics, self.topic_sets = vocab_catalog.load_topic_data()
+        self.glosses = load_vocab_glosses()
+        self.ngsl = load_ngsl()
+        self._examples = _vocab_example_index()
+
+    @classmethod
+    def for_user(cls, db: Session, user: User) -> "VocabBook":
+        return cls(show_unreviewed_for(user), user_vocab_words(db, user))
+
+    def entry(self, word: str) -> dict | None:
+        """Nghĩa, cấp độ, từ loại, ví dụ của một từ; None nếu không có nghĩa, chưa được xem, hoặc là từ chức năng."""
+        gloss = vocab_catalog.resolve_entry(word, self.topics, self.glosses)
+        if gloss is not None and not _vocab_word_visible(gloss, self.show_unreviewed):
+            gloss = None
+        own = self.own.get(word)
+        meaning = (own.meaning_vi if own else "") or (gloss or {}).get("meaning_vi", "")
+        if not meaning or (own is None and vocab_catalog.is_function_word(word, (gloss or {}).get("pos"))):
+            return None
+        examples: list[dict] = []
+        if own and own.example_en:
+            examples.append({"id": f"own-{word}", "en": own.example_en, "vi": "", "source": "own", "review_status": "own"})
+        if gloss and gloss.get("example_en"):
+            examples.append({"id": f"topic-{word}", "en": gloss["example_en"], "vi": gloss.get("example_vi", ""),
+                             "source": "topic", "review_status": gloss.get("review_status", "unreviewed")})
+        examples += [
+            {"id": ex.pair_id, "en": ex.en, "vi": ex.vi, "source": "Tatoeba", "review_status": ex.review_status}
+            for ex in self._examples.get(word, []) if _is_content_approved(ex.review_status, self.show_unreviewed)
+        ]
+        rank = self.ngsl.get(word)
+        return {
+            "word": word,
+            "ngsl_rank": rank or 0,
+            "level": (gloss or {}).get("level") or ngsl_approx_level(rank or 1500),
+            "pos": (gloss or {}).get("pos", ""),
+            "meaning_vi": meaning,
+            "common_mistake_vi": (gloss or {}).get("common_mistake_vi", ""),
+            "examples": examples[:2],
+            "review_status": "own" if own and own.meaning_vi else (gloss or {}).get("review_status", "unreviewed"),
+            "own": own is not None,
+        }
+
+    def level(self, word: str) -> str:
+        """Cấp độ hiển thị của một từ (cùng cách tính với `entry`), dùng để xếp thứ tự mà không dựng cả thẻ."""
+        gloss = vocab_catalog.resolve_entry(word, self.topics, self.glosses)
+        return (gloss or {}).get("level") or ngsl_approx_level(self.ngsl.get(word) or 1500)
+
+    def card(self, word: str, progress: VocabProgress | None = None) -> dict | None:
+        entry = self.entry(word)
+        if entry is None:
+            return None
+        return {
+            **entry,
+            "level_note": APPROX_LEVEL_NOTE,
+            "box": progress.box if progress else 0,
+            "due_at": progress.due_at.isoformat() if (progress and progress.due_at) else None,
+            "lapses": progress.lapses if progress else 0,
+        }
+
+    def sets(self, *, child: bool) -> list[dict]:
+        """Các bộ theo thứ tự nên thấy trước: trẻ em thấy bộ thiếu nhi trước; bộ tự lưu luôn đứng đầu khi có từ."""
+        rank = {"kids": 0, "topic": 1, "common": 2} if child else {"topic": 0, "common": 1, "kids": 2}
+        built = [*self.topic_sets, *vocab_catalog.common_sets(self.glosses)]
+        built.sort(key=lambda s: rank.get(s["kind"], 9))
+        if self.own:
+            built.insert(0, {"id": vocab_catalog.MINE_SET_ID, "title_vi": "Từ tôi đã lưu", "icon": "mine", "kind": "mine", "words": list(self.own)})
+        return built
+
+    def find_set(self, set_id: str) -> dict:
+        found = next((s for s in self.sets(child=False) if s["id"] == set_id), None)
+        if found is None:
+            raise AppError(404, "vocab_set_not_found", "Không tìm thấy bộ từ này.")
+        return found
+
+
+def is_child(user: User) -> bool:
+    return (getattr(getattr(user, "profile", None), "age_group", None) or "child") == "child"
+
+
+def vocab_progress_map(db: Session, user: User) -> dict[str, VocabProgress]:
+    rows = db.scalars(select(VocabProgress).where(VocabProgress.user_id == user.user_id, VocabProgress.language_code == _lang(user)))
+    return {r.word: r for r in rows}
+
+
+def default_new_word_order(book: VocabBook, target_level: str, *, child: bool) -> list[str]:
+    """Thứ tự từ mới khi người học không chọn bộ (hàm thuần): trẻ em học bộ thiếu nhi trước; còn lại theo trình độ
+    hiện tại (đúng trình độ → cấp thấp hơn chưa học → cấp cao hơn), trong cùng cấp thì từ của bộ chủ đề (đã soạn,
+    có ví dụ) trước, rồi từ thông dụng hơn trước. Từ nào chưa xem được thì người gọi bỏ qua khi dựng thẻ."""
+    ordered = [w for s in book.topic_sets if s["kind"] == "kids" for w in s["words"]] if child else []
+    topic_order = {w: i for i, w in enumerate(w for s in book.topic_sets if s["kind"] == "topic" for w in s["words"])}
+    ordered += sorted(dict.fromkeys([*topic_order, *book.ngsl]), key=lambda w: (
+        level_preference(book.level(w), target_level),
+        0 if w in topic_order else 1,
+        book.ngsl.get(w) or 99_999,
+        topic_order.get(w, 0),
+    ))
+    return list(dict.fromkeys(ordered))
+
+
+def get_new_vocab_cards(db: Session, user: User, limit: int | None = None, set_id: str | None = None) -> list[dict]:
+    """Tối đa N từ chưa học (không vượt hạn mức từ mới mỗi ngày), mỗi từ có nghĩa và ≥ 1 câu ví dụ.
+
+    Có `set_id`: lấy đúng thứ tự của bộ. Không có: theo trình độ hiện tại (xem `default_new_word_order`).
+    """
+    if _lang(user) != "en":
         return []
     settings = get_settings()
-    profile_cap = getattr(user.profile, "vocab_daily_new_limit", None) or settings.vocab_default_daily_new
-    cap = min(limit or profile_cap, profile_cap)
-
-    now = limits_module.utcnow()
-    start, _ = local_day_bounds(now, settings.user_timezone)
-    learned_today = db.scalar(
-        select(func.count()).select_from(VocabProgress).where(
-            VocabProgress.user_id == user.user_id,
-            VocabProgress.language_code == lang,
-            VocabProgress.created_at >= start,
-        )
-    ) or 0
-    remaining = max(0, cap - learned_today)
-    if remaining == 0:
+    daily_cap = getattr(user.profile, "vocab_daily_new_limit", None) or settings.vocab_default_daily_new
+    start, _ = local_day_bounds(limits_module.utcnow(), settings.user_timezone)
+    known = vocab_progress_map(db, user)
+    learned_today = sum(1 for r in known.values() if r.created_at is not None and r.created_at >= start)
+    wanted = min(limit or daily_cap, daily_cap - learned_today)
+    if wanted <= 0:
         return []
 
-    known = set(
-        db.scalars(
-            select(VocabProgress.word).where(VocabProgress.user_id == user.user_id, VocabProgress.language_code == lang)
-        )
-    )
-    ngsl = load_ngsl()
-    glosses = load_vocab_glosses()
-    ex_idx = _vocab_example_index()
-    target_level = _level(user)
-    show_unreviewed = show_unreviewed_for(user)
-
-    # Ưu tiên từ đã có nghĩa tiếng Việt và cùng mức xấp xỉ
-    ordered_words = sorted(ngsl.items(), key=lambda kv: (0 if kv[0] in glosses else 1, 0 if ngsl_approx_level(kv[1]) == target_level else 1, kv[1]))
+    book = VocabBook.for_user(db, user)
+    if set_id:
+        ordered = list(book.find_set(set_id)["words"])
+    else:
+        ordered = default_new_word_order(book, _level(user), child=is_child(user))
     cards: list[dict] = []
-    for word, rank in ordered_words:
-        if word in known:
+    for word in dict.fromkeys(ordered):
+        card = book.card(word) if word not in known else None
+        # Từ tự lưu không bắt buộc có ví dụ; từ của danh mục thì phải có.
+        if card is None or not (card["examples"] or card["own"]):
             continue
-        gloss = glosses.get(word)
-        if not show_unreviewed and (gloss is None or not _is_content_approved(gloss.get("review_status"), False)):
-            continue
-        examples = [ex for ex in ex_idx.get(word, []) if _is_content_approved(ex.review_status, show_unreviewed)]
-        if not examples:
-            continue  # A1 & Tuần 11B: mỗi từ mới CHỈ xuất hiện khi có ≥ 1 câu ví dụ đã lọc (và đã duyệt khi flag=false)
-        cards.append(_build_vocab_card(word, rank, examples, gloss, show_unreviewed=show_unreviewed))
-        if len(cards) >= remaining:
+        cards.append(card)
+        if len(cards) >= wanted:
             break
     return cards
 
 
+def due_vocab_rows(progress: dict[str, VocabProgress], book: VocabBook) -> list[VocabProgress]:
+    """Từ đến hạn hôm nay mà người học ôn được; từ ở hộp 1 (mới học hôm qua hoặc vừa quên) đứng trước."""
+    now, tz = limits_module.utcnow(), get_settings().user_timezone
+    rows = [r for r in progress.values() if scheduler.is_due_today(r.due_at, now, tz) and book.entry(r.word)]
+    return sorted(rows, key=lambda r: (r.box != 1, r.due_at, r.word))
+
+
 def get_due_vocab_cards(db: Session, user: User, limit: int = 20) -> list[dict]:
+    book = VocabBook.for_user(db, user)
+    return [c for r in due_vocab_rows(vocab_progress_map(db, user), book)[:limit] if (c := book.card(r.word, r))]
+
+
+def apply_vocab_result(db: Session, user: User, row: VocabProgress | None, word: str, result: str) -> VocabProgress:
+    """Cập nhật lịch ôn của một từ. `result`: correct | near (lỗi gõ nhỏ) | wrong.
+
+    - Từ mới (nhớ hay chưa) luôn gặp lại vào NGÀY MAI.
+    - Đúng lúc chưa đến hạn (tự kiểm tra sớm, bấm lại) → giữ nguyên lịch, không đẩy xa hơn.
+    - Lỗi gõ nhỏ → giữ hộp, mai ôn lại, không tính là quên.
+    - Sai → về hộp 1, mai ôn lại; sai nhiều lần trong ngày chỉ tính quên một lần.
+    """
     lang = _lang(user)
-    settings = get_settings()
-    show_unreviewed = show_unreviewed_for(user)
+    cfg = get_language_config(lang).learning
+    intervals = cfg.review_intervals_days if cfg else (1, 2, 4, 8, 16)
+    tz = get_settings().user_timezone
     now = limits_module.utcnow()
-    _, tomorrow = local_day_bounds(now, settings.user_timezone)
-    rows = list(
-        db.scalars(
-            select(VocabProgress)
-            .where(
-                VocabProgress.user_id == user.user_id,
-                VocabProgress.language_code == lang,
-                VocabProgress.due_at.is_not(None),
-                VocabProgress.due_at < tomorrow,
-            )
-            .order_by(VocabProgress.due_at, VocabProgress.word)
-            .limit(limit)
-        )
-    )
-    ngsl = load_ngsl()
-    glosses = load_vocab_glosses()
-    ex_idx = _vocab_example_index()
-    out: list[dict] = []
-    for r in rows:
-        gloss = glosses.get(r.word)
-        if not _vocab_word_visible(gloss, show_unreviewed):
-            continue
-        out.append(_build_vocab_card(r.word, ngsl.get(r.word, 1500), ex_idx.get(r.word, []), gloss, r, show_unreviewed=show_unreviewed))
-    return out
+    last = "correct" if result == "correct" else "incorrect"
+    if row is None:
+        first = scheduler.start_review(now, tz, intervals)
+        row = VocabProgress(user_id=user.user_id, language_code=lang, word=word, box=first.box, due_at=first.due_at, lapses=0, last_result=last)
+        db.add(row)
+        return row
+    if result == "correct":
+        if scheduler.is_due_today(row.due_at, now, tz):
+            sched = scheduler.after_review(row.box, row.lapses, True, now, tz, intervals)
+            row.box, row.due_at = sched.box, sched.due_at
+    elif result == "near":
+        row.due_at = scheduler.local_midnight_after(now, 1, tz)
+    elif row.box != 1 or scheduler.is_due_today(row.due_at, now, tz):
+        sched = scheduler.after_review(row.box, row.lapses, False, now, tz, intervals)
+        row.box, row.due_at, row.lapses = sched.box, sched.due_at, sched.lapses
+    row.last_result = last
+    return row
 
 
 def submit_vocab_review(db: Session, user: User, *, word: str, remembered: bool, submission_key: str | None = None) -> dict:
     """Nộp 'nhớ / chưa nhớ' cho thẻ từ vựng của chính mình; trùng lặp `submission_key` là idempotent."""
-    lang = _lang(user)
     norm_word = word.strip().lower()
-    ngsl = load_ngsl()
-    if norm_word not in ngsl:
+    book = VocabBook.for_user(db, user)
+    if norm_word not in book.ngsl and norm_word not in book.topics and norm_word not in book.own:
         raise AppError(404, "vocab_word_not_found", "Không tìm thấy từ vựng này trong danh mục học.")
 
-    cfg = get_language_config(lang).learning
-    intervals = cfg.review_intervals_days if cfg else (1, 2, 4, 8, 16)
-    settings = get_settings()
-    now = limits_module.utcnow()
-
-    row = db.scalar(
-        select(VocabProgress).where(
-            VocabProgress.user_id == user.user_id,
-            VocabProgress.language_code == lang,
-            VocabProgress.word == norm_word,
-        )
-    )
-    if row is not None and submission_key and row.last_submission_key == submission_key:
-        # Idempotent: không tăng hộp hai lần nếu mạng gửi lặp cùng submission_key
-        return {
-            "word": row.word,
-            "box": row.box,
-            "due_at": row.due_at.isoformat() if row.due_at else None,
-            "lapses": row.lapses,
-            "last_result": row.last_result,
-            "idempotent_replay": True,
-        }
-
-    if row is None:
-        sched = (
-            scheduler.after_review(1, 0, True, now, settings.user_timezone, intervals)
-            if remembered
-            else scheduler.start_review(now, settings.user_timezone, intervals)
-        )
-        row = VocabProgress(
-            user_id=user.user_id,
-            language_code=lang,
-            word=norm_word,
-            box=sched.box,
-            due_at=sched.due_at,
-            lapses=sched.lapses,
-            last_result=sched.last_result,
-            last_submission_key=submission_key,
-        )
-        db.add(row)
-    else:
-        sched = scheduler.after_review(row.box, row.lapses, remembered, now, settings.user_timezone, intervals)
-        row.box = sched.box
-        row.due_at = sched.due_at
-        row.lapses = sched.lapses
-        row.last_result = sched.last_result
+    row = vocab_progress_map(db, user).get(norm_word)
+    # Idempotent: không tăng hộp hai lần nếu mạng gửi lặp cùng submission_key
+    replay = row is not None and bool(submission_key) and row.last_submission_key == submission_key
+    if not replay:
+        row = apply_vocab_result(db, user, row, norm_word, "correct" if remembered else "wrong")
         row.last_submission_key = submission_key
-
-    db.commit()
-    db.refresh(row)
+        db.commit()
+        db.refresh(row)
     return {
         "word": row.word,
         "box": row.box,
         "due_at": row.due_at.isoformat() if row.due_at else None,
         "lapses": row.lapses,
         "last_result": row.last_result,
-        "idempotent_replay": False,
+        "idempotent_replay": replay,
     }
 
 
+def vocab_mastered(row: VocabProgress) -> bool:
+    return row.due_at is None or row.box >= 4
+
+
 def vocab_summary(db: Session, user: User) -> dict:
-    lang = _lang(user)
     settings = get_settings()
-    now = limits_module.utcnow()
-    rows = list(
-        db.scalars(select(VocabProgress).where(VocabProgress.user_id == user.user_id, VocabProgress.language_code == lang))
-    )
-    glosses = load_vocab_glosses()
-    # Chỉ đếm thẻ người học thật sự ôn được (cùng điều kiện với get_due_vocab_cards), tránh "2 thẻ đến hạn" mà danh sách trống.
-    due_today = sum(
-        1 for r in rows
-        if scheduler.is_due_today(r.due_at, now, settings.user_timezone)
-        and _vocab_word_visible(glosses.get(r.word), show_unreviewed_for(user))
-    )
-    mastered = sum(1 for r in rows if r.due_at is None or r.box >= 4)
-    profile_cap = getattr(user.profile, "vocab_daily_new_limit", None) or settings.vocab_default_daily_new
-    start, _ = local_day_bounds(now, settings.user_timezone)
-    # Cùng cách đếm với get_new_vocab_cards: đủ hạn mức thì hôm nay không còn thẻ mới.
-    new_today = sum(1 for r in rows if r.created_at is not None and r.created_at >= start)
+    progress = vocab_progress_map(db, user)
+    start, _ = local_day_bounds(limits_module.utcnow(), settings.user_timezone)
     return {
-        "total_started": len(rows),
-        "mastered": mastered,
-        "due_today": due_today,
-        "daily_new_limit": profile_cap,
-        "new_today": new_today,
+        "total_started": len(progress),
+        "mastered": sum(1 for r in progress.values() if vocab_mastered(r)),
+        # Chỉ đếm thẻ người học thật sự ôn được (cùng điều kiện với get_due_vocab_cards).
+        "due_today": len(due_vocab_rows(progress, VocabBook.for_user(db, user))),
+        "daily_new_limit": getattr(user.profile, "vocab_daily_new_limit", None) or settings.vocab_default_daily_new,
+        # Cùng cách đếm với get_new_vocab_cards: đủ hạn mức thì hôm nay không còn thẻ mới.
+        "new_today": sum(1 for r in progress.values() if r.created_at is not None and r.created_at >= start),
     }
 
 
@@ -635,7 +681,11 @@ def get_today_plan(db: Session, user: User) -> dict:
         lesson_graph=graph,
     )
     plan_dict = _pin_today_plan(db, user, lang, plan_date, plan.to_dict(), done_refs)
-    plan_dict["steps"] = [_step_for_display(st, lang) for st in plan_dict["steps"]]
+    learned_today = set(db.scalars(
+        select(VocabProgress.word).where(VocabProgress.user_id == user.user_id, VocabProgress.language_code == lang, VocabProgress.created_at >= start)
+    ))
+    plan_dict["steps"] = [_step_for_display(st, lang) for st in _credit_other_new_words(plan_dict["steps"], learned_today)]
+    plan_dict["completed_steps"] = sum(1 for st in plan_dict["steps"] if st["completed"])
     already = db.scalar(
         select(DailyPlanCompletion).where(
             DailyPlanCompletion.user_id == user.user_id,
@@ -658,33 +708,51 @@ def get_today_plan(db: Session, user: User) -> dict:
     }
 
 
+def _credit_other_new_words(steps: list[dict], learned_today: set[str]) -> list[dict]:
+    """Học từ mới ở bộ khác cũng tính cho bước "Từ mới": đã đủ hạn mức ngày thì không còn cách nào học đúng từ trong kế hoạch."""
+    spare = len(learned_today - {st.get("ref_id") for st in steps if st.get("kind") == "vocab"})
+    out = []
+    for st in steps:
+        if st.get("kind") == "vocab" and not st.get("completed") and spare > 0:
+            spare -= 1
+            st = {**st, "completed": True}
+        out.append(st)
+    return out
+
+
 def _step_for_display(step: dict, lang: str) -> dict:
     """Bước bài tập lưu tên chủ đề gốc ("Luyện lỗi: present simple"); đổi tên lúc trả ra để kế hoạch đã chốt cũng hiện đúng."""
+    if str(step.get("ref_id") or "").startswith("v-"):  # kế hoạch chốt trước khi có trang Từ vựng
+        return {**step, "target_path": "/vocab"}
     head, sep, topic = str(step.get("title") or "").partition(": ")
     if step.get("kind") != "exercise" or not sep:
         return step
     return {**step, "title": f"{head}{sep}{topic_name(lang, topic)}"}
 
 
-_SNAPSHOT_TABLE_READY = False
+_READY_TABLES: set[str] = set()
 
 
-def _snapshot_table_ready(db: Session) -> bool:
-    """Bảng `daily_plan_snapshots` có chưa (migration a8c3d5e7f901). Chỉ nhớ kết quả CÓ."""
-    global _SNAPSHOT_TABLE_READY
-    if _SNAPSHOT_TABLE_READY:
+def _table_ready(db: Session, table: str) -> bool:
+    """Bảng của migration mới đã có chưa (trang chủ vẫn chạy khi chưa `alembic upgrade head`). Chỉ nhớ kết quả CÓ."""
+    if table in _READY_TABLES:
         return True
     from sqlalchemy import inspect as sa_inspect
 
     try:
-        ready = sa_inspect(db.connection()).has_table("daily_plan_snapshots")
+        ready = sa_inspect(db.connection()).has_table(table)
     except Exception:  # pragma: no cover - lỗi kết nối thì để luồng chính tự báo
         ready = False
     if ready:
-        _SNAPSHOT_TABLE_READY = True
+        _READY_TABLES.add(table)
     else:
-        logger.warning("Chưa có bảng daily_plan_snapshots — Bài hôm nay tính lại mỗi lần tải. Chạy: alembic upgrade head")
+        logger.warning("Chưa có bảng %s. Chạy: alembic upgrade head", table)
     return ready
+
+
+def _snapshot_table_ready(db: Session) -> bool:
+    """Chưa có bảng `daily_plan_snapshots` (migration a8c3d5e7f901) thì Bài hôm nay tính lại mỗi lần tải."""
+    return _table_ready(db, "daily_plan_snapshots")
 
 
 def _apply_done(steps: list[dict], done_refs: set[str]) -> list[dict]:
@@ -714,21 +782,16 @@ def _visible_plan_steps(db: Session, user: User, steps: list[dict]) -> list[dict
             if p.pair_id not in hidden and _is_content_approved(p.review_status, show_unreviewed)
             and dict_fn.is_child_safe_dictation(p.en, p.vi)
         }
-    glosses = load_vocab_glosses()
-    ex_idx = _vocab_example_index()
-
-    def new_word_ok(word: str) -> bool:
-        return _vocab_word_visible(glosses.get(word), show_unreviewed) and any(
-            _is_content_approved(ex.review_status, show_unreviewed) for ex in ex_idx.get(word, []))
+    book = VocabBook.for_user(db, user)
 
     out = []
     for st in steps:
         kind, ref = st.get("kind"), str(st.get("ref_id") or "")
         if kind == "dictation" and ref not in dict_ok:
             continue
-        if kind == "vocab" and not new_word_ok(ref):
+        if kind == "vocab" and book.entry(ref) is None:
             continue
-        if kind == "review" and ref.startswith("v-") and not _vocab_word_visible(glosses.get(ref[2:]), show_unreviewed):
+        if kind == "review" and ref.startswith("v-") and book.entry(ref[2:]) is None:
             continue
         out.append(st)
     return out

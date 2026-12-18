@@ -5,14 +5,14 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AlertTriangle, BookOpenCheck, ChevronsLeft, ChevronsRight, Compass, Ellipsis, MessagesSquare, Repeat, Sprout } from 'lucide-react'
+import { AlertTriangle, BookMarked, BookOpenCheck, ChevronsLeft, ChevronsRight, Compass, Ellipsis, MessagesSquare, Repeat, Sprout } from 'lucide-react'
 import { activeMainNav, badgeText, MAIN_NAV, moreNavItems, type NavItem } from '../../lib/nav'
 import { useTeacherFeature } from '../../hooks/useFeatures'
 import { useBuddy } from '../../lib/buddy'
 import { Buddy } from '../buddy/Buddy'
 import { tr } from '../../i18n.ts'
 
-const ICONS = { chat: MessagesSquare, learn: BookOpenCheck, review: Repeat, progress: Sprout, errors: AlertTriangle, explore: Compass } as const
+const ICONS = { chat: MessagesSquare, learn: BookOpenCheck, review: Repeat, vocab: BookMarked, progress: Sprout, errors: AlertTriangle, explore: Compass } as const
 
 function NavEntry({ item, dueToday, compact, variant }: { item: NavItem; dueToday: number | null; compact: boolean; variant: 'side' | 'bottom' }) {
   const location = useLocation()

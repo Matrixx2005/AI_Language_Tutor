@@ -78,7 +78,7 @@ export interface ChatMessage {
   truncated: boolean
   created_at: string
   /** Chế độ THỰC SỰ dùng cho câu trả lời (llm_only khi hạ cấp); null ở tin người dùng / dữ liệu cũ. */
-  rag_mode?: RagMode | null
+  rag_mode?: UsedRagMode | null
   rag_fallback?: boolean
   /** Tài liệu không đủ tin cậy (RAG_MIN_CONFIDENCE) → trả lời không dựa vào bài học. */
   rag_low_confidence?: boolean
@@ -87,6 +87,8 @@ export interface ChatMessage {
 }
 
 export type RagMode = 'llm_only' | 'dense' | 'hybrid'
+/** Cách đã dùng thật cho một câu trả lời; 'jev' = Jev chọn bài học (không chọn tay được). */
+export type UsedRagMode = RagMode | 'jev'
 export type TutorMode = 'explain' | 'analyze_text' | 'vocab' | 'compare' | 'check_translation' | 'explain_attempt'
 
 export interface SentenceErrorItem {
@@ -143,6 +145,8 @@ export interface RagConfig {
   default_mode: RagMode
   modes: RagMode[]
   top_k: number
+  /** Chỉ bật khi demo (RAG_MODE_PICKER): hiện ô chọn chế độ; bình thường máy tự chọn. */
+  show_picker?: boolean
 }
 
 export interface ChatTurn {
@@ -155,6 +159,8 @@ export interface ChatTurn {
   analysis?: TextAnalysisResult | null
   analysis_unstructured?: boolean
   vocab_examples?: VocabExampleItem[] | null
+  /** Từ vừa hỏi ở chế độ Từ vựng (để lưu lại). */
+  vocab_word?: string | null
 }
 
 // ---------- Placement (khớp backend/app/schemas/placement.py) ----------
@@ -373,6 +379,73 @@ export interface VocabSummary {
   daily_new_limit: number
   /** Số từ mới đã bắt đầu hôm nay (đủ daily_new_limit thì hôm nay không còn thẻ mới). */
   new_today?: number
+}
+
+/** Một bộ từ trên trang Từ vựng (tiến độ dùng chung giữa các bộ). */
+export interface VocabSetSummary {
+  id: string
+  title_vi: string
+  kind: 'topic' | 'common' | 'kids' | 'mine'
+  icon: string
+  level: string
+  total: number
+  started: number
+  mastered: number
+  /** Mức thuộc 0–100: mỗi hộp ôn được 20%. */
+  percent: number
+}
+
+export interface VocabHome {
+  summary: VocabSummary
+  /** Trong số từ đến hạn: từ mới học hôm qua hoặc vừa quên. */
+  recent_due: number
+  hard: number
+  sets: VocabSetSummary[]
+}
+
+export interface VocabWordRow {
+  word: string
+  pos: string
+  level: string
+  meaning_vi: string
+  common_mistake_vi: string
+  example: { en: string; vi: string; source: string } | null
+  status: 'new' | 'learning' | 'mastered'
+  hard: boolean
+  own: boolean
+  box: number
+  due_at: string | null
+  due_today: boolean
+  lapses: number
+}
+
+export interface VocabSetDetail extends VocabSetSummary { words: VocabWordRow[] }
+
+export type VocabQuizKind = 'due' | 'check' | 'set' | 'hard'
+
+export interface VocabQuestion {
+  id: string
+  type: 'match' | 'en_vi' | 'vi_en' | 'cloze' | 'cloze_choice' | 'type' | 'listen_type' | 'listen_choose'
+  text?: string
+  sentence?: string
+  sentence_vi?: string
+  hint?: string
+  speak?: string
+  options?: { id: string; text: string }[]
+  pairs?: { word: string; meaning_vi: string }[]
+}
+
+export interface VocabQuiz { quiz_id: string; kind: VocabQuizKind; questions: VocabQuestion[] }
+
+export interface VocabAnswerResult {
+  status: 'correct' | 'near' | 'wrong'
+  /** false = gõ sai một lỗi nhỏ, được gõ lại một lần. */
+  final: boolean
+  /** true = lần trả lời này đã đổi lịch ôn của từ. */
+  counted: boolean
+  answer?: string
+  answer_id?: string | null
+  word?: VocabWordRow | null
 }
 
 export interface DictationItem {

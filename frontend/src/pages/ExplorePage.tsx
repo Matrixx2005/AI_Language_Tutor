@@ -42,8 +42,8 @@ function useContentAvailability() {
     let active = true
     const set = (fn: (v: Availability) => void) => (v: Availability) => { if (active) fn(v) }
     // Từ vựng: có thẻ mới/đến hạn, hoặc đã từng học (hết hạn mức hôm nay vẫn tính là có).
-    Promise.all([api.vocabSummary(), api.vocabNew(1)])
-      .then(([sum, fresh]) => set(setVocab)(sum.total_started > 0 || sum.due_today > 0 || fresh.length > 0))
+    api.vocabHome()
+      .then((home) => set(setVocab)(home.sets.length > 0 || home.summary.total_started > 0))
       .catch(() => set(setVocab)(null))
     api.dictationNext()
       .then(() => set(setDictation)(true))
@@ -81,7 +81,7 @@ export function ExplorePage() {
 
   const tiles: Tile[] = [
     { id: 'topics', to: '/learn?section=path', title: tr('Chủ điểm'), desc: tr('Đường học A1, A2, B1 — chọn bất kỳ chủ điểm.'), Icon: Map, available: true },
-    { id: 'vocab', to: '/review?tab=vocab', title: tr('Từ vựng'), desc: tr('Thẻ từ lật, nghe phát âm, ví dụ thật.'), Icon: BookMarked, available: vocab },
+    { id: 'vocab', to: '/vocab', title: tr('Từ vựng'), desc: tr('Bộ từ theo chủ đề, ôn đúng lúc sắp quên.'), Icon: BookMarked, available: vocab },
     { id: 'dictation', to: '/learn?tab=dictation', title: tr('Chép chính tả'), desc: tr('Nghe câu tiếng Anh và chép lại.'), Icon: Ear, available: dictation },
     { id: 'packs', to: '/packs', title: tr('Gói bài'), desc: tr('Truyện và hội thoại ngắn kèm câu đố.'), Icon: BookOpenText, available: packs },
     ...(exams !== null ? [{ id: 'exams', to: '/exams', title: tr('Luyện đề'), desc: tr('Đề A1, A2, B1 — tự chọn trình độ.'), Icon: ClipboardList, available: exams }] : []),

@@ -40,13 +40,13 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('SideNav (màn rộng)', () => {
-  it('4 mục chính có nhãn (Tuần 14 – D), aria-current đúng mục, huy hiệu 9+ ở Ôn tập; không có thanh tab đáy', async () => {
+  it('5 mục chính có nhãn (Tuần 14 – D), aria-current đúng mục, huy hiệu 9+ ở Ôn tập; không có thanh tab đáy', async () => {
     screenWidth(1280)
     renderAt('/learn')
     const nav = screen.getByRole('navigation', { name: 'Điều hướng chính' })
     const links = within(nav).getAllByRole('link')
-    expect(links.map((l) => l.textContent?.replace(/\d|\+/g, '').trim())).toEqual(['Học', 'Ôn tập', 'Gia sư', 'Khám phá'])
-    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/learn', '/review', '/chat', '/explore'])
+    expect(links.map((l) => l.textContent?.replace(/\d|\+/g, '').trim())).toEqual(['Học', 'Ôn tập', 'Từ vựng', 'Gia sư', 'Khám phá'])
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/learn', '/review', '/vocab', '/chat', '/explore'])
     expect(within(nav).getByRole('link', { name: 'Học hôm nay' }).getAttribute('aria-current')).toBe('page')
     expect(within(nav).getByRole('link', { name: 'Hỏi gia sư AI' }).getAttribute('aria-current')).toBeNull()
     // Mục đang chọn được tô nền theo màu tính năng (lớp is-current + data-feature), các mục khác thì không.
@@ -132,12 +132,12 @@ describe('Tuần 14 – D: trang con tô đúng mục chính', () => {
 })
 
 describe('Màn hẹp (< 768 px)', () => {
-  it('thanh tab dưới đáy với 4 mục, không có thanh dọc; "Xem thêm" ở thanh trên; đăng xuất xóa token', async () => {
+  it('thanh tab dưới đáy với 5 mục, không có thanh dọc; "Xem thêm" ở thanh trên; đăng xuất xóa token', async () => {
     screenWidth(360)
     renderAt('/review')
     const tabs = screen.getByRole('navigation', { name: 'Điều hướng chính' })
     expect(tabs.className).toContain('bottom-tabs')
-    expect(within(tabs).getAllByRole('link')).toHaveLength(4)
+    expect(within(tabs).getAllByRole('link')).toHaveLength(5)
     expect(within(tabs).getByRole('link', { name: /Ôn tập hôm nay/ }).getAttribute('aria-current')).toBe('page')
     expect(document.querySelector('.side-nav')).toBeNull()
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Xem thêm' })) })

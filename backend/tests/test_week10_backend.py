@@ -138,19 +138,20 @@ def test_week10_api_vocab_dictation_flags_today_and_export_delete_isolation(clie
     headers_a = register_and_login("w10_user_a@example.com")
     headers_b = register_and_login("w10_user_b@example.com")
 
-    # 1) Vocab: lấy thẻ mới (mỗi thẻ có ≥ 1 ví dụ Tatoeba), nộp idempotent, cô lập giữa A và B
+    # 1) Vocab: lấy thẻ mới (mỗi thẻ có ≥ 1 ví dụ: câu của bộ chủ đề hoặc Tatoeba), nộp idempotent, cô lập giữa A và B
     r_new = client.get("/api/v1/vocab/new?limit=3", headers=headers_a)
     assert r_new.status_code == 200
     cards = r_new.json()
     assert len(cards) == 3
-    assert all(len(c["examples"]) >= 1 and c["examples"][0]["source"] == "Tatoeba" for c in cards)
+    assert all(len(c["examples"]) >= 1 and c["examples"][0]["source"] in ("topic", "Tatoeba") for c in cards)
+    assert all(c["level"] == "A1" for c in cards)  # tài khoản mới ở A1: từ mới đúng trình độ
 
     word = cards[0]["word"]
     r_rev1 = client.post("/api/v1/vocab/review", headers=headers_a, json={"word": word, "remembered": True, "submission_key": "k1"})
-    assert r_rev1.status_code == 200 and r_rev1.json()["box"] == 2
-    # Idempotent replay cùng submission_key → giữ nguyên hộp 2
+    assert r_rev1.status_code == 200 and r_rev1.json()["box"] == 1  # từ mới luôn gặp lại ngày mai
+    # Idempotent replay cùng submission_key → giữ nguyên hộp
     r_rev2 = client.post("/api/v1/vocab/review", headers=headers_a, json={"word": word, "remembered": True, "submission_key": "k1"})
-    assert r_rev2.status_code == 200 and r_rev2.json()["box"] == 2 and r_rev2.json()["idempotent_replay"] is True
+    assert r_rev2.status_code == 200 and r_rev2.json()["box"] == 1 and r_rev2.json()["idempotent_replay"] is True
     # B không thấy tiến độ của A
     assert client.get("/api/v1/vocab/summary", headers=headers_b).json()["total_started"] == 0
 

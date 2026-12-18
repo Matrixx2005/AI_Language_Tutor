@@ -311,12 +311,11 @@ class ApiClient {
 
   // ---------- Tuần 10: Từ vựng, Chép chính tả, Bài hôm nay, Gói bài ngắn ----------
 
-  vocabNew(limit?: number) {
-    return this.request<import('../types').VocabCard[]>(`/vocab/new${limit ? `?limit=${limit}` : ''}`)
-  }
-
-  vocabDue(limit = 20) {
-    return this.request<import('../types').VocabCard[]>(`/vocab/due?limit=${limit}`)
+  vocabNew(limit?: number, setId?: string) {
+    const query = new URLSearchParams()
+    if (limit) query.set('limit', String(limit))
+    if (setId) query.set('set_id', setId)
+    return this.request<import('../types').VocabCard[]>(`/vocab/new${query.size ? `?${query}` : ''}`)
   }
 
   vocabReview(data: { word: string; remembered: boolean; submission_key?: string }) {
@@ -328,6 +327,36 @@ class ApiClient {
 
   vocabSummary() {
     return this.request<import('../types').VocabSummary>('/vocab/summary')
+  }
+
+  vocabHome() {
+    return this.request<import('../types').VocabHome>('/vocab/home')
+  }
+
+  vocabSet(setId: string) {
+    return this.request<import('../types').VocabSetDetail>(`/vocab/sets/${encodeURIComponent(setId)}`)
+  }
+
+  vocabWords() {
+    return this.request<import('../types').VocabWordRow[]>('/vocab/words')
+  }
+
+  vocabAddWord(data: { word: string; meaning_vi?: string; example_en?: string }) {
+    return this.request<import('../types').VocabWordRow>('/vocab/words', { method: 'POST', body: JSON.stringify(data) })
+  }
+
+  vocabRemoveWord(word: string) {
+    return this.request<void>(`/vocab/words/${encodeURIComponent(word)}`, { method: 'DELETE' })
+  }
+
+  vocabStartQuiz(data: { kind: import('../types').VocabQuizKind; set_id?: string; words?: string[] }) {
+    return this.request<import('../types').VocabQuiz>('/vocab/quiz', { method: 'POST', body: JSON.stringify(data) })
+  }
+
+  vocabAnswer(quizId: string, questionId: string, answer: string) {
+    return this.request<import('../types').VocabAnswerResult>(`/vocab/quiz/${encodeURIComponent(quizId)}/answer`, {
+      method: 'POST', body: JSON.stringify({ question_id: questionId, answer }),
+    })
   }
 
   dictationNext(level?: string) {

@@ -38,24 +38,3 @@ describe('TodayCard – quy tắc huy hiệu', () => {
     expect(screen.getByRole('button', { name: 'Hoàn thành Bài hôm nay' })).toBeTruthy()
   })
 })
-
-describe('VocabDeck – hết thẻ vì đủ hạn mức hôm nay', () => {
-  it('báo "đã học đủ" thay vì "đang được chuẩn bị"', async () => {
-    const { VocabDeck } = await import('../../src/components/VocabDeck')
-    vi.spyOn(api, 'vocabDue').mockResolvedValue([])
-    vi.spyOn(api, 'vocabNew').mockResolvedValue([])
-    vi.spyOn(api, 'vocabSummary').mockResolvedValue({ total_started: 5, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 5 })
-    render(<VocabDeck />)
-    expect(await screen.findByText(/đã học đủ 5 từ mới/)).toBeTruthy()
-    expect(screen.queryByText(/đang được chuẩn bị/)).toBeNull()
-  })
-
-  it('chưa có nội dung hiển thị thì vẫn báo "đang được chuẩn bị"', async () => {
-    const { VocabDeck } = await import('../../src/components/VocabDeck')
-    vi.spyOn(api, 'vocabDue').mockResolvedValue([])
-    vi.spyOn(api, 'vocabNew').mockResolvedValue([])
-    vi.spyOn(api, 'vocabSummary').mockResolvedValue({ total_started: 0, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 0 })
-    render(<VocabDeck />)
-    expect(await screen.findByText(/đang được chuẩn bị/)).toBeTruthy()
-  })
-})

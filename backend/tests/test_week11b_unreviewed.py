@@ -36,7 +36,7 @@ def _make_ex(tag: str, *, val: str, rev: str) -> Exercise:
     )
 
 
-def test_week10_content_hidden_by_default_and_shown_when_flag_true(client, register_and_login, monkeypatch):
+def test_week10_content_hidden_by_default_and_shown_when_flag_true(client, register_and_login, monkeypatch, topics_unreviewed):
     # Nhóm tuổi child: nội dung chưa duyệt luôn ẩn khi SHOW_UNREVIEWED_CONTENT=false (kể cả cờ adults bật).
     headers = register_and_login("unrev_flag@example.com", age_group="child")
 
@@ -170,7 +170,7 @@ def test_csv_review_tool_dry_run_validation_and_no_bulk_approve(db_session):
     assert "--approve-all" not in src and "approve_all" not in src
 
 
-def test_adults_see_unreviewed_week10_content_children_do_not(client, register_and_login, monkeypatch):
+def test_adults_see_unreviewed_week10_content_children_do_not(client, register_and_login, monkeypatch, topics_unreviewed):
     """Sau đăng ký – sản phẩm (2026-12-13): khi BẬT cờ, adult/teen thấy gói bài, chép chính tả, từ mới chưa duyệt; child thì không.
     Mặc định cờ TẮT (2026-12-13): không ai thấy nội dung chưa duyệt."""
     assert get_settings().model_fields["show_unreviewed_content_adults"].default is False

@@ -1,0 +1,3323 @@
+{
+ "version": "v1",
+ "license": "CC BY 4.0",
+ "review_status": "approved",
+ "note": "Từ vựng theo chủ đề do AI soạn, đã được người duyệt kiểm tra.",
+ "sets": [
+  {
+   "id": "travel",
+   "title_vi": "Du lịch",
+   "icon": "plane",
+   "kind": "topic",
+   "words": [
+    "airport",
+    "passport",
+    "ticket",
+    "flight",
+    "luggage",
+    "suitcase",
+    "hotel",
+    "map",
+    "tourist",
+    "guide",
+    "beach",
+    "island",
+    "mountain",
+    "museum",
+    "journey",
+    "destination",
+    "delay",
+    "passenger",
+    "platform",
+    "camera",
+    "holiday",
+    "souvenir",
+    "abroad",
+    "local",
+    "crowded",
+    "reserve",
+    "pack",
+    "explore",
+    "depart",
+    "arrive"
+   ]
+  },
+  {
+   "id": "daily",
+   "title_vi": "Đời sống hằng ngày",
+   "icon": "home",
+   "kind": "topic",
+   "words": [
+    "kitchen",
+    "bedroom",
+    "bathroom",
+    "neighbor",
+    "furniture",
+    "clothes",
+    "towel",
+    "mirror",
+    "key",
+    "umbrella",
+    "alarm",
+    "habit",
+    "housework",
+    "laundry",
+    "market",
+    "receipt",
+    "traffic",
+    "weekend",
+    "routine",
+    "tidy",
+    "busy",
+    "quiet",
+    "noisy",
+    "comfortable",
+    "wake",
+    "sweep",
+    "borrow",
+    "relax",
+    "repair",
+    "hurry"
+   ]
+  },
+  {
+   "id": "food",
+   "title_vi": "Ẩm thực",
+   "icon": "utensils",
+   "kind": "topic",
+   "words": [
+    "breakfast",
+    "dinner",
+    "vegetable",
+    "fruit",
+    "meat",
+    "beef",
+    "chicken",
+    "seafood",
+    "noodle",
+    "soup",
+    "salt",
+    "sugar",
+    "sauce",
+    "dessert",
+    "snack",
+    "recipe",
+    "ingredient",
+    "menu",
+    "waiter",
+    "bowl",
+    "chopsticks",
+    "delicious",
+    "spicy",
+    "sour",
+    "hungry",
+    "thirsty",
+    "fresh",
+    "boil",
+    "fry",
+    "taste"
+   ]
+  },
+  {
+   "id": "health",
+   "title_vi": "Sức khỏe",
+   "icon": "heart",
+   "kind": "topic",
+   "words": [
+    "doctor",
+    "nurse",
+    "hospital",
+    "medicine",
+    "headache",
+    "fever",
+    "cough",
+    "toothache",
+    "dentist",
+    "stomach",
+    "muscle",
+    "bone",
+    "exercise",
+    "diet",
+    "sleep",
+    "vitamin",
+    "patient",
+    "appointment",
+    "bandage",
+    "healthy",
+    "sick",
+    "tired",
+    "weak",
+    "painful",
+    "stressed",
+    "breathe",
+    "rest",
+    "recover",
+    "hurt",
+    "prevent"
+   ]
+  },
+  {
+   "id": "education",
+   "title_vi": "Giáo dục",
+   "icon": "school",
+   "kind": "topic",
+   "words": [
+    "homework",
+    "lesson",
+    "classmate",
+    "library",
+    "dictionary",
+    "exam",
+    "grade",
+    "subject",
+    "university",
+    "scholarship",
+    "knowledge",
+    "skill",
+    "essay",
+    "project",
+    "mistake",
+    "timetable",
+    "question",
+    "degree",
+    "difficult",
+    "clever",
+    "careful",
+    "absent",
+    "teach",
+    "explain",
+    "practice",
+    "memorize",
+    "improve",
+    "graduate",
+    "review"
+   ]
+  },
+  {
+   "id": "technology",
+   "title_vi": "Công nghệ",
+   "icon": "laptop",
+   "kind": "topic",
+   "words": [
+    "computer",
+    "screen",
+    "keyboard",
+    "password",
+    "internet",
+    "website",
+    "software",
+    "device",
+    "battery",
+    "printer",
+    "file",
+    "message",
+    "network",
+    "robot",
+    "machine",
+    "data",
+    "link",
+    "invention",
+    "digital",
+    "online",
+    "wireless",
+    "modern",
+    "download",
+    "upload",
+    "click",
+    "print",
+    "search",
+    "delete",
+    "charge",
+    "connect"
+   ]
+  },
+  {
+   "id": "work",
+   "title_vi": "Công việc",
+   "icon": "briefcase",
+   "kind": "topic",
+   "words": [
+    "office",
+    "boss",
+    "colleague",
+    "customer",
+    "meeting",
+    "salary",
+    "interview",
+    "company",
+    "factory",
+    "manager",
+    "employee",
+    "engineer",
+    "farmer",
+    "contract",
+    "deadline",
+    "experience",
+    "career",
+    "report",
+    "profit",
+    "professional",
+    "successful",
+    "polite",
+    "punctual",
+    "hire",
+    "earn",
+    "manage",
+    "apply",
+    "quit",
+    "promote",
+    "discuss"
+   ]
+  },
+  {
+   "id": "environment",
+   "title_vi": "Môi trường",
+   "icon": "leaf",
+   "kind": "topic",
+   "words": [
+    "environment",
+    "pollution",
+    "forest",
+    "river",
+    "ocean",
+    "climate",
+    "temperature",
+    "storm",
+    "flood",
+    "drought",
+    "wildlife",
+    "species",
+    "energy",
+    "electricity",
+    "rubbish",
+    "plastic",
+    "planet",
+    "soil",
+    "farm",
+    "nature",
+    "clean",
+    "dirty",
+    "natural",
+    "dangerous",
+    "protect",
+    "recycle",
+    "waste",
+    "plant",
+    "reduce",
+    "destroy"
+   ]
+  },
+  {
+   "id": "kids-animals",
+   "title_vi": "Động vật",
+   "icon": "cat",
+   "kind": "kids",
+   "words": [
+    "cat",
+    "dog",
+    "bird",
+    "fish",
+    "duck",
+    "rabbit",
+    "cow",
+    "horse",
+    "monkey",
+    "elephant"
+   ]
+  },
+  {
+   "id": "kids-colors",
+   "title_vi": "Màu sắc",
+   "icon": "sun",
+   "kind": "kids",
+   "words": [
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "orange",
+    "pink",
+    "white",
+    "black",
+    "brown",
+    "purple"
+   ]
+  },
+  {
+   "id": "kids-family",
+   "title_vi": "Gia đình",
+   "icon": "house",
+   "kind": "kids",
+   "words": [
+    "mother",
+    "father",
+    "sister",
+    "brother",
+    "family",
+    "grandmother",
+    "grandfather",
+    "baby",
+    "uncle",
+    "aunt"
+   ]
+  },
+  {
+   "id": "kids-food",
+   "title_vi": "Đồ ăn",
+   "icon": "apple",
+   "kind": "kids",
+   "words": [
+    "apple",
+    "rice",
+    "milk",
+    "bread",
+    "water",
+    "egg",
+    "banana",
+    "cake",
+    "carrot",
+    "fruit"
+   ]
+  },
+  {
+   "id": "kids-school",
+   "title_vi": "Trường học",
+   "icon": "book",
+   "kind": "kids",
+   "words": [
+    "pencil",
+    "desk",
+    "teacher",
+    "class",
+    "school",
+    "ruler",
+    "pen",
+    "picture",
+    "notebook",
+    "book"
+   ]
+  },
+  {
+   "id": "kids-body",
+   "title_vi": "Cơ thể",
+   "icon": "star",
+   "kind": "kids",
+   "words": [
+    "hand",
+    "eye",
+    "ear",
+    "nose",
+    "smile",
+    "mouth",
+    "hair",
+    "head",
+    "leg",
+    "face"
+   ]
+  },
+  {
+   "id": "kids-weather",
+   "title_vi": "Thiên nhiên và thời tiết",
+   "icon": "tree",
+   "kind": "kids",
+   "words": [
+    "sun",
+    "rain",
+    "cloud",
+    "wind",
+    "tree",
+    "star",
+    "moon",
+    "snow",
+    "hot",
+    "cold"
+   ]
+  },
+  {
+   "id": "kids-toys",
+   "title_vi": "Đồ chơi",
+   "icon": "ball",
+   "kind": "kids",
+   "words": [
+    "ball",
+    "car",
+    "house",
+    "block",
+    "kite",
+    "doll",
+    "bike",
+    "train",
+    "game",
+    "robot"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "airport",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "sân bay",
+   "example_en": "We arrived at the airport two hours early.",
+   "example_vi": "Chúng tôi đến sân bay sớm hai tiếng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "passport",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hộ chiếu",
+   "example_en": "Please show me your passport.",
+   "example_vi": "Vui lòng cho tôi xem hộ chiếu của bạn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "ticket",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "vé",
+   "example_en": "I bought a ticket to Hue.",
+   "example_vi": "Tôi đã mua một vé đi Huế.",
+   "review_status": "approved"
+  },
+  {
+   "word": "flight",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "chuyến bay",
+   "example_en": "Our flight leaves at seven in the morning.",
+   "example_vi": "Chuyến bay của chúng tôi khởi hành lúc bảy giờ sáng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "luggage",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hành lý",
+   "example_en": "She has too much luggage for this trip.",
+   "example_vi": "Chị ấy mang quá nhiều hành lý cho chuyến đi này.",
+   "review_status": "approved"
+  },
+  {
+   "word": "suitcase",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "va li",
+   "example_en": "My suitcase is heavy and old.",
+   "example_vi": "Va li của tôi vừa nặng vừa cũ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "hotel",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "khách sạn",
+   "example_en": "The hotel is close to the beach.",
+   "example_vi": "Khách sạn ở gần bãi biển.",
+   "review_status": "approved"
+  },
+  {
+   "word": "map",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bản đồ",
+   "example_en": "Can you find this street on the map?",
+   "example_vi": "Bạn có tìm thấy con đường này trên bản đồ không?",
+   "review_status": "approved"
+  },
+  {
+   "word": "tourist",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "khách du lịch",
+   "example_en": "Every tourist takes a photo of this bridge.",
+   "example_vi": "Khách du lịch nào cũng chụp ảnh cây cầu này.",
+   "review_status": "approved"
+  },
+  {
+   "word": "guide",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hướng dẫn viên",
+   "example_en": "Our guide speaks three languages.",
+   "example_vi": "Hướng dẫn viên của chúng tôi nói được ba thứ tiếng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "beach",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bãi biển",
+   "example_en": "The children are playing on the beach.",
+   "example_vi": "Bọn trẻ đang chơi trên bãi biển.",
+   "review_status": "approved"
+  },
+  {
+   "word": "island",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hòn đảo",
+   "example_en": "We went to the island by boat.",
+   "example_vi": "Chúng tôi ra hòn đảo bằng thuyền.",
+   "review_status": "approved"
+  },
+  {
+   "word": "mountain",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "núi",
+   "example_en": "There is snow on top of the mountain.",
+   "example_vi": "Có tuyết trên đỉnh núi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "museum",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "bảo tàng",
+   "example_en": "The museum opens at nine o'clock.",
+   "example_vi": "Bảo tàng mở cửa lúc chín giờ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "journey",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "hành trình",
+   "example_en": "The journey takes about five hours.",
+   "example_vi": "Hành trình mất khoảng năm tiếng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "destination",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "điểm đến",
+   "example_en": "Da Lat is my favorite destination.",
+   "example_vi": "Đà Lạt là điểm đến yêu thích của tôi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "delay",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "sự chậm trễ",
+   "example_en": "There was a long delay because of the rain.",
+   "example_vi": "Đã có sự chậm trễ lâu vì trời mưa.",
+   "review_status": "approved"
+  },
+  {
+   "word": "passenger",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hành khách",
+   "example_en": "Each passenger can bring one small bag.",
+   "example_vi": "Mỗi hành khách được mang một túi nhỏ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "platform",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "sân ga",
+   "example_en": "The train is waiting at the platform.",
+   "example_vi": "Tàu đang đợi ở sân ga.",
+   "review_status": "approved"
+  },
+  {
+   "word": "camera",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "máy ảnh",
+   "example_en": "I always carry a camera on holiday.",
+   "example_vi": "Tôi luôn mang máy ảnh khi đi nghỉ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "holiday",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "kỳ nghỉ",
+   "example_en": "We are planning a summer holiday.",
+   "example_vi": "Chúng tôi đang lên kế hoạch cho kỳ nghỉ hè.",
+   "review_status": "approved"
+  },
+  {
+   "word": "souvenir",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "quà lưu niệm",
+   "example_en": "He bought a souvenir for his mother.",
+   "example_vi": "Anh ấy mua một món quà lưu niệm cho mẹ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "abroad",
+   "pos": "adv",
+   "level": "A2",
+   "meaning_vi": "ở nước ngoài",
+   "example_en": "My cousin wants to study abroad.",
+   "example_vi": "Anh họ tôi muốn học ở nước ngoài.",
+   "review_status": "approved"
+  },
+  {
+   "word": "local",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "thuộc địa phương",
+   "example_en": "You should try the local food.",
+   "example_vi": "Bạn nên thử món ăn địa phương.",
+   "review_status": "approved"
+  },
+  {
+   "word": "crowded",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "đông đúc",
+   "example_en": "The station is very crowded today.",
+   "example_vi": "Hôm nay nhà ga rất đông đúc.",
+   "review_status": "approved"
+  },
+  {
+   "word": "reserve",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "đặt chỗ trước",
+   "example_en": "You should reserve a room before you go.",
+   "example_vi": "Bạn nên đặt phòng trước khi đi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "pack",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "đóng gói hành lý",
+   "example_en": "I need to pack my clothes tonight.",
+   "example_vi": "Tối nay tôi cần đóng gói quần áo.",
+   "review_status": "approved"
+  },
+  {
+   "word": "explore",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "khám phá",
+   "example_en": "We want to explore the old town.",
+   "example_vi": "Chúng tôi muốn khám phá khu phố cổ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "depart",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "khởi hành",
+   "example_en": "The bus will depart in ten minutes.",
+   "example_vi": "Xe buýt sẽ khởi hành sau mười phút nữa.",
+   "review_status": "approved"
+  },
+  {
+   "word": "arrive",
+   "pos": "verb",
+   "level": "A1",
+   "meaning_vi": "đến nơi",
+   "example_en": "They will arrive at the hotel tonight.",
+   "example_vi": "Họ sẽ đến khách sạn vào tối nay.",
+   "review_status": "approved"
+  },
+  {
+   "word": "kitchen",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "nhà bếp",
+   "example_en": "My mother is cooking in the kitchen.",
+   "example_vi": "Mẹ tôi đang nấu ăn trong nhà bếp.",
+   "review_status": "approved"
+  },
+  {
+   "word": "bedroom",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "phòng ngủ",
+   "example_en": "My bedroom has a large window.",
+   "example_vi": "Phòng ngủ của tôi có một cửa sổ lớn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "bathroom",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "phòng tắm",
+   "example_en": "The bathroom is next to the kitchen.",
+   "example_vi": "Phòng tắm ở cạnh nhà bếp.",
+   "review_status": "approved"
+  },
+  {
+   "word": "neighbor",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hàng xóm",
+   "example_en": "Our neighbor has two friendly dogs.",
+   "example_vi": "Hàng xóm của chúng tôi có hai chú chó thân thiện.",
+   "review_status": "approved"
+  },
+  {
+   "word": "furniture",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "đồ nội thất",
+   "example_en": "We bought new furniture for the living room.",
+   "example_vi": "Chúng tôi mua đồ nội thất mới cho phòng khách.",
+   "review_status": "approved"
+  },
+  {
+   "word": "clothes",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quần áo",
+   "example_en": "Put your clean clothes in the drawer.",
+   "example_vi": "Hãy cất quần áo sạch vào ngăn kéo.",
+   "review_status": "approved"
+  },
+  {
+   "word": "towel",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "khăn tắm",
+   "example_en": "There is a clean towel on the chair.",
+   "example_vi": "Có một chiếc khăn tắm sạch trên ghế.",
+   "review_status": "approved"
+  },
+  {
+   "word": "mirror",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "gương",
+   "example_en": "She looks in the mirror every morning.",
+   "example_vi": "Sáng nào cô ấy cũng soi gương.",
+   "review_status": "approved"
+  },
+  {
+   "word": "key",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "chìa khóa",
+   "example_en": "I cannot find the key to my room.",
+   "example_vi": "Tôi không tìm thấy chìa khóa phòng mình.",
+   "review_status": "approved"
+  },
+  {
+   "word": "umbrella",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái ô",
+   "example_en": "Take an umbrella because it may rain.",
+   "example_vi": "Hãy mang theo ô vì trời có thể mưa.",
+   "review_status": "approved"
+  },
+  {
+   "word": "alarm",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "chuông báo",
+   "example_en": "The alarm wakes me up at six.",
+   "example_vi": "Chuông báo đánh thức tôi lúc sáu giờ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "habit",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "thói quen",
+   "example_en": "Reading before bed is a good habit.",
+   "example_vi": "Đọc sách trước khi ngủ là một thói quen tốt.",
+   "review_status": "approved"
+  },
+  {
+   "word": "housework",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "việc nhà",
+   "example_en": "We share the housework at home.",
+   "example_vi": "Ở nhà chúng tôi chia nhau làm việc nhà.",
+   "review_status": "approved"
+  },
+  {
+   "word": "laundry",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "việc giặt giũ; đồ cần giặt",
+   "example_en": "He does the laundry every Sunday.",
+   "example_vi": "Chủ nhật nào anh ấy cũng giặt đồ.",
+   "review_status": "approved",
+   "note": "Nghĩa nên ghi “việc giặt giũ; đồ cần giặt” để khớp cả cách dùng trong câu."
+  },
+  {
+   "word": "market",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "chợ",
+   "example_en": "My grandmother goes to the market early.",
+   "example_vi": "Bà tôi đi chợ từ sớm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "receipt",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "biên lai",
+   "example_en": "Keep the receipt after you pay.",
+   "example_vi": "Hãy giữ lại biên lai sau khi trả tiền.",
+   "review_status": "approved"
+  },
+  {
+   "word": "traffic",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "giao thông",
+   "example_en": "The traffic is heavy in the morning.",
+   "example_vi": "Buổi sáng giao thông thường đông đúc.",
+   "review_status": "approved",
+   "note": "Dịch tự nhiên hơn: “Buổi sáng giao thông thường đông đúc/ùn tắc.”"
+  },
+  {
+   "word": "weekend",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cuối tuần",
+   "example_en": "What do you do at the weekend?",
+   "example_vi": "Bạn làm gì vào cuối tuần?",
+   "review_status": "approved"
+  },
+  {
+   "word": "routine",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "nếp sinh hoạt",
+   "example_en": "My morning routine starts with a short walk.",
+   "example_vi": "Nếp sinh hoạt buổi sáng của tôi bắt đầu bằng việc đi bộ một lát.",
+   "review_status": "approved"
+  },
+  {
+   "word": "tidy",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "gọn gàng",
+   "example_en": "His desk is always tidy.",
+   "example_vi": "Bàn của bạn ấy lúc nào cũng gọn gàng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "busy",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "bận rộn",
+   "example_en": "I am busy with my homework now.",
+   "example_vi": "Bây giờ tôi đang bận làm bài tập.",
+   "review_status": "approved"
+  },
+  {
+   "word": "quiet",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "yên tĩnh",
+   "example_en": "Our street is quiet at night.",
+   "example_vi": "Con phố nhà tôi yên tĩnh vào ban đêm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "noisy",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "ồn ào",
+   "example_en": "The room was too noisy to study.",
+   "example_vi": "Căn phòng quá ồn ào nên không học được.",
+   "review_status": "approved"
+  },
+  {
+   "word": "comfortable",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "thoải mái",
+   "example_en": "This old chair is very comfortable.",
+   "example_vi": "Chiếc ghế cũ này rất thoải mái.",
+   "review_status": "approved"
+  },
+  {
+   "word": "wake",
+   "pos": "verb",
+   "level": "A1",
+   "meaning_vi": "thức dậy",
+   "example_en": "I wake up early on school days.",
+   "example_vi": "Tôi thức dậy sớm vào ngày đi học.",
+   "review_status": "approved"
+  },
+  {
+   "word": "sweep",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "quét",
+   "example_en": "Please sweep the floor after dinner.",
+   "example_vi": "Hãy quét sàn sau bữa tối nhé.",
+   "review_status": "approved",
+   "note": "Nghĩa nên ghi “quét”; dịch câu: “Hãy quét sàn sau bữa tối nhé.”"
+  },
+  {
+   "word": "borrow",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "mượn",
+   "example_en": "Can I borrow your pen for a minute?",
+   "example_vi": "Tôi mượn bút của bạn một phút được không?",
+   "review_status": "approved"
+  },
+  {
+   "word": "relax",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "thư giãn",
+   "example_en": "We relax and watch a film on Friday.",
+   "example_vi": "Chúng tôi thư giãn và xem phim vào thứ Sáu.",
+   "review_status": "approved"
+  },
+  {
+   "word": "repair",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "sửa chữa",
+   "example_en": "My father can repair the broken chair.",
+   "example_vi": "Bố tôi có thể sửa chiếc ghế hỏng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "hurry",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "vội vàng",
+   "example_en": "You must hurry or you will be late.",
+   "example_vi": "Bạn phải nhanh lên kẻo muộn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "breakfast",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bữa sáng",
+   "example_en": "I have noodles for breakfast.",
+   "example_vi": "Tôi ăn mì vào bữa sáng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "dinner",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bữa tối",
+   "example_en": "We have dinner together at seven.",
+   "example_vi": "Chúng tôi ăn tối cùng nhau lúc bảy giờ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "vegetable",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "rau củ",
+   "example_en": "Carrot is my favorite vegetable.",
+   "example_vi": "Cà rốt là loại rau củ tôi thích nhất.",
+   "review_status": "approved"
+  },
+  {
+   "word": "fruit",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "trái cây",
+   "example_en": "Eat some fruit after your meal.",
+   "example_vi": "Hãy ăn ít trái cây sau bữa ăn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "meat",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "thịt",
+   "example_en": "She does not eat meat at all.",
+   "example_vi": "Cô ấy hoàn toàn không ăn thịt.",
+   "review_status": "approved"
+  },
+  {
+   "word": "beef",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "thịt bò",
+   "example_en": "This soup is made with beef.",
+   "example_vi": "Món canh này nấu bằng thịt bò.",
+   "review_status": "approved"
+  },
+  {
+   "word": "chicken",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "thịt gà",
+   "example_en": "We had fried chicken for lunch.",
+   "example_vi": "Bữa trưa chúng tôi ăn gà rán.",
+   "review_status": "approved"
+  },
+  {
+   "word": "seafood",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hải sản",
+   "example_en": "The seafood here is fresh and cheap.",
+   "example_vi": "Hải sản ở đây vừa tươi vừa rẻ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "noodle",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "mì sợi",
+   "example_en": "He made a hot bowl of noodle soup.",
+   "example_vi": "Anh ấy nấu một bát mì nước nóng hổi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "soup",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "món canh",
+   "example_en": "The soup is too hot to eat.",
+   "example_vi": "Món canh nóng quá chưa ăn được.",
+   "review_status": "approved"
+  },
+  {
+   "word": "salt",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "muối",
+   "example_en": "Add a little salt to the eggs.",
+   "example_vi": "Cho thêm một chút muối vào trứng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "sugar",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "đường ăn",
+   "example_en": "I drink tea without sugar.",
+   "example_vi": "Tôi uống trà không đường.",
+   "review_status": "approved"
+  },
+  {
+   "word": "sauce",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "nước xốt",
+   "example_en": "This sauce tastes sweet and sour.",
+   "example_vi": "Nước xốt này có vị chua ngọt.",
+   "review_status": "approved"
+  },
+  {
+   "word": "dessert",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "món tráng miệng",
+   "example_en": "We had ice cream for dessert.",
+   "example_vi": "Chúng tôi ăn kem tráng miệng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "snack",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "đồ ăn vặt",
+   "example_en": "She brings a snack to school.",
+   "example_vi": "Bạn ấy mang đồ ăn vặt đến trường.",
+   "review_status": "approved"
+  },
+  {
+   "word": "recipe",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "công thức nấu ăn",
+   "example_en": "This recipe is easy to follow.",
+   "example_vi": "Công thức nấu ăn này rất dễ làm theo.",
+   "review_status": "approved"
+  },
+  {
+   "word": "ingredient",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "nguyên liệu",
+   "example_en": "Rice is the main ingredient in this dish.",
+   "example_vi": "Gạo là nguyên liệu chính của món này.",
+   "review_status": "approved"
+  },
+  {
+   "word": "menu",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "thực đơn",
+   "example_en": "Could we see the menu, please?",
+   "example_vi": "Cho chúng tôi xem thực đơn được không?",
+   "review_status": "approved"
+  },
+  {
+   "word": "waiter",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "người phục vụ bàn",
+   "example_en": "The waiter brought us two glasses of water.",
+   "example_vi": "Người phục vụ bàn mang cho chúng tôi hai cốc nước.",
+   "review_status": "approved"
+  },
+  {
+   "word": "bowl",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "cái bát",
+   "example_en": "Put the rice in a big bowl.",
+   "example_vi": "Hãy cho cơm vào một cái bát to.",
+   "review_status": "approved"
+  },
+  {
+   "word": "chopsticks",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "đôi đũa",
+   "example_en": "He is learning to use chopsticks.",
+   "example_vi": "Anh ấy đang tập dùng đũa.",
+   "review_status": "approved"
+  },
+  {
+   "word": "delicious",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "rất ngon",
+   "example_en": "Your fish soup is delicious.",
+   "example_vi": "Món canh cá của bạn rất ngon.",
+   "review_status": "approved"
+  },
+  {
+   "word": "spicy",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "cay",
+   "example_en": "This dish is too spicy for me.",
+   "example_vi": "Món này cay quá đối với tôi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "sour",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "chua",
+   "example_en": "These green mangoes are very sour.",
+   "example_vi": "Mấy quả xoài xanh này rất chua.",
+   "review_status": "approved"
+  },
+  {
+   "word": "hungry",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "đói bụng",
+   "example_en": "I am hungry after football practice.",
+   "example_vi": "Tôi đói bụng sau buổi tập bóng đá.",
+   "review_status": "approved"
+  },
+  {
+   "word": "thirsty",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "khát nước",
+   "example_en": "The children were hot and thirsty.",
+   "example_vi": "Bọn trẻ vừa nóng vừa khát nước.",
+   "review_status": "approved"
+  },
+  {
+   "word": "fresh",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "tươi",
+   "example_en": "We buy fresh fish every morning.",
+   "example_vi": "Sáng nào chúng tôi cũng mua cá tươi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "boil",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "đun sôi",
+   "example_en": "First, boil the water in a pot.",
+   "example_vi": "Đầu tiên, đun sôi nước trong nồi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "fry",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "chiên",
+   "example_en": "Please fry two eggs for me.",
+   "example_vi": "Làm ơn chiên cho tôi hai quả trứng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "taste",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "nếm thử",
+   "example_en": "You can taste the cake first.",
+   "example_vi": "Bạn có thể nếm thử bánh trước.",
+   "review_status": "approved"
+  },
+  {
+   "word": "doctor",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bác sĩ",
+   "example_en": "The doctor listened to my heart.",
+   "example_vi": "Bác sĩ nghe tim cho tôi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "nurse",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "y tá",
+   "example_en": "The nurse gave him some medicine.",
+   "example_vi": "Cô y tá đưa thuốc cho anh ấy.",
+   "review_status": "approved"
+  },
+  {
+   "word": "hospital",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bệnh viện",
+   "example_en": "My aunt works in a hospital.",
+   "example_vi": "Dì tôi làm việc tại một bệnh viện.",
+   "review_status": "approved"
+  },
+  {
+   "word": "medicine",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "thuốc chữa bệnh",
+   "example_en": "Take this medicine after meals.",
+   "example_vi": "Uống thuốc này sau bữa ăn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "headache",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "đau đầu",
+   "example_en": "I have a headache this afternoon.",
+   "example_vi": "Chiều nay tôi bị đau đầu.",
+   "review_status": "approved"
+  },
+  {
+   "word": "fever",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "sốt",
+   "example_en": "The baby has a high fever.",
+   "example_vi": "Em bé bị sốt cao.",
+   "review_status": "approved"
+  },
+  {
+   "word": "cough",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "cơn ho",
+   "example_en": "My cough is worse at night.",
+   "example_vi": "Cơn ho của tôi nặng hơn vào ban đêm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "toothache",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "đau răng",
+   "example_en": "She went to the dentist with a toothache.",
+   "example_vi": "Cô ấy đi nha sĩ vì đau răng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "dentist",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "nha sĩ",
+   "example_en": "The dentist checked all my teeth.",
+   "example_vi": "Nha sĩ kiểm tra tất cả răng của tôi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "stomach",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "dạ dày",
+   "example_en": "My stomach hurts after that meal.",
+   "example_vi": "Tôi bị đau bụng sau bữa ăn đó.",
+   "review_status": "approved"
+  },
+  {
+   "word": "muscle",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "cơ bắp",
+   "example_en": "Swimming uses every muscle in your body.",
+   "example_vi": "Bơi lội dùng đến mọi cơ bắp trên người bạn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "bone",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "xương",
+   "example_en": "Milk helps keep your bones strong.",
+   "example_vi": "Sữa giúp xương của bạn phát triển chắc khỏe.",
+   "review_status": "approved",
+   "note": "Sửa câu để đúng ngữ pháp và tự nhiên: “Milk helps keep your bones strong.”"
+  },
+  {
+   "word": "exercise",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "sự tập thể dục",
+   "example_en": "Daily exercise keeps you strong.",
+   "example_vi": "Tập thể dục hằng ngày giúp bạn khỏe mạnh.",
+   "review_status": "approved"
+  },
+  {
+   "word": "diet",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "chế độ ăn",
+   "example_en": "A good diet has many vegetables.",
+   "example_vi": "Một chế độ ăn tốt có nhiều rau củ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "sleep",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "giấc ngủ",
+   "example_en": "Children need nine hours of sleep.",
+   "example_vi": "Trẻ em cần giấc ngủ chín tiếng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "vitamin",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "vitamin",
+   "example_en": "Oranges have a lot of vitamin C.",
+   "example_vi": "Cam có nhiều vitamin C.",
+   "review_status": "approved"
+  },
+  {
+   "word": "patient",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "bệnh nhân",
+   "example_en": "The patient is feeling better today.",
+   "example_vi": "Hôm nay bệnh nhân thấy khá hơn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "appointment",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "lịch hẹn",
+   "example_en": "I have an appointment at ten o'clock.",
+   "example_vi": "Tôi có lịch hẹn lúc mười giờ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "bandage",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "băng gạc",
+   "example_en": "Put a clean bandage on your finger.",
+   "example_vi": "Hãy quấn một miếng băng sạch quanh ngón tay.",
+   "review_status": "approved",
+   "note": "“Bandage” là băng/miếng băng; dịch tự nhiên: “Hãy quấn một miếng băng sạch quanh ngón tay.”"
+  },
+  {
+   "word": "healthy",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "khỏe mạnh",
+   "example_en": "My grandfather is old but healthy.",
+   "example_vi": "Ông tôi già nhưng vẫn khỏe mạnh.",
+   "review_status": "approved"
+  },
+  {
+   "word": "sick",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "bị ốm",
+   "example_en": "He stayed home because he was sick.",
+   "example_vi": "Cậu ấy ở nhà vì bị ốm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "tired",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "mệt mỏi",
+   "example_en": "I feel tired after a long day.",
+   "example_vi": "Tôi thấy mệt mỏi sau một ngày dài.",
+   "review_status": "approved"
+  },
+  {
+   "word": "weak",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "yếu ớt",
+   "example_en": "She felt weak after the fever.",
+   "example_vi": "Cô ấy thấy yếu người sau cơn sốt.",
+   "review_status": "approved"
+  },
+  {
+   "word": "painful",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "đau đớn",
+   "example_en": "A toothache can be very painful.",
+   "example_vi": "Đau răng có thể rất đau đớn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "stressed",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "căng thẳng",
+   "example_en": "Students often feel stressed before a test.",
+   "example_vi": "Học sinh thường thấy căng thẳng trước bài kiểm tra.",
+   "review_status": "approved"
+  },
+  {
+   "word": "breathe",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "hít thở",
+   "example_en": "Open the window so we can breathe.",
+   "example_vi": "Hãy mở cửa sổ cho dễ thở.",
+   "review_status": "approved"
+  },
+  {
+   "word": "rest",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "nghỉ ngơi",
+   "example_en": "You should rest for a few days.",
+   "example_vi": "Bạn nên nghỉ ngơi vài ngày.",
+   "review_status": "approved"
+  },
+  {
+   "word": "recover",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "hồi phục",
+   "example_en": "It took her a week to recover.",
+   "example_vi": "Cô ấy mất một tuần để hồi phục.",
+   "review_status": "approved"
+  },
+  {
+   "word": "hurt",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "làm đau",
+   "example_en": "Be careful not to hurt your back.",
+   "example_vi": "Cẩn thận kẻo làm đau lưng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "prevent",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "phòng ngừa",
+   "example_en": "Washing your hands helps prevent illness.",
+   "example_vi": "Rửa tay giúp phòng ngừa bệnh tật.",
+   "review_status": "approved"
+  },
+  {
+   "word": "homework",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bài tập về nhà",
+   "example_en": "I finish my homework before dinner.",
+   "example_vi": "Tôi làm xong bài tập về nhà trước bữa tối.",
+   "review_status": "approved"
+  },
+  {
+   "word": "lesson",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bài học",
+   "example_en": "Today's lesson is about animals.",
+   "example_vi": "Bài học hôm nay nói về các con vật.",
+   "review_status": "approved"
+  },
+  {
+   "word": "classmate",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bạn cùng lớp",
+   "example_en": "My classmate helps me with math.",
+   "example_vi": "Bạn cùng lớp giúp tôi học toán.",
+   "review_status": "approved"
+  },
+  {
+   "word": "library",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "thư viện",
+   "example_en": "We read books in the library.",
+   "example_vi": "Chúng tôi đọc sách trong thư viện.",
+   "review_status": "approved"
+  },
+  {
+   "word": "dictionary",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "từ điển",
+   "example_en": "Look up the new word in a dictionary.",
+   "example_vi": "Hãy tra từ mới trong từ điển.",
+   "review_status": "approved"
+  },
+  {
+   "word": "exam",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "kỳ thi",
+   "example_en": "The English exam is next Monday.",
+   "example_vi": "Kỳ thi tiếng Anh vào thứ Hai tới.",
+   "review_status": "approved"
+  },
+  {
+   "word": "grade",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "điểm số",
+   "example_en": "She got a good grade in history.",
+   "example_vi": "Bạn ấy được điểm số tốt môn lịch sử.",
+   "review_status": "approved"
+  },
+  {
+   "word": "subject",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "môn học",
+   "example_en": "Science is my favorite subject.",
+   "example_vi": "Khoa học là môn học tôi thích nhất.",
+   "review_status": "approved"
+  },
+  {
+   "word": "university",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "trường đại học",
+   "example_en": "He studies at a university in Hanoi.",
+   "example_vi": "Anh ấy học ở một trường đại học tại Hà Nội.",
+   "review_status": "approved"
+  },
+  {
+   "word": "scholarship",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "học bổng",
+   "example_en": "She won a scholarship to study music.",
+   "example_vi": "Chị ấy giành được học bổng ngành âm nhạc.",
+   "review_status": "approved"
+  },
+  {
+   "word": "knowledge",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "kiến thức",
+   "example_en": "Reading gives you a lot of knowledge.",
+   "example_vi": "Đọc sách cho bạn nhiều kiến thức.",
+   "review_status": "approved"
+  },
+  {
+   "word": "skill",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "kỹ năng",
+   "example_en": "Listening is an important skill.",
+   "example_vi": "Nghe là một kỹ năng quan trọng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "essay",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "bài luận",
+   "example_en": "Write a short essay about your family.",
+   "example_vi": "Hãy viết một bài luận ngắn về gia đình bạn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "project",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "dự án",
+   "example_en": "Our group finished the science project.",
+   "example_vi": "Nhóm chúng tôi đã làm xong dự án khoa học.",
+   "review_status": "approved"
+  },
+  {
+   "word": "mistake",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "lỗi sai",
+   "example_en": "Everyone makes a mistake sometimes.",
+   "example_vi": "Ai cũng có lúc mắc lỗi sai.",
+   "review_status": "approved"
+  },
+  {
+   "word": "timetable",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "thời khóa biểu",
+   "example_en": "The timetable is on the classroom wall.",
+   "example_vi": "Thời khóa biểu ở trên tường lớp học.",
+   "review_status": "approved"
+  },
+  {
+   "word": "notebook",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quyển vở",
+   "example_en": "Write the new words in your notebook.",
+   "example_vi": "Hãy viết các từ mới vào quyển vở.",
+   "review_status": "approved",
+   "note": "Câu và nghĩa đúng; chủ đề phù hợp hơn là “Trường học” thay vì gắn đồng thời hai chủ đề."
+  },
+  {
+   "word": "question",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "câu hỏi",
+   "example_en": "Can I ask you a question?",
+   "example_vi": "Tôi hỏi bạn một câu hỏi được không?",
+   "review_status": "approved"
+  },
+  {
+   "word": "degree",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "bằng đại học",
+   "example_en": "He has a degree in computer science.",
+   "example_vi": "Anh ấy có bằng đại học ngành khoa học máy tính.",
+   "review_status": "approved"
+  },
+  {
+   "word": "difficult",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "khó khăn",
+   "example_en": "The last question was difficult.",
+   "example_vi": "Câu hỏi cuối cùng rất khó.",
+   "review_status": "approved"
+  },
+  {
+   "word": "clever",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "thông minh",
+   "example_en": "She is a clever student.",
+   "example_vi": "Bạn ấy là một học sinh thông minh.",
+   "review_status": "approved"
+  },
+  {
+   "word": "careful",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "cẩn thận",
+   "example_en": "Be careful with your spelling.",
+   "example_vi": "Hãy cẩn thận với lỗi chính tả.",
+   "review_status": "approved"
+  },
+  {
+   "word": "absent",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "vắng mặt",
+   "example_en": "Two students are absent today.",
+   "example_vi": "Hôm nay có hai học sinh vắng mặt.",
+   "review_status": "approved"
+  },
+  {
+   "word": "teach",
+   "pos": "verb",
+   "level": "A1",
+   "meaning_vi": "giảng dạy",
+   "example_en": "They teach English to young children.",
+   "example_vi": "Họ dạy tiếng Anh cho trẻ nhỏ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "explain",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "giải thích",
+   "example_en": "Can you explain this sentence again?",
+   "example_vi": "Bạn giải thích lại câu này được không?",
+   "review_status": "approved"
+  },
+  {
+   "word": "practice",
+   "pos": "verb",
+   "level": "A1",
+   "meaning_vi": "luyện tập",
+   "example_en": "We practice speaking in pairs.",
+   "example_vi": "Chúng tôi luyện tập nói theo cặp.",
+   "review_status": "approved"
+  },
+  {
+   "word": "memorize",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "học thuộc lòng",
+   "example_en": "I try to memorize five words a day.",
+   "example_vi": "Tôi cố gắng học thuộc lòng năm từ mỗi ngày.",
+   "review_status": "approved",
+   "note": "Dịch tự nhiên hơn: “Tôi cố gắng học thuộc lòng năm từ mỗi ngày.”"
+  },
+  {
+   "word": "improve",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "cải thiện",
+   "example_en": "I want to improve my writing.",
+   "example_vi": "Tôi muốn cải thiện kỹ năng viết.",
+   "review_status": "approved"
+  },
+  {
+   "word": "graduate",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "tốt nghiệp",
+   "example_en": "My brother will graduate next year.",
+   "example_vi": "Anh trai tôi sẽ tốt nghiệp vào năm sau.",
+   "review_status": "approved"
+  },
+  {
+   "word": "review",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "ôn lại bài",
+   "example_en": "Let's review the lesson before the test.",
+   "example_vi": "Hãy ôn lại bài trước khi kiểm tra.",
+   "review_status": "approved"
+  },
+  {
+   "word": "computer",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "máy tính",
+   "example_en": "My computer is old but fast.",
+   "example_vi": "Máy tính của tôi cũ nhưng chạy nhanh.",
+   "review_status": "approved"
+  },
+  {
+   "word": "screen",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "màn hình",
+   "example_en": "Do not sit too close to the screen.",
+   "example_vi": "Đừng ngồi quá gần màn hình.",
+   "review_status": "approved"
+  },
+  {
+   "word": "keyboard",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "bàn phím",
+   "example_en": "The keyboard is under the table.",
+   "example_vi": "Bàn phím ở dưới gầm bàn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "password",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "mật khẩu",
+   "example_en": "Never share your password with anyone.",
+   "example_vi": "Đừng bao giờ đưa mật khẩu cho người khác.",
+   "review_status": "approved"
+  },
+  {
+   "word": "internet",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "mạng internet",
+   "example_en": "We use the internet to find information.",
+   "example_vi": "Chúng tôi dùng mạng internet để tìm thông tin.",
+   "review_status": "approved"
+  },
+  {
+   "word": "website",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "trang web",
+   "example_en": "This website has free English lessons.",
+   "example_vi": "Trang web này có bài học tiếng Anh miễn phí.",
+   "review_status": "approved"
+  },
+  {
+   "word": "software",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "phần mềm",
+   "example_en": "The company makes software for schools.",
+   "example_vi": "Công ty đó làm phần mềm cho trường học.",
+   "review_status": "approved"
+  },
+  {
+   "word": "device",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "thiết bị",
+   "example_en": "This small device counts your steps.",
+   "example_vi": "Thiết bị nhỏ này đếm số bước chân của bạn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "battery",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "pin",
+   "example_en": "The battery is almost empty.",
+   "example_vi": "Pin sắp hết rồi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "printer",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "máy in",
+   "example_en": "The printer is out of paper.",
+   "example_vi": "Máy in hết giấy rồi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "file",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "tệp tin",
+   "example_en": "Save the file before you close it.",
+   "example_vi": "Hãy lưu tệp tin trước khi đóng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "message",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "tin nhắn",
+   "example_en": "I sent you a message this morning.",
+   "example_vi": "Sáng nay tôi đã gửi cho bạn một tin nhắn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "network",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "mạng lưới",
+   "example_en": "The office network is down again.",
+   "example_vi": "Mạng nội bộ của văn phòng lại bị hỏng rồi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "robot",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "người máy",
+   "example_en": "The robot can clean the floor.",
+   "example_vi": "Người máy có thể lau sàn nhà.",
+   "review_status": "approved"
+  },
+  {
+   "word": "machine",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "máy",
+   "example_en": "This machine makes paper bags.",
+   "example_vi": "Chiếc máy này sản xuất túi giấy.",
+   "review_status": "approved",
+   "note": "Nghĩa nên ghi “máy” hoặc “máy móc”; trong câu này dịch “Chiếc máy này sản xuất túi giấy.”"
+  },
+  {
+   "word": "data",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "dữ liệu",
+   "example_en": "The phone lost all its data.",
+   "example_vi": "Chiếc điện thoại bị mất hết dữ liệu.",
+   "review_status": "approved"
+  },
+  {
+   "word": "link",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "đường dẫn",
+   "example_en": "Click the link to open the page.",
+   "example_vi": "Nhấn vào đường dẫn để mở trang.",
+   "review_status": "approved"
+  },
+  {
+   "word": "invention",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "phát minh",
+   "example_en": "The telephone was a great invention.",
+   "example_vi": "Điện thoại là một phát minh vĩ đại.",
+   "review_status": "approved"
+  },
+  {
+   "word": "digital",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "kỹ thuật số",
+   "example_en": "I prefer digital books to paper ones.",
+   "example_vi": "Tôi thích sách kỹ thuật số hơn sách giấy.",
+   "review_status": "approved"
+  },
+  {
+   "word": "online",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "trực tuyến",
+   "example_en": "She joined an online class last week.",
+   "example_vi": "Tuần trước cô ấy tham gia một lớp học trực tuyến.",
+   "review_status": "approved"
+  },
+  {
+   "word": "wireless",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "không dây",
+   "example_en": "He uses a wireless mouse at work.",
+   "example_vi": "Anh ấy dùng chuột không dây khi làm việc.",
+   "review_status": "approved"
+  },
+  {
+   "word": "modern",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "hiện đại",
+   "example_en": "The new library is very modern.",
+   "example_vi": "Thư viện mới rất hiện đại.",
+   "review_status": "approved"
+  },
+  {
+   "word": "download",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "tải xuống",
+   "example_en": "You can download the song for free.",
+   "example_vi": "Bạn có thể tải xuống bài hát miễn phí.",
+   "review_status": "approved"
+  },
+  {
+   "word": "upload",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "tải lên",
+   "example_en": "Please upload your photo to the class page.",
+   "example_vi": "Hãy tải ảnh của bạn lên trang của lớp.",
+   "review_status": "approved"
+  },
+  {
+   "word": "click",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "nhấp chuột",
+   "example_en": "Just click the green button to start.",
+   "example_vi": "Chỉ cần nhấp chuột vào nút xanh để bắt đầu.",
+   "review_status": "approved"
+  },
+  {
+   "word": "print",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "in ra giấy",
+   "example_en": "Can you print this page for me?",
+   "example_vi": "Bạn in trang này ra giấy giúp tôi được không?",
+   "review_status": "approved"
+  },
+  {
+   "word": "search",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "tìm kiếm",
+   "example_en": "You can search for any word here.",
+   "example_vi": "Bạn có thể tìm kiếm bất kỳ từ nào ở đây.",
+   "review_status": "approved"
+  },
+  {
+   "word": "delete",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "xóa bỏ",
+   "example_en": "Do not delete this email, please.",
+   "example_vi": "Làm ơn đừng xóa thư điện tử này.",
+   "review_status": "approved"
+  },
+  {
+   "word": "charge",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "sạc điện",
+   "example_en": "I forgot to charge my phone.",
+   "example_vi": "Tôi quên sạc điện thoại rồi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "connect",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "kết nối",
+   "example_en": "How do I connect to the printer?",
+   "example_vi": "Làm sao để kết nối với máy in?",
+   "review_status": "approved"
+  },
+  {
+   "word": "office",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "văn phòng",
+   "example_en": "Her office is on the third floor.",
+   "example_vi": "Văn phòng của chị ấy ở tầng ba.",
+   "review_status": "approved"
+  },
+  {
+   "word": "boss",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "sếp",
+   "example_en": "My boss is strict but fair.",
+   "example_vi": "Sếp của tôi nghiêm khắc nhưng công bằng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "colleague",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "đồng nghiệp",
+   "example_en": "A colleague helped me finish the report.",
+   "example_vi": "Một đồng nghiệp đã giúp tôi hoàn thành báo cáo.",
+   "review_status": "approved"
+  },
+  {
+   "word": "customer",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "khách hàng",
+   "example_en": "The customer asked for a smaller size.",
+   "example_vi": "Khách hàng hỏi một cỡ nhỏ hơn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "meeting",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "cuộc họp",
+   "example_en": "The meeting starts at two o'clock.",
+   "example_vi": "Cuộc họp bắt đầu lúc hai giờ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "salary",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "tiền lương",
+   "example_en": "He gets his salary every month.",
+   "example_vi": "Anh ấy nhận tiền lương hằng tháng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "interview",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "cuộc phỏng vấn",
+   "example_en": "I have a job interview tomorrow.",
+   "example_vi": "Ngày mai tôi có một cuộc phỏng vấn xin việc.",
+   "review_status": "approved"
+  },
+  {
+   "word": "company",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "công ty",
+   "example_en": "She works for a small company.",
+   "example_vi": "Chị ấy làm cho một công ty nhỏ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "factory",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "nhà máy",
+   "example_en": "The factory makes shoes for children.",
+   "example_vi": "Nhà máy này sản xuất giày trẻ em.",
+   "review_status": "approved"
+  },
+  {
+   "word": "manager",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "người quản lý",
+   "example_en": "Please speak to the manager about it.",
+   "example_vi": "Hãy trao đổi với người quản lý về việc đó.",
+   "review_status": "approved"
+  },
+  {
+   "word": "employee",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "nhân viên",
+   "example_en": "Every employee has a name card.",
+   "example_vi": "Mỗi nhân viên đều có thẻ tên.",
+   "review_status": "approved"
+  },
+  {
+   "word": "engineer",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "kỹ sư",
+   "example_en": "The engineer is checking the machine.",
+   "example_vi": "Kỹ sư đang kiểm tra máy.",
+   "review_status": "approved"
+  },
+  {
+   "word": "farmer",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "nông dân",
+   "example_en": "The farmer gets up before the sun.",
+   "example_vi": "Bác nông dân dậy trước khi mặt trời mọc.",
+   "review_status": "approved"
+  },
+  {
+   "word": "contract",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "hợp đồng",
+   "example_en": "Read the contract before you sign it.",
+   "example_vi": "Hãy đọc hợp đồng trước khi ký.",
+   "review_status": "approved"
+  },
+  {
+   "word": "deadline",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "hạn chót",
+   "example_en": "The deadline for this work is Friday.",
+   "example_vi": "Hạn chót của việc này là thứ Sáu.",
+   "review_status": "approved"
+  },
+  {
+   "word": "experience",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "kinh nghiệm",
+   "example_en": "She has ten years of teaching experience.",
+   "example_vi": "Cô ấy có mười năm kinh nghiệm dạy học.",
+   "review_status": "approved"
+  },
+  {
+   "word": "career",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "sự nghiệp",
+   "example_en": "He started his career as a driver.",
+   "example_vi": "Ông ấy bắt đầu sự nghiệp bằng nghề lái xe.",
+   "review_status": "approved"
+  },
+  {
+   "word": "report",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "bản báo cáo",
+   "example_en": "I will send the report this afternoon.",
+   "example_vi": "Chiều nay tôi sẽ gửi bản báo cáo.",
+   "review_status": "approved"
+  },
+  {
+   "word": "profit",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "lợi nhuận",
+   "example_en": "The shop made a small profit last year.",
+   "example_vi": "Năm ngoái cửa hàng có chút lợi nhuận.",
+   "review_status": "approved"
+  },
+  {
+   "word": "professional",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "chuyên nghiệp",
+   "example_en": "Their service is fast and professional.",
+   "example_vi": "Dịch vụ của họ nhanh và chuyên nghiệp.",
+   "review_status": "approved"
+  },
+  {
+   "word": "successful",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "thành công",
+   "example_en": "She runs a successful flower shop.",
+   "example_vi": "Chị ấy điều hành một cửa hàng hoa thành công.",
+   "review_status": "approved"
+  },
+  {
+   "word": "polite",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "lịch sự",
+   "example_en": "Always be polite on the phone.",
+   "example_vi": "Hãy luôn lịch sự khi nói chuyện điện thoại.",
+   "review_status": "approved"
+  },
+  {
+   "word": "punctual",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "đúng giờ",
+   "example_en": "He is punctual and never misses the bus.",
+   "example_vi": "Anh ấy đúng giờ và chưa bao giờ lỡ xe buýt.",
+   "review_status": "approved"
+  },
+  {
+   "word": "hire",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "tuyển dụng",
+   "example_en": "They want to hire two new cooks.",
+   "example_vi": "Họ muốn tuyển hai đầu bếp mới.",
+   "review_status": "approved"
+  },
+  {
+   "word": "earn",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "kiếm tiền",
+   "example_en": "Drivers earn more money at the weekend.",
+   "example_vi": "Tài xế kiếm được nhiều tiền hơn vào cuối tuần.",
+   "review_status": "approved"
+  },
+  {
+   "word": "manage",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "quản lý",
+   "example_en": "It is hard to manage a big team.",
+   "example_vi": "Quản lý một nhóm lớn thật khó.",
+   "review_status": "approved"
+  },
+  {
+   "word": "apply",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "nộp đơn",
+   "example_en": "You can apply for the job online.",
+   "example_vi": "Bạn có thể nộp đơn xin việc qua mạng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "quit",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "bỏ việc",
+   "example_en": "She quit her job to open a bakery.",
+   "example_vi": "Chị ấy bỏ việc để mở tiệm bánh.",
+   "review_status": "approved"
+  },
+  {
+   "word": "promote",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "thăng chức",
+   "example_en": "They will promote him next month.",
+   "example_vi": "Họ sẽ thăng chức cho anh ấy vào tháng sau.",
+   "review_status": "approved"
+  },
+  {
+   "word": "discuss",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "thảo luận",
+   "example_en": "Let's discuss the plan after lunch.",
+   "example_vi": "Hãy thảo luận kế hoạch sau bữa trưa.",
+   "review_status": "approved"
+  },
+  {
+   "word": "environment",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "môi trường",
+   "example_en": "We must protect the environment.",
+   "example_vi": "Chúng ta phải bảo vệ môi trường.",
+   "review_status": "approved"
+  },
+  {
+   "word": "pollution",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "sự ô nhiễm",
+   "example_en": "Air pollution is a problem in big cities.",
+   "example_vi": "Ô nhiễm không khí là vấn đề ở các thành phố lớn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "forest",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "khu rừng",
+   "example_en": "Many animals live in this forest.",
+   "example_vi": "Nhiều loài vật sống trong khu rừng này.",
+   "review_status": "approved"
+  },
+  {
+   "word": "river",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "dòng sông",
+   "example_en": "The river runs through our village.",
+   "example_vi": "Dòng sông chảy qua làng chúng tôi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "ocean",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "đại dương",
+   "example_en": "The ocean is home to many fish.",
+   "example_vi": "Đại dương là nhà của nhiều loài cá.",
+   "review_status": "approved"
+  },
+  {
+   "word": "climate",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "khí hậu",
+   "example_en": "The climate here is warm and wet.",
+   "example_vi": "Khí hậu ở đây ấm và ẩm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "temperature",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "nhiệt độ",
+   "example_en": "The temperature drops quickly at night.",
+   "example_vi": "Nhiệt độ giảm nhanh vào ban đêm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "storm",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "cơn bão",
+   "example_en": "The storm broke many trees.",
+   "example_vi": "Cơn bão làm gãy nhiều cây.",
+   "review_status": "approved"
+  },
+  {
+   "word": "flood",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "lũ lụt",
+   "example_en": "The flood covered the whole village.",
+   "example_vi": "Lũ lụt làm ngập cả ngôi làng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "drought",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "hạn hán",
+   "example_en": "Plants need more water in a drought.",
+   "example_vi": "Cây cối cần nhiều nước hơn khi có hạn hán.",
+   "review_status": "approved"
+  },
+  {
+   "word": "wildlife",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "động vật hoang dã",
+   "example_en": "This park is famous for its wildlife.",
+   "example_vi": "Công viên này nổi tiếng nhờ động vật hoang dã.",
+   "review_status": "approved"
+  },
+  {
+   "word": "species",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "loài",
+   "example_en": "This bird is a rare species.",
+   "example_vi": "Loài chim này là một loài hiếm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "energy",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "năng lượng",
+   "example_en": "Turn off the lights to save energy.",
+   "example_vi": "Hãy tắt đèn để tiết kiệm năng lượng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "electricity",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "điện",
+   "example_en": "The village had no electricity last night.",
+   "example_vi": "Tối qua ngôi làng không có điện.",
+   "review_status": "approved"
+  },
+  {
+   "word": "rubbish",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "rác",
+   "example_en": "Put the rubbish in the green bin.",
+   "example_vi": "Hãy bỏ rác vào thùng màu xanh.",
+   "review_status": "approved"
+  },
+  {
+   "word": "plastic",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "nhựa",
+   "example_en": "These bottles are made of plastic.",
+   "example_vi": "Những chai này làm bằng nhựa.",
+   "review_status": "approved"
+  },
+  {
+   "word": "planet",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hành tinh",
+   "example_en": "Earth is the only planet we have.",
+   "example_vi": "Trái Đất là hành tinh duy nhất chúng ta có.",
+   "review_status": "approved"
+  },
+  {
+   "word": "soil",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "đất trồng",
+   "example_en": "Good soil helps plants grow.",
+   "example_vi": "Đất trồng tốt giúp cây phát triển.",
+   "review_status": "approved"
+  },
+  {
+   "word": "farm",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "trang trại",
+   "example_en": "They grow rice on a small farm.",
+   "example_vi": "Họ trồng lúa ở một trang trại nhỏ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "nature",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "thiên nhiên",
+   "example_en": "Children love to learn about nature.",
+   "example_vi": "Trẻ em thích tìm hiểu về thiên nhiên.",
+   "review_status": "approved"
+  },
+  {
+   "word": "clean",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "sạch sẽ",
+   "example_en": "We all need clean air to live.",
+   "example_vi": "Tất cả chúng ta đều cần không khí sạch để sống.",
+   "review_status": "approved"
+  },
+  {
+   "word": "dirty",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "bẩn",
+   "example_en": "The water in the lake is dirty.",
+   "example_vi": "Nước trong hồ bị bẩn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "natural",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "thuộc về tự nhiên",
+   "example_en": "Wood is a natural material.",
+   "example_vi": "Gỗ là một vật liệu tự nhiên.",
+   "review_status": "approved"
+  },
+  {
+   "word": "dangerous",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "nguy hiểm",
+   "example_en": "It is dangerous to swim in a storm.",
+   "example_vi": "Bơi khi có bão rất nguy hiểm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "protect",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "bảo vệ",
+   "example_en": "These laws protect rare animals.",
+   "example_vi": "Những luật này bảo vệ các loài vật quý hiếm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "recycle",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "tái chế",
+   "example_en": "We recycle paper at our school.",
+   "example_vi": "Trường chúng tôi tái chế giấy.",
+   "review_status": "approved"
+  },
+  {
+   "word": "waste",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "lãng phí",
+   "example_en": "Please do not waste water.",
+   "example_vi": "Xin đừng lãng phí nước.",
+   "review_status": "approved"
+  },
+  {
+   "word": "plant",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "trồng cây",
+   "example_en": "Our class will plant ten trees.",
+   "example_vi": "Lớp chúng tôi sẽ trồng mười cây.",
+   "review_status": "approved"
+  },
+  {
+   "word": "reduce",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "giảm bớt",
+   "example_en": "We should reduce the use of plastic bags.",
+   "example_vi": "Chúng ta nên giảm bớt việc dùng túi ni lông.",
+   "review_status": "approved"
+  },
+  {
+   "word": "destroy",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "phá hủy",
+   "example_en": "Fires can destroy a whole forest.",
+   "example_vi": "Các đám cháy có thể phá hủy cả khu rừng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "cat",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con mèo",
+   "example_en": "My cat sleeps on the bed.",
+   "example_vi": "Con mèo của em ngủ trên giường.",
+   "review_status": "approved"
+  },
+  {
+   "word": "dog",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con chó",
+   "example_en": "The brown dog runs fast.",
+   "example_vi": "Con chó nâu chạy nhanh.",
+   "review_status": "approved"
+  },
+  {
+   "word": "bird",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con chim",
+   "example_en": "A small bird sings in the tree.",
+   "example_vi": "Một con chim nhỏ hót trên cây.",
+   "review_status": "approved"
+  },
+  {
+   "word": "fish",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con cá",
+   "example_en": "The little fish swims in the water.",
+   "example_vi": "Con cá nhỏ bơi trong nước.",
+   "review_status": "approved"
+  },
+  {
+   "word": "duck",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con vịt",
+   "example_en": "The yellow duck swims very well.",
+   "example_vi": "Con vịt vàng bơi rất giỏi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "rabbit",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con thỏ",
+   "example_en": "The white rabbit likes carrots.",
+   "example_vi": "Con thỏ trắng thích cà rốt.",
+   "review_status": "approved"
+  },
+  {
+   "word": "cow",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con bò",
+   "example_en": "The cow gives us fresh milk.",
+   "example_vi": "Con bò cho chúng ta sữa tươi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "horse",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con ngựa",
+   "example_en": "The horse is eating green grass.",
+   "example_vi": "Con ngựa đang ăn cỏ xanh.",
+   "review_status": "approved"
+  },
+  {
+   "word": "monkey",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con khỉ",
+   "example_en": "The monkey eats a yellow banana.",
+   "example_vi": "Con khỉ ăn một quả chuối vàng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "elephant",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con voi",
+   "example_en": "The elephant has a long nose.",
+   "example_vi": "Con voi có cái vòi dài.",
+   "review_status": "approved"
+  },
+  {
+   "word": "red",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu đỏ",
+   "example_en": "I have a red ball.",
+   "example_vi": "Em có một quả bóng màu đỏ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "blue",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu xanh dương",
+   "example_en": "The sky is blue today.",
+   "example_vi": "Hôm nay bầu trời màu xanh dương.",
+   "review_status": "approved"
+  },
+  {
+   "word": "green",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu xanh lá",
+   "example_en": "The grass is soft and green.",
+   "example_vi": "Cỏ mềm và có màu xanh lá.",
+   "review_status": "approved"
+  },
+  {
+   "word": "yellow",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu vàng",
+   "example_en": "The sun is big and yellow.",
+   "example_vi": "Mặt trời to và có màu vàng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "orange",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu cam",
+   "example_en": "My new bag is orange.",
+   "example_vi": "Cặp mới của em màu cam.",
+   "review_status": "approved"
+  },
+  {
+   "word": "pink",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu hồng",
+   "example_en": "She likes the pink flowers.",
+   "example_vi": "Bạn ấy thích những bông hoa màu hồng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "white",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu trắng",
+   "example_en": "He is wearing a white shirt.",
+   "example_vi": "Bạn ấy đang mặc áo sơ mi màu trắng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "black",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu đen",
+   "example_en": "The black cat is under the table.",
+   "example_vi": "Con mèo màu đen ở dưới gầm bàn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "brown",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu nâu",
+   "example_en": "The teddy bear is brown.",
+   "example_vi": "Chú gấu bông có màu nâu.",
+   "review_status": "approved"
+  },
+  {
+   "word": "purple",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu tím",
+   "example_en": "I want a purple pencil.",
+   "example_vi": "Em muốn một cây bút chì màu tím.",
+   "review_status": "approved"
+  },
+  {
+   "word": "mother",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "mẹ",
+   "example_en": "My mother cooks warm soup.",
+   "example_vi": "Mẹ em nấu canh ấm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "father",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bố",
+   "example_en": "My father reads a story with me.",
+   "example_vi": "Bố đọc truyện cùng em.",
+   "review_status": "approved"
+  },
+  {
+   "word": "sister",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "chị hoặc em gái",
+   "example_en": "My sister draws cute animals.",
+   "example_vi": "Chị/em gái tôi vẽ những con vật dễ thương.",
+   "review_status": "approved",
+   "note": "Dịch rõ quan hệ hơn: “Chị/em gái tôi vẽ những con vật dễ thương.”"
+  },
+  {
+   "word": "brother",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "anh hoặc em trai",
+   "example_en": "My brother plays football after school.",
+   "example_vi": "Anh/em trai tôi chơi bóng đá sau giờ học.",
+   "review_status": "approved",
+   "note": "Dịch rõ quan hệ hơn: “Anh/em trai tôi chơi bóng đá sau giờ học.”"
+  },
+  {
+   "word": "family",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "gia đình",
+   "example_en": "We eat dinner with our family.",
+   "example_vi": "Chúng em ăn tối cùng gia đình.",
+   "review_status": "approved"
+  },
+  {
+   "word": "grandmother",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bà",
+   "example_en": "My grandmother tells me old stories.",
+   "example_vi": "Bà kể cho em nghe chuyện xưa.",
+   "review_status": "approved"
+  },
+  {
+   "word": "grandfather",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "ông",
+   "example_en": "My grandfather has white hair.",
+   "example_vi": "Ông em có mái tóc trắng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "baby",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "em bé",
+   "example_en": "The baby is sleeping in her bed.",
+   "example_vi": "Em bé đang ngủ trên giường.",
+   "review_status": "approved"
+  },
+  {
+   "word": "uncle",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "chú hoặc bác trai",
+   "example_en": "My uncle has a big farm.",
+   "example_vi": "Chú em có một trang trại lớn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "aunt",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cô hoặc dì",
+   "example_en": "My aunt makes very good cakes.",
+   "example_vi": "Dì em làm bánh rất ngon.",
+   "review_status": "approved"
+  },
+  {
+   "word": "apple",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quả táo",
+   "example_en": "I eat a sweet apple.",
+   "example_vi": "Em ăn một quả táo ngọt.",
+   "review_status": "approved"
+  },
+  {
+   "word": "rice",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cơm",
+   "example_en": "We eat hot rice for lunch.",
+   "example_vi": "Bữa trưa chúng em ăn cơm nóng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "milk",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "sữa",
+   "example_en": "He drinks fresh milk every morning.",
+   "example_vi": "Sáng nào bạn ấy cũng uống sữa tươi.",
+   "review_status": "approved"
+  },
+  {
+   "word": "bread",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bánh mì",
+   "example_en": "She likes soft white bread.",
+   "example_vi": "Bạn ấy thích bánh mì trắng mềm.",
+   "review_status": "approved"
+  },
+  {
+   "word": "water",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "nước",
+   "example_en": "Drink clean water after class.",
+   "example_vi": "Hãy uống nước sạch sau giờ học.",
+   "review_status": "approved"
+  },
+  {
+   "word": "egg",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quả trứng",
+   "example_en": "I have an egg for breakfast.",
+   "example_vi": "Em ăn một quả trứng vào bữa sáng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "banana",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quả chuối",
+   "example_en": "The banana is long and yellow.",
+   "example_vi": "Quả chuối dài và có màu vàng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "cake",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bánh ngọt",
+   "example_en": "We have a birthday cake for Nam.",
+   "example_vi": "Chúng em có một chiếc bánh sinh nhật cho Nam.",
+   "review_status": "approved"
+  },
+  {
+   "word": "carrot",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "củ cà rốt",
+   "example_en": "The rabbit eats an orange carrot.",
+   "example_vi": "Con thỏ ăn một củ cà rốt màu cam.",
+   "review_status": "approved"
+  },
+  {
+   "word": "pencil",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bút chì",
+   "example_en": "I write with a yellow pencil.",
+   "example_vi": "Em viết bằng bút chì màu vàng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "desk",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bàn học",
+   "example_en": "My notebook is on the desk.",
+   "example_vi": "Quyển vở của em ở trên bàn học.",
+   "review_status": "approved"
+  },
+  {
+   "word": "teacher",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "thầy cô giáo",
+   "example_en": "Our teacher is very kind.",
+   "example_vi": "Cô giáo của chúng em rất tốt bụng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "class",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "lớp học",
+   "example_en": "We learn new words in class.",
+   "example_vi": "Chúng em học từ mới trong lớp học.",
+   "review_status": "approved"
+  },
+  {
+   "word": "school",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "trường học",
+   "example_en": "I walk to school with my friends.",
+   "example_vi": "Em đi bộ đến trường cùng các bạn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "ruler",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "thước kẻ",
+   "example_en": "Use a ruler to draw a line.",
+   "example_vi": "Hãy dùng thước kẻ để vẽ một đường thẳng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "pen",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bút mực",
+   "example_en": "I lost my blue pen today.",
+   "example_vi": "Hôm nay em làm mất bút mực xanh.",
+   "review_status": "approved"
+  },
+  {
+   "word": "picture",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bức tranh",
+   "example_en": "Look at the picture on the wall.",
+   "example_vi": "Hãy nhìn bức tranh trên tường.",
+   "review_status": "approved"
+  },
+  {
+   "word": "book",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quyển sách",
+   "example_en": "Open your English book, please.",
+   "example_vi": "Em hãy mở quyển sách tiếng Anh ra nhé.",
+   "review_status": "approved"
+  },
+  {
+   "word": "hand",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bàn tay",
+   "example_en": "Hold my hand when we cross the street.",
+   "example_vi": "Hãy nắm tay em khi mình qua đường.",
+   "review_status": "approved"
+  },
+  {
+   "word": "eye",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "mắt",
+   "example_en": "Close one eye and look here.",
+   "example_vi": "Nhắm một mắt lại và nhìn vào đây.",
+   "review_status": "approved"
+  },
+  {
+   "word": "ear",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "tai",
+   "example_en": "The dog has one black ear.",
+   "example_vi": "Con chó có một bên tai màu đen.",
+   "review_status": "approved"
+  },
+  {
+   "word": "nose",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "mũi",
+   "example_en": "Touch your nose with your finger.",
+   "example_vi": "Hãy chạm ngón tay vào mũi của em.",
+   "review_status": "approved"
+  },
+  {
+   "word": "smile",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "nụ cười",
+   "example_en": "She has a happy smile.",
+   "example_vi": "Bạn ấy có nụ cười vui vẻ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "mouth",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "miệng",
+   "example_en": "Open your mouth and say \"ah\".",
+   "example_vi": "Hãy mở miệng và nói \"a\".",
+   "review_status": "approved"
+  },
+  {
+   "word": "hair",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "tóc",
+   "example_en": "My sister has long black hair.",
+   "example_vi": "Chị em có mái tóc đen dài.",
+   "review_status": "approved"
+  },
+  {
+   "word": "head",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "đầu",
+   "example_en": "Put the hat on your head.",
+   "example_vi": "Hãy đội mũ lên đầu.",
+   "review_status": "approved"
+  },
+  {
+   "word": "leg",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "chân",
+   "example_en": "The bird is standing on one leg.",
+   "example_vi": "Con chim đang đứng bằng một chân.",
+   "review_status": "approved"
+  },
+  {
+   "word": "face",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "khuôn mặt",
+   "example_en": "Wash your face in the morning.",
+   "example_vi": "Hãy rửa mặt vào buổi sáng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "sun",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "mặt trời",
+   "example_en": "The sun is very bright today.",
+   "example_vi": "Hôm nay mặt trời rất sáng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "rain",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "mưa",
+   "example_en": "I like the sound of soft rain.",
+   "example_vi": "Em thích tiếng mưa nhẹ.",
+   "review_status": "approved"
+  },
+  {
+   "word": "cloud",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "đám mây",
+   "example_en": "Look at the big white cloud.",
+   "example_vi": "Hãy nhìn đám mây trắng to kìa.",
+   "review_status": "approved"
+  },
+  {
+   "word": "wind",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "gió",
+   "example_en": "The cool wind blows from the sea.",
+   "example_vi": "Gió mát thổi từ biển vào.",
+   "review_status": "approved"
+  },
+  {
+   "word": "tree",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái cây",
+   "example_en": "A green tree stands in the yard.",
+   "example_vi": "Một cái cây xanh đứng trong sân.",
+   "review_status": "approved",
+   "note": "Từ và câu đúng nhưng không thuộc chủ đề “Thời tiết”; nên chuyển sang “Môi trường” hoặc “Thiên nhiên”."
+  },
+  {
+   "word": "star",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "ngôi sao",
+   "example_en": "I can see a bright star.",
+   "example_vi": "Em nhìn thấy một ngôi sao sáng.",
+   "review_status": "approved",
+   "note": "Từ và câu đúng nhưng “star” không thuộc chủ đề “Thời tiết”; nên chuyển sang “Vũ trụ/Thiên nhiên”."
+  },
+  {
+   "word": "moon",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "mặt trăng",
+   "example_en": "The moon is round tonight.",
+   "example_vi": "Tối nay mặt trăng tròn.",
+   "review_status": "approved",
+   "note": "Từ và câu đúng nhưng “moon” không thuộc chủ đề “Thời tiết”; nên chuyển sang “Vũ trụ/Thiên nhiên”."
+  },
+  {
+   "word": "snow",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "tuyết",
+   "example_en": "The children play in the white snow.",
+   "example_vi": "Các bạn nhỏ chơi trong tuyết trắng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "hot",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "nóng",
+   "example_en": "It is very hot in summer.",
+   "example_vi": "Mùa hè trời rất nóng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "cold",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "lạnh",
+   "example_en": "It is cold, so wear a coat.",
+   "example_vi": "Trời lạnh, nên hãy mặc áo khoác.",
+   "review_status": "approved"
+  },
+  {
+   "word": "ball",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quả bóng",
+   "example_en": "Let us play with the red ball.",
+   "example_vi": "Chúng mình cùng chơi với quả bóng đỏ nhé.",
+   "review_status": "approved"
+  },
+  {
+   "word": "car",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "xe ô tô",
+   "example_en": "He has a small blue car.",
+   "example_vi": "Bạn ấy có một chiếc xe ô tô nhỏ màu xanh.",
+   "review_status": "approved"
+  },
+  {
+   "word": "house",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "ngôi nhà",
+   "example_en": "We build a tall toy house.",
+   "example_vi": "Chúng em xây một ngôi nhà đồ chơi cao.",
+   "review_status": "approved"
+  },
+  {
+   "word": "block",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "khối xếp",
+   "example_en": "Put the green block on the top.",
+   "example_vi": "Hãy đặt khối xếp màu xanh lên trên cùng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "kite",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái diều",
+   "example_en": "The kite flies high in the sky.",
+   "example_vi": "Cái diều bay cao trên bầu trời.",
+   "review_status": "approved"
+  },
+  {
+   "word": "doll",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "búp bê",
+   "example_en": "The doll has a pretty dress.",
+   "example_vi": "Búp bê có chiếc váy xinh xắn.",
+   "review_status": "approved"
+  },
+  {
+   "word": "bike",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "xe đạp",
+   "example_en": "I ride my bike in the park.",
+   "example_vi": "Em đi xe đạp trong công viên.",
+   "review_status": "approved"
+  },
+  {
+   "word": "train",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "tàu hỏa",
+   "example_en": "The toy train goes round and round.",
+   "example_vi": "Chiếc tàu hỏa đồ chơi chạy vòng vòng.",
+   "review_status": "approved"
+  },
+  {
+   "word": "game",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "trò chơi",
+   "example_en": "This game is for four players.",
+   "example_vi": "Trò chơi này dành cho bốn người.",
+   "review_status": "approved"
+  }
+ ]
+}
