@@ -1,0 +1,603 @@
+{
+ "version": "v1",
+ "note": "Ví dụ Anh–Việt cho thẻ học nhanh, 3 câu mỗi bài, do AI (Claude) soạn ngày 2026-12-18; chủ dự án đã duyệt cả 99 câu ngày 2026-12-18. Chỉ câu ĐẠT mới hiện cho người học.",
+ "license": "CC BY 4.0, nội dung tự soạn cho dự án",
+ "examples": [
+  {
+   "lesson_id": "gram-en-a1-be-001",
+   "en": "I am a student.",
+   "vi": "Tôi là học sinh.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-be-001",
+   "en": "She is happy today.",
+   "vi": "Hôm nay cô ấy vui.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-be-001",
+   "en": "Are they at home?",
+   "vi": "Họ có ở nhà không?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-present-simple-002",
+   "en": "I get up at six every day.",
+   "vi": "Tôi thức dậy lúc sáu giờ mỗi ngày.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-present-simple-002",
+   "en": "My brother plays football on Sundays.",
+   "vi": "Anh trai tôi chơi bóng đá vào Chủ nhật.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-present-simple-002",
+   "en": "She doesn't eat meat.",
+   "vi": "Cô ấy không ăn thịt.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-articles-003",
+   "en": "She eats an apple every morning.",
+   "vi": "Sáng nào cô ấy cũng ăn một quả táo.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-articles-003",
+   "en": "I bought a book. The book is very interesting.",
+   "vi": "Tôi đã mua một cuốn sách. Cuốn sách đó rất hay.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-articles-003",
+   "en": "The sun is very hot today.",
+   "vi": "Hôm nay trời rất nắng.",
+   "review_status": "approved",
+   "note": "Điều chỉnh bản dịch cho tự nhiên hơn trong tiếng Việt."
+  },
+  {
+   "lesson_id": "gram-en-a1-plurals-004",
+   "en": "The children are in the garden.",
+   "vi": "Bọn trẻ đang ở trong vườn.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-plurals-004",
+   "en": "She has three boxes of books.",
+   "vi": "Cô ấy có ba thùng sách.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-plurals-004",
+   "en": "Many cities in Vietnam are very busy.",
+   "vi": "Nhiều thành phố ở Việt Nam rất nhộn nhịp.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-there-be-005",
+   "en": "There is a park near my house.",
+   "vi": "Có một công viên gần nhà tôi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-there-be-005",
+   "en": "There are four people in my family.",
+   "vi": "Gia đình tôi có bốn người.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-there-be-005",
+   "en": "Is there any water in the bottle?",
+   "vi": "Trong chai còn nước không?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-past-simple-006",
+   "en": "I watched a film last night.",
+   "vi": "Tối qua tôi đã xem một bộ phim.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-past-simple-006",
+   "en": "We went to Da Lat last year.",
+   "vi": "Năm ngoái chúng tôi đã đi Đà Lạt.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-past-simple-006",
+   "en": "Did you finish your homework?",
+   "vi": "Bạn đã làm xong bài tập về nhà chưa?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-present-continuous-007",
+   "en": "I am cooking dinner now.",
+   "vi": "Bây giờ tôi đang nấu bữa tối.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-present-continuous-007",
+   "en": "The children are playing in the park.",
+   "vi": "Bọn trẻ đang chơi trong công viên.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-present-continuous-007",
+   "en": "Is it raining outside?",
+   "vi": "Ngoài trời có đang mưa không?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-count-noncount-008",
+   "en": "How many apples do you want?",
+   "vi": "Bạn muốn bao nhiêu quả táo?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-count-noncount-008",
+   "en": "We don't have much time.",
+   "vi": "Chúng ta không có nhiều thời gian.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-count-noncount-008",
+   "en": "Can I have a glass of water, please?",
+   "vi": "Cho tôi xin một cốc nước được không?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-comparatives-009",
+   "en": "My brother is taller than me.",
+   "vi": "Anh trai tôi cao hơn tôi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-comparatives-009",
+   "en": "This test is easier than the last one.",
+   "vi": "Bài kiểm tra này dễ hơn bài lần trước.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-comparatives-009",
+   "en": "A train is more comfortable than a bus.",
+   "vi": "Đi tàu hỏa thoải mái hơn đi xe buýt.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-going-to-010",
+   "en": "I am going to visit my grandparents this weekend.",
+   "vi": "Cuối tuần này tôi sẽ đi thăm ông bà.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-going-to-010",
+   "en": "They are going to buy a new car.",
+   "vi": "Họ định mua một chiếc ô tô mới.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-going-to-010",
+   "en": "Be careful! You are going to fall.",
+   "vi": "Cẩn thận! Bạn sắp ngã đấy.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-present-perfect-011",
+   "en": "I have been to Ha Long Bay.",
+   "vi": "Tôi đã từng đến vịnh Hạ Long.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-present-perfect-011",
+   "en": "Have you ever eaten durian?",
+   "vi": "Bạn đã bao giờ ăn sầu riêng chưa?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-present-perfect-011",
+   "en": "She has never seen snow.",
+   "vi": "Cô ấy chưa bao giờ nhìn thấy tuyết.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-present-perfect-past-012",
+   "en": "I lost my keys yesterday.",
+   "vi": "Hôm qua tôi đã làm mất chìa khóa.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-present-perfect-past-012",
+   "en": "I have lived here since 2020.",
+   "vi": "Tôi sống ở đây từ năm 2020.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-present-perfect-past-012",
+   "en": "Have you finished your report yet?",
+   "vi": "Bạn đã làm xong báo cáo chưa?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-modals-013",
+   "en": "You must wear a seat belt in the car.",
+   "vi": "Bạn phải thắt dây an toàn khi ngồi trong ô tô.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-modals-013",
+   "en": "I have to work on Saturday.",
+   "vi": "Tôi phải đi làm vào thứ Bảy.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-modals-013",
+   "en": "You should drink more water.",
+   "vi": "Bạn nên uống nhiều nước hơn.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-first-conditional-014",
+   "en": "If it rains tomorrow, we will stay at home.",
+   "vi": "Nếu mai trời mưa, chúng tôi sẽ ở nhà.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-first-conditional-014",
+   "en": "If you study hard, you will pass the exam.",
+   "vi": "Nếu bạn học chăm chỉ, bạn sẽ thi đỗ.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-first-conditional-014",
+   "en": "I will call you if I have time.",
+   "vi": "Tôi sẽ gọi cho bạn nếu tôi có thời gian.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-relative-clauses-015",
+   "en": "The girl who sits next to me is my best friend.",
+   "vi": "Bạn nữ ngồi cạnh tôi là bạn thân nhất của tôi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-relative-clauses-015",
+   "en": "This is the phone that I bought last week.",
+   "vi": "Đây là chiếc điện thoại tôi mua tuần trước.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-relative-clauses-015",
+   "en": "I like books which have happy endings.",
+   "vi": "Tôi thích những cuốn sách có kết thúc có hậu.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-prepositions-time-016",
+   "en": "The class starts at 8 o'clock.",
+   "vi": "Lớp học bắt đầu lúc 8 giờ.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-prepositions-time-016",
+   "en": "We don't go to school on Sunday.",
+   "vi": "Chúng tôi không đi học vào Chủ nhật.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-prepositions-time-016",
+   "en": "My birthday is in October.",
+   "vi": "Sinh nhật tôi vào tháng Mười.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-prepositions-place-017",
+   "en": "The keys are on the table.",
+   "vi": "Chìa khóa ở trên bàn.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-prepositions-place-017",
+   "en": "My mother is in the kitchen.",
+   "vi": "Mẹ tôi đang ở trong bếp.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-prepositions-place-017",
+   "en": "I am waiting at the bus stop.",
+   "vi": "Tôi đang đợi ở trạm xe buýt.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-possessives-018",
+   "en": "This is my sister's bike.",
+   "vi": "Đây là xe đạp của chị gái tôi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-possessives-018",
+   "en": "Their house is very big.",
+   "vi": "Nhà của họ rất to.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-possessives-018",
+   "en": "The dog is eating its food.",
+   "vi": "Con chó đang ăn thức ăn của nó.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-can-ability-019",
+   "en": "She can speak English and French.",
+   "vi": "Cô ấy nói được tiếng Anh và tiếng Pháp.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-can-ability-019",
+   "en": "I can't swim.",
+   "vi": "Tôi không biết bơi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-can-ability-019",
+   "en": "Can you ride a bike?",
+   "vi": "Bạn có biết đi xe đạp không?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-demonstratives-020",
+   "en": "This bag is very heavy.",
+   "vi": "Cái túi này rất nặng.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-demonstratives-020",
+   "en": "Those birds are beautiful.",
+   "vi": "Những con chim kia thật đẹp.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-demonstratives-020",
+   "en": "Are these your glasses?",
+   "vi": "Đây có phải kính của bạn không?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-frequency-adverbs-021",
+   "en": "I always brush my teeth before bed.",
+   "vi": "Tôi luôn đánh răng trước khi đi ngủ.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-frequency-adverbs-021",
+   "en": "She sometimes goes to school by bus.",
+   "vi": "Thỉnh thoảng cô ấy đi học bằng xe buýt.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a1-frequency-adverbs-021",
+   "en": "My father is never late for work.",
+   "vi": "Bố tôi không bao giờ đi làm muộn.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-superlatives-022",
+   "en": "Lan is the tallest girl in my class.",
+   "vi": "Lan là bạn nữ cao nhất lớp tôi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-superlatives-022",
+   "en": "This is the best pho in Hanoi.",
+   "vi": "Đây là món phở ngon nhất Hà Nội.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-superlatives-022",
+   "en": "Today is the happiest day of my life.",
+   "vi": "Hôm nay là ngày hạnh phúc nhất trong đời tôi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-past-continuous-023",
+   "en": "I was sleeping when you called.",
+   "vi": "Tôi đang ngủ thì bạn gọi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-past-continuous-023",
+   "en": "At 7 p.m. yesterday, we were watching TV.",
+   "vi": "Lúc 7 giờ tối qua, chúng tôi đang xem TV.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-past-continuous-023",
+   "en": "While I was cooking, my sister was doing her homework.",
+   "vi": "Trong lúc tôi nấu ăn thì em gái tôi đang làm bài tập.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-will-future-024",
+   "en": "I think it will be sunny tomorrow.",
+   "vi": "Tôi nghĩ ngày mai trời sẽ nắng.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-will-future-024",
+   "en": "Your bag looks heavy. I'll carry it for you.",
+   "vi": "Túi của bạn trông nặng quá. Để tôi xách giúp bạn.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-will-future-024",
+   "en": "Don't worry, I won't tell anyone.",
+   "vi": "Đừng lo, tôi sẽ không nói với ai đâu.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-verb-patterns-025",
+   "en": "I enjoy listening to music.",
+   "vi": "Tôi thích nghe nhạc.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-verb-patterns-025",
+   "en": "She wants to become a doctor.",
+   "vi": "Cô ấy muốn trở thành bác sĩ.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-verb-patterns-025",
+   "en": "He is good at playing chess.",
+   "vi": "Anh ấy chơi cờ vua giỏi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-adverbs-manner-026",
+   "en": "Please speak slowly.",
+   "vi": "Làm ơn nói chậm lại.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-adverbs-manner-026",
+   "en": "She sings beautifully.",
+   "vi": "Cô ấy hát rất hay.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-a2-adverbs-manner-026",
+   "en": "He plays the piano well.",
+   "vi": "Anh ấy chơi đàn piano giỏi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-second-conditional-027",
+   "en": "If I had a car, I would drive to work.",
+   "vi": "Nếu tôi có ô tô, tôi sẽ lái xe đi làm.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-second-conditional-027",
+   "en": "If I were you, I would take the job.",
+   "vi": "Nếu tôi là bạn, tôi sẽ nhận công việc đó.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-second-conditional-027",
+   "en": "What would you do if you could fly?",
+   "vi": "Bạn sẽ làm gì nếu bạn biết bay?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-passive-voice-028",
+   "en": "Rice is grown in many parts of Vietnam.",
+   "vi": "Lúa được trồng ở nhiều vùng của Việt Nam.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-passive-voice-028",
+   "en": "My bike was repaired yesterday.",
+   "vi": "Xe đạp của tôi đã được sửa hôm qua.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-passive-voice-028",
+   "en": "This song was written by a famous singer.",
+   "vi": "Bài hát này do một ca sĩ nổi tiếng sáng tác.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-reported-speech-029",
+   "en": "He said that he was hungry.",
+   "vi": "Anh ấy nói rằng anh ấy đói.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-reported-speech-029",
+   "en": "She told me she would come later.",
+   "vi": "Cô ấy bảo tôi là cô ấy sẽ đến sau.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-reported-speech-029",
+   "en": "They said they could not find the hotel.",
+   "vi": "Họ nói rằng họ không tìm được khách sạn.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-used-to-030",
+   "en": "I used to live in the countryside.",
+   "vi": "Trước đây tôi từng sống ở nông thôn.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-used-to-030",
+   "en": "My father used to drink a lot of coffee, but now he drinks tea.",
+   "vi": "Bố tôi từng uống rất nhiều cà phê, nhưng bây giờ ông uống trà.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-used-to-030",
+   "en": "Did you use to play games when you were a child?",
+   "vi": "Hồi nhỏ bạn có hay chơi trò chơi điện tử không?",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-past-perfect-031",
+   "en": "When I got to the cinema, the film had already started.",
+   "vi": "Khi tôi đến rạp thì phim đã bắt đầu rồi.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-past-perfect-031",
+   "en": "She was tired because she had worked all day.",
+   "vi": "Cô ấy mệt vì đã làm việc cả ngày.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-past-perfect-031",
+   "en": "I had never seen the sea before that trip.",
+   "vi": "Trước chuyến đi đó, tôi chưa bao giờ nhìn thấy biển.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-too-enough-032",
+   "en": "This shirt is too small for me.",
+   "vi": "Chiếc áo này quá nhỏ với tôi.",
+   "review_status": "approved",
+   "note": "Điều chỉnh cách diễn đạt tự nhiên hơn cho “too small”."
+  },
+  {
+   "lesson_id": "gram-en-b1-too-enough-032",
+   "en": "He is old enough to drive.",
+   "vi": "Anh ấy đủ tuổi để lái xe.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-too-enough-032",
+   "en": "We don't have enough money to buy a house.",
+   "vi": "Chúng tôi không có đủ tiền để mua nhà.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-zero-conditional-033",
+   "en": "If you mix red and white, you get pink.",
+   "vi": "Nếu bạn pha màu đỏ với màu trắng, bạn sẽ được màu hồng.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-zero-conditional-033",
+   "en": "When it is cold, I drink hot tea.",
+   "vi": "Khi trời lạnh, tôi uống trà nóng.",
+   "review_status": "approved"
+  },
+  {
+   "lesson_id": "gram-en-b1-zero-conditional-033",
+   "en": "If you press this button, the light turns on.",
+   "vi": "Nếu bạn bấm nút này, đèn sẽ sáng.",
+   "review_status": "approved"
+  }
+ ]
+}
