@@ -11,6 +11,10 @@ import { answerText, isTypingTarget, optionIndexForKey, remainingTokens, TYPE_HI
 import { isTopicIconName, TopicBlockSvg } from './buddy/TopicBlockSvg'
 import { BrickBadge } from './ui'
 import type { Exercise } from '../types'
+import { tr, uiLanguage } from '../i18n.ts'
+
+// "Đúng" ở nơi khác là "Correct"; riêng câu đúng/sai cần "True".
+const TRUE_LABEL = uiLanguage === 'en' ? 'True' : tr('Đúng')
 
 interface Props {
   exercise: Exercise
@@ -92,7 +96,7 @@ export function ExerciseRunner({
   if (type === 'true_false') {
     ready = choice === 'true' || choice === 'false'
     payload = { text: choice ?? '' }
-    label = choice === 'true' ? 'Đúng' : choice === 'false' ? 'Sai' : ''
+    label = choice === 'true' ? TRUE_LABEL : choice === 'false' ? tr('Sai') : ''
   } else if (type === 'match_pairs') {
     ready = leftItems.length > 0 && leftItems.every((w) => Boolean(pairs[w]))
     payload = { pairs }
@@ -225,7 +229,7 @@ export function ExerciseRunner({
       {type === 'mcq' && (
         <fieldset disabled={disabled} className="space-y-3">
           <legend className="mb-3 text-lg font-semibold leading-relaxed">{prompt.question}</legend>
-          <div role="radiogroup" aria-label="Các phương án" className="grid gap-2 sm:grid-cols-2">
+          <div role="radiogroup" aria-label={tr('Các phương án')} className="grid gap-2 sm:grid-cols-2">
             {options.map((option, index) => (
               <button key={`${index}-${option}`} type="button" role="radio" aria-checked={choice === option}
                 className="option-button" onClick={() => setChoice(option)}>
@@ -242,10 +246,10 @@ export function ExerciseRunner({
           <legend className="mb-3 text-lg font-semibold leading-relaxed">
             {typeof prompt.statement === 'string' ? prompt.statement : prompt.sentence}
           </legend>
-          <div role="radiogroup" aria-label="Chọn Đúng hoặc Sai" className="grid gap-3 sm:grid-cols-2">
+          <div role="radiogroup" aria-label={tr('Chọn Đúng hoặc Sai')} className="grid gap-3 sm:grid-cols-2">
             {[
-              { value: 'true', text: 'Đúng' },
-              { value: 'false', text: 'Sai' },
+              { value: 'true', text: TRUE_LABEL },
+              { value: 'false', text: tr('Sai') },
             ].map((item, idx) => (
               <button
                 key={item.value}
@@ -267,7 +271,7 @@ export function ExerciseRunner({
       {type === 'listen_choose' && (
         <fieldset disabled={disabled} className="space-y-4">
           <legend className="mb-2 text-lg font-semibold leading-relaxed">
-            {prompt.question || 'Nghe và chọn đáp án đúng'}
+            {prompt.question || tr('Nghe và chọn đáp án đúng')}
           </legend>
           <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-[var(--chat-soft)] p-4">
             {isTopicIconName(prompt.svg_icon) && (
@@ -288,7 +292,7 @@ export function ExerciseRunner({
               </p>
             )}
           </div>
-          <div role="radiogroup" aria-label="Các phương án nghe" className="grid gap-2 sm:grid-cols-2">
+          <div role="radiogroup" aria-label={tr('Các phương án nghe')} className="grid gap-2 sm:grid-cols-2">
             {options.map((option, index) => (
               <button key={`${index}-${option}`} type="button" role="radio" aria-checked={choice === option}
                 className="option-button" onClick={() => setChoice(option)}>
@@ -301,10 +305,10 @@ export function ExerciseRunner({
 
       {/* 4. Match Pairs */}
       {type === 'match_pairs' && (
-        <div className="space-y-4" role="group" aria-label="Nối cặp từ và nghĩa">
+        <div className="space-y-4" role="group" aria-label={tr('Nối cặp từ và nghĩa')}>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <p className="field-label">Từ tiếng Anh</p>
+              <p className="field-label">{tr('Từ tiếng Anh')}</p>
               {leftItems.map((word) => {
                 const iconKey = iconsMap[word]
                 const paired = pairs[word]
@@ -331,7 +335,7 @@ export function ExerciseRunner({
               })}
             </div>
             <div className="space-y-2">
-              <p className="field-label">Nghĩa tiếng Việt</p>
+              <p className="field-label">{tr('Nghĩa tiếng Việt')}</p>
               {rightItems.map((meaning) => {
                 const isUsed = usedRights.has(meaning)
                 return (
@@ -351,7 +355,7 @@ export function ExerciseRunner({
           </div>
           {Object.keys(pairs).length > 0 && (
             <button type="button" className="ghost-button" disabled={disabled} onClick={() => { setPairs({}); setActiveLeft(null) }}>
-              <Undo2 size={15} aria-hidden="true" />Nối lại từ đầu
+              <Undo2 size={15} aria-hidden="true" />{tr('Nối lại từ đầu')}
             </button>
           )}
         </div>
@@ -359,7 +363,7 @@ export function ExerciseRunner({
 
       {/* 5. Fix the sentence */}
       {type === 'fix_the_sentence' && (
-        <div className="space-y-4" role="group" aria-label="Bấm vào từ chưa đúng để sửa">
+        <div className="space-y-4" role="group" aria-label={tr('Bấm vào từ chưa đúng để sửa')}>
           <div className="flex flex-wrap gap-2 rounded-2xl border-2 border-[var(--fborder)] p-3">
             {tokens.map((tok, idx) => (
               <button
@@ -378,10 +382,10 @@ export function ExerciseRunner({
           {selectedWordIdx !== null && (
             <div className="space-y-2">
               <p className="text-sm font-semibold">
-                Đang sửa từ: <strong className="accent-text">{tokens[selectedWordIdx]}</strong>
+                {tr('Đang sửa từ:')}{' '}<strong className="accent-text">{tokens[selectedWordIdx]}</strong>
               </p>
               {fixChoices.length > 0 && (
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Gợi ý từ thay thế">
+                <div className="flex flex-wrap gap-2" role="group" aria-label={tr('Gợi ý từ thay thế')}>
                   {fixChoices.map((c) => (
                     <button
                       key={c}
@@ -397,7 +401,7 @@ export function ExerciseRunner({
                 </div>
               )}
               <label htmlFor={inputId} className="field-label">
-                Từ thay thế đúng
+                {tr('Từ thay thế đúng')}
                 <input
                   ref={(el) => { inputRef.current = el }}
                   id={inputId}
@@ -420,7 +424,7 @@ export function ExerciseRunner({
         <div>
           <p className="text-lg font-semibold leading-relaxed">{type === 'translate_vi_en' ? prompt.source_vi : prompt.sentence}</p>
           <label htmlFor={inputId} className="field-label mt-4">
-            {type === 'cloze' ? 'Từ còn thiếu' : type === 'error_correction' ? 'Câu đã sửa' : 'Bản dịch tiếng Anh'}
+            {type === 'cloze' ? tr('Từ còn thiếu') : type === 'error_correction' ? tr('Câu đã sửa') : tr('Bản dịch tiếng Anh')}
           </label>
           {type === 'cloze'
             ? <input ref={(el) => { inputRef.current = el }} id={inputId} className="field-input" value={text} disabled={disabled} maxLength={500} autoComplete="off" autoCapitalize="off" spellCheck={false}
@@ -440,18 +444,18 @@ export function ExerciseRunner({
             <p className="text-sm font-medium text-[var(--base-text)]">{prompt.hint_vi}</p>
           )}
           <div>
-            <p className="field-label">Câu của bạn</p>
+            <p className="field-label">{tr('Câu của bạn')}</p>
             <div aria-live="polite" className="mt-2 flex min-h-14 flex-wrap gap-2 rounded-2xl border-2 border-dashed border-[var(--fborder)] p-2">
-              {picked.length === 0 && <span className="self-center px-2 text-sm muted-text">Bấm các từ bên dưới theo đúng thứ tự.</span>}
+              {picked.length === 0 && <span className="self-center px-2 text-sm muted-text">{tr('Bấm các từ bên dưới theo đúng thứ tự.')}</span>}
               {picked.map((tokenIndex, position) => (
                 <button key={`p-${tokenIndex}`} type="button" className="token-button" disabled={disabled}
-                  aria-label={`Bỏ từ "${tokens[tokenIndex]}" ở vị trí ${position + 1}`}
+                  aria-label={tr('Bỏ từ "{0}" ở vị trí {1}', tokens[tokenIndex], position + 1)}
                   onClick={() => setPicked((list) => list.filter((i) => i !== tokenIndex))}>{tokens[tokenIndex]}</button>
               ))}
             </div>
           </div>
           <div>
-            <p className="field-label">Các từ</p>
+            <p className="field-label">{tr('Các từ')}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {remainingTokens(tokens, picked).map(({ token, index }) => (
                 <button key={`t-${index}`} type="button" className="token-button" disabled={disabled}
@@ -461,7 +465,7 @@ export function ExerciseRunner({
           </div>
           {picked.length > 0 && (
             <button type="button" className="ghost-button" disabled={disabled} onClick={() => setPicked([])}>
-              <Undo2 size={15} aria-hidden="true" />Xếp lại từ đầu
+              <Undo2 size={15} aria-hidden="true" />{tr('Xếp lại từ đầu')}
             </button>
           )}
         </div>
@@ -469,9 +473,9 @@ export function ExerciseRunner({
 
       <div className={`flex flex-wrap items-center gap-3${stickyActions ? ' lesson-sticky-actions' : ''}`}>
         <button type="submit" className="feature-button" disabled={!ready || disabled || submitting}>
-          <Send size={16} aria-hidden="true" />{submitting ? 'Đang chấm…' : 'Nộp bài'}
+          <Send size={16} aria-hidden="true" />{submitting ? tr('Đang chấm…') : tr('Nộp bài')}
         </button>
-        <span className="text-xs muted-text">Phím <kbd>Enter</kbd> để nộp</span>
+        <span className="text-xs muted-text">{tr('Phím')}{' '}<kbd>Enter</kbd>{' '}{tr('để nộp')}</span>
       </div>
     </form>
   )

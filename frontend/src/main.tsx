@@ -10,7 +10,11 @@ import '@fontsource/nunito/800.css'
 import '@fontsource/lexend/500.css'
 import '@fontsource/lexend/700.css'
 import App from './App'
+import { tr, uiLanguage } from './i18n.ts'
 import './styles.css'
+
+document.documentElement.lang = uiLanguage
+document.title = tr('Học cùng bạn — AI Language Tutor')
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

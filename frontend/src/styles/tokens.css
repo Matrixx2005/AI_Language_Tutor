@@ -330,7 +330,7 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 
 .bottom-tabs {
   position: fixed; inset: auto 0 0 0; z-index: 40; box-sizing: border-box;
-  min-height: calc(var(--bottom-tabs-h) + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: calc(var(--bottom-tabs-h) + env(safe-area-inset-bottom)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
   border-top: 3px solid var(--base-border); background: var(--base-surface);
   padding: .3rem .25rem calc(.3rem + env(safe-area-inset-bottom));
 }

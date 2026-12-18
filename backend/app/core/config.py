@@ -95,6 +95,10 @@ class Settings(BaseSettings):
 
     # RAG (Tuần 4). Mặc định llm_only: bật dense/hybrid khi đã có Qdrant + index + model.
     rag_mode: Literal["llm_only", "dense", "hybrid"] = "llm_only"
+    # Khi RAG đã bật (rag_mode khác llm_only) và người học không chọn chế độ: máy tự chọn theo câu hỏi (app/retrieval/auto.py).
+    rag_auto: bool = True
+    # Hiện ô chọn llm_only/dense/hybrid ở trang Gia sư để so sánh khi demo. Người học bình thường không cần thấy.
+    rag_mode_picker: bool = False
     rag_top_k: int = Field(default=3, ge=1, le=10)
     rag_rrf_k: int = Field(default=60, ge=1, le=1000)  # hằng số k trong RRF
     rag_candidates: int = Field(default=20, ge=1, le=200)  # top-N mỗi nhánh trước khi hợp nhất RRF
@@ -121,7 +125,7 @@ class Settings(BaseSettings):
     dictation_flag_hide_threshold: int = Field(default=2, ge=1, le=20)
     daily_plan_min_minutes: int = Field(default=5, ge=3, le=15)
     daily_plan_max_minutes: int = Field(default=10, ge=5, le=20)
-    week10_action_per_minute: int = Field(default=30, ge=0, le=1000)
+    week10_action_per_minute: int = Field(default=60, ge=0, le=1000)
     # Tuần 11B: ẩn nội dung mở rộng Tuần 10 chưa duyệt (mặc định false; chỉ bật true trên máy dev).
     show_unreviewed_content: bool = False
     # Sau đăng ký – sản phẩm: bật true thì người học adult/teen được thấy nội dung Tuần 10 chưa duyệt (từ vựng, chép chính tả,

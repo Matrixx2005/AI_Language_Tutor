@@ -33,7 +33,7 @@ def _attempt(client, headers, eid: str, text: str = "are") -> None:
     assert client.post(f"/api/v1/exercises/{eid}/attempts", headers=headers, json={"answer": {"text": text}}).status_code == 201
 
 
-def test_plan_is_pinned_for_the_day_and_done_steps_stay_and_count(client, register_and_login, db_session, monkeypatch):
+def test_plan_is_pinned_for_the_day_and_done_steps_stay_and_count(client, register_and_login, db_session, monkeypatch, topics_unreviewed):
     _only_exercises(monkeypatch)
     headers = register_and_login("snap-stable@example.com")
     db_session.add_all([_ex(d, f"s{i}") for i, d in enumerate(DOCS)])
@@ -52,7 +52,7 @@ def test_plan_is_pinned_for_the_day_and_done_steps_stay_and_count(client, regist
     assert db_session.scalar(select(func.count()).select_from(DailyPlanSnapshot)) == 1
 
 
-def test_badge_needs_plan_steps_not_any_activity(client, register_and_login, db_session, monkeypatch):
+def test_badge_needs_plan_steps_not_any_activity(client, register_and_login, db_session, monkeypatch, topics_unreviewed):
     _only_exercises(monkeypatch)
     headers = register_and_login("snap-badge@example.com")
     db_session.add_all([_ex(d, f"b{i}") for i, d in enumerate(DOCS)])
@@ -122,6 +122,9 @@ def test_pinned_plan_drops_dictation_and_new_word_steps_learner_can_no_longer_se
     from app.services import week10
 
     _flags(monkeypatch, adults=True)
+    # Từ mới mặc định ưu tiên bộ chủ đề ĐÃ duyệt; test này cần từ mới CHƯA duyệt (từ thông dụng ngoài bộ chủ đề).
+    monkeypatch.setattr(week10, "default_new_word_order",
+                        lambda book, level, *, child: [w for w in sorted(book.ngsl, key=book.ngsl.get) if w not in book.topics])
     headers = register_and_login("snap-hidden@example.com", age_group="adult")
     db_session.add_all([_ex(d, f"h{i}") for i, d in enumerate(DOCS)])
     db_session.flush()
@@ -175,7 +178,7 @@ def test_visible_plan_steps_rules(db_session, register_and_login, monkeypatch):
     pairs = load_tatoeba()
     unrev = next(p for p in pairs if p.review_status != "approved")
     glosses = week10.load_vocab_glosses()
-    unrev_word = next((w for w, g in glosses.items() if g.get("review_status") != "approved"), "zzzz-no-gloss")
+    unrev_word = next((w for w, g in glosses.items() if g.get("review_status") != "approved" and g.get("pos") == "noun"), "zzzz-no-gloss")
     steps = [
         {"step_id": "exercise:e1", "kind": "exercise", "ref_id": "e1"},
         {"step_id": f"dictation:{unrev.pair_id}", "kind": "dictation", "ref_id": unrev.pair_id},
@@ -188,3 +191,19 @@ def test_visible_plan_steps_rules(db_session, register_and_login, monkeypatch):
     # Bật cờ người lớn: chính các bước đó hiện lại.
     _flags(monkeypatch, adults=True)
     assert len(week10._visible_plan_steps(db_session, learner, steps)) == 5
+
+
+def test_step_titles_use_vietnamese_topic_names_even_for_a_pinned_plan(client, register_and_login, db_session, monkeypatch, topics_unreviewed):
+    """Lỗi thật: "Luyện lỗi: present simple" ở chế độ tiếng Việt, kể cả khi kế hoạch đã chốt trước lúc sửa."""
+    _only_exercises(monkeypatch)
+    headers = register_and_login("snap-vi-title@example.com")
+    ex = _ex("gram-en-a1-present-simple-002", "vi")
+    ex.topic = "present simple"
+    db_session.add(ex)
+    db_session.flush()
+    first = client.get("/api/v1/today", headers=headers).json()
+    again = client.get("/api/v1/today", headers=headers).json()
+    pinned = db_session.scalar(select(DailyPlanSnapshot))
+    assert [s["title"] for s in pinned.steps] == ["Bài luyện: present simple"]  # bản chốt giữ tên gốc
+    for plan in (first, again):
+        assert [s["title"] for s in plan["steps"]] == ["Bài luyện: Thì hiện tại đơn"]

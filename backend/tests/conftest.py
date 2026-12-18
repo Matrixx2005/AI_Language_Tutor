@@ -3,6 +3,7 @@ import os
 
 # Test mặc định không bao giờ tải model nhúng hay gọi Qdrant thật, kể cả khi .env đặt RAG_MODE khác.
 os.environ["RAG_MODE"] = "llm_only"
+os.environ["TYPESAFE_API_KEY"] = ""  # không bao giờ gọi Jev thật trong test
 os.environ.setdefault("CHAT_MAX_REGENERATIONS", "0")
 from collections.abc import Iterator
 
@@ -112,3 +113,13 @@ def register_and_login(client: TestClient):
         return {"Authorization": f"Bearer {response.json()['access_token']}"}
 
     return _register_and_login
+
+
+@pytest.fixture()
+def topics_unreviewed(monkeypatch):
+    """Bộ từ theo chủ đề ở trạng thái CHƯA duyệt: để kiểm cờ ẩn/hiện mà không phụ thuộc dữ liệu thật đã duyệt đến đâu."""
+    from app.learning import vocab_catalog
+
+    words, sets = vocab_catalog.load_topic_data()
+    fake = ({w: {**e, "review_status": "unreviewed"} for w, e in words.items()}, sets)
+    monkeypatch.setattr(vocab_catalog, "load_topic_data", lambda *a, **k: fake)

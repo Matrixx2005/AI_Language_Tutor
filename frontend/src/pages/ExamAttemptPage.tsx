@@ -12,9 +12,10 @@ import { createAnswerSaver, type AnswerSaver, type Answers, type SaveState } fro
 import { messageForCode } from '../lib/apiErrors'
 import { countAnswered, filledBlocks, firstUnansweredIndex, ringDash } from '../lib/placement'
 import type { ExamAttempt, ExamResult } from '../types'
+import { tr } from '../i18n.ts'
 
 const BLOCKS = 10
-const SAVE_TEXT: Record<SaveState, string> = { saved: 'Đã lưu', pending: 'Đang lưu…', error: 'Chưa lưu được, app sẽ thử lại' }
+const SAVE_TEXT: Record<SaveState, string> = { saved: tr('Đã lưu'), pending: tr('Đang lưu…'), error: tr('Chưa lưu được, app sẽ thử lại') }
 
 const listPath = (level: string) => `/exams?level=${encodeURIComponent(level)}`
 
@@ -119,8 +120,8 @@ export function ExamAttemptPage() {
 
   if (!attempt) {
     return error
-      ? <div className="onb-shell"><FormMessage>{error}</FormMessage><Link to="/exams" className="brick-btn brick-btn--green w-full">Về Luyện đề</Link></div>
-      : <Loading label="Đang tải đề…" />
+      ? <div className="onb-shell"><FormMessage>{error}</FormMessage><Link to="/exams" className="brick-btn brick-btn--green w-full">{tr('Về Luyện đề')}</Link></div>
+      : <Loading label={tr('Đang tải đề…')} />
   }
 
   if (attempt.result) {
@@ -142,18 +143,18 @@ export function ExamAttemptPage() {
   return (
     <div className="onb-shell" data-feature="learn">
       <div className="flex items-center justify-between gap-3 font-extrabold">
-        <span>Câu {i + 1}/{total}</span>
+        <span>{tr('Câu {0}/{1}', i + 1, total)}</span>
         <span role="status" className="text-xs font-bold muted-text">{answered > 0 || saveState !== 'saved' ? SAVE_TEXT[saveState] : ''}</span>
-        <button type="button" className="inline-touch-link font-extrabold text-[var(--base-muted)] underline" disabled={busy} onClick={() => void exit()}>Thoát</button>
+        <button type="button" className="inline-touch-link font-extrabold text-[var(--base-muted)] underline" disabled={busy} onClick={() => void exit()}>{tr('Thoát')}</button>
       </div>
-      <p className="break-words text-sm font-bold muted-text">{attempt.title} · {attempt.level_code}{attempt.duration_minutes ? ` · gợi ý ${attempt.duration_minutes} phút` : ''}</p>
+      <p className="break-words text-sm font-bold muted-text">{attempt.title} · {attempt.level_code}{attempt.duration_minutes ? tr(' · gợi ý {0} phút', attempt.duration_minutes) : ''}</p>
 
       <div aria-hidden="true" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${BLOCKS}, 1fr)` }}>
         {Array.from({ length: BLOCKS }, (_, b) => (
           <span key={b} className="h-3 rounded" style={{ background: b < filled ? 'var(--brick-green)' : 'var(--base-border)' }} />
         ))}
       </div>
-      <div className="sr-only" role="progressbar" aria-label="Tiến độ làm đề" aria-valuemin={0} aria-valuemax={total} aria-valuenow={answered}>Đã trả lời {answered}/{total}</div>
+      <div className="sr-only" role="progressbar" aria-label={tr('Tiến độ làm đề')} aria-valuemin={0} aria-valuemax={total} aria-valuenow={answered}>{tr('Đã trả lời {0}/{1}', answered, total)}</div>
       {error && <FormMessage>{error}</FormMessage>}
 
       <form key={q.question_id} className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); if (!isLast) goTo(i + 1) }}>
@@ -171,34 +172,34 @@ export function ExamAttemptPage() {
           </div>
         ) : (
           <input type="text" aria-labelledby={`exam-q-${q.question_id}`} className="field-input min-h-14 text-lg" value={value} maxLength={500}
-            placeholder="Nhập câu trả lời" autoComplete="off" autoCapitalize="off" spellCheck={false} onChange={(e) => answer(q.question_id, e.target.value)} />
+            placeholder={tr('Nhập câu trả lời')} autoComplete="off" autoCapitalize="off" spellCheck={false} onChange={(e) => answer(q.question_id, e.target.value)} />
         )}
       </form>
 
       {ask && (
         <section role="alertdialog" aria-labelledby="exam-ask-title" aria-describedby="exam-ask-desc" className="brick-card flex flex-col gap-3 p-[18px]"
           onKeyDown={(e) => { if (e.key === 'Escape') setAsk(null) }}>
-          <h2 id="exam-ask-title" className="font-display text-lg font-extrabold">{ask === 'submit' ? 'Nộp bài luôn?' : 'Vẫn thoát?'}</h2>
+          <h2 id="exam-ask-title" className="font-display text-lg font-extrabold">{ask === 'submit' ? tr('Nộp bài luôn?') : tr('Vẫn thoát?')}</h2>
           <p id="exam-ask-desc" className="text-[15px] muted-text">
-            {ask === 'submit' ? `Còn ${blank} câu chưa trả lời. Câu bỏ trống không được tính điểm.` : 'App chưa lưu được câu trả lời mới nhất. Bạn kiểm tra kết nối mạng rồi thử lại nhé.'}
+            {ask === 'submit' ? tr('Còn {0} câu chưa trả lời. Câu bỏ trống không được tính điểm.', blank) : tr('App chưa lưu được câu trả lời mới nhất. Bạn kiểm tra kết nối mạng rồi thử lại nhé.')}
           </p>
           <div className="flex flex-wrap gap-3">
             <button ref={askRef} type="button" className="brick-btn brick-btn--green flex-1"
               onClick={() => (ask === 'submit' ? goTo(firstUnansweredIndex(trimmed, ids)) : setAsk(null))}>
-              {ask === 'submit' ? 'Làm câu còn trống' : 'Ở lại'}
+              {ask === 'submit' ? tr('Làm câu còn trống') : tr('Ở lại')}
             </button>
             <button type="button" className="brick-btn brick-btn--soft flex-1" onClick={() => (ask === 'submit' ? void submit() : navigate(listPath(attempt.level_code)))}>
-              {ask === 'submit' ? 'Vẫn nộp' : 'Thoát'}
+              {ask === 'submit' ? tr('Vẫn nộp') : tr('Thoát')}
             </button>
           </div>
         </section>
       )}
 
       <div className="flex gap-3">
-        {i > 0 && <button type="button" className="brick-btn brick-btn--soft" disabled={busy} onClick={() => goTo(i - 1)}>Câu trước</button>}
+        {i > 0 && <button type="button" className="brick-btn brick-btn--soft" disabled={busy} onClick={() => goTo(i - 1)}>{tr('Câu trước')}</button>}
         {isLast
-          ? <button type="button" className="brick-btn brick-btn--green flex-1" disabled={busy} onClick={() => (blank > 0 ? setAsk('submit') : void submit())}>{busy ? 'Đang chấm…' : 'Nộp bài'}</button>
-          : <button type="button" className="brick-btn brick-btn--green flex-1" disabled={busy} onClick={() => goTo(i + 1)}>{value.trim() ? 'Câu tiếp theo' : 'Bỏ qua câu này'}</button>}
+          ? <button type="button" className="brick-btn brick-btn--green flex-1" disabled={busy} onClick={() => (blank > 0 ? setAsk('submit') : void submit())}>{busy ? tr('Đang chấm…') : tr('Nộp bài')}</button>
+          : <button type="button" className="brick-btn brick-btn--green flex-1" disabled={busy} onClick={() => goTo(i + 1)}>{value.trim() ? tr('Câu tiếp theo') : tr('Bỏ qua câu này')}</button>}
       </div>
     </div>
   )
@@ -209,9 +210,9 @@ function Result({ attempt, result, error, busy, onRetry }: { attempt: ExamAttemp
   return (
     <div className="onb-shell" data-feature="learn">
       <p className="break-words text-sm font-bold muted-text">{attempt.title} · {attempt.level_code}</p>
-      <h1 className="font-display text-[28px] font-extrabold leading-tight">Bạn làm đúng {result.score}/{result.max_score} câu</h1>
+      <h1 className="font-display text-[28px] font-extrabold leading-tight">{tr('Bạn làm đúng {0}/{1} câu', result.score, result.max_score)}</h1>
       <div className="flex justify-center">
-        <svg role="img" aria-label={`Đúng ${result.score} trên ${result.max_score} câu`} width="180" height="180" viewBox="0 0 120 120">
+        <svg role="img" aria-label={tr('Đúng {0} trên {1} câu', result.score, result.max_score)} width="180" height="180" viewBox="0 0 120 120">
           <circle cx="60" cy="60" r="52" fill="var(--base-surface)" stroke="var(--base-border)" strokeWidth="12" />
           {result.score > 0 && <circle cx="60" cy="60" r="52" fill="none" stroke="var(--brick-green)" strokeWidth="12" strokeLinecap="round" strokeDasharray={`${filled} ${circumference}`} transform="rotate(-90 60 60)" />}
           <text x="60" y="70" textAnchor="middle" fontFamily="'Baloo 2', sans-serif" fontWeight="800" fontSize="30" fill="var(--base-text)">{Math.round(result.percent)}%</text>
@@ -221,7 +222,7 @@ function Result({ attempt, result, error, busy, onRetry }: { attempt: ExamAttemp
 
       {result.review_topics.length > 0 && (
         <section className="brick-card flex flex-col gap-3 p-[18px]">
-          <h2 className="font-display text-lg font-extrabold">Nên ôn trước</h2>
+          <h2 className="font-display text-lg font-extrabold">{tr('Nên ôn trước')}</h2>
           {result.review_topics.map((t) => (
             <div key={t.topic} className="flex flex-col gap-1.5">
               <div className="flex justify-between gap-3 text-[15px]"><span className="min-w-0 break-words">{t.topic}</span><strong>{t.correct}/{t.total}</strong></div>
@@ -232,19 +233,19 @@ function Result({ attempt, result, error, busy, onRetry }: { attempt: ExamAttemp
       )}
 
       <section>
-        <h2 className="font-display text-lg font-extrabold">Xem lại từng câu</h2>
+        <h2 className="font-display text-lg font-extrabold">{tr('Xem lại từng câu')}</h2>
         <ol className="mt-3 space-y-2">
           {result.review.map((item) => (
             <li key={item.question_id}>
               <details className="rounded-xl border border-[var(--base-border)] bg-[var(--base-surface)] px-4 py-3">
                 <summary className="flex min-h-11 cursor-pointer items-start gap-2 text-sm">
-                  {item.is_correct ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[var(--chat-accent)]" aria-label="Đúng" /> : <XCircle size={17} className="mt-0.5 shrink-0 text-[var(--wrong-text)]" aria-label="Chưa đúng" />}
-                  <span className="min-w-0 break-words">Câu {item.position}: {item.prompt}</span>
+                  {item.is_correct ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[var(--chat-accent)]" aria-label={tr('Đúng')} /> : <XCircle size={17} className="mt-0.5 shrink-0 text-[var(--wrong-text)]" aria-label={tr('Chưa đúng')} />}
+                  <span className="min-w-0 break-words">{tr('Câu {0}: {1}', item.position, item.prompt)}</span>
                 </summary>
                 <dl className="mt-2 space-y-1 break-words pl-6 text-sm">
-                  <div><dt className="inline muted-text">Bạn trả lời: </dt><dd className="inline">{item.answer ?? '(bỏ trống)'}</dd></div>
-                  <div><dt className="inline muted-text">Đáp án: </dt><dd className="inline font-bold">{item.correct_answers.join(' hoặc ')}</dd></div>
-                  {item.explanation && <div><dt className="inline muted-text">Giải thích: </dt><dd className="inline whitespace-pre-line">{item.explanation}</dd></div>}
+                  <div><dt className="inline muted-text">{tr('Bạn trả lời:')}{' '}</dt><dd className="inline">{item.answer ?? tr('(bỏ trống)')}</dd></div>
+                  <div><dt className="inline muted-text">{tr('Đáp án:')}{' '}</dt><dd className="inline font-bold">{item.correct_answers.join(tr(' hoặc '))}</dd></div>
+                  {item.explanation && <div><dt className="inline muted-text">{tr('Giải thích:')}{' '}</dt><dd className="inline whitespace-pre-line">{item.explanation}</dd></div>}
                 </dl>
               </details>
             </li>
@@ -253,8 +254,8 @@ function Result({ attempt, result, error, busy, onRetry }: { attempt: ExamAttemp
       </section>
 
       <div className="flex flex-col gap-4">
-        {attempt.can_retry && <button type="button" className="brick-btn brick-btn--green w-full" disabled={busy} onClick={onRetry}>{busy ? 'Đang mở…' : 'Làm lại đề này'}</button>}
-        <Link to={listPath(attempt.level_code)} className="brick-btn brick-btn--soft w-full">Chọn đề khác</Link>
+        {attempt.can_retry && <button type="button" className="brick-btn brick-btn--green w-full" disabled={busy} onClick={onRetry}>{busy ? tr('Đang mở…') : tr('Làm lại đề này')}</button>}
+        <Link to={listPath(attempt.level_code)} className="brick-btn brick-btn--soft w-full">{tr('Chọn đề khác')}</Link>
       </div>
     </div>
   )

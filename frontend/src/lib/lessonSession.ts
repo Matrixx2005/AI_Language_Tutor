@@ -2,6 +2,7 @@
 import type { RetryHintState } from '../hooks/useAttemptFlow'
 import type { Attempt } from '../types'
 import { resultTone } from './exercises'
+import { tr } from '../i18n.ts'
 
 export const LESSON_SIZE = 5
 
@@ -80,9 +81,9 @@ export function sessionErrorTypes(entries: LessonEntry[]): { code: string; count
 
 export const END_REASON_TEXT: Record<EndReason, string> = {
   complete: '',
-  no_more: 'Hôm nay đã hết bài phù hợp cho lựa chọn này, nên lượt học dừng sớm.',
-  repeat: 'Hệ thống không còn bài mới cho lượt này (bài tiếp theo trùng bài vừa làm), nên lượt học dừng sớm.',
-  unavailable: 'Bài này hiện không mở được.',
+  no_more: tr('Hôm nay đã hết bài phù hợp cho lựa chọn này, nên lượt học dừng sớm.'),
+  repeat: tr('Hệ thống không còn bài mới cho lượt này (bài tiếp theo trùng bài vừa làm), nên lượt học dừng sớm.'),
+  unavailable: tr('Bài này hiện không mở được.'),
 }
 
 /** Đường dẫn cũ /learn?exercise=<id> → /lesson?exercise=<id>. */

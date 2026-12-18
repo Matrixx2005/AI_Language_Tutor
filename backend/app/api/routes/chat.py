@@ -5,6 +5,7 @@ from fastapi import APIRouter, Body, status
 
 from app.api.deps import LLM, CurrentUser, DbSession, Limits, RetrieverFor
 from app.core.config import get_settings
+from app.learning.display_names import lesson_name
 from app.retrieval.service import RAG_MODES
 from app.schemas.chat import ChatMessageCreate, ChatMessageRead, ChatSessionRead, ChatTurnRead, RagConfigRead
 from app.services import chat as chat_service
@@ -18,6 +19,16 @@ MESSAGE_EXAMPLES = {
 }
 
 
+
+def _read(row, user) -> ChatMessageRead:
+    """Tin nhắn cho giao diện. Nguồn lưu tên bài gốc trong DB nên đổi tên lúc đọc: tin cũ cũng hiện đúng."""
+    message = ChatMessageRead.model_validate(row)
+    language_code = user.profile.language_code if user.profile else "en"
+    for source in message.sources or []:
+        source.title = lesson_name(language_code, source.document_id, source.title)
+    return message
+
+
 @router.get("/rag-config", response_model=RagConfigRead)
 def rag_config(user: CurrentUser) -> RagConfigRead:
     """Chế độ trả lời mặc định của máy chủ và các chế độ được chọn (để giao diện hiển thị)."""
@@ -26,6 +37,7 @@ def rag_config(user: CurrentUser) -> RagConfigRead:
         default_mode=settings.rag_mode,
         modes=list(RAG_MODES),
         top_k=settings.rag_top_k,
+        show_picker=settings.rag_mode_picker,
     )
 
 
@@ -44,7 +56,7 @@ def list_sessions(user: CurrentUser, db: DbSession) -> list[ChatSessionRead]:
 @router.get("/sessions/{session_id}/messages", response_model=list[ChatMessageRead])
 def list_messages(session_id: uuid.UUID, user: CurrentUser, db: DbSession) -> list[ChatMessageRead]:
     """Lịch sử theo thứ tự thời gian, gồm cả lượt lỗi (status='error')."""
-    return [ChatMessageRead.model_validate(row) for row in chat_service.list_messages(db, user, session_id)]
+    return [_read(row, user) for row in chat_service.list_messages(db, user, session_id)]
 
 
 @router.post("/sessions/{session_id}/messages", response_model=ChatTurnRead)
@@ -63,9 +75,9 @@ def send_message(
         db, llm, user, session_id, data.content, limits, rag_mode=data.rag_mode, retriever_for=retriever_for,
         attempt_id=data.attempt_id, tutor_mode=data.tutor_mode,
     )
-    assistant = ChatMessageRead.model_validate(assistant_row)
+    assistant = _read(assistant_row, user)
     return ChatTurnRead(
-        user_message=ChatMessageRead.model_validate(user_row),
+        user_message=_read(user_row, user),
         assistant_message=assistant,
         has_citations=any(s.cited for s in assistant.sources or []),
         pii_redacted=bool(getattr(assistant_row, "_pii_redacted", False)),
@@ -74,4 +86,5 @@ def send_message(
         analysis=getattr(assistant_row, "_analysis", None),
         analysis_unstructured=bool(getattr(assistant_row, "_analysis_unstructured", False)),
         vocab_examples=getattr(assistant_row, "_vocab_examples", None),
+        vocab_word=getattr(assistant_row, "_vocab_word", None),
     )

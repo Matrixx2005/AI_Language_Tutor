@@ -16,11 +16,13 @@ from app.models.week10 import (
     DictationFlag,
     StoryPackAttempt,
     VocabProgress,
+    VocabQuiz,
+    VocabUserWord,
 )
 
 __all__ = [
     "ChatMessageRow", "ChatSession", "DailyPlanCompletion", "DailyPlanSnapshot", "DictationAttempt", "DictationFlag",
     "ErrorEvent", "ExamAttempt", "ExamPaper", "ExamQuestion", "Exercise", "ExerciseAttempt", "Feedback", "InviteCodeUsage", "LlmUsage",
     "ReviewItem", "StoryPackAttempt", "TopicMastery", "LearnerProfile", "PlacementResult",
-    "Question", "TeacherSession", "TeacherTurn", "User", "VocabProgress",
+    "Question", "TeacherSession", "TeacherTurn", "User", "VocabProgress", "VocabQuiz", "VocabUserWord",
 ]

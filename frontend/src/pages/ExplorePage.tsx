@@ -16,11 +16,12 @@ import { useTeacherFeature } from '../hooks/useFeatures'
 import { lessonPathForTopic } from '../lib/lessonSession'
 import type { KidsTopicItem, LessonRecommendationItem } from '../types'
 import { safeLessonTitle } from '../lib/progress'
+import { tr } from '../i18n.ts'
 
 /** null = đang kiểm tra (vẫn cho bấm); true = có nội dung; false = chưa có nội dung cho người này. */
 type Availability = boolean | null
 
-export const PREPARING = 'Đang chuẩn bị'
+export const PREPARING = tr('Đang chuẩn bị')
 
 interface Tile {
   id: string
@@ -41,8 +42,8 @@ function useContentAvailability() {
     let active = true
     const set = (fn: (v: Availability) => void) => (v: Availability) => { if (active) fn(v) }
     // Từ vựng: có thẻ mới/đến hạn, hoặc đã từng học (hết hạn mức hôm nay vẫn tính là có).
-    Promise.all([api.vocabSummary(), api.vocabNew(1)])
-      .then(([sum, fresh]) => set(setVocab)(sum.total_started > 0 || sum.due_today > 0 || fresh.length > 0))
+    api.vocabHome()
+      .then((home) => set(setVocab)(home.sets.length > 0 || home.summary.total_started > 0))
       .catch(() => set(setVocab)(null))
     api.dictationNext()
       .then(() => set(setDictation)(true))
@@ -79,14 +80,14 @@ export function ExplorePage() {
   }, [])
 
   const tiles: Tile[] = [
-    { id: 'topics', to: '/learn?section=path', title: 'Chủ điểm', desc: 'Đường học A1, A2, B1 — chọn bất kỳ chủ điểm.', Icon: Map, available: true },
-    { id: 'vocab', to: '/review?tab=vocab', title: 'Từ vựng', desc: 'Thẻ từ lật, nghe phát âm, ví dụ thật.', Icon: BookMarked, available: vocab },
-    { id: 'dictation', to: '/learn?tab=dictation', title: 'Chép chính tả', desc: 'Nghe câu tiếng Anh và chép lại.', Icon: Ear, available: dictation },
-    { id: 'packs', to: '/packs', title: 'Gói bài', desc: 'Truyện và hội thoại ngắn kèm câu đố.', Icon: BookOpenText, available: packs },
-    ...(exams !== null ? [{ id: 'exams', to: '/exams', title: 'Luyện đề', desc: 'Đề A1, A2, B1 — tự chọn trình độ.', Icon: ClipboardList, available: exams }] : []),
-    ...(teacher ? [{ id: 'teacher', to: '/teacher', title: 'Giáo viên ảo', desc: 'Nói chuyện theo tình huống.', Icon: GraduationCap, available: true as Availability }] : []),
-    { id: 'errors', to: '/errors', title: 'Lỗi của tôi', desc: 'Lỗi hay gặp và cách luyện lại.', Icon: SearchCheck, available: true },
-    { id: 'progress', to: '/dashboard', title: 'Tiến bộ', desc: 'Biểu đồ, chuỗi ngày, mục tiêu.', Icon: BarChart3, available: true },
+    { id: 'topics', to: '/learn?section=path', title: tr('Chủ điểm'), desc: tr('Đường học A1, A2, B1 — chọn bất kỳ chủ điểm.'), Icon: Map, available: true },
+    { id: 'vocab', to: '/vocab', title: tr('Từ vựng'), desc: tr('Bộ từ theo chủ đề, ôn đúng lúc sắp quên.'), Icon: BookMarked, available: vocab },
+    { id: 'dictation', to: '/learn?tab=dictation', title: tr('Chép chính tả'), desc: tr('Nghe câu tiếng Anh và chép lại.'), Icon: Ear, available: dictation },
+    { id: 'packs', to: '/packs', title: tr('Gói bài'), desc: tr('Truyện và hội thoại ngắn kèm câu đố.'), Icon: BookOpenText, available: packs },
+    ...(exams !== null ? [{ id: 'exams', to: '/exams', title: tr('Luyện đề'), desc: tr('Đề A1, A2, B1 — tự chọn trình độ.'), Icon: ClipboardList, available: exams }] : []),
+    ...(teacher ? [{ id: 'teacher', to: '/teacher', title: tr('Giáo viên ảo'), desc: tr('Nói chuyện theo tình huống.'), Icon: GraduationCap, available: true as Availability }] : []),
+    { id: 'errors', to: '/errors', title: tr('Lỗi của tôi'), desc: tr('Lỗi hay gặp và cách luyện lại.'), Icon: SearchCheck, available: true },
+    { id: 'progress', to: '/dashboard', title: tr('Tiến bộ'), desc: tr('Biểu đồ, chuỗi ngày, mục tiêu.'), Icon: BarChart3, available: true },
   ]
 
   return (
@@ -94,12 +95,12 @@ export function ExplorePage() {
       <header className="flex items-center gap-3">
         <Compass size={28} aria-hidden="true" className="accent-text" />
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight strong-text">Khám phá</h1>
-          <p className="text-sm muted-text">Mọi cách học thêm ở một chỗ.</p>
+          <h1 className="text-2xl font-semibold tracking-tight strong-text">{tr('Khám phá')}</h1>
+          <p className="text-sm muted-text">{tr('Mọi cách học thêm ở một chỗ.')}</p>
         </div>
       </header>
 
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Cách học thêm">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label={tr('Cách học thêm')}>
         {tiles.map(({ id, to, title, desc, Icon, available }) => (
           <li key={id} data-testid={`explore-tile-${id}`}>
             {available === false ? (

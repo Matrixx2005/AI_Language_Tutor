@@ -1,3 +1,4 @@
+import { tr } from '../i18n.ts'
 /**
  * Tuần 13 (B4 — sau đăng ký, sản phẩm, KHÔNG thuộc thí nghiệm): kiểu dữ liệu + hàm thuần cho Giáo viên ảo (bản chữ).
  * Nhãn lỗi là "gợi ý" vì danh mục lỗi chưa duyệt.
@@ -67,7 +68,7 @@ export function isInputLocked(state: Pick<TeacherSessionState, 'status' | 'turn_
 
 /** Chip sửa lỗi nhẹ nhàng (không dùng chữ "sai"). */
 export function correctionChipText(c: TeacherCorrection): string {
-  return `Nói tự nhiên hơn: “${c.right}”`
+  return tr('Nói tự nhiên hơn: “{0}”', c.right)
 }
 
 /** Nút "Luyện 5 câu" → phiên luyện đã có (/practice gọi POST /practice/sets). */
@@ -83,6 +84,6 @@ export function touchClass(age: AgeGroup | undefined): string {
 /** Phòng thủ phía giao diện: KHÔNG BAO GIỜ hiện chuỗi trông như JSON thô (backend đã chặn; đây là lớp thứ hai). */
 export function safeTeacherText(text: string): string {
   const t = (text || '').trim()
-  if (!t || /[{}[\]]|"\s*:\s*|"(reply|corrections|wrong|right|code)"/.test(t)) return 'Mình chưa nghe rõ, bạn nói lại giúp mình nhé!'
+  if (!t || /[{}[\]]|"\s*:\s*|"(reply|corrections|wrong|right|code)"/.test(t)) return tr('Mình chưa nghe rõ, bạn nói lại giúp mình nhé!')
   return t
 }

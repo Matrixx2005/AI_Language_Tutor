@@ -133,6 +133,8 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
 
     await screen.findByText(/Gia sư tiếng Anh · trình độ A2/)
     await screen.findByText(/Dùng "an" trước âm nguyên âm\./)
+    // Người học không thấy ô chọn kỹ thuật (hybrid/dense); máy tự chọn cách trả lời.
+    expect(screen.queryByLabelText('Chế độ trả lời')).toBeNull()
 
     // 1) Đổi cỡ chữ A+ -> lưu 1.1 vào localStorage & cập nhật --chat-scale
     fireEvent.click(screen.getByRole('button', { name: 'Tăng cỡ chữ' }))
@@ -162,9 +164,10 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
     expect(sendSpy).toHaveBeenCalledWith('s1', 'She go to school.', undefined, undefined, 'analyze_text')
     resolveSend?.({
       user_message: { message_id: 'u2', role: 'user', status: 'ok', content: 'She go to school.', created_at: '' },
-      assistant_message: { message_id: 'a2', role: 'assistant', status: 'ok', content: 'Sửa thành She goes to school.', sources: [], created_at: '' },
+      assistant_message: { message_id: 'a2', role: 'assistant', status: 'ok', content: 'Sửa thành She goes to school.', rag_mode: 'llm_only', sources: [], created_at: '' },
     })
     await screen.findByText('Sửa thành She goes to school.')
+    expect(screen.queryByText('AI trả lời, không dựa trên bài học cụ thể.')).toBeNull()
   })
 
   it('G7: ô soạn tin Chat thu gọn 1 dòng khi trống/chưa focus, mở rộng khi focus hoặc gõ và không vượt 3 dòng', async () => {
@@ -175,7 +178,7 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
     expect(composerRows('Line 1\nLine 2\nLine 3\nLine 4\nLine 5', false)).toBe(3)
 
     vi.spyOn(api, 'getMyProfile').mockResolvedValue({ current_level_code: 'A1' } as never)
-    vi.spyOn(api, 'getRagConfig').mockResolvedValue({ default_mode: 'llm_only', modes: ['llm_only', 'hybrid'] } as never)
+    vi.spyOn(api, 'getRagConfig').mockResolvedValue({ default_mode: 'llm_only', modes: ['llm_only', 'hybrid'], show_picker: true } as never)
     vi.spyOn(api, 'chatQuickReplies').mockResolvedValue({ tutor_mode: 'free_chat', quick_replies: [] })
     vi.spyOn(api, 'listChatSessions').mockResolvedValue([])
 

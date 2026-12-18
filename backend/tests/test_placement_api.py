@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.errors import AppError
+from app.learning.display_names import topic_name
 from app.models import LearnerProfile, PlacementResult, Question, User
 from app.services import placement as placement_service
 from app.services.question_bank import DEFAULT_PLACEMENT_FILE, QuestionBankError, load_questions, read_placement_file
@@ -163,7 +164,7 @@ def test_weak_groups_and_review_after_submit(client, register_and_login, bank, d
 
     assert result["score"] == 27 and result["suggested_level_code"] == "B1"
     assert [(g["level_code"], g["category"], g["correct"], g["total"]) for g in result["weak_groups"]] == [("A2", "grammar", 2, 5)]
-    assert set(result["missed_topics"]) == {q.topic for q in a2_grammar}
+    assert set(result["missed_topics"]) == {topic_name("en", q.topic) for q in a2_grammar}
     review = {item["question_id"]: item for item in result["review"]}
     for q in a2_grammar:  # sau khi nộp mới được xem đáp án và giải thích
         item = review[str(q.question_id)]

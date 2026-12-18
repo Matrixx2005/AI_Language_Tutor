@@ -2,6 +2,7 @@
  * Chào mừng + kiểm tra đầu vào (mẫu B + C). Logic thuần, không import, để chạy được bằng node --test.
  * Không có trường nào mới trên máy chủ: "đã ẩn lời nhắc" lưu trong localStorage theo user_id.
  */
+import { tr } from '../i18n.ts'
 
 export type AgeGroupLike = 'child' | 'teen' | 'adult' | null | undefined
 
@@ -24,9 +25,9 @@ export const LEVEL_EXAMPLES: Record<string, string> = {
 
 /** Nhãn ngắn trên thẻ chọn bậc (mẫu Main); bậc lạ dùng tên tiếng Việt trong cấu hình ngôn ngữ. */
 export const LEVEL_SHORT_LABELS: Record<string, string> = {
-  A1: 'Mới bắt đầu',
-  A2: 'Giao tiếp đơn giản',
-  B1: 'Khá tự tin',
+  A1: tr('Mới bắt đầu'),
+  A2: tr('Giao tiếp đơn giản'),
+  B1: tr('Khá tự tin'),
 }
 
 export const UNKNOWN_LEVEL = '?'
@@ -46,17 +47,17 @@ export function allowedStep(requested: number, reached: number): number {
 
 /** Mục tiêu (mẫu MucTieu). Lưu vào learning_goal (chữ tự do sẵn có) bằng nhãn tiếng Việt. */
 export const GOAL_OPTIONS = [
-  { label: 'Giao tiếp', hint: 'hằng ngày' },
-  { label: 'Du lịch', hint: 'hỏi đường, gọi món' },
-  { label: 'Học ở trường', hint: 'ngữ pháp, bài thi' },
-  { label: 'Công việc', hint: 'email, họp ngắn' },
+  { label: tr('Giao tiếp'), hint: tr('hằng ngày') },
+  { label: tr('Du lịch'), hint: tr('hỏi đường, gọi món') },
+  { label: tr('Học ở trường'), hint: tr('ngữ pháp, bài thi') },
+  { label: tr('Công việc'), hint: tr('email, họp ngắn') },
 ] as const
 
 /** Mục tiêu mỗi ngày (mẫu MoiNgay). Lưu vào daily_goal (1–50). */
 export const DAILY_OPTIONS = [
-  { value: 5, label: 'Nhẹ nhàng' },
-  { value: 10, label: 'Đều đặn' },
-  { value: 20, label: 'Quyết tâm' },
+  { value: 5, label: tr('Nhẹ nhàng') },
+  { value: 10, label: tr('Đều đặn') },
+  { value: 20, label: tr('Quyết tâm') },
 ] as const
 
 /** Lựa chọn người dùng đã CHẠM vào trong lượt chào mừng này (chưa chạm = không ghi đè giá trị cũ). */
@@ -113,11 +114,11 @@ export function profilePatch(choices: WelcomeChoices, profile: ProfileLike): { c
 export function summaryChips(choices: WelcomeChoices, profile: ProfileLike): string[] {
   const chips: string[] = []
   const level = choices.level ?? profile.current_level_code
-  chips.push(level === UNKNOWN_LEVEL ? 'Chưa biết trình độ' : `Trình độ ${level}`)
+  chips.push(level === UNKNOWN_LEVEL ? tr('Chưa biết trình độ') : tr('Trình độ {0}', level))
   const goal = choices.goal ?? profile.learning_goal
   if (goal) chips.push(goal)
   const daily = choices.daily ?? profile.daily_goal
-  if (daily) chips.push(`${daily} bài/ngày`)
+  if (daily) chips.push(tr('{0} bài/ngày', daily))
   return chips
 }
 

@@ -19,7 +19,7 @@ GLOSSES = {
 
 
 @pytest.mark.parametrize("show_unreviewed", [False, True])
-def test_vocab_due_count_matches_visible_due_cards(client, register_and_login, db_session, monkeypatch, show_unreviewed):
+def test_vocab_due_count_matches_visible_due_cards(client, register_and_login, db_session, monkeypatch, show_unreviewed, topics_unreviewed):
     patched = get_settings().model_copy(update={"show_unreviewed_content": show_unreviewed, "show_unreviewed_content_adults": False})
     monkeypatch.setattr("app.services.week10.get_settings", lambda: patched)
     monkeypatch.setattr(week10, "load_vocab_glosses", lambda *a, **k: GLOSSES)

@@ -6,16 +6,19 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from app.core.config import PROJECT_ROOT
+from app.core.config import PROJECT_ROOT, get_settings
+from app.i18n import is_en
+from app.learning.display_names import lesson_name
 from app.retrieval.corpus import load_lessons
 
 DRAFT_CARDS_PATH = PROJECT_ROOT / "data" / "extended" / "lesson_cards_draft.json"
+EXAMPLES_PATH = PROJECT_ROOT / "data" / "extended" / "lesson_card_examples_v1.json"
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 
 
-@lru_cache(maxsize=2)
-def _load_approved_drafts(path: Path = DRAFT_CARDS_PATH) -> dict[str, dict]:
-    """Chỉ nạp bản thảo LLM đã được duyệt (`review_status == 'approved'`); bản chưa duyệt bỏ qua."""
+@lru_cache(maxsize=4)
+def _load_approved_drafts(path: Path = DRAFT_CARDS_PATH, *, include_unreviewed: bool = False) -> dict[str, dict]:
+    """Chỉ nạp bản thảo đã được duyệt (`review_status == 'approved'`); bản chưa duyệt chỉ khi SHOW_UNREVIEWED_CONTENT."""
     if not path.is_file():
         return {}
     try:
@@ -26,10 +29,37 @@ def _load_approved_drafts(path: Path = DRAFT_CARDS_PATH) -> dict[str, dict]:
         return {
             str(it["lesson_id"]): it
             for it in items
-            if isinstance(it, dict) and it.get("lesson_id") and it.get("review_status") == "approved"
+            if isinstance(it, dict) and it.get("lesson_id")
+            and (include_unreviewed or it.get("review_status") == "approved")
         }
     except (OSError, ValueError, TypeError):
         return {}
+
+
+@lru_cache(maxsize=4)
+def _load_examples(path: Path = EXAMPLES_PATH, *, include_unreviewed: bool = False) -> dict[str, list[dict[str, str]]]:
+    """Ví dụ Anh–Việt soạn sẵn theo bài (duyệt bằng scripts/lesson_examples_xlsx.py).
+
+    Chỉ câu `approved`; câu `unreviewed` chỉ khi SHOW_UNREVIEWED_CONTENT; câu `rejected` không bao giờ.
+    """
+    if not path.is_file():
+        return {}
+    try:
+        items = json.loads(path.read_text(encoding="utf-8")).get("examples", [])
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
+    allowed = {"approved", "unreviewed"} if include_unreviewed else {"approved"}
+    out: dict[str, list[dict[str, str]]] = {}
+    for it in items:
+        if isinstance(it, dict) and it.get("lesson_id") and it.get("en") and it.get("review_status") in allowed:
+            out.setdefault(str(it["lesson_id"]), []).append({"en": str(it["en"]), "vi": str(it.get("vi") or "")})
+    return out
+
+
+def lesson_examples(lesson_id: str) -> list[dict[str, str]]:
+    """Tối đa 3 ví dụ đã duyệt của bài; giao diện tiếng Anh không kèm bản dịch tiếng Việt."""
+    found = _load_examples(EXAMPLES_PATH, include_unreviewed=get_settings().show_unreviewed_content).get(lesson_id, [])[:3]
+    return [{"en": e["en"], "vi": "" if is_en() else e["vi"]} for e in found]
 
 
 def _short_sentences(text: str, max_sentences: int = 2) -> str:
@@ -47,12 +77,15 @@ def build_quick_lesson_card(lesson_id: str, lang: str = "en") -> dict | None:
     if lesson is None:
         return None
 
-    approved = _load_approved_drafts().get(lesson_id)
-    if approved:
+    title = lesson_name(lang, lesson_id, lesson.title)
+    # Bản thảo là tiếng Việt; giao diện tiếng Anh đọc thẳng corpus (vốn là tiếng Anh).
+    approved = None if is_en() else _load_approved_drafts(
+        include_unreviewed=get_settings().show_unreviewed_content).get(lesson_id)
+    if approved and approved.get("examples"):
         return {
             "lesson_id": lesson_id,
             "level": lesson.level,
-            "title": str(approved.get("title_vi") or lesson.title),
+            "title": str(approved.get("title_vi") or title),
             "explanation_vi": str(approved["explanation_vi"]),
             "examples": list(approved.get("examples", []))[:3],
             "memory_tip_vi": str(approved.get("memory_tip_vi") or ""),
@@ -70,8 +103,10 @@ def build_quick_lesson_card(lesson_id: str, lang: str = "en") -> dict | None:
         str(raw_doc.get("summary_vi") or raw_doc.get("explanation_vi") or raw_doc.get("content") or lesson.title),
         max_sentences=2,
     )
+    if approved:  # bản thảo chỉ có lời giải thích: giữ ví dụ và mẹo nhớ dựng từ corpus
+        explanation = str(approved["explanation_vi"])
     if not explanation:
-        explanation = f"Bài học ngắn giúp bạn nắm chắc chủ điểm {lesson.title} ở mức {lesson.level}."
+        explanation = f"Bài học ngắn giúp bạn nắm chắc chủ điểm {title} ở mức {lesson.level}."
 
     raw_examples = raw_doc.get("examples") or []
     examples: list[dict[str, str]] = []
@@ -83,18 +118,22 @@ def build_quick_lesson_card(lesson_id: str, lang: str = "en") -> dict | None:
                 examples.append({"en": en, "vi": vi})
         elif isinstance(ex, str) and ex.strip():
             examples.append({"en": ex.strip(), "vi": ""})
+    if not examples:  # corpus không có trường ví dụ riêng: dùng ví dụ soạn sẵn đã duyệt
+        examples = lesson_examples(lesson_id)
 
     raw_mistakes = raw_doc.get("common_mistakes") or []
     tip = ""
     if raw_mistakes and isinstance(raw_mistakes[0], dict):
         tip = _short_sentences(str(raw_mistakes[0].get("explanation_vi") or raw_mistakes[0].get("note") or ""), 1)
-    if not tip:
-        tip = f"Đọc to 3 ví dụ trên rồi thử đặt 1 câu ngắn của riêng bạn về {lesson.title} nhé!"
+    if not tip and examples:
+        tip = f"Đọc to 3 ví dụ trên rồi thử đặt 1 câu ngắn của riêng bạn về {title} nhé!"
+    elif not tip:  # bài chưa có ví dụ soạn sẵn: đừng nhắc tới "ví dụ trên"
+        tip = f"Thử đặt 1 câu ngắn của riêng bạn về {title} nhé!"
 
     return {
         "lesson_id": lesson_id,
         "level": lesson.level,
-        "title": lesson.title,
+        "title": title,
         "explanation_vi": explanation,
         "examples": examples,
         "memory_tip_vi": tip,

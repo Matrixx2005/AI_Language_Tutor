@@ -3,6 +3,7 @@
  * không chỉ dựa vào màu (cột "đúng" có hoa văn sọc khác cột "đã làm").
  */
 import { barHeights, masteryLabel, percent, safeLessonTitle, shortDate } from '../lib/progress'
+import { tr } from '../i18n.ts'
 
 export function ActivityChart({ data }: { data: { date: string; attempts: number; correct: number }[] }) {
   const H = 80
@@ -13,7 +14,7 @@ export function ActivityChart({ data }: { data: { date: string; attempts: number
   const w = 100 / Math.max(1, data.length)
   return (
     <figure className="space-y-2">
-      <figcaption className="text-sm muted-text">14 ngày gần nhất: tổng {total} bài. Cột nhạt = số bài đã làm, cột sọc đậm = số bài đúng.</figcaption>
+      <figcaption className="text-sm muted-text">{tr('14 ngày gần nhất: tổng {0} bài. Cột nhạt = số bài đã làm, cột sọc đậm = số bài đúng.', total)}</figcaption>
       <svg viewBox={`0 0 100 ${H + 12}`} preserveAspectRatio="none" className="h-32 w-full" aria-hidden="true" focusable="false">
         <defs>
           <pattern id="stripe" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -29,13 +30,13 @@ export function ActivityChart({ data }: { data: { date: string; attempts: number
         <line x1="0" x2="100" y1={H} y2={H} stroke="var(--base-border)" strokeWidth="0.3" />
       </svg>
       <div data-testid="activity-axis-labels" className="flex justify-between text-xs muted-text" aria-hidden="true">
-        <span>{data[0] ? shortDate(data[0].date) : ''}</span><span>Hôm nay</span>
+        <span>{data[0] ? shortDate(data[0].date) : ''}</span><span>{tr('Hôm nay')}</span>
       </div>
       <details className="text-sm">
-        <summary className="min-h-11 cursor-pointer py-3 font-medium accent-text">Xem dạng bảng</summary>
+        <summary className="min-h-11 cursor-pointer py-3 font-medium accent-text">{tr('Xem dạng bảng')}</summary>
         <table className="mt-2 w-full text-left text-sm">
-          <caption className="sr-only">Số bài làm và số bài đúng theo ngày</caption>
-          <thead><tr><th scope="col" className="py-1">Ngày</th><th scope="col">Đã làm</th><th scope="col">Đúng</th></tr></thead>
+          <caption className="sr-only">{tr('Số bài làm và số bài đúng theo ngày')}</caption>
+          <thead><tr><th scope="col" className="py-1">{tr('Ngày')}</th><th scope="col">{tr('Đã làm')}</th><th scope="col">{tr('Đúng')}</th></tr></thead>
           <tbody>{data.map((d) => <tr key={d.date}><td className="py-0.5">{shortDate(d.date)}</td><td>{d.attempts}</td><td>{d.correct}</td></tr>)}</tbody>
         </table>
       </details>
@@ -45,7 +46,7 @@ export function ActivityChart({ data }: { data: { date: string; attempts: number
 
 export function MasteryList({ items }: { items: { document_id: string; title: string; level: string; mastery: number }[] }) {
   return (
-    <ul className="space-y-3" aria-label="Mức thành thạo theo chủ đề">
+    <ul className="space-y-3" aria-label={tr('Mức thành thạo theo chủ đề')}>
       {items.map((m) => {
         const l = masteryLabel(m.mastery)
         return (

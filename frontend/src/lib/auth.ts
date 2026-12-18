@@ -2,6 +2,7 @@
  * Logic THUẦN cho trang Đăng nhập / Tạo tài khoản (Tuần 8 UI).
  * Không phụ thuộc React/DOM — kiểm thử trực tiếp bằng node:test.
  */
+import { tr } from '../i18n.ts'
 
 export type AuthMode = 'login' | 'register'
 export const AUTH_MODES: readonly AuthMode[] = ['login', 'register'] as const
@@ -11,10 +12,10 @@ export const PASSWORD_MIN_LENGTH = 8
 export const PASSWORD_MAX_LENGTH = 128
 
 /** Câu thông báo chung cho lỗi đăng nhập — KHÔNG lộ riêng email hay mật khẩu sai. */
-export const GENERIC_LOGIN_ERROR = 'Email hoặc mật khẩu chưa đúng. Vui lòng kiểm tra lại.'
+export const GENERIC_LOGIN_ERROR = tr('Email hoặc mật khẩu chưa đúng. Vui lòng kiểm tra lại.')
 /** Câu thông báo chung cho lỗi mã mời — không lộ chi tiết trạng thái mã. */
-export const GENERIC_INVITE_ERROR = 'Mã mời không hợp lệ hoặc đã hết lượt sử dụng.'
-export const SERVER_OFFLINE_TITLE = 'Máy chủ demo đang tắt, thử lại sau'
+export const GENERIC_INVITE_ERROR = tr('Mã mời không hợp lệ hoặc đã hết lượt sử dụng.')
+export const SERVER_OFFLINE_TITLE = tr('Máy chủ demo đang tắt, thử lại sau')
 
 export function parseAuthMode(value: string | null | undefined, fallback: AuthMode = 'login'): AuthMode {
   return value === 'register' ? 'register' : value === 'login' ? 'login' : fallback
@@ -61,25 +62,25 @@ export interface PasswordCheck {
  */
 export function evaluatePasswordStrength(password: string, email: string): PasswordCheck {
   if (!password) {
-    return { lengthOk: false, maxLengthOk: true, differsFromEmail: true, valid: false, score: 0, label: 'Nhập mật khẩu từ 8 đến 128 ký tự' }
+    return { lengthOk: false, maxLengthOk: true, differsFromEmail: true, valid: false, score: 0, label: tr('Nhập mật khẩu từ 8 đến 128 ký tự') }
   }
   const lengthOk = password.length >= PASSWORD_MIN_LENGTH
   const maxLengthOk = password.length <= PASSWORD_MAX_LENGTH
   const normalizedEmail = email.trim().toLowerCase()
   const differsFromEmail = !normalizedEmail || password.trim().toLowerCase() !== normalizedEmail
   if (!maxLengthOk) {
-    return { lengthOk, maxLengthOk, differsFromEmail, valid: false, score: 1, label: `Tối đa ${PASSWORD_MAX_LENGTH} ký tự` }
+    return { lengthOk, maxLengthOk, differsFromEmail, valid: false, score: 1, label: tr('Tối đa {0} ký tự', PASSWORD_MAX_LENGTH) }
   }
   if (!differsFromEmail) {
-    return { lengthOk, maxLengthOk, differsFromEmail, valid: false, score: 1, label: 'Mật khẩu không được trùng với email' }
+    return { lengthOk, maxLengthOk, differsFromEmail, valid: false, score: 1, label: tr('Mật khẩu không được trùng với email') }
   }
   if (!lengthOk) {
-    return { lengthOk, maxLengthOk, differsFromEmail, valid: false, score: 1, label: `Cần ít nhất ${PASSWORD_MIN_LENGTH} ký tự (${password.length}/${PASSWORD_MIN_LENGTH})` }
+    return { lengthOk, maxLengthOk, differsFromEmail, valid: false, score: 1, label: tr('Cần ít nhất {0} ký tự ({1}/{2})', PASSWORD_MIN_LENGTH, password.length, PASSWORD_MIN_LENGTH) }
   }
   if (password.length >= 12) {
-    return { lengthOk, maxLengthOk, differsFromEmail, valid: true, score: 3, label: 'Đạt yêu cầu (mật khẩu dài)' }
+    return { lengthOk, maxLengthOk, differsFromEmail, valid: true, score: 3, label: tr('Đạt yêu cầu (mật khẩu dài)') }
   }
-  return { lengthOk, maxLengthOk, differsFromEmail, valid: true, score: 2, label: 'Đạt yêu cầu' }
+  return { lengthOk, maxLengthOk, differsFromEmail, valid: true, score: 2, label: tr('Đạt yêu cầu') }
 }
 
 /** Đọc giá trị cookie theo tên từ chuỗi `document.cookie` (hàm thuần để test CSRF header). */
@@ -164,7 +165,7 @@ export function mapAuthError(mode: AuthMode, err: AuthErrorLike): AuthErrorView 
     return {
       serverDown: false,
       rateLimited: false,
-      formError: 'Không thể tạo tài khoản với email này. Hãy kiểm tra lại hoặc chuyển sang Đăng nhập.',
+      formError: tr('Không thể tạo tài khoản với email này. Hãy kiểm tra lại hoặc chuyển sang Đăng nhập.'),
       fieldErrors: {},
     }
   }
@@ -177,9 +178,9 @@ export function mapAuthError(mode: AuthMode, err: AuthErrorLike): AuthErrorView 
     return {
       serverDown: false,
       rateLimited: false,
-      formError: fieldErrors.invite_code ? GENERIC_INVITE_ERROR : (err.message || 'Vui lòng kiểm tra lại thông tin đã nhập.'),
+      formError: fieldErrors.invite_code ? GENERIC_INVITE_ERROR : (err.message || tr('Vui lòng kiểm tra lại thông tin đã nhập.')),
       fieldErrors,
     }
   }
-  return { serverDown: false, rateLimited: false, formError: err.message || 'Tạo tài khoản chưa thành công. Vui lòng thử lại.', fieldErrors: {} }
+  return { serverDown: false, rateLimited: false, formError: err.message || tr('Tạo tài khoản chưa thành công. Vui lòng thử lại.'), fieldErrors: {} }
 }

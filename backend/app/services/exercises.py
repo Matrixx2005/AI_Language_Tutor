@@ -21,6 +21,8 @@ from app.core.limits import AppLimits, local_day_bounds, log_rejection, rate_lim
 from app.core.prompts import render_prompt
 from app.exercises.analysis import AttemptFact, Candidate, ErrorFact, choose_next, summarize
 from app.exercises.grading import GraderOutput, LlmGrade, clean_answer, finalize_llm_grade, grade_without_llm
+from app.i18n import GRADER_ENGLISH, is_en, llm_note
+from app.learning.display_names import lesson_name, localize_explanation, localize_topic_phrase, topic_name
 from app.llm.errors import LLMError
 from app.llm.safety import redact_pii_checked
 from app.llm.service import LLMService
@@ -64,6 +66,14 @@ FORBIDDEN_PUBLIC_PROMPT_KEYS: frozenset[str] = frozenset({
 })
 
 
+def public_prompt(ex: Exercise) -> dict:
+    """prompt_payload an toàn, với tên chủ đề trong gợi ý đã đổi sang tiếng Việt."""
+    prompt = sanitize_public_prompt(ex.prompt_payload)
+    if isinstance(prompt.get("hint_vi"), str):
+        prompt["hint_vi"] = localize_topic_phrase(ex.language_code, prompt["hint_vi"])
+    return prompt
+
+
 def sanitize_public_prompt(payload: dict | None) -> dict:
     """Lọc sạch mọi khóa đáp án/giải thích khỏi prompt_payload trước khi trả về trình duyệt."""
     if not isinstance(payload, dict):
@@ -75,16 +85,9 @@ def public_exercise(ex: Exercise) -> dict:
     """Phần công khai của bài tập — tuyệt đối không có answer_key/explanation/wrong_index."""
     return {
         "exercise_id": ex.exercise_id, "language_code": ex.language_code, "level_code": ex.level_code,
-        "exercise_type": ex.exercise_type, "document_id": ex.document_id, "topic": ex.topic,
-        "prompt": sanitize_public_prompt(ex.prompt_payload), "review_status": ex.review_status,
+        "exercise_type": ex.exercise_type, "document_id": ex.document_id, "topic": topic_name(ex.language_code, ex.topic),
+        "prompt": public_prompt(ex), "review_status": ex.review_status,
     }
-
-
-def _lesson_title(language_code: str, document_id: str) -> str:
-    try:
-        return next((x.title for x in load_lessons(language_code) if x.document_id == document_id), document_id)
-    except Exception:
-        return document_id
 
 
 def is_kids_topic_exercise_allowed(ex: Exercise, *, show_unreviewed_content: bool) -> bool:
@@ -101,7 +104,8 @@ def solution(ex: Exercise) -> dict:
     """Đáp án + giải thích + bài học nguồn — CHỈ dùng sau khi người học đã nộp."""
     key = ex.answer_key or {}
     if ex.exercise_type == "true_false":
-        shown = ["Đúng" if str(key.get("answer", "")).lower() == "true" else "Sai"]
+        is_true = str(key.get("answer", "")).lower() == "true"
+        shown = [("True" if is_true else "False") if is_en() else ("Đúng" if is_true else "Sai")]
     elif ex.exercise_type == "listen_choose":
         shown = [key.get("answer")]
     elif ex.exercise_type == "match_pairs":
@@ -111,8 +115,8 @@ def solution(ex: Exercise) -> dict:
     else:
         shown = {"mcq": lambda: [key.get("answer")], "translate_vi_en": lambda: [key.get("reference")]}.get(
             ex.exercise_type, lambda: list(key.get("accepted", [])))()
-    return {"correct_answers": [str(a) for a in shown if a], "explanation": ex.explanation,
-            "source": {"document_id": ex.document_id, "title": _lesson_title(ex.language_code, ex.document_id)}}
+    return {"correct_answers": [str(a) for a in shown if a], "explanation": localize_explanation(ex.language_code, ex.explanation),
+            "source": {"document_id": ex.document_id, "title": lesson_name(ex.language_code, ex.document_id)}}
 
 
 def attempt_view(attempt: ExerciseAttempt, ex: Exercise) -> dict:
@@ -121,7 +125,7 @@ def attempt_view(attempt: ExerciseAttempt, ex: Exercise) -> dict:
         "graded_by": attempt.graded_by, "is_correct": attempt.is_correct, "score": attempt.score,
         "feedback": attempt.feedback or {}, "error_types": attempt.error_types or [], "created_at": attempt.created_at,
         "answer": attempt.answer,
-        "exercise_type": ex.exercise_type, "document_id": ex.document_id, "prompt": sanitize_public_prompt(ex.prompt_payload),
+        "exercise_type": ex.exercise_type, "document_id": ex.document_id, "prompt": public_prompt(ex),
         # C0.2: đáp án/giải thích CHỈ khi đã chấm xong (bài 'pending' có thể còn đang chờ AI chấm).
         "solution": solution(ex) if attempt.grading_status == "graded" else None,
     }
@@ -213,7 +217,7 @@ def build_grader_request(ex_type: str, payload: dict, key: dict, level_code: str
                            rubric="; ".join(key.get("rubric", [])) or "Correct the single error; keep the meaning.",
                            error_types=", ".join(config.error_type_ids),
                            answer=clean_answer(answer))  # template đặt bài làm giữa <<<BAI_LAM>>> … <<<HET_BAI_LAM>>>
-    return LLMRequest(system_prompt=prompt, messages=(ChatMessage("user", "Grade the answer."),),
+    return LLMRequest(system_prompt=prompt + llm_note(GRADER_ENGLISH), messages=(ChatMessage("user", "Grade the answer."),),
                       response_schema=GraderOutput, max_output_tokens=1024)
 
 

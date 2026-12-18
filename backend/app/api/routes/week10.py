@@ -37,9 +37,10 @@ def vocab_new(
     user: CurrentUser,
     db: DbSession,
     limit: Annotated[int | None, Query(ge=1, le=20)] = None,
+    set_id: Annotated[str | None, Query(max_length=40)] = None,
 ) -> list[dict]:
-    """Lấy thẻ từ vựng mới (≤ giới hạn ngày), mỗi từ có ≥ 1 ví dụ Tatoeba đã lọc."""
-    return svc.get_new_vocab_cards(db, user, limit=limit)
+    """Lấy từ mới (≤ giới hạn ngày), theo một bộ hoặc từ thông dụng; mỗi từ có nghĩa và ví dụ."""
+    return svc.get_new_vocab_cards(db, user, limit=limit, set_id=set_id)
 
 
 @router.get("/vocab/due")

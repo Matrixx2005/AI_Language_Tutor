@@ -31,6 +31,8 @@ import { useBuddy } from '../lib/buddy'
 import { afterRegisterPath } from '../lib/onboarding'
 import { IDLE_LONG_MS, REACTION_MS } from '../lib/mascot'
 import { formatWait } from '../lib/time'
+import { LanguageSelect } from '../components/LanguageSelect'
+import { tr } from '../i18n.ts'
 
 function BlockTower({ side }: { side: 'left' | 'right' }) {
   const colors = side === 'left'
@@ -130,14 +132,14 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
           : 'idle'
 
   const buddyBubble = authEvent === 'success'
-    ? 'Vào lớp thôi nào!'
+    ? tr('Vào lớp thôi nào!')
     : authEvent === 'error'
-      ? 'Không sao đâu, mình kiểm tra lại thông tin một chút nhé!'
+      ? tr('Không sao đâu, mình kiểm tra lại thông tin một chút nhé!')
       : passwordFocused && !showPassword
-        ? 'Mình che mắt lại rồi, bạn cứ yên tâm nhập mật khẩu nhé!'
+        ? tr('Mình che mắt lại rồi, bạn cứ yên tâm nhập mật khẩu nhé!')
         : idle
-          ? 'Khi nào sẵn sàng thì vào học cùng mình nhé!'
-          : `Chào bạn nhỏ! Mình là ${buddy.name}. Cùng xếp từng khối tiếng Anh nào!`
+          ? tr('Khi nào sẵn sàng thì vào học cùng mình nhé!')
+          : tr('Chào bạn nhỏ! Mình là {0}. Cùng xếp từng khối tiếng Anh nào!', buddy.name)
 
   function switchMode(next: AuthMode, moveFocus = false, nextPath?: string) {
     if (next === mode && !nextPath) return
@@ -184,12 +186,12 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
     if (mode === 'register') {
       const localErrors: Record<string, string> = {}
       if (!passwordCheck.valid) localErrors.password = passwordCheck.label
-      if (!ageGroup) localErrors.age_group = 'Bạn chọn giúp mình chế độ Người lớn hay Bé để bắt đầu học phù hợp nhé.'
+      if (!ageGroup) localErrors.age_group = tr('Bạn chọn giúp mình chế độ Người lớn hay Bé để bắt đầu học phù hợp nhé.')
       if (inviteRequired && !inviteCode.trim()) localErrors.invite_code = GENERIC_INVITE_ERROR
-      if (!consent) localErrors.consent = 'Bạn cần đồng ý với chính sách riêng tư để tạo tài khoản.'
+      if (!consent) localErrors.consent = tr('Bạn cần đồng ý với chính sách riêng tư để tạo tài khoản.')
       if (Object.keys(localErrors).length > 0) {
         setFieldErrors(localErrors)
-        setFormError('Vui lòng kiểm tra lại các mục được đánh dấu.')
+        setFormError(tr('Vui lòng kiểm tra lại các mục được đánh dấu.'))
         setAuthEvent('error')
         return
       }
@@ -213,7 +215,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
         setPassword('')
         setAgeGroup('')
         setInviteCode('')
-        setStatusNotice('Tài khoản đã được tạo! Hãy đăng nhập để chọn bạn đồng hành và vào học.')
+        setStatusNotice(tr('Tài khoản đã được tạo! Hãy đăng nhập để chọn bạn đồng hành và vào học.'))
         // Người lớn/teen: /welcome (chọn bậc → bạn đồng hành → mời kiểm tra). Bé: chọn bạn đồng hành rồi vào học.
         switchMode('login', false, nextPath)
       }
@@ -254,6 +256,8 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
         <div className="h-9 w-28 rounded-full bg-white/85 shadow-sm" />
       </div>
 
+      <div className="relative z-10 flex justify-end px-4 pt-3"><LanguageSelect /></div>
+
       <BlockTower side="left" />
       <BlockTower side="right" />
 
@@ -266,7 +270,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                 kind={buddy.kind}
                 color={buddy.color}
                 size={narrow ? 148 : 220}
-                title={`Bạn đồng hành ${buddy.name}`}
+                title={tr('Bạn đồng hành {0}', buddy.name)}
               />
             </div>
             <SpeechBubble live className="max-w-md text-base sm:text-lg">
@@ -275,9 +279,9 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
           </section>
 
           {/* Cột phải: Thẻ trắng có núm */}
-          <BrickCard studs className="auth-form-card" as="section" aria-label="Đăng nhập hoặc tạo tài khoản">
+          <BrickCard studs className="auth-form-card" as="section" aria-label={tr('Đăng nhập hoặc tạo tài khoản')}>
             <div className="p-5 sm:p-8 space-y-5">
-              <div className="auth-tablist" role="tablist" aria-label="Chế độ tài khoản">
+              <div className="auth-tablist" role="tablist" aria-label={tr('Chế độ tài khoản')}>
                 <button
                   ref={loginTabRef}
                   type="button"
@@ -287,7 +291,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                   onClick={() => switchMode('login')}
                   onKeyDown={onTabKeyDown}
                 >
-                  Đăng nhập
+                  {tr('Đăng nhập')}
                 </button>
                 <button
                   ref={registerTabRef}
@@ -298,18 +302,18 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                   onClick={() => switchMode('register')}
                   onKeyDown={onTabKeyDown}
                 >
-                  Tạo tài khoản
+                  {tr('Tạo tài khoản')}
                 </button>
               </div>
 
               <div>
                 <h1 className="text-3xl font-extrabold tracking-tight text-[var(--base-text)]">
-                  {mode === 'login' ? 'Vào lớp học thôi!' : 'Tạo tài khoản mới'}
+                  {mode === 'login' ? tr('Vào lớp học thôi!') : tr('Tạo tài khoản mới')}
                 </h1>
                 <p className="mt-1 text-base text-[var(--base-muted)]">
                   {mode === 'login'
-                    ? 'Nhập email và mật khẩu để gặp bạn đồng hành của bạn.'
-                    : 'Chỉ cần email và mật khẩu để bắt đầu xếp từng khối tiếng Anh.'}
+                    ? tr('Nhập email và mật khẩu để gặp bạn đồng hành của bạn.')
+                    : tr('Chỉ cần email và mật khẩu để bắt đầu xếp từng khối tiếng Anh.')}
                 </p>
               </div>
 
@@ -318,11 +322,11 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                   <WifiOff size={32} className="mx-auto text-[var(--wrong-text)]" aria-hidden="true" />
                   <p className="text-lg font-extrabold text-[var(--wrong-text)]">{SERVER_OFFLINE_TITLE}</p>
                   <p className="text-sm text-[var(--base-text)]">
-                    Máy chủ học tập đang tạm nghỉ hoặc chưa bật. Hãy thử kiểm tra lại sau giây lát.
+                    {tr('Máy chủ học tập đang tạm nghỉ hoặc chưa bật. Hãy thử kiểm tra lại sau giây lát.')}
                   </p>
                   <BrickButton variant="orange" onClick={() => void loadConfig()} disabled={checkingHealth}>
                     <RefreshCw size={18} aria-hidden="true" className={checkingHealth ? 'animate-spin' : ''} />
-                    {checkingHealth ? 'Đang kiểm tra…' : 'Thử lại'}
+                    {checkingHealth ? tr('Đang kiểm tra…') : tr('Thử lại')}
                   </BrickButton>
                 </div>
               ) : (
@@ -338,7 +342,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                       <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
                       <span>
                         {formError}
-                        {waiting ? ` (thử lại sau ${formatWait(countdown.remaining)})` : ''}
+                        {waiting ? tr(' (thử lại sau {0})', formatWait(countdown.remaining)) : ''}
                       </span>
                     </div>
                   )}
@@ -368,7 +372,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
 
                   <div>
                     <label htmlFor={pwId} className="block text-base font-extrabold text-[var(--base-text)]">
-                      Mật khẩu
+                      {tr('Mật khẩu')}
                     </label>
                     <div className="relative mt-1.5 flex items-center">
                       <input
@@ -383,13 +387,13 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                         onBlur={() => setPasswordFocused(false)}
                         onChange={(e) => setPassword(e.target.value)}
                         aria-invalid={fieldErrors.password ? true : undefined}
-                        placeholder="Ít nhất 8 ký tự"
+                        placeholder={tr('Ít nhất 8 ký tự')}
                         className="auth-input mt-0 pr-14"
                       />
                       <button
                         type="button"
                         className="auth-eye-button"
-                        aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                        aria-label={showPassword ? tr('Ẩn mật khẩu') : tr('Hiện mật khẩu')}
                         aria-pressed={showPassword}
                         onClick={() => setShowPassword((v) => !v)}
                       >
@@ -417,12 +421,12 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                       aria-describedby={fieldErrors.age_group ? ageErrId : undefined}
                     >
                       <p id={ageLabelId} className="block text-base font-extrabold text-[var(--base-text)]">
-                        Ai sẽ dùng tài khoản này?
+                        {tr('Ai sẽ dùng tài khoản này?')}
                       </p>
                       <div className="mt-1.5 grid grid-cols-2 gap-2.5">
                         {([
-                          { id: 'adult', label: 'Người lớn', testId: 'register-age-adult' },
-                          { id: 'child', label: 'Bé', testId: 'register-age-child' },
+                          { id: 'adult', label: tr('Người lớn'), testId: 'register-age-adult' },
+                          { id: 'child', label: tr('Bé'), testId: 'register-age-child' },
                         ] as const).map((opt) => {
                           const selected = ageGroup === opt.id
                           return (
@@ -467,7 +471,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                   {mode === 'register' && inviteRequired && (
                     <div>
                       <label htmlFor={inviteId} className="block text-base font-extrabold text-[var(--base-text)]">
-                        Mã mời
+                        {tr('Mã mời')}
                       </label>
                       <input
                         id={inviteId}
@@ -477,7 +481,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                         value={inviteCode}
                         onChange={(e) => setInviteCode(e.target.value)}
                         aria-invalid={fieldErrors.invite_code ? true : undefined}
-                        placeholder="Nhập mã mời từ giáo viên/phụ huynh"
+                        placeholder={tr('Nhập mã mời từ giáo viên/phụ huynh')}
                         className="auth-input"
                       />
                       {fieldErrors.invite_code && (
@@ -499,9 +503,9 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                           onChange={(e) => setConsent(e.target.checked)}
                         />
                         <span>
-                          Tôi đồng ý với{' '}
+                          {tr('Tôi đồng ý với')}{' '}
                           <Link to="/privacy" className="inline-touch-link underline text-[var(--review-accent)]">
-                            Chính sách quyền riêng tư &amp; an toàn trẻ em
+                            {tr('Chính sách quyền riêng tư & an toàn trẻ em')}
                           </Link>
                           .
                         </span>
@@ -523,11 +527,11 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
                   >
                     {busy
                       ? mode === 'login'
-                        ? 'Đang vào…'
-                        : 'Đang tạo…'
+                        ? tr('Đang vào…')
+                        : tr('Đang tạo…')
                       : mode === 'login'
-                        ? 'Vào học'
-                        : 'Tạo tài khoản'}
+                        ? tr('Vào học')
+                        : tr('Tạo tài khoản')}
                   </BrickButton>
                 </form>
               )}

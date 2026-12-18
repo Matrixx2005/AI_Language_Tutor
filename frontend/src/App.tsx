@@ -24,6 +24,10 @@ const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m
 // Tuần 13 (sau đăng ký): Giáo viên ảo tách chunk riêng, chỉ tải khi mở /teacher.
 const ExamsPage = lazy(() => import('./pages/ExamsPage').then((m) => ({ default: m.ExamsPage })))
 const ExamAttemptPage = lazy(() => import('./pages/ExamAttemptPage').then((m) => ({ default: m.ExamAttemptPage })))
+// Trang Từ vựng tách chunk riêng.
+const VocabPage = lazy(() => import('./pages/VocabPage').then((m) => ({ default: m.VocabPage })))
+const VocabSetPage = lazy(() => import('./pages/VocabSetPage').then((m) => ({ default: m.VocabSetPage })))
+const VocabStudyPage = lazy(() => import('./pages/VocabStudyPage').then((m) => ({ default: m.VocabStudyPage })))
 const TeacherPage = lazy(() => import('./pages/TeacherPage').then((m) => ({ default: m.TeacherPage })))
 
 export default function App() {
@@ -42,6 +46,9 @@ export default function App() {
     <Route path="/explore" element={<ProtectedRoute><ExplorePage /></ProtectedRoute>} />
     <Route path="/practice" element={<ProtectedRoute><PracticeSetPage /></ProtectedRoute>} />
     <Route path="/review" element={<ProtectedRoute><ReviewPage /></ProtectedRoute>} />
+    <Route path="/vocab" element={<ProtectedRoute><Suspense fallback={null}><VocabPage /></Suspense></ProtectedRoute>} />
+    <Route path="/vocab/study" element={<ProtectedRoute><Suspense fallback={null}><VocabStudyPage /></Suspense></ProtectedRoute>} />
+    <Route path="/vocab/sets/:setId" element={<ProtectedRoute><Suspense fallback={null}><VocabSetPage /></Suspense></ProtectedRoute>} />
     <Route path="/exams" element={<ProtectedRoute><Suspense fallback={null}><ExamsPage /></Suspense></ProtectedRoute>} />
     <Route path="/exams/:attemptId" element={<ProtectedRoute><Suspense fallback={null}><ExamAttemptPage /></Suspense></ProtectedRoute>} />
     <Route path="/packs" element={<ProtectedRoute><PacksListPage /></ProtectedRoute>} />

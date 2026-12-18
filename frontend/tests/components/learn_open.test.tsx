@@ -67,8 +67,6 @@ beforeEach(() => {
   vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
   vi.spyOn(api, 'weeklyLetter').mockResolvedValue(null as never)
   // Khám phá (Tuần 14 – C): kiểm tra có nội dung cho từng ô.
-  vi.spyOn(api, 'vocabSummary').mockResolvedValue({ total_started: 0, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 0 })
-  vi.spyOn(api, 'vocabNew').mockResolvedValue([])
   vi.spyOn(api, 'dictationNext').mockRejectedValue(new ApiRequestError('none', 404, 'not_found'))
   vi.spyOn(api, 'listPacks').mockResolvedValue([])
   vi.spyOn(api, 'getLanguage').mockResolvedValue({

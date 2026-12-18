@@ -12,6 +12,7 @@ from app.api.deps import DbSession
 from app.core import limits as limits_module
 from app.core.config import get_settings
 from app.core.limits import local_day_bounds
+from app.llm.providers import PROVIDERS
 from app.llm.usage import llm_calls_between
 
 router = APIRouter(prefix="/system", tags=["system"])
@@ -38,7 +39,8 @@ def system_status(db: DbSession) -> dict:
         database = "error"
     rag_used = settings.rag_mode != "llm_only"
     return {
-        "llm_provider": settings.llm_provider,
+        # Chỉ trả tên đã biết: nếu dán nhầm key vào LLM_PROVIDER thì không để lộ ra đây.
+        "llm_provider": settings.llm_provider if settings.llm_provider.strip().lower() in PROVIDERS else "invalid",
         "rag_mode": settings.rag_mode,
         "rag_top_k": settings.rag_top_k,
         "llm_calls_today": llm_calls_today,

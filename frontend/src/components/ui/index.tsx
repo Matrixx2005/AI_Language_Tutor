@@ -4,6 +4,7 @@
  */
 import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
 import { AlertTriangle } from 'lucide-react'
+import { tr } from '../../i18n.ts'
 
 export type BrickVariant = 'green' | 'blue' | 'orange' | 'yellow' | 'red' | 'soft'
 
@@ -193,7 +194,7 @@ export function SpeechBubble({
 }
 
 export function DemoNotice({
-  text = 'Bản demo học tập: đừng nhập thông tin cá nhân thật (số điện thoại, địa chỉ, mật khẩu dùng nơi khác).',
+  text = tr('Bản demo học tập: đừng nhập thông tin cá nhân thật (số điện thoại, địa chỉ, mật khẩu dùng nơi khác).'),
   className = '',
 }: {
   text?: string

@@ -1,6 +1,7 @@
 /** Logic thuần cho trang placement. Không phụ thuộc React. */
+import { tr } from '../i18n.ts'
 
-const CATEGORY_LABELS: Record<string, string> = { grammar: 'Ngữ pháp', vocabulary: 'Từ vựng' }
+const CATEGORY_LABELS: Record<string, string> = { grammar: tr('Ngữ pháp'), vocabulary: tr('Từ vựng') }
 
 export function categoryLabel(category: string): string {
   return CATEGORY_LABELS[category] ?? category

@@ -16,9 +16,9 @@ from functools import lru_cache
 
 from app.core.config import PROJECT_ROOT
 from app.core.languages import ErrorType, get_language_config
+from app.learning.display_names import lesson_names
 from app.learning.error_hints import get_error_hint
 from app.learning.lesson_cards import build_quick_lesson_card
-from app.retrieval.corpus import load_lessons
 
 WINDOW_DAYS = 14
 MIN_REPEAT_COUNT_14D = 2
@@ -314,7 +314,7 @@ def build_weakness_report(
     titles = (
         dict(lesson_titles)
         if lesson_titles is not None
-        else {l.document_id: l.title for l in load_lessons("en")}
+        else lesson_names("en")
     )
     valid_codes = {t.id for t in tax}
     groupable_codes = set(CODE_TO_GROUP.keys()) & (valid_codes - {"other"})

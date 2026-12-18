@@ -11,6 +11,7 @@ import { humanizeLessonCodes } from '../lib/progress'
 import type { Inline } from '../lib/richText'
 import type { ChatSource, QuickReplyItem } from '../types'
 import { FeedbackButtons } from './FeedbackButtons'
+import { tr } from '../i18n.ts'
 
 interface Props {
   messageId: string
@@ -81,7 +82,7 @@ export function ChatTutorCards({
   const titles = Object.fromEntries(sources.filter((src) => src.title && src.title !== src.document_id).map((src) => [src.document_id, src.title]))
   const sections = parseTutorResponseCards(humanizeLessonCodes(content, titles))
   const topic = topicLabel ? humanizeLessonCodes(topicLabel, titles) : ''
-  const topicName = topic && topic !== 'bài học liên quan' ? topic : ''
+  const topicName = topic && topic !== tr('bài học liên quan') ? topic : ''
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [quizChoice, setQuizChoice] = useState<number | null>(null)
@@ -110,11 +111,11 @@ export function ChatTutorCards({
       {sections.structure.length > 0 && (
         <section
           data-testid="card-structure"
-          aria-label="Cấu trúc"
+          aria-label={tr('Cấu trúc')}
           className="rounded-2xl bg-[var(--progress-soft)] p-3.5 space-y-2"
         >
           <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[var(--brick-chat-struct-title)]">
-            Cấu trúc
+            {tr('Cấu trúc')}
           </h3>
           <div className="flex flex-wrap gap-2">
             {sections.structure.map((chip, i) => (
@@ -133,11 +134,11 @@ export function ChatTutorCards({
       {sections.examples.length > 0 && (
         <section
           data-testid="card-examples"
-          aria-label="Ví dụ"
+          aria-label={tr('Ví dụ')}
           className="rounded-2xl bg-[var(--brick-chat-example-bg)] p-3.5 space-y-2.5"
         >
           <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[var(--chat-strong)]">
-            Ví dụ
+            {tr('Ví dụ')}
           </h3>
           <ul className="space-y-2">
             {sections.examples.map((ex, i) => (
@@ -145,7 +146,7 @@ export function ChatTutorCards({
                 <button
                   type="button"
                   onClick={() => speakExample(ex.en)}
-                  aria-label={`Nghe ví dụ: ${ex.en}`}
+                  aria-label={tr('Nghe ví dụ: {0}', ex.en)}
                   className="grid size-12 shrink-0 place-items-center rounded-xl border-2 border-[var(--chat-border)] bg-[var(--chat-soft)] text-[var(--chat-strong)] hover:opacity-90"
                 >
                   <Volume2 size={20} aria-hidden="true" />
@@ -166,11 +167,11 @@ export function ChatTutorCards({
       {sections.mistakes.length > 0 && (
         <section
           data-testid="card-mistakes"
-          aria-label="Lỗi thường gặp"
+          aria-label={tr('Lỗi thường gặp')}
           className="rounded-2xl bg-[var(--brick-chat-mistake-bg)] p-3.5 space-y-2.5"
         >
           <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[var(--brick-chat-mistake-title)]">
-            Lỗi thường gặp
+            {tr('Lỗi thường gặp')}
           </h3>
           <ul className="space-y-2">
             {sections.mistakes.map((m, i) => (
@@ -178,13 +179,13 @@ export function ChatTutorCards({
                 <div className="grid gap-2 sm:grid-cols-2">
                   <div className="rounded-lg bg-[var(--brick-chat-mistake-bg)] px-2.5 py-1.5">
                     <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[var(--brick-chat-mistake-title)]">
-                      <XCircle size={13} aria-hidden="true" /> Chưa đúng
+                      <XCircle size={13} aria-hidden="true" />{' '}{tr('Chưa đúng')}
                     </span>
                     <p className="font-example line-through text-[var(--base-text)]">{m.wrong}</p>
                   </div>
                   <div className="rounded-lg bg-[var(--brick-chat-example-bg)] px-2.5 py-1.5">
                     <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[var(--chat-strong)]">
-                      <CheckCircle2 size={13} aria-hidden="true" /> Đúng rồi
+                      <CheckCircle2 size={13} aria-hidden="true" />{' '}{tr('Đúng rồi')}
                     </span>
                     <p className="font-example font-bold text-[var(--base-text)]">{m.right}</p>
                   </div>
@@ -200,11 +201,11 @@ export function ChatTutorCards({
       {sections.quiz && (
         <section
           data-testid="card-quiz"
-          aria-label="Tự kiểm tra"
+          aria-label={tr('Tự kiểm tra')}
           className="rounded-2xl bg-[var(--learn-soft)] p-3.5 space-y-2.5"
         >
           <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[var(--brick-chat-quiz-title)]">
-            Tự kiểm tra
+            {tr('Tự kiểm tra')}
           </h3>
           <p className="text-sm font-bold text-[var(--base-text)]">{sections.quiz.question}</p>
           {sections.quiz.options.length > 0 && (
@@ -228,12 +229,12 @@ export function ChatTutorCards({
           )}
           {quizCorrect === true && (
             <p role="status" className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--chat-strong)]">
-              <CheckCircle2 size={16} aria-hidden="true" /> Chính xác! Bạn hiểu bài rồi đấy.
+              <CheckCircle2 size={16} aria-hidden="true" />{' '}{tr('Chính xác! Bạn hiểu bài rồi đấy.')}
             </p>
           )}
           {quizCorrect === false && (
             <p role="status" className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--brick-chat-quiz-title)]">
-              <HelpCircle size={16} aria-hidden="true" /> Gần đúng rồi, thử lại nhé!
+              <HelpCircle size={16} aria-hidden="true" />{' '}{tr('Gần đúng rồi, thử lại nhé!')}
             </p>
           )}
         </section>
@@ -273,7 +274,7 @@ export function ChatTutorCards({
             onClick={onNotUnderstood}
             className="min-h-11 rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] px-3 py-1.5 text-xs font-bold text-[var(--base-text)] hover:opacity-90"
           >
-            Chưa hiểu
+            {tr('Chưa hiểu')}
           </button>
         )}
         {onMoreExamples && (
@@ -282,7 +283,7 @@ export function ChatTutorCards({
             onClick={onMoreExamples}
             className="min-h-11 rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] px-3 py-1.5 text-xs font-bold text-[var(--base-text)] hover:opacity-90 inline-flex items-center gap-1"
           >
-            <Sparkles size={13} aria-hidden="true" /> Thêm ví dụ
+            <Sparkles size={13} aria-hidden="true" />{' '}{tr('Thêm ví dụ')}
           </button>
         )}
         {onStartPractice5 && (
@@ -292,7 +293,7 @@ export function ChatTutorCards({
             className="min-h-11 rounded-xl bg-[var(--brick-green)] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[0_3px_0_var(--brick-green-shadow)] hover:opacity-95 inline-flex items-center gap-1.5"
           >
             <Play size={13} aria-hidden="true" />
-            {topicName ? `Làm 5 câu về ${topicName}` : 'Làm 5 câu luyện tập'}
+            {topicName ? tr('Làm 5 câu về {0}', topicName) : tr('Làm 5 câu luyện tập')}
           </button>
         )}
         {hasSources && (
@@ -304,13 +305,13 @@ export function ChatTutorCards({
             className="min-h-11 rounded-xl border-2 border-dashed border-[var(--base-muted)] bg-transparent px-3 py-1.5 text-xs font-bold text-[var(--base-muted)] hover:text-[var(--base-text)] inline-flex items-center gap-1"
           >
             <BookOpen size={13} aria-hidden="true" />
-            {showSources ? 'Ẩn nguồn' : 'Xem nguồn'}
+            {showSources ? tr('Ẩn nguồn') : tr('Xem nguồn')}
           </button>
         )}
         <div className="relative ml-auto">
           <button
             type="button"
-            aria-label="Tùy chọn thêm"
+            aria-label={tr('Tùy chọn thêm')}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
             className="grid size-11 place-items-center rounded-xl border border-[var(--base-border)] bg-transparent text-[var(--base-muted)] hover:text-[var(--base-text)]"
@@ -331,14 +332,14 @@ export function ChatTutorCards({
           data-testid="sources-panel"
           className="rounded-2xl border border-dashed border-[var(--base-border)] bg-[var(--base-page)] p-3 space-y-1.5 text-xs"
         >
-          <p className="font-bold text-[var(--base-muted)]">Mình lấy thông tin từ:</p>
+          <p className="font-bold text-[var(--base-muted)]">{tr('Mình lấy thông tin từ:')}</p>
           <div className="flex flex-wrap gap-1.5">
             {sources.map((src) => (
               <span
                 key={src.document_id}
                 className="rounded-full border border-[var(--base-border)] bg-white px-2.5 py-1 font-semibold text-[var(--base-text)]"
               >
-                {src.title && src.title !== src.document_id ? src.title : 'Bài học liên quan'} · {src.level}
+                {src.title && src.title !== src.document_id ? src.title : tr('Bài học liên quan')} · {src.level}
               </span>
             ))}
           </div>
@@ -347,7 +348,7 @@ export function ChatTutorCards({
 
       {/* Quick replies dưới bong bóng: tối đa 3 chip */}
       {quickReplies.length > 0 && onQuickReply && (
-        <div className="flex flex-wrap gap-2 pt-1" role="group" aria-label="Gợi ý hỏi tiếp">
+        <div className="flex flex-wrap gap-2 pt-1" role="group" aria-label={tr('Gợi ý hỏi tiếp')}>
           {quickReplies.slice(0, 3).map((qr) => (
             <button
               key={qr.id}

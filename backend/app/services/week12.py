@@ -18,8 +18,8 @@ from app.learning import mastery as mastery_fn
 from app.learning import practice_sets as ps_fn
 from app.learning import recommendations as rec_fn
 from app.learning import scheduler
+from app.learning.display_names import lesson_names, topic_name
 from app.models import ErrorEvent, Exercise, ExerciseAttempt, ReviewItem, TopicMastery, User
-from app.retrieval.corpus import load_lessons
 from app.services import exercises as ex_svc
 from app.services import learning as learning_svc
 
@@ -89,7 +89,7 @@ def get_lesson_recommendations(db: Session, user: User) -> dict:
     recs = rec_fn.recommend_lessons(state, graph, seed=seed, max_items=3)
     statuses = rec_fn.lesson_status_map(graph, mastery, level)
 
-    titles = {l.document_id: l.title for l in load_lessons(lang)}
+    titles = lesson_names(lang)
     path = [
         {
             "lesson_id": n.lesson_id,
@@ -250,7 +250,7 @@ def submit_retry_attempt(
         "attempt_id": str(attempt.attempt_id),
         "exercise_id": str(ex.exercise_id),
         "document_id": ex.document_id,
-        "topic": ex.topic,
+        "topic": topic_name(ex.language_code, ex.topic),
         "attempt_index": decision.attempt_index,
         "max_retries": err_fn.MAX_RETRIES,
         "retries_left": max(0, (err_fn.MAX_RETRIES + 1) - decision.attempt_index) if decision.can_retry else 0,

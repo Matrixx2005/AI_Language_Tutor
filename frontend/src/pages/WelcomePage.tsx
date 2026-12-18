@@ -22,6 +22,7 @@ import {
   onboardingEnabled, profilePatch, readChoices, saveChoices, summaryChips, welcomeStep, type WelcomeChoices,
 } from '../lib/onboarding'
 import type { Profile } from '../types'
+import { tr } from '../i18n.ts'
 
 const GOAL_ICONS = [
   { Icon: MessageSquare, bg: 'var(--review-soft)' },
@@ -50,7 +51,7 @@ function Footer({ children, onBack }: { children: ReactNode; onBack?: () => void
       {children}
       {onBack && (
         <button type="button" className="inline-touch-link font-display font-extrabold text-[var(--base-muted)] underline" onClick={onBack}>
-          Quay lại
+          {tr('Quay lại')}
         </button>
       )}
     </div>
@@ -80,7 +81,7 @@ export function WelcomePage() {
   useEffect(() => { setError('') }, [requested])
 
   if (loadFailed) return <Navigate to="/learn" replace />
-  if (!profile || !choices) return <Loading label="Đang chuẩn bị…" />
+  if (!profile || !choices) return <Loading label={tr('Đang chuẩn bị…')} />
   if (!onboardingEnabled(profile.age_group)) return <Navigate to="/learn" replace />
   const step = allowedStep(requested, choices.reached)
   if (step !== requested) return <Navigate to={stepPath(step)} replace />
@@ -113,9 +114,9 @@ export function WelcomePage() {
     }
   }
   const goBack = () => navigate(stepPath(step - 1))
-  const continueBtn = (onClick: () => void, label = 'Tiếp tục') => (
+  const continueBtn = (onClick: () => void, label = tr('Tiếp tục')) => (
     <button type="button" className="brick-btn brick-btn--green w-full" onClick={onClick} disabled={busy}>
-      {busy ? 'Đang lưu…' : label}
+      {busy ? tr('Đang lưu…') : label}
     </button>
   )
   const errorBox = error ? <FormMessage>{error}</FormMessage> : null
@@ -127,21 +128,21 @@ export function WelcomePage() {
     return (
       <div className="onb-shell" data-feature="learn">
         <StepDots step={5} total={WELCOME_STEPS} />
-        <ul aria-label="Bạn đã chọn" className="onb-up mt-2 flex flex-wrap gap-2" style={{ animationDelay: '.1s' }}>
+        <ul aria-label={tr('Bạn đã chọn')} className="onb-up mt-2 flex flex-wrap gap-2" style={{ animationDelay: '.1s' }}>
           {chips.map((c) => (
             <li key={c} className="rounded-full border-2 border-[var(--base-border)] bg-[var(--base-surface)] px-3 py-1 text-[13px] font-extrabold">{c}</li>
           ))}
         </ul>
         <div className="onb-pop rounded-[24px_24px_24px_6px] border-2 border-[var(--base-border)] bg-[var(--base-surface)] p-[18px] shadow-[0_4px_0_var(--base-border)]">
-          <h1 className="font-display text-2xl font-extrabold leading-tight text-[var(--base-text)]">Chào bạn! Mình muốn hiểu bạn hơn.</h1>
-          <p className="mt-3 text-[15px] leading-normal text-[var(--base-text)]">30 câu ngắn thôi. Câu nào khó cứ chọn theo cảm nhận nhé.</p>
+          <h1 className="font-display text-2xl font-extrabold leading-tight text-[var(--base-text)]">{tr('Chào bạn! Mình muốn hiểu bạn hơn.')}</h1>
+          <p className="mt-3 text-[15px] leading-normal text-[var(--base-text)]">{tr('30 câu ngắn thôi. Câu nào khó cứ chọn theo cảm nhận nhé.')}</p>
         </div>
         <div className="onb-up flex justify-center" style={{ animationDelay: '.2s' }}>
-          <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={150} title={`Bạn đồng hành ${buddy.name}`} />
+          <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={150} title={tr('Bạn đồng hành {0}', buddy.name)} />
         </div>
         <div className="onb-up flex flex-col gap-4" style={{ animationDelay: '.4s' }}>
-          <Link to="/placement" className="brick-btn brick-btn--green w-full">Thử sức nào!</Link>
-          <Link to="/learn" className="brick-btn brick-btn--soft w-full">Để sau</Link>
+          <Link to="/placement" className="brick-btn brick-btn--green w-full">{tr('Thử sức nào!')}</Link>
+          <Link to="/learn" className="brick-btn brick-btn--soft w-full">{tr('Để sau')}</Link>
         </div>
       </div>
     )
@@ -159,10 +160,10 @@ export function WelcomePage() {
     return (
       <div className="onb-shell" data-feature="learn">
         <StepDots step={4} total={WELCOME_STEPS} />
-        {title('Dữ liệu gửi cho AI')}
-        {card('var(--review-soft)', 'Có gửi', 'Câu bạn hỏi gia sư, câu trả lời cần chấm và trình độ học.')}
-        {card('var(--chat-soft)', 'Không gửi', 'Email, tên hiển thị và mật khẩu.')}
-        {card('var(--progress-soft)', 'Bạn nhớ nhé', 'Đây là bản thử dùng AI gói miễn phí, nội dung gửi đi có thể được xem xét. Đừng nhập thông tin cá nhân.')}
+        {title(tr('Dữ liệu gửi cho AI'))}
+        {card('var(--review-soft)', tr('Có gửi'), tr('Câu bạn hỏi gia sư, câu trả lời cần chấm và trình độ học.'))}
+        {card('var(--chat-soft)', tr('Không gửi'), tr('Email, tên hiển thị và mật khẩu.'))}
+        {card('var(--progress-soft)', tr('Bạn nhớ nhé'), tr('Đây là bản thử dùng AI gói miễn phí, nội dung gửi đi có thể được xem xét. Đừng nhập thông tin cá nhân.'))}
         <button
           type="button"
           aria-pressed={read}
@@ -170,12 +171,12 @@ export function WelcomePage() {
           className="choice-card onb-up flex !min-h-[52px] items-center gap-3 !rounded-2xl !border-2 px-3.5 text-left text-base !shadow-none"
         >
           <span aria-hidden="true" className="w-5 text-center">{read ? '✓' : '○'}</span>
-          <strong className="font-extrabold">Mình đã đọc và hiểu</strong>
+          <strong className="font-extrabold">{tr('Mình đã đọc và hiểu')}</strong>
         </button>
         {errorBox}
         <Footer onBack={goBack}>
           {read ? continueBtn(() => goNext(5, '/buddy?first=1'))
-            : <button type="button" className="brick-btn w-full !bg-[var(--base-border)] !text-[var(--base-muted)] !opacity-100 !shadow-none" disabled>Đánh dấu ô trên để tiếp tục</button>}
+            : <button type="button" className="brick-btn w-full !bg-[var(--base-border)] !text-[var(--base-muted)] !opacity-100 !shadow-none" disabled>{tr('Đánh dấu ô trên để tiếp tục')}</button>}
         </Footer>
       </div>
     )
@@ -188,14 +189,14 @@ export function WelcomePage() {
     return (
       <div className="onb-shell" data-feature="learn">
         <StepDots step={3} total={WELCOME_STEPS} />
-        {title('Mỗi ngày bạn làm mấy bài?')}
+        {title(tr('Mỗi ngày bạn làm mấy bài?'))}
         <div className="onb-pop flex justify-center">
           <div aria-live="polite" className="flex size-[190px] flex-col items-center justify-center rounded-full border-[14px] border-[var(--brick-green)] bg-[var(--base-surface)] shadow-[0_6px_0_var(--brick-green-shadow)]">
             <strong className="font-display text-[64px] font-extrabold leading-none">{shown}</strong>
-            <span className="text-sm font-extrabold">bài mỗi ngày</span>
+            <span className="text-sm font-extrabold">{tr('bài mỗi ngày')}</span>
           </div>
         </div>
-        <div role="group" aria-label="Số bài" className="grid grid-cols-3 gap-3">
+        <div role="group" aria-label={tr('Số bài')} className="grid grid-cols-3 gap-3">
           {DAILY_OPTIONS.map((o, k) => (
             <div key={o.value} className="onb-up" style={{ animationDelay: `${0.1 * (k + 1)}s` }}>
               <button type="button" aria-pressed={selected === o.value} onClick={() => choose({ daily: o.value })}
@@ -206,7 +207,7 @@ export function WelcomePage() {
             </div>
           ))}
         </div>
-        <p className="text-[15px] text-[var(--base-muted)]">Đổi được bất cứ lúc nào trong Hồ sơ.</p>
+        <p className="text-[15px] text-[var(--base-muted)]">{tr('Đổi được bất cứ lúc nào trong Hồ sơ.')}</p>
         {errorBox}
         <Footer onBack={goBack}>{continueBtn(() => goNext(4))}</Footer>
       </div>
@@ -219,8 +220,8 @@ export function WelcomePage() {
     return (
       <div className="onb-shell" data-feature="learn">
         <StepDots step={2} total={WELCOME_STEPS} />
-        {title('Bạn học tiếng Anh để làm gì?')}
-        <div role="group" aria-label="Mục tiêu" className="grid grid-cols-2 gap-3">
+        {title(tr('Bạn học tiếng Anh để làm gì?'))}
+        <div role="group" aria-label={tr('Mục tiêu')} className="grid grid-cols-2 gap-3">
           {GOAL_OPTIONS.map((g, k) => {
             const { Icon, bg } = GOAL_ICONS[k]
             return (
@@ -253,9 +254,9 @@ export function WelcomePage() {
   return (
     <div className="onb-shell" data-feature="learn">
       <StepDots step={1} total={WELCOME_STEPS} />
-      {title('Bạn đang ở bậc nào?')}
-      <p className="onb-up -mt-2 text-[15px] text-[var(--base-muted)]">Chạm vào thẻ nghe giống bạn nhất.</p>
-      <div role="group" aria-label="Trình độ" className="flex flex-col gap-3">
+      {title(tr('Bạn đang ở bậc nào?'))}
+      <p className="onb-up -mt-2 text-[15px] text-[var(--base-muted)]">{tr('Chạm vào thẻ nghe giống bạn nhất.')}</p>
+      <div role="group" aria-label={tr('Trình độ')} className="flex flex-col gap-3">
         {options.map((code, i) => {
           const unknown = code === UNKNOWN_LEVEL
           return (
@@ -264,8 +265,8 @@ export function WelcomePage() {
                 className="choice-card flex items-center gap-3.5 px-4 py-3 text-left">
                 <LevelBars filled={unknown ? 0 : i + 1} />
                 <span className="flex min-w-0 flex-col gap-0.5">
-                  <strong className="font-display text-lg font-extrabold">{unknown ? '? · Mình chưa biết' : `${code} · ${levelName(code)}`}</strong>
-                  <span className="text-sm text-[var(--base-muted)]">{unknown ? 'Làm bài thử để xem nhé.' : LEVEL_EXAMPLES[code] ?? ''}</span>
+                  <strong className="font-display text-lg font-extrabold">{unknown ? tr('? · Mình chưa biết') : `${code} · ${levelName(code)}`}</strong>
+                  <span className="text-sm text-[var(--base-muted)]">{unknown ? tr('Làm bài thử để xem nhé.') : LEVEL_EXAMPLES[code] ?? ''}</span>
                 </span>
               </button>
             </div>

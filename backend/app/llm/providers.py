@@ -32,6 +32,6 @@ PROVIDERS: dict[str, Callable[[Settings], LLMProvider]] = {
 
 def create_provider(settings: Settings) -> LLMProvider:
     factory = PROVIDERS.get(settings.llm_provider.strip().lower())
-    if factory is None:
-        raise LLMConfigError(f"LLM_PROVIDER không hỗ trợ: {settings.llm_provider!r}")
+    if factory is None:  # KHÔNG in giá trị: hay bị dán nhầm key vào dòng này
+        raise LLMConfigError(f"LLM_PROVIDER phải là một trong {sorted(PROVIDERS)}; key thì dán vào GEMINI_API_KEY")
     return factory(settings)

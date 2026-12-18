@@ -1,5 +1,6 @@
 /** Logic thuần cho trang Tiến bộ và Lỗi của tôi (Tuần 7A). */
 import type { Attempt, ErrorTypeInfo, LessonInfo } from '../types'
+import { tr } from '../i18n.ts'
 
 export function percent(value: number | null | undefined): string {
   if (value == null || Number.isNaN(value)) return '—'
@@ -8,9 +9,9 @@ export function percent(value: number | null | undefined): string {
 
 /** Nhãn mức thành thạo hiển thị (không chỉ dựa vào màu). Ngưỡng hiển thị khớp cấu hình tạm thời của máy chủ (0,3 / 0,75). */
 export function masteryLabel(m: number): { label: string; tone: 'wrong' | 'warning' | 'correct' } {
-  if (m < 0.3) return { label: 'Cần luyện', tone: 'wrong' }
-  if (m < 0.75) return { label: 'Đang tiến bộ', tone: 'warning' }
-  return { label: 'Vững', tone: 'correct' }
+  if (m < 0.3) return { label: tr('Cần luyện'), tone: 'wrong' }
+  if (m < 0.75) return { label: tr('Đang tiến bộ'), tone: 'warning' }
+  return { label: tr('Vững'), tone: 'correct' }
 }
 
 /** Chiều cao cột (0..max) cho biểu đồ hoạt động; cột có giá trị > 0 luôn cao ít nhất 2 đơn vị để còn thấy. */
@@ -26,14 +27,14 @@ export function shortDate(iso: string): string {
 }
 
 export function streakText(days: number): string {
-  if (days <= 0) return 'Bắt đầu chuỗi ngày học hôm nay nhé!'
-  if (days === 1) return '1 ngày — khởi đầu tốt!'
-  return `${days} ngày liên tiếp`
+  if (days <= 0) return tr('Bắt đầu chuỗi ngày học hôm nay nhé!')
+  if (days === 1) return tr('1 ngày — khởi đầu tốt!')
+  return tr('{0} ngày liên tiếp', days)
 }
 
 export function goalText(done: number, goal: number): string {
-  if (done >= goal) return `Đã đạt mục tiêu hôm nay (${done}/${goal}) 🎉`
-  return `${done}/${goal} bài hôm nay — còn ${goal - done} bài`
+  if (done >= goal) return tr('Đã đạt mục tiêu hôm nay ({0}/{1}) 🎉', done, goal)
+  return tr('{0}/{1} bài hôm nay — còn {2} bài', done, goal, goal - done)
 }
 
 export function clampGoal(value: number): number {
@@ -126,12 +127,12 @@ export function humanizeLessonCodes(text: string, titles: Record<string, string>
   if (!text) return text
   return text
     .replace(new RegExp(String.raw`\s*\((?:Bài|Bài học|Lesson)\s*:\s*(${LESSON_CODE})\s*\)`, 'gi'), (_m, code: string) =>
-      !dropTagged && titles[code] ? ` (Bài: ${titles[code]})` : '')
-    .replace(new RegExp(LESSON_CODE, 'g'), (code) => titles[code] ?? 'bài học liên quan')
+      !dropTagged && titles[code] ? tr(' (Bài: {0})', titles[code]) : '')
+    .replace(new RegExp(LESSON_CODE, 'g'), (code) => titles[code] ?? tr('bài học liên quan'))
 }
 
 /** Tên bài để hiển thị: máy chủ trả mã bài thay tên khi không tìm thấy → dùng tên chung, không hiện mã thô. */
-export function safeLessonTitle(title: string | null | undefined, fallback = 'Bài học'): string {
+export function safeLessonTitle(title: string | null | undefined, fallback = tr('Bài học')): string {
   const t = (title ?? '').trim()
   return t && !new RegExp(`^${LESSON_CODE}$`).test(t) ? t : fallback
 }
@@ -154,7 +155,7 @@ export function uniqueAnswers(answers: string[]): string[] {
  * các bước trùng tên được đánh số "· bài 1", "· bài 2" để phân biệt.
  */
 export function distinctStepTitles(titles: string[], names: Record<string, string>): string[] {
-  const shown = titles.map((t) => t.replace(/^(Ôn lại:\s*)([a-z][a-z0-9_]*)$/, (_m, head: string, code: string) => head + errorLabel(names, code)))
+  const shown = titles.map((t) => t.replace(/^((?:Ôn lại|Review):\s*)([a-z][a-z0-9_]*)$/, (_m, head: string, code: string) => head + errorLabel(names, code)))
   const total = new Map<string, number>()
   for (const t of shown) total.set(t, (total.get(t) ?? 0) + 1)
   const nth = new Map<string, number>()
@@ -162,16 +163,16 @@ export function distinctStepTitles(titles: string[], names: Record<string, strin
     if ((total.get(t) ?? 0) < 2) return t
     const n = (nth.get(t) ?? 0) + 1
     nth.set(t, n)
-    return `${t} · bài ${n}`
+    return tr('{0} · bài {1}', t, n)
   })
 }
 
 /** Mã lỗi không có trong bảng phân loại của ngôn ngữ (dữ liệu bài tập cũ) — tên tiếng Việt dự phòng. */
 const FALLBACK_ERROR_NAMES: Record<string, string> = {
-  other: 'Lỗi khác', grammar: 'Ngữ pháp', vocabulary: 'Từ vựng', spelling: 'Chính tả', word_order: 'Trật tự từ',
+  other: tr('Lỗi khác'), grammar: tr('Ngữ pháp'), vocabulary: tr('Từ vựng'), spelling: tr('Chính tả'), word_order: tr('Trật tự từ'),
 }
 
 /** Tên tiếng Việt của một loại lỗi; không bao giờ hiện mã thô (vd. "grammar") cho người học. */
 export function errorLabel(names: Record<string, string>, code: string): string {
-  return names[code] ?? FALLBACK_ERROR_NAMES[code] ?? 'Lỗi khác'
+  return names[code] ?? FALLBACK_ERROR_NAMES[code] ?? tr('Lỗi khác')
 }

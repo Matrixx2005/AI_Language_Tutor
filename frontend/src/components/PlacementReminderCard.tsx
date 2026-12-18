@@ -8,6 +8,7 @@ import { api } from '../api/client'
 import { useBuddy } from '../lib/buddy'
 import { dismissReminder, isReminderDismissed, shouldShowReminder } from '../lib/onboarding'
 import { AnimatedBuddy } from './buddy/AnimatedBuddy'
+import { tr } from '../i18n.ts'
 
 export function PlacementReminderCard() {
   const buddy = useBuddy()
@@ -36,17 +37,17 @@ export function PlacementReminderCard() {
       <div className="flex items-center gap-3">
         <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={56} />
         <strong id="placement-reminder-title" className="font-display text-[19px] font-extrabold text-[var(--base-text)]">
-          Mình chưa biết trình độ của bạn
+          {tr('Mình chưa biết trình độ của bạn')}
         </strong>
       </div>
-      <p className="text-[15px] leading-normal text-[var(--base-muted)]">Bạn đang học ở mức tự chọn: {state.level}.</p>
-      <Link to="/placement" className="brick-btn brick-btn--green w-full">Kiểm tra ngay</Link>
+      <p className="text-[15px] leading-normal text-[var(--base-muted)]">{tr('Bạn đang học ở mức tự chọn: {0}.', state.level)}</p>
+      <Link to="/placement" className="brick-btn brick-btn--green w-full">{tr('Kiểm tra ngay')}</Link>
       <button
         type="button"
         className="flex min-h-11 items-center justify-center font-extrabold text-[var(--base-muted)] underline"
         onClick={() => { dismissReminder(state.userId); setState(null) }}
       >
-        Ẩn lời nhắc
+        {tr('Ẩn lời nhắc')}
       </button>
     </section>
   )

@@ -1,0 +1,1177 @@
+{
+ "model": "jev-1.16.0",
+ "split": "dev",
+ "errors": 1,
+ "rows": [
+  {
+   "query_id": "rag-q-001",
+   "language": "vi",
+   "gold": "gram-en-a1-be-001",
+   "dense": [
+    "gram-en-a1-be-001",
+    "gram-en-a1-there-be-005",
+    "gram-en-a2-present-continuous-007"
+   ],
+   "dense_score": 0.714843,
+   "jev": "gram-en-a1-be-001",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 884
+  },
+  {
+   "query_id": "rag-q-002",
+   "language": "en",
+   "gold": "gram-en-a1-present-simple-002",
+   "dense": [
+    "gram-en-a1-present-simple-002",
+    "gram-en-a2-present-continuous-007",
+    "gram-en-b1-passive-voice-028"
+   ],
+   "dense_score": 0.616616,
+   "jev": "gram-en-a1-present-simple-002",
+   "jev_probability": 1.0,
+   "covered": 0.98,
+   "ms": 962
+  },
+  {
+   "query_id": "rag-q-004",
+   "language": "en",
+   "gold": "gram-en-a1-plurals-004",
+   "dense": [
+    "gram-en-a1-plurals-004",
+    "gram-en-a1-there-be-005",
+    "gram-en-a1-possessives-018"
+   ],
+   "dense_score": 0.602546,
+   "jev": "gram-en-a1-plurals-004",
+   "jev_probability": 1.0,
+   "covered": 0.98,
+   "ms": 671
+  },
+  {
+   "query_id": "rag-q-005",
+   "language": "vi",
+   "gold": "gram-en-a1-there-be-005",
+   "dense": [
+    "gram-en-a1-there-be-005",
+    "gram-en-a1-possessives-018",
+    "gram-en-a1-be-001"
+   ],
+   "dense_score": 0.619567,
+   "jev": "gram-en-a1-there-be-005",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 504
+  },
+  {
+   "query_id": "rag-q-007",
+   "language": "vi",
+   "gold": "gram-en-a2-present-continuous-007",
+   "dense": [
+    "gram-en-a2-present-continuous-007",
+    "gram-en-a2-adverbs-manner-026",
+    "gram-en-a2-past-continuous-023"
+   ],
+   "dense_score": 0.467457,
+   "jev": "gram-en-a2-present-continuous-007",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 657
+  },
+  {
+   "query_id": "rag-q-008",
+   "language": "en",
+   "gold": "gram-en-a2-count-noncount-008",
+   "dense": [
+    "gram-en-a2-count-noncount-008",
+    "gram-en-a1-there-be-005",
+    "gram-en-a1-be-001"
+   ],
+   "dense_score": 0.520879,
+   "jev": "gram-en-a2-count-noncount-008",
+   "jev_probability": 1.0,
+   "covered": 0.98,
+   "ms": 1061
+  },
+  {
+   "query_id": "rag-q-010",
+   "language": "en",
+   "gold": "gram-en-a2-going-to-010",
+   "dense": [
+    "gram-en-a2-going-to-010",
+    "gram-en-a2-will-future-024",
+    "gram-en-a1-prepositions-time-016"
+   ],
+   "dense_score": 0.669391,
+   "jev": "gram-en-a2-going-to-010",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 661
+  },
+  {
+   "query_id": "rag-q-011",
+   "language": "vi",
+   "gold": "gram-en-a2-present-perfect-011",
+   "dense": [
+    "gram-en-a2-present-perfect-011",
+    "gram-en-a1-prepositions-time-016",
+    "gram-en-b1-used-to-030"
+   ],
+   "dense_score": 0.578562,
+   "jev": "gram-en-a2-present-perfect-011",
+   "jev_probability": 0.97,
+   "covered": 0.99,
+   "ms": 360
+  },
+  {
+   "query_id": "rag-q-013",
+   "language": "vi",
+   "gold": "gram-en-b1-modals-013",
+   "dense": [
+    "gram-en-b1-used-to-030",
+    "gram-en-b1-past-perfect-031",
+    "gram-en-a2-past-simple-006"
+   ],
+   "dense_score": 0.585956,
+   "jev": "gram-en-b1-modals-013",
+   "jev_probability": 1.0,
+   "covered": 0.95,
+   "ms": 688
+  },
+  {
+   "query_id": "rag-q-014",
+   "language": "en",
+   "gold": "gram-en-b1-modals-013",
+   "dense": [
+    "gram-en-a2-will-future-024",
+    "gram-en-b1-modals-013",
+    "gram-en-a2-adverbs-manner-026"
+   ],
+   "dense_score": 0.520784,
+   "jev": "gram-en-b1-modals-013",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 624
+  },
+  {
+   "query_id": "rag-q-016",
+   "language": "en",
+   "gold": "gram-en-b1-relative-clauses-015",
+   "dense": [
+    "gram-en-b1-relative-clauses-015",
+    "gram-en-b1-first-conditional-014",
+    "gram-en-a1-demonstratives-020"
+   ],
+   "dense_score": 0.685479,
+   "jev": "gram-en-b1-relative-clauses-015",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 731
+  },
+  {
+   "query_id": "rag-q-017",
+   "language": "vi",
+   "gold": "gram-en-a1-present-simple-002",
+   "dense": [
+    "gram-en-a2-present-continuous-007",
+    "gram-en-a1-present-simple-002",
+    "gram-en-a1-possessives-018"
+   ],
+   "dense_score": 0.578441,
+   "jev": "gram-en-a1-present-simple-002",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 1299
+  },
+  {
+   "query_id": "rag-q-019",
+   "language": "vi",
+   "gold": "gram-en-a1-articles-003",
+   "dense": [
+    "gram-en-a1-possessives-018",
+    "gram-en-a1-articles-003",
+    "gram-en-b1-past-perfect-031"
+   ],
+   "dense_score": 0.495233,
+   "jev": "gram-en-a1-articles-003",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 354
+  },
+  {
+   "query_id": "rag-q-020",
+   "language": "en",
+   "gold": "gram-en-a2-going-to-010",
+   "dense": [
+    "gram-en-a2-going-to-010",
+    "gram-en-a2-will-future-024",
+    "gram-en-b1-past-perfect-031"
+   ],
+   "dense_score": 0.644282,
+   "jev": "gram-en-a2-going-to-010",
+   "jev_probability": 0.99,
+   "covered": 0.98,
+   "ms": 415
+  },
+  {
+   "query_id": "rag-q-022",
+   "language": "en",
+   "gold": "gram-en-a1-there-be-005",
+   "dense": [
+    "gram-en-a1-there-be-005",
+    "gram-en-a1-be-001",
+    "gram-en-a2-present-continuous-007"
+   ],
+   "dense_score": 0.685615,
+   "jev": "gram-en-a1-there-be-005",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 806
+  },
+  {
+   "query_id": "rag-q-023",
+   "language": "vi",
+   "gold": "gram-en-a2-past-simple-006",
+   "dense": [
+    "gram-en-a2-going-to-010",
+    "gram-en-a2-past-simple-006",
+    "gram-en-b1-used-to-030"
+   ],
+   "dense_score": 0.525793,
+   "jev": "gram-en-a2-past-simple-006",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 1015
+  },
+  {
+   "query_id": "rag-q-025",
+   "language": "vi",
+   "gold": "gram-en-a2-present-continuous-007",
+   "dense": [
+    "gram-en-a2-present-continuous-007",
+    "gram-en-a2-past-continuous-023",
+    "gram-en-a2-will-future-024"
+   ],
+   "dense_score": 0.632358,
+   "jev": "gram-en-a2-present-continuous-007",
+   "jev_probability": 0.97,
+   "covered": 0.56,
+   "ms": 352
+  },
+  {
+   "query_id": "rag-q-026",
+   "language": "en",
+   "gold": "gram-en-a1-plurals-004",
+   "dense": [
+    "gram-en-a1-plurals-004",
+    "gram-en-a2-past-simple-006",
+    "gram-en-a2-comparatives-009"
+   ],
+   "dense_score": 0.683879,
+   "jev": "gram-en-a1-plurals-004",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 366
+  },
+  {
+   "query_id": "rag-q-028",
+   "language": "en",
+   "gold": "gram-en-b1-first-conditional-014",
+   "dense": [
+    "gram-en-b1-first-conditional-014",
+    "gram-en-a2-will-future-024",
+    "gram-en-b1-second-conditional-027"
+   ],
+   "dense_score": 0.624694,
+   "jev": "gram-en-b1-first-conditional-014",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 694
+  },
+  {
+   "query_id": "rag-q-029",
+   "language": "vi",
+   "gold": "gram-en-a2-count-noncount-008",
+   "dense": [
+    "gram-en-a2-count-noncount-008",
+    "gram-en-a1-there-be-005",
+    "gram-en-a1-articles-003"
+   ],
+   "dense_score": 0.608351,
+   "jev": "gram-en-a2-count-noncount-008",
+   "jev_probability": 1.0,
+   "covered": 0.93,
+   "ms": 1970
+  },
+  {
+   "query_id": "rag-q2-001",
+   "language": "vi",
+   "gold": "gram-en-a1-prepositions-time-016",
+   "dense": [
+    "gram-en-a1-prepositions-time-016",
+    "gram-en-a1-prepositions-place-017",
+    "gram-en-a1-articles-003"
+   ],
+   "dense_score": 0.636139,
+   "jev": "gram-en-a1-prepositions-time-016",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 1339
+  },
+  {
+   "query_id": "rag-q2-003",
+   "language": "vi",
+   "gold": "gram-en-a1-prepositions-time-016",
+   "dense": [
+    "gram-en-a1-prepositions-time-016",
+    "gram-en-b1-present-perfect-past-012",
+    "gram-en-a1-prepositions-place-017"
+   ],
+   "dense_score": 0.50873,
+   "jev": "gram-en-a1-prepositions-time-016",
+   "jev_probability": 0.98,
+   "covered": 0.98,
+   "ms": 891
+  },
+  {
+   "query_id": "rag-q2-004",
+   "language": "en",
+   "gold": "gram-en-a1-prepositions-place-017",
+   "dense": [
+    "gram-en-a1-prepositions-place-017",
+    "gram-en-a1-prepositions-time-016",
+    "gram-en-a1-there-be-005"
+   ],
+   "dense_score": 0.72207,
+   "jev": "gram-en-a1-prepositions-place-017",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 650
+  },
+  {
+   "query_id": "rag-q2-006",
+   "language": "en",
+   "gold": "gram-en-a1-prepositions-place-017",
+   "dense": [
+    "gram-en-a1-prepositions-place-017",
+    "gram-en-a1-prepositions-time-016",
+    "gram-en-a1-there-be-005"
+   ],
+   "dense_score": 0.497563,
+   "jev": "gram-en-a1-prepositions-place-017",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 308
+  },
+  {
+   "query_id": "rag-q2-007",
+   "language": "vi",
+   "gold": "gram-en-a1-possessives-018",
+   "dense": [
+    "gram-en-a1-possessives-018",
+    "gram-en-a1-there-be-005",
+    "gram-en-a2-adverbs-manner-026"
+   ],
+   "dense_score": 0.570844,
+   "jev": "gram-en-a1-possessives-018",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 387
+  },
+  {
+   "query_id": "rag-q2-009",
+   "language": "vi",
+   "gold": "gram-en-a1-possessives-018",
+   "dense": [
+    "gram-en-a1-possessives-018",
+    "gram-en-a2-adverbs-manner-026",
+    "gram-en-a1-demonstratives-020"
+   ],
+   "dense_score": 0.405576,
+   "jev": "gram-en-a1-possessives-018",
+   "jev_probability": 1.0,
+   "covered": 0.95,
+   "ms": 678
+  },
+  {
+   "query_id": "rag-q2-011",
+   "language": "vi",
+   "gold": "gram-en-a1-can-ability-019",
+   "dense": [
+    "gram-en-a1-can-ability-019",
+    "gram-en-a2-verb-patterns-025",
+    "gram-en-a1-present-simple-002"
+   ],
+   "dense_score": 0.476967,
+   "jev": "gram-en-a1-can-ability-019",
+   "jev_probability": 1.0,
+   "covered": 0.75,
+   "ms": 758
+  },
+  {
+   "query_id": "rag-q2-012",
+   "language": "en",
+   "gold": "gram-en-a1-can-ability-019",
+   "dense": [
+    "gram-en-a1-can-ability-019",
+    "gram-en-a1-present-simple-002",
+    "gram-en-a1-be-001"
+   ],
+   "dense_score": 0.514441,
+   "jev": "gram-en-a1-can-ability-019",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 755
+  },
+  {
+   "query_id": "rag-q2-013",
+   "language": "vi",
+   "gold": "gram-en-a1-demonstratives-020",
+   "dense": [
+    "gram-en-a1-demonstratives-020",
+    "gram-en-a1-there-be-005",
+    "gram-en-a1-articles-003"
+   ],
+   "dense_score": 0.690586,
+   "jev": "gram-en-a1-demonstratives-020",
+   "jev_probability": 1.0,
+   "covered": 0.98,
+   "ms": 312
+  },
+  {
+   "query_id": "rag-q2-014",
+   "language": "en",
+   "gold": "gram-en-a1-demonstratives-020",
+   "dense": [
+    "gram-en-a1-articles-003",
+    "gram-en-b1-relative-clauses-015",
+    "gram-en-a1-demonstratives-020"
+   ],
+   "dense_score": 0.528245,
+   "jev": "gram-en-a1-demonstratives-020",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 724
+  },
+  {
+   "query_id": "rag-q2-016",
+   "language": "en",
+   "gold": "gram-en-a1-frequency-adverbs-021",
+   "dense": [
+    "gram-en-a1-frequency-adverbs-021",
+    "gram-en-a2-adverbs-manner-026",
+    "gram-en-a2-superlatives-022"
+   ],
+   "dense_score": 0.677508,
+   "jev": "gram-en-a1-frequency-adverbs-021",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 585
+  },
+  {
+   "query_id": "rag-q2-018",
+   "language": "en",
+   "gold": "gram-en-a1-frequency-adverbs-021",
+   "dense": [
+    "gram-en-b1-used-to-030",
+    "gram-en-a1-present-simple-002",
+    "gram-en-a1-frequency-adverbs-021"
+   ],
+   "dense_score": 0.464526,
+   "jev": "gram-en-a1-frequency-adverbs-021",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 356
+  },
+  {
+   "query_id": "rag-q2-019",
+   "language": "vi",
+   "gold": "gram-en-a2-superlatives-022",
+   "dense": [
+    "gram-en-a2-superlatives-022",
+    "gram-en-a2-comparatives-009",
+    "gram-en-b1-relative-clauses-015"
+   ],
+   "dense_score": 0.51954,
+   "jev": "gram-en-a2-superlatives-022",
+   "jev_probability": 1.0,
+   "covered": 0.95,
+   "ms": 361
+  },
+  {
+   "query_id": "rag-q2-021",
+   "language": "vi",
+   "gold": "gram-en-a2-superlatives-022",
+   "dense": [
+    "gram-en-b1-used-to-030",
+    "gram-en-a2-will-future-024",
+    "gram-en-b1-second-conditional-027"
+   ],
+   "dense_score": 0.4865,
+   "jev": "gram-en-a2-superlatives-022",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 735
+  },
+  {
+   "query_id": "rag-q2-022",
+   "language": "en",
+   "gold": "gram-en-a2-past-continuous-023",
+   "dense": [
+    "gram-en-a2-past-continuous-023",
+    "gram-en-b1-past-perfect-031",
+    "gram-en-a2-present-continuous-007"
+   ],
+   "dense_score": 0.57643,
+   "jev": "gram-en-a2-past-continuous-023",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 476
+  },
+  {
+   "query_id": "rag-q2-024",
+   "language": "vi",
+   "gold": "gram-en-a2-past-continuous-023",
+   "dense": [
+    "gram-en-a2-past-continuous-023",
+    "gram-en-a2-present-continuous-007",
+    "gram-en-b1-present-perfect-past-012"
+   ],
+   "dense_score": 0.540194,
+   "jev": "gram-en-a2-past-continuous-023",
+   "jev_probability": 0.99,
+   "covered": 0.98,
+   "ms": 2486
+  },
+  {
+   "query_id": "rag-q2-025",
+   "language": "vi",
+   "gold": "gram-en-a2-will-future-024",
+   "dense": [
+    "gram-en-a2-will-future-024",
+    "gram-en-b1-first-conditional-014",
+    "gram-en-b1-second-conditional-027"
+   ],
+   "dense_score": 0.641461,
+   "jev": "gram-en-a2-will-future-024",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 826
+  },
+  {
+   "query_id": "rag-q2-027",
+   "language": "en",
+   "gold": "gram-en-a2-will-future-024",
+   "dense": [
+    "gram-en-a2-will-future-024",
+    "gram-en-b1-first-conditional-014",
+    "gram-en-a1-prepositions-time-016"
+   ],
+   "dense_score": 0.586923,
+   "jev": "gram-en-a2-will-future-024",
+   "jev_probability": 0.94,
+   "covered": 0.97,
+   "ms": 739
+  },
+  {
+   "query_id": "rag-q2-028",
+   "language": "en",
+   "gold": "gram-en-a2-verb-patterns-025",
+   "dense": [
+    "gram-en-a2-verb-patterns-025",
+    "gram-en-a2-going-to-010",
+    "gram-en-a1-possessives-018"
+   ],
+   "dense_score": 0.576368,
+   "jev": "gram-en-a2-verb-patterns-025",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 434
+  },
+  {
+   "query_id": "rag-q2-029",
+   "language": "vi",
+   "gold": "gram-en-a2-verb-patterns-025",
+   "dense": [
+    "gram-en-a2-verb-patterns-025",
+    "gram-en-a2-will-future-024",
+    "gram-en-a2-going-to-010"
+   ],
+   "dense_score": 0.664472,
+   "jev": "gram-en-a2-verb-patterns-025",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 1313
+  },
+  {
+   "query_id": "rag-q2-031",
+   "language": "vi",
+   "gold": "gram-en-a2-adverbs-manner-026",
+   "dense": [
+    "gram-en-a2-adverbs-manner-026",
+    "gram-en-b1-past-perfect-031",
+    "gram-en-b1-passive-voice-028"
+   ],
+   "dense_score": 0.47498,
+   "jev": "gram-en-a2-adverbs-manner-026",
+   "jev_probability": 1.0,
+   "covered": 0.94,
+   "ms": 1157
+  },
+  {
+   "query_id": "rag-q2-032",
+   "language": "en",
+   "gold": "gram-en-a2-adverbs-manner-026",
+   "dense": [
+    "gram-en-a2-superlatives-022",
+    "gram-en-a1-be-001",
+    "gram-en-a2-adverbs-manner-026"
+   ],
+   "dense_score": 0.459826,
+   "jev": "gram-en-a2-adverbs-manner-026",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 375
+  },
+  {
+   "query_id": "rag-q2-034",
+   "language": "en",
+   "gold": "gram-en-b1-second-conditional-027",
+   "dense": [
+    "gram-en-b1-second-conditional-027",
+    "gram-en-b1-first-conditional-014",
+    "gram-en-b1-zero-conditional-033"
+   ],
+   "dense_score": 0.671611,
+   "jev": "gram-en-b1-second-conditional-027",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 339
+  },
+  {
+   "query_id": "rag-q2-036",
+   "language": "vi",
+   "gold": "gram-en-b1-second-conditional-027",
+   "dense": [
+    "gram-en-b1-second-conditional-027",
+    "gram-en-a2-present-continuous-007",
+    "gram-en-a2-will-future-024"
+   ],
+   "dense_score": 0.490122,
+   "jev": "gram-en-b1-second-conditional-027",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 343
+  },
+  {
+   "query_id": "rag-q2-037",
+   "language": "vi",
+   "gold": "gram-en-b1-passive-voice-028",
+   "dense": [
+    "gram-en-a2-present-continuous-007",
+    "gram-en-b1-first-conditional-014",
+    "gram-en-b1-second-conditional-027"
+   ],
+   "dense_score": 0.568727,
+   "jev": "gram-en-b1-passive-voice-028",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 238
+  },
+  {
+   "query_id": "rag-q2-039",
+   "language": "en",
+   "gold": "gram-en-b1-passive-voice-028",
+   "dense": [
+    "gram-en-b1-passive-voice-028",
+    "gram-en-a1-possessives-018",
+    "gram-en-a1-be-001"
+   ],
+   "dense_score": 0.603591,
+   "jev": "gram-en-b1-passive-voice-028",
+   "jev_probability": 1.0,
+   "covered": 0.94,
+   "ms": 434
+  },
+  {
+   "query_id": "rag-q2-040",
+   "language": "en",
+   "gold": "gram-en-b1-reported-speech-029",
+   "dense": [
+    "gram-en-b1-reported-speech-029",
+    "gram-en-a2-present-continuous-007",
+    "gram-en-b1-passive-voice-028"
+   ],
+   "dense_score": 0.676679,
+   "jev": "gram-en-b1-reported-speech-029",
+   "jev_probability": 1.0,
+   "covered": 0.98,
+   "ms": 278
+  },
+  {
+   "query_id": "rag-q2-041",
+   "language": "vi",
+   "gold": "gram-en-b1-reported-speech-029",
+   "dense": [
+    "gram-en-a1-be-001",
+    "gram-en-b1-reported-speech-029",
+    "gram-en-a2-past-continuous-023"
+   ],
+   "dense_score": 0.513067,
+   "jev": "gram-en-b1-reported-speech-029",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 406
+  },
+  {
+   "query_id": "rag-q2-043",
+   "language": "vi",
+   "gold": "gram-en-b1-used-to-030",
+   "dense": [
+    "gram-en-b1-used-to-030",
+    "gram-en-a2-past-continuous-023",
+    "gram-en-b1-past-perfect-031"
+   ],
+   "dense_score": 0.487202,
+   "jev": "gram-en-b1-used-to-030",
+   "jev_probability": 1.0,
+   "covered": 0.98,
+   "ms": 402
+  },
+  {
+   "query_id": "rag-q2-045",
+   "language": "en",
+   "gold": "gram-en-b1-used-to-030",
+   "dense": [
+    "gram-en-b1-used-to-030",
+    "gram-en-a2-going-to-010",
+    "gram-en-a2-past-simple-006"
+   ],
+   "dense_score": 0.665586,
+   "jev": "gram-en-b1-used-to-030",
+   "jev_probability": 0.93,
+   "covered": 0.31,
+   "ms": 859
+  },
+  {
+   "query_id": "rag-q2-046",
+   "language": "en",
+   "gold": "gram-en-b1-past-perfect-031",
+   "dense": [
+    "gram-en-a2-present-perfect-011",
+    "gram-en-b1-past-perfect-031",
+    "gram-en-b1-present-perfect-past-012"
+   ],
+   "dense_score": 0.688422,
+   "jev": "gram-en-b1-past-perfect-031",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 735
+  },
+  {
+   "query_id": "rag-q2-047",
+   "language": "vi",
+   "gold": "gram-en-b1-past-perfect-031",
+   "dense": [
+    "gram-en-b1-present-perfect-past-012",
+    "gram-en-a2-past-continuous-023",
+    "gram-en-a2-present-continuous-007"
+   ],
+   "dense_score": 0.526328,
+   "jev": "gram-en-b1-past-perfect-031",
+   "jev_probability": 1.0,
+   "covered": 0.96,
+   "ms": 448
+  },
+  {
+   "query_id": "rag-q2-049",
+   "language": "vi",
+   "gold": "gram-en-b1-too-enough-032",
+   "dense": [
+    "gram-en-b1-too-enough-032",
+    "gram-en-a1-there-be-005",
+    "gram-en-a1-prepositions-place-017"
+   ],
+   "dense_score": 0.694931,
+   "jev": "gram-en-b1-too-enough-032",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 677
+  },
+  {
+   "query_id": "rag-q2-051",
+   "language": "en",
+   "gold": "gram-en-b1-too-enough-032",
+   "dense": [
+    "gram-en-b1-too-enough-032",
+    "gram-en-b1-used-to-030",
+    "gram-en-b1-passive-voice-028"
+   ],
+   "dense_score": 0.47078,
+   "jev": "gram-en-b1-too-enough-032",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 407
+  },
+  {
+   "query_id": "rag-q2-053",
+   "language": "vi",
+   "gold": "gram-en-b1-zero-conditional-033",
+   "dense": [
+    "gram-en-b1-zero-conditional-033",
+    "gram-en-a2-present-continuous-007",
+    "gram-en-b1-first-conditional-014"
+   ],
+   "dense_score": 0.534588,
+   "jev": "gram-en-b1-zero-conditional-033",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 351
+  },
+  {
+   "query_id": "rag-q2-054",
+   "language": "vi",
+   "gold": "gram-en-b1-zero-conditional-033",
+   "dense": [
+    "gram-en-b1-zero-conditional-033",
+    "gram-en-b1-first-conditional-014",
+    "gram-en-b1-second-conditional-027"
+   ],
+   "dense_score": 0.612755,
+   "jev": "gram-en-b1-zero-conditional-033",
+   "jev_probability": 0.99,
+   "covered": 0.99,
+   "ms": 1278
+  },
+  {
+   "query_id": "rag-q2-055",
+   "language": "en",
+   "gold": "gram-en-a1-be-001",
+   "dense": [
+    "gram-en-a1-be-001",
+    "gram-en-a1-demonstratives-020",
+    "gram-en-a1-there-be-005"
+   ],
+   "dense_score": 0.477163,
+   "jev": "gram-en-a1-be-001",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 407
+  },
+  {
+   "query_id": "rag-q2-056",
+   "language": "vi",
+   "gold": "gram-en-a1-present-simple-002",
+   "dense": [
+    "gram-en-b1-passive-voice-028",
+    "gram-en-b1-second-conditional-027",
+    "gram-en-a1-there-be-005"
+   ],
+   "dense_score": 0.466032,
+   "jev": "gram-en-a1-present-simple-002",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 418
+  },
+  {
+   "query_id": "rag-q2-057",
+   "language": "en",
+   "gold": "gram-en-a1-articles-003",
+   "dense": [
+    "gram-en-a1-articles-003",
+    "gram-en-b1-relative-clauses-015",
+    "gram-en-a1-be-001"
+   ],
+   "dense_score": 0.595781,
+   "jev": "gram-en-a1-articles-003",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 811
+  },
+  {
+   "query_id": "rag-q2-058",
+   "language": "vi",
+   "gold": "gram-en-a1-plurals-004",
+   "dense": [
+    "gram-en-a2-superlatives-022",
+    "gram-en-a1-plurals-004",
+    "gram-en-a2-comparatives-009"
+   ],
+   "dense_score": 0.520569,
+   "jev": "gram-en-a1-plurals-004",
+   "jev_probability": 1.0,
+   "covered": 0.91,
+   "ms": 1375
+  },
+  {
+   "query_id": "rag-q2-059",
+   "language": "en",
+   "gold": "gram-en-a1-there-be-005",
+   "dense": [
+    "gram-en-b1-reported-speech-029",
+    "gram-en-b1-passive-voice-028",
+    "gram-en-a1-demonstratives-020"
+   ],
+   "dense_score": 0.450664,
+   "jev": "gram-en-a1-there-be-005",
+   "jev_probability": 0.99,
+   "covered": 0.98,
+   "ms": 2054
+  },
+  {
+   "query_id": "rag-q2-060",
+   "language": "vi",
+   "gold": "gram-en-a2-past-simple-006",
+   "dense": [
+    "gram-en-a2-past-simple-006",
+    "gram-en-a2-past-continuous-023",
+    "gram-en-b1-passive-voice-028"
+   ],
+   "dense_score": 0.498139,
+   "jev": "gram-en-a2-past-simple-006",
+   "jev_probability": 1.0,
+   "covered": 0.86,
+   "ms": 753
+  },
+  {
+   "query_id": "rag-q2-061",
+   "language": "en",
+   "gold": "gram-en-a2-present-continuous-007",
+   "dense": [
+    "gram-en-a2-present-continuous-007",
+    "gram-en-a2-past-continuous-023",
+    "gram-en-b1-reported-speech-029"
+   ],
+   "dense_score": 0.649448,
+   "jev": "gram-en-a2-present-continuous-007",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 445
+  },
+  {
+   "query_id": "rag-q2-062",
+   "language": "vi",
+   "gold": "gram-en-a2-count-noncount-008",
+   "dense": [
+    "gram-en-a1-there-be-005",
+    "gram-en-a2-count-noncount-008",
+    "gram-en-b1-too-enough-032"
+   ],
+   "dense_score": 0.529221,
+   "jev": "gram-en-a2-count-noncount-008",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 322
+  },
+  {
+   "query_id": "rag-q2-063",
+   "language": "en",
+   "gold": "gram-en-a2-comparatives-009",
+   "dense": [
+    "gram-en-a2-comparatives-009",
+    "gram-en-a2-superlatives-022",
+    "gram-en-a2-adverbs-manner-026"
+   ],
+   "dense_score": 0.709704,
+   "jev": "gram-en-a2-comparatives-009",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 469
+  },
+  {
+   "query_id": "rag-q2-064",
+   "language": "vi",
+   "gold": "gram-en-a2-going-to-010",
+   "dense": [
+    "gram-en-a2-going-to-010",
+    "gram-en-a2-will-future-024",
+    "gram-en-a2-present-perfect-011"
+   ],
+   "dense_score": 0.523277,
+   "jev": "gram-en-a2-going-to-010",
+   "jev_probability": 0.78,
+   "covered": 0.03,
+   "ms": 329
+  },
+  {
+   "query_id": "rag-q2-065",
+   "language": "en",
+   "gold": "gram-en-a2-present-perfect-011",
+   "dense": [
+    "gram-en-b1-reported-speech-029",
+    "gram-en-a2-present-perfect-011",
+    "gram-en-a2-past-continuous-023"
+   ],
+   "dense_score": 0.606575,
+   "jev": "gram-en-a2-present-perfect-011",
+   "jev_probability": 0.98,
+   "covered": 0.99,
+   "ms": 442
+  },
+  {
+   "query_id": "rag-q2-066",
+   "language": "vi",
+   "gold": "gram-en-b1-present-perfect-past-012",
+   "dense": [
+    "gram-en-b1-present-perfect-past-012",
+    "gram-en-b1-past-perfect-031",
+    "gram-en-a2-present-perfect-011"
+   ],
+   "dense_score": 0.649589,
+   "jev": "gram-en-b1-present-perfect-past-012",
+   "jev_probability": 1.0,
+   "covered": 1.0,
+   "ms": 2023
+  },
+  {
+   "query_id": "rag-q2-067",
+   "language": "en",
+   "gold": "gram-en-b1-modals-013",
+   "dense": [
+    "gram-en-b1-modals-013",
+    "gram-en-a2-verb-patterns-025",
+    "gram-en-b1-too-enough-032"
+   ],
+   "dense_score": 0.72505,
+   "jev": "gram-en-b1-modals-013",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 1236
+  },
+  {
+   "query_id": "rag-q2-068",
+   "language": "vi",
+   "gold": "gram-en-b1-first-conditional-014",
+   "dense": [
+    "gram-en-b1-first-conditional-014",
+    "gram-en-b1-second-conditional-027",
+    "gram-en-a2-will-future-024"
+   ],
+   "dense_score": 0.543549,
+   "jev": "gram-en-b1-first-conditional-014",
+   "jev_probability": 1.0,
+   "covered": 0.93,
+   "ms": 729
+  },
+  {
+   "query_id": "rag-q2-069",
+   "language": "en",
+   "gold": "gram-en-b1-relative-clauses-015",
+   "dense": [
+    "gram-en-b1-relative-clauses-015",
+    "gram-en-a1-there-be-005",
+    "gram-en-a1-demonstratives-020"
+   ],
+   "dense_score": 0.584541,
+   "jev": "gram-en-b1-relative-clauses-015",
+   "jev_probability": 1.0,
+   "covered": 0.99,
+   "ms": 533
+  },
+  {
+   "query_id": "rag-q2-070",
+   "language": "vi",
+   "gold": null,
+   "dense": [
+    "gram-en-b1-relative-clauses-015",
+    "gram-en-b1-first-conditional-014",
+    "gram-en-a1-present-simple-002"
+   ],
+   "dense_score": 0.554316,
+   "jev": "gram-en-b1-relative-clauses-015",
+   "jev_probability": 0.64,
+   "covered": 0.02,
+   "ms": 230
+  },
+  {
+   "query_id": "rag-q2-071",
+   "language": "vi",
+   "gold": null,
+   "dense": [
+    "gram-en-b1-first-conditional-014",
+    "gram-en-b1-second-conditional-027",
+    "gram-en-b1-zero-conditional-033"
+   ],
+   "dense_score": 0.512937,
+   "jev": "gram-en-b1-second-conditional-027",
+   "jev_probability": 0.71,
+   "covered": 0.03,
+   "ms": 492
+  },
+  {
+   "query_id": "rag-q2-072",
+   "language": "vi",
+   "gold": null,
+   "dense": [
+    "gram-en-b1-modals-013",
+    "gram-en-a1-be-001",
+    "gram-en-a1-there-be-005"
+   ],
+   "dense_score": 0.578362,
+   "jev": "gram-en-a2-verb-patterns-025",
+   "jev_probability": 0.5,
+   "covered": 0.03,
+   "ms": 342
+  },
+  {
+   "query_id": "rag-q2-073",
+   "language": "vi",
+   "gold": null,
+   "dense": [
+    "gram-en-a2-past-simple-006",
+    "gram-en-a1-plurals-004",
+    "gram-en-a1-possessives-018"
+   ],
+   "dense_score": 0.470116,
+   "jev": "gram-en-a2-past-simple-006",
+   "jev_probability": 1.0,
+   "covered": 0.02,
+   "ms": 775
+  },
+  {
+   "query_id": "rag-q2-074",
+   "language": "vi",
+   "gold": null,
+   "dense": [
+    "gram-en-a1-frequency-adverbs-021",
+    "gram-en-a2-present-perfect-011",
+    "gram-en-a1-there-be-005"
+   ],
+   "dense_score": 0.551236,
+   "jev": "gram-en-a1-frequency-adverbs-021",
+   "jev_probability": 1.0,
+   "covered": 0.02,
+   "ms": 1615
+  },
+  {
+   "query_id": "rag-q2-077",
+   "language": "en",
+   "gold": null,
+   "dense": [
+    "gram-en-a1-be-001",
+    "gram-en-a2-verb-patterns-025",
+    "gram-en-a2-past-simple-006"
+   ],
+   "dense_score": 0.470682,
+   "jev": "gram-en-b1-modals-013",
+   "jev_probability": 0.72,
+   "covered": 0.01,
+   "ms": 784
+  },
+  {
+   "query_id": "rag-q2-079",
+   "language": "en",
+   "gold": null,
+   "dense": [
+    "gram-en-a2-will-future-024",
+    "gram-en-a2-comparatives-009",
+    "gram-en-b1-first-conditional-014"
+   ],
+   "dense_score": 0.425737,
+   "jev": "gram-en-a1-present-simple-002",
+   "jev_probability": 0.44,
+   "covered": 0.01,
+   "ms": 414
+  }
+ ]
+}

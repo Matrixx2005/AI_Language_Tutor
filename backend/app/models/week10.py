@@ -37,6 +37,36 @@ class VocabProgress(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.clock_timestamp(), onupdate=func.clock_timestamp())
 
 
+class VocabUserWord(Base):
+    """Từ người học tự lưu (gõ vào hoặc lưu từ câu trả lời của gia sư). Tiến độ vẫn nằm ở vocab_progress."""
+
+    __tablename__ = "vocab_user_words"
+    __table_args__ = (UniqueConstraint("user_id", "language_code", "word", name="uq_vocab_user_words_user_lang_word"),)
+
+    user_word_id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4, server_default=text("gen_random_uuid()"))
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_id", ondelete="RESTRICT"))
+    language_code: Mapped[str] = mapped_column(String(CODE), server_default="en")
+    word: Mapped[str] = mapped_column(String(64))
+    meaning_vi: Mapped[str] = mapped_column(String(120), server_default="")  # rỗng = dùng nghĩa trong danh mục
+    example_en: Mapped[str] = mapped_column(String(200), server_default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.clock_timestamp())
+
+
+class VocabQuiz(Base):
+    """Một lượt ôn/kiểm tra từ vựng. Giữ đáp án ở máy chủ và chống chấm lặp; tự xóa sau vài ngày."""
+
+    __tablename__ = "vocab_quizzes"
+    __table_args__ = (Index("ix_vocab_quizzes_user_created", "user_id", "created_at"),)
+
+    quiz_id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4, server_default=text("gen_random_uuid()"))
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_id", ondelete="RESTRICT"))
+    language_code: Mapped[str] = mapped_column(String(CODE), server_default="en")
+    kind: Mapped[str] = mapped_column(String(16))
+    questions: Mapped[Any] = mapped_column(JSONB)
+    results: Mapped[Any] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))  # {question_id: {"status", "near"}}
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.clock_timestamp())
+
+
 class DictationAttempt(Base):
     """Lượt làm chép chính tả (không lưu âm thanh; chấm tất định theo từ)."""
 

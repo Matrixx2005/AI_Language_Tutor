@@ -221,7 +221,7 @@ def build_daily_plan(
                 ref_id=str(it["id"]),
                 title=str(it.get("title", "Ôn thẻ đến hạn")),
                 estimated_minutes=STEP_MINUTES["review"],
-                target_path="/review",
+                target_path="/vocab" if str(it["id"]).startswith("v-") else "/review",
                 completed=f"review:{it['id']}" in done,
             )
             for it in reviews
@@ -245,7 +245,7 @@ def build_daily_plan(
                 ref_id=str(it["id"]),
                 title=str(it.get("title", f"Từ mới: {it['id']}")),
                 estimated_minutes=STEP_MINUTES["vocab"],
-                target_path="/review?tab=vocab",
+                target_path="/vocab",
                 completed=f"vocab:{it['id']}" in done,
             )
             for it in vocabs

@@ -30,9 +30,11 @@ def read_language(language_code: str) -> LanguageRead:
 
 
 def _lessons(language_code: str) -> list[LessonRead]:
+    from app.learning.display_names import lesson_name
     from app.retrieval.corpus import load_lessons
 
     try:
-        return [LessonRead(document_id=x.document_id, title=x.title, level=x.level) for x in load_lessons(language_code)]
+        return [LessonRead(document_id=x.document_id, title=lesson_name(language_code, x.document_id, x.title), level=x.level)
+                for x in load_lessons(language_code)]
     except Exception:  # corpus thiếu → giao diện hiển thị document_id
         return []

@@ -6,6 +6,7 @@ from fastapi import APIRouter, Body, Response, status
 from app.api.deps import CurrentUser, DbSession, Limits
 from app.core.languages import get_language_config
 from app.core.limits import log_rejection, rate_limit_error
+from app.learning.display_names import placement_explanation, topic_name
 from app.models import PlacementResult, Question
 from app.schemas.placement import (
     GroupRead,
@@ -48,7 +49,7 @@ def _outcome(attempt: PlacementResult, questions: list[Question]) -> PlacementOu
         suggested_level_name_vi=level.display_name_vi if level else attempt.level_code,
         groups=groups,
         weak_groups=[g for g in groups if g.weak],
-        missed_topics=summary.get("missed_topics", []),
+        missed_topics=[topic_name(attempt.language_code, t) for t in summary.get("missed_topics", [])],
         review=[
             ReviewItem(
                 question_id=q.question_id,
@@ -57,7 +58,7 @@ def _outcome(attempt: PlacementResult, questions: list[Question]) -> PlacementOu
                 selected=answers.get(str(q.question_id), {}).get("selected"),
                 correct_answer=q.correct_answer,
                 is_correct=answers.get(str(q.question_id), {}).get("is_correct", False),
-                explanation=q.explanation,
+                explanation=placement_explanation(q.explanation),
             )
             for q in questions
         ],

@@ -5,6 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
+from app.i18n import is_en
 from app.learning.error_hints import get_error_hint
 from app.learning.lesson_cards import build_quick_lesson_card
 
@@ -38,6 +39,12 @@ _QUICK_REPLIES_BY_MODE: dict[str, tuple[dict[str, str], ...]] = {
         {"id": "lesson_card", "label_vi": "Xem thẻ học nhanh 2 phút", "action": "not_understood_tier_3"},
     ),
 }
+
+
+# Câu trả lời không dựa trên bài học nào: không có thẻ hay ví dụ đúng chủ đề để đưa ra.
+_NO_LESSON_MESSAGE = "Câu trả lời này chưa gắn với bài học nào nên chưa có thẻ học nhanh. Bạn hỏi gia sư thêm ví dụ nhé."
+# Có bài nhưng bài chưa có ví dụ soạn sẵn (giao diện khi đó hỏi gia sư thay vì hiện câu này).
+_NO_EXAMPLE_MESSAGE = "Bài này chưa có ví dụ soạn sẵn. Bạn hỏi gia sư thêm ví dụ nhé."
 
 
 @lru_cache(maxsize=1)
@@ -102,14 +109,14 @@ def explain_not_understood(
     if clamped_tier == 2:
         examples = list(card["examples"]) if card else []
         if examples:
-            ex_lines = "; ".join(f"{e.get('en', '')} ({e.get('vi', '')})" for e in examples[:2])
+            ex_lines = "; ".join(f"{e.get('en', '')} ({e['vi']})" if e.get("vi") else str(e.get("en", "")) for e in examples[:2])
             message_vi = f"Xem thêm ví dụ dễ nhớ này nhé: {ex_lines}."
         elif hint is not None:
             message_vi = f"Gợi ý cụ thể hơn: {hint.hint_l2_vi}"
-            examples = [{"en": hint.hint_l2_vi, "vi": hint.explain_vi}]
+            examples = [{"en": hint.hint_l2_vi, "vi": "" if is_en() else hint.explain_vi}]
         else:
-            examples = [{"en": "She plays football every day.", "vi": "Cô ấy chơi bóng đá mỗi ngày."}]
-            message_vi = "Ví dụ: She plays football every day. (Cô ấy chơi bóng đá mỗi ngày — thêm 's' sau 'play' vì chủ ngữ là 'She'.)"
+            # Không có ví dụ đúng bài thì không đưa một ví dụ cố định lạc đề.
+            message_vi = _NO_EXAMPLE_MESSAGE if card is not None else _NO_LESSON_MESSAGE
         return {
             "tier": 2,
             "next_tier": 3,
@@ -124,7 +131,7 @@ def explain_not_understood(
     message_vi = (
         f"Mình mở thẻ học nhanh cho bài \"{card['title']}\" để bạn xem lại trong 2 phút nhé."
         if card is not None
-        else "Mình mở phần tóm tắt quy tắc để bạn xem lại từng bước nhé."
+        else _NO_LESSON_MESSAGE
     )
     return {
         "tier": 3,

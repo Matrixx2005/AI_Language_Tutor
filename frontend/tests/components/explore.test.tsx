@@ -18,8 +18,7 @@ function show() {
 beforeEach(() => {
   resetFeatureCache()
   vi.spyOn(api, 'getFeatures').mockResolvedValue({ teacher: true } as never)
-  vi.spyOn(api, 'vocabSummary').mockResolvedValue({ total_started: 2, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 2 })
-  vi.spyOn(api, 'vocabNew').mockResolvedValue([])
+  vi.spyOn(api, 'vocabHome').mockResolvedValue({ summary: { total_started: 5, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 5 }, recent_due: 0, hard: 0, sets: [{ id: 'travel' }] } as never)
   vi.spyOn(api, 'dictationNext').mockResolvedValue({ pair_id: 'p1' } as never)
   vi.spyOn(api, 'listPacks').mockResolvedValue([{ id: 'pack-1' }] as never)
   vi.spyOn(api, 'listExams').mockResolvedValue([{ paper_id: 'p1' }] as never)
@@ -37,7 +36,7 @@ describe('Khám phá', () => {
     show()
     await waitFor(() => expect(screen.queryByTestId('explore-tile-teacher')).toBeTruthy())
     expect(href('topics')).toBe('/learn?section=path')
-    expect(href('vocab')).toBe('/review?tab=vocab')
+    expect(href('vocab')).toBe('/vocab')
     expect(href('dictation')).toBe('/learn?tab=dictation')
     expect(href('packs')).toBe('/packs')
     await waitFor(() => expect(screen.queryByTestId('explore-tile-exams')).toBeTruthy())
@@ -57,8 +56,7 @@ describe('Khám phá', () => {
   })
 
   it('nhóm bé không có nội dung chưa duyệt: Từ vựng, Chép chính tả, Gói bài ghi "Đang chuẩn bị", không có link', async () => {
-    vi.mocked(api.vocabSummary).mockResolvedValue({ total_started: 0, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 0 })
-    vi.mocked(api.vocabNew).mockResolvedValue([])
+    vi.mocked(api.vocabHome).mockResolvedValue({ summary: { total_started: 0, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 0 }, recent_due: 0, hard: 0, sets: [] })
     vi.mocked(api.dictationNext).mockRejectedValue(new ApiRequestError('none', 404, 'not_found'))
     vi.mocked(api.listPacks).mockResolvedValue([])
     show()
@@ -73,7 +71,7 @@ describe('Khám phá', () => {
     vi.mocked(api.dictationNext).mockRejectedValue(new ApiRequestError('mất mạng', 0, 'network_error'))
     show()
     await waitFor(() => expect(api.dictationNext).toHaveBeenCalled())
-    expect(href('vocab')).toBe('/review?tab=vocab')
+    expect(href('vocab')).toBe('/vocab')
     expect(href('dictation')).toBe('/learn?tab=dictation')
   })
 

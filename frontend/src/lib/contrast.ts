@@ -1,5 +1,6 @@
 /** Tỷ lệ tương phản WCAG 2.x (hàm thuần). Dùng trong test để kiểm mọi cặp token chữ/nền. */
 import type { ContrastPair } from '../styles/tokens'
+import { tr } from '../i18n.ts'
 
 /** Ngưỡng WCAG AA: chữ thường 4,5:1; chữ lớn 3:1. */
 export const MIN_NORMAL = 4.5
@@ -7,7 +8,7 @@ export const MIN_LARGE = 3
 
 export function parseHex(hex: string): [number, number, number] {
   const m = /^#([0-9a-f]{6})$/i.exec(hex.trim())
-  if (!m) throw new Error(`Màu không hợp lệ: ${hex}`)
+  if (!m) throw new Error(tr('Màu không hợp lệ: {0}', hex))
   const n = parseInt(m[1], 16)
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }

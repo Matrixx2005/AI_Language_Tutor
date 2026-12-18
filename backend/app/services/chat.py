@@ -27,6 +27,7 @@ from app.core.limits import (
     seconds_until_local_midnight,
 )
 from app.core.prompts import render_prompt
+from app.i18n import TUTOR_ENGLISH, llm_note, localize
 from app.llm.errors import LLMError
 from app.llm.safety import filter_output, make_session_canary, redact_pii, redact_pii_checked, should_regenerate
 from app.llm.service import LLMService
@@ -43,12 +44,14 @@ from app.llm.tutor_v2 import (
 from app.llm.types import ChatMessage, LLMRequest, LLMResult
 from app.models import ChatMessageRow, ChatSession, User
 from app.llm.usage import TrackedLLM, llm_calls_between
+from app.retrieval.auto import AutoChoice, choose_rag_mode
 from app.retrieval.citations import check_citations, format_context
 from app.retrieval.corpus import load_lessons
 from app.retrieval.extended import format_vocab_data_block, lookup_vocab_support
 from app.services import learning
 from app.retrieval.confidence import dense_top_score
 from app.retrieval.hybrid import HybridRetriever
+from app.retrieval.jev import JevError, get_lesson_picker
 from app.retrieval.rewrite import LLMRewriter, branch_queries
 from app.retrieval.types import RetrievalError, RetrievedDoc
 from app.services.chat_history import StoredMessage, build_history
@@ -337,7 +340,11 @@ def send_message(
             raise AppError(
                 422, "analyze_text_too_many_sentences", f"Mỗi lần phân tích tối đa {ANALYZE_MAX_SENTENCES} câu."
             )
-    rag = _RagRequest(rag_mode or settings.rag_mode, retriever_for, llm, tutor_mode=effective_tutor_mode)
+    choice = AutoChoice(rag_mode or settings.rag_mode)
+    if rag_mode is None and settings.rag_auto and settings.rag_mode != "llm_only":
+        choice = choose_rag_mode(effective_tutor_mode, content)
+    rag = _RagRequest(choice.mode, retriever_for, llm, tutor_mode=effective_tutor_mode, min_score=choice.min_score,
+                      ask_jev=choice.ask_jev and settings.llm_provider.strip().lower() != "fake")
     if attempt_id is not None:  # C5/A4: "giải thích lỗi của tớ" — kiểm tra quyền TRƯỚC mọi giới hạn/ghi DB
         rag.attempt = _own_graded_attempt(db, user, attempt_id)
     if limits is None:
@@ -427,9 +434,12 @@ def _user_messages_today(db: Session, user_id: uuid.UUID, start, end) -> int:
 class _RagRequest:
     """Chế độ trả lời của một lượt + cách lấy retriever (route truyền vào; test thay bằng bản in-memory)."""
 
-    def __init__(self, mode: str, retriever_for, llm=None, *, tutor_mode: str = "explain"):
+    def __init__(self, mode: str, retriever_for, llm=None, *, tutor_mode: str = "explain", min_score: float | None = None,
+                 ask_jev: bool = False):
         self.attempt = None  # (attempt, exercise) khi người học hỏi về một bài đã chấm
         self.mode = mode
+        self.ask_jev = ask_jev
+        self.min_score = min_score  # chỉ có khi máy tự chọn: bài hạng 1 dưới mức này thì coi như không có bài phù hợp
         self.tutor_mode = tutor_mode
         self.retriever_for = retriever_for
         self.llm = llm  # dùng cho viết lại truy vấn khi RAG_QUERY_REWRITE bật
@@ -455,6 +465,19 @@ def _retrieve(rag: _RagRequest, query: str, language_code: str, level_code: str,
             return retriever.search(query, language_code, settings.rag_top_k, level, sparse_query=sparse_q, dense_query=dense_q)
         return retriever.search(dense_q, language_code, settings.rag_top_k, level)
     return retriever.search(query, language_code, settings.rag_top_k, level)
+
+
+def _lessons_from_jev(rag: _RagRequest, query: str, language_code: str, age_group: str) -> list[RetrievedDoc] | None:
+    """Bài học do Jev chọn; [] = không bài nào khớp; None = không hỏi được, dùng cách cũ.
+    Chỉ gửi câu hỏi (đã che PII) của người lớn: chưa rõ quy định về tuổi của TypeSafe nên không gửi câu của trẻ em, thiếu niên."""
+    picker = get_lesson_picker() if rag.ask_jev and age_group == "adult" else None
+    if picker is None:
+        return None
+    try:
+        return picker.find_lessons(redact_pii(query), language_code)
+    except JevError as exc:
+        logger.warning("chat jev_fallback reason=%s", exc)
+        return None
 
 
 def _learner_context_block(db: Session, user: User, language_code: str, settings) -> tuple[str, bool]:
@@ -508,10 +531,14 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     if attempt_docs and rag.mode != "llm_only":
         # Hỏi về một bài làm: tài liệu là đúng bài học nguồn của bài đó (không truy xuất ngẫu nhiên).
         docs, effective_mode = attempt_docs, rag.mode
+    elif (jev_docs := _lessons_from_jev(rag, content, language_code, age_group)) is not None:
+        docs, effective_mode = jev_docs, "jev" if jev_docs else "llm_only"
     elif rag.mode != "llm_only":
         try:
             docs = _retrieve(rag, content, language_code, level_code, settings)
             effective_mode = rag.mode
+            if rag.min_score is not None and (dense_top_score(docs) or 0.0) < rag.min_score:
+                docs, effective_mode = [], "llm_only"
         except RetrievalError as exc:
             fallback = True
             logger.warning("chat rag_fallback session=%s mode=%s reason=%s", chat_id, rag.mode, exc)
@@ -522,11 +549,13 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
         low_confidence = top is None or top < settings.rag_min_confidence
     tutor_mode = rag.tutor_mode
     vocab_examples: list[dict] | None = None
+    vocab_word: str | None = None
     vocab_block = ""
     if tutor_mode == "vocab":
         support = lookup_vocab_support(content)
         vocab_block = format_vocab_data_block(support)
         if support.examples or support.ngsl_rank is not None:
+            vocab_word = support.target_word
             vocab_examples = [
                 {
                     "id": ex.pair_id,
@@ -558,7 +587,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
         system_prompt = _system_prompt_v2(
             tutor_mode, language_code, level_code, active_docs, vocab_block=vocab_block
         )
-    system_prompt += extra_context
+    system_prompt += extra_context + llm_note(TUTOR_ENGLISH)
     # Chỉ ghi CÓ/KHÔNG dùng thẻ — không bao giờ ghi nội dung thẻ.
     logger.info("chat context_card session=%s used=%s", chat_id, card_used)
 
@@ -633,7 +662,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
                         pass
                 analysis_unstructured = True
                 candidate_text = (
-                    ANALYZE_FALLBACK_VI
+                    localize(ANALYZE_FALLBACK_VI)
                     if (result.truncated or looks_like_raw_json(result.text))
                     else result.text
                 )
@@ -645,6 +674,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
 
         raw_answer, blocked_reason = filter_output(candidate_text, canary=canary)
         if blocked_reason is not None:
+            raw_answer = localize(raw_answer)
             logger.warning("chat output_filtered session=%s mode=%s reason=%s", chat_id, tutor_mode, blocked_reason)
             analysis_dict = None
         answer, sources, citations = raw_answer, None, None
@@ -675,7 +705,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
                 "Câu trả lời trước bị cắt giữa chừng. Hãy viết ngắn gọn, đầy đủ trong giới hạn."
                 if result.truncated
                 else "Hãy trả lời dựa trên tài liệu đã cho và nhớ ghi rõ trích dẫn [1], [2]..."
-            )
+            ) + llm_note(" Answer in English.")
             retry_req = LLMRequest(
                 system_prompt=f"{system_prompt}\n{retry_note}",
                 messages=request.messages,
@@ -716,6 +746,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     assistant_row._analysis = analysis_dict
     assistant_row._analysis_unstructured = analysis_unstructured
     assistant_row._vocab_examples = vocab_examples
+    assistant_row._vocab_word = vocab_word
     logger.info(
         "chat ok session=%s tutor_mode=%s analysis_unstructured=%s history_messages=%d message_chars=%d reply_chars=%d latency_ms=%d "
         "in_tokens=%s out_tokens=%s truncated=%s rag_mode=%s rag_fallback=%s low_confidence=%s rewrite=%s sources=%d "

@@ -106,9 +106,11 @@ class ChatTurnRead(BaseModel):
     analysis: dict[str, Any] | None = Field(default=None, description="Kết quả phân tích có cấu trúc cho analyze_text")
     analysis_unstructured: bool = Field(default=False, description="True khi analyze_text không dựng được JSON hợp lệ sau lần sinh lại")
     vocab_examples: list[dict[str, Any]] | None = Field(default=None, description="Ví dụ từ vựng đã kiểm từ Tatoeba (mode vocab)")
+    vocab_word: str | None = Field(default=None, description="Từ người học vừa hỏi (mode vocab), để lưu vào Từ vựng")
 
 
 class RagConfigRead(BaseModel):
     default_mode: str
     modes: list[str]
     top_k: int
+    show_picker: bool = False

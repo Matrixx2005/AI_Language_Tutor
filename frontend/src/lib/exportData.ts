@@ -1,3 +1,4 @@
+import { tr } from '../i18n.ts'
 /**
  * "Xuất dữ liệu" (Tuần 8 UI) — gom dữ liệu của CHÍNH người dùng từ các API GET sẵn có (không có endpoint mới)
  * thành một tệp JSON tải về máy. Phần ghép dữ liệu là hàm thuần (test được).
@@ -14,7 +15,7 @@ export function buildExport(parts: ExportParts, now: Date = new Date()) {
   return {
     format: 'ai-language-tutor-export-v1',
     exported_at: now.toISOString(),
-    note: 'Dữ liệu của chính bạn, lấy từ máy chủ lúc xuất. Không chứa mật khẩu.',
+    note: tr('Dữ liệu của chính bạn, lấy từ máy chủ lúc xuất. Không chứa mật khẩu.'),
     ...parts,
   }
 }

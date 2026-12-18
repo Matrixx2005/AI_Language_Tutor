@@ -2,6 +2,7 @@
  * Logic THUẦN của nhân vật Rùa Bảo (Tuần 8 UI). Không phụ thuộc React/DOM — test bằng node:test.
  * Rùa Bảo là thiết kế nguyên bản của dự án.
  */
+import { tr } from '../i18n.ts'
 
 export type Expression = 'idle' | 'happy' | 'think' | 'oops' | 'sleepy' | 'cover_eyes'
 export type MascotEvent =
@@ -29,29 +30,29 @@ export interface MascotState {
 export function directMascot(event: MascotEvent, context: { dueCount?: number } = {}): MascotState {
   switch (event) {
     case 'thinking':
-      return { expression: 'think', reaction: 'nod', bubble: 'Để mình xem nào…' }
+      return { expression: 'think', reaction: 'nod', bubble: tr('Để mình xem nào…') }
     case 'answer_correct':
-      return { expression: 'happy', reaction: 'hop', bubble: 'Giỏi lắm!' }
+      return { expression: 'happy', reaction: 'hop', bubble: tr('Giỏi lắm!') }
     case 'answer_wrong':
       // Thân thiện, không trừng phạt.
-      return { expression: 'oops', reaction: 'tilt', bubble: 'Suýt đúng rồi, mình xem lại nhé!' }
+      return { expression: 'oops', reaction: 'tilt', bubble: tr('Suýt đúng rồi, mình xem lại nhé!') }
     case 'level_up':
-      return { expression: 'happy', reaction: 'hop', bubble: 'Bạn tiến bộ rồi đó!' }
+      return { expression: 'happy', reaction: 'hop', bubble: tr('Bạn tiến bộ rồi đó!') }
     case 'review_due': {
       const n = context.dueCount ?? 0
-      return { expression: 'idle', reaction: null, bubble: n > 0 ? `Có ${n} bài cần ôn hôm nay.` : null }
+      return { expression: 'idle', reaction: null, bubble: n > 0 ? tr('Có {0} bài cần ôn hôm nay.', n) : null }
     }
     case 'idle_long':
       return { expression: 'sleepy', reaction: null, bubble: null }
     case 'auth_focus_password':
       // Che mắt khi nhập mật khẩu: đổi biểu cảm tức thì, KHÔNG hoạt ảnh lặp.
-      return { expression: 'cover_eyes', reaction: null, bubble: 'Mình che mắt đây, bạn cứ nhập nhé!' }
+      return { expression: 'cover_eyes', reaction: null, bubble: tr('Mình che mắt đây, bạn cứ nhập nhé!') }
     case 'auth_error':
-      return { expression: 'oops', reaction: 'tilt', bubble: 'Ôi, mình kiểm tra lại thông tin nhé!' }
+      return { expression: 'oops', reaction: 'tilt', bubble: tr('Ôi, mình kiểm tra lại thông tin nhé!') }
     case 'auth_success':
-      return { expression: 'happy', reaction: 'hop', bubble: 'Chào mừng bạn vào học!' }
+      return { expression: 'happy', reaction: 'hop', bubble: tr('Chào mừng bạn vào học!') }
     case 'auth_idle':
-      return { expression: 'sleepy', reaction: null, bubble: 'Mình chờ bạn ở đây nhé…' }
+      return { expression: 'sleepy', reaction: null, bubble: tr('Mình chờ bạn ở đây nhé…') }
     case 'idle':
     default:
       return { expression: 'idle', reaction: null, bubble: null }

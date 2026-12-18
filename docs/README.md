@@ -12,6 +12,8 @@ Tài liệu dùng chung nằm ngay trong `docs/`. Tài liệu gắn với một 
 | [PERSONALIZATION.md](PERSONALIZATION.md) | Công thức cá nhân hóa, Leitner, `/next` (tham số tạm thời) |
 | [ERROR_TAXONOMY.md](ERROR_TAXONOMY.md) | Danh mục lỗi người Việt học tiếng Anh (chưa duyệt) |
 | [TUTOR_V2.md](TUTOR_V2.md) | Kiến trúc Gia sư phân tích sâu (Tuần 9) |
+| [TU_VUNG.md](TU_VUNG.md) | Trang Từ vựng: cách ôn, bộ từ, duyệt bằng Excel |
+| [THE_HOC_NHANH.md](THE_HOC_NHANH.md) | Ví dụ cho thẻ học nhanh: nguồn, duyệt bằng Excel |
 | [UI_NAV.md](UI_NAV.md) · [MASCOT.md](MASCOT.md) | Điều hướng giao diện · nhân vật Rùa Bảo |
 | [MULTILINGUAL_EXTENSION.md](MULTILINGUAL_EXTENSION.md) | Phác thảo mở rộng ngôn ngữ khác |
 | [KNOWN_RISKS.md](KNOWN_RISKS.md) · [PRIVACY_NOTES.md](PRIVACY_NOTES.md) | Rủi ro đã biết · quyền riêng tư, cổng trước pilot |
