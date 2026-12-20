@@ -173,7 +173,7 @@ def test_csv_review_tool_dry_run_validation_and_no_bulk_approve(db_session):
 def test_adults_see_unreviewed_week10_content_children_do_not(client, register_and_login, monkeypatch, topics_unreviewed):
     """Sau đăng ký – sản phẩm (2026-12-13): khi BẬT cờ, adult/teen thấy gói bài, chép chính tả, từ mới chưa duyệt; child thì không.
     Mặc định cờ TẮT (2026-12-13): không ai thấy nội dung chưa duyệt."""
-    assert get_settings().model_fields["show_unreviewed_content_adults"].default is False
+    assert type(get_settings()).model_fields["show_unreviewed_content_adults"].default is False
     _patch_flags(monkeypatch, content=False, exercises=True, adults=True)
     for age, visible in (("adult", True), ("teen", True), ("child", False)):
         h = register_and_login(f"unrev-age-{age}@example.com", age_group="child" if age == "child" else "adult")
