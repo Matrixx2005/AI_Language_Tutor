@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.models import (
+    AiLabel,
     ChatMessageRow,
     ChatSession,
     DailyPlanCompletion,
@@ -77,6 +78,9 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
     own_teacher = select(TeacherSession.session_id).where(TeacherSession.user_id == uid)
     _delete("teacher_turns", delete(TeacherTurn).where(TeacherTurn.session_id.in_(own_teacher)))
     _delete("teacher_sessions", delete(TeacherSession).where(TeacherSession.user_id == uid))
+    if _table_ready(session, "ai_labels"):  # nhãn AI gắn với bài làm của người này (bảng mới, DB cũ có thể chưa migrate)
+        own_attempts = select(ExerciseAttempt.attempt_id).where(ExerciseAttempt.user_id == uid)
+        _delete("ai_labels", delete(AiLabel).where(AiLabel.target_kind == "attempt", AiLabel.target_id.in_(own_attempts)))
     _delete("exercise_attempts", delete(ExerciseAttempt).where(ExerciseAttempt.user_id == uid))
     _delete("exam_attempts", delete(ExamAttempt).where(ExamAttempt.user_id == uid))
     _delete("placement_results", delete(PlacementResult).where(PlacementResult.user_id == uid))

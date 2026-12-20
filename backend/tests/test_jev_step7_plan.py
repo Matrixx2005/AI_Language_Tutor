@@ -65,7 +65,6 @@ def test_tag_exercise_errors_and_unknown_choices_give_none(reply):
     assert labeler(reply).tag_exercise("x", LESSONS, ("A1", "A2", "B1")) is None
 
 
-@todo
 def test_exercise_label_is_unreviewed_and_changes_nothing_visible(db_session, bank):
     from app.services import ai_labels
 
@@ -80,7 +79,6 @@ def test_exercise_label_is_unreviewed_and_changes_nothing_visible(db_session, ba
     assert again.label_id == row.label_id  # chạy lại script không nhân đôi nhãn
 
 
-@todo
 def test_review_requires_reviewer_name(db_session, bank):
     from app.services import ai_labels
 
@@ -136,7 +134,6 @@ def test_error_script_only_loads_wrong_attempts_of_adults(client, register_and_l
     assert rows and {r.user_id for r in rows} == {adult.user_id}
 
 
-@todo
 def test_unreviewed_error_labels_do_not_change_my_errors_page(client, register_and_login, bank, db_session):
     from app.services import ai_labels
 

@@ -1,4 +1,5 @@
 """Import mọi model ở đây để Base.metadata đầy đủ (Alembic autogenerate dùng file này)."""
+from app.models.ai_labels import AiLabel
 from app.models.chat import ChatMessageRow, ChatSession
 from app.models.exam import ExamAttempt, ExamPaper, ExamQuestion
 from app.models.exercise import ErrorEvent, Exercise, ExerciseAttempt
@@ -21,7 +22,7 @@ from app.models.week10 import (
 )
 
 __all__ = [
-    "ChatMessageRow", "ChatSession", "DailyPlanCompletion", "DailyPlanSnapshot", "DictationAttempt", "DictationFlag",
+    "AiLabel", "ChatMessageRow", "ChatSession", "DailyPlanCompletion", "DailyPlanSnapshot", "DictationAttempt", "DictationFlag",
     "ErrorEvent", "ExamAttempt", "ExamPaper", "ExamQuestion", "Exercise", "ExerciseAttempt", "Feedback", "InviteCodeUsage", "LlmUsage",
     "ReviewItem", "StoryPackAttempt", "TopicMastery", "LearnerProfile", "PlacementResult",
     "Question", "TeacherSession", "TeacherTurn", "User", "VocabProgress", "VocabQuiz", "VocabUserWord",

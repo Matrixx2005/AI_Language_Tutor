@@ -94,6 +94,28 @@ def test_delete_account_removes_all_own_data_and_keeps_others(client, db_session
     assert client.get(f"{API}/exercises/history", headers=fresh).json() == []
 
 
+def test_delete_account_removes_ai_labels_of_own_attempts_only(client, db_session, register_and_login, mcq):
+    """Bước 7 (sau đăng ký): nhãn Jev gắn với bài làm là dữ liệu của người học → xóa theo tài khoản.
+    Nhãn của bài tập dùng chung và của người khác giữ nguyên."""
+    from app.services import ai_labels
+
+    def label(kind, target_id, value):
+        return ai_labels.record(db_session, target_kind=kind, target_id=target_id, kind="error_type" if kind == "attempt" else "level",
+                                value=value, probability=0.5, model="jev-1.16.0").label_id
+
+    alice, bob = register_and_login("alice9@example.com"), register_and_login("bob9@example.com")
+    ids = {}
+    for name, headers in (("alice", alice), ("bob", bob)):
+        attempt = client.post(f"{API}/exercises/{mcq.exercise_id}/attempts", headers=headers, json={"answer": {"text": "a"}}).json()
+        ids[name] = label("attempt", attempt["attempt_id"], "article")
+    ids["exercise"] = label("exercise", mcq.exercise_id, "A1")
+
+    assert client.post(f"{API}/account/delete", headers=alice, json={"password": PASSWORD}).status_code == 204
+    from app.models import AiLabel
+    left = set(db_session.scalars(select(AiLabel.label_id).where(AiLabel.label_id.in_(ids.values()))))
+    assert left == {ids["bob"], ids["exercise"]}
+
+
 def test_wrong_password_is_403_and_deletes_nothing(client, db_session, register_and_login, mcq):
     h = register_and_login("wrong8@example.com")
     uid = _fill_learning_data(client, db_session, h, mcq, "wrong8@example.com")
