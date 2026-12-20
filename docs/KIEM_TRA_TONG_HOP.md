@@ -33,7 +33,7 @@ Sau khi sửa: `ruff`: All checks passed; `pytest`: 1797 đạt, 9 bỏ qua, 0 c
 - **Đã sửa:** `tests/setup.ts` đặt `asyncUtilTimeout: 5000`. `vitest.config.ts` đặt `testTimeout`/`hookTimeout` 30 giây và `maxWorkers` bằng một nửa số luồng CPU (tối đa 8).
 - Kiểm lại: 3 lần chạy cả bộ, kể cả khi cố tình tạo tải bằng cách vừa build vừa chạy test, đều đạt 28/28 file (thời gian 33–110 giây).
 
-**Còn mở:** Q3 (thử trên thiết bị thật), N5 (điểm thành thạo sau chấm lại).
+**Còn mở:** Q3 (thử trên thiết bị thật). N5 đã sửa (xem bảng).
 
 ## 1. Bảng tổng
 
@@ -116,7 +116,7 @@ Không có.
 | N2 | Cảnh báo Pydantic sẽ thành lỗi ở Pydantic v3 | `test_week11b_unreviewed.py:176` đọc `model_fields` từ instance | Test viết theo cách cũ | Chỉ ảnh hưởng test, khi nâng Pydantic |
 | N3 | Gói JS chính 631 kB | Cảnh báo trong `vite build` | Chưa tách mã theo trang cho phần lõi | Tải lần đầu chậm hơn trên mạng di động |
 | N4 | Tài liệu lỗi thời | `KNOWN_RISKS.md` R9 vẫn ghi "chờ chạy test DB thật", trong khi `test_account_delete.py` đã chạy trên Postgres | Chưa cập nhật tài liệu | Người đọc hiểu sai trạng thái |
-| N5 | Chấm lại không tính lại điểm thành thạo chính xác | `regrade_rule_attempts.py` chỉ cộng số câu đúng ở lần nộp đầu; 2 bài qua luồng "làm lại" có thể lệch nhẹ | Đánh đổi có chủ đích (không phát lại lịch sử) | Điểm thành thạo của 1–2 người học lệch nhẹ, tự điều chỉnh dần |
+| N5 | Chấm lại không tính lại điểm thành thạo chính xác | `regrade_rule_attempts.py` chỉ cộng số câu đúng ở lần nộp đầu; 2 bài qua luồng "làm lại" có thể lệch nhẹ | **ĐÃ SỬA** (2026-12-20): `scripts/recompute_mastery.py` phát lại lịch sử theo đúng quy tắc app. `--check` trên DB chính: khớp 16/16 dòng có lịch sử thật (5 dòng lệch còn lại là điểm giả của tài khoản demo do `seed_demo_learner.py` ghi, không có lịch sử). Đã ghi 2 cặp: 0,862 → 0,898 và 0,756 → 0,865 (số lần làm/đúng không đổi) | — |
 
 ## 3. Phương án sửa
 
@@ -135,7 +135,6 @@ Chi tiết cách làm nhóm 3: trong `export_exercise_review.py`, thêm cảnh b
 **Nên KHÔNG sửa lúc này:**
 - **Tự chấp nhận mọi cách xếp dùng đủ từ, hoặc gửi bài sắp xếp sai sang Gemini.** trong 9 bài sắp xếp bị chấm sai, 7 bài còn lại không được người duyệt đánh là đúng; gửi sang Gemini tốn hạn mức (sổ Tuần 7 đã ở mức 189/150).
 - **Tách gói JS (N3).** Đụng tới định tuyến, dễ gây lỗi ngay trước demo. Chỉ làm nếu thử trên điện thoại thật thấy chậm.
-- **Tính lại điểm thành thạo (N5).** Phải phát lại lịch sử, phức tạp, mà lợi ích rất nhỏ.
 - **Pha 2 của Jev.** Chưa đủ chuẩn: 34/100 nhãn người, 0 bài bị loại.
 
 ## 4. Việc cần người làm tay
