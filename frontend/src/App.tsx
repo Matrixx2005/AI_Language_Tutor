@@ -1,24 +1,29 @@
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { api } from './api/client'
+import { tr } from './i18n'
 import { AppLayout } from './components/AppLayout'
 import { ProtectedRoute } from './components/ProtectedRoute'
-import { AccountDeletePage } from './pages/AccountDeletePage'
-import { BuddyPickerPage } from './pages/BuddyPickerPage'
-import { ChatPage } from './pages/ChatPage'
-import { DashboardPage } from './pages/DashboardPage'
-import { ErrorsPage } from './pages/ErrorsPage'
-import { ExplorePage } from './pages/ExplorePage'
-import { LearnEntry } from './pages/LearnEntry'
-import { LessonPage } from './pages/LessonPage'
-import { PackDetailPage, PackPrintPage, PacksListPage } from './pages/PacksPage'
-import { PlacementPage } from './pages/PlacementPage'
-import { PracticeSetPage } from './pages/PracticeSetPage'
-import { PrivacyPage } from './pages/PrivacyPage'
-import { ProfilePage } from './pages/ProfilePage'
-import { ReviewPage } from './pages/ReviewPage'
-import { WelcomePage } from './pages/WelcomePage'
 
+// Mọi trang nạp lười (sau đăng ký, 2026-12-20): gói chính từ 631 kB xuống còn phần khung (layout, điều hướng, API);
+// mỗi trang là một chunk riêng, chỉ tải khi mở. React/React Router nằm ở chunk "vendor" (vite.config.ts).
+const AccountDeletePage = lazy(() => import('./pages/AccountDeletePage').then((m) => ({ default: m.AccountDeletePage })))
+const BuddyPickerPage = lazy(() => import('./pages/BuddyPickerPage').then((m) => ({ default: m.BuddyPickerPage })))
+const ChatPage = lazy(() => import('./pages/ChatPage').then((m) => ({ default: m.ChatPage })))
+const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
+const ErrorsPage = lazy(() => import('./pages/ErrorsPage').then((m) => ({ default: m.ErrorsPage })))
+const ExplorePage = lazy(() => import('./pages/ExplorePage').then((m) => ({ default: m.ExplorePage })))
+const LearnEntry = lazy(() => import('./pages/LearnEntry').then((m) => ({ default: m.LearnEntry })))
+const LessonPage = lazy(() => import('./pages/LessonPage').then((m) => ({ default: m.LessonPage })))
+const PacksListPage = lazy(() => import('./pages/PacksPage').then((m) => ({ default: m.PacksListPage })))
+const PackDetailPage = lazy(() => import('./pages/PacksPage').then((m) => ({ default: m.PackDetailPage })))
+const PackPrintPage = lazy(() => import('./pages/PacksPage').then((m) => ({ default: m.PackPrintPage })))
+const PlacementPage = lazy(() => import('./pages/PlacementPage').then((m) => ({ default: m.PlacementPage })))
+const PracticeSetPage = lazy(() => import('./pages/PracticeSetPage').then((m) => ({ default: m.PracticeSetPage })))
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })))
+const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })))
+const ReviewPage = lazy(() => import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage })))
+const WelcomePage = lazy(() => import('./pages/WelcomePage').then((m) => ({ default: m.WelcomePage })))
 // Tách chunk riêng cho trang đăng nhập/đăng ký để đo dung lượng và tải nhanh khi chưa đăng nhập.
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })))
 // Tuần 13 (sau đăng ký): Giáo viên ảo tách chunk riêng, chỉ tải khi mở /teacher.
@@ -30,8 +35,12 @@ const VocabSetPage = lazy(() => import('./pages/VocabSetPage').then((m) => ({ de
 const VocabStudyPage = lazy(() => import('./pages/VocabStudyPage').then((m) => ({ default: m.VocabStudyPage })))
 const TeacherPage = lazy(() => import('./pages/TeacherPage').then((m) => ({ default: m.TeacherPage })))
 
+function PageLoading() {
+  return <p role="status" aria-live="polite" className="p-6 text-center opacity-70">{tr('Đang tải…')}</p>
+}
+
 export default function App() {
-  return <AppLayout><Routes>
+  return <AppLayout><Suspense fallback={<PageLoading />}><Routes>
     <Route path="/" element={<Navigate to={api.hasToken ? '/learn' : '/login'} replace />} />
     <Route path="/login" element={<Suspense fallback={null}><AuthPage defaultMode="login" /></Suspense>} />
     <Route path="/register" element={<Suspense fallback={null}><AuthPage defaultMode="register" /></Suspense>} />
@@ -59,5 +68,5 @@ export default function App() {
     <Route path="/teacher" element={<ProtectedRoute><Suspense fallback={null}><TeacherPage /></Suspense></ProtectedRoute>} />
     <Route path="/account/delete" element={<ProtectedRoute><AccountDeletePage /></ProtectedRoute>} />
     <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes></AppLayout>
+  </Routes></Suspense></AppLayout>
 }

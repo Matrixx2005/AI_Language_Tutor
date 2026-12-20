@@ -17,7 +17,22 @@ Không gọi Gemini hay Jev thật, không mở DB chính, không đọc `.env`.
 | 4. Lint Python (N1) | `ruff.toml` chỉ bật quy tắc bắt lỗi thật (E9 và F). Đã sửa 22 import thừa hoặc f-string rỗng. `test_lint.py` giữ mã luôn sạch lint. | `d0c5c29` |
 
 Sau khi sửa: `ruff`: All checks passed; `pytest`: 1797 đạt, 9 bỏ qua, 0 cảnh báo.
-**Còn mở:** Q3 (thử trên thiết bị thật), N3 (gói JS 631 kB), N5 (điểm thành thạo sau chấm lại); cả ba đều cố ý để sau.
+**Tách gói JS (N3), chủ dự án yêu cầu làm thêm:**
+- Mọi trang trong `App.tsx` nạp lười. React và React Router nằm ở chunk `vendor` riêng (`vite.config.ts`).
+- Gói chính: **631,6 kB → 141,7 kB** (gzip 190,5 → 44,7 kB). Thêm `vendor` 261,6 kB (gzip 83,2 kB), được trình duyệt giữ cache giữa các lần cập nhật.
+- Mở `/login` lần đầu: khoảng 416 kB (gzip 133 kB), thay vì 631 kB (gzip 190 kB).
+- Hết cảnh báo vượt 500 kB.
+- Test mới: `app_lazy_routes.test.tsx` (hiện "Đang tải…" rồi tới trang thật) và `static.test.ts` (chặn import trang nạp ngay).
+- Chưa thử trên trình duyệt thật: cần xem màn "Đang tải…" khi chuyển trang trên mạng di động.
+
+**N6, phát hiện mới: test Vitest chập chờn khi máy bận.**
+- Khi CPU bận, chạy cả bộ có 3–29 test quá giờ. Tổng thời gian 33–156 giây, so với 8,6 giây lúc máy rảnh.
+- Nhóm test hỏng khác nhau giữa các lần chạy. **Mã gốc cũng hỏng như vậy**: 3 test, 34 giây, đã kiểm bằng `git stash`.
+- Từng file chạy riêng đều đạt.
+- Nguyên nhân: test dùng giới hạn chờ mặc định 1–5 giây.
+- Chưa sửa. Nếu cần, có thể tăng `testTimeout` hoặc giới hạn số luồng chạy song song trong cấu hình Vitest.
+
+**Còn mở:** Q3 (thử trên thiết bị thật), N5 (điểm thành thạo sau chấm lại), N6 (test chập chờn khi máy bận).
 
 ## 1. Bảng tổng
 

@@ -274,3 +274,11 @@ test('H2: ô soạn trống, chưa focus dùng placeholder ngắn (vừa 1 dòng
   assert.ok(m, 'placeholder phải ngắn khi ô soạn thu gọn')
   assert.ok(m[1].length <= 24, m[1])
 })
+
+test('mọi trang trong App.tsx đều nạp lười: gói chính không kéo theo trang nào (sau đăng ký, 2026-12-20)', () => {
+  const app = readFileSync(join(SRC, 'App.tsx'), 'utf8')
+  const eager = Array.from(app.matchAll(/^import .* from '\.\/pages\/[^']+'/gm), (m) => m[0])
+  assert.deepEqual(eager, [], 'trang nạp ngay làm gói chính phình lại (631 kB trước khi tách): dùng lazy(() => import(...))')
+  const vite = readFileSync(fileURLToPath(new URL('../vite.config.ts', import.meta.url)), 'utf8')
+  assert.match(vite, /manualChunks/, 'React/React Router phải ở chunk vendor riêng')
+})
