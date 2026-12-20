@@ -42,10 +42,13 @@ class JevPregrader:
     def __repr__(self) -> str:
         return "JevPregrader()"
 
-    def is_confidently_correct(self, source_vi: str, answer: str) -> bool:
-        """True chỉ khi Jev rất chắc câu dịch đúng. Mọi lỗi/không chắc → False (để Gemini chấm)."""
+    def resume(self) -> None:
+        self._paused_until = 0.0
+
+    def probability(self, source_vi: str, answer: str) -> float | None:
+        """Xác suất Jev cho rằng câu dịch đúng; None = không có câu trả lời, đang nghỉ sau lỗi, hoặc lỗi."""
         if time.monotonic() < self._paused_until or not answer.strip():
-            return False
+            return None
         body = {
             "model": self._model,
             "state": {"exercise_type": "translate_vi_en", "question": source_vi, "learner_answer": answer},
@@ -58,10 +61,15 @@ class JevPregrader:
             response = self._http.post(URL, headers=self._headers, json=body)
             if response.status_code != 200:
                 raise ValueError("http")
-            return float(response.json()["answers"]["is_correct"]["noul"]) >= self._min
+            return float(response.json()["answers"]["is_correct"]["noul"])
         except (httpx2.HTTPError, ValueError, KeyError, TypeError, AttributeError):
             self._paused_until = time.monotonic() + COOLDOWN_SECONDS
-            return False
+            return None
+
+    def is_confidently_correct(self, source_vi: str, answer: str) -> bool:
+        """True chỉ khi Jev rất chắc câu dịch đúng. Mọi lỗi/không chắc → False (để Gemini chấm)."""
+        p = self.probability(source_vi, answer)
+        return p is not None and p >= self._min
 
 
 @lru_cache

@@ -220,6 +220,8 @@ Biến môi trường mới (đều có mặc định): `RAG_MODE`, `RAG_TOP_K`,
 | `GET /api/v1/exercises/history` | Lịch sử bài làm |
 | `GET /api/v1/errors/summary` | Tổng hợp lỗi 30 ngày |
 
+**Jev chấm sơ bộ câu dịch (thử nghiệm, sau đăng ký, mặc định tắt).** `JEV_PREGRADE_ENABLED=true` (cần `TYPESAFE_API_KEY`) cho Jev xem câu dịch Việt→Anh của tài khoản **người lớn** trước Gemini. Chỉ khi Jev chắc ≥ `JEV_PREGRADE_CORRECT_MIN` (mặc định `0.9`) là câu đúng thì bài được chấm đúng ngay (`graded_by="rule"`, `feedback.source="jev_pregrade"`) mà không tốn lượt Gemini. Jev lỗi, không chắc hoặc đang nghỉ sau lỗi thì Gemini chấm như cũ. Jev không nhận đáp án tham chiếu và chỉ có thể kết luận "đúng", không bao giờ tự chấm một bài là sai. Ngưỡng mới đo trên benchmark lỗi giả lập, nhãn chưa duyệt; trước khi bật cho người học cần đo trên bài làm thật bằng `python scripts/measure_jev_pregrade.py` (xem mục đầu script).
+
 ```powershell
 # Từ Tuần 13 Lượt 4: mặc định --target test --provider fake (an toàn). DB chính hoặc Gemini thật phải ghi rõ cờ --i-know-real-gemini.
 python scripts/generate_exercises.py --dry-run                     # số lời gọi dự kiến, đếm theo DB test (không gọi API)

@@ -291,6 +291,9 @@ def _grade_pending_with_llm(db: Session, llm: LLMService | None, attempt_id: uui
     ex_type, payload, key, level, lang = ex.exercise_type, dict(ex.prompt_payload), dict(ex.answer_key), ex.level_code, ex.language_code
     answer = (attempt.answer or {}).get("text", "") if isinstance(attempt.answer, dict) else ""
     user_id = attempt.user_id
+    owner = db.get(User, user_id)
+    # PRIVACY_NOTES: chỉ tài khoản người lớn mới gửi nội dung tới Jev (TypeSafe); thiếu hồ sơ → coi như không phải người lớn.
+    adult = bool(owner and owner.profile and owner.profile.age_group == "adult")
     details = [{"attempt_id": str(attempt_id)}]
     settings = get_settings()
     over_day = False
@@ -298,7 +301,7 @@ def _grade_pending_with_llm(db: Session, llm: LLMService | None, attempt_id: uui
         start, end = local_day_bounds(limits_module.utcnow(), settings.user_timezone)
         over_day = llm_calls_between(db, start, end) >= settings.llm_global_per_day
     db.commit()  # kết thúc giao dịch đọc TRƯỚC khi gọi LLM
-    pregrader = get_pregrader() if ex_type == "translate_vi_en" else None  # tắt mặc định
+    pregrader = get_pregrader() if ex_type == "translate_vi_en" and adult else None  # tắt mặc định
     started = time.perf_counter()
     if pregrader is not None and pregrader.is_confidently_correct(payload.get("source_vi", ""), answer):
         attempt = db.get(ExerciseAttempt, attempt_id)

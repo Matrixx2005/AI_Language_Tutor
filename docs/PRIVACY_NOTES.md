@@ -25,6 +25,8 @@
 
 **Gửi tới TypeSafe AI (Jev), chỉ khi có `TYPESAFE_API_KEY`:** câu hỏi hiện tại ở "Giải thích", "So sánh", "Kiểm tra câu của mình" (đã che PII), kèm tên và đoạn đầu các bài học. Chỉ với tài khoản **người lớn**; trẻ em và thiếu niên không gửi vì chưa rõ quy định về tuổi. Không gửi lịch sử chat, trình độ hay thông tin tài khoản. TypeSafe nói không dùng dữ liệu khách hàng để huấn luyện (docs.typesafe.ai/models, xem 2026-12-17); chủ dự án cần tự đọc điều khoản và thời gian lưu trước khi cho người dùng thật dùng.
 
+**Jev chấm sơ bộ câu dịch (`JEV_PREGRADE_ENABLED`, mặc định tắt, sau đăng ký):** khi bật, gửi thêm đề tiếng Việt và câu dịch của người học (đã che PII lúc nộp) cho bài `translate_vi_en`. Chỉ áp dụng với tài khoản **người lớn**; trẻ em, thiếu niên và tài khoản chưa có hồ sơ không gửi. Không gửi đáp án tham chiếu, lịch sử hay thông tin tài khoản; không ghi log nội dung.
+
 Lưu ý: người học có thể **tự gõ** thông tin cá nhân vào câu hỏi. Prompt dặn mô hình không hỏi và không lặp lại thông tin cá nhân, nhưng hệ thống **chưa lọc** câu hỏi trước khi gửi (xem `docs/KNOWN_RISKS.md`, R3).
 
 ## 2. Dữ liệu lưu trong PostgreSQL

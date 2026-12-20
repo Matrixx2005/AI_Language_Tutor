@@ -1,10 +1,12 @@
 """Jev chấm sơ bộ câu dịch: chỉ bỏ qua Gemini khi rất chắc đúng; lỗi/không chắc → False."""
 import httpx2
 import pytest
+from sqlalchemy import select
 
 from app.exercises import jev_pregrade
 from app.exercises.jev_pregrade import JevPregrader
 from app.llm.fake import FakeLLM, Reply
+from app.models import User
 from app.services import learning
 from tests.test_learning_api import GRADE_OK, bank, submit, use_llm  # noqa: F401  (bank là fixture)
 
@@ -146,3 +148,18 @@ def test_other_exercise_types_never_reach_jev(client, register_and_login, bank, 
     for name, text in (("mcq", "an"), ("cloze", "an")):
         assert submit(client, headers, bank[name], text).status_code == 201
     assert stub.calls == 0
+
+
+@pytest.mark.parametrize("age_group", ["child", "teen"])
+def test_minors_never_reach_jev(client, register_and_login, bank, monkeypatch, db_session, age_group):
+    stub = StubPregrader(True)
+    use_pregrader(monkeypatch, stub)
+    provider = use_llm(client, FakeLLM(default=Reply(GRADE_OK)))
+    email = f"jev-{age_group}@example.com"
+    headers = register_and_login(email=email, age_group="child" if age_group == "child" else "adult")
+    if age_group == "teen":  # API đăng ký không nhận teen; đặt thẳng trong DB test
+        db_session.scalar(select(User).where(User.email == email)).profile.age_group = "teen"
+        db_session.flush()
+    r = submit(client, headers, bank["translate"], "I own an apple.")
+    assert r.status_code == 201, r.text
+    assert stub.calls == 0 and len(provider.calls) == 1 and r.json()["graded_by"] == "llm"
