@@ -35,6 +35,7 @@ class Pack:
     guide: list[tuple[str, str]]
     info: list[tuple[str, str]]
     lessons: list[str] | None = None  # nội dung sheet DANH_SACH_BAI
+    sheet: str = DATA_SHEET  # tên sheet dữ liệu (apply_reviewed_xlsx.py đọc sheet "Bài tập")
 
     def fill_columns(self) -> list[Column]:
         return [c for c in self.columns if c.fill]
@@ -74,7 +75,7 @@ def write_pack(pack: Pack, path: Path) -> None:
             raise ValueError(f"Danh sách chọn quá dài cho Excel: {col.name}")
     last = len(pack.rows) + 1
     data = [[c.name for c in pack.columns]] + [[str(r.get(c.name, "")) for c in pack.columns] for r in pack.rows]
-    sheets = [(DATA_SHEET, _sheet(data, [c.width for c in pack.columns], {i for i, c in enumerate(pack.columns) if c.fill},
+    sheets = [(pack.sheet, _sheet(data, [c.width for c in pack.columns], {i for i, c in enumerate(pack.columns) if c.fill},
                                   [_validation(c, _col(i), last) for i, c in enumerate(pack.columns)])),
               (GUIDE_SHEET, _sheet([["Cột / mục", "Hướng dẫn"], *map(list, pack.guide)], [30, 120])),
               (INFO_SHEET, _sheet([["Mục", "Giá trị"], *map(list, pack.info)], [34, 90]))]
@@ -115,7 +116,7 @@ def read_sheets(path: Path) -> dict[str, list[dict[str, str]]]:
 def has_any_answer(path: Path, pack: Pack) -> bool:
     """File đã có ô nào người duyệt điền chưa (để không ghi đè công sức của người)."""
     fill = {c.name for c in pack.fill_columns()}
-    return any(str(v).strip() for row in read_sheets(path).get(DATA_SHEET, []) for k, v in row.items() if k in fill)
+    return any(str(v).strip() for row in read_sheets(path).get(pack.sheet, []) for k, v in row.items() if k in fill)
 
 
 def validations_in(path: Path) -> str:
