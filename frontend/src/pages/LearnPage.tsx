@@ -17,9 +17,12 @@ import { WeeklyLetterCard } from '../components/WeeklyLetterCard'
 import { ContinueCard } from '../components/learn/ContinueCard'
 import { GoalRing } from '../components/learn/GoalRing'
 import { ShortcutRow } from '../components/learn/ShortcutRow'
+import { TipCard } from '../components/learn/TipCard'
 import { BrickCard } from '../components/ui'
 import { useIdle } from '../hooks/useIdle'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
+import { useMediaQuery } from '../hooks/useMediaQuery'
+import { NARROW_MAX_PX } from '../lib/nav'
 import { useBuddy } from '../lib/buddy'
 import { buildLearnPath, PATH_STATUS_TEXT, weekStrip, type PathStatus } from '../lib/learnPath'
 import { lessonPathForExercise, lessonPathForTopic } from '../lib/lessonSession'
@@ -100,6 +103,9 @@ export function LearnPage() {
     (language?.levels ?? []).map((l) => l.code),
   )
   const myLevel = recs?.level ?? null
+  // Mục tiêu hôm nay: điện thoại ngay dưới thẻ Học tiếp; máy tính (≥ 1024 px) ở cột phải.
+  const wide = useMediaQuery(`(min-width: ${NARROW_MAX_PX + 1}px)`)
+  const goalRing = dashboard && dashboard.daily_goal > 0 ? <GoalRing done={dashboard.done_today} goal={dashboard.daily_goal} /> : null
 
   // Ô "Chủ điểm" ở Khám phá mở /learn?section=path → cuộn tới đường học khi đã có dữ liệu.
   const wantPath = params.get('section') === 'path'
@@ -107,7 +113,8 @@ export function LearnPage() {
   useEffect(() => { if (wantPath && pathReady) scrollAndFocus(pathRef.current) }, [wantPath, pathReady])
 
   return (
-    <div data-feature="learn" className="mx-auto max-w-3xl space-y-6">
+    <div data-feature="learn" className="learn-layout mx-auto max-w-6xl">
+      <div className="min-w-0 space-y-6">
       <header className="flex flex-wrap items-center gap-4">
         <MascotSlot feature="learn" character state={headerMascot} reactKey={0} showBubble />
         <div className="min-w-0 flex-1 basis-56">
@@ -121,32 +128,9 @@ export function LearnPage() {
 
       {/* Tối ưu giao diện mục 2: thẻ chính "Học tiếp" → mục tiêu hôm nay → lối tắt. Dữ liệu thật, không có thì ẩn. */}
       <ContinueCard recommendation={recommendations[0] ?? null} />
-      {dashboard && dashboard.daily_goal > 0 && <GoalRing done={dashboard.done_today} goal={dashboard.daily_goal} />}
+      {!wide && goalRing}
       <ShortcutRow hasDictation={hasDictation} />
 
-      {dashboard && strip.length > 0 && (
-        <section aria-label={tr('Bảy ngày gần đây')} className="feature-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <p className="inline-flex items-center gap-2 font-display text-base font-extrabold text-[var(--base-text)]">
-            <Flame size={20} aria-hidden="true" className="text-[var(--learn-accent)]" />
-            {tr('Chuỗi {0} ngày', dashboard.streak_days)}
-          </p>
-          <ol className="flex gap-1.5" aria-label={tr('Học trong 7 ngày gần đây')}>
-            {strip.map((d) => (
-              <li key={d.date} className="flex flex-col items-center gap-1 text-xs font-bold text-[var(--base-muted)]">
-                <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-full border-2 ${d.active
-                    ? 'border-[var(--brick-green-shadow)] bg-[var(--brick-green)] text-white'
-                    : 'border-[var(--base-border)] bg-[var(--base-surface)]'}`}
-                >
-                  {d.active ? <Check size={16} aria-hidden="true" /> : null}
-                </span>
-                <span aria-hidden="true">{d.label}</span>
-                <span className="sr-only">{d.date}: {d.active ? tr('có học ({0} bài)', d.attempts) : tr('chưa học')}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
 
       {weeklyLetter && <WeeklyLetterCard letter={weeklyLetter} />}
 
@@ -238,6 +222,36 @@ export function LearnPage() {
         </BrickCard>
         </div>
       )}
+      </div>
+
+      {/* Tối ưu giao diện mục 3: cột phải (≥ 1024 px) — mục tiêu, chuỗi 7 ngày, mẹo; màn hẹp rơi xuống dưới. */}
+      <aside className="learn-aside" aria-label={tr('Hôm nay của bạn')}>
+        {wide && goalRing}
+        {dashboard && strip.length > 0 && (
+          <section aria-label={tr('Bảy ngày gần đây')} className="feature-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+            <p className="inline-flex items-center gap-2 font-display text-base font-extrabold text-[var(--base-text)]">
+              <Flame size={20} aria-hidden="true" className="text-[var(--learn-accent)]" />
+              {tr('Chuỗi {0} ngày', dashboard.streak_days)}
+            </p>
+            <ol className="flex gap-1.5" aria-label={tr('Học trong 7 ngày gần đây')}>
+              {strip.map((d) => (
+                <li key={d.date} className="flex flex-col items-center gap-1 text-xs font-bold text-[var(--base-muted)]">
+                  <span
+                    className={`flex h-8 w-8 items-center justify-center rounded-full border-2 ${d.active
+                      ? 'border-[var(--brick-green-shadow)] bg-[var(--brick-green)] text-white'
+                      : 'border-[var(--base-border)] bg-[var(--base-surface)]'}`}
+                  >
+                    {d.active ? <Check size={16} aria-hidden="true" /> : null}
+                  </span>
+                  <span aria-hidden="true">{d.label}</span>
+                  <span className="sr-only">{d.date}: {d.active ? tr('có học ({0} bài)', d.attempts) : tr('chưa học')}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        <TipCard lessonId={recommendations[0]?.lesson_id ?? null} />
+      </aside>
     </div>
   )
 }

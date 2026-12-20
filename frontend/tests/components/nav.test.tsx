@@ -1,4 +1,4 @@
-// Tuần 8 UI: thanh dọc (rộng) / thanh tab đáy (< 768 px), "Xem thêm", thu gọn nhớ lựa chọn, cột phải ≥ 1100 px, đăng xuất.
+// Thanh bên trái (≥ 1024 px) / menu đáy nổi (< 1024 px), menu tài khoản (avatar), thu gọn nhớ lựa chọn, cột phải ≥ 1100 px, đăng xuất.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
@@ -40,38 +40,38 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('SideNav (màn rộng)', () => {
-  it('5 mục chính có nhãn (Tuần 14 – D), aria-current đúng mục, huy hiệu 9+ ở Ôn tập; không có thanh tab đáy', async () => {
+  it('4 mục chính có nhãn (tối ưu giao diện mục 3), aria-current đúng mục, huy hiệu 9+ ở Ôn tập; không có thanh tab đáy', async () => {
     screenWidth(1280)
-    renderAt('/learn')
+    renderAt('/review')
     const nav = screen.getByRole('navigation', { name: 'Điều hướng chính' })
     const links = within(nav).getAllByRole('link')
-    expect(links.map((l) => l.textContent?.replace(/\d|\+/g, '').trim())).toEqual(['Học', 'Ôn tập', 'Từ vựng', 'Gia sư', 'Khám phá'])
-    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/learn', '/review', '/vocab', '/chat', '/explore'])
-    expect(within(nav).getByRole('link', { name: 'Học hôm nay' }).getAttribute('aria-current')).toBe('page')
+    expect(links.map((l) => l.textContent?.replace(/\d|\+/g, '').trim())).toEqual(['Học', 'Ôn tập', 'Gia sư', 'Khám phá'])
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/learn', '/review', '/chat', '/explore'])
+    const review = await within(nav).findByRole('link', { name: 'Ôn tập hôm nay (9+ bài đến hạn)' })
+    expect(review.getAttribute('aria-current')).toBe('page')
     expect(within(nav).getByRole('link', { name: 'Hỏi gia sư AI' }).getAttribute('aria-current')).toBeNull()
     // Mục đang chọn được tô nền theo màu tính năng (lớp is-current + data-feature), các mục khác thì không.
-    expect(within(nav).getByRole('link', { name: 'Học hôm nay' }).className).toContain('is-current')
-    expect(within(nav).getByRole('link', { name: 'Học hôm nay' }).getAttribute('data-feature')).toBe('learn')
+    expect(review.className).toContain('is-current')
+    expect(review.getAttribute('data-feature')).toBe('review')
     expect(within(nav).getAllByRole('link').filter((l) => l.className.includes('is-current'))).toHaveLength(1)
-    expect(await within(nav).findByRole('link', { name: 'Ôn tập hôm nay (9+ bài đến hạn)' })).toBeTruthy()
     expect(document.querySelector('.bottom-tabs')).toBeNull()
     expect(screen.getAllByRole('navigation', { name: 'Điều hướng chính' })).toHaveLength(1)
   })
 
-  it('"Xem thêm" chứa mục phụ, Esc đóng; mục phụ KHÔNG nằm trong thanh chính', () => {
+  it('menu tài khoản (avatar) chứa mục phụ, Esc đóng; mục phụ KHÔNG nằm trong thanh chính', () => {
     screenWidth(1280)
     renderAt('/learn')
-    const more = screen.getByRole('button', { name: 'Xem thêm' })
+    const more = screen.getByRole('button', { name: 'Tài khoản và tùy chọn' })
     expect(more.getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(more)
-    const menu = document.getElementById('more-menu')!
+    const menu = document.getElementById('account-menu')!
     for (const label of ['Tiến bộ', 'Lỗi của tôi', 'Hồ sơ', 'Kiểm tra đầu vào', 'Xuất dữ liệu', 'Xóa tài khoản', 'Đăng xuất']) expect(within(menu).getByText(label)).toBeTruthy()
     expect(within(menu).getByRole('link', { name: 'Tiến bộ' }).getAttribute('href')).toBe('/dashboard')
     expect(within(menu).getByRole('link', { name: 'Lỗi của tôi' }).getAttribute('href')).toBe('/errors')
     expect(within(screen.getByRole('navigation', { name: 'Điều hướng chính' })).queryByText('Hồ sơ')).toBeNull()
     expect(within(screen.getByRole('navigation', { name: 'Điều hướng chính' })).queryByText('Tiến bộ')).toBeNull()
     fireEvent.keyDown(window, { key: 'Escape' })
-    expect(document.getElementById('more-menu')).toBeNull()
+    expect(document.getElementById('account-menu')).toBeNull()
   })
 
   it('thu gọn còn icon và NHỚ lựa chọn (localStorage)', () => {
@@ -97,18 +97,22 @@ describe('SideNav (màn rộng)', () => {
     set.mockRestore()
   })
 
-  it('cột phải (≥ 1100 px): mục tiêu, thẻ ôn, bài nên làm tiếp từ /next; không có khi < 1100 px', async () => {
+  it('cột phải (≥ 1100 px): mục tiêu, thẻ ôn, bài nên làm tiếp từ /next; không có khi < 1100 px hoặc ở trang Học', async () => {
     screenWidth(1280)
-    renderAt('/learn')
+    renderAt('/review')
     const rail = await screen.findByRole('complementary', { name: 'Tóm tắt hôm nay' })
     expect(await within(rail).findByText('Bài nên làm tiếp')).toBeTruthy()
     expect(within(rail).getByText('12 bài đang chờ bạn.')).toBeTruthy()
     cleanup()
     mockApi.nextExercise.mockClear()
-    screenWidth(1000)
-    renderAt('/learn')
+    screenWidth(1060)
+    renderAt('/review')
     expect(screen.queryByRole('complementary', { name: 'Tóm tắt hôm nay' })).toBeNull()
     expect(mockApi.nextExercise).not.toHaveBeenCalled() // không gọi /next khi không cần
+    cleanup()
+    screenWidth(1280)
+    renderAt('/learn')  // trang Học có cột phải riêng
+    expect(screen.queryByRole('complementary', { name: 'Tóm tắt hôm nay' })).toBeNull()
   })
 
   it('thanh trên: chuỗi ngày, mục tiêu n/mục tiêu, chọn ngôn ngữ; không còn banner demo trên cùng', async () => {
@@ -131,16 +135,16 @@ describe('Tuần 14 – D: trang con tô đúng mục chính', () => {
   })
 })
 
-describe('Màn hẹp (< 768 px)', () => {
-  it('thanh tab dưới đáy với 5 mục, không có thanh dọc; "Xem thêm" ở thanh trên; đăng xuất xóa token', async () => {
+describe('Màn hẹp (< 1024 px)', () => {
+  it('menu đáy nổi với 4 mục, không có thanh dọc; nút avatar ở thanh trên; đăng xuất xóa token', async () => {
     screenWidth(360)
     renderAt('/review')
     const tabs = screen.getByRole('navigation', { name: 'Điều hướng chính' })
     expect(tabs.className).toContain('bottom-tabs')
-    expect(within(tabs).getAllByRole('link')).toHaveLength(5)
+    expect(within(tabs).getAllByRole('link')).toHaveLength(4)
     expect(within(tabs).getByRole('link', { name: /Ôn tập hôm nay/ }).getAttribute('aria-current')).toBe('page')
     expect(document.querySelector('.side-nav')).toBeNull()
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Xem thêm' })) })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Tài khoản và tùy chọn' })) })
     // Lệnh đăng xuất phải đi TRƯỚC khi xóa trạng thái (cookie CSRF), nếu không máy chủ trả 403 và cookie phiên còn nguyên.
     let clearedBeforeLogout: boolean | null = null
     mockApi.logout.mockImplementation(async () => { clearedBeforeLogout = mockApi.clearToken.mock.calls.length > 0 })
@@ -148,5 +152,12 @@ describe('Màn hẹp (< 768 px)', () => {
     await waitFor(() => expect(mockApi.clearToken).toHaveBeenCalled())
     expect(mockApi.logout).toHaveBeenCalledTimes(1)
     expect(clearedBeforeLogout).toBe(false)
+  })
+
+  it.each([[768, true], [1023, true], [1024, false], [1280, false]])('%i px → menu đáy: %s (thanh bên 240 px từ 1024 px)', (width, bottom) => {
+    screenWidth(width)
+    renderAt('/learn')
+    expect(!!document.querySelector('.bottom-tabs')).toBe(bottom)
+    expect(!!document.querySelector('.side-nav')).toBe(!bottom)
   })
 })

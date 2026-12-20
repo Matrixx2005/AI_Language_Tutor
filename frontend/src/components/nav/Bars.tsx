@@ -1,4 +1,4 @@
-/** Thanh trên tối giản và cột phải (≥ 1100 px). Không mạng xã hội, không quảng cáo, không banner cảnh báo trên cùng. */
+/** Thanh trên tối giản (màn hẹp có nút avatar mở menu tài khoản) và cột phải (≥ 1100 px, trừ trang Học có cột riêng). Không mạng xã hội, không quảng cáo, không banner cảnh báo trên cùng. */
 import { Link } from 'react-router-dom'
 import { CalendarCheck, Flame, Lightbulb, Target } from 'lucide-react'
 import type { LearnerStatus } from '../../hooks/useLearnerStatus'
@@ -8,7 +8,7 @@ import { lessonTitle } from '../../lib/progress'
 import { useLanguageInfo } from '../../hooks/useLanguageInfo'
 import { LanguageSelect } from '../LanguageSelect'
 import { ProgressBar } from '../ui'
-import { MoreMenu } from './Navigation'
+import { AccountMenu } from './Navigation'
 import { tr } from '../../i18n.ts'
 
 export function TopBar({ status, narrow, onAction }: { status: LearnerStatus; narrow: boolean; onAction: (id: 'export' | 'logout') => void }) {
@@ -26,7 +26,7 @@ export function TopBar({ status, narrow, onAction }: { status: LearnerStatus; na
       </div>
       <div className="flex items-center gap-2">
         <LanguageSelect />
-        {narrow && <MoreMenu onAction={onAction} compact placement="down" />}
+        {narrow && <AccountMenu onAction={onAction} variant="top" />}
       </div>
     </div>
   )

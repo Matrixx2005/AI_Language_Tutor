@@ -1,11 +1,11 @@
 /**
- * Thanh điều hướng dọc + thanh tab dưới đáy + "Xem thêm" (Tuần 8 UI). Một <nav> chính duy nhất trên mỗi bố cục.
- * Vùng chạm ≥ 48 px, aria-current cho mục đang chọn, điều hướng bàn phím bằng Tab/Enter; "Xem thêm" là nút mở/đóng
+ * Thanh bên trái (≥ 1024 px) + menu đáy nổi (< 1024 px) + menu tài khoản (nút avatar). Một <nav> chính duy nhất mỗi bố cục.
+ * Vùng chạm ≥ 48 px, aria-current cho mục đang chọn, điều hướng bàn phím bằng Tab/Enter; menu tài khoản là nút mở/đóng
  * (aria-expanded), Esc để đóng — không bẫy Tab.
  */
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AlertTriangle, BookMarked, BookOpenCheck, ChevronsLeft, ChevronsRight, Compass, Ellipsis, MessagesSquare, Repeat, Sprout } from 'lucide-react'
+import { AlertTriangle, BookMarked, BookOpenCheck, ChevronsLeft, ChevronsRight, ChevronUp, Compass, MessagesSquare, Repeat, Sprout } from 'lucide-react'
 import { activeMainNav, badgeText, MAIN_NAV, moreNavItems, type NavItem } from '../../lib/nav'
 import { useTeacherFeature } from '../../hooks/useFeatures'
 import { useBuddy } from '../../lib/buddy'
@@ -33,11 +33,18 @@ function NavEntry({ item, dueToday, compact, variant }: { item: NavItem; dueToda
   )
 }
 
-export function MoreMenu({ onAction, compact = false, placement = 'up' }: { onAction: (id: 'export' | 'logout') => void; compact?: boolean; placement?: 'up' | 'down' }) {
+/**
+ * Menu tài khoản (tối ưu giao diện mục 3): nút avatar mở danh sách Hồ sơ, Tiến bộ, Lỗi của tôi, xuất dữ liệu, đăng xuất…
+ * Nút thật, aria-expanded, Esc hoặc bấm ra ngoài để đóng; không bẫy Tab.
+ */
+export function AccountMenu({ onAction, learnerName = '', variant = 'side', compact = false }: {
+  onAction: (id: 'export' | 'logout') => void; learnerName?: string; variant?: 'side' | 'top'; compact?: boolean
+}) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const location = useLocation()
   const teacherEnabled = useTeacherFeature()
+  const buddy = useBuddy()
   useEffect(() => setOpen(false), [location.pathname])
   useEffect(() => {
     if (!open) return
@@ -47,15 +54,17 @@ export function MoreMenu({ onAction, compact = false, placement = 'up' }: { onAc
     window.addEventListener('mousedown', onClick)
     return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('mousedown', onClick) }
   }, [open])
+  const showName = variant === 'side' && !compact
   return (
     <div ref={ref} className="relative">
-      <button type="button" className={`nav-item nav-item-side ${compact ? 'is-compact' : ''}`} aria-expanded={open} aria-controls="more-menu"
-        aria-label={tr('Xem thêm')} title={compact ? tr('Xem thêm') : undefined} onClick={() => setOpen((v) => !v)}>
-        <span className="nav-icon" aria-hidden="true"><Ellipsis size={24} /></span>
-        {!compact && <span className="nav-label">{tr('Xem thêm')}</span>}
+      <button type="button" className={`account-button account-button--${variant} ${compact ? 'is-compact' : ''}`} aria-expanded={open} aria-controls="account-menu"
+        aria-label={tr('Tài khoản và tùy chọn')} title={compact ? tr('Tài khoản và tùy chọn') : undefined} onClick={() => setOpen((v) => !v)}>
+        <span className="account-avatar" aria-hidden="true"><Buddy kind={buddy.kind} color={buddy.color} size={30} /></span>
+        {showName && <span className="min-w-0 flex-1 truncate text-left">{learnerName || tr('Tài khoản')}</span>}
+        {showName && <ChevronUp size={18} aria-hidden="true" className={open ? '' : 'rotate-180'} />}
       </button>
       {open && (
-        <ul id="more-menu" className={`more-menu ${placement === 'up' ? 'more-menu-up' : 'more-menu-down'}`}>
+        <ul id="account-menu" className={`more-menu ${variant === 'side' ? 'more-menu-up' : 'more-menu-down'}`}>
           {moreNavItems(teacherEnabled).map((m) => (
             <li key={m.label}>
               {m.kind === 'link'
@@ -88,7 +97,7 @@ export function SideNav({ dueToday, collapsed, learnerName = '', onToggle, onAct
         {MAIN_NAV.map((item) => <NavEntry key={item.to} item={item} dueToday={dueToday} compact={collapsed} variant="side" />)}
       </nav>
       <div className="flex flex-col gap-1.5">
-        <MoreMenu onAction={onAction} compact={collapsed} />
+        <AccountMenu onAction={onAction} learnerName={learnerName} compact={collapsed} />
         <button type="button" className={`nav-item nav-item-side ${collapsed ? 'is-compact' : ''}`} onClick={onToggle} aria-pressed={collapsed}
           aria-label={collapsed ? tr('Mở rộng thanh điều hướng') : tr('Thu gọn thanh điều hướng')}>
           <span className="nav-icon" aria-hidden="true">{collapsed ? <ChevronsRight size={22} /> : <ChevronsLeft size={22} />}</span>

@@ -1,6 +1,6 @@
 /**
- * Khung trang (Tuần 8 UI): banner demo, thanh dọc bên trái (rộng) hoặc thanh tab dưới đáy (< 768 px), thanh trên tối giản,
- * cột phải tóm tắt (≥ 1100 px). Chưa đăng nhập: đầu trang đơn giản (đăng nhập / tạo tài khoản).
+ * Khung trang: thanh bên trái 240 px (≥ 1024 px) hoặc menu đáy nổi (< 1024 px), thanh trên tối giản,
+ * cột phải tóm tắt (≥ 1100 px; trang Học có cột riêng). Chưa đăng nhập: đầu trang đơn giản (đăng nhập / tạo tài khoản).
  */
 import { useEffect, useState, type MouseEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -51,9 +51,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const isChatRoute = location.pathname === '/chat'
   // Tuần 14: màn làm bài /lesson tập trung — không thanh dọc, thanh trên, thanh tab dưới hay cột phải.
   const isFocusRoute = location.pathname === '/lesson'
+  // Tối ưu giao diện mục 3: trang Học tự có cột phải (mục tiêu, 7 ngày, mẹo) → không dùng cột chung.
+  const showRail = !isChatRoute && !isFocusRoute && location.pathname !== '/learn'
   const narrow = useMediaQuery(`(max-width: ${NARROW_MAX_PX}px)`)
   const wide = useMediaQuery(`(min-width: ${RIGHT_RAIL_MIN_PX}px)`)
-  const status = useLearnerStatus(loggedIn, loggedIn && wide && !isChatRoute && !isFocusRoute)
+  const status = useLearnerStatus(loggedIn, loggedIn && wide && showRail)
   const [collapsed, setCollapsed] = useState(() => readFlag('navCollapsed'))
   const [notice, setNotice] = useState('')
   const [learnerName, setLearnerName] = useState('')
@@ -119,7 +121,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           {notice && <p role="status" className="mx-4 mt-2 text-sm muted-text">{notice}</p>}
           <div className="app-content">
             <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8">{children}</main>
-            {wide && !isChatRoute && <RightRail status={status} />}
+            {wide && showRail && <RightRail status={status} />}
           </div>
         </div>
       </div>

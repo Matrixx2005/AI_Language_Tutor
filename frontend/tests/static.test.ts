@@ -67,7 +67,11 @@ test('CSS nhân vật Buddy chỉ có 1 vòng lặp thở bằng transform và t
 })
 
 test('nút khối xếp: bóng đáy tĩnh, không filter/blur trong CSS dùng chung', () => {
-  const css = readFileSync(join(SRC, 'styles', 'tokens.css'), 'utf8')
+  // Tối ưu giao diện mục 3: ngoại lệ DUY NHẤT là kính mờ nhẹ của menu đáy nổi (.bottom-tabs), có nền dự phòng.
+  const raw = readFileSync(join(SRC, 'styles', 'tokens.css'), 'utf8')
+  const tabs = raw.match(/\.bottom-tabs \{[^}]*\}/)?.[0] ?? ''
+  assert.match(tabs, /background: var\(--base-surface\);/)
+  const css = raw.replace(tabs, '')
   assert.doesNotMatch(css, /filter\s*:|backdrop-filter|blur\(/)
   assert.doesNotMatch(css, /transition[^;]*box-shadow/)
   assert.match(css, /\.pill-button \{[^}]*box-shadow: 0 6px 0/)
@@ -268,8 +272,12 @@ test('H2: khung soạn Chat chừa đúng chiều cao tab đáy + safe-area (cù
   const full = /calc\(var\(--bottom-tabs-h\)\s*\+\s*env\(safe-area-inset-bottom\)\)/
   const composer = css.match(/\.app-shell\.is-narrow\s+\.chat-composer\s*\{([^}]*)\}/)?.[1] ?? ''
   assert.match(composer, new RegExp(`bottom:\\s*${full.source}`))
+  // Tối ưu giao diện mục 3: menu đáy NỔI — lề đáy (kèm safe-area) + chiều cao menu không vượt --bottom-tabs-h,
+  // nên ô soạn tin (đặt ở --bottom-tabs-h + safe-area) luôn nằm trên menu.
   const tabs = css.match(/\.bottom-tabs\s*\{([^}]*)\}/)?.[1] ?? ''
-  assert.match(tabs, new RegExp(`min-height:\\s*${full.source}`))
+  const gap = Number(tabs.match(/bottom:\s*calc\((\d+)px \+ env\(safe-area-inset-bottom\)\)/)?.[1] ?? NaN)
+  const minH = Number(tabs.match(/min-height:\s*(\d+)px/)?.[1] ?? NaN)
+  assert.ok(gap + minH <= h * 16, `menu đáy (${gap}+${minH}px) cao hơn --bottom-tabs-h (${h * 16}px)`)
 })
 
 test('H2: ô soạn trống, chưa focus dùng placeholder ngắn (vừa 1 dòng ở 360 px)', () => {

@@ -12,18 +12,20 @@ export interface NavItem {
   badge?: 'review'
 }
 
-/** Tuần 14 – D: các mục chính, một lối học rõ ràng; Từ vựng tách khỏi Ôn tập thành mục riêng. (Trước đây /chat mang nhãn "Học", /learn là "Bài tập".) */
+/**
+ * Tối ưu giao diện mục 3 (sau đăng ký): 4 mục chính — Học, Ôn tập, Gia sư, Khám phá.
+ * Từ vựng là ô trong Khám phá (và lối tắt ở trang Học), /vocab tô mục Khám phá.
+ */
 export const MAIN_NAV: NavItem[] = [
   { to: '/learn', label: tr('Học'), title: tr('Học hôm nay'), feature: 'learn', icon: 'learn' },
   { to: '/review', label: tr('Ôn tập'), title: tr('Ôn tập hôm nay'), feature: 'review', icon: 'review', badge: 'review' },
-  { to: '/vocab', label: tr('Từ vựng'), title: tr('Từ vựng theo chủ đề'), feature: 'progress', icon: 'vocab' },
   { to: '/chat', label: tr('Gia sư'), title: tr('Hỏi gia sư AI'), feature: 'chat', icon: 'chat' },
   { to: '/explore', label: tr('Khám phá'), title: tr('Khám phá thêm'), feature: 'progress', icon: 'explore' },
 ]
 
 export type MoreAction = { kind: 'link'; to: string; label: string } | { kind: 'action'; id: 'export' | 'logout'; label: string }
 
-/** Mục phụ, gom vào "Xem thêm" ở cuối thanh. */
+/** Mục phụ, gom vào menu tài khoản (nút avatar). */
 export const MORE_NAV: MoreAction[] = [
   { kind: 'link', to: '/dashboard', label: tr('Tiến bộ') },
   { kind: 'link', to: '/errors', label: tr('Lỗi của tôi') },
@@ -38,7 +40,7 @@ export const MORE_NAV: MoreAction[] = [
 /** Trang con thuộc mục chính nào (để tô đúng mục khi đang ở trang không có trên thanh). */
 const NAV_PARENT: Record<string, string> = {
   '/lesson': '/learn', '/practice': '/learn',
-  '/exams': '/explore', '/packs': '/explore', '/teacher': '/explore', '/dashboard': '/explore', '/errors': '/explore',
+  '/vocab': '/explore', '/exams': '/explore', '/packs': '/explore', '/teacher': '/explore', '/dashboard': '/explore', '/errors': '/explore',
 }
 
 function matches(pathname: string, to: string): boolean {
@@ -52,8 +54,8 @@ export function activeMainNav(pathname: string): string | null {
   return Object.entries(NAV_PARENT).find(([child]) => matches(pathname, child))?.[1] ?? null
 }
 
-/** Dưới 900 px: thanh tab dưới đáy có chữ thay cho thanh dọc. */
-export const NARROW_MAX_PX = 899
+/** Dưới 1024 px: menu đáy nổi thay cho thanh bên trái (240 px từ 1024 px). */
+export const NARROW_MAX_PX = 1023
 /** Cột phải chỉ hiện khi rộng ≥ 1100 px. */
 export const RIGHT_RAIL_MIN_PX = 1100
 
@@ -63,7 +65,7 @@ export function badgeText(count: number | null | undefined): string | null {
   return count > 9 ? '9+' : String(Math.floor(count))
 }
 
-/** Tuần 13 (sau đăng ký): mục "Giáo viên ảo" chỉ xuất hiện trong "Xem thêm" khi máy chủ bật TEACHER_ENABLED. */
+/** Tuần 13 (sau đăng ký): mục "Giáo viên ảo" chỉ xuất hiện trong menu tài khoản khi máy chủ bật TEACHER_ENABLED. */
 export const TEACHER_NAV: MoreAction = { kind: 'link', to: '/teacher', label: tr('Giáo viên ảo (nói chuyện)') }
 
 export function moreNavItems(teacherEnabled: boolean): MoreAction[] {

@@ -270,7 +270,7 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
 
 /* ---------- Khung ứng dụng Tuần 11: sidebar 232px / tab đáy <900px ---------- */
 /* H2: chiều cao tab đáy (chưa gồm safe-area) — dùng chung cho tab đáy, khung soạn Chat và khoảng cuộn để chúng không lệch nhau. */
-:root { --bottom-tabs-h: 5.75rem; }
+:root { --bottom-tabs-h: 6.25rem; } /* 72 px menu + 12 px lề + khoảng thở */
 .app-shell { display: flex; min-height: 100vh; background: var(--base-page); }
 .app-main { display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .app-content { display: flex; flex: 1; gap: 1.25rem; }
@@ -299,7 +299,7 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 }
 
 .side-nav {
-  position: sticky; top: 0; display: flex; height: 100vh; width: 232px; flex-shrink: 0;
+  position: sticky; top: 0; display: flex; height: 100vh; width: 240px; flex-shrink: 0;
   flex-direction: column; gap: .85rem;
   border-right: 3px solid var(--base-border); background: var(--base-surface); padding: 1rem .75rem;
 }
@@ -328,11 +328,13 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
   font-size: .75rem; font-weight: 800; line-height: 1.4rem; text-align: center;
 }
 
+/* Tối ưu giao diện mục 3: menu đáy NỔI, bo tròn, kính mờ nhẹ (nền gần đặc để chữ vẫn đủ tương phản khi không hỗ trợ blur). */
 .bottom-tabs {
-  position: fixed; inset: auto 0 0 0; z-index: 40; box-sizing: border-box;
-  min-height: calc(var(--bottom-tabs-h) + env(safe-area-inset-bottom)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
-  border-top: 3px solid var(--base-border); background: var(--base-surface);
-  padding: .3rem .25rem calc(.3rem + env(safe-area-inset-bottom));
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; box-sizing: border-box;
+  min-height: 72px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px;
+  border: 2px solid var(--base-border); border-radius: 24px; background: var(--base-surface); background: color-mix(in srgb, var(--base-surface) 92%, transparent);
+  padding: 6px; box-shadow: 0 8px 24px rgb(0 0 0 / .12);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .nav-item-bottom { min-height: 58px; flex-direction: column; justify-content: center; gap: .12rem; padding: .2rem; font-size: .76rem; text-align: center; }
 .nav-item-bottom .nav-icon { width: 34px; height: 30px; }
@@ -344,6 +346,15 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 }
 .more-menu-up { bottom: calc(100% + .4rem); }
 .more-menu-down { top: calc(100% + .4rem); right: 0; left: auto; }
+.account-button {
+  display: flex; min-height: 48px; min-width: 48px; align-items: center; gap: .6rem; border: 2px solid transparent; border-radius: 16px;
+  background: transparent; padding: .25rem .5rem; color: var(--base-text); font-family: var(--font-display); font-weight: 800;
+}
+.account-button--side { width: 100%; border-color: var(--base-border); background: var(--base-page); }
+.account-button--side.is-compact { justify-content: center; padding: .25rem; }
+.account-button--top { padding: 0; }
+.account-button:hover { border-color: var(--base-border); }
+.account-avatar { display: grid; width: 44px; height: 44px; flex-shrink: 0; place-items: center; border-radius: 9999px; background: var(--chat-soft); border: 2px solid var(--chat-border); overflow: hidden; }
 .more-item { display: flex; min-height: 48px; width: 100%; align-items: center; border-radius: 12px; padding: 0 .85rem; font-weight: 700; text-align: left; }
 .more-item:hover { background: var(--base-page); }
 
@@ -520,4 +531,12 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 /* Tùy chọn "Giảm chuyển động" trong app (prefs.reducedMotion) cũng tắt mọi animation CSS, như prefers-reduced-motion. */
 :root[data-reduced-motion="1"] *, :root[data-reduced-motion="1"] *::before, :root[data-reduced-motion="1"] *::after {
   transition: none !important; animation: none !important;
+}
+
+/* ---------- Tối ưu giao diện mục 3: trang Học 2 cột (≥ 1024 px); hẹp hơn thì cột phải rơi xuống dưới ---------- */
+.learn-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.learn-aside { display: flex; min-width: 0; flex-direction: column; gap: 16px; }
+@media (min-width: 1024px) {
+  .learn-layout { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
+  .learn-aside { position: sticky; top: 16px; }
 }

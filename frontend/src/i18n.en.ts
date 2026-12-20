@@ -120,7 +120,6 @@ export const EN: Record<string, string> = {
   "Bài nên làm tiếp": "Do this next",
   "Làm bài": "Start",
   "{0} ({1} bài đến hạn)": "{0} ({1} due)",
-  "Xem thêm": "More",
   "Học cùng bạn — trang Học": "Learn with your buddy — Learn page",
   "Học cùng bạn": "Learn with your buddy",
   "Điều hướng chính": "Main navigation",
@@ -955,7 +954,6 @@ export const EN: Record<string, string> = {
   "Danh sách từ": "Word list",
   "Bỏ lưu từ {0}": "Remove the word {0}",
   "Xem thêm {0} từ": "Show {0} more {0|word|words}",
-  "Từ vựng theo chủ đề": "Vocabulary by topic",
   "Của tôi": "Mine",
   "Theo chủ đề": "By topic",
   "Cho các bạn nhỏ": "For children",
@@ -1030,4 +1028,7 @@ export const EN: Record<string, string> = {
   "TIẾP TỤC": "CONTINUE",
   "Xong mục tiêu rồi, giỏi quá!": "Goal done, great job!",
   "Còn {0} bài nữa thôi.": "Just {0} more to go.",
+  "Tài khoản và tùy chọn": "Account and options",
+  "Hôm nay của bạn": "Your day",
+  "Mẹo nhỏ": "Quick tip",
 }
