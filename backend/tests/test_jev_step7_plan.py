@@ -118,7 +118,6 @@ def test_classify_error_sends_no_account_data():
     assert not any(k in body for k in ("user_id", "email", "age_group", "attempt_id"))
 
 
-@todo
 def test_error_script_only_loads_wrong_attempts_of_adults(client, register_and_login, bank, db_session):
     from app.llm.fake import FakeLLM, Reply
     from scripts import jev_label_errors as script

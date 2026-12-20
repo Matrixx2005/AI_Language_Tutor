@@ -27,6 +27,11 @@
 
 **Jev chấm sơ bộ câu dịch (`JEV_PREGRADE_ENABLED`, mặc định tắt, sau đăng ký):** khi bật, gửi thêm đề tiếng Việt và câu dịch của người học (đã che PII lúc nộp) cho bài `translate_vi_en`. Chỉ áp dụng với tài khoản **người lớn**; trẻ em, thiếu niên và tài khoản chưa có hồ sơ không gửi. Không gửi đáp án tham chiếu, lịch sử hay thông tin tài khoản; không ghi log nội dung.
 
+**Jev gợi ý nhãn — bước 7, pha 1 (sau đăng ký), chỉ chạy bằng script khi chủ dự án cho phép (`--i-know-real-jev`):**
+- Hướng 1 (`scripts/jev_tag_exercises.py`): chỉ gửi đề và đáp án của bài tập. Không có dữ liệu người học.
+- Hướng 2 (`scripts/jev_label_errors.py`): gửi đề, câu trả lời **sai** của người học và **đáp án tham chiếu**, kèm danh mục lỗi. Câu trả lời đã được che PII lúc nộp và được che thêm một lần trước khi gửi. Chỉ tài khoản **người lớn**; trẻ em và thiếu niên không bao giờ được gửi. Không gửi user_id, email, nhóm tuổi hay attempt_id; không ghi log nội dung.
+- Kết quả chỉ nằm trong bảng `ai_labels` với trạng thái `unreviewed`. API người học không đọc bảng này. Xóa tài khoản thì nhãn gắn với bài làm của người đó cũng bị xóa.
+
 Lưu ý: người học có thể **tự gõ** thông tin cá nhân vào câu hỏi. Prompt dặn mô hình không hỏi và không lặp lại thông tin cá nhân, nhưng hệ thống **chưa lọc** câu hỏi trước khi gửi (xem `docs/KNOWN_RISKS.md`, R3).
 
 ## 2. Dữ liệu lưu trong PostgreSQL
