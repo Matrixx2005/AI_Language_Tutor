@@ -7,6 +7,18 @@ Không gọi Gemini hay Jev thật, không mở DB chính, không đọc `.env`.
 - **Không tìm thấy lỗi chặn demo.** Mọi test tự động đều đạt (backend, frontend, migration).
 - Còn ba khoảng trống: chưa kiểm được bảo mật thư viện Python vì máy chưa cài `pip-audit`; chưa thử trên trình duyệt hay điện thoại thật; bộ chấm bằng luật có thể còn chấm sai nhầm ở bài sắp xếp câu.
 
+## 0. Cập nhật sau khi sửa (cùng ngày, chủ dự án duyệt cả 4 nhóm)
+
+| Nhóm | Kết quả | Commit |
+| --- | --- | --- |
+| 1. Kiểm phụ thuộc (Q1) | Đã cài `pip-audit 2.10.1`, chạy `-r backend/requirements.txt`: **không có lỗ hổng đã biết**. `torch 2.15.0+cpu` vẫn bị bỏ qua (R8). Trên Windows cần đặt `PYTHONUTF8=1`. | `a06abd4` |
+| 2. Tài liệu và cảnh báo vặt (N2, N4) | Hết cảnh báo Pydantic: chạy với `-W error::DeprecationWarning` vẫn đạt. R8 và R9 trong `KNOWN_RISKS.md` đã cập nhật. | `a06abd4` |
+| 3. Bài sắp xếp câu chỉ có 1 đáp án (Q2) | Phiếu duyệt nhắc người duyệt tìm cách xếp đúng khác. Đã xuất lại `BAI_TAP_CON_LAI_CHUA_DUYET.xlsx`: 52 dòng có cảnh báo, 12 trong đó đã có lượt làm (ghi vào ghi chú). Cách chấm không đổi. | `2e3e509` |
+| 4. Lint Python (N1) | `ruff.toml` chỉ bật quy tắc bắt lỗi thật (E9 và F). Đã sửa 22 import thừa hoặc f-string rỗng. `test_lint.py` giữ mã luôn sạch lint. | `d0c5c29` |
+
+Sau khi sửa: `ruff`: All checks passed; `pytest`: 1797 đạt, 9 bỏ qua, 0 cảnh báo.
+**Còn mở:** Q3 (thử trên thiết bị thật), N3 (gói JS 631 kB), N5 (điểm thành thạo sau chấm lại); cả ba đều cố ý để sau.
+
 ## 1. Bảng tổng
 
 | Mục kiểm | Kết quả | Bằng chứng |
