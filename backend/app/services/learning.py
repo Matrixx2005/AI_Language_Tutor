@@ -23,6 +23,7 @@ from app.learning.display_names import lesson_name
 from app.llm.usage import llm_calls_between
 from app.models import ErrorEvent, Exercise, ExerciseAttempt, PlacementResult, ReviewItem, TopicMastery, User
 from app.retrieval.corpus import load_lessons
+from app.services import selection_log
 
 
 def _lang(user: User) -> str:
@@ -193,19 +194,26 @@ def next_exercise_v2(db: Session, user: User, topic: str | None, exercise_type: 
     prefer = selection.prefer_rule_graded(settings.exercise_prefer_rule_graded, llm_calls_between(db, start, end), settings.llm_global_per_day)
     masteries = decayed_mastery(db, user, lang, now)
     attempts_count = db.scalar(select(func.count()).select_from(ExerciseAttempt).where(ExerciseAttempt.user_id == user.user_id)) or 0
+    seed = int(uuid.UUID(str(user.user_id)).int % 1_000_003) + attempts_count
     picked = selection.choose(
         candidates, due_review_ids=[str(i.exercise_id) for i in due_reviews(db, user, lang)], mastery=masteries,
         recent_error_docs={d for d in recent_errors if d}, attempted_docs=set(masteries),
         current_level=user.profile.current_level_code if user.profile else "", recent_exercise_ids=[str(r[0]) for r in recent_attempts],
         last_type=recent_attempts[0][1] if recent_attempts else None, weak_threshold=cfg.weak_threshold if cfg else 0.3,
         rule_graded_types=cfg.rule_graded_types if cfg else (), prefer_rule=prefer,
-        seed=int(uuid.UUID(str(user.user_id)).int % 1_000_003) + attempts_count, topic=topic, exercise_type=exercise_type,
+        seed=seed, topic=topic, exercise_type=exercise_type,
         recent_docs=[r[2] for r in recent_attempts],
         done_ids=set(last_done), done_24h_ids={i for i, at in last_done.items() if at >= since_24h})
     if picked is None:
         raise AppError(404, "exercise_not_available", "Chưa có bài tập phù hợp với lựa chọn này.")
     item, reason = picked
-    return db.get(Exercise, uuid.UUID(item.exercise_id)), reason
+    exercise = db.get(Exercise, uuid.UUID(item.exercise_id))
+    # Tuần 15 (A2): ghi đúng MỘT dòng log cho lần chọn này. Lỗi ghi log không ảnh hưởng kết quả (A4).
+    selection_log.record_pick(
+        db, user_id=user.user_id, language_code=lang, source="exercises_next", reason_code=reason, exercise_id=exercise.exercise_id,
+        document_id=item.document_id, exercise_type=item.exercise_type, level_code=item.level_code,
+        mastery_at_pick=masteries.get(item.document_id), candidate_count=len(candidates), seed=seed)
+    return exercise, reason
 
 
 # ---------- Dashboard + lên cấp ----------

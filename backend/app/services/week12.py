@@ -22,6 +22,7 @@ from app.learning.display_names import lesson_names, topic_name
 from app.models import ErrorEvent, Exercise, ExerciseAttempt, ReviewItem, TopicMastery, User
 from app.services import exercises as ex_svc
 from app.services import learning as learning_svc
+from app.services import selection_log
 
 
 def _lang(user: User) -> str:
@@ -148,6 +149,7 @@ def submit_retry_attempt(
     )
     db.add(attempt)
     db.flush()
+    selection_log.link_attempt(db, attempt)  # Tuần 15 (A3): chỉ lần nộp đầu khớp được (các lần thử lại không còn sự kiện chưa trả lời)
 
     if decision.record_error_event:
         db.add(

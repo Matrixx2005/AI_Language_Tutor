@@ -30,7 +30,7 @@ from app.llm.service import LLMService
 from app.llm.usage import TrackedLLM, llm_calls_between
 from app.llm.types import ChatMessage, LLMRequest
 from app.models import ErrorEvent, Exercise, ExerciseAttempt, PlacementResult, User
-from app.services import learning
+from app.services import learning, selection_log
 from app.retrieval.corpus import load_lessons
 
 logger = logging.getLogger("app.exercises")
@@ -271,6 +271,7 @@ def submit_attempt(db: Session, llm: LLMService | None, user: User, exercise_id:
         attempt.latency_ms = int((time.perf_counter() - started) * 1000)
         db.add(attempt)
         db.flush()
+        selection_log.link_attempt(db, attempt)  # Tuần 15 (A3): gắn vào lần chọn bài; lỗi log không làm hỏng việc nộp
         if not outcome.is_correct:
             _record_errors(db, attempt, ex, [ex.error_type])
         learning.after_grade(db, user, attempt, ex, float(outcome.score or 0.0))  # thành thạo (lần đầu) + lịch ôn
@@ -280,6 +281,8 @@ def submit_attempt(db: Session, llm: LLMService | None, user: User, exercise_id:
     # Cần LLM: lưu bài làm TRƯỚC (không mất bài nếu LLM lỗi), commit, rồi gọi LLM khi không có giao dịch mở.
     attempt.grading_status, attempt.graded_by = "pending", "pending"
     db.add(attempt)
+    db.flush()
+    selection_log.link_attempt(db, attempt)  # Tuần 15 (A3)
     db.commit()
     return _grade_pending_with_llm(db, llm, attempt.attempt_id, limits)
 

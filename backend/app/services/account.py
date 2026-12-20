@@ -2,7 +2,7 @@
 
 Xóa trong MỘT transaction, theo thứ tự khóa ngoại (các FK tới users phần lớn là RESTRICT):
 feedback → error_events → review_items → topic_mastery → chat_messages → chat_sessions → teacher_turns →
-teacher_sessions (Tuần 13) → exercise_attempts → exam_attempts →
+teacher_sessions (Tuần 13) → selection_events (Tuần 15) → exercise_attempts → exam_attempts →
 placement_results → learner_profiles → users.
 
 `llm_usage` là sổ hạn mức/ngân sách và KHÔNG chứa nội dung: giữ lại, chỉ bỏ liên kết (`user_id = NULL`), giống
@@ -35,6 +35,7 @@ from app.models import (
     LlmUsage,
     PlacementResult,
     ReviewItem,
+    SelectionEvent,
     StoryPackAttempt,
     TeacherSession,
     TeacherTurn,
@@ -81,6 +82,8 @@ def delete_account(session: Session, user: User) -> dict[str, int]:
     if _table_ready(session, "ai_labels"):  # nhãn AI gắn với bài làm của người này (bảng mới, DB cũ có thể chưa migrate)
         own_attempts = select(ExerciseAttempt.attempt_id).where(ExerciseAttempt.user_id == uid)
         _delete("ai_labels", delete(AiLabel).where(AiLabel.target_kind == "attempt", AiLabel.target_id.in_(own_attempts)))
+    if _table_ready(session, "selection_events"):  # Tuần 15 (A5): log chọn bài trỏ tới bài làm → xóa TRƯỚC exercise_attempts
+        _delete("selection_events", delete(SelectionEvent).where(SelectionEvent.user_id == uid))
     _delete("exercise_attempts", delete(ExerciseAttempt).where(ExerciseAttempt.user_id == uid))
     _delete("exam_attempts", delete(ExamAttempt).where(ExamAttempt.user_id == uid))
     _delete("placement_results", delete(PlacementResult).where(PlacementResult.user_id == uid))
@@ -148,6 +151,13 @@ def export_account_data(session: Session, user: User) -> dict:
     snapshot_rows = (
         list(session.scalars(select(DailyPlanSnapshot).where(DailyPlanSnapshot.user_id == uid).order_by(DailyPlanSnapshot.plan_date.asc())))
         if _snapshot_table_ready(session)
+        else []
+    )
+    from app.services.week10 import _table_ready
+
+    selection_rows = (  # Tuần 15 (A5): log chọn bài của CHÍNH người này (không có seed: chỉ là chi tiết kỹ thuật)
+        list(session.scalars(select(SelectionEvent).where(SelectionEvent.user_id == uid).order_by(SelectionEvent.created_at.asc())))
+        if _table_ready(session, "selection_events")
         else []
     )
 
@@ -237,5 +247,12 @@ def export_account_data(session: Session, user: User) -> dict:
             {"plan_date": sp.plan_date, "language_code": sp.language_code, "steps": sp.steps,
              "min_steps_to_complete": sp.min_steps_to_complete, "created_at": _iso(sp.created_at)}
             for sp in snapshot_rows
+        ],
+        "selection_events": [
+            {"source": se.source, "reason_code": se.reason_code, "exercise_id": str(se.exercise_id) if se.exercise_id else None,
+             "document_id": se.document_id, "exercise_type": se.exercise_type, "level_code": se.level_code,
+             "mastery_at_pick": se.mastery_at_pick, "created_at": _iso(se.created_at),
+             "attempt_id": str(se.attempt_id) if se.attempt_id else None, "answered_at": _iso(se.answered_at)}
+            for se in selection_rows
         ],
     }
