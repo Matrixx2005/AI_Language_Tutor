@@ -91,6 +91,57 @@
   --space-3: 24px;
   --round-md: 16px;
   --round-lg: 24px;
+  /* Chữ trên khối gạch sáng (cam/vàng/demo/khóa): luôn tối, cả ở chế độ tối (mục 7). */
+  --ink-on-brick: #2b2a33;
+}
+
+/* ---------- Tối ưu giao diện mục 7 (sau đăng ký): chế độ tối — ghi đè CÙNG TÊN biến, khớp DARK trong tokens.ts.
+   Màu gạch đậm giữ nguyên; chỉ nền nhạt và chữ đi kèm đổi. Tương phản kiểm bằng tokens.test.ts (>= 4,5:1). ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --base-page: #16181d;
+  --base-surface: #22252d;
+  --base-text: #f3f1ea;
+  --base-muted: #b9b5c4;
+  --base-border: #3a3e49;
+  --base-on-accent: #11161c;
+  --chat-accent: #5fd38a;
+  --chat-strong: #a6f0c1;
+  --chat-soft: #173525;
+  --chat-border: #2f6b48;
+  --learn-accent: #ffaa55;
+  --learn-strong: #ffd2a3;
+  --learn-soft: #3a2614;
+  --learn-border: #7a4a1c;
+  --review-accent: #86b6ff;
+  --review-strong: #c2daff;
+  --review-soft: #172a4a;
+  --review-border: #34558f;
+  --progress-accent: #f2c94c;
+  --progress-strong: #ffe69a;
+  --progress-soft: #362c0d;
+  --progress-border: #6e5a17;
+  --correct-text: #8fe3ab;
+  --correct-soft: #163222;
+  --correct-border: #2f7048;
+  --wrong-text: #ff9aa2;
+  --wrong-soft: #3d1a1f;
+  --wrong-border: #8a3a44;
+  --warning-text: #ffd479;
+  --warning-soft: #3a2d0c;
+  --warning-border: #7d6216;
+  --info-text: #9cc3ff;
+  --info-soft: #162a48;
+  --info-border: #355a92;
+  --brick-cream: #16181d;
+  --brick-errors-soft: #3d1a1f;
+  --brick-errors-border: #8a3a44;
+  --brick-errors-text: #ffb3bb;
+  --brick-chat-struct-title: #ffe08a;
+  --brick-chat-example-bg: #173525;
+  --brick-chat-mistake-bg: #3d1a1f;
+  --brick-chat-mistake-title: #ffb3bb;
+  --brick-chat-quiz-title: #ffc98a;
 }
 
 /* Mỗi trang đặt data-feature để thành phần dùng chung lấy đúng màu tính năng.
@@ -150,8 +201,8 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
 }
 .brick-btn--green { --btn-bg: var(--brick-green); --btn-shadow: var(--brick-green-shadow); --btn-fg: #ffffff; }
 .brick-btn--blue { --btn-bg: var(--brick-blue); --btn-shadow: var(--brick-blue-shadow); --btn-fg: #ffffff; }
-.brick-btn--orange { --btn-bg: var(--brick-orange); --btn-shadow: var(--brick-orange-shadow); --btn-fg: var(--base-text); }
-.brick-btn--yellow { --btn-bg: var(--brick-yellow); --btn-shadow: var(--brick-yellow-shadow); --btn-fg: var(--base-text); }
+.brick-btn--orange { --btn-bg: var(--brick-orange); --btn-shadow: var(--brick-orange-shadow); --btn-fg: var(--ink-on-brick); }
+.brick-btn--yellow { --btn-bg: var(--brick-yellow); --btn-shadow: var(--brick-yellow-shadow); --btn-fg: var(--ink-on-brick); }
 .brick-btn--red { --btn-bg: var(--brick-red); --btn-shadow: var(--brick-red-shadow); --btn-fg: #ffffff; }
 .brick-btn--soft {
   --btn-bg: var(--base-surface);
@@ -507,8 +558,8 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 /* ---------- Tối ưu giao diện (sau đăng ký): trang Học ---------- */
 .continue-card {
   position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px;
-  min-height: 140px; padding: 24px; border-radius: 24px; color: var(--base-on-accent); text-decoration: none;
-  background: linear-gradient(135deg, var(--brick-grass) 0%, var(--brick-green) 55%, var(--brick-green-shadow) 100%);
+  min-height: 140px; padding: 24px; border-radius: 24px; color: #ffffff; text-decoration: none; /* nền gạch không đổi theo chế độ tối */
+  background: linear-gradient(135deg, var(--brick-green) 0%, var(--brick-green-shadow) 100%); /* chữ trắng >= 5:1 trên cả dải */
   box-shadow: 0 6px 0 var(--brick-green-shadow);
   transition: transform 120ms ease;
 }
@@ -520,7 +571,7 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 .continue-card__eyebrow { display: inline-block; border-radius: 9999px; background: rgb(0 0 0 / .22); padding: 2px 10px; font-size: .75rem; font-weight: 800; letter-spacing: .08em; }
 .continue-card__cta {
   margin-top: 16px; display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border-radius: 16px;
-  background: var(--base-surface); color: var(--brick-green-shadow); padding: 8px 16px; font-family: var(--font-display); font-weight: 800;
+  background: #ffffff; color: var(--brick-green-shadow); padding: 8px 16px; font-family: var(--font-display); font-weight: 800;
 }
 .continue-card__buddy { position: relative; z-index: 1; flex-shrink: 0; animation: buddy-hop 2.6s ease-in-out infinite; }
 @keyframes buddy-hop { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-8px); } 90% { transform: translateY(0); } }
@@ -563,7 +614,7 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 }
 .starter-chip:hover:not(:disabled) { background: var(--soft, var(--base-page)); }
 .week-badge { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 24px; background: var(--progress-soft); border: 2px solid var(--progress-border); color: var(--progress-strong); }
-.week-badge__icon { display: grid; width: 48px; height: 48px; flex-shrink: 0; place-items: center; border-radius: 9999px; background: var(--brick-yellow); color: var(--base-text); }
+.week-badge__icon { display: grid; width: 48px; height: 48px; flex-shrink: 0; place-items: center; border-radius: 9999px; background: var(--brick-yellow); color: var(--ink-on-brick); }
 
 /* ---------- Tối ưu giao diện mục 6: skeleton thay spinner ---------- */
 .skeleton { display: flex; width: 100%; max-width: 28rem; flex-direction: column; gap: var(--space-1); }
@@ -571,3 +622,10 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 .skeleton > span:nth-child(1) { width: 70%; height: 20px; }
 .skeleton > span:nth-child(3) { width: 85%; }
 @keyframes skeleton-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Mục 7: công tắc chế độ tối (nút thật, aria-pressed), vùng chạm 48x44. */
+.theme-switch { position: relative; width: 56px; min-width: 56px; height: 44px; border: 0; background: transparent; padding: 0; }
+.theme-switch > span { position: absolute; inset: 8px 0; border-radius: 9999px; background: var(--base-border); transition: background 160ms ease; }
+.theme-switch > span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 9999px; background: var(--base-surface); transition: transform 160ms ease; }
+.theme-switch[aria-pressed="true"] > span { background: var(--chat-accent); }
+.theme-switch[aria-pressed="true"] > span::after { transform: translateX(28px); }

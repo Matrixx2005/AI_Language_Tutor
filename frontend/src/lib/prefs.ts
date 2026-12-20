@@ -8,6 +8,8 @@ export const PREF_KEYS = {
   hideMascot: 'alt_pref_hide_mascot',
   disable3d: 'alt_pref_disable_3d',
   uiLanguage: 'alt_pref_ui_language',
+  /** Tối ưu giao diện mục 7: 'dark' | 'light' (mặc định sáng), nhớ theo thiết bị. */
+  theme: 'alt_pref_theme',
 } as const
 
 export type PrefKey = keyof typeof PREF_KEYS
@@ -42,12 +44,22 @@ export function writeFlag(key: PrefKey, on: boolean): void {
 }
 
 /**
- * Gắn tùy chọn lên <html> để CSS dùng được (tối ưu giao diện, sau đăng ký): data-reduced-motion="1" tắt mọi animation.
+ * Gắn tùy chọn lên <html> để CSS dùng được (tối ưu giao diện, sau đăng ký): data-reduced-motion="1" tắt mọi animation,
+ * data-theme="dark" bật chế độ tối.
  * Gọi một lần lúc khởi động và mỗi khi 'prefs-changed'.
  */
 export function applyDocumentPrefs(root: { dataset: Record<string, string | undefined> } | null = globalThis.document?.documentElement ?? null): void {
   if (!root) return
   root.dataset.reducedMotion = readFlag('reducedMotion') ? '1' : '0'
+  root.dataset.theme = isDarkTheme() ? 'dark' : 'light'
+}
+
+export function isDarkTheme(): boolean {
+  return readPref('theme') === 'dark'
+}
+
+export function setDarkTheme(on: boolean): void {
+  writePref('theme', on ? 'dark' : 'light')
 }
 
 export function watchDocumentPrefs(): void {

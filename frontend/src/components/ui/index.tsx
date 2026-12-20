@@ -203,7 +203,7 @@ export function DemoNotice({
   return (
     <div
       role="note"
-      className={`flex items-start gap-2.5 rounded-2xl border-2 border-[var(--brick-demo-border)] bg-[var(--brick-demo-bg)] px-4 py-3 text-sm font-bold text-[var(--base-text)] ${className}`.trim()}
+      className={`flex items-start gap-2.5 rounded-2xl border-2 border-[var(--brick-demo-border)] bg-[var(--brick-demo-bg)] px-4 py-3 text-sm font-bold text-[var(--ink-on-brick)] ${className}`.trim()}
     >
       <AlertTriangle size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--warning-text)]" />
       <span>{text}</span>

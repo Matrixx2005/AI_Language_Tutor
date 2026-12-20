@@ -95,36 +95,81 @@ export interface ContrastPair {
   large?: boolean
 }
 
-/** Mọi cặp chữ/nền thực sự được dùng trong giao diện. Thêm token mới → thêm cặp ở đây. */
-export const CONTRAST_PAIRS: ContrastPair[] = [
-  { name: 'text/page', fg: BASE.text, bg: BASE.page },
-  { name: 'text/surface', fg: BASE.text, bg: BASE.surface },
-  { name: 'muted/surface', fg: BASE.muted, bg: BASE.surface },
-  { name: 'muted/page', fg: BASE.muted, bg: BASE.page },
-  ...(Object.entries(FEATURES) as [Feature, FeaturePalette][]).flatMap(([f, p]) => [
-    { name: `${f}.accent/surface`, fg: p.accent, bg: BASE.surface },
-    { name: `${f}.accent/soft`, fg: p.accent, bg: p.soft },
-    { name: `${f}.strong/soft`, fg: p.strong, bg: p.soft },
-    { name: `${f}.text/soft`, fg: BASE.text, bg: p.soft },
-    { name: `${f}.muted/soft`, fg: BASE.muted, bg: p.soft },
-    { name: `${f}.onAccent/accent`, fg: BASE.onAccent, bg: p.accent },
-    { name: `${f}.onAccent/strong`, fg: BASE.onAccent, bg: p.strong },
-  ]),
-  { name: 'brick.onGreen/green', fg: BASE.onAccent, bg: BRICK.green },
-  { name: 'brick.onBlue/blue (nút chữ lớn >=20px đậm)', fg: BASE.onAccent, bg: BRICK.blue, large: true },
-  { name: 'brick.text/orange', fg: BASE.text, bg: BRICK.orange },
-  { name: 'brick.text/yellow', fg: BASE.text, bg: BRICK.yellow },
-  { name: 'brick.onRed/red (nút chữ lớn >=20px đậm)', fg: BASE.onAccent, bg: BRICK.red, large: true },
-  { name: 'brick.text/demoBg', fg: BASE.text, bg: BRICK.demoBg },
-  { name: 'brick.errorsText/errorsSoft', fg: BRICK.errorsText, bg: BRICK.errorsSoft },
-  { name: 'chat.structTitle/progressSoft', fg: BRICK.chatStructTitle, bg: FEATURES.progress.soft },
-  { name: 'chat.exampleTitle/exampleBg', fg: FEATURES.chat.strong, bg: BRICK.chatExampleBg },
-  { name: 'chat.mistakeTitle/mistakeBg', fg: BRICK.chatMistakeTitle, bg: BRICK.chatMistakeBg },
-  { name: 'chat.quizTitle/learnSoft', fg: BRICK.chatQuizTitle, bg: FEATURES.learn.soft },
-  { name: 'mascot.bubbleText/bubbleBg', fg: MASCOT.bubbleText, bg: MASCOT.bubbleBg },
-  { name: 'mascot.zText/skin (chữ lớn "z")', fg: MASCOT.skinDark, bg: BASE.surface, large: true },
-  ...Object.entries(STATUS).flatMap(([s, c]) => [
-    { name: `${s}.text/soft`, fg: c.text, bg: c.soft },
-    { name: `${s}.text/surface`, fg: c.text, bg: BASE.surface },
-  ]),
-]
+/** Chữ trên khối gạch sáng (cam, vàng, demo): luôn tối, ở cả chế độ tối (tối ưu giao diện mục 7). */
+export const INK_ON_BRICK = '#2b2a33'
+
+/**
+ * Chế độ tối (tối ưu giao diện mục 7 — sau đăng ký): ghi đè CÙNG TÊN biến trong :root[data-theme="dark"].
+ * Màu gạch đậm (--brick-green/blue/orange/yellow/red...) giữ nguyên; chỉ đổi nền nhạt và chữ đi kèm.
+ * Accent sáng hơn → chữ trên nút accent là màu tối (onAccent).
+ */
+export const DARK = {
+  base: { page: '#16181d', surface: '#22252d', text: '#f3f1ea', muted: '#b9b5c4', border: '#3a3e49', onAccent: '#11161c' },
+  features: {
+    chat: { accent: '#5fd38a', strong: '#a6f0c1', soft: '#173525', border: '#2f6b48' },
+    learn: { accent: '#ffaa55', strong: '#ffd2a3', soft: '#3a2614', border: '#7a4a1c' },
+    review: { accent: '#86b6ff', strong: '#c2daff', soft: '#172a4a', border: '#34558f' },
+    progress: { accent: '#f2c94c', strong: '#ffe69a', soft: '#362c0d', border: '#6e5a17' },
+  } as Record<Feature, FeaturePalette>,
+  status: {
+    correct: { text: '#8fe3ab', soft: '#163222', border: '#2f7048' },
+    wrong: { text: '#ff9aa2', soft: '#3d1a1f', border: '#8a3a44' },
+    warning: { text: '#ffd479', soft: '#3a2d0c', border: '#7d6216' },
+    info: { text: '#9cc3ff', soft: '#162a48', border: '#355a92' },
+  },
+  brick: {
+    cream: '#16181d', errorsSoft: '#3d1a1f', errorsBorder: '#8a3a44', errorsText: '#ffb3bb',
+    chatStructTitle: '#ffe08a', chatExampleBg: '#173525', chatMistakeBg: '#3d1a1f', chatMistakeTitle: '#ffb3bb', chatQuizTitle: '#ffc98a',
+  },
+} as const
+
+interface Palette {
+  base: { page: string; surface: string; text: string; muted: string; onAccent: string }
+  features: Record<Feature, FeaturePalette>
+  status: Record<string, { text: string; soft: string }>
+  brick: { errorsText: string; errorsSoft: string; chatStructTitle: string; chatExampleBg: string; chatMistakeBg: string; chatMistakeTitle: string; chatQuizTitle: string }
+}
+
+/** Mọi cặp chữ/nền thực sự được dùng trong giao diện, cho một bảng màu. Thêm token mới → thêm cặp ở đây. */
+export function contrastPairs(p: Palette): ContrastPair[] {
+  const B = p.base
+  return [
+    { name: 'text/page', fg: B.text, bg: B.page },
+    { name: 'text/surface', fg: B.text, bg: B.surface },
+    { name: 'muted/surface', fg: B.muted, bg: B.surface },
+    { name: 'muted/page', fg: B.muted, bg: B.page },
+    ...(Object.entries(p.features) as [Feature, FeaturePalette][]).flatMap(([f, c]) => [
+      { name: `${f}.accent/surface`, fg: c.accent, bg: B.surface },
+      { name: `${f}.accent/page`, fg: c.accent, bg: B.page },
+      { name: `${f}.accent/soft`, fg: c.accent, bg: c.soft },
+      { name: `${f}.strong/soft`, fg: c.strong, bg: c.soft },
+      { name: `${f}.text/soft`, fg: B.text, bg: c.soft },
+      { name: `${f}.muted/soft`, fg: B.muted, bg: c.soft },
+      { name: `${f}.onAccent/accent`, fg: B.onAccent, bg: c.accent },
+      { name: `${f}.onAccent/strong`, fg: B.onAccent, bg: c.strong },
+    ]),
+    { name: 'brick.onGreen/green', fg: BASE.onAccent, bg: BRICK.green },
+    { name: 'brick.onBlue/blue (nút chữ lớn >=20px đậm)', fg: BASE.onAccent, bg: BRICK.blue, large: true },
+    { name: 'brick.ink/orange', fg: INK_ON_BRICK, bg: BRICK.orange },
+    { name: 'brick.ink/yellow', fg: INK_ON_BRICK, bg: BRICK.yellow },
+    { name: 'brick.ink/locked', fg: INK_ON_BRICK, bg: BRICK.locked },
+    { name: 'brick.onRed/red (nút chữ lớn >=20px đậm)', fg: BASE.onAccent, bg: BRICK.red, large: true },
+    { name: 'brick.ink/demoBg', fg: INK_ON_BRICK, bg: BRICK.demoBg },
+    { name: 'brick.errorsText/errorsSoft', fg: p.brick.errorsText, bg: p.brick.errorsSoft },
+    { name: 'chat.structTitle/progressSoft', fg: p.brick.chatStructTitle, bg: p.features.progress.soft },
+    { name: 'chat.exampleTitle/exampleBg', fg: p.features.chat.strong, bg: p.brick.chatExampleBg },
+    { name: 'chat.text/exampleBg', fg: B.text, bg: p.brick.chatExampleBg },
+    { name: 'chat.mistakeTitle/mistakeBg', fg: p.brick.chatMistakeTitle, bg: p.brick.chatMistakeBg },
+    { name: 'chat.text/mistakeBg', fg: B.text, bg: p.brick.chatMistakeBg },
+    { name: 'chat.quizTitle/learnSoft', fg: p.brick.chatQuizTitle, bg: p.features.learn.soft },
+    { name: 'mascot.bubbleText/bubbleBg', fg: MASCOT.bubbleText, bg: MASCOT.bubbleBg },
+    { name: 'mascot.zText/skin (chữ lớn "z")', fg: MASCOT.skinDark, bg: B.surface, large: true },
+    ...Object.entries(p.status).flatMap(([s, c]) => [
+      { name: `${s}.text/soft`, fg: c.text, bg: c.soft },
+      { name: `${s}.text/surface`, fg: c.text, bg: B.surface },
+    ]),
+  ]
+}
+
+export const CONTRAST_PAIRS: ContrastPair[] = contrastPairs({ base: BASE, features: FEATURES, status: STATUS, brick: BRICK })
+export const DARK_CONTRAST_PAIRS: ContrastPair[] = contrastPairs(DARK as unknown as Palette)

@@ -33,9 +33,9 @@ import { tr } from '../i18n.ts'
 
 const STATUS_CLASS: Record<PathStatus, string> = {
   done: 'bg-[var(--brick-green)] text-white',
-  suggested: 'bg-[var(--brick-orange)] text-[var(--base-text)]',
-  learning: 'bg-[var(--brick-yellow)] text-[var(--base-text)]',
-  later: 'bg-[var(--brick-locked)] text-[var(--base-text)]',
+  suggested: 'bg-[var(--brick-orange)] text-[var(--ink-on-brick)]',
+  learning: 'bg-[var(--brick-yellow)] text-[var(--ink-on-brick)]',
+  later: 'bg-[var(--brick-locked)] text-[var(--ink-on-brick)]',
   todo: 'bg-[var(--base-page)] text-[var(--base-text)]',
 }
 

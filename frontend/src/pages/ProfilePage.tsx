@@ -10,8 +10,25 @@ import { BrickCard } from '../components/ui'
 import { COPY } from '../copy/vi'
 import { useBuddy } from '../lib/buddy'
 import type { Dashboard, LevelOption, Profile, VocabSummary, WeeklyLetterResponse } from '../types'
-import { readFlag, writeFlag } from '../lib/prefs'
+import { isDarkTheme, readFlag, setDarkTheme, writeFlag } from '../lib/prefs'
 import { dateLocale, tr } from '../i18n.ts'
+
+/** Công tắc chế độ tối (mục 7): nút thật có aria-pressed, lưu theo thiết bị (localStorage bọc try/catch). */
+function ThemeToggle() {
+  const [dark, setDark] = useState(() => isDarkTheme())
+  return (
+    <div className="flex items-center justify-between gap-3 py-2">
+      <div>
+        <p className="font-semibold">{tr('Chế độ tối')}</p>
+        <p className="text-sm muted-text">{tr('Nền tối, dịu mắt khi học buổi tối. Chỉ lưu trên thiết bị này.')}</p>
+      </div>
+      <button type="button" className="theme-switch" aria-pressed={dark} aria-label={tr('Chế độ tối')}
+        onClick={() => { setDark(!dark); setDarkTheme(!dark) }}>
+        <span aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
 
 function PrefToggle({ flag, label, hint }: { flag: 'reducedMotion' | 'hideMascot'; label: string; hint: string }) {
   const [on, setOn] = useState(() => readFlag(flag))
@@ -86,6 +103,7 @@ export function ProfilePage() {
     {error && <div className="mb-5"><FormMessage>{error}</FormMessage></div>}
     <section aria-labelledby="display-prefs" className="card mb-6 px-5 py-4">
       <h2 id="display-prefs" className="text-lg font-semibold">{tr('Hiển thị')}</h2>
+      <ThemeToggle />
       <PrefToggle flag="reducedMotion" label={tr('Giảm chuyển động')} hint={tr('Bạn đồng hành đứng yên. Hợp với máy yếu hoặc khi bạn thấy rối mắt.')} />
       <PrefToggle flag="hideMascot" label={tr('Ẩn nhân vật bạn đồng hành')} hint={tr('Thay nhân vật bằng biểu tượng nhỏ.')} />
     </section>
@@ -154,7 +172,7 @@ export function ProfilePage() {
       </div>
     </section>
     <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
-      <aside className="rounded-[1.75rem] bg-[var(--chat-strong)] p-7 text-white sm:p-8"><span className="grid size-12 place-items-center rounded-2xl bg-white/10"><UserRound /></span><p className="mt-7 text-sm text-white/60">{tr('Tài khoản')}</p><h2 className="mt-1 break-all text-xl font-semibold">{profile?.display_name || profile?.email}</h2>{profile?.display_name && <p className="mt-1 break-all text-sm text-white/65">{profile.email}</p>}
+      <aside className="rounded-[1.75rem] bg-[var(--brick-green-shadow)] p-7 text-white sm:p-8"><span className="grid size-12 place-items-center rounded-2xl bg-white/10"><UserRound /></span><p className="mt-7 text-sm text-white/60">{tr('Tài khoản')}</p><h2 className="mt-1 break-all text-xl font-semibold">{profile?.display_name || profile?.email}</h2>{profile?.display_name && <p className="mt-1 break-all text-sm text-white/65">{profile.email}</p>}
         <div className="mt-8 border-t border-white/15 pt-6"><p className="text-sm text-white/60">{tr('Ngôn ngữ đang học')}</p><p className="mt-2 flex items-center gap-2 font-medium">{profile?.language_code.toUpperCase()} <ArrowUpRight size={16} className="text-[var(--chat-soft)]" /></p></div>
         <div className="mt-6 rounded-2xl bg-white/10 p-4"><p className="text-xs text-white/60">{tr('Hồ sơ được tạo')}</p><p className="mt-1 text-sm">{profile ? new Date(profile.created_at).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</p></div>
       </aside>

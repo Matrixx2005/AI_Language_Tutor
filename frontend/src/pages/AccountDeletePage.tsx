@@ -119,7 +119,7 @@ export function AccountDeletePage() {
           <button
             type="submit"
             disabled={busy || waiting}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-0 bg-[var(--wrong-text)] px-6 py-3 text-base font-bold text-white"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-0 bg-[var(--brick-red-shadow)] px-6 py-3 text-base font-bold text-white"
           >
             <Trash2 size={18} aria-hidden="true" />
             {waiting ? tr('Đợi {0}', formatWait(countdown.remaining)) : busy ? tr('Đang xóa…') : tr('Xóa vĩnh viễn tài khoản')}
