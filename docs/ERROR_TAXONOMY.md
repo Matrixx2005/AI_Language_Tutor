@@ -29,3 +29,5 @@ Kiểm tra tự động (`python scripts/validate_taxonomy_grading.py`): id duy 
 | 19 | `other` | Lỗi khác | Lỗi không thuộc các loại trên (mã dự phòng khi LLM trả loại lạ). | — | - → - | CHƯA DUYỆT |
 
 Người duyệt: ____________ · Ngày: ____________
+
+**Phiếu duyệt (sau đăng ký):** điền `docs/DANH_MUC_LOI_DUYET.xlsx` (ĐẠT / SỬA / GỘP / THÊM), rồi chạy `python scripts/error_taxonomy_xlsx.py import --reviewer "Tên"`. Kết quả ghi vào `data/review/error_taxonomy_review_v1.json`; `languages/en.yaml` là cấu hình đóng băng nên không tự sửa, việc áp thay đổi cần đồng ý riêng.
