@@ -1,0 +1,140 @@
+{
+ "label": "sau đăng ký",
+ "model": "jev-1.16.0",
+ "counts": {
+  "validated_by_review_status": {
+   "approved": 83,
+   "unreviewed": 250
+  }
+ },
+ "direction1": {
+  "approved": {
+   "lesson_match": {
+    "hits": 73,
+    "n": 83,
+    "rate": 0.8795180722891566,
+    "wilson_lower95": 0.7922349507109382
+   },
+   "level_match": {
+    "hits": 44,
+    "n": 83,
+    "rate": 0.5301204819277109,
+    "wilson_lower95": 0.42380777365590233
+   },
+   "level_confusion": {
+    "A1": {
+     "A1": 18,
+     "A2": 9
+    },
+    "A2": {
+     "A1": 4,
+     "A2": 21,
+     "B1": 2
+    },
+    "B1": {
+     "A2": 24,
+     "B1": 5
+    }
+   },
+   "top_lesson_confusions": [
+    {
+     "truth": "gram-en-b1-present-perfect-past-012",
+     "jev": "gram-en-a2-present-perfect-011",
+     "count": 2
+    },
+    {
+     "truth": "gram-en-a1-articles-003",
+     "jev": "gram-en-a1-be-001",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-present-simple-002",
+     "jev": "gram-en-a1-possessives-018",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-possessives-018",
+     "jev": "gram-en-a1-frequency-adverbs-021",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-prepositions-place-017",
+     "jev": "gram-en-a1-possessives-018",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-present-simple-002",
+     "jev": "gram-en-a2-verb-patterns-025",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-present-simple-002",
+     "jev": "gram-en-a1-demonstratives-020",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-there-be-005",
+     "jev": "gram-en-a1-can-ability-019",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a2-past-simple-006",
+     "jev": "gram-en-a2-verb-patterns-025",
+     "count": 1
+    }
+   ]
+  },
+  "disagree_approved": {
+   "hits": 10,
+   "n": 83,
+   "rate": 0.12048192771084337,
+   "wilson_lower95": 0.0667761844053888
+  },
+  "disagree_rejected": {
+   "hits": 0,
+   "n": 0,
+   "rate": null,
+   "wilson_lower95": null
+  },
+  "value_verdict": "CHƯA ĐO ĐƯỢC: cần nhãn Jev trên cả bài approved và bài rejected_by_human."
+ },
+ "direction2": {
+  "n_labelled": 0,
+  "vs_gemini_main": {
+   "classes": {},
+   "macro_f1": null,
+   "agreement": {
+    "hits": 0,
+    "n": 0,
+    "rate": null,
+    "wilson_lower95": null
+   }
+  },
+  "vs_gemini_any": {
+   "hits": 0,
+   "n": 0,
+   "rate": null,
+   "wilson_lower95": null
+  },
+  "gemini_other": {
+   "n": 0,
+   "jev_specific": 0,
+   "note": "Jev đưa về loại cụ thể — ĐÚNG hay không chỉ biết khi có nhãn người."
+  },
+  "rule_graded": {
+   "jev_equals_default": {
+    "hits": 0,
+    "n": 0,
+    "rate": null,
+    "wilson_lower95": null
+   },
+   "note": "Bài chấm bằng luật nhận luôn error_type của bài; khác nhau chưa chắc Jev đúng — cần nhãn người."
+  },
+  "jev_distribution": {},
+  "human_gold": {
+   "n": 0,
+   "target": 100
+  }
+ },
+ "direction2_rows": []
+}
