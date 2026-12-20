@@ -88,10 +88,12 @@ def test_review_requires_reviewer_name(db_session, bank):
     assert row.status == "approved" and row.reviewed_at is not None
 
 
-@todo
-def test_tag_script_without_flag_never_calls_jev(monkeypatch, capsys):
+def test_tag_script_without_flag_never_calls_jev(monkeypatch, capsys, db_session):
+    from contextlib import nullcontext
+
     from scripts import jev_tag_exercises as script
 
+    monkeypatch.setattr(script, "open_session", lambda: nullcontext(db_session))  # đếm trên DB test, không chạm DB chính
     monkeypatch.setattr("app.exercises.jev_labels.JevLabeler.tag_exercise", lambda *a: pytest.fail("không được gọi Jev"))
     monkeypatch.setattr(sys, "argv", ["jev_tag_exercises.py"])
     assert script.main() == 0

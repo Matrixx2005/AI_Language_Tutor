@@ -62,3 +62,31 @@ def labels_for(db: Session, target_kind: str, target_ids) -> dict[uuid.UUID, lis
                               .order_by(AiLabel.kind, AiLabel.created_at)):
             out[row.target_id].append(row)
     return out
+
+
+def disagrees(exercise, rows: list[AiLabel]) -> bool | None:
+    """Jev có gợi ý bài học/cấp độ khác với bài tập đang ghi không. None = chưa có nhãn lesson/level nào để so.
+    Nhãn người duyệt đã bác (rejected_by_human) không tính."""
+    current = {"lesson": exercise.document_id, "level": exercise.level_code}
+    checked = [r for r in rows if r.kind in current and r.status != "rejected_by_human"]
+    if not checked:
+        return None
+    return any(r.value != current[r.kind] for r in checked)
+
+
+def exercise_review_info(db: Session, exercises) -> dict[uuid.UUID, dict]:
+    """Nhãn Jev + cờ "Jev không đồng ý" cho trang duyệt (chỉ gọi sau require_admin). Bảng chưa migrate → {}."""
+    from app.services.week10 import _table_ready
+
+    exercises = list(exercises)
+    if not exercises or not _table_ready(db, "ai_labels"):
+        return {}
+    labels = labels_for(db, "exercise", [e.exercise_id for e in exercises])
+    return {
+        e.exercise_id: {
+            "jev_labels": [{"kind": r.kind, "value": r.value, "probability": r.probability, "model": r.model, "status": r.status}
+                           for r in labels[e.exercise_id]],
+            "jev_disagrees": disagrees(e, labels[e.exercise_id]),
+        }
+        for e in exercises
+    }

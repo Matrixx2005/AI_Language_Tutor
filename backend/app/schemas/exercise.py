@@ -66,6 +66,16 @@ class ReviewIn(BaseModel):
     edits: dict[str, Any] | None = None
 
 
+class JevLabelRead(BaseModel):
+    """Bước 7 (sau đăng ký): nhãn Jev GỢI Ý cho người duyệt; không bao giờ trả cho người học."""
+
+    kind: str
+    value: str
+    probability: float
+    model: str
+    status: str
+
+
 class AdminExerciseRead(BaseModel):
     """Chỉ cho trang duyệt (EXERCISE_ADMIN_ENABLED=true): có đáp án và kết quả kiểm tra."""
 
@@ -85,6 +95,9 @@ class AdminExerciseRead(BaseModel):
     review_status: str
     reviewer: str | None
     reviewed_at: datetime | None
+    # Bước 7: nhãn Jev (unreviewed/approved/...) và cờ "Jev không đồng ý" với bài học/cấp độ đang ghi; None = chưa gắn nhãn.
+    jev_labels: list[JevLabelRead] = []
+    jev_disagrees: bool | None = None
 
 
 class AnalysisErrorCreate(BaseModel):

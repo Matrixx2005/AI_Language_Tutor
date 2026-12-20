@@ -20,6 +20,7 @@ from app.schemas.exercise import (
     ReviewIn,
 )
 from app.learning.selection import REASONS
+from app.services import ai_labels
 from app.services import exercises as service
 from app.services import learning
 
@@ -168,11 +169,18 @@ def save_error_from_analysis(
 @router.get("/exercises/admin/queue", response_model=list[AdminExerciseRead], include_in_schema=False)
 def admin_queue(user: CurrentUser, db: DbSession, review_status: Annotated[str | None, Query(max_length=24)] = None) -> list[AdminExerciseRead]:
     service.require_admin(user)
-    return [AdminExerciseRead.model_validate(e) for e in service.review_queue(db, review_status)]
+    return _admin_read(db, service.review_queue(db, review_status))
 
 
 @router.post("/exercises/admin/{exercise_id}/review", response_model=AdminExerciseRead, include_in_schema=False)
 def admin_review(exercise_id: uuid.UUID, data: Annotated[ReviewIn, Body()], user: CurrentUser, db: DbSession) -> AdminExerciseRead:
     service.require_admin(user)
     # Người duyệt lấy từ tài khoản đăng nhập (không tin giá trị client gửi).
-    return AdminExerciseRead.model_validate(service.review(db, exercise_id, data.decision, user.email, data.edits))
+    return _admin_read(db, [service.review(db, exercise_id, data.decision, user.email, data.edits)])[0]
+
+
+def _admin_read(db, exercises) -> list[AdminExerciseRead]:
+    """Chỉ gọi sau require_admin: kèm nhãn Jev và cờ "Jev không đồng ý" (bước 7, sau đăng ký)."""
+    info = ai_labels.exercise_review_info(db, exercises)
+    return [AdminExerciseRead.model_validate({**AdminExerciseRead.model_validate(e).model_dump(), **info.get(e.exercise_id, {})})
+            for e in exercises]

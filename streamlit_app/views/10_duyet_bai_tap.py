@@ -35,6 +35,11 @@ for ex in queue:
         plain(ex["explanation"])
         st.caption(f"Lý do loại: {ex['reject_reasons'] or '—'} · kiểm tra độc lập: {ex['generation_meta'].get('independent_check')} "
                    f"· duyệt: {ex['review_status']} {ex['reviewer'] or ''} {ex['reviewed_at'] or ''}")
+        if ex.get("jev_labels"):  # bước 7: gợi ý của Jev, chưa duyệt — chỉ để người duyệt tham khảo
+            st.caption("Nhãn Jev (gợi ý, chưa phải kết luận): " + " · ".join(
+                f"{x['kind']}={x['value']} ({x['probability']:.2f}, {x['status']})" for x in ex["jev_labels"]))
+            if ex.get("jev_disagrees"):
+                st.warning("Jev không đồng ý với bài học/cấp độ đang ghi — nên xem kỹ.")
         edited = st.text_area("Sửa đáp án (JSON, tùy chọn)", value="", key=f"edits_json_{ex['exercise_id']}")
         c1, c2, c3 = st.columns(3)
         for col, decision, label in ((c1, "approve", "Duyệt"), (c2, "reject", "Từ chối"), (c3, "edit", "Sửa và duyệt")):
