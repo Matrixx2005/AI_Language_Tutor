@@ -1,5 +1,6 @@
 """Fixture dùng chung. Test DB chạy trên POSTGRES_TEST_DB, không bao giờ chạm DB chính."""
 import os
+import warnings
 
 # Test mặc định không bao giờ tải model nhúng hay gọi Qdrant thật, kể cả khi .env đặt RAG_MODE khác.
 os.environ["RAG_MODE"] = "llm_only"
@@ -16,7 +17,7 @@ from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, create_engine, inspect
+from sqlalchemy import Engine, create_engine, inspect, text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
@@ -24,6 +25,40 @@ from app.core.config import get_settings
 from app.core.limits import AppLimits
 from app.db.session import get_db
 from app.main import create_app
+
+
+# Bảng được phép có dữ liệu trong DB test (do migration tạo). Mọi bảng khác phải trống khi bắt đầu phiên test.
+TEST_DB_SEEDED_TABLES = frozenset({"alembic_version"})
+ALLOW_DIRTY_ENV = "PYTEST_ALLOW_DIRTY_TEST_DB"
+
+
+def leftover_rows(engine: Engine) -> tuple[dict[str, int], list]:
+    """Số dòng ở các bảng lẽ ra phải trống (test luôn rollback, nên mọi dòng ở đây là do tiến trình khác commit)."""
+    tables = sorted(set(inspect(engine).get_table_names()) - TEST_DB_SEEDED_TABLES)
+    with engine.connect() as conn:
+        counts = {t: int(conn.execute(text(f'SELECT count(*) FROM "{t}"')).scalar() or 0) for t in tables}
+        usage = []
+        if counts.get("llm_usage"):
+            usage = conn.execute(text("SELECT purpose, model_id, ts::date AS day, sum(calls) FROM llm_usage "
+                                      "GROUP BY 1, 2, 3 ORDER BY 3, 1")).all()
+    return {t: n for t, n in counts.items() if n}, list(usage)
+
+
+def dirty_test_db_message(leftovers: dict[str, int], usage: list, database: str) -> str:
+    """Thông báo khi DB test còn dữ liệu sót (chỉ siêu dữ liệu: bảng, số dòng, mục/model/ngày; không in nội dung)."""
+    lines = [f"DB test '{database}' còn dữ liệu tồn đọng từ trước (không phải do test này tạo):"]
+    lines += [f"  - {t}: {n} dòng" for t, n in sorted(leftovers.items())]
+    if usage:
+        lines.append("  llm_usage theo mục/model/ngày:")
+        lines += [f"    {purpose} · {model} · {day}: {calls} lượt" for purpose, model, day, calls in usage]
+    lines += [
+        "Nguyên nhân thường gặp: chạy thử backend hoặc script với POSTGRES_DB=<DB test> (kể cả eval_answers / eval_adversarial).",
+        "Trước khi xóa llm_usage là lượt gọi Gemini THẬT: ghi vào 'adjustments' của experiments/week7_llm_budget.json"
+        " (kèm bằng chứng) để sổ ngân sách không đếm thiếu.",
+        "Sau đó xóa đúng các dòng đó trong DB test (KHÔNG phải DB chính) rồi chạy lại.",
+        f"Muốn vẫn chạy test (chỉ cảnh báo): đặt {ALLOW_DIRTY_ENV}=1.",
+    ]
+    return "\n".join(lines)
 
 
 @pytest.fixture(scope="session")
@@ -45,6 +80,14 @@ def test_engine() -> Iterator[Engine]:
     if not inspect(engine).has_table("users"):
         engine.dispose()
         pytest.fail("DB test chưa migrate: cd backend && alembic -x db=test upgrade head")
+    leftovers, usage = leftover_rows(engine)
+    if leftovers:
+        message = dirty_test_db_message(leftovers, usage, url.database)
+        if os.environ.get(ALLOW_DIRTY_ENV) == "1":
+            warnings.warn(message, stacklevel=1)
+        else:
+            engine.dispose()
+            pytest.exit(message, returncode=3)  # dừng cả phiên với MỘT thông báo rõ, thay vì hàng trăm test hỏng khó hiểu
     yield engine
     engine.dispose()
 
