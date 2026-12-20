@@ -17,6 +17,12 @@
       "what": "B3 eval_adversarial (Gemini thật)",
       "evidence": "experiments/adversarial_real_20261201T005305Z.json (10 ca); 10 dòng llm_usage chat/ok gemini-3.5-flash-lite 00:51–00:52 UTC trên DB test",
       "reason": "chuyển từ DB test vào sổ rồi xóa khỏi DB test: test tự động cần DB test không có lời gọi thật"
+    },
+    {
+      "calls": 4,
+      "what": "Chạy thử trực tiếp tích hợp Jev vào Gia sư (phiên Claude Code, backend tạm cổng 8099 với POSTGRES_DB=<DB test>, Gemini thật)",
+      "evidence": "4 dòng llm_usage chat/ok gemini-3.5-flash-lite 15:26:23–15:26:35 UTC 2026-12-17 trên DB test, user_id = NULL (tài khoản tạm đã xóa qua /account/delete); 4 câu hỏi mẫu explain/compare/analyze_text/explain trong nhật ký phiên Claude Code c52ed9f2",
+      "reason": "chuyển từ DB test vào sổ rồi xóa khỏi DB test (2026-12-20): test tự động cần DB test không có lời gọi thật"
     }
   ]
 }
