@@ -1,7 +1,6 @@
 """/exercises/next không đưa lại bài đã làm khi kho còn bài chưa làm (lượt học mới trong cùng ngày). 0 LLM."""
 from __future__ import annotations
 
-import uuid
 from datetime import datetime, timedelta, timezone
 
 from app.learning import selection as sel

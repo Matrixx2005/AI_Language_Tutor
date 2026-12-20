@@ -1,13 +1,12 @@
 """Tuần 10 (Phần A — A1–A6): kiểm thử backend đầy đủ trên PostgreSQL thật + unit test thuần."""
 from __future__ import annotations
 
-import pytest
 from sqlalchemy import func, select
 
 from app.learning.daily_plan import build_daily_plan
 from app.learning.dictation import grade_dictation, is_child_safe_dictation
 from app.learning.story_packs import grade_story_quiz, validate_story_pack
-from app.models import DailyPlanCompletion, DictationAttempt, DictationFlag, StoryPackAttempt, VocabProgress
+from app.models import DailyPlanCompletion, DictationAttempt, DictationFlag, VocabProgress
 from app.retrieval.extended import load_ngsl
 
 # ≥ 30 câu nhạy cảm / tên riêng / tôn giáo / chính trị / bạo lực / người lớn phải bị lọc 100%

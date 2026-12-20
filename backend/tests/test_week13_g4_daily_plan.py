@@ -9,12 +9,12 @@ import pytest
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.core.config import PROJECT_ROOT, get_settings
+from app.core.config import PROJECT_ROOT
 from app.core.languages import get_language_config
 from app.exercises.validators import content_hash
 from app.learning.daily_plan import build_daily_plan, is_item_level_allowed, step_unique_key
 from app.learning.recommendations import LessonNode, load_lesson_graph
-from app.models import ErrorEvent, Exercise, LearnerProfile, PlacementResult, TopicMastery, User
+from app.models import Exercise, PlacementResult, TopicMastery, User
 from app.schemas.auth import RegisterRequest
 from app.services import week10
 from app.services.account import delete_account

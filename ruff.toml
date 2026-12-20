@@ -1,0 +1,12 @@
+# Lint Python (sau đăng ký, 2026-12-20). Chỉ bắt LỖI THẬT: cú pháp (E9) và Pyflakes (F: tên chưa định nghĩa,
+# import/biến thừa, f-string rỗng...). Không bật quy tắc kiểu dáng để khỏi sửa hàng loạt mã cũ.
+# Chạy: python -m ruff check backend scripts streamlit_app   (test_lint.py chạy lệnh này trong pytest)
+line-length = 160
+extend-exclude = ["experiments", "data", "frontend", "models"]
+
+[lint]
+select = ["E9", "F"]
+
+[lint.per-file-ignores]
+# Test import fixture (vd. `from tests.test_learning_api import bank`) rồi nhận lại làm tham số: mẫu hợp lệ của pytest.
+"backend/tests/**" = ["F811"]

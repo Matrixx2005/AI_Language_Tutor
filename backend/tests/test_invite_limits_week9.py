@@ -8,7 +8,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
-from app.models import InviteCodeUsage, User
+from app.models import InviteCodeUsage
 from app.services.invites import consume_invite_code, hash_invite_code, parse_invite_codes
 
 

@@ -16,7 +16,6 @@ import argparse
 import http.cookiejar
 import json
 import secrets
-import sys
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field

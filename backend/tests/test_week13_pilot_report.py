@@ -9,7 +9,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.core.config import PROJECT_ROOT
-from app.models import ErrorEvent, LearnerProfile, LlmUsage, TeacherSession, User
+from app.models import ErrorEvent, LlmUsage, TeacherSession, User
 from app.models.teacher import TeacherTurn
 from app.schemas.auth import RegisterRequest
 from app.services.auth import register_user

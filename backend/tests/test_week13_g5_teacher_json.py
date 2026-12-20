@@ -15,7 +15,7 @@ from app.core.limits import AppLimits
 from app.learning.error_hints import get_error_hint
 from app.llm.fake import FakeLLM, Reply
 from app.llm.service import LLMService
-from app.models import ErrorEvent, LearnerProfile, LlmUsage, TeacherSession, User
+from app.models import ErrorEvent, TeacherSession, User
 from app.teacher import logic
 
 API = "/api/v1/teacher"

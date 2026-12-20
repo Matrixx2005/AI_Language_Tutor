@@ -15,7 +15,7 @@ from app.core.languages import get_language_config
 from app.learning.mastery import update as mastery_update
 from app.learning.mastery import update_from_chat_analysis
 from app.llm.fake import FakeLLM, Reply
-from app.llm.safety import SAFE_REFUSAL_VI, filter_output, redact_pii_checked
+from app.llm.safety import SAFE_REFUSAL_VI
 from app.llm.service import LLMService
 from app.llm.tutor_v2 import (
     ANALYZE_MAX_CHARS,

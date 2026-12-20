@@ -17,7 +17,6 @@ from app.core import limits as limits_module
 from app.core.config import get_settings
 from app.core.errors import AppError
 from app.core.limits import local_day_bounds
-from app.learning import vocab_catalog
 from app.learning import vocab_quiz as quiz_fn
 from app.learning.dictation import CHILD_UNSAFE_WORDS
 from app.llm.safety import redact_pii_checked

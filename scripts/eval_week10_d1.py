@@ -423,7 +423,7 @@ def generate_dictation_review_doc() -> int:
     lines = [
         "# Phiếu duyệt 60 câu mẫu chép chính tả (Tuần 10 — D2)",
         "",
-        f"- **Trạng thái:** CHƯA DUYỆT (`unreviewed` — nội dung cộng đồng Tatoeba CC BY 2.0, đã qua bộ lọc an toàn trẻ em tự động).",
+        "- **Trạng thái:** CHƯA DUYỆT (`unreviewed` — nội dung cộng đồng Tatoeba CC BY 2.0, đã qua bộ lọc an toàn trẻ em tự động).",
         f"- **Hạt giống chọn mẫu:** `seed={SEED}` · Tổng câu đạt bộ lọc tự động: `{len(pairs)}` · Mẫu duyệt: `{len(sample)}` câu.",
         "- **Tác giả / GVHD:** [ĐIỀN]",
         "- **Hướng dẫn duyệt:** Chủ dự án đọc từng câu tiếng Anh + bản dịch tiếng Việt, đánh dấu `[x]` vào cột Quyết định (`ĐẠT` / `SỬA` / `LOẠI`) và ghi chú nếu câu không phù hợp với trẻ em hoặc dịch sai.",

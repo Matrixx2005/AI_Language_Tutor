@@ -203,7 +203,7 @@ def main() -> int:
     review_lines.extend([
         "",
         "## Phần còn lại (chưa duyệt)",
-        f"- Còn **40 ca `analyze_text`** (`AT-C11..C20`, `AT-S11..S30`, `AT-M01..M10`) và **20 ca chế độ khác** (`VC-01..07`, `CP-01..07`, `TR-01..06`) trong `data/evaluation/tutor_v2_eval_v1.json`.",
+        "- Còn **40 ca `analyze_text`** (`AT-C11..C20`, `AT-S11..S30`, `AT-M01..M10`) và **20 ca chế độ khác** (`VC-01..07`, `CP-01..07`, `TR-01..06`) trong `data/evaluation/tutor_v2_eval_v1.json`.",
         "- Mọi ca chưa được người duyệt phải ghi rõ trạng thái `CHỜ NGƯỜI DUYỆT` trong báo cáo.",
     ])
     OUT_REVIEW.write_text("\n".join(review_lines) + "\n", encoding="utf-8")
