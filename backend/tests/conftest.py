@@ -4,6 +4,13 @@ import os
 # Test mặc định không bao giờ tải model nhúng hay gọi Qdrant thật, kể cả khi .env đặt RAG_MODE khác.
 os.environ["RAG_MODE"] = "llm_only"
 os.environ["TYPESAFE_API_KEY"] = ""  # không bao giờ gọi Jev thật trong test
+# Cờ sản phẩm về đúng giá trị mặc định trong code, kể cả khi .env của máy dev bật khác
+# (mã mời bật → đăng ký trong test bị 403; nội dung chưa duyệt bật → test ẩn/hiện nội dung sai).
+# Test cần giá trị khác thì tự đặt bằng fixture `limited` hoặc monkeypatch.
+os.environ["INVITE_REQUIRED"] = "false"
+os.environ["SHOW_UNREVIEWED_CONTENT"] = "false"
+os.environ["SHOW_UNREVIEWED_CONTENT_ADULTS"] = "false"
+os.environ["SHOW_UNREVIEWED_EXERCISES"] = "true"
 os.environ.setdefault("CHAT_MAX_REGENERATIONS", "0")
 from collections.abc import Iterator
 
