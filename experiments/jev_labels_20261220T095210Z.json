@@ -1,0 +1,613 @@
+{
+ "label": "sau đăng ký",
+ "model": "jev-1.16.0",
+ "counts": {
+  "validated_by_review_status": {
+   "approved": 83,
+   "unreviewed": 250
+  }
+ },
+ "direction1": {
+  "approved": {
+   "lesson_match": {
+    "hits": 73,
+    "n": 83,
+    "rate": 0.8795180722891566,
+    "wilson_lower95": 0.7922349507109382
+   },
+   "level_match": {
+    "hits": 44,
+    "n": 83,
+    "rate": 0.5301204819277109,
+    "wilson_lower95": 0.42380777365590233
+   },
+   "level_confusion": {
+    "A1": {
+     "A1": 18,
+     "A2": 9
+    },
+    "A2": {
+     "A1": 4,
+     "A2": 21,
+     "B1": 2
+    },
+    "B1": {
+     "A2": 24,
+     "B1": 5
+    }
+   },
+   "top_lesson_confusions": [
+    {
+     "truth": "gram-en-b1-present-perfect-past-012",
+     "jev": "gram-en-a2-present-perfect-011",
+     "count": 2
+    },
+    {
+     "truth": "gram-en-a1-articles-003",
+     "jev": "gram-en-a1-be-001",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-present-simple-002",
+     "jev": "gram-en-a1-possessives-018",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-possessives-018",
+     "jev": "gram-en-a1-frequency-adverbs-021",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-prepositions-place-017",
+     "jev": "gram-en-a1-possessives-018",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-present-simple-002",
+     "jev": "gram-en-a2-verb-patterns-025",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-present-simple-002",
+     "jev": "gram-en-a1-demonstratives-020",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a1-there-be-005",
+     "jev": "gram-en-a1-can-ability-019",
+     "count": 1
+    },
+    {
+     "truth": "gram-en-a2-past-simple-006",
+     "jev": "gram-en-a2-verb-patterns-025",
+     "count": 1
+    }
+   ]
+  },
+  "disagree_approved": {
+   "hits": 10,
+   "n": 83,
+   "rate": 0.12048192771084337,
+   "wilson_lower95": 0.0667761844053888
+  },
+  "disagree_rejected": {
+   "hits": 0,
+   "n": 0,
+   "rate": null,
+   "wilson_lower95": null
+  },
+  "value_verdict": "CHƯA ĐO ĐƯỢC: cần nhãn Jev trên cả bài approved và bài rejected_by_human."
+ },
+ "direction2": {
+  "n_labelled": 47,
+  "vs_gemini_main": {
+   "classes": {
+    "article": {
+     "support": 1,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "other": {
+     "support": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "plural_countable": {
+     "support": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "word_choice_literal": {
+     "support": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "macro_f1": 0.75,
+   "agreement": {
+    "hits": 4,
+    "n": 5,
+    "rate": 0.8,
+    "wilson_lower95": 0.37552826411853885
+   }
+  },
+  "vs_gemini_any": {
+   "hits": 5,
+   "n": 5,
+   "rate": 1.0,
+   "wilson_lower95": 0.565508505247919
+  },
+  "gemini_other": {
+   "n": 2,
+   "jev_specific": 0,
+   "note": "Jev đưa về loại cụ thể — ĐÚNG hay không chỉ biết khi có nhãn người."
+  },
+  "rule_graded": {
+   "jev_equals_default": {
+    "hits": 9,
+    "n": 42,
+    "rate": 0.21428571428571427,
+    "wilson_lower95": 0.11705668531051239
+   },
+   "note": "Bài chấm bằng luật nhận luôn error_type của bài; khác nhau chưa chắc Jev đúng — cần nhãn người."
+  },
+  "jev_distribution": {
+   "word_order": 14,
+   "other": 13,
+   "tense_form": 5,
+   "subject_verb_agreement": 4,
+   "pronoun_possessive": 3,
+   "word_choice_literal": 2,
+   "article": 2,
+   "missing_be_auxiliary": 2,
+   "plural_countable": 1,
+   "preposition": 1
+  },
+  "human_gold": {
+   "n": 34,
+   "target": 100,
+   "jev_vs_human": {
+    "classes": {
+     "missing_be_auxiliary": {
+      "support": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666
+     },
+     "other": {
+      "support": 5,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091
+     },
+     "plural_countable": {
+      "support": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+     },
+     "pronoun_possessive": {
+      "support": 3,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4
+     },
+     "subject_verb_agreement": {
+      "support": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+     },
+     "tense_form": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091
+     },
+     "word_choice_literal": {
+      "support": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "word_order": {
+      "support": 13,
+      "precision": 1.0,
+      "recall": 0.9230769230769231,
+      "f1": 0.9600000000000001
+     }
+    },
+    "macro_f1": 0.7722727272727272,
+    "agreement": {
+     "hits": 28,
+     "n": 34,
+     "rate": 0.8235294117647058,
+     "wilson_lower95": 0.6648593225994784
+    }
+   },
+   "gemini_vs_human": {
+    "classes": {
+     "missing_be_auxiliary": {
+      "support": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "other": {
+      "support": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "plural_countable": {
+      "support": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "word_choice_literal": {
+      "support": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "macro_f1": 0.75,
+    "agreement": {
+     "hits": 3,
+     "n": 4,
+     "rate": 0.75,
+     "wilson_lower95": 0.30063605244263664
+    }
+   }
+  }
+ },
+ "direction2_rows": [
+  {
+   "id": "93c0ea2ff7d6",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_choice_literal",
+   "human": "word_choice_literal"
+  },
+  {
+   "id": "634604d7444c",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "db3fe68dc145",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "59c50a9c3a92",
+   "graded_by": "llm",
+   "gemini": [
+    "plural_countable"
+   ],
+   "jev": "plural_countable",
+   "human": "plural_countable"
+  },
+  {
+   "id": "711ef4d8fec1",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": null
+  },
+  {
+   "id": "ec70bdcf6728",
+   "graded_by": "llm",
+   "gemini": [
+    "other"
+   ],
+   "jev": "other",
+   "human": "other"
+  },
+  {
+   "id": "ea0c2ec6d276",
+   "graded_by": "llm",
+   "gemini": [
+    "word_choice_literal",
+    "plural_countable"
+   ],
+   "jev": "word_choice_literal",
+   "human": "word_choice_literal"
+  },
+  {
+   "id": "5f9233fc1134",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": null
+  },
+  {
+   "id": "e33e91c2ad5e",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "8fba9b8a3e87",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "5197f38bea3a",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": null
+  },
+  {
+   "id": "f9219f7086fc",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "tense_form",
+   "human": "tense_form"
+  },
+  {
+   "id": "ed21f9b36b00",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "subject_verb_agreement",
+   "human": "subject_verb_agreement"
+  },
+  {
+   "id": "c12615badc53",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": null
+  },
+  {
+   "id": "61bea1f096fb",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "article",
+   "human": "pronoun_possessive"
+  },
+  {
+   "id": "20694b4ee521",
+   "graded_by": "llm",
+   "gemini": [
+    "article",
+    "tense_form",
+    "missing_be_auxiliary"
+   ],
+   "jev": "missing_be_auxiliary",
+   "human": "missing_be_auxiliary"
+  },
+  {
+   "id": "5464060e8c3c",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "pronoun_possessive",
+   "human": null
+  },
+  {
+   "id": "93a68f818b06",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "d7e5f338f9f5",
+   "graded_by": "llm",
+   "gemini": [
+    "other"
+   ],
+   "jev": "other",
+   "human": null
+  },
+  {
+   "id": "e982e7d7e840",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "tense_form",
+   "human": "tense_form"
+  },
+  {
+   "id": "3ea9079a4b02",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": "other"
+  },
+  {
+   "id": "f650945519d0",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "tense_form",
+   "human": "tense_form"
+  },
+  {
+   "id": "6a6148245ab1",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": "other"
+  },
+  {
+   "id": "c4c16e890dad",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": "other"
+  },
+  {
+   "id": "ba6fb6cd4274",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "e5038342322e",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": null
+  },
+  {
+   "id": "b807df66fa5a",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "c6aff0e3ffe7",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "pronoun_possessive",
+   "human": "subject_verb_agreement"
+  },
+  {
+   "id": "52a689171c83",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": "other"
+  },
+  {
+   "id": "545849a5428e",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": null
+  },
+  {
+   "id": "ea18d4899173",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "ddc1e6d6a103",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "pronoun_possessive",
+   "human": "pronoun_possessive"
+  },
+  {
+   "id": "135c564adec7",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "subject_verb_agreement",
+   "human": null
+  },
+  {
+   "id": "ce6c7d29602f",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": null
+  },
+  {
+   "id": "e320548b52fb",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "9617cb6aa430",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": null
+  },
+  {
+   "id": "fdb0d8cb99b6",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "2f0c94bb0654",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "subject_verb_agreement",
+   "human": null
+  },
+  {
+   "id": "9a11f1409c62",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  },
+  {
+   "id": "8f40a3ae5f1b",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "other",
+   "human": "plural_countable"
+  },
+  {
+   "id": "8abea2051908",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "article",
+   "human": "pronoun_possessive"
+  },
+  {
+   "id": "f263c51d62e7",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "tense_form",
+   "human": "tense_form"
+  },
+  {
+   "id": "83da9c0c3f49",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "missing_be_auxiliary",
+   "human": "tense_form"
+  },
+  {
+   "id": "725e5a5c06a7",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "preposition",
+   "human": "word_order"
+  },
+  {
+   "id": "7e9ef26c08b4",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "subject_verb_agreement",
+   "human": null
+  },
+  {
+   "id": "cdf57da7fcf7",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "tense_form",
+   "human": "tense_form"
+  },
+  {
+   "id": "5b9b9a94d158",
+   "graded_by": "rule",
+   "gemini": [],
+   "jev": "word_order",
+   "human": "word_order"
+  }
+ ]
+}
