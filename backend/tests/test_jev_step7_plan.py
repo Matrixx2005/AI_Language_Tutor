@@ -48,7 +48,6 @@ def test_learner_exercise_api_hides_internal_metadata(client, register_and_login
 
 # ---------- Hướng 1: gán bài học/cấp độ cho bài tập do AI sinh ----------
 
-@todo
 def test_tag_exercise_returns_known_lesson_and_level():
     answers = {**choice("lesson", "gram-en-a2-past-simple-006", {"gram-en-a2-past-simple-006": 0.9, "gram-en-a1-articles-003": 0.1}),
                **choice("level", "A2", {"A1": 0.2, "A2": 0.7, "B1": 0.1})}
@@ -57,7 +56,6 @@ def test_tag_exercise_returns_known_lesson_and_level():
     assert tag.document_p == pytest.approx(0.9) and tag.level_p == pytest.approx(0.7)
 
 
-@todo
 @pytest.mark.parametrize("reply", [httpx2.Response(500), httpx2.ReadTimeout("x"), {"answers": {}},
                                    {"answers": {**choice("lesson", "khong-co-bai", {"khong-co-bai": 1.0}),
                                                 **choice("level", "A1", {"A1": 1.0})}}])
@@ -102,7 +100,6 @@ def test_tag_script_without_flag_never_calls_jev(monkeypatch, capsys):
 
 # ---------- Hướng 2: phân loại lỗi cho "Lỗi của tôi" (chạy bóng) ----------
 
-@todo
 def test_classify_error_returns_taxonomy_id_only():
     reply = {"answers": choice("error_type", "article", {"article": 0.8, "tense_form": 0.15, "other": 0.05})}
     tag = labeler(reply).classify_error("Tôi là giáo viên.", "I am teacher.", "I am a teacher.", TAXONOMY)
@@ -111,7 +108,6 @@ def test_classify_error_returns_taxonomy_id_only():
     assert labeler(unknown).classify_error("a", "b", "c", TAXONOMY) is None  # không tự đổi thành "other"
 
 
-@todo
 def test_classify_error_sends_no_account_data():
     calls = []
     reply = {"answers": choice("error_type", "article", {"article": 1.0})}
