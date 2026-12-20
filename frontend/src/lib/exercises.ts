@@ -44,7 +44,8 @@ const REASONS: Record<ReasonCode, { title: string; detail: string }> = {
 /** Lý do đề xuất bằng tiếng Việt. Mã lạ → dùng câu máy chủ gửi; không có gì → câu chung. */
 export function reasonText(reason?: { code: string; message?: string } | null): { title: string; detail: string } {
   if (reason && reason.code in REASONS) return REASONS[reason.code as ReasonCode]
-  return { title: tr('Bài luyện tập'), detail: reason?.message || tr('Bài được chọn cho bạn hôm nay.') }
+  // Mã lạ: không hiện câu máy chủ nguyên văn (tối ưu giao diện, mục 1b).
+  return { title: tr('Bài luyện tập'), detail: tr('Bài được chọn cho bạn hôm nay.') }
 }
 
 /** Câu trả lời gửi lên máy chủ (một chuỗi). Reorder: ghép các từ đã chọn theo thứ tự. */

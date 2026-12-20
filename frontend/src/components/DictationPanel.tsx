@@ -1,4 +1,5 @@
 /** Tuần 10 (C3): Tab Chép chính tả — Web Speech API (ưu tiên giọng cục bộ), nghe chậm 0.7x, diff theo từ, Báo câu lạ. */
+import { messageForError } from '../lib/apiErrors'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Flag, Turtle, Volume2 } from 'lucide-react'
 import { api } from '../api/client'
@@ -26,7 +27,7 @@ export function DictationPanel() {
     try {
       setItem(await api.dictationNext())
     } catch (err) {
-      setNotice(err instanceof Error ? err.message : tr('Chưa tải được câu chép chính tả.'))
+      setNotice(messageForError(err, tr('Chưa tải được câu chép chính tả.')))
       setItem(null)
     } finally {
       setLoading(false)
@@ -50,7 +51,7 @@ export function DictationPanel() {
     try {
       setResult(await api.dictationSubmit({ pair_id: item.pair_id, user_text: text.trim(), listen_count: Math.max(1, listenCount) }))
     } catch (err) {
-      setNotice(err instanceof Error ? err.message : tr('Không chấm được bài lúc này.'))
+      setNotice(messageForError(err, tr('Không chấm được bài lúc này.')))
     } finally {
       setBusy(false)
     }
@@ -64,7 +65,7 @@ export function DictationPanel() {
       setNotice(tr('Đã ẩn câu này và chuyển sang câu khác.'))
       await loadNext()
     } catch (err) {
-      setNotice(err instanceof Error ? err.message : tr('Chưa gửi được báo cáo.'))
+      setNotice(messageForError(err, tr('Chưa gửi được báo cáo.')))
     } finally {
       setBusy(false)
     }

@@ -16,7 +16,7 @@ test('lý do đề xuất: 4 mã có câu tiếng Việt; mã lạ dùng câu m�
     assert.ok(r.title && r.detail && r.title !== 'Bài luyện tập', code)
   }
   assert.equal(reasonText({ code: 'review_due', message: '' }).title, 'Đến hạn ôn lại')
-  assert.deepEqual(reasonText({ code: 'la', message: 'Câu từ máy chủ' }), { title: 'Bài luyện tập', detail: 'Câu từ máy chủ' })
+  assert.deepEqual(reasonText({ code: 'la', message: 'gram-en-a1 llm_x' }), { title: 'Bài luyện tập', detail: 'Bài được chọn cho bạn hôm nay.' })
   assert.equal(reasonText(null).title, 'Bài luyện tập')
 })
 

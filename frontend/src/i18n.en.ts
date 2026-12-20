@@ -2,6 +2,7 @@
 export const EN: Record<string, string> = {
   "Không thể kết nối máy chủ. Vui lòng thử lại.": "Can't reach the server. Please try again.",
   "Yêu cầu chưa thành công. Vui lòng thử lại.": "Request failed. Please try again.",
+  "Chưa làm được, thử lại nhé.": "That didn't work. Please try again.",
   "Đã tạo tệp dữ liệu của bạn.": "Your data file is ready.",
   "Đang gom dữ liệu…": "Gathering your data…",
   "Chưa xuất được dữ liệu. Vui lòng thử lại.": "Couldn't export your data. Please try again.",

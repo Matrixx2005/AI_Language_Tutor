@@ -285,7 +285,7 @@ export function LessonPage() {
               {tr('Bài {0}/{1}', position, LESSON_SIZE)}
             </h1>
             <p className="text-sm muted-text">
-              {tr('{0} · Trình độ {1}', lessonTitle(lessons, exercise.document_id) || exercise.topic, exercise.level_code)}
+              {lessonTitle(lessons, exercise.document_id) ? tr('{0} · Trình độ {1}', lessonTitle(lessons, exercise.document_id), exercise.level_code) : tr('Trình độ {0}', exercise.level_code)}
             </p>
             {exercise.reason && (
               <p className="mt-1 text-sm" role="note" aria-label={tr('Vì sao có bài này')}>

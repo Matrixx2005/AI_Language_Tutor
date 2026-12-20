@@ -4,6 +4,8 @@ import { CalendarCheck, Flame, Lightbulb, Target } from 'lucide-react'
 import type { LearnerStatus } from '../../hooks/useLearnerStatus'
 import { reasonText, TYPE_LABELS } from '../../lib/exercises'
 import { lessonPathForExercise } from '../../lib/lessonSession'
+import { lessonTitle } from '../../lib/progress'
+import { useLanguageInfo } from '../../hooks/useLanguageInfo'
 import { LanguageSelect } from '../LanguageSelect'
 import { ProgressBar } from '../ui'
 import { MoreMenu } from './Navigation'
@@ -31,6 +33,7 @@ export function TopBar({ status, narrow, onAction }: { status: LearnerStatus; na
 }
 
 export function RightRail({ status }: { status: LearnerStatus }) {
+  const { lessons } = useLanguageInfo()
   const goal = status.goal ?? 0
   const done = status.done ?? 0
   const next = status.next
@@ -49,7 +52,7 @@ export function RightRail({ status }: { status: LearnerStatus }) {
       {next && (
         <section className="card px-4 py-4" data-feature="learn">
           <h2 className="flex items-center gap-2 text-base font-bold"><Lightbulb size={18} aria-hidden="true" className="accent-text" />{tr('Bài nên làm tiếp')}</h2>
-          <p className="mt-1 text-sm font-semibold">{TYPE_LABELS[next.exercise_type] ?? next.exercise_type} · {next.topic}</p>
+          <p className="mt-1 text-sm font-semibold">{[TYPE_LABELS[next.exercise_type], lessonTitle(lessons, next.document_id)].filter(Boolean).join(' · ')}</p>
           <p className="mt-0.5 text-sm muted-text">{reasonText(next.reason).title}</p>
           {/* Mở đúng bài được gợi ý; state báo trang Học cuộn tới bài (kể cả khi đang ở /learn). */}
           <Link to={lessonPathForExercise(next.exercise_id)} className="pill-button mt-3">{tr('Làm bài')}</Link>

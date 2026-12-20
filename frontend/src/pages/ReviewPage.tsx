@@ -111,7 +111,7 @@ function ExerciseReview() {
         <>
           <div className="flex items-center justify-between gap-3 text-sm">
             <p className="flex items-center gap-2 font-semibold strong-text"><CalendarCheck size={16} aria-hidden="true" />{tr('Bài {0}/{1}', index + 1, queue.length)}</p>
-            <p className="muted-text">{TYPE_LABELS[current.exercise_type]} · {lessonTitle(lessons, current.document_id) || current.topic}</p>
+            <p className="muted-text">{[TYPE_LABELS[current.exercise_type], lessonTitle(lessons, current.document_id)].filter(Boolean).join(' · ')}</p>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-[var(--soft)]" role="progressbar" aria-label={tr('Tiến độ ôn tập')}
             aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={index}>

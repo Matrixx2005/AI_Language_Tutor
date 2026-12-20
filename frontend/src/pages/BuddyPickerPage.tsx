@@ -4,6 +4,7 @@
  * - Phải: 3 bước: (1) chọn bạn (3 thẻ đúng màu đang chọn), (2) chọn màu (6 nút vuông), (3) đặt tên (≤ 14 ký tự).
  * - Nút "Ngẫu nhiên" và "Chọn bạn này" → gọi PATCH /me/buddy, lưu và về /learn (lần đầu ?first=1: sang /welcome?step=5, có nút Quay lại bước 4).
  */
+import { messageForError } from '../lib/apiErrors'
 import { useState, type FormEvent } from 'react'
 import { Shuffle, Sparkles } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -83,7 +84,7 @@ export function BuddyPickerPage() {
       navigate(firstRun ? '/welcome?step=5' : '/learn', { replace: true })
     } catch (caught) {
       if (caught instanceof ApiRequestError) {
-        setError(caught.message)
+        setError(messageForError(caught, tr('Chưa lưu được bạn đồng hành. Hãy thử lại nhé.')))
       } else {
         setError(tr('Chưa lưu được bạn đồng hành. Hãy thử lại nhé.'))
       }

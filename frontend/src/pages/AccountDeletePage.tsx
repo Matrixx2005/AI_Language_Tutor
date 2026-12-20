@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ApiRequestError, api } from '../api/client'
 import { clearClientState } from '../components/AppLayout'
 import { useCountdown } from '../hooks/useCountdown'
-import { messageForCode } from '../lib/apiErrors'
+import { messageForCode, messageForError } from '../lib/apiErrors'
 import { formatWait } from '../lib/time'
 import { tr } from '../i18n.ts'
 
@@ -50,7 +50,7 @@ export function AccountDeletePage() {
       } else if (caught instanceof ApiRequestError && caught.code === 'password_incorrect') {
         setError(tr('Mật khẩu không đúng. Tài khoản chưa bị xóa.'))
       } else {
-        setError(caught instanceof Error ? caught.message : tr('Chưa xóa được tài khoản. Vui lòng thử lại.'))
+        setError(messageForError(caught, tr('Chưa xóa được tài khoản. Vui lòng thử lại.')))
       }
     } finally {
       submittingRef.current = false

@@ -102,11 +102,36 @@ export function canRetry(code: string): boolean {
 }
 
 /**
- * Thông điệp hiển thị. Ưu tiên bản dịch theo mã; riêng lỗi kiểm tra dữ liệu (message_too_long,
- * validation_error...) dùng thông điệp máy chủ vì nó chứa chi tiết (ví dụ giới hạn ký tự).
+ * Mã mà máy chủ kèm câu viết sẵn cho người học (có số cụ thể như giới hạn ký tự) — chỉ những mã này mới được hiện câu
+ * của máy chủ. Mã lạ → câu chung, không bao giờ hiện nguyên văn (tối ưu giao diện, mục 1a — sau đăng ký).
  */
+const SERVER_TEXT_CODES = new Set([
+  'validation_error', 'message_too_long', 'invalid_credentials', 'password_incorrect', 'email_already_registered',
+  'invite_exhausted', 'profile_not_found', 'lesson_not_found', 'pack_not_found', 'dictation_not_found',
+  'dictation_not_available', 'error_minilesson_not_found', 'placement_not_applicable', 'too_many_excluded',
+  'teacher_busy', 'teacher_disabled', 'teacher_session_closed', 'teacher_turn_limit',
+  'vocab_meaning_required', 'vocab_quiz_not_found', 'vocab_set_not_found', 'vocab_set_not_started', 'vocab_word_exists',
+  'vocab_word_invalid', 'vocab_word_not_allowed', 'vocab_word_not_found', 'vocab_word_private', 'vocab_words_full',
+])
+
+/** Dấu hiệu chuỗi kỹ thuật/nội bộ — có thì không hiện, kể cả với mã cho phép. */
+const INTERNAL_TEXT = /gram-[a-z]{2}-|llm_|unreviewed|document_id|error_type|traceback|exception|[a-z]+_[a-z]+_[a-z]+/i
+
+export const GENERIC_ERROR = tr('Chưa làm được, thử lại nhé.')
+
+/** Câu hiển thị cho một lỗi: bản dịch theo mã; câu của máy chủ chỉ với mã cho phép; còn lại câu chung. */
 export function messageForCode(code: string | null | undefined, serverMessage?: string): string {
   if (code && MESSAGES[code]) return MESSAGES[code]
-  if (serverMessage) return serverMessage
-  return tr('Yêu cầu chưa thành công. Vui lòng thử lại.')
+  if (code && serverMessage && SERVER_TEXT_CODES.has(code) && !INTERNAL_TEXT.test(serverMessage)) return serverMessage
+  return GENERIC_ERROR
+}
+
+/** Câu hiển thị cho lỗi bất kỳ bắt được trong catch (không bao giờ hiện `.message` thô). */
+export function messageForError(caught: unknown, fallback: string = GENERIC_ERROR): string {
+  const e = caught as { code?: unknown; message?: unknown } | null
+  if (e && typeof e.code === 'string') {
+    const text = messageForCode(e.code, typeof e.message === 'string' ? e.message : undefined)
+    return text === GENERIC_ERROR ? fallback : text
+  }
+  return fallback
 }

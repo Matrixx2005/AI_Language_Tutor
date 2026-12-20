@@ -2,6 +2,7 @@
  * Logic THUẦN cho trang Đăng nhập / Tạo tài khoản (Tuần 8 UI).
  * Không phụ thuộc React/DOM — kiểm thử trực tiếp bằng node:test.
  */
+import { GENERIC_ERROR, messageForCode } from './apiErrors.ts'
 import { tr } from '../i18n.ts'
 
 export type AuthMode = 'login' | 'register'
@@ -178,9 +179,11 @@ export function mapAuthError(mode: AuthMode, err: AuthErrorLike): AuthErrorView 
     return {
       serverDown: false,
       rateLimited: false,
-      formError: fieldErrors.invite_code ? GENERIC_INVITE_ERROR : (err.message || tr('Vui lòng kiểm tra lại thông tin đã nhập.')),
+      formError: fieldErrors.invite_code ? GENERIC_INVITE_ERROR : tr('Vui lòng kiểm tra lại thông tin đã nhập.'),
       fieldErrors,
     }
   }
-  return { serverDown: false, rateLimited: false, formError: err.message || tr('Tạo tài khoản chưa thành công. Vui lòng thử lại.'), fieldErrors: {} }
+  // Mã lạ: không hiện nguyên văn câu máy chủ (tối ưu giao diện, mục 1a).
+  const known = messageForCode(err.code, err.message)
+  return { serverDown: false, rateLimited: false, formError: known === GENERIC_ERROR ? tr('Tạo tài khoản chưa thành công. Vui lòng thử lại.') : known, fieldErrors: {} }
 }

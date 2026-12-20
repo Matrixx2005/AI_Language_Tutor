@@ -11,7 +11,7 @@ export function clearLanguageCache() {
 
 function load(): Promise<Language | null> {
   if (!cache) {
-    cache = api.getMyProfile()
+    cache = Promise.resolve().then(() => api.getMyProfile()) // lỗi đồng bộ cũng vào .catch, không làm sập trang
       .then((p) => api.getLanguage(p.language_code))
       .catch(() => { cache = null; return null }) // lỗi → lần sau thử lại; trang vẫn chạy với id thô
   }

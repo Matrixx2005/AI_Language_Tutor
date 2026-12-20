@@ -38,7 +38,14 @@ def create_app() -> FastAPI:
     check_multi_worker_guard(settings)
     check_production_llm_cap(settings)
 
-    app = FastAPI(title=settings.app_name)
+    # Production: tắt trang tài liệu API (/docs, /redoc, /openapi.json) để không lộ danh sách endpoint (sau đăng ký).
+    hide_docs = settings.environment == "production"
+    app = FastAPI(
+        title=settings.app_name,
+        docs_url=None if hide_docs else "/docs",
+        redoc_url=None if hide_docs else "/redoc",
+        openapi_url=None if hide_docs else "/openapi.json",
+    )
     # Bộ giới hạn tần suất của app này (trong bộ nhớ, một tiến trình). Xem app/core/limits.py.
     app.state.limits = AppLimits(settings)
     # CORS chỉ cho origin cụ thể: CORS_ORIGINS trong .env, hoặc Vite dev khi development.

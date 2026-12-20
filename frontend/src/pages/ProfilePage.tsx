@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { messageForError } from '../lib/apiErrors'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check, ShieldCheck, Target, UserRound } from 'lucide-react'
 import { ApiRequestError, api } from '../api/client'
@@ -56,7 +57,7 @@ export function ProfilePage() {
         if (wRes.status === 'fulfilled' && wRes.value) setWeeklySummary(wRes.value)
       } catch { /* phụ huynh tóm tắt là tùy chọn */ }
     }).catch((caught: unknown) => {
-      if (!(caught instanceof ApiRequestError && caught.status === 401)) setError(caught instanceof Error ? caught.message : tr('Không tải được hồ sơ.'))
+      if (!(caught instanceof ApiRequestError && caught.status === 401)) setError(messageForError(caught, tr('Không tải được hồ sơ.')))
     }).finally(() => setLoading(false))
   }, [])
 
@@ -75,7 +76,7 @@ export function ProfilePage() {
       setVocabLimit(updated.vocab_daily_new_limit ?? clampedLimit)
       setAgeGroup(updated.age_group ?? ageGroup)
       setNotice(tr('Hồ sơ của bạn đã được cập nhật.'))
-    } catch (caught) { setError(caught instanceof Error ? caught.message : tr('Chưa lưu được thay đổi.')) }
+    } catch (caught) { setError(messageForError(caught, tr('Chưa lưu được thay đổi.'))) }
     finally { setBusy(false) }
   }
 

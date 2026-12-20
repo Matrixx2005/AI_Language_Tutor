@@ -1,4 +1,5 @@
 /** Tuần 10 (C4): Gói bài ngắn (danh sách, trang đọc kèm nghe + dịch + từ mới + quiz, và phiếu in @media print). */
+import { messageForError } from '../lib/apiErrors'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { BookOpen, Eye, EyeOff, Printer, Volume2 } from 'lucide-react'
@@ -17,7 +18,7 @@ export function PacksListPage() {
   useEffect(() => {
     api.listPacks()
       .then(setPacks)
-      .catch((err) => setError(err instanceof Error ? err.message : tr('Chưa tải được danh sách gói bài ngắn.')))
+      .catch((err) => setError(messageForError(err, tr('Chưa tải được danh sách gói bài ngắn.'))))
       .finally(() => setLoading(false))
   }, [])
 
@@ -77,7 +78,7 @@ export function PackDetailPage() {
   useEffect(() => {
     api.getPack(packId)
       .then(setPack)
-      .catch((err) => setError(err instanceof Error ? err.message : tr('Không tìm thấy gói bài ngắn.')))
+      .catch((err) => setError(messageForError(err, tr('Không tìm thấy gói bài ngắn.'))))
   }, [packId])
 
   async function submitQuiz(event: FormEvent) {
@@ -88,7 +89,7 @@ export function PackDetailPage() {
     try {
       setQuizResult(await api.submitPackQuiz(pack.id, answers))
     } catch (err) {
-      setError(err instanceof Error ? err.message : tr('Chưa nộp được bài đố.'))
+      setError(messageForError(err, tr('Chưa nộp được bài đố.')))
     } finally {
       setBusy(false)
     }
