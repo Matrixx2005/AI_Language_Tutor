@@ -40,3 +40,6 @@ streamlit_app/.streamlit/secrets.toml
 # Cache lời gọi LLM của các script (Tuần 5B) và dữ liệu ngoài tải về (giữ bản quyền của nguồn)
 data/cache/
 data/external/
+
+# Dữ liệu có nội dung người học dùng cho việc duyệt/gán nhãn tại máy (bước 7): KHÔNG commit
+data/private/
