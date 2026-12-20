@@ -49,6 +49,9 @@ COLUMNS = [
 ]
 
 
+REORDER_CHECK_MIN_TOKENS = 4  # từ 4 từ trở lên thường xếp được nhiều câu đúng
+
+
 def warnings(exercise_type: str, payload: dict, key: dict, de: str, da: str, explanation: str, attempts: int) -> list[str]:
     """Gợi ý để xem trước, KHÔNG thay cho đánh giá của người duyệt."""
     out = []
@@ -74,6 +77,10 @@ def warnings(exercise_type: str, payload: dict, key: dict, de: str, da: str, exp
             out.append("có lựa chọn trùng nhau")
     elif exercise_type in ("reorder", "word_order_kids") and len(key.get("accepted") or []) > 1:
         out.append(f"{len(key['accepted'])} cách xếp được chấp nhận: kiểm tra có thiếu cách đúng nào không")
+    elif exercise_type in ("reorder", "word_order_kids") and len(payload.get("tokens") or []) >= REORDER_CHECK_MIN_TOKENS:
+        # 2026-12-20: "These are new shoes" đúng nhưng bị chấm sai vì đáp án chỉ có "These shoes are new".
+        where = "ghi vào 'Ghi chú của bạn' (bài đã có lượt làm)" if attempts else "thêm vào 'Đáp án đúng', mỗi cách một dòng"
+        out.append(f"chỉ 1 cách xếp được chấp nhận: có cách xếp đúng khác không? Nếu có, {where}")
     if re.search(r"\b(kill|die|blood|gun|drunk|beer|wine|sexy)\b", f"{de} {da}", re.IGNORECASE) and exercise_type in KIDS_RULE_GRADED_TYPES:
         out.append("từ có thể không hợp với trẻ em")
     if not explanation.strip():

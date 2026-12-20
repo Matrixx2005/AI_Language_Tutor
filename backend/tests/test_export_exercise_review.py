@@ -75,3 +75,16 @@ def test_warnings():
     assert any("chưa viết hoa" in x for x in w) and any("3 lượt làm" in x for x in w)
     assert "câu không có chỗ trống '___'" in eer.warnings("cloze", {"sentence": "She is engineer."}, {"accepted": ["an"]}, "d", "a", "y", 0)
     assert "có lựa chọn trùng nhau" in eer.warnings("mcq", {"options": ["a", "A", "b", "c"]}, {}, "d", "a", "y", 0)
+
+
+@pytest.mark.parametrize("tokens,accepted,attempts,expect", [
+    (["new", "are", "These", "shoes"], ["These shoes are new"], 0, "thêm vào 'Đáp án đúng'"),
+    (["new", "are", "These", "shoes"], ["These shoes are new"], 3, "ghi vào 'Ghi chú của bạn'"),
+    (["am", "I", "here"], ["I am here"], 0, None),  # < 4 từ: ít khả năng có cách xếp khác
+    (["new", "are", "These", "shoes"], ["These shoes are new", "These are new shoes"], 0, None),  # đã có 2 cách: cảnh báo cũ
+])
+def test_single_answer_reorder_asks_reviewer_for_other_orders(tokens, accepted, attempts, expect):
+    """2026-12-20: bài xếp câu chỉ có 1 đáp án từng chấm sai câu đúng → phiếu nhắc người duyệt tìm cách xếp khác."""
+    w = [x for x in eer.warnings("reorder", {"tokens": tokens}, {"accepted": accepted}, "d", "a", "y", attempts)
+         if x.startswith("chỉ 1 cách xếp")]
+    assert (w and expect in w[0]) if expect else w == []
