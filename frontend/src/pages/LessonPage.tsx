@@ -295,7 +295,8 @@ export function LessonPage() {
             )}
           </div>
 
-          <section className="card px-5 pt-6 sm:px-7" aria-label={tr('Bài tập')}>
+          {/* Tối ưu giao diện mục 4: sai (kể cả lần thử lại) → viền đỏ, không rung. */}
+          <section className={`card px-5 pt-6 sm:px-7${(flow.result && resultTone(flow.result) === 'wrong') || (!flow.result && flow.retryHint) ? ' lesson-card--wrong' : ''}`} aria-label={tr('Bài tập')}>
             {flow.result ? (
               <ResultPanel
                 attempt={flow.result}

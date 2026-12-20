@@ -77,6 +77,10 @@ describe('Màn làm bài /lesson', () => {
       expect(screen.getByRole('button', { name: /Nộp bài/ }).parentElement?.className).toContain('lesson-sticky-actions')
       await answerTrueFalse()
       expect(await screen.findByText('Chính xác!')).toBeTruthy()
+      // Tối ưu giao diện mục 4: thanh phản hồi xanh + pháo giấy (trang trí, aria-hidden), tiêu đề nảy.
+      expect(screen.getByTestId('lesson-feedback').className).toContain('lesson-feedback--correct')
+      expect(screen.getByTestId('lesson-feedback').querySelector('.confetti')?.getAttribute('aria-hidden')).toBe('true')
+      expect(screen.getByRole('heading', { name: 'Chính xác!' }).className).toContain('result-pop')
       expect(progress().getAttribute('aria-valuenow')).toBe(String(i))
       const next = screen.getByRole('button', { name: i === 5 ? /Xem tổng kết/ : /Tiếp tục/ })
       expect(next.parentElement?.className).toContain('lesson-sticky-actions')
@@ -131,10 +135,13 @@ describe('Màn làm bài /lesson', () => {
     await answerTrueFalse()
     expect(await screen.findByTestId('retry-hint-banner')).toBeTruthy()
     expect(screen.getByText('Nhìn chủ ngữ nhé.')).toBeTruthy()
+    expect(screen.getByRole('region', { name: 'Bài tập' }).className).toContain('lesson-card--wrong')  // mục 4: viền đỏ
     expect(vi.mocked(api.submitRetryAttempt).mock.calls[0][2]).toBe(1)
     await answerTrueFalse()
     expect(await screen.findByText(/Chưa đúng/)).toBeTruthy()
     expect(vi.mocked(api.submitRetryAttempt).mock.calls[1][2]).toBe(2)
+    expect(screen.getByTestId('lesson-feedback').className).toContain('lesson-feedback--wrong')
+    expect(screen.getByTestId('lesson-feedback').querySelector('.confetti')).toBeNull()  // sai: không pháo giấy
     fireEvent.click(screen.getByRole('button', { name: /Hỏi gia sư về bài này/ }))
     await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe('/chat?attempt=att-ex-1'))
   })

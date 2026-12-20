@@ -293,3 +293,13 @@ test('mọi trang trong App.tsx đều nạp lười: gói chính không kéo th
   const vite = readFileSync(fileURLToPath(new URL('../vite.config.ts', import.meta.url)), 'utf8')
   assert.match(vite, /manualChunks/, 'React/React Router phải ở chunk vendor riêng')
 })
+
+test('tối ưu giao diện mục 4: pháo giấy CSS < 2 giây và tắt hẳn khi giảm chuyển động (hệ thống lẫn tùy chọn app)', () => {
+  const css = read('styles.css')
+  const span = css.match(/\.confetti > span \{([^}]*)\}/)?.[1] ?? ''
+  const dur = Number(span.match(/confetti-burst ([\d.]+)s/)?.[1] ?? 99)
+  const lastDelayMs = 13 * Number(span.match(/var\(--i\) \* (\d+)ms/)?.[1] ?? 999)
+  assert.ok(dur * 1000 + lastDelayMs < 2000, `pháo giấy kéo dài ${dur * 1000 + lastDelayMs} ms`)
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^\n]*\.confetti \{ display: none; \}/)
+  assert.match(css, /:root\[data-reduced-motion="1"\] \.confetti \{ display: none; \}/)
+})
