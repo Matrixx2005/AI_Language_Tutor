@@ -190,6 +190,28 @@ describe('Trang Học – lối vào từ ô "Chủ điểm" ở Khám phá', ()
     renderLearn()
     expect((await screen.findByRole('link', { name: /Khám phá thêm/ })).getAttribute('href')).toBe('/explore')
   })
+
+  // Tối ưu giao diện mục 2: thẻ "Học tiếp" + vòng mục tiêu + lối tắt — dữ liệu thật, không có thì ẩn.
+  it('thẻ Học tiếp dùng gợi ý thật (tên + lý do), vòng mục tiêu 1/5, lối tắt tới route có sẵn', async () => {
+    renderLearn()
+    const card = await screen.findByRole('link', { name: 'Học tiếp: Can' })
+    expect(card.getAttribute('href')).toContain('a1-can')
+    expect(within(card).getByText('Bài tiếp theo.')).toBeTruthy()
+    expect(within(card).getByText('TIẾP TỤC')).toBeTruthy()
+    const goal = await screen.findByRole('region', { name: 'Mục tiêu hôm nay' })
+    expect(within(goal).getByRole('img', { name: 'Đã làm 1/5 bài' })).toBeTruthy()
+    const nav = screen.getByRole('navigation', { name: 'Lối tắt' })
+    const hrefs = within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))
+    expect(hrefs).toEqual(expect.arrayContaining(['/review', '/packs', '/errors', '/vocab']))
+  })
+
+  it('không có gợi ý → thẻ Học tiếp mở lượt 5 bài, ẩn dòng lý do', async () => {
+    vi.spyOn(api, 'learnRecommendations').mockResolvedValue({ level: 'A1', recommendations: [], lesson_statuses: {} } as never)
+    renderLearn()
+    const card = await screen.findByRole('link', { name: 'Học tiếp: Lượt 5 bài hợp với bạn' })
+    expect(card.getAttribute('href')).toBe('/lesson')
+    expect(within(card).queryByText('Bài tiếp theo.')).toBeNull()
+  })
 })
 
 describe('learnPath (thuần)', () => {

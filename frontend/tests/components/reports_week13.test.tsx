@@ -242,6 +242,6 @@ describe('Tuần 13 Lượt 2 — Điểm cần luyện, Biểu đồ 5 trục &
 
     render(<MemoryRouter><LearnPage /></MemoryRouter>)
     const errLink = await screen.findByRole('link', { name: 'Lỗi của tôi' })
-    expect(errLink.className).toContain('inline-touch-link')
+    expect(errLink.className).toContain('shortcut-card')  // tối ưu giao diện mục 2: thẻ lối tắt, cao >= 44 px
   })
 })

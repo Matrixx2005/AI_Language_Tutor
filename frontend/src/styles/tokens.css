@@ -477,3 +477,47 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 @media (prefers-reduced-motion: reduce) {
   .chat-thinking-pulse { animation: none; }
 }
+
+/* ---------- Tối ưu giao diện (sau đăng ký): trang Học ---------- */
+.continue-card {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px;
+  min-height: 140px; padding: 24px; border-radius: 24px; color: var(--base-on-accent); text-decoration: none;
+  background: linear-gradient(135deg, var(--brick-grass) 0%, var(--brick-green) 55%, var(--brick-green-shadow) 100%);
+  box-shadow: 0 6px 0 var(--brick-green-shadow);
+  transition: transform 120ms ease;
+}
+.continue-card:hover { transform: translateY(-1px); }
+.continue-card:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--brick-green-shadow); }
+.continue-card__blob { position: absolute; border-radius: 9999px; background: rgb(255 255 255 / .14); pointer-events: none; }
+.continue-card__blob--a { width: 180px; height: 180px; right: -50px; top: -70px; }
+.continue-card__blob--b { width: 110px; height: 110px; right: 90px; bottom: -60px; background: rgb(255 255 255 / .1); }
+.continue-card__eyebrow { display: inline-block; border-radius: 9999px; background: rgb(0 0 0 / .22); padding: 2px 10px; font-size: .75rem; font-weight: 800; letter-spacing: .08em; }
+.continue-card__cta {
+  margin-top: 16px; display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border-radius: 16px;
+  background: var(--base-surface); color: var(--brick-green-shadow); padding: 8px 16px; font-family: var(--font-display); font-weight: 800;
+}
+.continue-card__buddy { position: relative; z-index: 1; flex-shrink: 0; animation: buddy-hop 2.6s ease-in-out infinite; }
+@keyframes buddy-hop { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-8px); } 90% { transform: translateY(0); } }
+@media (max-width: 420px) { .continue-card__buddy { display: none; } }
+
+.goal-card { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 24px; background: var(--base-surface); border: 2px solid var(--base-border); }
+.goal-card__arc { transition: stroke-dasharray 400ms ease; }
+
+.shortcut-row { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px; margin: 0; list-style: none; }
+.shortcut-row > li { scroll-snap-align: start; flex: 0 0 auto; }
+.shortcut-card {
+  display: flex; min-width: 112px; min-height: 96px; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px;
+  padding: 16px; border-radius: 16px; background: var(--base-surface); border: 2px solid var(--base-border); color: var(--base-text); text-decoration: none;
+}
+.shortcut-card:hover { border-color: var(--brick-blue); }
+.shortcut-card__icon { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; }
+.shortcut-card__icon--blue { background: var(--review-soft); color: var(--review-strong); }
+.shortcut-card__icon--orange { background: var(--learn-soft); color: var(--learn-strong); }
+.shortcut-card__icon--green { background: var(--chat-soft); color: var(--chat-strong); }
+.shortcut-card__icon--red { background: var(--brick-errors-soft); color: var(--brick-errors-text); }
+.shortcut-card__icon--yellow { background: var(--progress-soft); color: var(--progress-strong); }
+
+/* Tùy chọn "Giảm chuyển động" trong app (prefs.reducedMotion) cũng tắt mọi animation CSS, như prefers-reduced-motion. */
+:root[data-reduced-motion="1"] *, :root[data-reduced-motion="1"] *::before, :root[data-reduced-motion="1"] *::after {
+  transition: none !important; animation: none !important;
+}

@@ -40,3 +40,21 @@ export function writePref(key: PrefKey, value: string): void {
 export function writeFlag(key: PrefKey, on: boolean): void {
   writePref(key, on ? '1' : '0')
 }
+
+/**
+ * Gắn tùy chọn lên <html> để CSS dùng được (tối ưu giao diện, sau đăng ký): data-reduced-motion="1" tắt mọi animation.
+ * Gọi một lần lúc khởi động và mỗi khi 'prefs-changed'.
+ */
+export function applyDocumentPrefs(root: { dataset: Record<string, string | undefined> } | null = globalThis.document?.documentElement ?? null): void {
+  if (!root) return
+  root.dataset.reducedMotion = readFlag('reducedMotion') ? '1' : '0'
+}
+
+export function watchDocumentPrefs(): void {
+  applyDocumentPrefs()
+  try {
+    globalThis.addEventListener?.('prefs-changed', () => applyDocumentPrefs())
+  } catch {
+    // môi trường không có sự kiện
+  }
+}

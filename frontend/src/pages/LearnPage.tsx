@@ -14,6 +14,9 @@ import { PlacementReminderCard } from '../components/PlacementReminderCard'
 import { useQuickCard } from '../components/QuickCardArea'
 import { TodayCard } from '../components/TodayCard'
 import { WeeklyLetterCard } from '../components/WeeklyLetterCard'
+import { ContinueCard } from '../components/learn/ContinueCard'
+import { GoalRing } from '../components/learn/GoalRing'
+import { ShortcutRow } from '../components/learn/ShortcutRow'
 import { BrickCard } from '../components/ui'
 import { useIdle } from '../hooks/useIdle'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
@@ -116,6 +119,11 @@ export function LearnPage() {
       {/* Mẫu C: nhắc làm bài kiểm tra đầu vào (người lớn/teen chưa làm xong lượt nào); ẩn được. */}
       <PlacementReminderCard />
 
+      {/* Tối ưu giao diện mục 2: thẻ chính "Học tiếp" → mục tiêu hôm nay → lối tắt. Dữ liệu thật, không có thì ẩn. */}
+      <ContinueCard recommendation={recommendations[0] ?? null} />
+      {dashboard && dashboard.daily_goal > 0 && <GoalRing done={dashboard.done_today} goal={dashboard.daily_goal} />}
+      <ShortcutRow hasDictation={hasDictation} />
+
       {dashboard && strip.length > 0 && (
         <section aria-label={tr('Bảy ngày gần đây')} className="feature-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
           <p className="inline-flex items-center gap-2 font-display text-base font-extrabold text-[var(--base-text)]">
@@ -173,9 +181,6 @@ export function LearnPage() {
             <p className="text-sm text-[var(--base-muted)]">{tr('Hệ thống chọn 5 bài hợp với bạn, xen kẽ nhiều dạng. Làm xong có tổng kết.')}</p>
             <div className="flex flex-wrap items-center gap-3">
               <Link to="/lesson" className="brick-btn brick-btn--green"><Play size={18} aria-hidden="true" />{' '}{tr('Bắt đầu lượt 5 bài')}</Link>
-              <Link to="/errors" className="inline-touch-link font-semibold accent-text underline-offset-2 hover:underline">
-                {tr('Lỗi của tôi')}
-              </Link>
               <Link to="/explore" className="inline-touch-link inline-flex items-center gap-1 font-semibold accent-text underline-offset-2 hover:underline">
                 <Compass size={15} aria-hidden="true" />{' '}{tr('Khám phá thêm')}
               </Link>

@@ -1025,4 +1025,9 @@ export const EN: Record<string, string> = {
   "Từ cần để ý": "Words to watch",
   "Mình chưa hiểu, giải thích đơn giản hơn giúp mình nhé.": "I don't get it yet. Can you explain it more simply?",
   "Cho mình thêm ví dụ dễ hiểu về điều bạn vừa giải thích nhé.": "Can you give me another easy example of what you just explained?",
+  "Lượt 5 bài hợp với bạn": "A 5-exercise round picked for you",
+  "Học tiếp: {0}": "Continue: {0}",
+  "TIẾP TỤC": "CONTINUE",
+  "Xong mục tiêu rồi, giỏi quá!": "Goal done, great job!",
+  "Còn {0} bài nữa thôi.": "Just {0} more to go.",
 }

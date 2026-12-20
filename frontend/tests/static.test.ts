@@ -195,7 +195,10 @@ test('G7: liên kết trong dòng chữ ("Lỗi của tôi", chính sách) dùng
   const minH = block[1].match(/min-height:\s*(\d+)px/)
   assert.ok(minH && Number(minH[1]) >= 44, 'min-height của .inline-touch-link phải >= 44px')
 
-  assert.match(read('pages/LearnPage.tsx'), /<Link to="\/errors" className="[^"]*\binline-touch-link\b[^"]*">\s*\{tr\('Lỗi của tôi'\)\}\s*<\/Link>/)
+  // Tối ưu giao diện mục 2: "Lỗi của tôi" trên trang Học chuyển vào hàng lối tắt — thẻ cao >= 44 px.
+  const card = css.match(/\.shortcut-card\s*\{([^}]*)\}/)
+  assert.ok(card && Number(card[1].match(/min-height:\s*(\d+)px/)?.[1]) >= 44, 'min-height của .shortcut-card phải >= 44px')
+  assert.match(read('components/learn/ShortcutRow.tsx'), /to: '\/errors'/)
 })
 
 test('G7: ô soạn tin Chat neo trên tab đáy màn hẹp (safe-area) và giới hạn tối đa 3 dòng', () => {
