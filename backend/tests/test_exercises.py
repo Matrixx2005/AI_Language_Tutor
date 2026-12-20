@@ -309,6 +309,32 @@ def test_shortcut_never_fails_an_answer_and_leaves_the_frozen_grader_alone():
     assert grade_without_llm("cloze", {}, {"accepted": ["an"]}, {"text": "an"}, CFG).is_correct
 
 
+EC_PAYLOAD = {"sentence": "He are a good doctor."}
+EC_KEY = {"accepted": ["He is a good doctor."], "wrong_span": "are", "correction": "is"}
+
+
+@pytest.mark.parametrize("text,ok", [
+    ("is", True), ("Is", True), (" is. ", True), ("He is a good doctor.", True),  # chỉ gõ chỗ sửa, hoặc cả câu
+    ("am", False), ("are", False), ("is a very", False), ("", False),  # sửa sai / không sửa / thêm chữ → vẫn sai
+])
+def test_error_correction_accepts_only_the_corrected_span(text, ok):
+    """Sau đăng ký, 2026-12-20: người duyệt xác nhận 4 bài "chỉ gõ từ đã sửa" bị chấm sai nhầm."""
+    out = grade_without_llm("error_correction", EC_PAYLOAD, EC_KEY, {"text": text}, CFG)
+    assert (out.is_correct is True) == ok
+    if text == "is":
+        assert out.reason == "corrected_span"
+        assert grade_rule("error_correction", EC_PAYLOAD, EC_KEY, {"text": text}, CFG).is_correct is False  # bộ đánh giá thí nghiệm không đổi
+
+
+def test_corrected_span_needs_a_unique_wrong_span():
+    payload = {"sentence": "She are tired and they are happy."}  # "are" xuất hiện hai lần → không biết thay chỗ nào
+    key = {"accepted": ["She is tired and they are happy."], "wrong_span": "are", "correction": "is"}
+    assert grade_without_llm("error_correction", payload, key, {"text": "is"}, CFG).is_correct is not True
+    assert grade_without_llm("error_correction", {"sentence": "This shoes are expensive."},
+                             {"accepted": ["These shoes are expensive."], "wrong_span": "This"}, {"text": "These"}, CFG).is_correct
+    assert grade_without_llm("error_correction", EC_PAYLOAD, {"accepted": ["He is a good doctor."]}, {"text": "is"}, CFG).is_correct is False
+
+
 def test_owner_check_on_attempts(client, register_and_login, bank, grader):
     alice = register_and_login("alice@example.com")
     bob = register_and_login("bob@example.com")

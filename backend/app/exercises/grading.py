@@ -9,6 +9,7 @@ Câu trả lời của người học chỉ đi vào prompt chấm dưới dạn
 from __future__ import annotations
 
 import difflib
+import re
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -71,12 +72,29 @@ def grade_without_llm(exercise_type: str, payload: dict, key: dict, answer: dict
     đúng ngay, không gọi LLM. Không trùng → vẫn để LLM chấm; không bao giờ dùng để kết luận chưa đúng.
     `grade_rule` giữ nguyên vì bộ đánh giá của thí nghiệm (grading_v1) dựa vào nó."""
     outcome = grade_rule(exercise_type, payload, key, answer, config)
+    if exercise_type == "error_correction" and outcome.is_correct is not True and _corrected_span_ok(payload, key, answer, config):
+        return RuleOutcome(True, 1.0, reason="corrected_span")
     if outcome.needs_llm and exercise_type == "translate_vi_en":
         norm = config.exercises.normalization
         known = [key.get("reference"), *(key.get("accepted") or [])]
         if normalize_answer(answer_text(answer), norm) in {normalize_answer(k, norm) for k in known if isinstance(k, str) and k.strip()}:
             return RuleOutcome(True, 1.0, reason="known_translation")
     return outcome
+
+
+def _corrected_span_ok(payload: dict, key: dict, answer: dict, config: LanguageConfig) -> bool:
+    """Bài sửa lỗi câu mà người học CHỈ gõ phần đã sửa (vd. đề "He are a good doctor.", gõ "is"): thay đúng một chỗ sai
+    (wrong_span) trong câu gốc bằng câu trả lời rồi so với câu chấp nhận. Không đoán mò, không gọi LLM; gõ sai từ vẫn sai.
+    Đo thật 2026-12-20: 4/7 bài error_correction bị chấm sai là trường hợp này (người duyệt xác nhận câu trả lời đúng)."""
+    norm = config.exercises.normalization
+    sentence, span, given = str(payload.get("sentence", "")), key.get("wrong_span"), re.sub(r"[.!?]+$", "", answer_text(answer).strip()).strip()
+    if not (isinstance(span, str) and span.strip() and given) or len(given.split()) > len(span.split()) + 2:
+        return False
+    pattern = re.compile(rf"(?<!\w){re.escape(span.strip())}(?!\w)", re.IGNORECASE)
+    if len(pattern.findall(sentence)) != 1:  # chỗ sai không duy nhất → không biết thay vào đâu
+        return False
+    candidate = normalize_answer(pattern.sub(lambda _: given, sentence), norm)
+    return candidate in {normalize_answer(a, norm) for a in key.get("accepted", []) if isinstance(a, str)}
 
 
 def clean_answer(text: str) -> str:
