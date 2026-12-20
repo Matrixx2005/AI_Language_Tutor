@@ -1,7 +1,7 @@
 """Bước 7, hướng 1 (sau đăng ký): Jev GỢI Ý bài học + cấp độ cho bài tập `validated` → ghi 2 nhãn unreviewed vào ai_labels.
 
 Không sửa bài tập nào (document_id/level_code/topic/error_type/review_status giữ nguyên), không tự duyệt hay loại bài.
-Người duyệt xem nhãn và cờ "Jev không đồng ý" ở trang Duyệt bài tập (EXERCISE_ADMIN_ENABLED=true).
+Người duyệt xem nhãn và cờ "Jev không đồng ý" (chỉ khi lệch bài học) ở trang Duyệt bài tập (EXERCISE_ADMIN_ENABLED=true).
 Chỉ gửi đề + đáp án của bài tập — không có dữ liệu người học. Không gửi lời giải thích (thường nhắc tới bài học đang ghi,
 sẽ "mớm" cho Jev đồng ý). Ghim model theo JEV_MODEL (mặc định jev-1.16.0).
 
@@ -82,7 +82,7 @@ def tag_one(labeler, ex, lessons: dict[str, str], retries: int = 2, pause: float
 
 
 def save(db, ex, tag, model: str) -> bool:
-    """Ghi 2 nhãn unreviewed. Trả True khi Jev không đồng ý với bài học/cấp độ đang ghi."""
+    """Ghi 2 nhãn unreviewed. Trả True khi Jev không đồng ý với BÀI HỌC đang ghi (cấp độ chỉ để tham khảo)."""
     from app.services import ai_labels
 
     rows = [ai_labels.record(db, target_kind="exercise", target_id=ex.exercise_id, kind="lesson", value=tag.document_id,

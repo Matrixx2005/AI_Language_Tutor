@@ -32,6 +32,12 @@ def test_direction1_without_rejected_cannot_conclude():
     assert r["value_verdict"].startswith("CHƯA ĐO ĐƯỢC")
 
 
+def test_direction1_level_mismatch_is_not_disagreement():
+    r = m.exercise_report([ex("approved", jev_level="B1"), ex("rejected_by_human", jev_level="A2")])
+    assert r["disagree_approved"]["hits"] == 0 and r["disagree_rejected"]["hits"] == 0
+    assert r["approved"]["level_match"]["rate"] == 0.0  # cấp độ vẫn được đo riêng
+
+
 def test_direction1_no_more_disagreement_on_rejected_means_no_value():
     items = [ex("approved", jev_lesson="d2"), ex("approved")] + [ex("rejected_by_human")] * 12 + [ex("rejected_by_human", jev_level="B1")] * 12
     assert m.exercise_report(items)["value_verdict"].startswith("KHÔNG CÓ GIÁ TRỊ")  # 50% so với 50%

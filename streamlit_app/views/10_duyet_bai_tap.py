@@ -39,7 +39,7 @@ for ex in queue:
             st.caption("Nhãn Jev (gợi ý, chưa phải kết luận): " + " · ".join(
                 f"{x['kind']}={x['value']} ({x['probability']:.2f}, {x['status']})" for x in ex["jev_labels"]))
             if ex.get("jev_disagrees"):
-                st.warning("Jev không đồng ý với bài học/cấp độ đang ghi — nên xem kỹ.")
+                st.warning("Jev không đồng ý với bài học đang ghi — nên xem kỹ. (Nhãn cấp độ của Jev chỉ để tham khảo.)")
         edited = st.text_area("Sửa đáp án (JSON, tùy chọn)", value="", key=f"edits_json_{ex['exercise_id']}")
         c1, c2, c3 = st.columns(3)
         for col, decision, label in ((c1, "approve", "Duyệt"), (c2, "reject", "Từ chối"), (c3, "edit", "Sửa và duyệt")):

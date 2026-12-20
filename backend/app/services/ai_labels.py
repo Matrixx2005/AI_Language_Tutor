@@ -65,9 +65,11 @@ def labels_for(db: Session, target_kind: str, target_ids) -> dict[uuid.UUID, lis
 
 
 def disagrees(exercise, rows: list[AiLabel]) -> bool | None:
-    """Jev có gợi ý bài học/cấp độ khác với bài tập đang ghi không. None = chưa có nhãn lesson/level nào để so.
+    """Jev có gợi ý BÀI HỌC khác với bài tập đang ghi không. None = chưa có nhãn lesson nào để so.
+    Chỉ xét bài học: đo thật 2026-12-20 trên 83 bài approved, Jev khớp bài học 88% nhưng cấp độ chỉ 53% (hay hạ B1 → A2),
+    tính cả cấp độ thì cờ bật ở 49% bài đã duyệt đúng — quá nhiễu. Nhãn level vẫn được lưu và hiện để tham khảo.
     Nhãn người duyệt đã bác (rejected_by_human) không tính."""
-    current = {"lesson": exercise.document_id, "level": exercise.level_code}
+    current = {"lesson": exercise.document_id}
     checked = [r for r in rows if r.kind in current and r.status != "rejected_by_human"]
     if not checked:
         return None

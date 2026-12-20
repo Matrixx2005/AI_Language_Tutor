@@ -100,11 +100,24 @@ def test_admin_queue_shows_jev_labels_and_disagreement(client, db_session, bank,
     assert client.get("/api/v1/exercises/admin/queue", headers=learner).status_code == 404
 
 
+def test_only_lesson_mismatch_raises_flag(db_session, bank):
+    """Chủ dự án quyết định 2026-12-20: cấp độ của Jev quá nhiễu (khớp 53%), chỉ lệch bài học mới bật cờ."""
+    from app.services import ai_labels
+
+    def rec(kind, value):
+        return ai_labels.record(db_session, target_kind="exercise", target_id=bank["past"].exercise_id, kind=kind, value=value,
+                                probability=0.7, model="jev-1.16.0")
+    level = rec("level", "A1")  # bài "past" ghi A2
+    assert ai_labels.disagrees(bank["past"], [level]) is None  # chỉ có nhãn cấp độ → không có gì để so
+    same_lesson = rec("lesson", "gram-en-a2-past-simple-006")
+    assert ai_labels.disagrees(bank["past"], [same_lesson, level]) is False  # cấp độ lệch nhưng bài học khớp → không bật
+
+
 def test_rejected_label_does_not_count_as_disagreement(db_session, bank):
     from app.services import ai_labels
 
-    row = ai_labels.record(db_session, target_kind="exercise", target_id=bank["past"].exercise_id, kind="level", value="A1",
-                           probability=0.7, model="jev-1.16.0")
+    row = ai_labels.record(db_session, target_kind="exercise", target_id=bank["past"].exercise_id, kind="lesson",
+                           value="gram-en-a1-articles-003", probability=0.7, model="jev-1.16.0")
     assert ai_labels.disagrees(bank["past"], [row]) is True
     ai_labels.review(db_session, row.label_id, decision="reject", reviewer="Người duyệt")
     assert ai_labels.disagrees(bank["past"], [row]) is None

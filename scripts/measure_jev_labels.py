@@ -4,7 +4,8 @@ Nhãn phải được tạo trước bằng scripts/jev_tag_exercises.py và scr
 khi chủ dự án cho phép). Theo docs/JEV_BUOC_7_KE_HOACH.md:
 
 Hướng 1 — bài tập `approved` (người đã duyệt bài học/cấp độ): tỉ lệ Jev khớp bài học, khớp cấp độ, ma trận nhầm lẫn.
-  Bài `rejected_by_human`: Jev có báo "không đồng ý" NHIỀU HƠN bài approved không? Không hơn → hướng 1 không có giá trị.
+  Bài `rejected_by_human`: Jev có báo "không đồng ý" (lệch BÀI HỌC, như cờ trên trang duyệt) NHIỀU HƠN bài approved
+  không? Không hơn → hướng 1 không có giá trị.
 Hướng 2 — bài sai của người lớn: Jev so với loại lỗi Gemini đã gán (độ khớp, macro-F1). Nhãn Gemini có nhiễu: chuẩn
   thật là ~100 bài do NGƯỜI gán (--human-labels CSV attempt_id,error_type); có file đó thì đo cả Gemini so với người.
 
@@ -67,7 +68,7 @@ def exercise_report(items: list[dict]) -> dict:
     """items: {review_status, document_id, level_code, jev_lesson, jev_level} — bài đã có đủ 2 nhãn Jev."""
     approved = [x for x in items if x["review_status"] == "approved"]
     rejected = [x for x in items if x["review_status"] == "rejected_by_human"]
-    disagree = lambda x: x["jev_lesson"] != x["document_id"] or x["jev_level"] != x["level_code"]  # noqa: E731
+    disagree = lambda x: x["jev_lesson"] != x["document_id"]  # noqa: E731  (giống cờ trên trang duyệt: chỉ lệch bài học)
     lesson_errors = Counter((x["document_id"], x["jev_lesson"]) for x in approved if x["jev_lesson"] != x["document_id"])
     report = {
         "approved": {
@@ -237,7 +238,7 @@ def main() -> int:
     print(f"Khớp bài học: {fmt(a['lesson_match']['rate'])} (n={a['lesson_match']['n']}, cận dưới 95% {fmt(a['lesson_match']['wilson_lower95'])})")
     print(f"Khớp cấp độ: {fmt(a['level_match']['rate'])} (n={a['level_match']['n']}, cận dưới 95% {fmt(a['level_match']['wilson_lower95'])})")
     print(f"Ma trận cấp độ (thật → Jev): {a['level_confusion']}")
-    print(f"'Không đồng ý': approved {fmt(d1['disagree_approved']['rate'])} (n={d1['disagree_approved']['n']}), "
+    print(f"'Không đồng ý' (lệch bài học): approved {fmt(d1['disagree_approved']['rate'])} (n={d1['disagree_approved']['n']}), "
           f"rejected_by_human {fmt(d1['disagree_rejected']['rate'])} (n={d1['disagree_rejected']['n']})")
     print("Kết luận:", d1["value_verdict"])
     g = d2["vs_gemini_main"]

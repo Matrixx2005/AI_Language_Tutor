@@ -12,7 +12,7 @@ Test: `backend/tests/test_jev_step7_plan.py` (13 test, đã hết `xfail`) và c
 | Ghi/duyệt nhãn | `backend/app/services/ai_labels.py` | `record()` luôn `unreviewed`; `review()` bắt buộc tên người duyệt; xóa tài khoản xóa nhãn bài làm của người đó |
 | Gọi Jev | `backend/app/exercises/jev_labels.py` (`JevLabeler`) | lỗi/nghỉ 60 giây/id lạ → `None`; không tự đổi thành `other` |
 | Hướng 1 | `scripts/jev_tag_exercises.py` | gửi đề + đáp án, **không** gửi lời giải thích (tránh "mớm" bài học đang ghi) |
-| Trang duyệt | `AdminExerciseRead.jev_labels`, `jev_disagrees`; `streamlit_app/views/10_duyet_bai_tap.py` | chỉ khi `EXERCISE_ADMIN_ENABLED`; nhãn bị người duyệt bác không tính vào "không đồng ý". **Chưa** đẩy bài Jev không đồng ý lên đầu hàng chờ |
+| Trang duyệt | `AdminExerciseRead.jev_labels`, `jev_disagrees`; `streamlit_app/views/10_duyet_bai_tap.py` | chỉ khi `EXERCISE_ADMIN_ENABLED`; cờ "không đồng ý" **chỉ xét bài học** (xem "Đo thật lần 1"); nhãn bị người duyệt bác không tính. **Chưa** đẩy bài Jev không đồng ý lên đầu hàng chờ |
 | Hướng 2 | `scripts/jev_label_errors.py` | chỉ bài sai của người lớn; **có gửi đáp án tham chiếu** (đã ghi vào `PRIVACY_NOTES.md`) |
 | Đo | `scripts/measure_jev_labels.py` | chỉ đọc DB, không gọi Jev; mặc định chỉ đếm, `--report` mới tính và ghi `experiments/jev_labels_*.json` |
 
@@ -24,6 +24,11 @@ Test bổ sung: `test_jev_labels.py`, `test_jev_tag_exercises.py` (có chốt ch
 2. `python scripts/jev_tag_exercises.py` (đếm) → `--i-know-real-jev` (hướng 1, không có dữ liệu người học).
 3. `python scripts/jev_label_errors.py` (đếm) → `--i-know-real-jev` (hướng 2, chỉ khi đồng ý gửi bài làm sai của người lớn).
 4. `python scripts/measure_jev_labels.py --report [--human-labels nhan_loi.csv]`.
+
+**Đo thật lần 1 (2026-12-20, hướng 1, jev-1.16.0, 333 bài, 0 lỗi):** trên 83 bài `approved`, Jev khớp bài học 88%
+(cận dưới 95%: 79%) nhưng cấp độ chỉ 53% (cận dưới 42%); Jev hay hạ cấp (24/29 bài B1 → A2). Tính cả cấp độ thì cờ
+"không đồng ý" bật ở 49% bài đã duyệt đúng — quá nhiễu → chủ dự án quyết định **cờ chỉ xét lệch bài học**; nhãn cấp độ
+vẫn lưu, chỉ để tham khảo. Giá trị hướng 1 vẫn **chưa đo được**: DB có 0 bài `rejected_by_human`.
 
 **Rủi ro còn lại:** nhãn Gemini có nhiễu (chuẩn so sánh hướng 2 chưa tin được); danh mục 19 loại lỗi chưa duyệt;
 hiện rất ít bài `rejected_by_human` nên hướng 1 có thể "CHƯA ĐO ĐƯỢC"; chưa có ~100 bài do người gán loại lỗi.

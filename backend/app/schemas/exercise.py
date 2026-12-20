@@ -95,7 +95,7 @@ class AdminExerciseRead(BaseModel):
     review_status: str
     reviewer: str | None
     reviewed_at: datetime | None
-    # Bước 7: nhãn Jev (unreviewed/approved/...) và cờ "Jev không đồng ý" với bài học/cấp độ đang ghi; None = chưa gắn nhãn.
+    # Bước 7: nhãn Jev (unreviewed/approved/...) và cờ "Jev không đồng ý" khi lệch BÀI HỌC (không xét cấp độ); None = chưa có nhãn lesson.
     jev_labels: list[JevLabelRead] = []
     jev_disagrees: bool | None = None
 
