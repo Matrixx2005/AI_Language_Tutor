@@ -1,4 +1,4 @@
-"""Tuần 15 (A1): migration selection_events chạy được upgrade → downgrade → upgrade trên DB TEST (không đụng DB chính)."""
+"""Tuần 15 (A1 + B1): migration selection_events và cột thời gian làm bài chạy được upgrade → downgrade → upgrade trên DB TEST (không đụng DB chính)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -24,7 +24,9 @@ def test_selection_events_migration_round_trip(test_engine):
     cfg = _config()
     try:
         command.downgrade(cfg, PREVIOUS)
-        assert not inspect(test_engine).has_table("selection_events")
+        insp = inspect(test_engine)
+        assert not insp.has_table("selection_events")
+        assert not {"elapsed_ms", "elapsed_capped"} & {c["name"] for c in insp.get_columns("exercise_attempts")}
         command.upgrade(cfg, "head")
         insp = inspect(test_engine)
         assert insp.has_table("selection_events")
@@ -35,5 +37,6 @@ def test_selection_events_migration_round_trip(test_engine):
         assert not cols & {"answer", "text", "content", "message"}
         assert {i["name"] for i in insp.get_indexes("selection_events")} >= {
             "ix_selection_events_user_created", "ix_selection_events_user_exercise_answered"}
+        assert {"elapsed_ms", "elapsed_capped"} <= {c["name"] for c in insp.get_columns("exercise_attempts")}  # Phần B
     finally:
         command.upgrade(cfg, "head")  # luôn trả DB test về head cho các test khác

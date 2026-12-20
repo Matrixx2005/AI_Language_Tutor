@@ -87,7 +87,7 @@ def link_attempt(db: Session, attempt: ExerciseAttempt, submitted_at: datetime |
             if event is None:
                 return False
             event.attempt_id, event.answered_at = attempt.attempt_id, now
-            # (B1) elapsed_ms
+            attempt.elapsed_ms, attempt.elapsed_capped = elapsed_signal(event.created_at, now)
             db.flush()
         return True
     except Exception as exc:  # A4: log hỏng không được làm hỏng việc nộp bài

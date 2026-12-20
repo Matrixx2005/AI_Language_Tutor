@@ -53,6 +53,7 @@ class ExerciseAttempt(Base):
         CheckConstraint("graded_by IN ('rule', 'llm', 'pending')", name="graded_by_valid"),
         CheckConstraint("grading_status IN ('graded', 'pending')", name="grading_status_valid"),
         CheckConstraint("attempt_index >= 1 AND attempt_index <= 3", name="attempt_index_range"),
+        CheckConstraint("elapsed_ms IS NULL OR (elapsed_ms >= 0 AND elapsed_ms <= 600000)", name="elapsed_ms_range"),
         Index("ix_exercise_attempts_user_created", "user_id", "created_at"),
     )
 
@@ -69,6 +70,10 @@ class ExerciseAttempt(Base):
     error_types: Mapped[Any] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
     latency_ms: Mapped[int | None] = mapped_column(Integer)
     attempt_index: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
+    # Tuần 15 (B1 — sau đăng ký): thời gian làm bài TÍNH PHÍA MÁY CHỦ = lúc nộp − lúc máy chọn bài (selection_events).
+    # Null khi không khớp lần chọn nào; tối đa 600000 (10 phút), vượt thì elapsed_capped = true. Chỉ ghi nhận, KHÔNG dùng cho mastery.
+    elapsed_ms: Mapped[int | None] = mapped_column(Integer)
+    elapsed_capped: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.clock_timestamp())
 
     def __repr__(self) -> str:  # không in câu trả lời

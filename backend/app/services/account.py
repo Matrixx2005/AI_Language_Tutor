@@ -182,7 +182,8 @@ def export_account_data(session: Session, user: User) -> dict:
         "chats": chats,
         "exercise_attempts": [
             {"attempt_id": str(a.attempt_id), "exercise_id": str(a.exercise_id), "answer": a.answer,
-             "is_correct": a.is_correct, "score": a.score, "grading_status": a.grading_status, "created_at": _iso(a.created_at)}
+             "is_correct": a.is_correct, "score": a.score, "grading_status": a.grading_status, "created_at": _iso(a.created_at),
+             "elapsed_ms": a.elapsed_ms, "elapsed_capped": a.elapsed_capped}
             for a in attempts
         ],
         "error_events": [
