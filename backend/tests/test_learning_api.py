@@ -57,34 +57,50 @@ def submit(client, headers, ex, text):
     return client.post(f"/api/v1/exercises/{ex.exercise_id}/attempts", headers=headers, json={"answer": {"text": text}})
 
 
-def usage(db, purpose=None):
+def usage(db, purpose=None, before=frozenset()):
+    """Tổng lời gọi; `before` = usage_id có sẵn trước test (dòng tồn đọng trong DB test) để bỏ qua."""
     q = select(func.coalesce(func.sum(LlmUsage.calls), 0))
+    if before:
+        q = q.where(LlmUsage.usage_id.notin_(before))
     return db.scalar(q.where(LlmUsage.purpose == purpose) if purpose else q)
+
+
+def usage_ids(db) -> frozenset:
+    """Chụp các dòng llm_usage đã có TRƯỚC khi test làm gì (ví dụ do một lần chạy thử trực tiếp để lại)."""
+    return frozenset(db.scalars(select(LlmUsage.usage_id)))
+
+
+def new_usage_rows(db, before, purpose=None) -> list:
+    q = select(LlmUsage).where(LlmUsage.usage_id.notin_(before)) if before else select(LlmUsage)
+    return list(db.scalars(q.where(LlmUsage.purpose == purpose) if purpose else q))
 
 
 # ---------- C0.1 llm_usage ----------
 
 
 def test_real_llm_calls_are_recorded_by_purpose_fake_is_not(client, register_and_login, bank, db_session):
+    before = usage_ids(db_session)
+    today_before = client.get("/api/v1/system/status").json()["llm_calls_today"]
     headers = register_and_login()
     use_llm(client, FakeLLM(default=Reply(GRADE_OK)))  # consumes_quota=False → fake
     assert submit(client, headers, bank["translate"], "I own an apple.").status_code == 201
-    assert usage(db_session) == 0
+    assert usage(db_session, before=before) == 0
     use_llm(client, FakeLLM(default=Reply(GRADE_OK), consumes_quota=True))  # giả lập nhà cung cấp thật
     assert submit(client, headers, bank["translate"], "I have one apple.").status_code == 201
     sid = client.post("/api/v1/chat/sessions", headers=headers).json()["session_id"]
     assert client.post(f"/api/v1/chat/sessions/{sid}/messages", headers=headers, json={"content": "hi"}).status_code == 200
-    assert (usage(db_session, "grading"), usage(db_session, "chat"), usage(db_session)) == (1, 1, 2)
-    row = db_session.scalars(select(LlmUsage).where(LlmUsage.purpose == "grading")).one()
+    assert (usage(db_session, "grading", before), usage(db_session, "chat", before), usage(db_session, before=before)) == (1, 1, 2)
+    (row,) = new_usage_rows(db_session, before, "grading")
     assert row.status == "ok" and row.model_id == "fake-model" and row.user_id is not None
     status = client.get("/api/v1/system/status").json()
-    assert status["llm_calls_today"] == 2
+    assert status["llm_calls_today"] - (today_before or 0) == 2  # mức tăng, không phụ thuộc dòng tồn đọng
 
 
 def test_failed_real_call_is_recorded_as_error(client, register_and_login, bank, db_session):
+    before = usage_ids(db_session)
     use_llm(client, FakeLLM([Fail(LLMTimeoutError())], consumes_quota=True))
     assert submit(client, register_and_login(), bank["translate"], "I own an apple.").status_code == 504
-    row = db_session.scalars(select(LlmUsage)).one()
+    (row,) = new_usage_rows(db_session, before)
     assert (row.purpose, row.status, row.error_code) == ("grading", "error", "llm_timeout")
 
 
