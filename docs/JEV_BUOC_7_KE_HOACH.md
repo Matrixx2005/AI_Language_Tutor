@@ -1,7 +1,32 @@
 # Jev — bước 7: gán bài học/cấp độ cho bài do AI sinh và phân loại lỗi (kế hoạch, sau đăng ký)
 
-Trạng thái: **KẾ HOẠCH, chưa cài đặt, chưa gọi API thật.** Mọi thay đổi ở đây là thay đổi *sau đăng ký*.
-Test viết trước: `backend/tests/test_jev_step7_plan.py` (1 test chốt chặn chạy ngay, 12 test `xfail` mô tả hành vi cần có).
+Trạng thái (2026-12-20): **ĐÃ CÀI PHA 1 cho cả hai hướng, CHƯA ĐO trên dữ liệu thật, chưa gọi Jev thật lần nào.**
+Pha 2 **chưa làm** và chỉ làm sau khi chủ dự án xem số đo thật. Mọi thay đổi ở đây là thay đổi *sau đăng ký*.
+Test: `backend/tests/test_jev_step7_plan.py` (13 test, đã hết `xfail`) và các file test bổ sung ở mục "Đã cài đặt".
+
+## Đã cài đặt (pha 1)
+
+| Phần | File | Ghi chú |
+| --- | --- | --- |
+| Bảng + migration | `backend/app/models/ai_labels.py`, `alembic/versions/…d5a2b8c4e617_ai_labels.py` | DB chính cần `cd backend && alembic upgrade head` trước khi chạy script ghi nhãn |
+| Ghi/duyệt nhãn | `backend/app/services/ai_labels.py` | `record()` luôn `unreviewed`; `review()` bắt buộc tên người duyệt; xóa tài khoản xóa nhãn bài làm của người đó |
+| Gọi Jev | `backend/app/exercises/jev_labels.py` (`JevLabeler`) | lỗi/nghỉ 60 giây/id lạ → `None`; không tự đổi thành `other` |
+| Hướng 1 | `scripts/jev_tag_exercises.py` | gửi đề + đáp án, **không** gửi lời giải thích (tránh "mớm" bài học đang ghi) |
+| Trang duyệt | `AdminExerciseRead.jev_labels`, `jev_disagrees`; `streamlit_app/views/10_duyet_bai_tap.py` | chỉ khi `EXERCISE_ADMIN_ENABLED`; nhãn bị người duyệt bác không tính vào "không đồng ý". **Chưa** đẩy bài Jev không đồng ý lên đầu hàng chờ |
+| Hướng 2 | `scripts/jev_label_errors.py` | chỉ bài sai của người lớn; **có gửi đáp án tham chiếu** (đã ghi vào `PRIVACY_NOTES.md`) |
+| Đo | `scripts/measure_jev_labels.py` | chỉ đọc DB, không gọi Jev; mặc định chỉ đếm, `--report` mới tính và ghi `experiments/jev_labels_*.json` |
+
+Test bổ sung: `test_jev_labels.py`, `test_jev_tag_exercises.py` (có chốt chặn cấu trúc: chỉ các module được liệt kê mới nhắc tới
+`ai_labels`), `test_jev_label_errors.py`, `test_measure_jev_labels.py`, `test_account_delete.py` (nhãn bài làm bị xóa theo tài khoản).
+
+**Thứ tự chạy thật (khi chủ dự án cho phép):**
+1. `cd backend && alembic upgrade head` trên DB chính.
+2. `python scripts/jev_tag_exercises.py` (đếm) → `--i-know-real-jev` (hướng 1, không có dữ liệu người học).
+3. `python scripts/jev_label_errors.py` (đếm) → `--i-know-real-jev` (hướng 2, chỉ khi đồng ý gửi bài làm sai của người lớn).
+4. `python scripts/measure_jev_labels.py --report [--human-labels nhan_loi.csv]`.
+
+**Rủi ro còn lại:** nhãn Gemini có nhiễu (chuẩn so sánh hướng 2 chưa tin được); danh mục 19 loại lỗi chưa duyệt;
+hiện rất ít bài `rejected_by_human` nên hướng 1 có thể "CHƯA ĐO ĐƯỢC"; chưa có ~100 bài do người gán loại lỗi.
 
 ## Nguyên tắc chung cho cả hai hướng
 
@@ -93,7 +118,8 @@ Mỗi bước: test của bước đó chuyển từ `xfail` sang `XPASS` (stric
 
 ## Cần chủ dự án quyết định
 
-- **Hướng 2 có gửi đáp án tham chiếu cho Jev không?** Có đáp án thì phân loại lỗi chính xác hơn. Gemini đã nhận đáp án khi chấm, và việc gửi diễn ra giữa server với server, không lộ cho người học. Nhưng như vậy là gửi thêm dữ liệu sang bên thứ ba. Test hiện giả định **có gửi**, và phải cập nhật `PRIVACY_NOTES.md` nếu chọn vậy.
+- ~~**Hướng 2 có gửi đáp án tham chiếu cho Jev không?**~~ Đã chọn **có gửi** (theo yêu cầu cài đặt bước 7); `PRIVACY_NOTES.md` đã cập nhật.
+  Lý do ban đầu: Có đáp án thì phân loại lỗi chính xác hơn. Gemini đã nhận đáp án khi chấm, và việc gửi diễn ra giữa server với server, không lộ cho người học. Nhưng như vậy là gửi thêm dữ liệu sang bên thứ ba. Test hiện giả định **có gửi**, và phải cập nhật `PRIVACY_NOTES.md` nếu chọn vậy.
 - **Có thêm migration không?** Phương án không cần migration là lưu nhãn hướng 1 vào `generation_meta["jev_tags"]`; hướng 2 thì vẫn cần bảng riêng.
 - **Chi phí API TypeSafe** cho số lời gọi dự kiến. Hướng 1 khoảng 1 lời gọi mỗi bài `validated`; hướng 2 khoảng 1 lời gọi mỗi bài sai.
 - **Ai duyệt danh mục lỗi.** Danh mục còn "CHƯA DUYỆT", nên phân loại theo một danh mục chưa duyệt sẽ làm số đo kém tin cậy.
