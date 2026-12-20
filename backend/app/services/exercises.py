@@ -21,6 +21,7 @@ from app.core.limits import AppLimits, local_day_bounds, log_rejection, rate_lim
 from app.core.prompts import render_prompt
 from app.exercises.analysis import AttemptFact, Candidate, ErrorFact, choose_next, summarize
 from app.exercises.grading import GraderOutput, LlmGrade, clean_answer, finalize_llm_grade, grade_without_llm
+from app.exercises.jev_pregrade import get_pregrader
 from app.i18n import GRADER_ENGLISH, is_en, llm_note
 from app.learning.display_names import lesson_name, localize_explanation, localize_topic_phrase, topic_name
 from app.llm.errors import LLMError
@@ -297,6 +298,21 @@ def _grade_pending_with_llm(db: Session, llm: LLMService | None, attempt_id: uui
         start, end = local_day_bounds(limits_module.utcnow(), settings.user_timezone)
         over_day = llm_calls_between(db, start, end) >= settings.llm_global_per_day
     db.commit()  # kết thúc giao dịch đọc TRƯỚC khi gọi LLM
+    pregrader = get_pregrader() if ex_type == "translate_vi_en" else None  # tắt mặc định
+    started = time.perf_counter()
+    if pregrader is not None and pregrader.is_confidently_correct(payload.get("source_vi", ""), answer):
+        attempt = db.get(ExerciseAttempt, attempt_id)
+        ex = db.get(Exercise, attempt.exercise_id)
+        if attempt.grading_status == "graded":
+            return attempt, ex
+        _apply_llm_grade(db, attempt, ex, LlmGrade("correct", 1.0, [], ""))
+        attempt.graded_by = "rule"  # ràng buộc DB chỉ cho rule/llm/pending; nguồn thật ghi ở feedback.source
+        attempt.feedback = {**(attempt.feedback or {}), "source": "jev_pregrade"}
+        learning.after_grade(db, db.get(User, attempt.user_id), attempt, ex, 1.0)
+        attempt.latency_ms = int((time.perf_counter() - started) * 1000)
+        db.commit()
+        logger.info("exercise graded attempt=%s type=%s by=jev verdict=correct", attempt_id, ex_type)
+        return attempt, ex
     if llm is None:
         raise AppError(503, "llm_not_configured", "Gia sư AI chưa được cấu hình; bài làm đã được lưu để chấm sau.", details=details)
     if over_day:  # hạn mức LLM ngày của cả hệ thống (dùng chung với chat)
