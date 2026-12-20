@@ -205,6 +205,16 @@ describe('Trang Học – lối vào từ ô "Chủ điểm" ở Khám phá', ()
     expect(hrefs).toEqual(expect.arrayContaining(['/review', '/packs', '/errors', '/vocab']))
   })
 
+  it('trẻ em: trang Học vẫn có thẻ Học tiếp + lối tắt; không có câu chép chính tả → ẩn lối tắt Chính tả; không lộ mã', async () => {
+    vi.spyOn(api, 'getMyProfile').mockResolvedValue({ language_code: 'en', age_group: 'child' } as never)
+    vi.spyOn(api, 'dictationNext').mockRejectedValue(Object.assign(new Error('x'), { status: 404 }))
+    renderLearn()
+    expect(await screen.findByRole('link', { name: 'Học tiếp: Can' })).toBeTruthy()
+    const nav = screen.getByRole('navigation', { name: 'Lối tắt' })
+    await waitFor(() => expect(within(nav).queryByRole('link', { name: /Chính tả/ })).toBeNull())
+    for (const leak of ['gram-en-', 'llm_', 'unreviewed', 'document_id']) expect(document.body.textContent).not.toContain(leak)
+  })
+
   it('không có gợi ý → thẻ Học tiếp mở lượt 5 bài, ẩn dòng lý do', async () => {
     vi.spyOn(api, 'learnRecommendations').mockResolvedValue({ level: 'A1', recommendations: [], lesson_statuses: {} } as never)
     renderLearn()
