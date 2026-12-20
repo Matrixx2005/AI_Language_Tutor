@@ -30,9 +30,10 @@ Sau khi sửa: `ruff`: All checks passed; `pytest`: 1797 đạt, 9 bỏ qua, 0 c
 - Nhóm test hỏng khác nhau giữa các lần chạy. **Mã gốc cũng hỏng như vậy**: 3 test, 34 giây, đã kiểm bằng `git stash`.
 - Từng file chạy riêng đều đạt.
 - Nguyên nhân: test dùng giới hạn chờ mặc định 1–5 giây.
-- Chưa sửa. Nếu cần, có thể tăng `testTimeout` hoặc giới hạn số luồng chạy song song trong cấu hình Vitest.
+- **Đã sửa:** `tests/setup.ts` đặt `asyncUtilTimeout: 5000`. `vitest.config.ts` đặt `testTimeout`/`hookTimeout` 30 giây và `maxWorkers` bằng một nửa số luồng CPU (tối đa 8).
+- Kiểm lại: 3 lần chạy cả bộ, kể cả khi cố tình tạo tải bằng cách vừa build vừa chạy test, đều đạt 28/28 file (thời gian 33–110 giây).
 
-**Còn mở:** Q3 (thử trên thiết bị thật), N5 (điểm thành thạo sau chấm lại), N6 (test chập chờn khi máy bận).
+**Còn mở:** Q3 (thử trên thiết bị thật), N5 (điểm thành thạo sau chấm lại).
 
 ## 1. Bảng tổng
 
