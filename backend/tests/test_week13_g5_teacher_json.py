@@ -148,8 +148,9 @@ def test_both_broken_json_and_missing_question_uses_single_combined_regen(
 
 
 def test_unaccented_explain_fallback_unknown_code_dropped_and_no_duplicate_error_events_on_regen(
-    client, db_session, register_and_login, fake, teacher_on
+    client, db_session, register_and_login, fake, teacher_on, monkeypatch
 ):
+    monkeypatch.setattr("app.services.teacher.get_visible_error_hint", get_error_hint)  # coi như gợi ý đã duyệt
     h, sid, uid = _start_session(client, db_session, register_and_login, teacher_on, "g5-explain@example.com")
     # Lần 1: JSON hợp lệ có 1 sửa lỗi nhưng thiếu câu hỏi (question_check) → sinh lại lần 2 có 1 mã hợp lệ (không dấu) + 1 mã lạ
     fake.queue(

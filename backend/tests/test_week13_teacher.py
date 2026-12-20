@@ -428,9 +428,10 @@ def test_parser_keeps_explanation_and_rejects_json_in_it():
     assert out.corrections[1].explain_vi == ""  # JSON trong giải thích bị bỏ, service bù bằng gợi ý có sẵn
 
 
-def test_correction_has_explanation_with_fallback(client, register_and_login, fake, teacher_on):
+def test_correction_has_explanation_with_fallback(client, register_and_login, fake, teacher_on, monkeypatch):
     from app.learning.error_hints import get_error_hint
 
+    monkeypatch.setattr("app.services.teacher.get_visible_error_hint", get_error_hint)  # coi như gợi ý đã duyệt
     teacher_on()
     h = register_and_login("t-explain@example.com")
     s = new_session(client, h)

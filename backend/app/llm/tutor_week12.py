@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from app.i18n import is_en
-from app.learning.error_hints import get_error_hint
+from app.learning.error_hints import get_visible_error_hint
 from app.learning.lesson_cards import build_quick_lesson_card
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -82,7 +82,7 @@ def explain_not_understood(
     """
     clamped_tier = max(1, min(3, int(tier)))
     card = build_quick_lesson_card(lesson_id, lang=lang) if lesson_id else None
-    hint = get_error_hint(error_type) if error_type else None
+    hint = get_visible_error_hint(error_type) if error_type else None  # None khi chưa duyệt → câu hướng dẫn chung
 
     # Tầng 3 luôn 0 LLM; Tầng 1–2 khi llm_available=False rơi về nội dung tất định của thẻ học nhanh / gợi ý lỗi
     fallback_used = clamped_tier == 3 or not llm_available

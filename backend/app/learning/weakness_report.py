@@ -17,7 +17,7 @@ from functools import lru_cache
 from app.core.config import PROJECT_ROOT
 from app.core.languages import ErrorType, get_language_config
 from app.learning.display_names import lesson_names
-from app.learning.error_hints import get_error_hint
+from app.learning.error_hints import get_visible_error_hint
 from app.learning.lesson_cards import build_quick_lesson_card
 
 WINDOW_DAYS = 14
@@ -535,14 +535,15 @@ def build_error_minilesson(error_code: str, *, lang: str = "en", age_group: str 
     if tax_entry is None:
         return None
 
-    hint = get_error_hint(code)
+    hint = get_visible_error_hint(code)  # None = gợi ý chưa duyệt
     primary_lesson = tax_entry.topics[0] if tax_entry.topics else None
     card = build_quick_lesson_card(primary_lesson, lang=lang) if primary_lesson else None
 
     # Quy tắc ngắn bằng tiếng Việt (từ error_hints + thẻ học nhanh, không dùng chữ sai/kém/yếu với trẻ em)
-    rule_vi = f"{hint.explain_vi} {hint.hint_l2_vi}".strip()
     lesson_summary_en = str(card["explanation_vi"]) if card and card.get("explanation_vi") else ""
-    tip_vi = hint.hint_l1_vi
+    # Gợi ý chưa duyệt → dùng giải thích của thẻ học nhanh (chỉ bản nháp đã duyệt hoặc corpus đã duyệt).
+    rule_vi = f"{hint.explain_vi} {hint.hint_l2_vi}".strip() if hint else lesson_summary_en
+    tip_vi = hint.hint_l1_vi if hint else ""
 
     # 2 ví dụ "chưa đúng -> đúng" từ taxonomy + bài học corpus/bản dự phòng (gắn nhãn "gợi ý")
     pairs: list[dict[str, str]] = []

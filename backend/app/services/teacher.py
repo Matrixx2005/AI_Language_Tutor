@@ -29,8 +29,13 @@ from app.llm.usage import TrackedLLM, llm_calls_between
 from app.models import TeacherSession, TeacherTurn, User
 from app.services import learning
 from app.teacher import logic
-from app.learning.error_hints import get_error_hint
+from app.learning.error_hints import get_visible_error_hint
 from app.teacher.scenarios import BY_ID, FREE_TOPIC, available_scenarios, get_scenario, guide_for, remaining_steps
+
+def _visible_hint_l2(code: str) -> str:
+    hint = get_visible_error_hint(code)
+    return hint.hint_l2_vi if hint else ""
+
 
 logger = logging.getLogger("app.teacher")
 SERVICE_BUSY_MESSAGE = "Hệ thống đang bận. Vui lòng thử lại sau ít phút."
@@ -367,8 +372,8 @@ def _process_turn(db, llm, user, row, scenario, content, limits, settings, consu
         reply = logic.add_prepared_answer(reply, unanswered, scenario.scenario_id, max_words)
     corrections = [] if blocked else [
         {"wrong": redact_pii(c.wrong), "right": redact_pii(c.right), "code": c.code,
-         # LLM không giải thích HOẶC viết không dấu → dùng gợi ý có sẵn theo mã lỗi (languages/en_week12_ext.yaml, chưa duyệt)
-         "explain_vi": logic.usable_explain_vi(redact_pii(c.explain_vi)) or get_error_hint(c.code).hint_l2_vi}
+         # LLM không giải thích HOẶC viết không dấu → dùng gợi ý có sẵn theo mã lỗi, CHỈ khi gợi ý đó đã duyệt; không thì để trống
+         "explain_vi": logic.usable_explain_vi(redact_pii(c.explain_vi)) or _visible_hint_l2(c.code)}
         for c in parsed.corrections]
     fake_prefix = "" if consumes_quota else FAKE_MODEL_PREFIX
     db.add(TeacherTurn(session_id=session_id, turn_index=next_index, role="teacher", content=reply, corrections=corrections,

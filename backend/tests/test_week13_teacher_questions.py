@@ -347,9 +347,10 @@ def test_usable_explain_vi_requires_diacritics(text, usable):
     assert logic.usable_explain_vi(text) == (text.strip() if usable else "")
 
 
-def test_unaccented_explain_replaced_by_canned_hint(client, db_session, register_and_login, fake, teacher_on):
+def test_unaccented_explain_replaced_by_canned_hint(client, db_session, register_and_login, fake, teacher_on, monkeypatch):
     from app.learning.error_hints import get_error_hint
 
+    monkeypatch.setattr("app.services.teacher.get_visible_error_hint", get_error_hint)  # coi như gợi ý đã duyệt
     h, sid, _ = _start(client, db_session, register_and_login, teacher_on, "q-unaccent@example.com",
                        scenario="asking_directions")
     bad = {"wrong": "near of the park", "right": "near the park", "code": "preposition",

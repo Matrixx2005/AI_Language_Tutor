@@ -4,7 +4,8 @@
   python scripts/error_hints_xlsx.py import --reviewer "Tên người duyệt"
         # đọc phiếu đã điền, kiểm tra, ghi data/review/error_hints_review_v1.json
 
-Gợi ý này ĐANG hiện cho người học (luồng thử lại sau khi sai, "bài học nhỏ từ lỗi", giáo viên ảo) dù chưa duyệt.
+Gợi ý chưa duyệt bị ẨN với người học (app.learning.error_hints.get_visible_error_hint); mã nào ĐẠT trong file kết quả
+thì hiện lại (luồng thử lại, "bài học nhỏ từ lỗi", gia sư, giáo viên ảo) sau khi khởi động lại máy chủ.
 languages/ là cấu hình ĐÓNG BĂNG: import KHÔNG sửa en_week12_ext.yaml; áp thay đổi đã duyệt là bước riêng, cần chủ dự án đồng ý.
 """
 from __future__ import annotations
@@ -62,10 +63,11 @@ def build_pack() -> Pack:
                        "(không nói tới một câu cụ thể); giải thích nêu được quy tắc."),
         ("Ma, Loai_loi, Vi_du", "Chỉ để tham khảo, không sửa. Danh mục lỗi duyệt ở phiếu riêng docs/DANH_MUC_LOI_DUYET.xlsx; "
                                 "loại nào bị gộp ở đó thì gợi ý của nó cũng thôi dùng."),
-        ("Sau khi điền", 'python scripts/error_hints_xlsx.py import --reviewer "Tên". Script kiểm tra và ghi kết quả, KHÔNG sửa file YAML.'),
+        ("Sau khi điền", 'python scripts/error_hints_xlsx.py import --reviewer "Tên". Script kiểm tra và ghi kết quả, KHÔNG sửa file YAML. '
+                     "Khởi động lại máy chủ: mã ĐẠT hiện lại ngay; mã SỬA chỉ hiện khi câu đã sửa được đưa vào YAML và duyệt lại."),
     ]
     info = [("Nguồn", f"languages/en_week12_ext.yaml → error_hints (sha256 {rc.sha256_text(ERROR_HINTS_PATH)[:12]})"),
-            ("Số loại lỗi", str(len(rows))), ("Trạng thái hiện tại", "unreviewed, nhưng ĐANG hiện cho người học"),
+            ("Số loại lỗi", str(len(rows))), ("Trạng thái hiện tại", "unreviewed: đang ẨN với người học; mã ĐẠT sẽ hiện lại sau khi import + khởi động lại máy chủ"),
             ("Nhãn", rc.LABEL)]
     return Pack(XLSX.name, "Duyệt gợi ý sửa lỗi", COLUMNS, rows, guide, info)
 
@@ -143,6 +145,7 @@ def main() -> int:
         "complete": counts["unreviewed"] == 0, "counts": counts, "items": items, "applied_to_yaml": False,
     })
     print(f"Đã ghi {args.out}: đạt {counts['approved']}, sửa {counts['edit']}, chưa duyệt {counts['unreviewed']}.")
+    print("Khởi động lại máy chủ: các mã ĐẠT sẽ hiện lại cho người học.")
     print("en_week12_ext.yaml CHƯA đổi (cấu hình đóng băng). Áp thay đổi là bước riêng, cần chủ dự án đồng ý.")
     return 0
 
