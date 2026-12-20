@@ -303,3 +303,20 @@ test('tối ưu giao diện mục 4: pháo giấy CSS < 2 giây và tắt hẳn 
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^\n]*\.confetti \{ display: none; \}/)
   assert.match(css, /:root\[data-reduced-motion="1"\] \.confetti \{ display: none; \}/)
 })
+
+test('tối ưu giao diện mục 6: màu nhấn mỗi màn, bóng đậm chỉ ở nút chính, skeleton thay vòng quay, trống có buddy', () => {
+  const css = read('styles/tokens.css')
+  assert.match(css, /\[data-feature="learn"\] \{ --accent: var\(--chat-accent\);/)  // Học xanh lá
+  assert.match(css, /\[data-feature="chat"\] \{ --accent: var\(--learn-accent\);/)  // Gia sư cam
+  assert.match(css, /\[data-feature="review"\] \{ --accent: var\(--review-accent\);/)  // Ôn tập xanh dương
+  for (const cls of ['card', 'feature-card']) {
+    const shadow = css.match(new RegExp(`\\.${cls} \\{[^}]*box-shadow: 0 (\\d+)px 0`))?.[1]
+    assert.ok(Number(shadow) <= 2, `.${cls} không dùng bóng đậm (đang ${shadow}px)`)
+  }
+  assert.match(css, /\.pill-button \{[^}]*box-shadow: 0 6px 0/)
+  assert.match(css, /--space-1: 8px;\s*--space-2: 16px;\s*--space-3: 24px;\s*--round-md: 16px;\s*--round-lg: 24px;/)
+  const states = read('components/States.tsx')
+  assert.doesNotMatch(states, /animate-spin/)
+  assert.match(states, /className="skeleton"/)
+  assert.match(states, /<EmptyBuddy \/>/)
+})

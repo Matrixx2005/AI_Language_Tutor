@@ -85,11 +85,20 @@
   --radius-md: 1.125rem;
   --radius-lg: 1.5rem;
   --shadow-card: 0 6px 0 #e5dbc7;
+  /* Tối ưu giao diện mục 6: thang khoảng cách 8/16/24 và bo góc 16/24 (biến mới, không đổi biến cũ). */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --round-md: 16px;
+  --round-lg: 24px;
 }
 
-/* Mỗi trang đặt data-feature để thành phần dùng chung lấy đúng màu tính năng. */
+/* Mỗi trang đặt data-feature để thành phần dùng chung lấy đúng màu tính năng.
+   Tối ưu giao diện mục 6 (sau đăng ký): Học = nhóm xanh lá, Gia sư = nhóm cam, Ôn tập = xanh dương.
+   Giá trị biến KHÔNG đổi — chỉ đổi màn nào dùng nhóm biến nào. */
 [data-feature] { --accent: var(--chat-accent); --strong: var(--chat-strong); --soft: var(--chat-soft); --fborder: var(--chat-border); }
-[data-feature="learn"] { --accent: var(--learn-accent); --strong: var(--learn-strong); --soft: var(--learn-soft); --fborder: var(--learn-border); }
+[data-feature="learn"] { --accent: var(--chat-accent); --strong: var(--chat-strong); --soft: var(--chat-soft); --fborder: var(--chat-border); }
+[data-feature="chat"] { --accent: var(--learn-accent); --strong: var(--learn-strong); --soft: var(--learn-soft); --fborder: var(--learn-border); }
 [data-feature="review"] { --accent: var(--review-accent); --strong: var(--review-strong); --soft: var(--review-soft); --fborder: var(--review-border); }
 [data-feature="progress"] { --accent: var(--progress-accent); --strong: var(--progress-strong); --soft: var(--progress-soft); --fborder: var(--progress-border); }
 
@@ -177,8 +186,8 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
   transform: none !important;
 }
 
-.card { background: var(--base-surface); border: 2px solid var(--base-border); border-radius: 22px; box-shadow: 0 6px 0 var(--base-border); }
-.feature-card { background: var(--soft); border: 2px solid var(--fborder); border-radius: 20px; box-shadow: 0 5px 0 var(--fborder); }
+.card { background: var(--base-surface); border: 2px solid var(--base-border); border-radius: var(--round-lg); box-shadow: 0 2px 0 var(--base-border); }
+.feature-card { background: var(--soft); border: 2px solid var(--fborder); border-radius: var(--round-lg); box-shadow: 0 2px 0 var(--fborder); }
 .accent-text { color: var(--accent); }
 .strong-text { color: var(--strong); }
 .muted-text { color: var(--base-muted); }
@@ -271,7 +280,13 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
 /* ---------- Khung ứng dụng Tuần 11: sidebar 232px / tab đáy <900px ---------- */
 /* H2: chiều cao tab đáy (chưa gồm safe-area) — dùng chung cho tab đáy, khung soạn Chat và khoảng cuộn để chúng không lệch nhau. */
 :root { --bottom-tabs-h: 6.25rem; } /* 72 px menu + 12 px lề + khoảng thở */
-.app-shell { display: flex; min-height: 100vh; background: var(--base-page); }
+.app-shell {
+  display: flex; min-height: 100vh; background-color: var(--base-page);
+  /* Tối ưu giao diện mục 6: mảng màu mờ nhẹ ở hai góc (chỉ trang trí). */
+  background-image: radial-gradient(48rem 26rem at 100% -6rem, var(--chat-soft), transparent 70%),
+    radial-gradient(40rem 24rem at -8rem 105%, var(--review-soft), transparent 70%);
+  background-attachment: fixed;
+}
 .app-main { display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .app-content { display: flex; flex: 1; gap: 1.25rem; }
 .app-shell.is-narrow .app-content { padding-bottom: calc(var(--bottom-tabs-h) + .75rem + env(safe-area-inset-bottom)); }
@@ -317,7 +332,7 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 .nav-item:hover { background: var(--base-page); }
 .nav-item.is-current {
   background: var(--soft); border-color: var(--fborder); color: var(--strong);
-  box-shadow: 0 4px 0 var(--fborder);
+  box-shadow: 0 2px 0 var(--fborder);
 }
 .nav-item.is-compact { justify-content: center; padding: .35rem; }
 .nav-icon { position: relative; display: grid; width: 42px; height: 42px; flex-shrink: 0; place-items: center; border-radius: 12px; color: var(--accent); }
@@ -549,3 +564,10 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 .starter-chip:hover:not(:disabled) { background: var(--soft, var(--base-page)); }
 .week-badge { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 24px; background: var(--progress-soft); border: 2px solid var(--progress-border); color: var(--progress-strong); }
 .week-badge__icon { display: grid; width: 48px; height: 48px; flex-shrink: 0; place-items: center; border-radius: 9999px; background: var(--brick-yellow); color: var(--base-text); }
+
+/* ---------- Tối ưu giao diện mục 6: skeleton thay spinner ---------- */
+.skeleton { display: flex; width: 100%; max-width: 28rem; flex-direction: column; gap: var(--space-1); }
+.skeleton > span { display: block; height: 14px; border-radius: 9999px; background: linear-gradient(90deg, var(--base-border) 0%, var(--base-page) 50%, var(--base-border) 100%); background-size: 200% 100%; animation: skeleton-shine 1.4s ease-in-out infinite; }
+.skeleton > span:nth-child(1) { width: 70%; height: 20px; }
+.skeleton > span:nth-child(3) { width: 85%; }
+@keyframes skeleton-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }

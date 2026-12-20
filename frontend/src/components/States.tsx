@@ -1,14 +1,17 @@
 /** Trạng thái tải / lỗi / trống dùng chung cho các trang tính năng (Tuần 7A). */
-import { AlertCircle, Clock, Inbox, RotateCcw } from 'lucide-react'
+import { AlertCircle, Clock, RotateCcw } from 'lucide-react'
 import { ApiRequestError } from '../api/client'
 import { busyMessage, messageForCode } from '../lib/apiErrors'
 import { formatWait } from '../lib/time'
+import { useBuddy } from '../lib/buddy'
+import { Buddy } from './buddy/Buddy'
 import { tr } from '../i18n.ts'
 
+/** Tối ưu giao diện mục 6: khung xương (skeleton) thay vòng quay; nhãn vẫn đọc được cho trình đọc màn hình. */
 export function LoadingState({ label = tr('Đang tải…') }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-3 py-14 text-sm muted-text" role="status" aria-live="polite">
-      <span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-[var(--fborder)] border-t-[var(--accent)] motion-reduce:animate-none" />
+    <div className="flex flex-col items-center justify-center gap-3 py-10 text-sm muted-text" role="status" aria-live="polite">
+      <span className="skeleton" aria-hidden="true" data-testid="skeleton"><span /><span /><span /></span>
       {label}
     </div>
   )
@@ -42,10 +45,16 @@ export function ErrorState({ error, onRetry, compact = false }: { error: UiError
 export function EmptyState({ title, children, action }: { title: string; children?: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="feature-card flex flex-col items-center gap-3 px-6 py-12 text-center">
-      <Inbox size={28} aria-hidden="true" className="accent-text" />
+      <EmptyBuddy />
       <h2 className="text-lg font-semibold strong-text">{title}</h2>
       {children ? <div className="max-w-md text-sm muted-text">{children}</div> : null}
       {action}
     </div>
   )
+}
+
+/** Trạng thái trống có bạn đồng hành (mục 6) — chỉ trang trí, aria-hidden. */
+function EmptyBuddy() {
+  const buddy = useBuddy()
+  return <span aria-hidden="true"><Buddy kind={buddy.kind} color={buddy.color} size={72} /></span>
 }
