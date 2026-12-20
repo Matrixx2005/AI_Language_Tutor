@@ -70,3 +70,29 @@ describe('Lỗi của tôi – bài đang chờ chấm', () => {
     expect(screen.queryByRole('region', { name: 'Bài đang chờ chấm' })).toBeNull()
   })
 })
+
+// Tối ưu giao diện mục 5: câu thường thay tên loại lỗi, "Luyện 5 câu" theo đúng luồng /practice có sẵn, huy hiệu tuần từ số liệu thật.
+describe('Lỗi của tôi – câu thường, Luyện 5 câu, huy hiệu tuần', () => {
+  const wrong = (id: string) => attempt(id, { grading_status: 'graded', graded_by: 'rule', is_correct: false, score: 0, error_types: ['preposition'] })
+  it('tiêu đề "Bạn hay nhầm giới từ", không hiện mã; nút Luyện 5 câu sang /practice; huy hiệu có số thật', async () => {
+    vi.spyOn(api, 'exerciseHistory').mockResolvedValue([wrong('w1')])
+    vi.spyOn(api, 'dashboard').mockResolvedValue({
+      streak_days: 2, activity_14d: Array.from({ length: 14 }, (_, i) => ({ date: `2026-12-${String(i + 1).padStart(2, '0')}`, attempts: i >= 12 ? 3 : 0, correct: 0 })),
+    } as never)
+    render(<MemoryRouter initialEntries={['/errors']}><ErrorsPage /></MemoryRouter>)
+    const box = await screen.findByRole('region', { name: 'Bạn hay nhầm giới từ' })
+    expect(document.body.textContent).not.toContain('preposition')
+    expect(within(box).getByRole('button', { name: /Luyện 5 câu/ })).toBeTruthy()
+    const badge = await screen.findByRole('region', { name: 'Tuần này của bạn' })
+    expect(badge.textContent).toContain('6 câu đã làm · 2/7 ngày có học · chuỗi 2 ngày')
+  })
+
+  it('không tải được số liệu tuần → không có huy hiệu (không bịa số)', async () => {
+    vi.spyOn(api, 'exerciseHistory').mockResolvedValue([wrong('w2')])
+    vi.spyOn(api, 'dashboard').mockRejectedValue(new ApiRequestError('x', 500, 'internal_error'))
+    render(<MemoryRouter initialEntries={['/errors']}><ErrorsPage /></MemoryRouter>)
+    await screen.findByRole('region', { name: 'Bạn hay nhầm giới từ' })
+    expect(screen.queryByRole('region', { name: 'Tuần này của bạn' })).toBeNull()
+  })
+})
+

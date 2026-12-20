@@ -31,6 +31,14 @@ interface UiError { code: string; message: string }
 interface Pending { content: string; state: 'sending' | 'failed'; error?: UiError }
 
 /** 5 chip chế độ thân thiện ánh xạ sang `tutor_mode` hiện có của backend. */
+/** Chip gợi ý khi chưa có tin nhắn (tối ưu giao diện mục 5): nhãn ngắn, câu gửi đi đầy đủ như người dùng gõ. */
+export const STARTER_CHIPS: readonly { label: string; text: string }[] = [
+  { label: tr('Giải thích in/on/at'), text: tr('Giải thích giúp mình cách dùng in, on, at nhé.') },
+  { label: tr('Sửa câu của mình'), text: tr('Mình muốn bạn sửa giúp một câu tiếng Anh của mình.') },
+  { label: tr('Dịch giúp mình'), text: tr('Bạn dịch giúp mình một câu sang tiếng Anh nhé.') },
+  { label: tr('Cho ví dụ'), text: tr('Cho mình vài ví dụ dễ hiểu về một điểm ngữ pháp nhé.') },
+]
+
 export const CHAT_MODE_CHIPS: readonly { id: Exclude<TutorMode, 'explain_attempt'>; label: string; hint: string }[] = [
   { id: 'explain', label: tr('Giải thích'), hint: tr('Hỏi quy tắc ngữ pháp hoặc cách dùng tiếng Anh.') },
   { id: 'analyze_text', label: tr('Kiểm tra câu của mình'), hint: tr('Gõ câu tiếng Anh của bạn, mình sẽ xem giúp.') },
@@ -481,6 +489,14 @@ export function ChatPage() {
               <p className="text-sm text-[var(--base-muted)]">
                 {tr('Hỏi mình bất kỳ điểm ngữ pháp, từ vựng hay câu tiếng Anh nào bạn đang băn khoăn nhé.')}
               </p>
+              {/* Tối ưu giao diện mục 5: chip gợi ý — bấm = gửi đúng câu đó như người dùng tự gõ (cùng hàm send). */}
+              <ul className="flex flex-wrap justify-center gap-2 pt-2" aria-label={tr('Gợi ý câu hỏi')}>
+                {STARTER_CHIPS.map((c) => (
+                  <li key={c.label}>
+                    <button type="button" className="starter-chip" disabled={sending || waiting || historyLoading} onClick={() => void send(c.text)}>{c.label}</button>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 

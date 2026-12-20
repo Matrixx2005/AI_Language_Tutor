@@ -540,3 +540,12 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
   .learn-layout { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
   .learn-aside { position: sticky; top: 16px; }
 }
+
+/* Tối ưu giao diện mục 5: chip gợi ý ở Gia sư (nút thật, vùng chạm ≥ 44 px). */
+.starter-chip {
+  display: inline-flex; min-height: 44px; align-items: center; border-radius: 9999px; border: 2px solid var(--fborder, var(--base-border));
+  background: var(--base-surface); padding: 8px 16px; color: var(--strong, var(--base-text)); font-weight: 800;
+}
+.starter-chip:hover:not(:disabled) { background: var(--soft, var(--base-page)); }
+.week-badge { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 24px; background: var(--progress-soft); border: 2px solid var(--progress-border); color: var(--progress-strong); }
+.week-badge__icon { display: grid; width: 48px; height: 48px; flex-shrink: 0; place-items: center; border-radius: 9999px; background: var(--brick-yellow); color: var(--base-text); }

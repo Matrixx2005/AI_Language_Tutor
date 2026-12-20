@@ -1,7 +1,7 @@
 /** "Lỗi của tôi" (Tuần 7A): loại lỗi theo bảng phân loại, ví dụ từ CHÍNH bài làm đã chấm của người dùng, nút luyện lại. */
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Clock, MessageCircle, RefreshCw } from 'lucide-react'
+import { Award, Clock, MessageCircle, RefreshCw } from 'lucide-react'
 import { api } from '../api/client'
 import { MascotSlot } from '../components/MascotSlot'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
@@ -10,6 +10,7 @@ import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { softenFeedbackVi } from '../lib/exercises'
 import type { Attempt } from '../types'
 import { groupErrors, lessonTitle, type ErrorGroup } from '../lib/progress'
+import { errorPhrase, weekStats } from '../lib/errorPhrases'
 import { dateLocale, tr } from '../i18n.ts'
 
 export function ErrorsPage() {
@@ -41,6 +42,15 @@ export function ErrorsPage() {
   }, [])
 
   useEffect(() => { load() }, [load])
+  const [week, setWeek] = useState<{ attempts: number; activeDays: number; streak: number } | null>(null)
+  useEffect(() => {
+    let active = true
+    Promise.resolve().then(() => api.dashboard()).then((d) => {
+      const s = weekStats(d?.activity_14d)
+      if (active && s && typeof d?.streak_days === 'number') setWeek({ ...s, streak: d.streak_days })
+    }).catch(() => { /* không có số liệu thì không hiện huy hiệu */ })
+    return () => { active = false }
+  }, [])
 
   async function regrade(attemptId: string) {
     setRegrading(attemptId)
@@ -71,6 +81,17 @@ export function ErrorsPage() {
           <p className="text-sm muted-text">{tr('Vấp là một phần của học. Đây là những lỗi bạn hay gặp và cách luyện lại.')}</p>
         </div>
       </header>
+
+      {/* Huy hiệu tuần — chỉ số liệu thật của /dashboard; không tải được thì ẩn. */}
+      {week && (
+        <section className="week-badge" aria-label={tr('Tuần này của bạn')}>
+          <span className="week-badge__icon" aria-hidden="true"><Award size={26} /></span>
+          <div className="min-w-0">
+            <h2 className="font-display text-base font-extrabold">{tr('Tuần này của bạn')}</h2>
+            <p className="text-sm">{tr('{0} câu đã làm · {1}/7 ngày có học · chuỗi {2} ngày', week.attempts, week.activeDays, week.streak)}</p>
+          </div>
+        </section>
+      )}
 
       {loadError && <ErrorState error={loadError} onRetry={load} />}
 
@@ -109,7 +130,8 @@ export function ErrorsPage() {
         <section key={g.id} className="card px-5 py-5" aria-labelledby={`err-${g.id}`}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <h2 id={`err-${g.id}`} className="text-lg font-semibold">{g.name}</h2>
+              {/* Tối ưu giao diện mục 5: câu thường ("Bạn hay nhầm giới từ"), không hiện tên loại lỗi kỹ thuật. */}
+              <h2 id={`err-${g.id}`} className="text-lg font-semibold">{errorPhrase(g.id, g.name)}</h2>
               {g.description && <p className="mt-1 text-sm muted-text">{softenFeedbackVi(g.description)}</p>}
             </div>
             <span className="chip status-warning">{tr('{0} lần', g.count)}</span>

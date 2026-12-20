@@ -220,4 +220,23 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
     expect(form.getAttribute('data-compact')).toBe('true')
     expect(textarea.getAttribute('rows')).toBe('1')
   })
+
+  // Tối ưu giao diện mục 5: chip gợi ý khi chưa có tin — bấm = gửi đúng câu như người dùng gõ.
+  it('ChatPage trống: hiện 4 chip gợi ý; bấm chip gửi câu qua cùng luồng gửi tin; có tin rồi thì ẩn chip', async () => {
+    vi.spyOn(api, 'getMyProfile').mockResolvedValue({ current_level_code: 'A1' } as never)
+    vi.spyOn(api, 'getRagConfig').mockResolvedValue({ default_mode: 'hybrid', modes: ['hybrid'] } as never)
+    vi.spyOn(api, 'chatQuickReplies').mockResolvedValue({ tutor_mode: 'free_chat', quick_replies: [] })
+    vi.spyOn(api, 'listChatSessions').mockResolvedValue([{ session_id: 's1', title: 'Phiên 1', created_at: '', updated_at: '' }])
+    vi.spyOn(api, 'listChatMessages').mockResolvedValue([])
+    const sendSpy = vi.spyOn(api, 'sendChatMessage').mockImplementation(() => new Promise(() => {}) as never)
+    render(<MemoryRouter><ChatPage /></MemoryRouter>)
+    const chips = await screen.findByRole('list', { name: 'Gợi ý câu hỏi' })
+    const buttons = Array.from(chips.querySelectorAll('button'))
+    expect(buttons.map((b) => b.textContent)).toEqual(['Giải thích in/on/at', 'Sửa câu của mình', 'Dịch giúp mình', 'Cho ví dụ'])
+    fireEvent.click(buttons[0])
+    await waitFor(() => expect(sendSpy).toHaveBeenCalledTimes(1))
+    expect(sendSpy.mock.calls[0][0]).toBe('s1')
+    expect(sendSpy.mock.calls[0][1]).toBe('Giải thích giúp mình cách dùng in, on, at nhé.')
+    await waitFor(() => expect(screen.queryByRole('list', { name: 'Gợi ý câu hỏi' })).toBeNull())  // đang gửi: có tin chờ → ẩn chip
+  })
 })

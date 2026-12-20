@@ -54,7 +54,7 @@ describe('1) Lỗi của tôi đếm mỗi bài 1 lần, khớp trang Tiến b�
       accuracy_by_topic: {}, accuracy_by_type: {}, needs_practice: [],
     } as never)
     render(<MemoryRouter><ErrorsPage /></MemoryRouter>)
-    const box = await screen.findByRole('region', { name: 'Động từ to be' })
+    const box = await screen.findByRole('region', { name: 'Bạn hay nhầm: Động từ to be' })
     expect(within(box).getByText('1 lần')).toBeTruthy()
     expect(within(box).getAllByRole('listitem')).toHaveLength(1)
   })
@@ -67,10 +67,10 @@ describe('3) Loại "other": ẩn "Ví dụ chung" khi ví dụ là "-"', () => 
       attempts: 2, graded: 2, correct: 0, top_error_types: [], accuracy_by_topic: {}, accuracy_by_type: {}, needs_practice: [],
     } as never)
     render(<MemoryRouter><ErrorsPage /></MemoryRouter>)
-    const other = await screen.findByRole('region', { name: 'Lỗi khác' })
+    const other = await screen.findByRole('region', { name: 'Một vài lỗi nhỏ khác' })
     expect(within(other).queryByText(/Ví dụ chung/)).toBeNull()
     expect(within(other).queryByText('-')).toBeNull()
-    const be = await screen.findByRole('region', { name: 'Động từ to be' })
+    const be = await screen.findByRole('region', { name: 'Bạn hay nhầm: Động từ to be' })
     expect(within(be).getByText(/Ví dụ chung/)).toBeTruthy()
   })
 })
