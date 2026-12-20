@@ -1,0 +1,105 @@
+# Jev — bước 7: gán bài học/cấp độ cho bài do AI sinh và phân loại lỗi (kế hoạch, sau đăng ký)
+
+Trạng thái: **KẾ HOẠCH, chưa cài đặt, chưa gọi API thật.** Mọi thay đổi ở đây là thay đổi *sau đăng ký*.
+Test viết trước: `backend/tests/test_jev_step7_plan.py` (1 test chốt chặn chạy ngay, 12 test `xfail` mô tả hành vi cần có).
+
+## Nguyên tắc chung cho cả hai hướng
+
+1. **Nhãn Jev chỉ là gợi ý cho người duyệt.** Lưu với trạng thái `unreviewed`; không sửa trường nào người học thấy, không tự duyệt bài.
+2. **Một bảng `ai_labels` riêng**, không nhét vào cột có sẵn:
+   - `attempt.feedback` được trả nguyên cho người học, nên ghi nhãn vào đó là lộ nhãn chưa duyệt.
+   - `generation_meta` có code khác đọc (`source_key`) và chỉ áp dụng cho bài tập.
+   - Một bảng dùng chung cho hai hướng nghĩa là một migration, một luồng duyệt, và một quy tắc dễ kiểm: API người học không bao giờ đọc bảng này.
+3. **Pha 1 chạy ngoài ứng dụng (script)**, không thêm lời gọi Jev vào lúc người học nộp bài: không tăng độ trễ, không có rủi ro trên đường chính.
+4. Script mặc định **chỉ đếm**; gọi Jev thật phải có cờ `--i-know-real-jev` và được chủ dự án cho phép (theo mẫu `measure_jev_pregrade.py`).
+5. **Quyền riêng tư:** chỉ hướng 2 gửi nội dung của người học, và chỉ của tài khoản **người lớn** (giống chính sách hiện có trong `PRIVACY_NOTES.md`). Hướng 1 chỉ gửi nội dung bài tập, không có dữ liệu người học.
+6. Không đụng tập test đóng băng, corpus hay eval queries. Đo trên dữ liệu bài tập và bài làm, không dùng `rag_queries`.
+7. Ghim phiên bản `jev-1.16.0`; đổi phiên bản thì phải đo lại.
+
+### Bảng `ai_labels` (migration mới)
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| `label_id` | UUID |
+| `target_kind`, `target_id` | `exercise` hoặc `attempt` + id |
+| `kind` | `lesson`, `level` (hướng 1) hoặc `error_type` (hướng 2) |
+| `value`, `probability` | nhãn Jev chọn và xác suất của nó |
+| `model` | ví dụ `jev-1.16.0` |
+| `status` | `unreviewed` (mặc định, bắt buộc khi tạo) / `approved` / `rejected_by_human` |
+| `reviewer`, `reviewed_at` | bắt buộc khi duyệt |
+| `created_at` | |
+
+- Ràng buộc duy nhất `(target_kind, target_id, kind, model)`, để chạy lại script không nhân đôi nhãn.
+- `ai_labels.record()` luôn tạo `unreviewed` và không nhận tham số trạng thái.
+- `ai_labels.review()` từ chối khi thiếu tên người duyệt.
+
+## Hướng 1 — Jev gán bài học và cấp độ cho bài tập do AI sinh
+
+**Mục đích.** Bài do Gemini sinh đã mang sẵn `document_id`, `topic` và `level_code` của bài học nguồn. Jev ở đây là **người kiểm tra thứ hai**: bài này có thật sự luyện đúng điểm ngữ pháp và đúng cấp độ không? Những bài Jev không đồng ý sẽ được đẩy lên đầu hàng chờ duyệt, để người duyệt xem trước.
+
+**Cách làm**
+
+- `app/exercises/jev_labels.py`, lớp `JevLabeler`, có hàm `tag_exercise(text, lessons, levels)`.
+  - Một lần gọi Jev gồm hai câu hỏi `choice`: `lesson` (lấy tên và đoạn đầu bài học từ corpus) và `level` (A1/A2/B1).
+  - Lỗi, nghỉ sau lỗi, hoặc Jev chọn bài không có trong corpus thì trả `None`.
+- `scripts/jev_tag_exercises.py` chạy trên bài `validated`, ghi 2 nhãn vào `ai_labels`.
+- Trang duyệt (`AdminExerciseRead`) hiện thêm nhãn Jev và cờ "Jev không đồng ý", nhưng chỉ khi `EXERCISE_ADMIN_ENABLED`.
+
+**Cách đo trước khi tin.** Nhãn chuẩn là bài **người đã duyệt** (`review_status=approved`) cùng bài học nguồn của nó.
+- Tỉ lệ Jev chọn trùng bài học và trùng cấp độ.
+- Ma trận nhầm lẫn theo cấp độ.
+- Với bài `rejected_by_human`: Jev có báo "không đồng ý" nhiều hơn với bài được duyệt không? Nếu không hơn, hướng này không có giá trị và nên dừng.
+
+**Không làm:** không tự đổi `document_id`, `level_code` hay `topic`; không tự duyệt hoặc tự loại bài.
+
+**Mở rộng sau (ngoài phạm vi):** áp dụng tương tự cho bộ từ vựng theo chủ đề (`vocab_topics`).
+
+## Hướng 2 — Jev phân loại lỗi cho mục "Lỗi của tôi"
+
+**Mục đích.** Hiện có hai chỗ "Lỗi của tôi" bị thô:
+- Bài chấm bằng luật mà sai thì nhận luôn `ex.error_type` của bài.
+- Gemini trả loại lỗi lạ thì bị đổi thành `other`.
+
+Jev chọn một loại trong danh mục `languages/en.yaml → error_taxonomy` (19 loại, **chưa duyệt**).
+
+**Cách làm (pha 1: chạy bóng)**
+
+- `JevLabeler.classify_error(question, answer, reference, taxonomy)`: một câu hỏi `choice` trên id danh mục.
+  - Jev chọn id ngoài danh mục thì trả `None`, không tự đổi thành `other`.
+  - Không gửi user_id, email, age_group hay attempt_id.
+- `scripts/jev_label_errors.py`:
+  - `load_wrong_attempts()` chỉ lấy bài **sai** của **người lớn**; câu trả lời được che PII lần nữa trước khi gửi.
+  - Ghi nhãn `error_type` vào `ai_labels` (`unreviewed`).
+- **Trang "Lỗi của tôi" và bảng `error_events` giữ nguyên.** Đã có test khẳng định điều này.
+
+**Cách đo.**
+- So nhãn Jev với loại lỗi Gemini đã gán, xem độ khớp từng loại và macro-F1. Nhãn Gemini có nhiễu, nên cần thêm một mẫu khoảng 100 bài do người gán để làm chuẩn.
+- Riêng nhóm `other` và nhóm bài chấm bằng luật: Jev có đưa được về loại cụ thể và **đúng** không?
+
+**Pha 2 (chỉ sau khi đo và được duyệt).** Người duyệt xác nhận nhãn trên trang duyệt. Chỉ nhãn `approved` mới được thay `other` hoặc nhãn mặc định trong "Lỗi của tôi". Cần một test mới cho pha này.
+
+**Pha 3 (ngoài phạm vi).** Gọi Jev ngay lúc chấm. Chỉ cân nhắc khi pha 2 cho thấy độ chính xác đủ cao và độ trễ chấp nhận được.
+
+## Thứ tự cài đặt đề xuất
+
+1. Migration `ai_labels` + `app/services/ai_labels.py`. Pass 2 test `record` và `review`.
+2. `JevLabeler.tag_exercise` + `scripts/jev_tag_exercises.py` (chế độ chỉ đếm). Pass 3 test hướng 1.
+3. `JevLabeler.classify_error` + `scripts/jev_label_errors.py`. Pass 4 test hướng 2.
+4. Hiện nhãn Jev trên trang duyệt (chỉ admin).
+5. **Hỏi chủ dự án** rồi mới chạy thật: hướng 1 trước (không có dữ liệu người học), hướng 2 sau.
+6. Báo cáo số đo. Chỉ khi số đo đạt thì mới tính tới pha 2.
+
+Mỗi bước: test của bước đó chuyển từ `xfail` sang `XPASS` (strict, nên pytest báo đỏ) → bỏ dấu `xfail` → toàn bộ suite xanh.
+
+## Cần chủ dự án quyết định
+
+- **Hướng 2 có gửi đáp án tham chiếu cho Jev không?** Có đáp án thì phân loại lỗi chính xác hơn. Gemini đã nhận đáp án khi chấm, và việc gửi diễn ra giữa server với server, không lộ cho người học. Nhưng như vậy là gửi thêm dữ liệu sang bên thứ ba. Test hiện giả định **có gửi**, và phải cập nhật `PRIVACY_NOTES.md` nếu chọn vậy.
+- **Có thêm migration không?** Phương án không cần migration là lưu nhãn hướng 1 vào `generation_meta["jev_tags"]`; hướng 2 thì vẫn cần bảng riêng.
+- **Chi phí API TypeSafe** cho số lời gọi dự kiến. Hướng 1 khoảng 1 lời gọi mỗi bài `validated`; hướng 2 khoảng 1 lời gọi mỗi bài sai.
+- **Ai duyệt danh mục lỗi.** Danh mục còn "CHƯA DUYỆT", nên phân loại theo một danh mục chưa duyệt sẽ làm số đo kém tin cậy.
+
+## Rủi ro
+
+- Chưa có số đo nào cho hai hướng này. Benchmark trước đó chỉ đo chấm đúng/sai câu dịch, và kết quả là 50/50.
+- Nhãn chuẩn của hướng 2 chủ yếu là nhãn Gemini, có nhiễu. Kết luận phải dựa trên mẫu do người gán.
+- Hướng 1 có thể chỉ lặp lại bài học nguồn (gần như luôn đồng ý), tức không thêm thông tin. Phép so với bài `rejected_by_human` dùng để phát hiện chuyện này.
