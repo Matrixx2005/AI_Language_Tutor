@@ -8,6 +8,7 @@ Công thức (docs/PERSONALIZATION.md có ví dụ tính tay):
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -45,6 +46,17 @@ def update_from_chat_analysis(mastery: float, chat_error_weight: float, cfg: Lea
     return round(clamp(mastery + w * (0.0 - mastery)), 6)
 
 
+def confidence(attempts: int, k: float) -> float:
+    """Tuần 15 (C1 — sau đăng ký): độ chắc chắn của con số mastery = attempts / (attempts + k), trong [0, 1).
+
+    Chỉ nói "đã có bao nhiêu bằng chứng", KHÔNG đổi mastery. k đặt tay (languages/<code>_personalization.yaml), chưa hiệu chỉnh."""
+    if isinstance(attempts, bool) or not isinstance(attempts, int) or attempts < 0:
+        raise ValueError("attempts phải là số nguyên ≥ 0")
+    if not isinstance(k, (int, float)) or isinstance(k, bool) or not math.isfinite(k) or k <= 0:
+        raise ValueError("k phải là số dương hữu hạn")
+    return attempts / (attempts + k)
+
+
 @dataclass(frozen=True)
 class TopicState:
     document_id: str
@@ -54,12 +66,14 @@ class TopicState:
 
 
 def level_up_suggestion(topics: list[TopicState], current_level: str, level_order: tuple[str, ...], cfg: LearningConfig) -> dict | None:
-    """Đề xuất lên cấp kế tiếp khi ≥ min_topics chủ đề của cấp hiện tại có mastery ≥ ngưỡng và tổng số bài (lần đầu)
-    ở cấp hiện tại ≥ min_attempts. CHỈ đề xuất — người học tự xác nhận. Ngưỡng tạm thời, chưa hiệu chỉnh."""
+    """Đề xuất lên cấp kế tiếp khi ≥ min_topics chủ đề của cấp hiện tại có mastery ≥ ngưỡng VÀ mỗi chủ đề đó đã làm
+    ≥ min_topic_attempts lần (Tuần 15), và tổng số bài (lần đầu) ở cấp hiện tại ≥ min_attempts.
+    CHỈ đề xuất — người học tự xác nhận. Ngưỡng tạm thời, chưa hiệu chỉnh."""
     if current_level not in level_order or current_level == level_order[-1]:
         return None
     at_level = [t for t in topics if t.level_code == current_level]
-    strong = [t for t in at_level if t.mastery >= cfg.level_up_threshold]
+    # Tuần 15 (C2 — thay đổi hành vi DUY NHẤT của tuần): chủ đề "vững" còn phải có đủ số lần làm, tránh 1-2 bài đúng may mắn.
+    strong = [t for t in at_level if t.mastery >= cfg.level_up_threshold and t.attempts >= cfg.level_up_min_topic_attempts]
     attempts = sum(t.attempts for t in at_level)
     if len(strong) >= cfg.level_up_min_topics and attempts >= cfg.level_up_min_attempts:
         return {"from_level": current_level, "to_level": level_order[level_order.index(current_level) + 1],

@@ -245,6 +245,16 @@ def apply_level_up(db: Session, user: User) -> str:
     return suggestion["to_level"]
 
 
+def _mastery_item(lang: str, document_id: str, value: float, row: TopicMastery | None, lessons: dict, cfg) -> dict:
+    """Tuần 15 (C3): thêm số lần làm và độ chắc chắn. Ít lần làm → giao diện hiện "Đang làm quen" thay cho phần trăm."""
+    attempts = int(row.attempts or 0) if row is not None else 0
+    k = cfg.confidence_k if cfg is not None else 3.0
+    min_attempts = cfg.level_up_min_topic_attempts if cfg is not None else 3
+    return {"document_id": document_id, "title": lesson_name(lang, document_id), "level": getattr(lessons.get(document_id), "level", ""),
+            "mastery": round(value, 4), "attempts": attempts, "mastery_confidence": round(mastery_fn.confidence(attempts, k), 4),
+            "getting_familiar": attempts < min_attempts}
+
+
 def dashboard(db: Session, user: User) -> dict:
     lang, settings, now = _lang(user), get_settings(), limits_module.utcnow()
     config = get_language_config(lang)
@@ -258,6 +268,7 @@ def dashboard(db: Session, user: User) -> dict:
     errors = Counter(db.scalars(select(ErrorEvent.error_type).where(ErrorEvent.user_id == user.user_id, ErrorEvent.created_at >= since)))
     lessons = _lessons(lang)
     masteries = decayed_mastery(db, user, lang, now)
+    rows_by_doc = mastery_map(db, user, lang)
     recent = db.execute(select(ExerciseAttempt, Exercise).join(Exercise, Exercise.exercise_id == ExerciseAttempt.exercise_id)
                         .where(ExerciseAttempt.user_id == user.user_id).order_by(ExerciseAttempt.created_at.desc()).limit(10)).all()
     goal = user.profile.daily_goal if user.profile else 10
@@ -269,8 +280,7 @@ def dashboard(db: Session, user: User) -> dict:
         "accuracy_by_type": dash.accuracy_by(rows, "exercise_type"),
         "first_attempts": len(dash.first_attempts(rows)), "total_attempts": len(rows),
         "stars": dash.stars(rows, config.learning.stars if config.learning else {}),
-        "mastery": [{"document_id": d, "title": lesson_name(lang, d), "level": getattr(lessons.get(d), "level", ""),
-                     "mastery": round(m, 4)} for d, m in sorted(masteries.items())],
+        "mastery": [_mastery_item(lang, d, m, rows_by_doc.get(d), lessons, config.learning) for d, m in sorted(masteries.items())],
         "top_errors": [{"error_type": t, "name_vi": names.get(t, t), "count": c} for t, c in errors.most_common(5)],
         "review": review_summary(db, user),
         "level_suggestion": level_suggestion(db, user),

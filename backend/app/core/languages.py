@@ -1,8 +1,9 @@
 """Cấu hình ngôn ngữ/trình độ đọc từ languages/<code>.yaml. Không hardcode CEFR trong code."""
 from __future__ import annotations
 
+import math
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 
 import yaml
@@ -97,6 +98,10 @@ class LearningConfig:
     review_intervals_days: tuple[int, ...] = (1, 2, 4, 8, 16)
     stars: dict = None
     rule_graded_types: tuple[str, ...] = ("mcq", "cloze", "reorder", "error_correction")
+    # Tuần 15 (Phần C — sau đăng ký, ĐẶT TAY, CHƯA HIỆU CHỈNH): đọc từ languages/<code>_personalization.yaml
+    # (tách khỏi <code>.yaml vì file đó nằm trong hash đóng băng Tuần 7). Thiếu file → mặc định dưới đây.
+    confidence_k: float = 3.0
+    level_up_min_topic_attempts: int = 3
 
 
 @dataclass(frozen=True)
@@ -165,8 +170,27 @@ def get_language_config(language_code: str) -> LanguageConfig:
         retrieval=_parse_retrieval(data.get("retrieval"), path.name),
         error_taxonomy=_parse_taxonomy(data.get("error_taxonomy"), path.name),
         exercises=_parse_exercises(data.get("exercises"), tuple(level.code for level in levels), path.name),
-        learning=_parse_learning(data.get("learning"), path.name),
+        learning=_apply_personalization(_parse_learning(data.get("learning"), path.name), language_code),
     )
+
+
+def _apply_personalization(cfg: LearningConfig | None, language_code: str) -> LearningConfig | None:
+    """Tuần 15 (C1/C2): tham số độ chắc chắn mastery trong file riêng, kiểm hợp lệ như các tham số learning khác."""
+    path = LANGUAGES_DIR / f"{language_code}_personalization.yaml"
+    if cfg is None or not path.is_file():
+        return cfg
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    try:
+        k = float((raw.get("mastery") or {}).get("confidence_k", cfg.confidence_k))
+        min_topic = (raw.get("level_up") or {}).get("min_topic_attempts", cfg.level_up_min_topic_attempts)
+        if isinstance(min_topic, bool) or float(min_topic) != int(min_topic):
+            raise ValueError("min_topic_attempts phải là số nguyên")
+        min_topic = int(min_topic)
+    except (TypeError, ValueError, AttributeError) as exc:
+        raise UnknownLanguageError(f"File {path.name}: tham số personalization sai cấu trúc") from exc
+    if not (math.isfinite(k) and k > 0) or min_topic < 1:
+        raise UnknownLanguageError(f"File {path.name}: confidence_k phải > 0 và min_topic_attempts ≥ 1")
+    return replace(cfg, confidence_k=k, level_up_min_topic_attempts=min_topic)
 
 
 def _parse_learning(raw, filename: str) -> LearningConfig | None:

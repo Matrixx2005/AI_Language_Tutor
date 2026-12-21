@@ -1,0 +1,9 @@
+# Tuần 15 (Phần C — sau đăng ký): độ chắc chắn của mastery. Tham số ĐẶT TAY, CHƯA HIỆU CHỈNH.
+# Tách riêng khỏi languages/en.yaml để giữ nguyên hash đóng băng Tuần 7 (scripts/eval_freeze.py --check).
+# Kiểm hợp lệ ở backend/app/core/languages.py (_apply_personalization): confidence_k > 0, min_topic_attempts là số nguyên ≥ 1.
+mastery:
+  # confidence = attempts / (attempts + k): 0 lần → 0; 3 lần → 0,5; 9 lần → 0,75.
+  confidence_k: 3
+level_up:
+  # Chủ đề chỉ tính là "vững" khi mastery ≥ ngưỡng VÀ đã làm (lần đầu) ít nhất ngần này bài của chủ đề đó.
+  min_topic_attempts: 3
