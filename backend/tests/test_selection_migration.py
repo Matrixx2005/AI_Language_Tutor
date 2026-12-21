@@ -28,6 +28,7 @@ def test_selection_events_migration_round_trip(test_engine):
         insp = inspect(test_engine)
         assert not insp.has_table("selection_events")
         assert not {"elapsed_ms", "elapsed_capped"} & {c["name"] for c in insp.get_columns("exercise_attempts")}
+        assert not {"pilot_arm", "jev_outcome"} & {c["name"] for c in insp.get_columns("chat_messages")}
         command.upgrade(cfg, "head")
         insp = inspect(test_engine)
         assert insp.has_table("selection_events")
@@ -39,5 +40,6 @@ def test_selection_events_migration_round_trip(test_engine):
         assert {i["name"] for i in insp.get_indexes("selection_events")} >= {
             "ix_selection_events_user_created", "ix_selection_events_user_exercise_answered"}
         assert {"elapsed_ms", "elapsed_capped"} <= {c["name"] for c in insp.get_columns("exercise_attempts")}  # Phần B
+        assert {"pilot_arm", "jev_outcome"} <= {c["name"] for c in insp.get_columns("chat_messages")}  # Tuần 16
     finally:
         command.upgrade(cfg, "head")  # luôn trả DB test về head cho các test khác

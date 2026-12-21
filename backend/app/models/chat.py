@@ -52,6 +52,8 @@ class ChatMessageRow(Base):
         CheckConstraint("role IN ('user', 'assistant')", name="role_valid"),
         CheckConstraint("status IN ('ok', 'error')", name="status_valid"),
         CheckConstraint("status = 'ok' OR error_code IS NOT NULL", name="error_has_code"),
+        CheckConstraint("pilot_arm IS NULL OR pilot_arm IN ('jev', 'control')", name="pilot_arm_valid"),
+        CheckConstraint("jev_outcome IS NULL OR jev_outcome IN ('used', 'empty', 'error', 'not_asked')", name="jev_outcome_valid"),
         Index("ix_chat_messages_session_id_created_at", "session_id", "created_at"),
     )
 
@@ -74,6 +76,10 @@ class ChatMessageRow(Base):
     # True khi RAG_MIN_CONFIDENCE bật và tài liệu truy xuất không đủ tin cậy → trả lời "không thấy trong bài học" (Tuần 5B).
     rag_low_confidence: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     status: Mapped[str] = mapped_column(String(16), server_default="ok")
+    # Tuần 16 (sau đăng ký — pilot Gia sư): nhánh pilot (null = không thuộc pilot) và kết quả hỏi Jev của lượt này.
+    # Chỉ để phân tích; API chat KHÔNG trả hai trường này (người học không biết mình ở nhánh nào).
+    pilot_arm: Mapped[str | None] = mapped_column(String(8))
+    jev_outcome: Mapped[str | None] = mapped_column(String(12))
     error_code: Mapped[str | None] = mapped_column(String(64))
     model_id: Mapped[str | None] = mapped_column(String(100))
     input_tokens: Mapped[int | None] = mapped_column(Integer)
