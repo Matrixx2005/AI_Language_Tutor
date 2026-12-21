@@ -43,6 +43,8 @@ Lưu ý: người học có thể **tự gõ** thông tin cá nhân vào câu h�
 | `chat_sessions` / `chat_messages` | Toàn văn câu hỏi và câu trả lời | Chưa có thời hạn xóa tự động |
 | `exercise_attempts` / `error_events` | Câu trả lời bài tập, loại lỗi | — |
 | `topic_mastery` / `review_items` | Mức thành thạo, lịch ôn | — |
+| `selection_events` (Tuần 15, sau đăng ký) | Mỗi lần máy chọn bài: nguồn, mã lý do, mã bài/chủ đề/dạng/cấp, mastery lúc chọn, số bài ứng viên, seed, `attempt_id` và thời điểm trả lời khi người học nộp bài | **Không** lưu câu trả lời hay văn bản người học gõ. Có trong xuất dữ liệu (trừ `seed`), xóa theo tài khoản |
+| `exercise_attempts.elapsed_ms` / `elapsed_capped` (Tuần 15) | Thời gian làm bài do **máy chủ** tính (lúc nộp − lúc chọn), tối đa 10 phút | Không nhận số thời gian từ trình duyệt |
 | `feedback` (Tuần 7B) | 👍/👎, bình luận ≤ 300 ký tự (email và dãy số dài **bị che trước khi lưu**), chế độ RAG/dạng bài | Không lưu nội dung câu trả lời được đánh giá (chỉ tham chiếu id) |
 | `llm_usage` | Thời điểm, mục đích, model, số token, `user_id` | **Không** lưu nội dung |
 
@@ -82,3 +84,10 @@ Trang duyệt bài cần cờ `EXERCISE_ADMIN_ENABLED` **và** email nằm trong
   - **Trạng thái "đã đóng thư hôm nay"** chỉ lưu ngày (`YYYY-MM-DD`) trong `localStorage` của trình duyệt, không gửi lên máy chủ.
   - **Thống kê band (`scripts/band_stats.py`)** là CLI chỉ đọc cho chủ dự án, không có endpoint: không đọc/in `user_id` hay email (có chốt chặn từ chối đầu ra chứa `@`), loại tài khoản `is_synthetic` theo mặc định, k-ẩn danh k = 5 (ô < 5 in "<5", che cả tỷ lệ khi phần bù < 5).
   - **Placement thích ứng** chỉ là module + mô phỏng trên người học giả lập; không đụng dữ liệu người học.
+- **Bổ sung Tuần 15 (sau đăng ký — log quyết định chọn bài, không gọi LLM):**
+  - **Nhóm dữ liệu mới:** bảng `selection_events` (log chọn bài) và hai cột `exercise_attempts.elapsed_ms`, `elapsed_capped`. Mục đích duy nhất là đánh giá cá nhân hóa sau này (pilot có nhóm đối chứng). Hiện **không** dùng để đổi mastery hay chọn bài.
+  - **Không lưu nội dung:** không có câu trả lời, văn bản người học, email, tuổi trong bảng mới. Mức gợi ý đã hiện không lưu thêm, mà suy từ `attempt_index` có sẵn.
+  - **Xuất và xóa:** `GET /api/v1/account/export` có khóa `selection_events` (không gồm `seed`, vì đó chỉ là chi tiết kỹ thuật) và `elapsed_ms`/`elapsed_capped` trong `exercise_attempts`. `POST /api/v1/account/delete` xóa `selection_events` trước `exercise_attempts`, và `scripts/purge_pilot_data.py` cũng làm vậy vì gọi chung `delete_account`.
+  - **Thời hạn lưu:** theo quy định hiện có (`DATA_RETENTION_DAYS`, mặc định 30 ngày, xóa bằng `scripts/purge_pilot_data.py` theo tài khoản). Chưa có thời hạn riêng cho log; **chủ dự án cần quyết định** có rút ngắn hay không.
+  - **Script phân tích `scripts/export_selection_log.py`** là CLI chỉ đọc, không có endpoint. Mặc định đọc DB test. `user_id` được băm HMAC-SHA256 với muối cục bộ (`SELECTION_LOG_SALT` hoặc `data/private/selection_log_salt.txt`, thư mục đã bị `.gitignore`). Script không in muối; CSV ghi vào `data/private/selection_log/`.
+  - **Quyền:** không có endpoint đọc log mới. Người học chỉ thấy log của chính mình qua trang xuất dữ liệu. Đã có test kiểm A không thấy log của B, và bài nộp của B không bị gắn vào log của A.

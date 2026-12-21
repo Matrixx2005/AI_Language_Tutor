@@ -141,3 +141,45 @@ Chi tiết, giả định và bảng số: `experiments/README.md` mục 6. Tóm
 - Nếu lỗi có gắn `document_id`, điểm thành thạo chủ đề giảm nhẹ theo hằng số cấu hình `CHAT_ANALYSIS_ERROR_WEIGHT` (mặc định `0.05`, luôn kẹp tối đa bằng nửa trọng số nhỏ nhất của bài tập `0.15 × 0.5 = 0.075`):
   `m' = m + w_chat · (0 − m)`.
 - Xóa tài khoản (`POST /account/delete`) và xuất dữ liệu (`GET /account/export`) đều bao gồm các bản ghi `error_events` từ cả hai nguồn.
+
+## Tuần 15 — Log quyết định, tín hiệu làm bài, độ chắc chắn của mastery
+
+> **Nhãn: sau đăng ký, tham số chưa hiệu chỉnh.** Không thuộc thí nghiệm đóng băng Tuần 7. Không đổi `mastery.update`, `mastery.decayed` hay `scheduler.py`. Khảo sát trước khi sửa: `docs/tuan-15/HIEN_TRANG.md`.
+
+### Log quyết định chọn bài (`selection_events`)
+
+- **Khi nào ghi:** mỗi lần `/exercises/next` chọn được bài, ghi đúng **một** dòng (`services/selection_log.record_pick`, gọi ở cuối `services/learning.next_exercise_v2`). Không chọn được bài (404) thì không ghi.
+- **Các trường:**
+  - `source = exercises_next` và `reason_code` (cùng mã trả cho trình duyệt: `review_due`, `weak_topic`, `new_topic`, `practice`);
+  - bài, chủ đề, dạng bài, cấp;
+  - `mastery_at_pick`: mastery **sau quên** của chủ đề lúc chọn. Null nếu chưa làm chủ đề đó;
+  - `candidate_count`: số bài ứng viên **trước** khi lọc theo `topic`/`type` của yêu cầu;
+  - `seed`.
+- **Gắn bài nộp (`link_attempt`):**
+  - Áp dụng cho cả `POST /exercises/{id}/attempts` và luồng thử lại `/retry-attempt`.
+  - Máy tìm lần chọn **chưa trả lời mới nhất** của **cùng người dùng**, cùng bài, trong 24 giờ, rồi ghi `attempt_id` và `answered_at`.
+  - Không khớp thì bỏ qua. Ví dụ: bài mở từ Ôn tập hay Bài hôm nay, hoặc lần thử lại thứ 2–3.
+- **An toàn:** ghi log chạy trong SAVEPOINT và bọc try/except. Log lỗi thì chỉ ghi cảnh báo `selection_log record_failed|link_failed` kèm tên lỗi, không kèm nội dung; chọn bài và nộp bài vẫn trả kết quả như cũ.
+- **Chưa ghi** cho DailyPlan và `recommend_lessons`, xem `docs/tuan-15/WEEK15_ACCEPTANCE.md`.
+
+### Tín hiệu làm bài
+
+| Tín hiệu | Cách tính | Lưu ở |
+|---|---|---|
+| `elapsed_ms` | **Máy chủ** tính: lúc nộp − `selection_events.created_at` của lần chọn khớp. Âm thì về 0. Trên 600000 ms thì lưu 600000 và `elapsed_capped = true`. Null khi không khớp | `exercise_attempts` |
+| Mức gợi ý đã hiện | `min(attempt_index − 1, 2)`, suy từ luồng thử lại Tuần 12 (sai lần 1 thì có gợi ý cấp 1, sai lần 2 thì cấp 2). **Không** thêm cột | Tính khi phân tích (`selection_log.hint_level_shown`) |
+
+Hai tín hiệu này **chưa dùng** để đổi mastery. Chúng chỉ hiện ở `scripts/export_selection_log.py`: trung vị `elapsed_ms` theo dạng bài và tỉ lệ có lần nộp lại trong 24 giờ.
+
+### Độ chắc chắn của mastery
+
+- **Công thức:** `confidence(attempts, k) = attempts / (attempts + k)`, với `k = 3` (`languages/en_personalization.yaml`).
+  - Ví dụ: 0 lần ra 0; 1 lần ra 0,25; 3 lần ra 0,5; 9 lần ra 0,75.
+  - `attempts` là `TopicMastery.attempts` (số lần làm đầu).
+  - k không hợp lệ (≤ 0, không hữu hạn, không phải số) thì `ValueError`; file cấu hình sai thì `UnknownLanguageError`.
+- **Vì sao file riêng:** `languages/en.yaml` nằm trong hash đóng băng (`scripts/eval_freeze.py`), nên tham số mới đặt trong file riêng, giống `en_week12_ext.yaml`.
+- **`/dashboard`:** mỗi chủ đề trong `mastery` có thêm `attempts`, `mastery_confidence` và `getting_familiar` (`attempts < min_topic_attempts`). Giao diện hiện **"Đang làm quen"** thay cho phần trăm khi `getting_familiar` đúng, ở trang Tiến bộ (`MasteryList`) và ở đường học trang Học.
+- **Lên cấp (thay đổi hành vi DUY NHẤT của tuần):**
+  - Một chủ đề chỉ tính là "vững" khi `m ≥ 0,75` **và** `attempts ≥ level_up.min_topic_attempts` (mặc định 3).
+  - Với trọng số hiện tại, chủ đề nào cũng cần ít nhất 3 lần làm đầu mới chạm 0,75 (mục 1.5), nên điều kiện này **hiện gần như không đổi kết quả**. Nó chỉ là lưới an toàn khi sau này đổi trọng số hoặc ngưỡng.
+  - Không có test cũ nào phải sửa: `test_level_up_suggestion_thresholds` dùng 3 lần làm mỗi chủ đề, vẫn đạt điều kiện mới. Test mới: `backend/tests/test_mastery_confidence.py`.
