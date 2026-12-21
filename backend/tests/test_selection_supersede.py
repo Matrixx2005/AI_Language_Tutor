@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-from sqlalchemy import select
 
 from app.core import limits as limits_module
 from app.models import ExerciseAttempt, SelectionEvent
