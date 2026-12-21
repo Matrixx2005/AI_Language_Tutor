@@ -30,7 +30,7 @@ def test_summarize_is_descriptive_and_labelled():
     assert "CHƯA PHẢI bằng chứng" in s["label"]
     assert s["events"] == 4 and s["users"] == 2
     weak = s["by_reason"]["weak_topic"]
-    assert weak == {"picks": 3, "answered_rate": round(2 / 3, 4), "first_try_correct_rate": 0.5, "mastery_before_mean": 0.3,
+    assert weak == {"picks": 3, "superseded": 0, "answered_rate": round(2 / 3, 4), "first_try_correct_rate": 0.5, "mastery_before_mean": 0.3,
                     "mastery_after_mean": 0.4, "mastery_pairs": 1}
     assert s["by_type"]["mcq"]["elapsed_median_ms"] == 20_000 and s["by_type"]["mcq"]["hint_use_rate"] == 0.5
     assert s["by_type"]["cloze"]["elapsed_capped"] == 1
@@ -66,3 +66,15 @@ def test_collect_and_csv_are_anonymous(client, register_and_login, db_session, m
     email = db_session.scalar(select(User.email).where(User.user_id == uid))
     assert str(uid) not in text and email not in text and "muoi-test" not in text
     assert "answer" not in text.splitlines()[0].split(",")
+
+
+def test_done_rate_excludes_superseded_unanswered_rows():
+    """Tuần 17 (A3): 5 lần tải lại rồi làm 1 lần → 4 dòng bị thay thế không vào mẫu số; tỉ lệ được làm = 1/1."""
+    rows = [_row(superseded=True) for _ in range(4)] + [_row(answered=True, first_try_correct=True)]
+    s = xs.summarize(rows)
+    assert s["by_reason"]["weak_topic"]["answered_rate"] == 1.0
+    assert s["by_reason"]["weak_topic"]["superseded"] == 4 and s["superseded_share"] == 0.8
+    # Dòng bị thay thế NHƯNG vẫn được gắn bài nộp (A2) thì vẫn tính là được làm.
+    s2 = xs.summarize([_row(superseded=True, answered=True), _row()])
+    assert s2["by_reason"]["weak_topic"]["answered_rate"] == 0.5
+    assert xs.summarize([])["superseded_share"] is None

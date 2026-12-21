@@ -9,6 +9,9 @@ NHÃN: dữ liệu hệ thống, CHƯA PHẢI bằng chứng hiệu quả học.
 Ẩn danh: user_id → HMAC-SHA256(muối cục bộ, user_id), cắt 16 ký tự hex. Muối lấy từ biến môi trường SELECTION_LOG_SALT,
 không có thì đọc/tạo data/private/selection_log_salt.txt (thư mục bị .gitignore). Muối KHÔNG BAO GIỜ được in ra.
 CSV không có email, tuổi, câu trả lời hay văn bản người học. Ghi vào data/private/selection_log/.
+
+Tuần 17 (A3): cột `superseded` = dòng bị một lần chọn mới hơn (cùng người, cùng nguồn) thay thế trước khi được làm
+(thường do tải lại trang). "Tỉ lệ được làm" KHÔNG tính dòng bị thay thế mà chưa làm vào mẫu số.
 """
 from __future__ import annotations
 
@@ -53,6 +56,8 @@ class Row:
     elapsed_ms: int | None
     elapsed_capped: bool
     used_hint: bool | None  # có lần nộp lại (attempt_index ≥ 2) trong 24 giờ sau → đã thấy gợi ý
+    superseded: bool = False  # Tuần 17: bị lần chọn mới hơn thay thế trước khi được làm
+    lesson_id: str = ""  # Tuần 17: mã bài học (dòng gợi ý / DailyPlan)
 
 
 def load_salt() -> bytes:
@@ -78,6 +83,12 @@ def _mean(values: list[float]) -> float | None:
     return round(statistics.fmean(values), 4) if values else None
 
 
+def counts_for_done_rate(r: Row) -> bool:
+    """A3: dòng có vào mẫu số "tỉ lệ được làm" không. Bị thay thế mà chưa làm → không (là bản sao do tải lại);
+    bị thay thế nhưng vẫn được gắn bài nộp (A2) → có."""
+    return r.answered or not r.superseded
+
+
 def summarize(rows: list[Row]) -> dict:
     """Hàm thuần: tóm tắt MÔ TẢ theo reason_code và theo exercise_type. Không suy diễn hiệu quả."""
     by_reason: dict[str, list[Row]] = defaultdict(list)
@@ -90,7 +101,8 @@ def summarize(rows: list[Row]) -> dict:
         answered = [r for r in rs if r.answered]
         reasons[code] = {
             "picks": len(rs),
-            "answered_rate": _rate([r.answered for r in rs]),
+            "superseded": sum(1 for r in rs if r.superseded),
+            "answered_rate": _rate([r.answered for r in rs if counts_for_done_rate(r)]),
             "first_try_correct_rate": _rate([r.first_try_correct for r in answered if r.first_try_correct is not None]),
             "mastery_before_mean": _mean([r.mastery_at_pick for r in rs if r.mastery_at_pick is not None]),
             "mastery_after_mean": _mean([r.mastery_next_pick for r in rs if r.mastery_next_pick is not None]),
@@ -106,7 +118,8 @@ def summarize(rows: list[Row]) -> dict:
             "elapsed_capped": sum(1 for r in rs if r.elapsed_capped),
             "hint_use_rate": _rate([r.used_hint for r in rs if r.used_hint is not None]),
         }
-    return {"label": LABEL, "events": len(rows), "users": len({r.user_hash for r in rows}), "by_reason": reasons, "by_type": types}
+    return {"label": LABEL, "events": len(rows), "users": len({r.user_hash for r in rows}),
+            "superseded_share": _rate([r.superseded for r in rows]), "by_reason": reasons, "by_type": types}
 
 
 def collect(db, salt: bytes) -> list[Row]:
@@ -138,7 +151,7 @@ def collect(db, salt: bytes) -> list[Row]:
             exercise_type=e.exercise_type or "", level_code=e.level_code or "", mastery_at_pick=e.mastery_at_pick,
             mastery_next_pick=nxt, candidate_count=e.candidate_count, answered=e.answered_at is not None, first_try_correct=first_ok,
             elapsed_ms=a.elapsed_ms if a is not None else None, elapsed_capped=bool(a.elapsed_capped) if a is not None else False,
-            used_hint=used_hint))
+            used_hint=used_hint, superseded=e.superseded_at is not None, lesson_id=e.lesson_id or ""))
     return rows
 
 
@@ -155,17 +168,23 @@ def write_csv(rows: list[Row], path: Path) -> None:
 def print_summary(s: dict) -> None:
     print(f"NHÃN: {s['label']}")
     print(f"Sự kiện: {s['events']} | người học (đã băm): {s['users']}")
+    print(f"% dòng bị thay thế (tải lại trang trước khi làm): {_pct(s['superseded_share'])}")
     print("\nTheo lý do chọn (reason_code):")
-    print(f"  {'reason':<12} {'chọn':>5} {'được làm':>9} {'đúng lần đầu':>13} {'mastery trước':>14} {'mastery sau':>12} {'cặp':>4}")
+    print(f"  {'reason':<12} {'chọn':>5} {'thay thế':>8} {'được làm':>9} {'đúng lần đầu':>13} {'mastery trước':>14} {'mastery sau':>12} {'cặp':>4}")
     for code, v in s["by_reason"].items():
-        print(f"  {code:<12} {v['picks']:>5} {_fmt(v['answered_rate']):>9} {_fmt(v['first_try_correct_rate']):>13} "
+        print(f"  {code:<12} {v['picks']:>5} {v['superseded']:>8} {_fmt(v['answered_rate']):>9} {_fmt(v['first_try_correct_rate']):>13} "
               f"{_fmt(v['mastery_before_mean']):>14} {_fmt(v['mastery_after_mean']):>12} {v['mastery_pairs']:>4}")
     print("\nTheo dạng bài (exercise_type):")
     print(f"  {'type':<18} {'đã làm':>7} {'trung vị ms':>12} {'n':>4} {'bị cắt':>7} {'dùng gợi ý':>11}")
     for t, v in s["by_type"].items():
         med = "-" if v["elapsed_median_ms"] is None else str(v["elapsed_median_ms"])
         print(f"  {t:<18} {v['answered']:>7} {med:>12} {v['elapsed_n']:>4} {v['elapsed_capped']:>7} {_fmt(v['hint_use_rate']):>11}")
-    print("\n'mastery sau' = mastery lúc máy chọn bài KẾ TIẾP cùng chủ đề (đã tính quên); thiếu thì để '-'.")
+    print("\n'được làm' không tính dòng bị thay thế mà chưa làm vào mẫu số.")
+    print("'mastery sau' = mastery lúc máy chọn bài KẾ TIẾP cùng chủ đề (đã tính quên); thiếu thì để '-'.")
+
+
+def _pct(v: float | None) -> str:
+    return "-" if v is None else f"{v * 100:.1f}%"
 
 
 def _fmt(v: float | None) -> str:
