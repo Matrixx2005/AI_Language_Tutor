@@ -25,6 +25,8 @@ class SelectionEvent(Base):
         CheckConstraint("mastery_at_pick IS NULL OR (mastery_at_pick >= 0 AND mastery_at_pick <= 1)", name="mastery_range"),
         Index("ix_selection_events_user_created", "user_id", "created_at"),
         Index("ix_selection_events_user_exercise_answered", "user_id", "exercise_id", "answered_at"),
+        CheckConstraint("payload_hash IS NULL OR payload_hash ~ '^[0-9a-f]{64}$'", name="payload_hash_hex"),
+        Index("ix_selection_events_user_source_created", "user_id", "source", "created_at"),
     )
 
     event_id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4, server_default=text("gen_random_uuid()"))
@@ -43,6 +45,10 @@ class SelectionEvent(Base):
     seed: Mapped[int] = mapped_column(Integer)
     attempt_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("exercise_attempts.attempt_id", ondelete="SET NULL"))
     answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Tuần 17: bị lần chọn mới hơn (cùng người, cùng nguồn) thay thế trước khi được làm → không tính vào mẫu số "tỉ lệ làm".
+    superseded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    lesson_id: Mapped[str | None] = mapped_column(String(80))  # mã bài trong đồ thị bài học (gợi ý/DailyPlan)
+    payload_hash: Mapped[str | None] = mapped_column(String(64))  # SHA-256 bộ gợi ý đã hiện (chống ghi lại khi tải lại)
 
     def __repr__(self) -> str:
         return f"SelectionEvent(event_id={self.event_id}, source={self.source!r}, reason={self.reason_code!r})"
