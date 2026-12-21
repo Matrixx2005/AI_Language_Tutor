@@ -80,4 +80,5 @@ def test_shown_sources_report_full_denominator_so_ignored_replaced_items_count()
     assert g["done_rate_all"] == 0.2  # 2/10
     assert g["done_rate"] == round(2 / 5, 4)  # loại dòng thay thế → thổi phồng lên 0,4
     text = pr.render(pr.summarize_groups(rows), pr.mastery_change([]), pr.confidence_buckets([], 3.0))
-    assert "làm(tất cả)" in text and "20.0%" in text
+    header = next(ln for ln in text.splitlines() if ln.lstrip().startswith("nguồn"))
+    assert "làm(tất cả)" in header and "20.0%" in text  # cột nằm ở dòng tiêu đề, không chỉ ở lời lưu ý
