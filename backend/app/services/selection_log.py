@@ -203,6 +203,9 @@ def link_attempt(db: Session, attempt: ExerciseAttempt, submitted_at: datetime |
     """A3 + B1: gắn bài nộp vào lần chọn CHƯA trả lời mới nhất của (CÙNG người dùng, cùng bài) trong 24 giờ.
     Tuần 17 (A2): ưu tiên dòng CHƯA bị thay thế; chỉ gắn vào dòng đã bị thay thế khi không còn dòng nào khác khớp
     (dòng đó giữ `superseded_at`: báo cáo vẫn tính nó là "được làm").
+    Tuần 17 (B4): lần nộp ĐẦU (attempt_index = 1) còn được gắn thêm vào tối đa MỘT dòng `recommendation` và MỘT dòng
+    `daily_plan` của cùng người trong 24 giờ, khớp theo bài tập hoặc theo bài học (`lesson_id` = `document_id` của bài).
+    Mỗi dòng chỉ được gắn một lần (điều kiện `answered_at IS NULL`). Thời gian làm bài chỉ lấy từ dòng `exercises_next`.
 
     Ghi `attempt_id`/`answered_at` vào sự kiện và `elapsed_ms`/`elapsed_capped` vào bài nộp. Không khớp → để null, không lỗi.
     KHÔNG commit (người gọi commit cùng bài nộp). Chạy trong SAVEPOINT: lỗi chỉ hoàn tác phần log.
@@ -211,21 +214,33 @@ def link_attempt(db: Session, attempt: ExerciseAttempt, submitted_at: datetime |
     try:
         if not table_ready(db):
             return False
+        linked = False
         with db.begin_nested():
             db.flush()
+            base = (SelectionEvent.user_id == attempt.user_id, SelectionEvent.answered_at.is_(None),
+                    SelectionEvent.created_at >= now - MATCH_WINDOW, SelectionEvent.created_at <= now)
+            order = (SelectionEvent.superseded_at.is_not(None), SelectionEvent.created_at.desc())
             event = db.scalar(
                 select(SelectionEvent)
-                .where(SelectionEvent.user_id == attempt.user_id, SelectionEvent.exercise_id == attempt.exercise_id,
-                       SelectionEvent.answered_at.is_(None), SelectionEvent.created_at >= now - MATCH_WINDOW,
-                       SelectionEvent.created_at <= now)
-                .order_by(SelectionEvent.superseded_at.is_not(None), SelectionEvent.created_at.desc())
-                .limit(1).with_for_update(skip_locked=True))
-            if event is None:
-                return False
-            event.attempt_id, event.answered_at = attempt.attempt_id, now
-            attempt.elapsed_ms, attempt.elapsed_capped = elapsed_signal(event.created_at, now)
+                .where(*base, SelectionEvent.source == "exercises_next", SelectionEvent.exercise_id == attempt.exercise_id)
+                .order_by(*order).limit(1).with_for_update(skip_locked=True))
+            if event is not None:
+                event.attempt_id, event.answered_at = attempt.attempt_id, now
+                attempt.elapsed_ms, attempt.elapsed_capped = elapsed_signal(event.created_at, now)
+                linked = True
+            if int(attempt.attempt_index or 1) == 1:
+                doc = db.scalar(select(Exercise.document_id).where(Exercise.exercise_id == attempt.exercise_id))
+                same_lesson = (SelectionEvent.exercise_id == attempt.exercise_id) | (
+                    SelectionEvent.exercise_id.is_(None) & (SelectionEvent.lesson_id == doc))
+                for source in SHOWN_SOURCES:
+                    shown = db.scalar(
+                        select(SelectionEvent).where(*base, SelectionEvent.source == source, same_lesson)
+                        .order_by(*order).limit(1).with_for_update(skip_locked=True))
+                    if shown is not None:
+                        shown.attempt_id, shown.answered_at = attempt.attempt_id, now
+                        linked = True
             db.flush()
-        return True
+        return linked
     except Exception as exc:  # A4: log hỏng không được làm hỏng việc nộp bài
         logger.warning("selection_log link_failed error=%s", type(exc).__name__)
         return False

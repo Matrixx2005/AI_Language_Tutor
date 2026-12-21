@@ -138,6 +138,59 @@ def test_daily_plan_logged_once_with_plan_step(client, register_and_login, db_se
     assert len({r.payload_hash for r in rows}) == 1
 
 
+# ---------- B4: gắn bài nộp ----------
+
+
+def _graph_ex(db_session, uid_tag):
+    from tests.test_selection_log import _ex
+
+    ex = _ex(uid_tag, doc="gram-en-a1-be-001")
+    db_session.add(ex)
+    db_session.flush()
+    return ex
+
+
+def test_attempt_links_to_next_row_and_recommendation_row(client, register_and_login, db_session, monkeypatch):
+    headers, rows, uid = _setup(client, register_and_login, db_session, monkeypatch, "shown-link@example.com", n=1)
+    assert _shown(db_session, uid, ["gram-en-a1-be-001", "gram-en-a1-articles-003"])
+    ex_id = client.get(f"{API}/exercises/next", headers=headers).json()["exercise_id"]
+    assert client.post(f"{API}/exercises/{ex_id}/attempts", headers=headers, json={"answer": {"text": "is"}}).status_code == 201
+    events = _events(db_session, uid)
+    nxt = [e for e in events if e.source == "exercises_next"]
+    rec = {e.lesson_id: e for e in events if e.source == "recommendation"}
+    assert len(nxt) == 1 and nxt[0].attempt_id is not None
+    assert rec["gram-en-a1-be-001"].attempt_id == nxt[0].attempt_id  # cùng một bài nộp gắn vào cả hai nguồn
+    assert rec["gram-en-a1-articles-003"].attempt_id is None  # bài học khác → không gắn
+
+
+def test_recommendation_row_is_linked_once_and_never_to_other_user(client, register_and_login, db_session, monkeypatch):
+    headers_a, rows, uid_a = _setup(client, register_and_login, db_session, monkeypatch, "shown-la@example.com", n=1)
+    _, _, uid_b = _setup(client, register_and_login, db_session, monkeypatch, "shown-lb@example.com", n=0)
+    assert _shown(db_session, uid_b, ["gram-en-a1-be-001"])
+    assert _shown(db_session, uid_a, ["gram-en-a1-be-001"])
+    ex_id = rows[0].exercise_id
+    for k in range(2):
+        r = client.post(f"{API}/exercises/{ex_id}/attempts", headers=headers_a, json={"answer": {"text": "is"}})
+        assert r.status_code == 201
+    mine = _rows(db_session, uid_a, "recommendation")
+    assert len(mine) == 1 and mine[0].attempt_id is not None
+    first_attempt = mine[0].attempt_id
+    db_session.expire_all()
+    assert db_session.get(SelectionEvent, mine[0].event_id).attempt_id == first_attempt  # lần nộp 2 không ghi đè
+    assert all(e.attempt_id is None for e in _rows(db_session, uid_b, "recommendation"))
+
+
+def test_retry_attempt_does_not_link_shown_rows(client, register_and_login, db_session, monkeypatch):
+    headers, rows, uid = _setup(client, register_and_login, db_session, monkeypatch, "shown-retry@example.com", n=1)
+    ex_id = rows[0].exercise_id
+    assert _shown(db_session, uid, ["gram-en-a1-be-001"])
+    client.post(f"{API}/exercises/{ex_id}/retry-attempt", headers=headers, json={"answer": {"text": "are"}, "attempt_index": 1})
+    assert _shown(db_session, uid, ["gram-en-a1-be-001", "gram-en-a1-articles-003"])  # bộ mới, có lại bài be-001
+    client.post(f"{API}/exercises/{ex_id}/retry-attempt", headers=headers, json={"answer": {"text": "is"}, "attempt_index": 2})
+    linked = [e for e in _rows(db_session, uid, "recommendation") if e.attempt_id is not None]
+    assert len(linked) == 1  # chỉ lần nộp đầu được gắn
+
+
 # ---------- B6: xuất / xóa ----------
 
 
