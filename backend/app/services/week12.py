@@ -88,6 +88,12 @@ def get_lesson_recommendations(db: Session, user: User) -> dict:
         challenges_today=0,
     )
     recs = rec_fn.recommend_lessons(state, graph, seed=seed, max_items=3)
+    # Tuần 17 (B2): ghi các gợi ý NGƯỜI HỌC THẤY; cùng bộ trong ngày thì không ghi lại. Lỗi log không làm hỏng trang.
+    selection_log.record_shown(
+        db, user_id=user.user_id, language_code=lang, source="recommendation",
+        items=[selection_log.ShownItem(reason_code=r.reason_code, lesson_id=r.lesson_id, level_code=r.level,
+                                       mastery_at_pick=mastery.get(r.lesson_id)) for r in recs],
+        candidate_count=len(graph), seed=seed, valid_lessons=frozenset(n.lesson_id for n in graph), now=now)
     statuses = rec_fn.lesson_status_map(graph, mastery, level)
 
     titles = lesson_names(lang)

@@ -680,7 +680,7 @@ def get_today_plan(db: Session, user: User) -> dict:
         has_completed_placement=has_placement,
         lesson_graph=graph,
     )
-    plan_dict = _pin_today_plan(db, user, lang, plan_date, plan.to_dict(), done_refs)
+    plan_dict = _pin_today_plan(db, user, lang, plan_date, plan.to_dict(), done_refs, seed=seed)
     learned_today = set(db.scalars(
         select(VocabProgress.word).where(VocabProgress.user_id == user.user_id, VocabProgress.language_code == lang, VocabProgress.created_at >= start)
     ))
@@ -797,7 +797,8 @@ def _visible_plan_steps(db: Session, user: User, steps: list[dict]) -> list[dict
     return out
 
 
-def _pin_today_plan(db: Session, user: User, lang: str, plan_date: str, fresh: dict, done_refs: set[str]) -> dict:
+def _pin_today_plan(db: Session, user: User, lang: str, plan_date: str, fresh: dict, done_refs: set[str],
+                    seed: int = 0) -> dict:
     """Chốt kế hoạch của ngày: lần tải đầu tiên lưu danh sách bước, các lần sau dùng lại đúng danh sách đó.
 
     Nhờ vậy bước đã làm (ví dụ thẻ từ đã học, bài đã nộp) không biến mất khỏi kế hoạch, và huy hiệu
@@ -826,6 +827,10 @@ def _pin_today_plan(db: Session, user: User, lang: str, plan_date: str, fresh: d
         db.add(snap)
         try:
             db.commit()
+            # Tuần 17 (B3): kế hoạch chốt đúng 1 lần/ngày → điểm ghi log DailyPlan không nhân đôi khi tải lại.
+            from app.services import selection_log
+
+            selection_log.record_plan_steps(db, user_id=user.user_id, language_code=lang, steps=stored, seed=seed)
         except IntegrityError:
             # Hai yêu cầu cùng lúc: yêu cầu kia đã lưu trước, dùng bản của nó.
             db.rollback()

@@ -256,7 +256,8 @@ def export_account_data(session: Session, user: User) -> dict:
             {"source": se.source, "reason_code": se.reason_code, "exercise_id": str(se.exercise_id) if se.exercise_id else None,
              "document_id": se.document_id, "exercise_type": se.exercise_type, "level_code": se.level_code,
              "mastery_at_pick": se.mastery_at_pick, "created_at": _iso(se.created_at),
-             "attempt_id": str(se.attempt_id) if se.attempt_id else None, "answered_at": _iso(se.answered_at)}
+             "attempt_id": str(se.attempt_id) if se.attempt_id else None, "answered_at": _iso(se.answered_at),
+             "lesson_id": se.lesson_id, "superseded_at": _iso(se.superseded_at)}  # Tuần 17 (B6)
             for se in selection_rows
         ],
     }
