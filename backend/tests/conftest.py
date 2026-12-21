@@ -61,6 +61,16 @@ def dirty_test_db_message(leftovers: dict[str, int], usage: list, database: str)
     return "\n".join(lines)
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _no_schema_check_on_main_db():
+    """create_app() kiểm phiên bản DB khi khởi động (app.core.startup.check_schema_revision) bằng engine của DB CHÍNH.
+    Test không được chạm DB chính → coi như đã kiểm; DB TEST được kiểm riêng trong fixture test_engine."""
+    from app.core import startup
+
+    startup._SCHEMA_CHECKED = True
+    yield
+
+
 @pytest.fixture(scope="session")
 def test_engine() -> Iterator[Engine]:
     settings = get_settings()
@@ -80,6 +90,11 @@ def test_engine() -> Iterator[Engine]:
     if not inspect(engine).has_table("users"):
         engine.dispose()
         pytest.fail("DB test chưa migrate: cd backend && alembic -x db=test upgrade head")
+    from app.core.startup import check_schema_revision
+
+    if check_schema_revision(settings, engine=engine) != "ok":  # DB test cũ → hàng loạt lỗi UndefinedColumn khó hiểu
+        engine.dispose()
+        pytest.exit("DB test chưa ở đầu chuỗi migration: cd backend && alembic -x db=test upgrade head", returncode=3)
     leftovers, usage = leftover_rows(engine)
     if leftovers:
         message = dirty_test_db_message(leftovers, usage, url.database)

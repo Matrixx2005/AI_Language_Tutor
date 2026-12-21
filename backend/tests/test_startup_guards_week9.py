@@ -71,3 +71,58 @@ def test_login_omits_access_token_in_production_body_but_sets_httponly_cookie(cl
     raw_cookies = [v for k, v in r_prod.headers.multi_items() if k.lower() == "set-cookie"]
     assert any(c.lower().startswith("alt_session=") and "httponly" in c.lower() for c in raw_cookies)
     assert any(c.lower().startswith("alt_csrf=") for c in raw_cookies)
+
+
+def test_schema_revision_status_is_pure_and_strict():
+    from app.core.startup import schema_revision_status
+
+    assert schema_revision_status({"a7e3c9d1f428"}, {"a7e3c9d1f428"}) == "ok"
+    assert schema_revision_status({"f2c8d4a6b315"}, {"a7e3c9d1f428"}) == "outdated"
+    assert schema_revision_status(set(), {"a7e3c9d1f428"}) == "missing"
+
+
+def test_schema_check_never_blocks_when_db_unreachable_and_blocks_production_when_outdated(caplog, monkeypatch):
+    import app.core.startup as startup
+
+    class _FakeConn:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def execute(self, stmt):
+            sql = str(stmt)
+
+            class _R:
+                def __init__(s, rows):
+                    s.rows = rows
+
+                def scalar(s):
+                    return "alembic_version"
+
+                def __iter__(s):
+                    return iter(s.rows)
+
+            return _R([("f2c8d4a6b315",)]) if "FROM alembic_version" in sql else _R([])
+
+    class _FakeEngine:
+        def connect(self):
+            return _FakeConn([])
+
+    monkeypatch.setattr(startup, "_SCHEMA_CHECKED", False)
+    dev = Settings(environment="development")
+    with caplog.at_level(logging.ERROR):
+        assert startup.check_schema_revision(dev, engine=_FakeEngine()) == "outdated"
+    assert "schema_mismatch" in caplog.text
+    with pytest.raises(RuntimeError, match="Từ chối khởi động production"):
+        startup.check_schema_revision(Settings(environment="production"), engine=_FakeEngine())
+
+    class _BrokenEngine:
+        def connect(self):
+            raise OSError("db down")
+
+    assert startup.check_schema_revision(Settings(environment="production"), engine=_BrokenEngine()) is None
