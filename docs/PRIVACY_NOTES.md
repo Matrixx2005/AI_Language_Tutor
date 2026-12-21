@@ -43,7 +43,7 @@ Lưu ý: người học có thể **tự gõ** thông tin cá nhân vào câu h�
 | `chat_sessions` / `chat_messages` | Toàn văn câu hỏi và câu trả lời | Chưa có thời hạn xóa tự động |
 | `exercise_attempts` / `error_events` | Câu trả lời bài tập, loại lỗi | — |
 | `topic_mastery` / `review_items` | Mức thành thạo, lịch ôn | — |
-| `selection_events` (Tuần 15, sau đăng ký) | Mỗi lần máy chọn bài: nguồn, mã lý do, mã bài/chủ đề/dạng/cấp, mastery lúc chọn, số bài ứng viên, seed, `attempt_id` và thời điểm trả lời khi người học nộp bài | **Không** lưu câu trả lời hay văn bản người học gõ. Có trong xuất dữ liệu (trừ `seed`), xóa theo tài khoản |
+| `selection_events` (Tuần 15 + 17, sau đăng ký) | Mỗi lần máy chọn bài, hiện gợi ý bài học, hoặc xếp bài vào DailyPlan: nguồn, mã lý do, mã bài/chủ đề/dạng/cấp, `lesson_id` (mã bài học trong đồ thị), mastery lúc chọn, số ứng viên, seed, `superseded_at` (bị lần chọn mới thay thế), `payload_hash` (SHA-256 của bộ gợi ý, chống ghi trùng), `attempt_id` và thời điểm trả lời | **Không** lưu câu trả lời hay văn bản người học gõ. Xuất dữ liệu có `lesson_id` và `superseded_at`, **không** có `seed` và `payload_hash`. Xóa tài khoản xóa hết |
 | `exercise_attempts.elapsed_ms` / `elapsed_capped` (Tuần 15) | Thời gian làm bài do **máy chủ** tính (lúc nộp − lúc chọn), tối đa 10 phút | Không nhận số thời gian từ trình duyệt |
 | `feedback` (Tuần 7B) | 👍/👎, bình luận ≤ 300 ký tự (email và dãy số dài **bị che trước khi lưu**), chế độ RAG/dạng bài | Không lưu nội dung câu trả lời được đánh giá (chỉ tham chiếu id) |
 | `llm_usage` | Thời điểm, mục đích, model, số token, `user_id` | **Không** lưu nội dung |
@@ -91,3 +91,19 @@ Trang duyệt bài cần cờ `EXERCISE_ADMIN_ENABLED` **và** email nằm trong
   - **Thời hạn lưu:** theo quy định hiện có (`DATA_RETENTION_DAYS`, mặc định 30 ngày, xóa bằng `scripts/purge_pilot_data.py` theo tài khoản). Chưa có thời hạn riêng cho log; **chủ dự án cần quyết định** có rút ngắn hay không.
   - **Script phân tích `scripts/export_selection_log.py`** là CLI chỉ đọc, không có endpoint. Mặc định đọc DB test. `user_id` được băm HMAC-SHA256 với muối cục bộ (`SELECTION_LOG_SALT` hoặc `data/private/selection_log_salt.txt`, thư mục đã bị `.gitignore`). Script không in muối; CSV ghi vào `data/private/selection_log/`.
   - **Quyền:** không có endpoint đọc log mới. Người học chỉ thấy log của chính mình qua trang xuất dữ liệu. Đã có test kiểm A không thấy log của B, và bài nộp của B không bị gắn vào log của A.
+- **Bổ sung Tuần 17 (sau đăng ký, không gọi LLM):**
+  - **Cột mới trong `selection_events`:**
+    - `superseded_at`: thời điểm dòng bị thay thế.
+    - `lesson_id`: mã bài học, phải có trong đồ thị bài học.
+    - `payload_hash`: mã băm của danh sách mã bài và mã lý do, không chứa thông tin người học.
+    - Không có cột văn bản tự do.
+  - **Nguồn mới:** `recommendation` (gợi ý hiện ở trang Học) và `daily_plan` (bước bài tập của "Bài hôm nay").
+  - **Xuất và xóa:**
+    - Xuất dữ liệu thêm `lesson_id` và `superseded_at`, không có `payload_hash` và `seed`.
+    - Xóa tài khoản vẫn xóa mọi dòng `selection_events` của người đó, và giữ nguyên dữ liệu người khác.
+    - Test chứng minh: `backend/tests/test_selection_shown.py::test_export_and_delete_cover_shown_rows`.
+  - **Báo cáo `scripts/personalization_report.py`:**
+    - CLI, giao dịch READ ONLY, mặc định đọc DB test.
+    - Không in `user_id` hay email. Người học được đếm qua HMAC với muối ngẫu nhiên tạo mới mỗi lần chạy, không lưu và không in.
+    - Nhóm dưới 5 người chỉ in số người kèm câu "quá ít, không đọc".
+    - Test chứng minh: `backend/tests/test_personalization_report.py`.

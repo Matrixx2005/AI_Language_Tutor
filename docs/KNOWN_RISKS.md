@@ -210,3 +210,16 @@ Sau đăng ký – sản phẩm, KHÔNG thuộc thí nghiệm. `eval_freeze.py -
 | **Mã mới chạy trên DB chưa migrate thì hỏng nộp bài:** model `ExerciseAttempt` có hai cột `elapsed_*`, nên DB thiếu cột thì mọi lần lưu hay đọc bài làm đều báo `UndefinedColumn`. **Đã xảy ra thật ngày 2026-12-21**: nộp bài ở "Bài hôm nay" bị lỗi, vì máy chủ đang chạy mã mới trên DB chính còn ở `d5a2b8c4e617` | Đã chạy `alembic upgrade head` trên DB chính (được chủ dự án đồng ý), giờ ở `f2c8d4a6b315`. Bảng `selection_events` có kiểm bảng tồn tại, nhưng cột thì không. **Mỗi lần cập nhật mã phải chạy `alembic upgrade head` trước khi khởi động lại máy chủ** |
 | **Tham số đặt tay:** `confidence_k = 3`, `min_topic_attempts = 3` (`languages/en_personalization.yaml`), chưa hiệu chỉnh | Với trọng số hiện tại, một chủ đề cần **ít nhất 3 lần làm đầu** mới chạm 0,75 (dạng dịch là nhanh nhất). Vì vậy điều kiện C2 hiện **gần như không đổi kết quả** lên cấp, chỉ là lưới an toàn khi sau này đổi trọng số hay ngưỡng |
 | Log chọn bài **chưa phải bằng chứng hiệu quả học**: không có nhóm đối chứng, lý do chọn phụ thuộc trạng thái người học (nhiễu do chọn lọc) | Mọi đầu ra của script mang nhãn này. Cần kế hoạch pilot có nhóm đối chứng trước khi kết luận |
+
+## Tuần 17 (2026-12-22, sau đăng ký — log sạch hơn, gợi ý và DailyPlan)
+
+| Rủi ro | Hiện trạng / cách xử lý |
+|---|---|
+| **Dòng log trùng khi tải lại trang** (Tuần 15: 8 lần chọn → 6 dòng "chưa làm") | Đã xử lý: lần chọn mới đánh dấu `superseded_at` cho dòng cũ, và báo cáo loại các dòng này khỏi mẫu số `done_rate` của `exercises_next`. Dòng cũ trên DB chính (trước migration) **không** được đánh dấu bù |
+| **`elapsed_ms` nhiễu** (người học bỏ tab, mở bài trong tab khác) | Vẫn còn. Đã cắt ở 10 phút và chỉ lấy từ dòng `exercises_next`. Chỉ ghi nhận, không dùng cho mastery. Đọc trung vị, không đọc trung bình |
+| **Lệch tỉ lệ làm ở gợi ý/DailyPlan:** bộ gợi ý chỉ đổi sau khi người học làm việc khác, nên loại dòng bị thay thế khỏi mẫu số sẽ loại đúng gợi ý bị phớt lờ | Đã xử lý: thêm `done_rate_all` (mẫu số đủ) và cột "làm(tất cả)". Với nguồn `recommendation`/`daily_plan` phải đọc cột này |
+| **`record_plan_steps` chỉ ghi lúc tạo snapshot:** nếu ghi log lỗi đúng lúc đó, ngày đó mất log DailyPlan và **không ghi lại** | Chấp nhận. Lỗi log không làm hỏng trang, có cảnh báo `selection_log plan_failed` / `shown_failed` trong log. Số ngày bị thiếu cần đếm khi phân tích |
+| **Hai yêu cầu đồng thời** có thể ghi hai bộ gợi ý giống nhau (kiểm mã băm không khóa) | Hiếm. Gộp được theo `payload_hash` khi phân tích |
+| **Gắn bài nộp vào gợi ý không chứng minh quan hệ nhân quả** | Ghi trong `docs/PERSONALIZATION.md`. Cần nhóm đối chứng trước khi kết luận |
+| **Tham số mastery vẫn đặt tay, chưa hiệu chỉnh** | Không đổi trong tuần này. Đề xuất cách làm và ngưỡng dữ liệu ở `docs/tuan-17/KE_HOACH_HIEU_CHINH.md` |
+| **Mã mới trên DB chính chưa migrate** | Từ Tuần 17, `check_schema_revision` từ chối khởi động ở production khi DB lệch head, và chỉ cảnh báo ở development. DB chính **chưa** được nâng lên `b8d4f2a6c519` |

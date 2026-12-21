@@ -183,3 +183,61 @@ Hai tín hiệu này **chưa dùng** để đổi mastery. Chúng chỉ hiện �
   - Một chủ đề chỉ tính là "vững" khi `m ≥ 0,75` **và** `attempts ≥ level_up.min_topic_attempts` (mặc định 3).
   - Với trọng số hiện tại, chủ đề nào cũng cần ít nhất 3 lần làm đầu mới chạm 0,75 (mục 1.5), nên điều kiện này **hiện gần như không đổi kết quả**. Nó chỉ là lưới an toàn khi sau này đổi trọng số hoặc ngưỡng.
   - Không có test cũ nào phải sửa: `test_level_up_suggestion_thresholds` dùng 3 lần làm mỗi chủ đề, vẫn đạt điều kiện mới. Test mới: `backend/tests/test_mastery_confidence.py`.
+
+## Tuần 17 — Log sạch hơn: dòng bị thay thế, gợi ý bài, DailyPlan
+
+Nhãn: **sau đăng ký, tham số chưa hiệu chỉnh.** Tuần này không đổi mastery, lịch ôn, cách chọn bài hay bất kỳ tham số nào. Chỉ đổi phần **ghi log** và **báo cáo**. Migration: `b8d4f2a6c519`.
+
+### Dòng bị thay thế (`superseded_at`)
+
+**Vì sao cần:** mỗi lần tải lại trang, máy chọn lại đúng bài cũ và ghi thêm một dòng. Khảo sát trên DB test: 8 lần chọn sinh ra 6 dòng "chưa làm", dù người học đã làm cả hai bài.
+
+**Quy tắc:** khi ghi một lần chọn mới, đánh dấu `superseded_at` cho các dòng cũ thỏa **tất cả** điều kiện sau:
+- cùng người;
+- cùng nguồn;
+- chưa trả lời;
+- chưa bị đánh dấu;
+- tạo trong vòng 24 giờ;
+- người học **chưa nộp** bài đó kể từ lúc dòng được tạo.
+
+Không xóa dòng nào.
+
+**Khi gắn bài nộp:** ưu tiên dòng chưa bị thay thế. Nếu dòng khớp duy nhất là dòng đã bị thay thế thì vẫn gắn vào dòng đó, và dòng giữ nguyên dấu `superseded_at`.
+
+### Log gợi ý bài học và DailyPlan
+
+**Gợi ý (`source='recommendation'`)**
+- Ghi khi `GET /learn/recommendations` trả về: mỗi gợi ý một dòng, gồm `lesson_id`, `reason_code` và `payload_hash`.
+- `payload_hash` là SHA-256 của danh sách (`lesson_id`, `reason_code`) đã sắp xếp.
+- Không ghi lại nếu lần ghi **gần nhất** của người đó trong **ngày địa phương** (`USER_TIMEZONE`) có cùng mã băm. Vì vậy tải lại trang không sinh dòng mới.
+- Ví dụ A → B → A trong cùng một ngày: lần thứ ba vẫn được ghi, vì lần gần nhất là B.
+- `lesson_id` phải có trong đồ thị bài học, nếu không thì bỏ **cả** lần ghi.
+
+**DailyPlan (`source='daily_plan'`)**
+- Ghi đúng một lần, lúc chốt kế hoạch trong ngày (`daily_plan_snapshots`), với `reason_code='plan_step'`. Kế hoạch không có mã lý do riêng nên dùng mã chung này, không đặt thêm mã khác.
+- Chỉ ghi các bước trỏ tới bài tập. Bỏ qua chính tả, từ mới và thẻ ôn từ vựng.
+- `candidate_count` là số bước của kế hoạch.
+
+**`mastery_at_pick`**
+- Ở dòng gợi ý và DailyPlan: là số đang lưu, **chưa tính quên**.
+- Ở dòng `exercises_next`: đã tính quên.
+- Khi so sánh phải tách theo nguồn.
+
+### Gắn bài nộp vào nhiều nguồn
+
+- Dòng `exercises_next` khớp theo bài tập. Thời gian làm bài (`elapsed_ms`) **chỉ** lấy từ dòng này.
+- Lần nộp **đầu** (`attempt_index = 1`) còn được gắn vào tối đa một dòng `recommendation` và một dòng `daily_plan` của cùng người trong 24 giờ. Khớp theo bài tập, hoặc theo bài học (`lesson_id` = `document_id` của bài).
+- Vì vậy một bài nộp có thể nằm ở cả dòng `exercises_next` lẫn dòng gợi ý, và các dòng này không ghi đè nhau.
+- Mỗi dòng chỉ được gắn một lần. Lần nộp lại (thử lại) không gắn thêm dòng gợi ý nào.
+- Gắn được **không** có nghĩa là người học làm bài *vì* gợi ý.
+
+### Hai cách đọc "tỉ lệ được làm"
+
+| Chỉ số | Mẫu số | Đọc cho nguồn | Lý do |
+|---|---|---|---|
+| `done_rate` ("được làm") | Bỏ dòng bị thay thế mà chưa làm | `exercises_next` | Ở nguồn này, dòng bị thay thế là bản sao do tải lại trang |
+| `done_rate_all` ("làm(tất cả)") | Mọi dòng | `recommendation`, `daily_plan` | Bộ gợi ý chỉ đổi sau khi người học làm việc khác. Nếu bỏ dòng bị thay thế, ta bỏ đúng những gợi ý bị phớt lờ, và tỉ lệ bị thổi phồng |
+
+Cả hai cột đều có trong `scripts/personalization_report.py` (tách theo nguồn × lý do, chỉ đọc, che nhóm dưới 5 người). `scripts/export_selection_log.py` gộp theo lý do và chỉ có `done_rate`, kèm lưu ý này.
+
+Kế hoạch hiệu chỉnh (mới là đề xuất): `docs/tuan-17/KE_HOACH_HIEU_CHINH.md`.
