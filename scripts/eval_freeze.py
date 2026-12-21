@@ -50,6 +50,7 @@ POST_REGISTRATION_OFF = {
     "weakness_report_enabled": False,
     "weekly_letter_enabled": False,
     "adaptive_placement": False,
+    "tutor_pilot_jev": "off",  # Tuần 16: pilot Gia sư không bao giờ chạy trong đường đánh giá
 }
 SNAPSHOT_KEYS = ["llm_model_id", "llm_max_output_tokens", "llm_timeout_seconds", "rag_top_k", "rag_rrf_k", "rag_candidates",
                  "embedding_model", "embedding_model_revision", *EVAL_OVERRIDES]

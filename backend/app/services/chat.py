@@ -48,7 +48,7 @@ from app.retrieval.auto import AutoChoice, choose_rag_mode
 from app.retrieval.citations import check_citations, format_context
 from app.retrieval.corpus import load_lessons
 from app.retrieval.extended import format_vocab_data_block, lookup_vocab_support
-from app.services import learning
+from app.services import learning, tutor_pilot
 from app.retrieval.confidence import dense_top_score
 from app.retrieval.hybrid import HybridRetriever
 from app.retrieval.jev import JevError, get_lesson_picker
@@ -467,17 +467,24 @@ def _retrieve(rag: _RagRequest, query: str, language_code: str, level_code: str,
     return retriever.search(query, language_code, settings.rag_top_k, level)
 
 
-def _lessons_from_jev(rag: _RagRequest, query: str, language_code: str, age_group: str) -> list[RetrievedDoc] | None:
-    """Bài học do Jev chọn; [] = không bài nào khớp; None = không hỏi được, dùng cách cũ.
-    Chỉ gửi câu hỏi (đã che PII) của người lớn: chưa rõ quy định về tuổi của TypeSafe nên không gửi câu của trẻ em, thiếu niên."""
+def _lessons_from_jev(rag: _RagRequest, query: str, language_code: str, age_group: str, *, pilot_mode: str = "off",
+                      pilot_salt: str = "", message_id: uuid.UUID | None = None) -> tuple[list[RetrievedDoc] | None, str, str | None]:
+    """(bài học, jev_outcome, pilot_arm). Bài học: danh sách Jev chọn; [] = không bài nào khớp; None = không hỏi được → cách cũ.
+    Chỉ gửi câu hỏi (đã che PII) của người lớn: chưa rõ quy định về tuổi của TypeSafe nên không gửi câu của trẻ em, thiếu niên.
+    Tuần 16 (pilot): chỉ câu ĐỦ ĐIỀU KIỆN hỏi Jev (người lớn, máy tự chọn cần Jev, có key) mới được chia nhánh;
+    nhánh `control` không hỏi Jev và đi đúng đường cũ."""
     picker = get_lesson_picker() if rag.ask_jev and age_group == "adult" else None
     if picker is None:
-        return None
+        return None, "not_asked", None
+    arm = tutor_pilot.assign_arm(pilot_mode, message_id, pilot_salt) if message_id is not None else None
+    if arm == "control":
+        return None, "not_asked", arm
     try:
-        return picker.find_lessons(redact_pii(query), language_code)
+        docs = picker.find_lessons(redact_pii(query), language_code)
     except JevError as exc:
         logger.warning("chat jev_fallback reason=%s", exc)
-        return None
+        return None, "error", arm
+    return docs, ("used" if docs else "empty"), arm
 
 
 def _learner_context_block(db: Session, user: User, language_code: str, settings) -> tuple[str, bool]:
@@ -519,7 +526,9 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
 
     # 1) Lưu tin người dùng và commit TRƯỚC khi gọi LLM. KHÔNG refresh ở đây: refresh mở transaction
     #    mới và giữ kết nối DB suốt thời gian chờ LLM (có thể tới LLM_TIMEOUT_SECONDS).
-    user_row = ChatMessageRow(session_id=chat_id, language_code=language_code, role="user", content=content)
+    # Mã tin nhắn tạo sẵn ở đây (không đọc lại sau commit: đọc thuộc tính đã hết hạn sẽ mở giao dịch trong lúc chờ LLM).
+    user_message_id = uuid.uuid4()
+    user_row = ChatMessageRow(message_id=user_message_id, session_id=chat_id, language_code=language_code, role="user", content=content)
     db.add(user_row)
     if chat.title is None:
         chat.title = " ".join(content.split())[:TITLE_LENGTH]
@@ -528,10 +537,15 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     # 1b) Truy xuất (RAG) — sau commit, không có transaction nào mở. Lỗi hạ tầng (Qdrant, model, chưa có
     #     index) → hạ cấp về llm_only, đánh dấu rag_fallback để giao diện báo người dùng; chat không chết.
     effective_mode, fallback, docs = "llm_only", False, []
+    jev_outcome, pilot_arm, jev_docs = "not_asked", None, None
+    if not (attempt_docs and rag.mode != "llm_only"):
+        salt = settings.tutor_pilot_salt.get_secret_value() if settings.tutor_pilot_salt else ""
+        jev_docs, jev_outcome, pilot_arm = _lessons_from_jev(rag, content, language_code, age_group, pilot_mode=settings.tutor_pilot_jev,
+                                                            pilot_salt=salt, message_id=user_message_id)
     if attempt_docs and rag.mode != "llm_only":
         # Hỏi về một bài làm: tài liệu là đúng bài học nguồn của bài đó (không truy xuất ngẫu nhiên).
         docs, effective_mode = attempt_docs, rag.mode
-    elif (jev_docs := _lessons_from_jev(rag, content, language_code, age_group)) is not None:
+    elif jev_docs is not None:
         docs, effective_mode = jev_docs, "jev" if jev_docs else "llm_only"
     elif rag.mode != "llm_only":
         try:
@@ -614,7 +628,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
             # bằng `service_busy` thay vì tiếp tục đập vào API (theo phút ≤ 60s; hết hạn mức ngày lâu hơn).
             limits.llm_cooldown.block(cooldown)
         _save_error_turn(db, chat, chat_id, language_code, error.code, model_id=fake_prefix or None,
-                         rag_mode=effective_mode, rag_fallback=fallback)
+                         rag_mode=effective_mode, rag_fallback=fallback, pilot_arm=pilot_arm, jev_outcome=jev_outcome)
         logger.warning(
             "chat llm_error session=%s code=%s history_messages=%d message_chars=%d",
             chat_id, error.code, len(history), len(content),
@@ -624,7 +638,7 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
         # Lỗi ngoài dự kiến (lỗi lập trình, provider ném lỗi lạ): giữ lịch sử nhất quán rồi ném lại để
         # trả 500 theo định dạng lỗi chung. Chỉ log tên lớp lỗi: thông điệp có thể chứa nội dung.
         _save_error_turn(db, chat, chat_id, language_code, INTERNAL_ERROR, model_id=fake_prefix or None,
-                         rag_mode=effective_mode, rag_fallback=fallback)
+                         rag_mode=effective_mode, rag_fallback=fallback, pilot_arm=pilot_arm, jev_outcome=jev_outcome)
         logger.error(
             "chat internal_error session=%s exc_type=%s history_messages=%d message_chars=%d",
             chat_id, type(exc).__name__, len(history), len(content),
@@ -733,6 +747,8 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
         output_tokens=result.output_tokens,
         latency_ms=result.latency_ms,
         truncated=result.truncated,
+        pilot_arm=pilot_arm,
+        jev_outcome=jev_outcome,
     )
     db.add(assistant_row)
     chat.updated_at = _now_marker()
@@ -750,23 +766,23 @@ def _process_turn(db: Session, llm: LLMService, user: User, chat: ChatSession, c
     logger.info(
         "chat ok session=%s tutor_mode=%s analysis_unstructured=%s history_messages=%d message_chars=%d reply_chars=%d latency_ms=%d "
         "in_tokens=%s out_tokens=%s truncated=%s rag_mode=%s rag_fallback=%s low_confidence=%s rewrite=%s sources=%d "
-        "citations_valid=%d citations_invalid=%d",
+        "citations_valid=%d citations_invalid=%d jev=%s pilot_arm=%s",
         chat_id, tutor_mode, analysis_unstructured, len(history), len(content), len(result.text), result.latency_ms,
         result.input_tokens, result.output_tokens, result.truncated, effective_mode, fallback, low_confidence, rag.rewrite_status, len(docs),
-        len(citations["valid"]) if citations else 0, len(citations["invalid"]) if citations else 0,
+        len(citations["valid"]) if citations else 0, len(citations["invalid"]) if citations else 0, jev_outcome, pilot_arm,
     )
     return user_row, assistant_row
 
 
 def _save_error_turn(
     db: Session, chat: ChatSession, chat_id: uuid.UUID, language_code: str, code: str, *, model_id: str | None = None,
-    rag_mode: str | None = None, rag_fallback: bool = False,
+    rag_mode: str | None = None, rag_fallback: bool = False, pilot_arm: str | None = None, jev_outcome: str | None = None,
 ) -> None:
     db.add(
         ChatMessageRow(
             session_id=chat_id, language_code=language_code, role="assistant",
             content="", status="error", error_code=code, model_id=model_id,
-            rag_mode=rag_mode, rag_fallback=rag_fallback,
+            rag_mode=rag_mode, rag_fallback=rag_fallback, pilot_arm=pilot_arm, jev_outcome=jev_outcome,
         )
     )
     chat.updated_at = _now_marker()

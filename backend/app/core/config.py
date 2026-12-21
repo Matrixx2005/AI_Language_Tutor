@@ -6,7 +6,7 @@ from typing import Literal
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
@@ -157,7 +157,19 @@ class Settings(BaseSettings):
     adaptive_placement: bool = False
     report_per_minute: int = Field(default=30, ge=0, le=1000)
     exercise_independent_check: bool = True  # script sinh: LLM giải bài không kèm đáp án để đối chiếu
+    # Tuần 16 (sau đăng ký — pilot Gia sư, docs/tuan-16/KE_HOACH_PILOT_GIA_SU.md). Đường eval luôn ép "off".
+    # off = như cũ; split = chia 50/50 theo từng câu hỏi (cần TUTOR_PILOT_SALT); jev / control = ép một nhánh (chạy thử, dừng khẩn).
+    tutor_pilot_jev: Literal["off", "split", "jev", "control"] = "off"
+    tutor_pilot_salt: SecretStr | None = None
     qdrant_timeout_seconds: int = Field(default=5, ge=1, le=60)
+
+    @model_validator(mode="after")
+    def _pilot_needs_salt(self) -> "Settings":
+        # Không có muối thì người vận hành đoán được nhánh của từng câu (băm công khai) → không cho khởi động ở chế độ split.
+        salt = self.tutor_pilot_salt.get_secret_value().strip() if self.tutor_pilot_salt else ""
+        if self.tutor_pilot_jev == "split" and len(salt) < 16:
+            raise ValueError("TUTOR_PILOT_JEV=split cần TUTOR_PILOT_SALT (ít nhất 16 ký tự ngẫu nhiên)")
+        return self
 
     @field_validator("rag_min_confidence", mode="before")
     @classmethod

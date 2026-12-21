@@ -119,7 +119,10 @@ def export_account_data(session: Session, user: User) -> dict:
             "title": cs.title,
             "language_code": cs.language_code,
             "created_at": _iso(cs.created_at),
-            "messages": [{"role": m.role, "content": m.content, "status": m.status, "created_at": _iso(m.created_at)} for m in msgs],
+            "messages": [{"role": m.role, "content": m.content, "status": m.status, "created_at": _iso(m.created_at),
+                          # Tuần 16: nhánh pilot Gia sư và kết quả hỏi Jev là dữ liệu của chính người này → có trong bản xuất
+                          **({"pilot_arm": m.pilot_arm} if m.pilot_arm else {}),
+                          **({"jev_outcome": m.jev_outcome} if m.jev_outcome else {})} for m in msgs],
         })
     attempts = list(session.scalars(select(ExerciseAttempt).where(ExerciseAttempt.user_id == uid).order_by(ExerciseAttempt.created_at.asc())))
     errors = list(session.scalars(select(ErrorEvent).where(ErrorEvent.user_id == uid).order_by(ErrorEvent.created_at.asc())))
