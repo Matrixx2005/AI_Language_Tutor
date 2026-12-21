@@ -28,7 +28,7 @@ Ngày: 2026-12-21. Nhánh `feat/jev-buoc-7`, chỉ commit, không push.
 
 ## Số test và build (chạy thật)
 
-- **pytest đầy đủ** (`LLM_PROVIDER=fake`, DB test): **1848 đạt, 9 bỏ qua, 0 hỏng** (332,82 giây). 9 test bỏ qua là các test cần dịch vụ ngoài, giống những lần chạy trước.
+- **pytest đầy đủ** (`LLM_PROVIDER=fake`, DB test): **1848 đạt, 9 bỏ qua, 0 hỏng** (332,82 giây). Số test bỏ qua (9) giống lần chạy đầy đủ trước Tuần 15; chưa xem lý do bỏ qua của từng test.
 - **Frontend `node --test`:** 117/117 đạt.
 - **Vitest:** 31 file, 210/210 đạt.
 - **`tsc -b` + `vite build`:** không lỗi. Gói chính `index` 153,92 kB, `vendor` 261,57 kB.
