@@ -330,11 +330,22 @@ export interface Dashboard {
   first_attempts: number
   total_attempts: number
   stars: number
-  mastery: { document_id: string; title: string; level: string; mastery: number }[]
+  mastery: MasteryItem[]
   top_errors: { error_type: string; name_vi: string; count: number }[]
   review: ReviewSummary
   level_suggestion: LevelSuggestion | null
   recent_attempts: { attempt_id: string; exercise_type: string; document_id: string; grading_status: string; is_correct: boolean | null; created_at: string }[]
+}
+
+/** Tuần 15 (C3): attempts/mastery_confidence/getting_familiar do máy chủ tính (máy chủ cũ có thể chưa gửi). */
+export interface MasteryItem {
+  document_id: string
+  title: string
+  level: string
+  mastery: number
+  attempts?: number
+  mastery_confidence?: number
+  getting_familiar?: boolean
 }
 
 export interface ErrorSummary {

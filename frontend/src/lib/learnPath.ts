@@ -7,7 +7,8 @@ export const MASTERED_AT = 0.75
 /** done: đã nắm; suggested: hệ thống gợi ý; learning: đã làm, chưa nắm; later: nên học sau (KHÔNG khóa); todo: chưa học. */
 export type PathStatus = 'done' | 'suggested' | 'learning' | 'later' | 'todo'
 
-export interface PathItem { id: string; title: string; mastery: number | null; status: PathStatus }
+/** `familiar`: Tuần 15 — chủ đề làm quá ít bài, hiện "Đang làm quen" thay cho phần trăm. */
+export interface PathItem { id: string; title: string; mastery: number | null; status: PathStatus; familiar?: boolean }
 export interface PathLevel { level: string; items: PathItem[]; done: number }
 
 export const PATH_STATUS_TEXT: Record<PathStatus, string> = {
@@ -26,6 +27,7 @@ export function buildLearnPath(
   levelOrder: string[] = [],
 ): PathLevel[] {
   const m = new Map(mastery.map((x) => [x.document_id, x.mastery]))
+  const familiar = new Set(mastery.filter((x) => x.getting_familiar === true).map((x) => x.document_id))
   const suggested = new Set(recommendations.map((r) => r.lesson_id))
   // Không có danh mục bài (API ngôn ngữ lỗi) → dựng tạm từ mastery để vẫn chọn được chủ điểm đã học.
   const source: LessonInfo[] = lessons.length > 0 ? lessons : mastery.map((x) => ({ document_id: x.document_id, title: x.title, level: x.level }))
@@ -39,7 +41,7 @@ export function buildLearnPath(
     else if (statuses[l.document_id] === 'locked') status = 'later'
     else status = 'todo'
     const list = byLevel.get(l.level) ?? []
-    list.push({ id: l.document_id, title: l.title, mastery: value, status })
+    list.push({ id: l.document_id, title: l.title, mastery: value, status, ...(familiar.has(l.document_id) ? { familiar: true } : {}) })
     byLevel.set(l.level, list)
   }
   const order = [...levelOrder.filter((lv) => byLevel.has(lv)), ...[...byLevel.keys()].filter((lv) => !levelOrder.includes(lv)).sort()]

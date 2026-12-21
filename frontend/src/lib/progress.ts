@@ -14,6 +14,11 @@ export function masteryLabel(m: number): { label: string; tone: 'wrong' | 'warni
   return { label: tr('Vững'), tone: 'correct' }
 }
 
+/** Tuần 15 (C3): chủ đề làm quá ít bài → hiện "Đang làm quen" thay cho phần trăm. Máy chủ quyết định (ngưỡng ở cấu hình). */
+export function isGettingFamiliar(item: { getting_familiar?: boolean } | null | undefined): boolean {
+  return item?.getting_familiar === true
+}
+
 /** Chiều cao cột (0..max) cho biểu đồ hoạt động; cột có giá trị > 0 luôn cao ít nhất 2 đơn vị để còn thấy. */
 export function barHeights(values: number[], max: number): number[] {
   const top = Math.max(1, ...values)

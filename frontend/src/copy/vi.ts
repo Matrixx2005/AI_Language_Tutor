@@ -42,4 +42,7 @@ export const COPY = {
   LISTEN_PLAY: tr('Nghe câu tiếng Anh'),
   LISTEN_NO_VOICE: tr('Trình duyệt chưa có giọng đọc tiếng Anh — mình hiện chữ để bạn chọn nhé:'),
   KIDS_TOPICS_HEADING: tr('Chủ đề khám phá'),
+  // Tuần 15 (C3): chủ đề mới làm ít bài → chưa đủ bằng chứng để nói phần trăm
+  MASTERY_GETTING_FAMILIAR: tr('Đang làm quen'),
+  MASTERY_GETTING_FAMILIAR_HINT: tr('Làm thêm vài bài để biết bạn nắm chủ đề này tới đâu.'),
 } as const

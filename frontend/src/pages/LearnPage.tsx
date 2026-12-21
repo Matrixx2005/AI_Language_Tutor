@@ -19,6 +19,7 @@ import { GoalRing } from '../components/learn/GoalRing'
 import { ShortcutRow } from '../components/learn/ShortcutRow'
 import { TipCard } from '../components/learn/TipCard'
 import { BrickCard } from '../components/ui'
+import { COPY } from '../copy/vi'
 import { useIdle } from '../hooks/useIdle'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { useMediaQuery } from '../hooks/useMediaQuery'
@@ -199,7 +200,11 @@ export function LearnPage() {
                         {PATH_STATUS_TEXT[item.status]}
                       </span>
                     </div>
-                    {item.mastery != null && <p className="text-xs font-bold text-[var(--base-muted)]">{tr('Nắm được {0}%', Math.round(item.mastery * 100))}</p>}
+                    {item.mastery != null && (
+                      <p className="text-xs font-bold text-[var(--base-muted)]">
+                        {item.familiar ? COPY.MASTERY_GETTING_FAMILIAR : tr('Nắm được {0}%', Math.round(item.mastery * 100))}
+                      </p>
+                    )}
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"

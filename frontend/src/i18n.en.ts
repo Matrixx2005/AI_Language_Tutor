@@ -1065,4 +1065,6 @@ export const EN: Record<string, string> = {
   "{0} câu đã làm · {1}/7 ngày có học · chuỗi {2} ngày": "{0} exercises done · studied {1}/7 days · {2}-day streak",
   "Chế độ tối": "Dark mode",
   "Nền tối, dịu mắt khi học buổi tối. Chỉ lưu trên thiết bị này.": "A dark background that is easier on the eyes at night. Saved on this device only.",
+  "Đang làm quen": "Getting familiar",
+  "Làm thêm vài bài để biết bạn nắm chủ đề này tới đâu.": "Do a few more exercises to see how well you know this topic.",
 }

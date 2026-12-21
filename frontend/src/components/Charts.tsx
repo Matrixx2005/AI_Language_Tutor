@@ -2,7 +2,9 @@
  * Biểu đồ gọn bằng SVG/CSS (Tuần 7A). Mỗi biểu đồ có nhãn chữ và BẢNG thay thế cho trình đọc màn hình —
  * không chỉ dựa vào màu (cột "đúng" có hoa văn sọc khác cột "đã làm").
  */
-import { barHeights, masteryLabel, percent, safeLessonTitle, shortDate } from '../lib/progress'
+import { barHeights, isGettingFamiliar, masteryLabel, percent, safeLessonTitle, shortDate } from '../lib/progress'
+import { COPY } from '../copy/vi'
+import type { MasteryItem } from '../types'
 import { tr } from '../i18n.ts'
 
 export function ActivityChart({ data }: { data: { date: string; attempts: number; correct: number }[] }) {
@@ -44,10 +46,21 @@ export function ActivityChart({ data }: { data: { date: string; attempts: number
   )
 }
 
-export function MasteryList({ items }: { items: { document_id: string; title: string; level: string; mastery: number }[] }) {
+export function MasteryList({ items }: { items: MasteryItem[] }) {
   return (
     <ul className="space-y-3" aria-label={tr('Mức thành thạo theo chủ đề')}>
       {items.map((m) => {
+        if (isGettingFamiliar(m)) {
+          return (
+            <li key={m.document_id} data-testid="mastery-familiar">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+                <span className="font-medium">{safeLessonTitle(m.title)} <span className="muted-text">· {m.level}</span></span>
+                <span className="chip">{COPY.MASTERY_GETTING_FAMILIAR}</span>
+              </div>
+              <p className="mt-1 text-xs muted-text">{COPY.MASTERY_GETTING_FAMILIAR_HINT}</p>
+            </li>
+          )
+        }
         const l = masteryLabel(m.mastery)
         return (
           <li key={m.document_id}>
