@@ -65,7 +65,8 @@ def _rate(values: list[bool]) -> float | None:
 
 
 def counts_for_done_rate(r: EventRow) -> bool:
-    """Dòng bị thay thế mà chưa làm là bản sao do tải lại trang → không vào mẫu số."""
+    """Dòng bị thay thế mà chưa làm là bản sao do tải lại trang → không vào mẫu số. CHỈ đúng với nguồn `exercises_next`;
+    nguồn daily_plan/recommendation xem `done_rate_all` (xem summarize_groups)."""
     return r.answered or not r.superseded
 
 
@@ -85,6 +86,9 @@ def summarize_groups(rows: list[EventRow], min_users: int = MIN_USERS) -> dict[t
         out[key] = {
             "users": users, "masked": False, "rows": len(rs), "superseded": sum(1 for r in rs if r.superseded),
             "done_rate": _rate([r.answered for r in rs if counts_for_done_rate(r)]),
+            # Mẫu số ĐỦ (kể cả dòng bị thay thế chưa làm). Với nguồn daily_plan/recommendation đây là số phải đọc: bộ gợi ý
+            # chỉ đổi sau khi người học làm việc khác, nên loại dòng bị thay thế sẽ loại đúng những gợi ý bị phớt lờ (thiên lệch lên).
+            "done_rate_all": _rate([r.answered for r in rs]),
             "first_try_correct_rate": _rate([r.first_try_correct for r in answered if r.first_try_correct is not None]),
             "elapsed_median_ms": int(statistics.median(elapsed)) if elapsed else None,
             "hint_rate": _rate([r.used_hint for r in answered if r.used_hint is not None]),
@@ -166,7 +170,7 @@ def _f(v, pct: bool = True) -> str:
 def render(groups: dict, mastery: dict, conf: dict) -> str:
     """Văn bản báo cáo. Chỉ số đếm/tỉ lệ; không có mã người dùng."""
     lines = [f"NHÃN: {LABEL}", "", "C1. Theo nguồn × lý do chọn (nhóm < 5 người: không in số):"]
-    lines.append(f"  {'nguồn':<15} {'lý do':<14} {'người':>5} {'dòng':>5} {'thay thế':>8} {'được làm':>9} {'đúng lần đầu':>12} "
+    lines.append(f"  {'nguồn':<15} {'lý do':<14} {'người':>5} {'dòng':>5} {'thay thế':>8} {'được làm':>9} {'làm(tất cả)':>11} {'đúng lần đầu':>12} "
                  f"{'trung vị ms':>11} {'gợi ý':>7}")
     if not groups:
         lines.append("  (chưa có dữ liệu)")
@@ -175,7 +179,9 @@ def render(groups: dict, mastery: dict, conf: dict) -> str:
             lines.append(f"  {src:<15} {reason:<14} {g['users']:>5}  {TOO_FEW}")
             continue
         lines.append(f"  {src:<15} {reason:<14} {g['users']:>5} {g['rows']:>5} {g['superseded']:>8} {_f(g['done_rate']):>9} "
-                     f"{_f(g['first_try_correct_rate']):>12} {_f(g['elapsed_median_ms'], pct=False):>11} {_f(g['hint_rate']):>7}")
+                     f"{_f(g['done_rate_all']):>11} {_f(g['first_try_correct_rate']):>12} {_f(g['elapsed_median_ms'], pct=False):>11} {_f(g['hint_rate']):>7}")
+    lines.append("  'được làm' loại dòng bị thay thế (đúng cho exercises_next: tải lại trang). Với daily_plan/recommendation hãy đọc 'làm(tất cả)':")
+    lines.append("  gợi ý bị phớt lờ rồi bị thay thế vẫn tính là chưa làm.")
     lines += ["", f"C2. Mastery trước/sau (người + chủ đề đã làm ≥ {MIN_TOPIC_ATTEMPTS} lần):"]
     if mastery["masked"]:
         lines.append(f"  {mastery['users']} người, {mastery['pairs']} cặp — {TOO_FEW}")

@@ -174,6 +174,9 @@ def print_summary(s: dict) -> None:
     for code, v in s["by_reason"].items():
         print(f"  {code:<12} {v['picks']:>5} {v['superseded']:>8} {_fmt(v['answered_rate']):>9} {_fmt(v['first_try_correct_rate']):>13} "
               f"{_fmt(v['mastery_before_mean']):>14} {_fmt(v['mastery_after_mean']):>12} {v['mastery_pairs']:>4}")
+    print("  Lưu ý: 'được làm' loại dòng bị thay thế, chỉ đúng cho nguồn exercises_next. Bảng này gộp theo lý do, không tách nguồn"
+          " (review_due có ở cả exercises_next lẫn gợi ý) → với gợi ý/DailyPlan hãy đọc cột 'làm(tất cả)' của"
+          " scripts/personalization_report.py (tách theo nguồn × lý do).")
     print("\nTheo dạng bài (exercise_type):")
     print(f"  {'type':<18} {'đã làm':>7} {'trung vị ms':>12} {'n':>4} {'bị cắt':>7} {'dùng gợi ý':>11}")
     for t, v in s["by_type"].items():

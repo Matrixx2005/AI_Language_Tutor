@@ -26,6 +26,7 @@ def test_group_numbers_exclude_superseded_from_denominator():
     g = pr.summarize_groups(rows)[("exercises_next", "practice")]
     assert g["users"] == 5 and g["rows"] == 16 and g["superseded"] == 10
     assert g["done_rate"] == round(5 / 6, 4)  # không phải 5/16
+    assert g["done_rate_all"] == round(5 / 16, 4)  # mẫu số đủ, kể cả dòng bị thay thế
     assert g["first_try_correct_rate"] == 0.6 and g["elapsed_median_ms"] == 3000 and g["hint_rate"] == 0.2
 
 
@@ -69,3 +70,14 @@ def test_main_reads_test_db_in_read_only_mode(capsys):
     assert pr.main(["--db", "test"]) == 0
     out = capsys.readouterr().out
     assert "_test (chỉ đọc)" in out and pr.LABEL in out
+
+
+def test_shown_sources_report_full_denominator_so_ignored_replaced_items_count():
+    """Gợi ý bị phớt lờ rồi bị thay thế phải vẫn là "chưa làm" ở done_rate_all (không bị loại khỏi mẫu số)."""
+    rows = [_r(f"u{i}", source="recommendation", reason_code="fix_weak", answered=(i < 2)) for i in range(5)]
+    rows += [_r(f"u{i}", source="recommendation", reason_code="fix_weak", superseded=True) for i in range(5)]  # bị phớt lờ + thay thế
+    g = pr.summarize_groups(rows)[("recommendation", "fix_weak")]
+    assert g["done_rate_all"] == 0.2  # 2/10
+    assert g["done_rate"] == round(2 / 5, 4)  # loại dòng thay thế → thổi phồng lên 0,4
+    text = pr.render(pr.summarize_groups(rows), pr.mastery_change([]), pr.confidence_buckets([], 3.0))
+    assert "làm(tất cả)" in text and "20.0%" in text
