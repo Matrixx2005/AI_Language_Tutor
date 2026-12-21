@@ -13,7 +13,8 @@ PREVIOUS = "d5a2b8c4e617"
 
 
 def _config() -> Config:
-    cfg = Config(str(BACKEND_DIR / "alembic.ini"))
+    # KHÔNG truyền alembic.ini: env.py sẽ gọi logging.fileConfig và tắt logger của app → các test đọc log sau đó hỏng.
+    cfg = Config()
     cfg.set_main_option("script_location", str(BACKEND_DIR / "alembic"))
     cfg.cmd_opts = type("Opts", (), {"x": ["db=test"]})()  # như `alembic -x db=test ...`
     return cfg
