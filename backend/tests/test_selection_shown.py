@@ -166,8 +166,8 @@ def test_attempt_links_to_next_row_and_recommendation_row(client, register_and_l
 def test_recommendation_row_is_linked_once_and_never_to_other_user(client, register_and_login, db_session, monkeypatch):
     headers_a, rows, uid_a = _setup(client, register_and_login, db_session, monkeypatch, "shown-la@example.com", n=1)
     _, _, uid_b = _setup(client, register_and_login, db_session, monkeypatch, "shown-lb@example.com", n=0)
-    assert _shown(db_session, uid_b, ["gram-en-a1-be-001"])
     assert _shown(db_session, uid_a, ["gram-en-a1-be-001"])
+    assert _shown(db_session, uid_b, ["gram-en-a1-be-001"])  # dòng người khác MỚI hơn: phải không bị chọn
     ex_id = rows[0].exercise_id
     for k in range(2):
         r = client.post(f"{API}/exercises/{ex_id}/attempts", headers=headers_a, json={"answer": {"text": "is"}})
