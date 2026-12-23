@@ -629,3 +629,27 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 .theme-switch > span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 9999px; background: var(--base-surface); transition: transform 160ms ease; }
 .theme-switch[aria-pressed="true"] > span { background: var(--chat-accent); }
 .theme-switch[aria-pressed="true"] > span::after { transform: translateX(28px); }
+
+/* ---------- Luyện đề "phòng thi": phương án gọn có chữ A/B/C/D, chỗ trống đang hỏi, huy hiệu bậc, ô lọc bậc ---------- */
+.choice-card--compact { min-height: 60px; }
+.choice-letter {
+  display: grid; width: 36px; height: 36px; flex-shrink: 0; place-items: center; border-radius: 12px;
+  border: 2px solid var(--base-border); background: var(--base-page); font-family: var(--font-display); font-weight: 800;
+}
+.choice-card[aria-pressed="true"] .choice-letter { border-color: var(--brick-green); background: var(--brick-green); color: #ffffff; }
+.exam-blank { border-radius: 8px; padding: 0 .3rem; font-weight: 800; color: var(--base-muted); white-space: nowrap; }
+.exam-blank.is-current { background: var(--warning-soft); color: var(--warning-text); outline: 2px solid var(--warning-border); }
+.level-badge {
+  display: grid; flex-shrink: 0; place-items: center; border-radius: 16px; border: 2px solid var(--progress-border);
+  background: var(--progress-soft); color: var(--progress-strong); font-family: var(--font-display); font-weight: 800;
+}
+.level-badge--a1 { border-color: var(--chat-border); background: var(--chat-soft); color: var(--chat-strong); }
+.level-badge--a2 { border-color: var(--review-border); background: var(--review-soft); color: var(--review-strong); }
+.level-badge--b1 { border-color: var(--learn-border); background: var(--learn-soft); color: var(--learn-strong); }
+.level-pill {
+  display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; border-radius: 9999px; border: 2px solid var(--base-border);
+  background: var(--base-surface); padding: .35rem 1rem; color: var(--base-text); font-family: var(--font-display); font-weight: 800;
+  box-shadow: 0 3px 0 var(--base-border);
+}
+.level-pill[aria-pressed="true"] { border-color: var(--brick-green); background: var(--chat-soft); color: var(--chat-strong); box-shadow: 0 3px 0 var(--brick-green-shadow); }
+.level-pill__count { min-width: 1.6rem; border-radius: 9999px; background: var(--base-page); padding: 0 .45rem; font-size: .85rem; text-align: center; }

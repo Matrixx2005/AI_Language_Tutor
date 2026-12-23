@@ -734,7 +734,14 @@ export interface ExamPaper {
   best_score: number | null
   times_done: number
   in_progress_attempt_id: string | null
+  /** Lượt đang dở: làm cả đề hay làm lại các câu chưa đúng. */
+  in_progress_kind?: ExamAttemptKind | null
+  /** Lượt đang dở là thi thử có giờ: mốc phải nộp. */
+  in_progress_deadline_at?: string | null
 }
+
+/** full = cả đề; review = chỉ làm lại các câu chưa đúng của một lần trước (không tính giờ, không tính điểm cao nhất). */
+export type ExamAttemptKind = 'full' | 'review'
 
 export interface ExamQuestion {
   question_id: string
@@ -748,7 +755,8 @@ export interface ExamResult {
   score: number
   max_score: number
   percent: number
-  review_topics: { topic: string; correct: number; total: number; percent: number }[]
+  /** lesson_id: bài học cùng tên trong app (mở /lesson?topic=lesson_id), null khi chủ đề không khớp bài nào. */
+  review_topics: { topic: string; correct: number; total: number; percent: number; lesson_id?: string | null; lesson_name?: string | null }[]
   review: {
     question_id: string
     position: number
@@ -769,9 +777,20 @@ export interface ExamAttempt {
   level_code: string
   duration_minutes: number | null
   status: 'in_progress' | 'completed'
+  kind: ExamAttemptKind
   started_at: string
   completed_at: string | null
+  /** Thi thử có giờ: mốc phải nộp; null = luyện tự do. */
+  deadline_at: string | null
+  /** Giờ máy chủ lúc trả lời, để bù chênh lệch đồng hồ khi đếm ngược. */
+  server_now: string
   can_retry: boolean
+  /** Bài được nộp lúc hết giờ. */
+  time_up: boolean
+  /** Từ lúc bắt đầu đến lúc nộp; null khi bỏ dở quá lâu nên không đo được. */
+  elapsed_seconds: number | null
+  /** Lần làm cả đề gần nhất trước lượt này. */
+  previous: { score: number; max_score: number; completed_at: string } | null
   questions: ExamQuestion[] | null
   answers: Record<string, string>
   result: ExamResult | null
@@ -782,6 +801,7 @@ export interface ExamHistoryItem {
   paper_id: string
   title: string
   level_code: string
+  kind: ExamAttemptKind
   score: number
   max_score: number
   completed_at: string

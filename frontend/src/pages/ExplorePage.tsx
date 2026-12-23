@@ -1,6 +1,6 @@
 /**
  * Khám phá (Tuần 14 – C): mọi chỗ học thêm gom một nơi.
- * Ô: Chủ điểm, Từ vựng, Chép chính tả, Gói bài, Luyện đề (không hiện với tài khoản trẻ em), Giáo viên ảo (chỉ khi máy chủ bật), Lỗi của tôi, Tiến bộ.
+ * Ô: Chủ điểm, Từ vựng, Chép chính tả, Gói bài, Luyện đề (luôn hiện; tài khoản trẻ em bấm vào thì trang Luyện đề tự giải thích), Giáo viên ảo (chỉ khi máy chủ bật), Lỗi của tôi, Tiến bộ.
  * Ô nào không có nội dung cho người này (ví dụ nhóm bé khi nội dung chưa duyệt) thì ghi "Đang chuẩn bị", không dẫn vào trang trống.
  * Gợi ý bài và Chủ đề trẻ em chuyển từ trang Học sang đây, giữ nguyên hành vi.
  */
@@ -36,7 +36,7 @@ function useContentAvailability() {
   const [vocab, setVocab] = useState<Availability>(null)
   const [dictation, setDictation] = useState<Availability>(null)
   const [packs, setPacks] = useState<Availability>(null)
-  /** null = chưa biết hoặc máy chủ không cho (tài khoản trẻ em) → không hiện ô. */
+  /** Lỗi khi kiểm tra (kể cả tài khoản trẻ em bị máy chủ từ chối) → null: vẫn hiện ô bình thường và cho bấm. */
   const [exams, setExams] = useState<Availability>(null)
   useEffect(() => {
     let active = true
@@ -84,7 +84,7 @@ export function ExplorePage() {
     { id: 'vocab', to: '/vocab', title: tr('Từ vựng'), desc: tr('Bộ từ theo chủ đề, ôn đúng lúc sắp quên.'), Icon: BookMarked, available: vocab },
     { id: 'dictation', to: '/learn?tab=dictation', title: tr('Chép chính tả'), desc: tr('Nghe câu tiếng Anh và chép lại.'), Icon: Ear, available: dictation },
     { id: 'packs', to: '/packs', title: tr('Gói bài'), desc: tr('Truyện và hội thoại ngắn kèm câu đố.'), Icon: BookOpenText, available: packs },
-    ...(exams !== null ? [{ id: 'exams', to: '/exams', title: tr('Luyện đề'), desc: tr('Đề A1, A2, B1 — tự chọn trình độ.'), Icon: ClipboardList, available: exams }] : []),
+    { id: 'exams', to: '/exams', title: tr('Luyện đề'), desc: tr('Đề A1, A2, B1 — tự chọn trình độ.'), Icon: ClipboardList, available: exams },
     ...(teacher ? [{ id: 'teacher', to: '/teacher', title: tr('Giáo viên ảo'), desc: tr('Nói chuyện theo tình huống.'), Icon: GraduationCap, available: true as Availability }] : []),
     { id: 'errors', to: '/errors', title: tr('Lỗi của tôi'), desc: tr('Lỗi hay gặp và cách luyện lại.'), Icon: SearchCheck, available: true },
     { id: 'progress', to: '/dashboard', title: tr('Tiến bộ'), desc: tr('Biểu đồ, chuỗi ngày, mục tiêu.'), Icon: BarChart3, available: true },

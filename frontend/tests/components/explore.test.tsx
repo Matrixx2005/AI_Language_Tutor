@@ -75,15 +75,16 @@ describe('Khám phá', () => {
     expect(href('dictation')).toBe('/learn?tab=dictation')
   })
 
-  it('Luyện đề: chưa có đề thì ghi "Đang chuẩn bị"; tài khoản trẻ em (máy chủ từ chối) thì không có ô', async () => {
+  it('Luyện đề: chưa có đề thì ghi "Đang chuẩn bị"; kiểm tra bị lỗi thì vẫn hiện ô bình thường và bấm được', async () => {
     vi.mocked(api.listExams).mockResolvedValue([])
     show()
     await waitFor(() => expect(within(tile('exams')).getByText(PREPARING)).toBeTruthy())
     cleanup()
-    vi.mocked(api.listExams).mockRejectedValue(new ApiRequestError('không', 403, 'exam_not_for_child'))
+    vi.mocked(api.listExams).mockRejectedValue(new ApiRequestError('mất mạng', 0, 'network_error'))
     show()
-    await waitFor(() => expect(screen.queryByTestId('explore-tile-teacher')).toBeTruthy())
-    expect(screen.queryByTestId('explore-tile-exams')).toBeNull()
+    await waitFor(() => expect(api.listExams).toHaveBeenCalled())
+    expect(href('exams')).toBe('/exams')
+    expect(within(tile('exams')).getByText('Đề A1, A2, B1 — tự chọn trình độ.')).toBeTruthy()
   })
 
   it('gợi ý bài và chủ đề trẻ em hiện ở Khám phá', async () => {

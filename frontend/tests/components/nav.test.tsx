@@ -161,3 +161,20 @@ describe('Màn hẹp (< 1024 px)', () => {
     expect(!!document.querySelector('.side-nav')).toBe(!bottom)
   })
 })
+
+describe('Luyện đề – phòng thi tập trung', () => {
+  it('đang làm một lượt đề: không thanh bên, không tab đáy; danh sách đề /exams vẫn có khung thường', () => {
+    screenWidth(1280)
+    renderAt('/exams/att1')
+    expect(screen.queryByRole('navigation', { name: 'Điều hướng chính' })).toBeNull()
+    expect(screen.getByText('nội dung')).toBeTruthy()
+    cleanup()
+    screenWidth(600)
+    renderAt('/exams/att1')
+    expect(document.querySelector('.bottom-tabs')).toBeNull()
+    cleanup()
+    screenWidth(1280)
+    renderAt('/exams')
+    expect(screen.getByRole('navigation', { name: 'Điều hướng chính' })).toBeTruthy()
+  })
+})

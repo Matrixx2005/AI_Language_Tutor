@@ -513,9 +513,14 @@ class ApiClient {
     return this.request<import('../types').ExamPaper[]>('/exams/papers')
   }
 
-  /** Bắt đầu làm đề; đang có bài dở thì máy chủ trả lại đúng bài đó. */
-  startExam(paperId: string) {
-    return this.request<import('../types').ExamAttempt>(`/exams/papers/${encodeURIComponent(paperId)}/attempts`, { method: 'POST' })
+  /** Bắt đầu làm đề (`timed`: thi thử có giờ); đang có bài dở thì máy chủ trả lại đúng bài đó. */
+  startExam(paperId: string, timed = false) {
+    return this.request<import('../types').ExamAttempt>(`/exams/papers/${encodeURIComponent(paperId)}/attempts${timed ? '?timed=true' : ''}`, { method: 'POST' })
+  }
+
+  /** Lượt mới chỉ gồm các câu chưa đúng của lượt đã nộp. */
+  retryIncorrectExam(attemptId: string) {
+    return this.request<import('../types').ExamAttempt>(`/exams/attempts/${encodeURIComponent(attemptId)}/retry-incorrect`, { method: 'POST' })
   }
 
   getExamAttempt(attemptId: string) {
