@@ -1,6 +1,7 @@
 """Kiểm tra và chấm câu hỏi đề luyện. Hàm thuần."""
 from __future__ import annotations
 
+import hashlib
 import re
 import unicodedata
 from collections.abc import Iterable, Mapping, Sequence
@@ -108,6 +109,24 @@ def duplicate_of(drafts: Sequence[tuple[int, QuestionDraft]]) -> dict[int, int]:
         else:
             seen[key] = row
     return out
+
+
+# Lựa chọn nhắc tới vị trí của lựa chọn khác ("All of the above", "Cả A và B"): xáo thứ tự thì câu mất nghĩa.
+_POSITIONAL = re.compile(
+    r"\b(all|none|both|neither)\b.*\b(above|below|these|those|them)\b|\btat ca\b|\bca hai\b"
+    r"|\bkhong (co )?(dap an|cau|phuong an|lua chon|y) nao\b")
+_LETTER_PAIR = re.compile(r"\b[A-D]\s*(?:,|&|and|or|nor|và|hoặc)\s*[A-D]\b")
+
+
+def can_shuffle(options: Sequence[str]) -> bool:
+    return not any(_POSITIONAL.search(plain_key(o)) or _LETTER_PAIR.search(o) for o in options)
+
+
+def shuffled(options: Sequence[str], seed: str) -> list[str]:
+    """Thứ tự lựa chọn riêng cho một lượt làm: cùng `seed` thì luôn cùng thứ tự (tải lại trang không bị đảo)."""
+    if not can_shuffle(options):
+        return list(options)
+    return sorted(options, key=lambda o: hashlib.sha256(f"{seed}\x1f{o}".encode()).digest())
 
 
 def is_correct(question_type: str, accepted: Iterable[str], answer: str | None, norm: NormalizationConfig) -> bool:

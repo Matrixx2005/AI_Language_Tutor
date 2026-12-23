@@ -73,9 +73,11 @@ class ExamPaperRead(BaseModel):
     source: str
     duration_minutes: int | None
     question_count: int
-    best_score: int | None
+    best_score: int | None  # chỉ tính lượt làm cả đề
     times_done: int
     in_progress_attempt_id: uuid.UUID | None
+    in_progress_kind: Literal["full", "review"] | None = None
+    in_progress_deadline_at: datetime | None = None
 
 
 class ExamQuestionRead(BaseModel):
@@ -91,6 +93,8 @@ class ExamReviewTopic(BaseModel):
     correct: int
     total: int
     percent: float
+    lesson_id: str | None = None  # bài học cùng tên trong app (mở /lesson?topic=...), None khi chủ đề không khớp bài nào
+    lesson_name: str | None = None
 
 
 class ExamReviewItem(BaseModel):
@@ -113,6 +117,12 @@ class ExamResult(BaseModel):
     review: list[ExamReviewItem]
 
 
+class ExamPreviousScore(BaseModel):
+    score: int
+    max_score: int
+    completed_at: datetime
+
+
 class ExamAttemptRead(BaseModel):
     attempt_id: uuid.UUID
     paper_id: uuid.UUID
@@ -120,9 +130,15 @@ class ExamAttemptRead(BaseModel):
     level_code: str
     duration_minutes: int | None
     status: str
+    kind: Literal["full", "review"]  # review = chỉ làm lại các câu chưa đúng của một lần trước
     started_at: datetime
     completed_at: datetime | None
+    deadline_at: datetime | None  # thi thử có giờ; None = luyện tự do
+    server_now: datetime  # để máy người học bù chênh lệch đồng hồ khi đếm ngược
     can_retry: bool
+    time_up: bool  # đã nộp lúc hết giờ (tự nộp)
+    elapsed_seconds: int | None
+    previous: ExamPreviousScore | None  # lần làm cả đề gần nhất trước lượt này
     questions: list[ExamQuestionRead] | None
     answers: dict[str, str]
     result: ExamResult | None
@@ -133,6 +149,7 @@ class ExamHistoryItem(BaseModel):
     paper_id: uuid.UUID
     title: str
     level_code: str
+    kind: Literal["full", "review"]
     score: int
     max_score: int
     completed_at: datetime

@@ -7,6 +7,7 @@ from logic import EXAM_ACTIONS, EXAM_STATUS_LABELS, EXAM_TYPE_LABELS, admin_page
 from ui import client, is_public, plain, require_login, show_error
 
 LEVELS = ["A1", "A2", "B1"]
+MINUTES_HELP = "Có số phút thì học viên chọn được Luyện tự do hoặc Thi thử có giờ (đếm ngược, hết giờ tự nộp)."
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 st.title("Đề luyện")
@@ -56,7 +57,7 @@ with st.expander("➕ Tải đề mới lên", expanded=not papers):
         title = st.text_input("Tên đề", max_chars=200)
         level = st.selectbox("Trình độ", LEVELS)
         source = st.text_input("Nguồn đề (tự soạn, tên sách…)", max_chars=300)
-        minutes = st.number_input("Số phút gợi ý (0 = không ghi)", min_value=0, max_value=300, value=0)
+        minutes = st.number_input("Số phút làm bài (0 = không tính giờ)", help=MINUTES_HELP, min_value=0, max_value=300, value=0)
         file = st.file_uploader("File Excel (.xlsx)", type=["xlsx"])
         if st.form_submit_button("Tải lên và kiểm tra", type="primary"):
             if not title.strip() or file is None:
@@ -197,7 +198,7 @@ with edit_tab:
                 levels = LEVELS if paper["level_code"] in LEVELS else [paper["level_code"], *LEVELS]
                 new_level = st.selectbox("Trình độ", levels, index=levels.index(paper["level_code"]))
                 new_source = st.text_input("Nguồn đề", paper["source"], max_chars=300)
-                new_minutes = st.number_input("Số phút gợi ý (0 = không ghi)", 0, 300, paper["duration_minutes"] or 0)
+                new_minutes = st.number_input("Số phút làm bài (0 = không tính giờ)", 0, 300, paper["duration_minutes"] or 0, help=MINUTES_HELP)
                 if st.form_submit_button("Lưu thông tin"):
                     run(lambda: api.exam_update(paper_id, title=new_title, level_code=new_level, source=new_source,
                                                 duration_minutes=int(new_minutes) or None), "Đã lưu thông tin đề. Cần duyệt lại.")

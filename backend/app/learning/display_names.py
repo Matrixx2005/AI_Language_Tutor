@@ -47,6 +47,11 @@ def _lessons(language_code: str):
         return ()
 
 
+def lessons(language_code: str):
+    """Các bài trong corpus; thiếu corpus thì rỗng."""
+    return _lessons(language_code)
+
+
 def lesson_name(language_code: str, document_id: str, default: str | None = None) -> str:
     """Tên bài theo document_id; không có tên tiếng Việt thì dùng `default`, rồi tên gốc, cuối cùng là mã bài."""
     name = names_vi(language_code)[0].get(document_id)

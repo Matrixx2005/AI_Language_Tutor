@@ -222,13 +222,17 @@ Trung cấp => Intermediate
 Tiếng Anh => English
 
 # --- luyện đề ---
-Luyện đề hiện dành cho teen và người lớn. => Practice tests are for teens and adults for now.
 Không tìm thấy đề. => Test paper not found.
 Bài này đã được nộp. => This test has already been submitted.
 Không tìm thấy câu hỏi. => Question not found.
 Trình độ không hợp lệ. => Invalid level.
 Có câu hỏi không thuộc đề này. => Some questions don't belong to this test paper.
 Câu trả lời của câu {} không hợp lệ. => The answer to question {0} is not valid.
+Đề này không có giờ làm bài. => This test has no time limit.
+Hãy nộp bài trước khi làm lại các câu chưa đúng. => Submit the test before retrying the questions you missed.
+Bạn đã làm đúng hết, không còn câu nào để làm lại. => You got everything right, so there is nothing to retry.
+Bạn đang làm dở đề này. Hãy làm xong lượt đó trước. => You already have this test in progress. Please finish it first.
+Đã hết giờ. Bài đã được nộp với các câu đã lưu. => Time is up. Your test was submitted with the answers saved so far.
 
 # --- giáo viên ảo ---
 Tính năng giáo viên ảo chưa mở. => The virtual teacher is not available yet.

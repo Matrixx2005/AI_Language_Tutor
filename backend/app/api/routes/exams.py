@@ -1,4 +1,4 @@
-"""Đề luyện. Admin (EXERCISE_ADMIN_ENABLED + EXERCISE_ADMIN_EMAILS, ngược lại 404) và người học teen/người lớn. 0 LLM."""
+"""Đề luyện. Admin (EXERCISE_ADMIN_ENABLED + EXERCISE_ADMIN_EMAILS, ngược lại 404) và mọi người học (mọi nhóm tuổi, mọi trình độ). 0 LLM."""
 import uuid
 from typing import Annotated
 
@@ -35,7 +35,6 @@ def _admin(user: CurrentUser) -> User:
 
 
 def _learner(user: CurrentUser, limits: Limits) -> User:
-    service.require_learner(user)
     decision = limits.exam_minute.hit(str(user.user_id))
     if not decision.allowed:
         log_rejection("exam_minute", user_id=user.user_id, retry_after=decision.retry_after)
@@ -142,8 +141,9 @@ def papers(user: Learner, db: DbSession):
 
 
 @router.post("/papers/{paper_id}/attempts", response_model=ExamAttemptRead, status_code=201)
-def start(paper_id: uuid.UUID, user: Learner, db: DbSession, response: Response):
-    attempt, created = service.start_attempt(db, user, paper_id)
+def start(paper_id: uuid.UUID, user: Learner, db: DbSession, response: Response, timed: bool = False):
+    """`timed=true`: thi thử có giờ theo số phút của đề. Đang có lượt dở thì trả lượt đó (200)."""
+    attempt, created = service.start_attempt(db, user, paper_id, timed=timed)
     if not created:
         response.status_code = 200
     return service.attempt_view(db, attempt)
@@ -156,7 +156,13 @@ def attempts(user: Learner, db: DbSession):
 
 @router.get("/attempts/{attempt_id}", response_model=ExamAttemptRead)
 def attempt_detail(attempt_id: uuid.UUID, user: Learner, db: DbSession):
-    return service.attempt_view(db, service.get_attempt(db, user, attempt_id))
+    return service.attempt_view(db, service.open_attempt(db, user, attempt_id))
+
+
+@router.post("/attempts/{attempt_id}/retry-incorrect", response_model=ExamAttemptRead, status_code=201)
+def retry_incorrect(attempt_id: uuid.UUID, user: Learner, db: DbSession):
+    """Lượt mới chỉ gồm các câu chưa đúng của lượt đã nộp `attempt_id`."""
+    return service.attempt_view(db, service.retry_incorrect(db, user, attempt_id))
 
 
 @router.patch("/attempts/{attempt_id}/answers", status_code=204)

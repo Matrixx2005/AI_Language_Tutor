@@ -216,7 +216,7 @@ def export_account_data(session: Session, user: User) -> dict:
         "exam_attempts": [
             {"attempt_id": str(ea.attempt_id), "paper_title": ep.title, "level_code": ep.level_code, "status": ea.status,
              "answers": ea.answers, "score": ea.score, "max_score": ea.max_score, "started_at": _iso(ea.started_at),
-             "completed_at": _iso(ea.completed_at)}
+             "completed_at": _iso(ea.completed_at), "deadline_at": _iso(ea.deadline_at), "question_ids": ea.question_ids}
             for ea, ep in exam_rows
         ],
         "feedback": [

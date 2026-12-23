@@ -1,6 +1,6 @@
 # Đề luyện: hướng dẫn cho admin
 
-Admin tải đề bằng Excel, tự duyệt rồi xuất bản. Học viên teen và người lớn tự chọn bậc A1, A2 hoặc B1 để luyện.
+Admin tải đề bằng Excel, tự duyệt rồi xuất bản. Mọi học viên (kể cả tài khoản trẻ em, ở bất kỳ trình độ nào) đều làm được mọi đề; trang Luyện đề mặc định hiện tất cả đề, lọc theo bậc A1, A2, B1 nếu muốn.
 
 ## Mở trang quản lý
 
@@ -14,6 +14,8 @@ Quyền admin chỉ có hiệu lực cho lần mở đó. Muốn bật cố đ�
 `EXERCISE_ADMIN_EMAILS=email1,email2` trong `.env`, kèm `STREAMLIT_ACCESS_CODE` cho Streamlit.
 
 ## Đăng một đề
+
+Muốn thử nhanh: dùng sẵn `docs/DE_MAU_A2.xlsx` (12 câu A2, chủ đề khớp tên bài học), nhập 10 phút để có chế độ Thi thử.
 
 1. **Tải file Excel mẫu**, điền mỗi dòng một câu. Xóa hai dòng ví dụ.
 2. Nhập tên đề, chọn trình độ, ghi nguồn đề, chọn file rồi bấm **Tải lên và kiểm tra**.
@@ -32,12 +34,32 @@ Học viên thấy đề ở **Khám phá → Luyện đề**.
 | Giải thích, Chủ đề | không bắt buộc | không bắt buộc |
 
 Giới hạn: 200 câu mỗi đề, file tối đa 2 MB. Câu điền từ bỏ qua chữ hoa/thường và dấu câu ở cuối.
-Cột **Chủ đề** dùng để gợi ý phần nên ôn sau khi học viên nộp bài.
+Cột **Chủ đề** dùng để gợi ý phần nên ôn sau khi học viên nộp bài. Nếu ghi **đúng tên một bài ngữ pháp** trong app
+(tiếng Việt hoặc tiếng Anh, ví dụ `Thì quá khứ đơn`, `Quá khứ đơn` hay `past simple`), học viên có thêm nút
+**Học bài** dẫn thẳng tới bài đó. Tên không khớp bài nào thì vẫn hiện chủ đề, chỉ không có nút (app không đoán).
+
+**Số phút làm bài**: để 0 nếu đề không tính giờ. Có số phút thì học viên chọn được **Luyện tự do** hoặc
+**Thi thử có giờ** (đồng hồ đếm ngược, hết giờ bài tự nộp với các câu đã lưu; máy chủ cũng tự nộp nếu học viên
+tắt trang).
+
+Lựa chọn A–D được **xáo thứ tự riêng cho mỗi lượt làm**, trừ câu có lựa chọn nhắc tới lựa chọn khác
+(`All of the above`, `None of these`, `Both A and B`, `Cả A và B`, `Tất cả đều đúng`…): câu đó giữ nguyên thứ tự.
+Phần xem lại sau khi nộp luôn theo thứ tự gốc trong file.
 
 ## Sửa đề
 
 - Đề nháp, đã duyệt hoặc đang ẩn mà **chưa có ai làm**: sửa ở tab **Sửa**. Sửa xong phải duyệt lại.
 - Đề **đã có người làm**: bấm **Tạo bản mới để sửa**. Khi bản mới xuất bản, bản cũ tự ẩn và điểm cũ vẫn giữ nguyên.
+
+## Học viên làm đề thế nào
+
+- **Bảng số câu**: nhảy tới câu bất kỳ, thấy câu nào đã trả lời; nộp được từ bảng này mà không cần tới câu cuối.
+- **Đánh dấu xem lại**: gắn cờ câu còn phân vân (chỉ lưu trên máy học viên, không ảnh hưởng điểm).
+  Khi nộp mà còn câu trống hoặc câu đang đánh dấu, app hỏi lại trước.
+- **Kết quả**: điểm, thời gian làm, so với lần làm cả đề trước, chủ đề nên ôn (kèm nút Học bài nếu khớp),
+  lọc "Chỉ xem câu chưa đúng".
+- **Làm lại các câu chưa đúng**: lượt mới chỉ gồm các câu chưa đúng (kể cả bỏ trống), không tính giờ và
+  không tính vào "Điểm cao nhất" của đề.
 
 ## Cài trên máy khác
 

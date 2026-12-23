@@ -3,14 +3,18 @@ from __future__ import annotations
 
 import io
 import json
+import uuid
 import zipfile
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
 from app.core.config import get_settings
 from app.core.languages import get_language_config
 from app.exams import workbook as wb
-from app.exams.questions import is_correct
+from app.exams.questions import can_shuffle, is_correct, shuffled
+from app.models import ExamAttempt, User
+from app.services.exams import lesson_for_topic
 
 ADMIN = "exam-admin@example.com"
 NORM = get_language_config("en").exercises.normalization
@@ -247,11 +251,31 @@ def test_nguoi_khac_khong_xem_duoc_bai_lam(client, admin, register_and_login):
     assert client.post(f"{url}/submit", headers=other, json={"answers": {}}).status_code == 404
 
 
-def test_tre_em_bi_chan_o_may_chu(client, admin, register_and_login):
+def test_moi_nhom_tuoi_va_moi_trinh_do_deu_lam_duoc_moi_de(client, admin, register_and_login, db_session):
+    """Không chặn theo nhóm tuổi hay trình độ: tài khoản trẻ em bậc A1 vẫn thấy, làm và nộp được đề B1."""
     kid = register_and_login("exam-kid@example.com", age_group="child")
+    pid = published(client, admin, level_code="B1", title="Đề B1")["paper_id"]
+    (card,) = client.get("/api/v1/exams/papers", headers=kid).json()
+    assert card["paper_id"] == pid and card["level_code"] == "B1"
+    attempt = start(client, kid, pid).json()
+    q1 = attempt["questions"][0]["question_id"]
+    done = client.post(f"/api/v1/exams/attempts/{attempt['attempt_id']}/submit", headers=kid, json={"answers": {q1: "is"}}).json()
+    assert done["result"]["score"] == 1 and [h["level_code"] for h in client.get("/api/v1/exams/attempts", headers=kid).json()] == ["B1"]
+    review = client.post(f"/api/v1/exams/attempts/{attempt['attempt_id']}/retry-incorrect", headers=kid)
+    assert review.status_code == 201 and len(review.json()["questions"]) == 2
+
+
+def test_tai_khoan_chua_co_ho_so_van_xem_duoc_de_tieng_anh(client, admin, register_and_login, db_session):
+    """Hồ sơ bị thiếu thì coi là học tiếng Anh như phần Học, không lỗi 500."""
+    learner = register_and_login("exam-noprofile@example.com")
     pid = published(client, admin)["paper_id"]
-    for r in (client.get("/api/v1/exams/papers", headers=kid), start(client, kid, pid), client.get("/api/v1/exams/attempts", headers=kid)):
-        assert r.status_code == 403 and r.json()["error"]["code"] == "exam_not_for_child"
+    me = client.get("/api/v1/profile/me", headers=learner).json()
+    user = db_session.get(User, uuid.UUID(me["user_id"]))
+    db_session.delete(user.profile)
+    db_session.commit()
+    db_session.expire(user)
+    assert [p["paper_id"] for p in client.get("/api/v1/exams/papers", headers=learner).json()] == [pid]
+    assert start(client, learner, pid).status_code == 201
 
 
 def test_de_da_co_nguoi_lam_chi_sua_bang_ban_moi(client, admin, register_and_login):
@@ -291,3 +315,116 @@ def test_gioi_han_tan_suat(client, register_and_login, limited):
     limited()
     codes = [client.get("/api/v1/exams/papers", headers=learner).status_code for _ in range(121)]
     assert codes[:120] == [200] * 120 and codes[120] == 429
+
+
+# ---------- Xáo lựa chọn, thi thử có giờ, làm lại câu chưa đúng, nối bài học ----------
+
+
+def test_xao_lua_chon_co_dinh_theo_luot_va_chua_cau_theo_vi_tri():
+    options = ["is", "are", "am", "be"]
+    assert shuffled(options, "x") == shuffled(options, "x") and sorted(shuffled(options, "x")) == sorted(options)
+    assert len({tuple(shuffled(options, str(i))) for i in range(30)}) > 1
+    for fixed in (["cat", "dog", "All of the above"], ["red", "blue", "Both A and B"], ["đỏ", "xanh", "Cả A và B"],
+                  ["một", "hai", "Tất cả đều đúng"], ["x", "y", "None of these"]):
+        assert not can_shuffle(fixed) and shuffled(fixed, "x") == fixed
+    assert can_shuffle(["Anna", "Bob", "Dan and Carl"])
+
+
+def _set_deadline(db_session, attempt_id: str, delta: timedelta) -> None:
+    attempt = db_session.get(ExamAttempt, uuid.UUID(attempt_id))
+    attempt.deadline_at = datetime.now(timezone.utc) + delta
+    db_session.commit()
+
+
+def test_thi_thu_co_gio_qua_gio_thi_may_chu_tu_nop_bang_cau_da_luu(client, admin, register_and_login, db_session):
+    learner = register_and_login("exam-timed@example.com")
+    untimed = published(client, admin)["paper_id"]
+    assert client.post(f"/api/v1/exams/papers/{untimed}/attempts?timed=true", headers=learner).json()["error"]["code"] == "exam_not_timed"
+    pid = published(client, admin, title="Đề có giờ", duration_minutes=20)["paper_id"]
+    r = client.post(f"/api/v1/exams/papers/{pid}/attempts?timed=true", headers=learner)
+    attempt = r.json()
+    left = datetime.fromisoformat(attempt["deadline_at"]) - datetime.fromisoformat(attempt["server_now"])
+    assert r.status_code == 201 and timedelta(minutes=19) < left <= timedelta(minutes=20)
+    q1, q2, _ = [q["question_id"] for q in attempt["questions"]]
+    url = f"/api/v1/exams/attempts/{attempt['attempt_id']}"
+    assert client.patch(f"{url}/answers", headers=learner, json={"answers": {q1: "is"}}).status_code == 204
+
+    _set_deadline(db_session, attempt["attempt_id"], -timedelta(minutes=5))  # hết giờ từ 5 phút trước, đã quá GRACE
+    late = client.patch(f"{url}/answers", headers=learner, json={"answers": {q1: "is", q2: "are"}})
+    assert late.status_code == 409 and late.json()["error"]["code"] == "exam_time_up"
+    done = client.get(url, headers=learner).json()
+    assert done["status"] == "completed" and done["time_up"] is True and done["result"]["score"] == 1  # câu q2 gửi muộn không tính
+    assert done["completed_at"] == done["deadline_at"]
+    (card,) = [p for p in client.get("/api/v1/exams/papers", headers=learner).json() if p["paper_id"] == pid]
+    assert card["best_score"] == 1 and card["in_progress_attempt_id"] is None
+
+
+def test_thi_thu_nop_trong_thoi_gian_cho_mang_van_nhan_cau_moi(client, admin, register_and_login, db_session):
+    learner = register_and_login("exam-grace@example.com")
+    pid = published(client, admin, duration_minutes=10)["paper_id"]
+    attempt = client.post(f"/api/v1/exams/papers/{pid}/attempts?timed=true", headers=learner).json()
+    q1 = attempt["questions"][0]["question_id"]
+    _set_deadline(db_session, attempt["attempt_id"], -timedelta(seconds=5))  # vừa hết giờ, còn trong GRACE
+    done = client.post(f"/api/v1/exams/attempts/{attempt['attempt_id']}/submit", headers=learner, json={"answers": {q1: "is"}}).json()
+    assert done["result"]["score"] == 1 and done["time_up"] is True and done["elapsed_seconds"] is not None
+
+
+def test_bai_qua_gio_tu_nop_khi_mo_danh_sach_va_lam_luot_moi_duoc(client, admin, register_and_login, db_session):
+    learner = register_and_login("exam-expired@example.com")
+    pid = published(client, admin, duration_minutes=10)["paper_id"]
+    old = client.post(f"/api/v1/exams/papers/{pid}/attempts?timed=true", headers=learner).json()
+    _set_deadline(db_session, old["attempt_id"], -timedelta(hours=1))
+    fresh = start(client, learner, pid)  # lượt quá giờ được tự nộp nên tạo được lượt mới, luyện tự do
+    assert fresh.status_code == 201 and fresh.json()["attempt_id"] != old["attempt_id"] and fresh.json()["deadline_at"] is None
+    assert [h["score"] for h in client.get("/api/v1/exams/attempts", headers=learner).json()] == [0]
+
+
+def test_luyen_tu_do_xao_lua_chon_rieng_tung_luot_va_khong_lo_dap_an(client, admin, register_and_login):
+    learner = register_and_login("exam-shuffle@example.com")
+    pid = published(client, admin)["paper_id"]
+    first = start(client, learner, pid).json()
+    assert first["kind"] == "full" and first["deadline_at"] is None
+    assert sorted(first["questions"][0]["options"]) == sorted(["is", "are", "am", "be"])
+    again = client.get(f"/api/v1/exams/attempts/{first['attempt_id']}", headers=learner).json()
+    assert again["questions"] == first["questions"]  # tải lại trang: cùng thứ tự
+    done = client.post(f"/api/v1/exams/attempts/{first['attempt_id']}/submit", headers=learner, json={"answers": {}}).json()
+    assert done["result"]["review"][0]["options"] == ["is", "are", "am", "be"]  # xem lại theo thứ tự gốc
+    assert done["previous"] is None and done["time_up"] is False and done["elapsed_seconds"] >= 0
+
+
+def test_lam_lai_cac_cau_chua_dung(client, admin, register_and_login):
+    learner = register_and_login("exam-retry@example.com")
+    pid = published(client, admin)["paper_id"]
+    first = start(client, learner, pid).json()
+    q1, q2, q3 = [q["question_id"] for q in first["questions"]]
+    base = "/api/v1/exams/attempts"
+    assert client.post(f"{base}/{first['attempt_id']}/retry-incorrect", headers=learner).json()["error"]["code"] == "exam_not_submitted"
+    client.post(f"{base}/{first['attempt_id']}/submit", headers=learner, json={"answers": {q1: "is"}})
+
+    r = client.post(f"{base}/{first['attempt_id']}/retry-incorrect", headers=learner)
+    review = r.json()
+    assert r.status_code == 201 and review["kind"] == "review" and [q["question_id"] for q in review["questions"]] == [q2, q3]
+    again = client.post(f"{base}/{first['attempt_id']}/retry-incorrect", headers=learner)
+    assert again.status_code == 409 and again.json()["error"]["code"] == "exam_in_progress"
+    assert client.patch(f"{base}/{review['attempt_id']}/answers", headers=learner, json={"answers": {q1: "is"}}).status_code == 422
+    done = client.post(f"{base}/{review['attempt_id']}/submit", headers=learner, json={"answers": {q2: "are", q3: "went"}}).json()
+    assert (done["result"]["score"], done["result"]["max_score"]) == (2, 2) and done["previous"] is None
+    nothing = client.post(f"{base}/{review['attempt_id']}/retry-incorrect", headers=learner)
+    assert nothing.status_code == 409 and nothing.json()["error"]["code"] == "exam_nothing_to_retry"
+
+    (card,) = client.get("/api/v1/exams/papers", headers=learner).json()
+    assert card["best_score"] == 1 and card["times_done"] == 1  # lượt làm lại không tính là điểm cả đề
+    assert [h["kind"] for h in client.get(base, headers=learner).json()] == ["review", "full"]
+    second = start(client, learner, pid).json()
+    done2 = client.post(f"{base}/{second['attempt_id']}/submit", headers=learner, json={"answers": {q1: "is", q2: "are"}}).json()
+    assert done2["previous"]["score"] == 1 and done2["result"]["score"] == 2  # so với lần làm cả đề trước, bỏ qua lượt làm lại
+
+
+def test_chu_de_nen_on_noi_sang_bai_hoc_cung_ten(client, admin, register_and_login):
+    learner = register_and_login("exam-lesson@example.com")
+    pid = published(client, admin)["paper_id"]
+    attempt = start(client, learner, pid).json()
+    done = client.post(f"/api/v1/exams/attempts/{attempt['attempt_id']}/submit", headers=learner, json={"answers": {}}).json()
+    topics = {t["topic"]: t["lesson_id"] for t in done["result"]["review_topics"]}
+    assert topics == {"Quá khứ đơn": "gram-en-a2-past-simple-006", "to be": None}  # chỉ nối khi trùng tên, không đoán
+    assert lesson_for_topic("en", "past simple")["lesson_id"] == lesson_for_topic("en", "Thì quá khứ đơn")["lesson_id"]
