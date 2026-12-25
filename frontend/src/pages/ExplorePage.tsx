@@ -91,7 +91,7 @@ export function ExplorePage() {
   ]
 
   return (
-    <div data-feature="learn" className="mx-auto max-w-3xl space-y-6">
+    <div data-feature="explore" className="mx-auto max-w-3xl space-y-6">
       <header className="flex items-center gap-3">
         <Compass size={28} aria-hidden="true" className="accent-text" />
         <div>

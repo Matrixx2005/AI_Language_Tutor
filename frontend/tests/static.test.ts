@@ -307,7 +307,8 @@ test('tối ưu giao diện mục 4: pháo giấy CSS < 2 giây và tắt hẳn 
 test('tối ưu giao diện mục 6: màu nhấn mỗi màn, bóng đậm chỉ ở nút chính, skeleton thay vòng quay, trống có buddy', () => {
   const css = read('styles/tokens.css')
   assert.match(css, /\[data-feature="learn"\] \{ --accent: var\(--chat-accent\);/)  // Học xanh lá
-  assert.match(css, /\[data-feature="chat"\] \{ --accent: var\(--learn-accent\);/)  // Gia sư cam
+  assert.match(css, /\[data-feature="chat"\] \{ --accent: var\(--tutor-accent\);/)  // Gia sư tím
+  assert.match(css, /\[data-feature="explore"\] \{ --accent: var\(--learn-accent\);/)  // Khám phá cam
   assert.match(css, /\[data-feature="review"\] \{ --accent: var\(--review-accent\);/)  // Ôn tập xanh dương
   for (const cls of ['card', 'feature-card']) {
     const shadow = css.match(new RegExp(`\\.${cls} \\{[^}]*box-shadow: 0 (\\d+)px 0`))?.[1]

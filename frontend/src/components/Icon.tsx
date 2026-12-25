@@ -4,7 +4,7 @@
  */
 export const ICON_PATHS = {
   book: 'M12 7v13M12 7C10 5 6.5 4.5 3 5v13c3.500-.5 7 0 9 2 2-2 5.500-2.500 9-2V5c-3.500-.5-7 0-9 2z',
-  cards: 'M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM17 4.500A2 2 0 0 0 15.200 3H5a2 2 0 0 0-2 2v10a2 2 0 0 0 1 1.700',
+  cards: 'M12 3.500l9 4.500-9 4.500-9-4.500 9-4.500zM3 12l9 4.500 9-4.500M3 16l9 4.500 9-4.500',
   pen: 'M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20zM14 6.500l3.500 3.500',
   bolt: 'M13 2.500L4.500 13.500H11l-1 8 8.500-11H12l1-8z',
   target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM12 12h.01',
@@ -14,7 +14,8 @@ export const ICON_PATHS = {
   flame: 'M12 3c.5 3.500 5.500 6 5.500 11a5.500 5.500 0 0 1-11 0c0-2 1-3.500 2-4.500.3 1.500 1 2.300 2 2.500C10 9 10 6 12 3z',
   bulb: 'M9 17c0-2-3-3.500-3-7.500a6 6 0 0 1 12 0C18 13.500 15 15 15 17H9zM10 21h4',
   mic: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M9 21h6',
-  chat: 'M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.500V15H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM21.500 10v7a2 2 0 0 1-2 2H19v2.500L16 19h-3M7 10h.01M11 10h.01',
+  chat: 'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.500h5',
+  alert: 'M12 4l9 16H3L12 4zM12 10v4M12 17h.01',
   compass: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.500 8.500l-2 5-5 2 2-5 5-2z',
   home: 'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6',
   box: 'M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9',
@@ -22,7 +23,7 @@ export const ICON_PATHS = {
 } as const
 
 export type IconName = keyof typeof ICON_PATHS
-export type IconTone = 'blue' | 'orange' | 'green' | 'red' | 'yellow'
+export type IconTone = 'blue' | 'orange' | 'green' | 'red' | 'yellow' | 'purple'
 
 export function Icon({ name, size = 24, label, className }: { name: IconName; size?: number; label?: string; className?: string }) {
   return (

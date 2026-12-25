@@ -39,7 +39,7 @@ export function RightRail({ status }: { status: LearnerStatus }) {
   const next = status.next
   return (
     <aside className="right-rail" aria-label={tr('Tóm tắt hôm nay')}>
-      <section className="card px-4 py-4" data-feature="chat">
+      <section className="card px-4 py-4" data-feature="learn">
         <h2 className="flex items-center gap-2 text-base font-bold"><Icon name="target" size={18} className="accent-text" />{tr('Mục tiêu hôm nay')}</h2>
         <p className="mt-1 text-sm font-bold">{tr('{0}/{1} bài', status.done ?? '—', status.goal ?? '—')}</p>
         <ProgressBar value={Math.min(done, goal)} max={goal || 1} label={tr('Tiến độ mục tiêu hôm nay')} className="mt-2" />

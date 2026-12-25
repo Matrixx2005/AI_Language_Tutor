@@ -7,8 +7,8 @@ export interface NavItem {
   label: string
   /** Tên đầy đủ cho trình đọc màn hình / chú thích khi thu gọn. */
   title: string
-  feature: Feature
-  icon: 'chat' | 'learn' | 'review' | 'vocab' | 'progress' | 'errors' | 'explore'
+  feature: Feature | 'explore'
+  icon: 'home' | 'chat' | 'learn' | 'review' | 'vocab' | 'progress' | 'errors' | 'explore'
   badge?: 'review'
 }
 
@@ -17,10 +17,10 @@ export interface NavItem {
  * Từ vựng là ô trong Khám phá (và lối tắt ở trang Học), /vocab tô mục Khám phá.
  */
 export const MAIN_NAV: NavItem[] = [
-  { to: '/learn', label: tr('Học'), title: tr('Học hôm nay'), feature: 'learn', icon: 'learn' },
+  { to: '/learn', label: tr('Học'), title: tr('Học hôm nay'), feature: 'learn', icon: 'home' },
   { to: '/review', label: tr('Ôn tập'), title: tr('Ôn tập hôm nay'), feature: 'review', icon: 'review', badge: 'review' },
   { to: '/chat', label: tr('Gia sư'), title: tr('Hỏi gia sư AI'), feature: 'chat', icon: 'chat' },
-  { to: '/explore', label: tr('Khám phá'), title: tr('Khám phá thêm'), feature: 'progress', icon: 'explore' },
+  { to: '/explore', label: tr('Khám phá'), title: tr('Khám phá thêm'), feature: 'explore', icon: 'explore' },
 ]
 
 export type MoreAction = { kind: 'link'; to: string; label: string } | { kind: 'action'; id: 'export' | 'logout'; label: string }

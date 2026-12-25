@@ -59,7 +59,7 @@ export function AccountDeletePage() {
   }
 
   return (
-    <section className="mx-auto max-w-2xl space-y-6" data-feature="chat">
+    <section className="mx-auto max-w-2xl space-y-6" data-feature="explore">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{tr('Xóa tài khoản')}</h1>
         <Link to="/profile" className="ghost-button"><ArrowLeft size={16} aria-hidden="true" />{tr('Về trang Hồ sơ')}</Link>

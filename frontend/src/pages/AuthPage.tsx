@@ -248,7 +248,7 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
   const consentId = `${baseId}-consent`
 
   return (
-    <div className="auth-sky flex flex-col justify-between" data-feature="chat">
+    <div className="auth-sky flex flex-col justify-between" data-feature="explore">
       {/* Mây bo tròn trang trí */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-12 z-0 flex justify-between px-10 opacity-80">
         <div className="h-10 w-32 rounded-full bg-[var(--base-surface)]/85 shadow-sm" />

@@ -4,6 +4,8 @@
  * (test `tokens.test.ts` so khớp hai file và kiểm tra tương phản WCAG AA mọi cặp chữ/nền).
  */
 export type Feature = 'chat' | 'learn' | 'review' | 'progress'
+/** Bảng màu: thêm tím của Gia sư (V2 mục 3). Các nhóm cũ giữ nguyên giá trị. */
+export type PaletteName = Feature | 'tutor'
 
 export interface FeaturePalette {
   /** Màu chủ đạo: chữ/biểu tượng trên nền trắng hoặc nền nhạt; nền của nút chính (chữ trắng). */
@@ -16,11 +18,12 @@ export interface FeaturePalette {
   border: string
 }
 
-export const FEATURES: Record<Feature, FeaturePalette> = {
+export const FEATURES: Record<PaletteName, FeaturePalette> = {
   chat: { accent: '#17803a', strong: '#0e5a28', soft: '#e8faee', border: '#9bdab0' },
   learn: { accent: '#9c4a00', strong: '#7a3800', soft: '#ffe3bf', border: '#f0b870' },
   review: { accent: '#1b54b8', strong: '#133e8a', soft: '#cfe2ff', border: '#99c0ff' },
   progress: { accent: '#7a5200', strong: '#5c3d00', soft: '#fff0b0', border: '#ebd06b' },
+  tutor: { accent: '#5b2db0', strong: '#43208a', soft: '#e9ddff', border: '#c4a8f5' },
 }
 
 export const BASE = {
@@ -113,7 +116,8 @@ export const DARK = {
     learn: { accent: '#ffaa55', strong: '#ffd2a3', soft: '#3a2614', border: '#7a4a1c' },
     review: { accent: '#86b6ff', strong: '#c2daff', soft: '#172a4a', border: '#34558f' },
     progress: { accent: '#f2c94c', strong: '#ffe69a', soft: '#362c0d', border: '#6e5a17' },
-  } as Record<Feature, FeaturePalette>,
+    tutor: { accent: '#c3a6ff', strong: '#dccbff', soft: '#2c2146', border: '#5f4699' },
+  } as Record<PaletteName, FeaturePalette>,
   status: {
     correct: { text: '#8fe3ab', soft: '#163222', border: '#2f7048' },
     wrong: { text: '#ff9aa2', soft: '#3d1a1f', border: '#8a3a44' },
@@ -128,7 +132,7 @@ export const DARK = {
 
 interface Palette {
   base: { page: string; surface: string; text: string; muted: string; onAccent: string }
-  features: Record<Feature, FeaturePalette>
+  features: Record<PaletteName, FeaturePalette>
   status: Record<string, { text: string; soft: string }>
   brick: { errorsText: string; errorsSoft: string; chatStructTitle: string; chatExampleBg: string; chatMistakeBg: string; chatMistakeTitle: string; chatQuizTitle: string }
 }
@@ -141,7 +145,7 @@ export function contrastPairs(p: Palette): ContrastPair[] {
     { name: 'text/surface', fg: B.text, bg: B.surface },
     { name: 'muted/surface', fg: B.muted, bg: B.surface },
     { name: 'muted/page', fg: B.muted, bg: B.page },
-    ...(Object.entries(p.features) as [Feature, FeaturePalette][]).flatMap(([f, c]) => [
+    ...(Object.entries(p.features) as [PaletteName, FeaturePalette][]).flatMap(([f, c]) => [
       { name: `${f}.accent/surface`, fg: c.accent, bg: B.surface },
       { name: `${f}.accent/page`, fg: c.accent, bg: B.page },
       { name: `${f}.accent/soft`, fg: c.accent, bg: c.soft },

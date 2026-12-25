@@ -13,7 +13,7 @@ import { Buddy } from '../buddy/Buddy'
 import { Icon, type IconName } from '../Icon'
 import { tr } from '../../i18n.ts'
 
-const ICONS: Record<NavItem['icon'], IconName> = { chat: 'chat', learn: 'book', review: 'cards', vocab: 'book', progress: 'trophy', errors: 'pen', explore: 'compass' }
+const ICONS: Record<NavItem['icon'], IconName> = { home: 'home', chat: 'chat', learn: 'book', review: 'cards', vocab: 'book', progress: 'trophy', errors: 'alert', explore: 'compass' }
 
 function NavEntry({ item, dueToday, compact, variant }: { item: NavItem; dueToday: number | null; compact: boolean; variant: 'side' | 'bottom' }) {
   const location = useLocation()

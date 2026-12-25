@@ -20,6 +20,10 @@
   --review-soft: #cfe2ff;
   --review-border: #99c0ff;
   /* Bản gộp mục 7: xanh dương của trang Ôn tập (biến mới; nhóm --review-* cũ giữ nguyên). */
+  --tutor-accent: #5b2db0;
+  --tutor-strong: #43208a;
+  --tutor-soft: #e9ddff;
+  --tutor-border: #c4a8f5;
   --review-blue: #2563d6;
   --review-blue-dark: #1b49a3;
   --review-blue-soft: #e6efff;
@@ -128,6 +132,10 @@
   --review-strong: #c2daff;
   --review-soft: #172a4a;
   --review-border: #34558f;
+  --tutor-accent: #c3a6ff;
+  --tutor-strong: #dccbff;
+  --tutor-soft: #2c2146;
+  --tutor-border: #5f4699;
   --review-blue-soft: #1a2c4d;
   --progress-accent: #f2c94c;
   --progress-strong: #ffe69a;
@@ -163,11 +171,12 @@
 }
 
 /* Mỗi trang đặt data-feature để thành phần dùng chung lấy đúng màu tính năng.
-   Tối ưu giao diện mục 6 (sau đăng ký): Học = nhóm xanh lá, Gia sư = nhóm cam, Ôn tập = xanh dương.
+   Tối ưu giao diện mục 6 (sau đăng ký): Học = xanh lá, Ôn tập = xanh dương, Gia sư = tím, Khám phá = cam (V2 mục 3).
    Giá trị biến KHÔNG đổi — chỉ đổi màn nào dùng nhóm biến nào. */
 [data-feature] { --accent: var(--chat-accent); --strong: var(--chat-strong); --soft: var(--chat-soft); --fborder: var(--chat-border); }
 [data-feature="learn"] { --accent: var(--chat-accent); --strong: var(--chat-strong); --soft: var(--chat-soft); --fborder: var(--chat-border); }
-[data-feature="chat"] { --accent: var(--learn-accent); --strong: var(--learn-strong); --soft: var(--learn-soft); --fborder: var(--learn-border); }
+[data-feature="chat"] { --accent: var(--tutor-accent); --strong: var(--tutor-strong); --soft: var(--tutor-soft); --fborder: var(--tutor-border); }
+[data-feature="explore"] { --accent: var(--learn-accent); --strong: var(--learn-strong); --soft: var(--learn-soft); --fborder: var(--learn-border); }
 [data-feature="review"] { --accent: var(--review-accent); --strong: var(--review-strong); --soft: var(--review-soft); --fborder: var(--review-border); }
 [data-feature="progress"] { --accent: var(--progress-accent); --strong: var(--progress-strong); --soft: var(--progress-soft); --fborder: var(--progress-border); }
 
@@ -600,9 +609,10 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
   padding: 16px; border-radius: 16px; background: var(--base-surface); border: 2px solid var(--base-border); color: var(--base-text); text-decoration: none;
 }
 .shortcut-card:hover { border-color: var(--brick-blue); }
-.icon-tile { display: inline-flex; flex-shrink: 0; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; }
+.icon-tile { display: inline-flex; flex-shrink: 0; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 14px; }
 .icon-tile--blue { background: var(--review-soft); color: var(--review-strong); }
 .icon-tile--orange { background: var(--learn-soft); color: var(--learn-strong); }
+.icon-tile--purple { background: var(--tutor-soft); color: var(--tutor-strong); }
 .icon-tile--green { background: var(--chat-soft); color: var(--chat-strong); }
 .icon-tile--red { background: var(--brick-errors-soft); color: var(--brick-errors-text); }
 .icon-tile--yellow { background: var(--progress-soft); color: var(--progress-strong); }

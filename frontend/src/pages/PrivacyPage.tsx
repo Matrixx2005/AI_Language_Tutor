@@ -8,7 +8,7 @@ export function PrivacyPage() {
   const backTo = api.hasToken ? '/learn' : '/login'
   const backLabel = api.hasToken ? tr('Quay lại học') : tr('Quay lại đăng nhập')
   return (
-    <article className="mx-auto max-w-2xl space-y-5" data-feature="chat">
+    <article className="mx-auto max-w-2xl space-y-5" data-feature="explore">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{tr('Chính sách riêng tư (bản demo)')}</h1>
         <Link to={backTo} className="ghost-button"><ArrowLeft size={16} aria-hidden="true" />{backLabel}</Link>

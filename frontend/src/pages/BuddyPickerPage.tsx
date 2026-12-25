@@ -94,7 +94,7 @@ export function BuddyPickerPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6" data-feature="chat">
+    <div className="mx-auto max-w-5xl space-y-6" data-feature="explore">
       <header>
         <h1 className="text-3xl font-extrabold tracking-tight text-[var(--base-text)] sm:text-4xl">
           {tr('Chọn bạn đồng hành')}
