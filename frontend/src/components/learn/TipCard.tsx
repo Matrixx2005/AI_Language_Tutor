@@ -3,7 +3,7 @@
  * (/lessons/{id}/card) cho bài đang được gợi ý — máy chủ chỉ trả bản đã duyệt hoặc rút từ corpus. Không có → ẩn.
  */
 import { useEffect, useState } from 'react'
-import { Lightbulb } from 'lucide-react'
+import { IconTile } from '../Icon'
 import { api } from '../../api/client'
 import { tr } from '../../i18n.ts'
 
@@ -21,7 +21,7 @@ export function TipCard({ lessonId }: { lessonId: string | null }) {
   if (!tip) return null
   return (
     <section className="goal-card items-start" aria-label={tr('Mẹo nhỏ')}>
-      <span className="shortcut-card__icon shortcut-card__icon--yellow" aria-hidden="true"><Lightbulb size={22} /></span>
+      <IconTile name="bulb" tone="yellow" />
       <div className="min-w-0">
         <h2 className="font-display text-base font-extrabold">{tr('Mẹo nhỏ')}</h2>
         <p className="text-sm">{tip}</p>

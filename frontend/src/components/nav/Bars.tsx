@@ -1,12 +1,12 @@
 /** Thanh trên tối giản (màn hẹp có nút avatar mở menu tài khoản) và cột phải (≥ 1100 px, trừ trang Học có cột riêng). Không mạng xã hội, không quảng cáo, không banner cảnh báo trên cùng. */
 import { Link } from 'react-router-dom'
-import { CalendarCheck, Flame, Lightbulb, Target } from 'lucide-react'
 import type { LearnerStatus } from '../../hooks/useLearnerStatus'
 import { reasonText, TYPE_LABELS } from '../../lib/exercises'
 import { lessonPathForExercise } from '../../lib/lessonSession'
 import { lessonTitle } from '../../lib/progress'
 import { useLanguageInfo } from '../../hooks/useLanguageInfo'
 import { LanguageSelect } from '../LanguageSelect'
+import { Icon } from '../Icon'
 import { ProgressBar } from '../ui'
 import { AccountMenu } from './Navigation'
 import { tr } from '../../i18n.ts'
@@ -16,11 +16,11 @@ export function TopBar({ status, narrow, onAction }: { status: LearnerStatus; na
     <div className="top-bar">
       <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
         <span className="top-chip" title={tr('Chuỗi ngày học liên tiếp')}>
-          <Flame size={18} aria-hidden="true" className="text-[var(--learn-accent)]" />
+          <Icon name="flame" size={18} className="text-[var(--learn-accent)]" />
           <span className="sr-only">{tr('Chuỗi ngày học:')}{' '}</span>{tr('{0} ngày', status.streak ?? '—')}
         </span>
         <span className="top-chip" title={tr('Mục tiêu hôm nay')}>
-          <Target size={18} aria-hidden="true" className="text-[var(--chat-accent)]" />
+          <Icon name="target" size={18} className="text-[var(--chat-accent)]" />
           <span className="sr-only">{tr('Mục tiêu hôm nay:')}{' '}</span>{tr('{0}/{1} bài', status.done ?? '—', status.goal ?? '—')}
         </span>
       </div>
@@ -40,18 +40,18 @@ export function RightRail({ status }: { status: LearnerStatus }) {
   return (
     <aside className="right-rail" aria-label={tr('Tóm tắt hôm nay')}>
       <section className="card px-4 py-4" data-feature="chat">
-        <h2 className="flex items-center gap-2 text-base font-bold"><Target size={18} aria-hidden="true" className="accent-text" />{tr('Mục tiêu hôm nay')}</h2>
+        <h2 className="flex items-center gap-2 text-base font-bold"><Icon name="target" size={18} className="accent-text" />{tr('Mục tiêu hôm nay')}</h2>
         <p className="mt-1 text-sm font-bold">{tr('{0}/{1} bài', status.done ?? '—', status.goal ?? '—')}</p>
         <ProgressBar value={Math.min(done, goal)} max={goal || 1} label={tr('Tiến độ mục tiêu hôm nay')} className="mt-2" />
       </section>
       <section className="card px-4 py-4" data-feature="review">
-        <h2 className="flex items-center gap-2 text-base font-bold"><CalendarCheck size={18} aria-hidden="true" className="accent-text" />{tr('Thẻ ôn đến hạn')}</h2>
+        <h2 className="flex items-center gap-2 text-base font-bold"><Icon name="cards" size={18} className="accent-text" />{tr('Thẻ ôn đến hạn')}</h2>
         <p className="mt-1 text-sm">{status.dueToday == null ? '—' : status.dueToday === 0 ? tr('Hôm nay không có bài ôn.') : tr('{0} bài đang chờ bạn.', status.dueToday)}</p>
         {!!status.dueToday && <Link to="/review" className="pill-button mt-3">{tr('Ôn ngay')}</Link>}
       </section>
       {next && (
         <section className="card px-4 py-4" data-feature="learn">
-          <h2 className="flex items-center gap-2 text-base font-bold"><Lightbulb size={18} aria-hidden="true" className="accent-text" />{tr('Bài nên làm tiếp')}</h2>
+          <h2 className="flex items-center gap-2 text-base font-bold"><Icon name="bulb" size={18} className="accent-text" />{tr('Bài nên làm tiếp')}</h2>
           <p className="mt-1 text-sm font-semibold">{[TYPE_LABELS[next.exercise_type], lessonTitle(lessons, next.document_id)].filter(Boolean).join(' · ')}</p>
           <p className="mt-0.5 text-sm muted-text">{reasonText(next.reason).title}</p>
           {/* Mở đúng bài được gợi ý; state báo trang Học cuộn tới bài (kể cả khi đang ở /learn). */}

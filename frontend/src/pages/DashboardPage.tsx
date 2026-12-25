@@ -2,7 +2,7 @@
  * thành thạo theo chủ đề, lỗi hay gặp, đề xuất lên cấp (người học tự quyết). Chỉ dữ liệu của chính người dùng. */
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { Flame, Star, Target, TrendingUp } from 'lucide-react'
+import { Star, TrendingUp } from 'lucide-react'
 import { api } from '../api/client'
 import { ActivityChart, MasteryList } from '../components/Charts'
 import { MascotSlot } from '../components/MascotSlot'
@@ -13,6 +13,7 @@ import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { TYPE_LABELS } from '../lib/exercises'
 import { clampGoal, errorLabel, goalText, percent, streakText } from '../lib/progress'
 import type { Dashboard, ErrorSummary, ExerciseType, WeaknessReportResponse } from '../types'
+import { Icon } from '../components/Icon'
 import { tr } from '../i18n.ts'
 
 export function DashboardPage() {
@@ -87,9 +88,9 @@ export function DashboardPage() {
       </header>
 
       <dl className="grid gap-3 sm:grid-cols-3">
-        <div className="feature-card px-4 py-4"><dt className="flex items-center gap-2 text-sm muted-text"><Flame size={16} aria-hidden="true" />{tr('Chuỗi ngày học')}</dt>
+        <div className="feature-card px-4 py-4"><dt className="flex items-center gap-2 text-sm muted-text"><Icon name="flame" size={16} />{tr('Chuỗi ngày học')}</dt>
           <dd className="mt-1 text-lg font-semibold strong-text">{streakText(data.streak_days)}</dd></div>
-        <div className="feature-card px-4 py-4"><dt className="flex items-center gap-2 text-sm muted-text"><Target size={16} aria-hidden="true" />{tr('Mục tiêu hôm nay')}</dt>
+        <div className="feature-card px-4 py-4"><dt className="flex items-center gap-2 text-sm muted-text"><Icon name="target" size={16} />{tr('Mục tiêu hôm nay')}</dt>
           <dd className="mt-1 text-lg font-semibold strong-text">{goalText(data.done_today, data.daily_goal)}
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-white" role="progressbar" aria-label={tr('Tiến độ mục tiêu ngày')}
               aria-valuemin={0} aria-valuemax={data.daily_goal} aria-valuenow={Math.min(data.done_today, data.daily_goal)}>

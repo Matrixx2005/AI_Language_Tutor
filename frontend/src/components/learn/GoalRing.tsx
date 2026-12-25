@@ -1,5 +1,5 @@
 /** Vòng tiến độ mục tiêu hôm nay (SVG thuần) — số liệu thật từ /dashboard: done_today / daily_goal. */
-import { Target } from 'lucide-react'
+import { Icon } from '../Icon'
 import { tr } from '../../i18n.ts'
 
 export function goalFraction(done: number | null | undefined, goal: number | null | undefined): number {
@@ -20,7 +20,7 @@ export function GoalRing({ done, goal }: { done: number; goal: number }) {
           strokeDasharray={`${c * f} ${c}`} transform="rotate(-90 32 32)" className="goal-card__arc" />
       </svg>
       <div className="min-w-0">
-        <h2 className="flex items-center gap-1.5 font-display text-base font-extrabold"><Target size={16} aria-hidden="true" />{tr('Mục tiêu hôm nay')}</h2>
+        <h2 className="flex items-center gap-1.5 font-display text-base font-extrabold"><Icon name="target" size={16} />{tr('Mục tiêu hôm nay')}</h2>
         <p className="text-sm font-bold">{tr('{0}/{1} bài', done, goal)}</p>
         <p className="text-xs muted-text">{reached ? tr('Xong mục tiêu rồi, giỏi quá!') : tr('Còn {0} bài nữa thôi.', Math.max(0, goal - done))}</p>
       </div>

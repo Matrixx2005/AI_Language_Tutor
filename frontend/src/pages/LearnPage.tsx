@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { BookOpen, Check, Compass, Flame, Play, Sparkles } from 'lucide-react'
+import { BookOpen, Check, Compass, Play, Sparkles } from 'lucide-react'
 import { api } from '../api/client'
 import { DictationPanel } from '../components/DictationPanel'
 import { MascotSlot } from '../components/MascotSlot'
@@ -30,6 +30,7 @@ import { lessonPathForExercise, lessonPathForTopic } from '../lib/lessonSession'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { scrollAndFocus } from '../lib/scroll'
 import type { DailyPlanStep, Dashboard, LessonRecommendationsResponse, WeeklyLetterResponse } from '../types'
+import { Icon } from '../components/Icon'
 import { tr } from '../i18n.ts'
 
 const STATUS_CLASS: Record<PathStatus, string> = {
@@ -235,7 +236,7 @@ export function LearnPage() {
         {dashboard && strip.length > 0 && (
           <section aria-label={tr('Bảy ngày gần đây')} className="feature-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
             <p className="inline-flex items-center gap-2 font-display text-base font-extrabold text-[var(--base-text)]">
-              <Flame size={20} aria-hidden="true" className="text-[var(--learn-accent)]" />
+              <Icon name="flame" size={20} className="text-[var(--learn-accent)]" />
               {tr('Chuỗi {0} ngày', dashboard.streak_days)}
             </p>
             <ol className="flex gap-1.5" aria-label={tr('Học trong 7 ngày gần đây')}>

@@ -5,19 +5,19 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AlertTriangle, BookMarked, BookOpenCheck, ChevronsLeft, ChevronsRight, ChevronUp, Compass, MessagesSquare, Repeat, Sprout } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, ChevronUp } from 'lucide-react'
 import { activeMainNav, badgeText, MAIN_NAV, moreNavItems, type NavItem } from '../../lib/nav'
 import { useTeacherFeature } from '../../hooks/useFeatures'
 import { useBuddy } from '../../lib/buddy'
 import { Buddy } from '../buddy/Buddy'
+import { Icon, type IconName } from '../Icon'
 import { tr } from '../../i18n.ts'
 
-const ICONS = { chat: MessagesSquare, learn: BookOpenCheck, review: Repeat, vocab: BookMarked, progress: Sprout, errors: AlertTriangle, explore: Compass } as const
+const ICONS: Record<NavItem['icon'], IconName> = { chat: 'chat', learn: 'book', review: 'cards', vocab: 'book', progress: 'trophy', errors: 'pen', explore: 'compass' }
 
 function NavEntry({ item, dueToday, compact, variant }: { item: NavItem; dueToday: number | null; compact: boolean; variant: 'side' | 'bottom' }) {
   const location = useLocation()
   const current = activeMainNav(location.pathname) === item.to
-  const Icon = ICONS[item.icon]
   const badge = item.badge === 'review' ? badgeText(dueToday) : null
   const label = badge ? tr('{0} ({1} bài đến hạn)', item.title, badge) : item.title
   return (
@@ -25,7 +25,7 @@ function NavEntry({ item, dueToday, compact, variant }: { item: NavItem; dueToda
     <Link to={item.to} data-feature={item.feature} aria-current={current ? 'page' : undefined} aria-label={label} title={compact ? item.title : undefined}
       className={`nav-item nav-item-${variant} ${current ? 'is-current' : ''} ${compact ? 'is-compact' : ''}`}>
       <span className="nav-icon" aria-hidden="true">
-        <Icon size={variant === 'side' ? 24 : 22} />
+        <Icon name={ICONS[item.icon]} size={variant === 'side' ? 24 : 22} />
         {badge && <span className="nav-badge">{badge}</span>}
       </span>
       {(!compact || variant === 'bottom') && <span className="nav-label">{item.label}</span>}

@@ -21,6 +21,7 @@ import { formatWait, formatWaitApprox } from '../lib/time'
 import { confidenceLabelVi, getQuickMode, splitHighlightSpan } from '../lib/tutorModes'
 import type { ChatMessage, ChatSession, NotUnderstoodResponse, QuickReplyItem, RagConfig, RagMode, TextAnalysisResult, TutorMode, VocabExampleItem } from '../types'
 import { SaveWordButton } from '../components/vocab/SaveWordButton'
+import { Icon, type IconName } from '../components/Icon'
 import { tr } from '../i18n.ts'
 
 const MAX_CHARS = 2000
@@ -32,11 +33,11 @@ interface Pending { content: string; state: 'sending' | 'failed'; error?: UiErro
 
 /** 5 chip chế độ thân thiện ánh xạ sang `tutor_mode` hiện có của backend. */
 /** Chip gợi ý khi chưa có tin nhắn (tối ưu giao diện mục 5): nhãn ngắn, câu gửi đi đầy đủ như người dùng gõ. */
-export const STARTER_CHIPS: readonly { label: string; text: string }[] = [
-  { label: tr('Giải thích in/on/at'), text: tr('Giải thích giúp mình cách dùng in, on, at nhé.') },
-  { label: tr('Sửa câu của mình'), text: tr('Mình muốn bạn sửa giúp một câu tiếng Anh của mình.') },
-  { label: tr('Dịch giúp mình'), text: tr('Bạn dịch giúp mình một câu sang tiếng Anh nhé.') },
-  { label: tr('Cho ví dụ'), text: tr('Cho mình vài ví dụ dễ hiểu về một điểm ngữ pháp nhé.') },
+export const STARTER_CHIPS: readonly { label: string; text: string; icon: IconName }[] = [
+  { label: tr('Giải thích in/on/at'), text: tr('Giải thích giúp mình cách dùng in, on, at nhé.'), icon: 'bulb' },
+  { label: tr('Sửa câu của mình'), text: tr('Mình muốn bạn sửa giúp một câu tiếng Anh của mình.'), icon: 'pen' },
+  { label: tr('Dịch giúp mình'), text: tr('Bạn dịch giúp mình một câu sang tiếng Anh nhé.'), icon: 'chat' },
+  { label: tr('Cho ví dụ'), text: tr('Cho mình vài ví dụ dễ hiểu về một điểm ngữ pháp nhé.'), icon: 'book' },
 ]
 
 export const CHAT_MODE_CHIPS: readonly { id: Exclude<TutorMode, 'explain_attempt'>; label: string; hint: string }[] = [
@@ -493,7 +494,7 @@ export function ChatPage() {
               <ul className="flex flex-wrap justify-center gap-2 pt-2" aria-label={tr('Gợi ý câu hỏi')}>
                 {STARTER_CHIPS.map((c) => (
                   <li key={c.label}>
-                    <button type="button" className="starter-chip" disabled={sending || waiting || historyLoading} onClick={() => void send(c.text)}>{c.label}</button>
+                    <button type="button" className="starter-chip" disabled={sending || waiting || historyLoading} onClick={() => void send(c.text)}><Icon name={c.icon} size={20} />{c.label}</button>
                   </li>
                 ))}
               </ul>
