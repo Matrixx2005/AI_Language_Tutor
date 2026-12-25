@@ -232,12 +232,27 @@ export function LessonPage() {
   const position = Math.min(LESSON_SIZE, entries.length + 1)
   const isLast = entries.length + 1 >= LESSON_SIZE
 
+  // Bản gộp mục 6: đã làm dở thì hỏi trước khi thoát (thoát = bỏ lượt đang làm); chưa làm gì thì thoát luôn.
+  const inProgress = phase === 'ready' && (entries.length > 0 || flow.result !== null || flow.retryHint !== null)
+  const [confirmExit, setConfirmExit] = useState(false)
+  const exitRef = useRef<HTMLButtonElement>(null)
+  const stayRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => { if (confirmExit) stayRef.current?.focus() }, [confirmExit])
+  function stay() { setConfirmExit(false); exitRef.current?.focus() }
+
   return (
     <div data-feature="learn" className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-2xl flex-col gap-5">
       <header className="flex items-center gap-3">
-        <Link to="/learn" onClick={forget} className="ghost-button min-h-11 min-w-11 shrink-0" aria-label={tr('Thoát lượt học, về trang Học')}>
-          <X size={20} aria-hidden="true" />
-        </Link>
+        {inProgress ? (
+          <button ref={exitRef} type="button" className="ghost-button min-h-11 min-w-11 shrink-0" aria-label={tr('Thoát lượt học')}
+            aria-expanded={confirmExit} aria-controls="lesson-exit-confirm" onClick={() => setConfirmExit(true)}>
+            <X size={20} aria-hidden="true" />
+          </button>
+        ) : (
+          <Link to="/learn" onClick={forget} className="ghost-button min-h-11 min-w-11 shrink-0" aria-label={tr('Thoát lượt học, về trang Học')}>
+            <X size={20} aria-hidden="true" />
+          </Link>
+        )}
         <div
           className="lesson-progress flex-1"
           role="progressbar"
@@ -251,6 +266,18 @@ export function LessonPage() {
         </div>
         <span className="shrink-0 text-sm font-extrabold text-[var(--base-text)]">{doneCount}/{LESSON_SIZE}</span>
       </header>
+
+      {confirmExit && inProgress && (
+        <section id="lesson-exit-confirm" role="alertdialog" aria-labelledby="lesson-exit-title" aria-describedby="lesson-exit-desc"
+          className="brick-card flex flex-col gap-3 p-4" onKeyDown={(e) => { if (e.key === 'Escape') stay() }}>
+          <h2 id="lesson-exit-title" className="font-display text-lg font-extrabold">{tr('Thoát lượt học?')}</h2>
+          <p id="lesson-exit-desc" className="text-sm muted-text">{tr('Các bài đã nộp vẫn được lưu. Lượt đang làm dở sẽ dừng ở đây.')}</p>
+          <div className="flex flex-wrap gap-3">
+            <button ref={stayRef} type="button" className="brick-btn brick-btn--green flex-1" onClick={stay}>{tr('Ở lại làm tiếp')}</button>
+            <button type="button" className="brick-btn brick-btn--soft flex-1" onClick={() => { forget(); navigate('/learn') }}>{tr('Thoát')}</button>
+          </div>
+        </section>
+      )}
 
       {phase === 'loading' && <LoadingState label={tr('Đang chọn bài cho bạn…')} />}
 

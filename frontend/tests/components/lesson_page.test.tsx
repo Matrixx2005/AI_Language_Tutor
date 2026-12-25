@@ -241,6 +241,22 @@ describe('Màn làm bài /lesson', () => {
     expect(await screen.findByText('Statement ex-2.')).toBeTruthy()
   })
 
+  it('đã làm dở thì bấm thoát phải hỏi; "Ở lại" giữ nguyên bài, "Thoát" về /learn', async () => {
+    renderAt('/lesson')
+    await answerTrueFalse()
+    await screen.findByText('Chính xác!')
+    const exit = screen.getByRole('button', { name: 'Thoát lượt học' })
+    fireEvent.click(exit)
+    expect(screen.getByRole('alertdialog', { name: 'Thoát lượt học?' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Ở lại làm tiếp' }))
+    expect(screen.queryByRole('alertdialog')).toBeNull()
+    expect(screen.getByText('Chính xác!')).toBeTruthy()
+    expect(document.activeElement).toBe(exit)
+    fireEvent.click(exit)
+    fireEvent.click(screen.getByRole('button', { name: 'Thoát' }))
+    expect(screen.getByTestId('loc').textContent).toBe('/learn')
+  })
+
   it('mở thẻ học nhanh ngay trên màn làm bài', async () => {
     const getCard = vi.spyOn(api, 'getLessonCard').mockResolvedValue({
       lesson_id: DOC, level: 'A1', title: 'Động từ to be (thẻ)', explanation_vi: 'I am.', examples: [], memory_tip_vi: '', estimated_minutes: 2,

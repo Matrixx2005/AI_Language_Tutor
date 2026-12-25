@@ -1123,4 +1123,7 @@ export const EN: Record<string, string> = {
   "{0}, bậc của bạn, {1} đề": "{0}, your level, {1} {1|test|tests}",
   "{0}, {1} đề": "{0}, {1} {1|test|tests}",
   "Nội dung đoạn văn": "Passage text",
+  "Thoát lượt học": "Leave this lesson",
+  "Thoát lượt học?": "Leave this lesson?",
+  "Các bài đã nộp vẫn được lưu. Lượt đang làm dở sẽ dừng ở đây.": "The exercises you submitted are saved. This round will stop here.",
 }
