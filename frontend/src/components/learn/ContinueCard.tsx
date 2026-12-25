@@ -21,7 +21,7 @@ export function ContinueCard({ recommendation }: { recommendation: LessonRecomme
       <span className="continue-card__blob continue-card__blob--a" aria-hidden="true" />
       <span className="continue-card__blob continue-card__blob--b" aria-hidden="true" />
       <span className="relative z-[1] min-w-0 flex-1">
-        <span className="continue-card__eyebrow">{tr('TIẾP TỤC')}</span>
+        <span className="continue-card__eyebrow"><span aria-hidden="true">★ </span>{tr('TIẾP TỤC')}</span>
         <span className="mt-1 block font-display text-2xl font-extrabold leading-tight">{title}</span>
         {reason && <span className="mt-1 block text-sm font-semibold opacity-95">{reason}</span>}
         <span className="continue-card__cta">{tr('Học tiếp')}<ArrowRight size={18} aria-hidden="true" /></span>
