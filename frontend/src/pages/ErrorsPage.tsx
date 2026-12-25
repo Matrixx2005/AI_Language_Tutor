@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { Clock, MessageCircle, RefreshCw } from 'lucide-react'
 import { api } from '../api/client'
 import { MascotSlot } from '../components/MascotSlot'
+import { directMascot } from '../lib/mascot'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { COPY } from '../copy/vi'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
@@ -82,7 +83,7 @@ export function ErrorsPage() {
   return (
     <div data-feature="learn" className="mx-auto max-w-3xl space-y-6">
       <header className="flex items-center gap-4">
-        <MascotSlot feature="learn" mood="think" />
+        <MascotSlot feature="learn" character still state={directMascot('idle')} />
         <div>
           <h1 className="text-2xl font-semibold tracking-tight strong-text">{tr('Lỗi của tôi')}</h1>
           <p className="text-sm muted-text">{tr('Vấp là một phần của học. Đây là những lỗi bạn hay gặp và cách luyện lại.')}</p>
