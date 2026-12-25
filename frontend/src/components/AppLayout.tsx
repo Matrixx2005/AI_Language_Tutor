@@ -2,7 +2,7 @@
  * Khung trang: thanh bên trái 240 px (≥ 1024 px) hoặc menu đáy nổi (< 1024 px), thanh trên tối giản,
  * cột phải tóm tắt (≥ 1100 px; trang Học có cột riêng). Chưa đăng nhập: đầu trang đơn giản (đăng nhập / tạo tài khoản).
  */
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { clearLanguageCache } from '../hooks/useLanguageInfo'
@@ -10,6 +10,7 @@ import { useLearnerStatus } from '../hooks/useLearnerStatus'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { saveStoredBuddy } from '../lib/buddy'
 import { exportFileName } from '../lib/exportData'
+import { isReducedMotionPreferred } from '../lib/motion'
 import { clearAllLessons } from '../lib/lessonSession'
 import { NARROW_MAX_PX, RIGHT_RAIL_MIN_PX } from '../lib/nav'
 import { readFlag, writeFlag } from '../lib/prefs'
@@ -30,6 +31,7 @@ export function clearClientState() {
   api.clearToken()
   clearLanguageCache()
   clearAllLessons()
+  delete document.documentElement.dataset.age
 }
 
 async function downloadMyData(): Promise<string> {
@@ -42,6 +44,16 @@ async function downloadMyData(): Promise<string> {
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
   return tr('Đã tạo tệp dữ liệu của bạn.')
+}
+
+/** Chuyển trang: nội dung mờ dần vào trong 200 ms, chỉ transform/opacity; không chạy khi giảm chuyển động. */
+function usePageTransition(pathname: string) {
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) { first.current = false; return }
+    if (isReducedMotionPreferred()) return
+    document.getElementById('main')?.animate?.([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out' })
+  }, [pathname])
 }
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -57,6 +69,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const narrow = useMediaQuery(`(max-width: ${NARROW_MAX_PX}px)`)
   const wide = useMediaQuery(`(min-width: ${RIGHT_RAIL_MIN_PX}px)`)
   const status = useLearnerStatus(loggedIn, loggedIn && wide && showRail)
+  usePageTransition(location.pathname)
   const [collapsed, setCollapsed] = useState(() => readFlag('navCollapsed'))
   const [notice, setNotice] = useState('')
   const [learnerName, setLearnerName] = useState('')
@@ -66,6 +79,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     let active = true
     Promise.resolve(api.getMyProfile?.()).then((p) => {
       if (!active || !p) return
+      document.documentElement.dataset.age = p.age_group ?? ''  // CSS giảm hiệu ứng cho tài khoản trẻ em
       setLearnerName(p.display_name || p.email.split('@')[0] || '')
       if (p.buddy_kind && p.buddy_color) {
         saveStoredBuddy({ kind: p.buddy_kind, color: p.buddy_color, name: p.buddy_name })

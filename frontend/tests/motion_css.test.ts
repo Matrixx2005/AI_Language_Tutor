@@ -27,3 +27,12 @@ test('giảm chuyển động tắt cả phần tử lẫn ::before/::after; tab
   assert.match(css, /:root\[data-reduced-motion="1"\] \*::after \{\s*[^}]*animation: none !important/)
   assert.match(css, /:root\[data-tab-hidden="1"\] \*::after \{ animation-play-state: paused !important/)
 })
+
+test('V2 mục 11: vệt sáng ~4,5s, trẻ em dịu hơn, nhấn nảy chỉ dùng transform và tắt được', () => {
+  assert.match(css, /animation: light-sweep 4\.5s/)
+  assert.match(css, /:root\[data-age="child"\] \.twinkles \{ display: none; \}/)
+  assert.match(css, /:root\[data-age="child"\] :is\([^)]*\)::after \{ animation-duration: 9s; \}/)
+  assert.match(css, /transition: transform 280ms cubic-bezier\(\.34, 1\.56, \.64, 1\)/)
+  assert.match(css, /:active:not\(:disabled\) \{\n {2}transform: translateY\(3px\) scale\(\.97\);/)
+  assert.match(css, /:root\[data-reduced-motion="1"\] :is\(button, a\):active:not\(:disabled\) \{ transform: none !important; \}/)
+})

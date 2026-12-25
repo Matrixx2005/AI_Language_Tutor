@@ -796,7 +796,7 @@ a.explore-tile:hover { border-color: var(--fborder); }
 /* ---------- Bản gộp mục 9: hiệu ứng — chỉ transform/opacity. Tắt hết ở khối prefers-reduced-motion và data-reduced-motion phía trên. ---------- */
 .continue-card::after, .review-hero::after, .suggest-card::after {
   content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none; opacity: 0;
-  background: linear-gradient(100deg, transparent, rgb(255 255 255 / .22), transparent); animation: light-sweep 7s ease-in-out 1s infinite;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / .22), transparent); animation: light-sweep 4.5s ease-in-out 1s infinite;
 }
 @keyframes light-sweep { 0% { opacity: 1; transform: translateX(-110%); } 35%, 99% { opacity: 1; transform: translateX(270%); } 100% { opacity: 0; transform: translateX(270%); } }
 .twinkles { position: absolute; inset: 0; pointer-events: none; }
@@ -804,6 +804,9 @@ a.explore-tile:hover { border-color: var(--fborder); }
 .twinkles > span:nth-child(1) { top: 12%; right: 34%; font-size: 14px; }
 .twinkles > span:nth-child(2) { top: 58%; right: 42%; font-size: 10px; animation-delay: 1s; }
 .twinkles > span:nth-child(3) { top: 20%; right: 5%; font-size: 12px; animation-delay: 2s; }
+/* Tài khoản trẻ em (data-age do AppLayout đặt): không sao lấp lánh, vệt sáng chậm hơn. */
+:root[data-age="child"] .twinkles { display: none; }
+:root[data-age="child"] :is(.continue-card, .review-hero, .suggest-card)::after { animation-duration: 9s; }
 @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.7); } 50% { opacity: .8; transform: scale(1.1); } }
 .box-chart__bar { transform-origin: bottom; animation: grow-y 600ms ease-out backwards; }
 .lesson-progress > span { transform-origin: left; animation: grow-x 500ms ease-out; }
@@ -819,3 +822,15 @@ a.explore-tile:hover { border-color: var(--fborder); }
 @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } }
 /* Tab đang ẩn: tạm dừng mọi vòng lặp (data-tab-hidden do lib/prefs.ts đặt). */
 :root[data-tab-hidden="1"] *, :root[data-tab-hidden="1"] *::before, :root[data-tab-hidden="1"] *::after { animation-play-state: paused !important; }
+
+/* ---------- V2 mục 11: nhấn nảy kiểu lò xo (~3px, co 0,97), chỉ transform; tắt khi giảm chuyển động ---------- */
+:is(.brick-btn, .feature-button, .ghost-button, .secondary-button, .primary-button, .review-button, .pill-button, .level-pill, .starter-chip, .follow-chip, .topic-chip,
+  .rate-button, .option-button, .token-button, .review-hero__cta, .suggest-card__cta, a.explore-tile, .shortcut-card, .nav-item) {
+  transition: transform 280ms cubic-bezier(.34, 1.56, .64, 1);
+}
+:is(.brick-btn, .feature-button, .ghost-button, .secondary-button, .primary-button, .review-button, .pill-button, .level-pill, .starter-chip, .follow-chip, .topic-chip,
+  .rate-button, .option-button, .token-button, .review-hero__cta, .suggest-card__cta, a.explore-tile, .shortcut-card, .nav-item):active:not(:disabled) {
+  transform: translateY(3px) scale(.97);
+}
+@media (prefers-reduced-motion: reduce) { :is(button, a):active:not(:disabled) { transform: none !important; } }
+:root[data-reduced-motion="1"] :is(button, a):active:not(:disabled) { transform: none !important; }

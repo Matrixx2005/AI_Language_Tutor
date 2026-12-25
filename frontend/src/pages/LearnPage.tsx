@@ -130,7 +130,7 @@ export function LearnPage() {
     <div data-feature="learn" className="learn-layout mx-auto max-w-6xl">
       <div className="min-w-0 space-y-6">
       <header className="flex flex-wrap items-center gap-4">
-        <MascotSlot feature="learn" character state={headerMascot} reactKey={0} showBubble={idle} />
+        <MascotSlot feature="learn" character still state={headerMascot} reactKey={0} showBubble={idle} />
         <div className="min-w-0 flex-1 basis-56">
           <p className="text-sm muted-text">{COPY.GREETING(new Date().getHours())}</p>
           <h1 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">{name ? COPY.LEARN_HEADING_NAME(name) : COPY.LEARN_HEADING}</h1>
