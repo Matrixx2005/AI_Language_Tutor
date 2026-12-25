@@ -65,6 +65,10 @@ export function setDarkTheme(on: boolean): void {
 export function watchDocumentPrefs(): void {
   applyDocumentPrefs()
   try {
+    // Tab ẩn → tạm dừng hiệu ứng CSS (đỡ pin); mở lại thì chạy tiếp.
+    const doc = globalThis.document
+    const sync = () => { doc.documentElement.dataset.tabHidden = doc.visibilityState === 'hidden' ? '1' : '0' }
+    doc?.addEventListener('visibilitychange', sync)
     globalThis.addEventListener?.('prefs-changed', () => applyDocumentPrefs())
   } catch {
     // môi trường không có sự kiện

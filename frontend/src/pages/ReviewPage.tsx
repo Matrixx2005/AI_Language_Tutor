@@ -9,6 +9,7 @@ import { GoalRing } from '../components/learn/GoalRing'
 import { MascotSlot } from '../components/MascotSlot'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
+import { Sparkles } from '../components/Sparkles'
 import { useBuddy } from '../lib/buddy'
 import { TYPE_LABELS } from '../lib/exercises'
 import { lessonTitle } from '../lib/progress'
@@ -104,6 +105,7 @@ function DueCard({ words, errors }: { words: number; errors: number }) {
     <section className="review-hero" aria-labelledby="review-due-title">
       <span className="continue-card__blob continue-card__blob--a" aria-hidden="true" />
       <span className="continue-card__blob continue-card__blob--b" aria-hidden="true" />
+      <Sparkles />
       <div className="relative z-[1]">
         <h2 id="review-due-title" className="font-display text-3xl font-extrabold leading-tight">{tr('{0} thẻ đến hạn', total)}</h2>
         <p className="mt-1 font-semibold">

@@ -5,6 +5,7 @@
  */
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { Sparkles } from '../Sparkles'
 import { Buddy } from '../buddy/Buddy'
 import { useBuddy } from '../../lib/buddy'
 import { lessonPathForTopic } from '../../lib/lessonSession'
@@ -20,6 +21,7 @@ export function ContinueCard({ recommendation }: { recommendation: LessonRecomme
     <Link to={to} className="continue-card" aria-label={tr('Học tiếp: {0}', title)} data-testid="continue-card">
       <span className="continue-card__blob continue-card__blob--a" aria-hidden="true" />
       <span className="continue-card__blob continue-card__blob--b" aria-hidden="true" />
+      <Sparkles />
       <span className="relative z-[1] min-w-0 flex-1">
         <span className="continue-card__eyebrow"><span aria-hidden="true">★ </span>{tr('TIẾP TỤC')}</span>
         <span className="mt-1 block font-display text-2xl font-extrabold leading-tight">{title}</span>

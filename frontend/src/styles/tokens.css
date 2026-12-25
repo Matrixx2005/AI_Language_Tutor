@@ -709,3 +709,29 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 .rate-button--known { background: var(--correct-soft); border-color: var(--correct-border); color: var(--correct-text); }
 .trial-dot { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0 8px; color: var(--base-muted); font-size: .85rem; font-weight: 700; }
 .trial-dot__mark { width: 10px; height: 10px; border-radius: 9999px; border: 2px solid var(--warning-border); background: var(--warning-soft); }
+
+/* ---------- Bản gộp mục 9: hiệu ứng — chỉ transform/opacity. Tắt hết ở khối prefers-reduced-motion và data-reduced-motion phía trên. ---------- */
+.continue-card::after, .review-hero::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / .22), transparent); animation: light-sweep 7s ease-in-out 1s infinite;
+}
+@keyframes light-sweep { 0% { opacity: 1; transform: translateX(-110%); } 35%, 99% { opacity: 1; transform: translateX(270%); } 100% { opacity: 0; transform: translateX(270%); } }
+.twinkles > span { position: absolute; color: #ffffff; opacity: .25; pointer-events: none; animation: twinkle 3.2s ease-in-out infinite; }
+.twinkles > span:nth-child(1) { top: 12%; right: 34%; font-size: 14px; }
+.twinkles > span:nth-child(2) { top: 58%; right: 42%; font-size: 10px; animation-delay: 1s; }
+.twinkles > span:nth-child(3) { top: 20%; right: 5%; font-size: 12px; animation-delay: 2s; }
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.7); } 50% { opacity: .8; transform: scale(1.1); } }
+.box-chart__bar { transform-origin: bottom; animation: grow-y 600ms ease-out backwards; }
+.lesson-progress > span { transform-origin: left; animation: grow-x 500ms ease-out; }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+.icon-tile, .nav-icon > svg { transition: transform 160ms ease; }
+:is(a, button, li):hover > .icon-tile, .nav-item:hover .nav-icon > svg { transform: rotate(-8deg) scale(1.06); }
+/* Thẻ hiện lần lượt; "backwards" để hết hiệu ứng là không còn transform sót lại. */
+.learn-layout > div > *, .learn-aside > *, .shortcut-row > li, .review-row { animation: rise-in 360ms ease-out backwards; }
+:is(.learn-layout > div > *, .learn-aside > *, .shortcut-row > li, li:has(> .icon-tile)):nth-child(2) { animation-delay: 60ms; }
+:is(.learn-layout > div > *, .learn-aside > *, .shortcut-row > li, li:has(> .icon-tile)):nth-child(3) { animation-delay: 120ms; }
+:is(.learn-layout > div > *, .learn-aside > *, .shortcut-row > li, li:has(> .icon-tile)):nth-child(n+4) { animation-delay: 180ms; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(12px); } }
+/* Tab đang ẩn: tạm dừng mọi vòng lặp (data-tab-hidden do lib/prefs.ts đặt). */
+:root[data-tab-hidden="1"] *, :root[data-tab-hidden="1"] *::before, :root[data-tab-hidden="1"] *::after { animation-play-state: paused !important; }

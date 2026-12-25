@@ -1,4 +1,7 @@
 import { tr } from '../i18n.ts'
+import { LoadingState } from './States'
+
+/** Khung xương thay vòng xoay (bản gộp mục 9) — cùng một kiểu tải cho mọi trang. */
 export function Loading({ label = tr('Đang tải…') }: { label?: string }) {
-  return <div className="flex items-center justify-center gap-3 py-14 text-sm text-[var(--base-muted)]" role="status"><span className="size-5 animate-spin rounded-full border-2 border-[var(--chat-border)] border-t-[var(--chat-accent)]" />{label}</div>
+  return <LoadingState label={label} />
 }
