@@ -128,7 +128,7 @@ describe('Thẻ học nhanh', () => {
     expect(scrolled).toContain(area)
     const before = scrolled.length
     resolve(CARD)
-    const heading = await screen.findByRole('heading', { name: CARD.title })
+    const heading = await screen.findByRole('heading', { name: CARD.title, level: 3 })
     await waitFor(() => expect(document.activeElement).toBe(heading))
     expect(scrolled.slice(before)).toContain(area)  // cuộn lại cả thẻ sau khi tải xong, không chỉ tiêu đề
     expect(screen.queryByText(COPY.QUICK_CARD_LOADING)).toBeNull()

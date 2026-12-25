@@ -109,14 +109,14 @@ describe('SideNav (màn rộng)', () => {
 
   it('cột phải (≥ 1100 px): mục tiêu, thẻ ôn, bài nên làm tiếp từ /next; không có khi < 1100 px hoặc ở trang Học', async () => {
     screenWidth(1280)
-    renderAt('/explore')
+    renderAt('/dashboard')
     const rail = await screen.findByRole('complementary', { name: 'Tóm tắt hôm nay' })
     expect(await within(rail).findByText('Bài nên làm tiếp')).toBeTruthy()
     expect(within(rail).getByText('12 bài đang chờ bạn.')).toBeTruthy()
     cleanup()
     mockApi.nextExercise.mockClear()
     screenWidth(1060)
-    renderAt('/explore')
+    renderAt('/dashboard')
     expect(screen.queryByRole('complementary', { name: 'Tóm tắt hôm nay' })).toBeNull()
     expect(mockApi.nextExercise).not.toHaveBeenCalled() // không gọi /next khi không cần
     cleanup()
