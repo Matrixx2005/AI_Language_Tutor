@@ -109,6 +109,23 @@ class ChatTurnRead(BaseModel):
     vocab_word: str | None = Field(default=None, description="Từ người học vừa hỏi (mode vocab), để lưu vào Từ vựng")
 
 
+class ChatQuotaQuery(BaseModel):
+    """Không nhận tham số nào: gửi kèm user_id hay tham số lạ → 422."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class ChatQuotaRead(BaseModel):
+    """Lượt hỏi gia sư hôm nay của chính người gọi. `limit`/`remaining` = None khi máy chủ tắt giới hạn ngày."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    used: int = Field(ge=0)
+    limit: int | None = Field(ge=1)
+    remaining: int | None = Field(ge=0)
+    resets_at: datetime
+
+
 class RagConfigRead(BaseModel):
     default_mode: str
     modes: list[str]

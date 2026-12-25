@@ -48,6 +48,7 @@ from app.retrieval.auto import AutoChoice, choose_rag_mode
 from app.retrieval.citations import check_citations, format_context
 from app.retrieval.corpus import load_lessons
 from app.retrieval.extended import format_vocab_data_block, lookup_vocab_support
+from app.schemas.chat import ChatQuotaRead
 from app.services import learning, tutor_pilot
 from app.retrieval.confidence import dense_top_score
 from app.retrieval.hybrid import HybridRetriever
@@ -406,6 +407,15 @@ def _enforce_limits(db: Session, user: User, limits: AppLimits, settings, *, con
 
 def _is_fake_turn():
     return ChatMessageRow.model_id.like(f"{FAKE_MODEL_PREFIX}%")
+
+
+def read_quota(db: Session, user: User) -> ChatQuotaRead:
+    """Chỉ đọc: cùng phép đếm và cùng ngày địa phương mà `_enforce_limits` dùng để chặn. Không gọi LLM, không ghi gì."""
+    settings = get_settings()
+    start, end = local_day_bounds(limits_module.utcnow(), settings.user_timezone)
+    used = _user_messages_today(db, user.user_id, start, end)
+    limit = settings.chat_user_per_day or None  # 0 = tắt giới hạn
+    return ChatQuotaRead(used=used, limit=limit, remaining=None if limit is None else max(0, limit - used), resets_at=end)
 
 
 def _user_messages_today(db: Session, user_id: uuid.UUID, start, end) -> int:

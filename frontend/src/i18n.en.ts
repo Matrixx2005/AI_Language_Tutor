@@ -1142,4 +1142,8 @@ export const EN: Record<string, string> = {
   "Thoát lượt học": "Leave this lesson",
   "Thoát lượt học?": "Leave this lesson?",
   "Các bài đã nộp vẫn được lưu. Lượt đang làm dở sẽ dừng ở đây.": "The exercises you submitted are saved. This round will stop here.",
+  "Còn {0} lượt": "{0|question|questions} left",
+  "Hôm nay bạn còn {0}/{1} lượt hỏi gia sư.": "You have {0} of {1} tutor questions left today.",
+  "Hôm nay hết lượt hỏi, mình dùng thẻ học nhanh nhé": "No questions left today. Let's use a quick lesson card",
+  "Mở thẻ học nhanh": "Open a quick lesson card",
 }

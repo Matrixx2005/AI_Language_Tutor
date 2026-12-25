@@ -141,6 +141,14 @@ export interface ChatSource {
   cited: boolean
 }
 
+/** GET /chat/quota. `limit`/`remaining` = null khi máy chủ tắt giới hạn ngày. */
+export interface ChatQuota {
+  used: number
+  limit: number | null
+  remaining: number | null
+  resets_at: string
+}
+
 export interface RagConfig {
   default_mode: RagMode
   modes: RagMode[]

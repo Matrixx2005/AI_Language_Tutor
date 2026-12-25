@@ -11,6 +11,8 @@ import { MascotSlot } from '../components/MascotSlot'
 import { QuickLessonCard } from '../components/QuickLessonCard'
 import { useCountdown } from '../hooks/useCountdown'
 import { canRetry, isLimitCode, isLlmCode, messageForCode } from '../lib/apiErrors'
+import { COPY } from '../copy/vi'
+import { useChatQuota } from '../hooks/useChatQuota'
 import { useBuddy } from '../lib/buddy'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { SESSION_SWITCH_LOCKED_REASON, charCount, collapseRetriedTurns, composerRows, isForCurrentSession, pickSession, planQuickReply, practiceTarget, practiceUrl, precedingUserContent, visibleQuickReplies, analysisErrorTypes } from '../lib/chat'
@@ -92,6 +94,7 @@ export function ChatPage() {
   const [savedErrors, setSavedErrors] = useState<Record<string, boolean>>({})
   const [safetyNotice, setSafetyNotice] = useState('')
   const countdown = useCountdown()
+  const { quota, exhausted, refresh: refreshQuota } = useChatQuota()
   const [searchParams, setSearchParams] = useSearchParams()
   const attemptId = searchParams.get('attempt')
   const clearAttempt = useCallback(() => setSearchParams({}, { replace: true }), [setSearchParams])
@@ -129,7 +132,7 @@ export function ChatPage() {
     if (lessonId !== undefined) notUnderstoodLessonRef.current = lessonId
     try {
       const res = await api.chatNotUnderstood({ tier: nextTier, lesson_id: notUnderstoodLessonRef.current ?? null })
-      if (res.tier === 2 && (res.examples ?? []).length === 0 && !sendingRef.current) {
+      if (res.tier === 2 && (res.examples ?? []).length === 0 && !sendingRef.current && !exhausted) {
         // Bài chưa có ví dụ soạn sẵn: nhờ gia sư cho ví dụ đúng chủ đề thay vì hiện một ô trống.
         setNotUnderstood(null)
         void send(tr('Cho mình thêm ví dụ dễ hiểu về điều bạn vừa giải thích nhé.'))
@@ -137,10 +140,25 @@ export function ChatPage() {
       }
       setNotUnderstood(res)
     } catch {
-      /* giữ nguyên nếu mất kết nối */
+      if (exhausted) setComposerError(COPY.QUICK_CARD_ERROR) // hết lượt: đây là đường duy nhất, phải báo khi hỏng
     } finally {
       setNotUnderstoodBusy(false)
     }
+  }
+
+  /** Hết lượt hỏi: thẻ học nhanh tất định (0 LLM) của bài vừa trò chuyện, không có thì bài được gợi ý. */
+  async function openQuickCard() {
+    setComposerError('')
+    const cited = [...messages].reverse().flatMap((m) => orderSources(m.sources ?? [])).find((s) => s.cited)?.document_id
+    const lessonId = cited ?? await Promise.resolve(api.learnRecommendations()).then((r) => r.recommendations[0]?.lesson_id).catch(() => undefined)
+    if (lessonId) await askNotUnderstood(3, lessonId)
+    else navigate('/learn')
+  }
+
+  /** Nhờ gia sư nói thêm khi câu trả lời không gắn bài học nào; hết lượt thì dùng thẻ học nhanh. */
+  function askTutor(content: string) {
+    if (exhausted) void openQuickCard()
+    else if (!sending && !waiting) void send(content)
   }
 
   const loadSessions = useCallback(async (preferredId: string | null) => {
@@ -237,6 +255,8 @@ export function ChatPage() {
       }
     }
 
+    if (exhausted) return // máy chủ cũng sẽ từ chối; đã có dải "hết lượt" kèm thẻ học nhanh
+
     sendingRef.current = true
     setComposerError('')
     setLimitError(null)
@@ -312,6 +332,7 @@ export function ChatPage() {
     } finally {
       sendingRef.current = false
       setRetryingMessageId(null)
+      void refreshQuota()
     }
   }
 
@@ -338,8 +359,8 @@ export function ChatPage() {
   const activeChip = CHAT_MODE_CHIPS.find((c) => c.id === tutorMode) ?? CHAT_MODE_CHIPS[0]
   const effectiveMaxChars = quickMode.maxChars || MAX_CHARS
   const historyLoading = sessionsState === 'loading' || messagesState === 'loading'
-  const sendBlocked = sending || waiting || historyLoading || !text.trim()
-  const blockedReason = sending ? tr('{0} đang nghĩ…', buddy.name) : waiting ? tr('Đợi {0}', waitText) : ''
+  const sendBlocked = sending || waiting || exhausted || historyLoading || !text.trim()
+  const blockedReason = exhausted ? COPY.QUOTA_OUT : sending ? tr('{0} đang nghĩ…', buddy.name) : waiting ? tr('Đợi {0}', waitText) : ''
   const counter = charCount(text.length, effectiveMaxChars)
   const isComposerCompact = !composerFocused && text.length === 0
   const activeRows = composerRows(text, composerFocused)
@@ -386,6 +407,11 @@ export function ChatPage() {
             <p className="text-xs font-semibold text-[var(--base-muted)] sm:text-sm">
               {tr('Gia sư tiếng Anh · trình độ {0}', userLevel)}
             </p>
+            {quota && !exhausted && (
+              <p data-testid="quota-card" title={COPY.QUOTA_LEFT_HINT(quota.remaining!, quota.limit!)} className="inline-flex mt-1 min-h-7 items-center gap-1.5 rounded-full border border-[var(--chat-border)] bg-[var(--chat-soft)] px-2.5 text-xs font-extrabold text-[var(--base-text)]">
+                <Icon name="chat" size={16} />{COPY.QUOTA_LEFT(quota.remaining!)}
+              </p>
+            )}
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -494,7 +520,7 @@ export function ChatPage() {
               <ul className="flex flex-wrap justify-center gap-2 pt-2" aria-label={tr('Gợi ý câu hỏi')}>
                 {STARTER_CHIPS.map((c) => (
                   <li key={c.label}>
-                    <button type="button" className="starter-chip" disabled={sending || waiting || historyLoading} onClick={() => void send(c.text)}><Icon name={c.icon} size={20} />{c.label}</button>
+                    <button type="button" className="starter-chip" disabled={sending || waiting || exhausted || historyLoading} onClick={() => void send(c.text)}><Icon name={c.icon} size={20} />{c.label}</button>
                   </li>
                 ))}
               </ul>
@@ -518,7 +544,7 @@ export function ChatPage() {
                   <span className="mt-1 shrink-0" aria-hidden="true"><Buddy kind={buddy.kind} color={buddy.color} size={36} /></span>
                   <div role="alert" className="max-w-[85%] rounded-2xl border-2 border-[var(--wrong-border)] bg-[var(--wrong-soft)] px-4 py-3 text-sm text-[var(--wrong-text)]">
                     <p className="flex items-start gap-2"><AlertTriangle size={16} className="mt-0.5 shrink-0" />{messageForCode(m.error_code)}</p>
-                    {prevText && !waiting && (
+                    {prevText && !waiting && !exhausted && (
                       <button type="button" onClick={() => void send(prevText, m.message_id)} className="mt-2 min-h-11 inline-flex items-center gap-1 text-xs font-bold underline">
                         <RotateCcw size={13} />{' '}{tr('Thử lại')}
                       </button>
@@ -567,18 +593,18 @@ export function ChatPage() {
                       quickReplies={isLastAssistant ? visibleQuickReplies(quickReplies, firstSrc?.document_id) : []}
                       onNotUnderstood={() => {
                         if (firstSrc) void askNotUnderstood(undefined, firstSrc.document_id)
-                        else if (!sending && !waiting) void send(tr('Mình chưa hiểu, giải thích đơn giản hơn giúp mình nhé.'))
+                        else askTutor(tr('Mình chưa hiểu, giải thích đơn giản hơn giúp mình nhé.'))
                       }}
                       onMoreExamples={() => {
                         if (firstSrc) void askNotUnderstood(2, firstSrc.document_id)
-                        else if (!sending && !waiting) void send(tr('Cho mình thêm ví dụ dễ hiểu về điều bạn vừa giải thích nhé.'))
+                        else askTutor(tr('Cho mình thêm ví dụ dễ hiểu về điều bạn vừa giải thích nhé.'))
                       }}
                       onStartPractice5={practice ? () => navigate(practiceUrl(practice)) : undefined}
                       onQuickReply={(qr) => {
                         const plan = planQuickReply(qr, firstSrc?.document_id)
                         if (plan.kind === 'tier') void askNotUnderstood(plan.tier, plan.lessonId)
                         else if (plan.kind === 'practice') { if (practice) navigate(practiceUrl(practice)) }
-                        else if (!sending && !waiting) void send(plan.text)
+                        else askTutor(plan.text)
                       }}
                     />
                   )}
@@ -629,7 +655,13 @@ export function ChatPage() {
           data-compact={isComposerCompact ? 'true' : 'false'}
           className="chat-composer rounded-b-3xl border-t-2 border-[var(--base-border)] bg-[var(--base-surface)] px-3 pt-2.5 sm:px-5"
         >
-          {limitError && waiting && (
+          {exhausted && (
+            <div role="status" data-testid="quota-out" className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[var(--chat-border)] bg-[var(--chat-soft)] p-3 text-sm font-bold text-[var(--base-text)]">
+              <p className="min-w-0 flex-1">{COPY.QUOTA_OUT}</p>
+              <button type="button" disabled={notUnderstoodBusy} onClick={() => void openQuickCard()} className="secondary-button min-h-11">{COPY.QUOTA_OUT_ACTION}</button>
+            </div>
+          )}
+          {limitError && waiting && !(exhausted && dailyLimit) && (
             <div className="mb-2.5">
               <FormMessage>
                 {limitError.message} {dailyLimit ? tr('Bạn có thể hỏi tiếp sau {0}.', waitText) : tr('Vui lòng thử lại sau {0}.', waitText)}

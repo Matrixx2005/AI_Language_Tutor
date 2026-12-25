@@ -1,4 +1,5 @@
 /** Logic thuần cho trang chat. Không phụ thuộc React. */
+import type { ChatQuota } from '../types'
 import { tr } from '../i18n.ts'
 
 export interface MessageLike {
@@ -53,6 +54,15 @@ export function charCount(length: number, max: number): { label: string; over: b
  */
 export function isForCurrentSession(requestSessionId: string | null, currentSessionId: string | null): boolean {
   return requestSessionId !== null && requestSessionId === currentSessionId
+}
+
+/** Chỉ nhận hạn mức có số thật, hợp lý; ngược lại null (thẻ "Còn N lượt" ẩn, không đoán số). */
+export function validQuota(raw: unknown): ChatQuota | null {
+  const q = raw as ChatQuota | null
+  if (!q || typeof q !== 'object') return null
+  const count = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0
+  if (!count(q.used) || !count(q.limit) || !count(q.remaining) || q.limit === 0 || q.remaining > q.limit) return null
+  return Number.isNaN(Date.parse(q.resets_at)) ? null : q
 }
 
 /** Lý do khóa nút đổi phiên/tạo phiên mới khi đang chờ trả lời (dùng cho title/aria). */

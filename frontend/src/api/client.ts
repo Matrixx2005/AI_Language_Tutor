@@ -485,6 +485,10 @@ class ApiClient {
     })
   }
 
+  chatQuota() {
+    return this.request<import('../types').ChatQuota>('/chat/quota')
+  }
+
   chatQuickReplies(tutorMode: string = 'free_chat') {
     return this.request<{ tutor_mode: string; quick_replies: import('../types').QuickReplyItem[] }>(
       `/chat/quick-replies?tutor_mode=${encodeURIComponent(tutorMode)}`,

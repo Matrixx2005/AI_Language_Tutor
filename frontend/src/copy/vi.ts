@@ -45,4 +45,9 @@ export const COPY = {
   // Tuần 15 (C3): chủ đề mới làm ít bài → chưa đủ bằng chứng để nói phần trăm
   MASTERY_GETTING_FAMILIAR: tr('Đang làm quen'),
   MASTERY_GETTING_FAMILIAR_HINT: tr('Làm thêm vài bài để biết bạn nắm chủ đề này tới đâu.'),
+  // V2: hạn mức hỏi gia sư (GET /chat/quota)
+  QUOTA_LEFT: (n: number) => tr('Còn {0} lượt', n),
+  QUOTA_LEFT_HINT: (n: number, limit: number) => tr('Hôm nay bạn còn {0}/{1} lượt hỏi gia sư.', n, limit),
+  QUOTA_OUT: tr('Hôm nay hết lượt hỏi, mình dùng thẻ học nhanh nhé'),
+  QUOTA_OUT_ACTION: tr('Mở thẻ học nhanh'),
 } as const

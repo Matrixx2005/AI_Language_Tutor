@@ -1,13 +1,21 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Body, status
+from fastapi import APIRouter, Body, Query, status
 
 from app.api.deps import LLM, CurrentUser, DbSession, Limits, RetrieverFor
 from app.core.config import get_settings
 from app.learning.display_names import lesson_name
 from app.retrieval.service import RAG_MODES
-from app.schemas.chat import ChatMessageCreate, ChatMessageRead, ChatSessionRead, ChatTurnRead, RagConfigRead
+from app.schemas.chat import (
+    ChatMessageCreate,
+    ChatMessageRead,
+    ChatQuotaQuery,
+    ChatQuotaRead,
+    ChatSessionRead,
+    ChatTurnRead,
+    RagConfigRead,
+)
 from app.services import chat as chat_service
 
 # Mọi route đều lọc theo người dùng hiện tại; phiên của người khác → 404 (không phải 403).
@@ -39,6 +47,12 @@ def rag_config(user: CurrentUser) -> RagConfigRead:
         top_k=settings.rag_top_k,
         show_picker=settings.rag_mode_picker,
     )
+
+
+@router.get("/quota", response_model=ChatQuotaRead)
+def quota(_: Annotated[ChatQuotaQuery, Query()], user: CurrentUser, db: DbSession) -> ChatQuotaRead:
+    """Số lượt hỏi gia sư còn lại hôm nay của chính mình (chỉ đọc, không gọi AI)."""
+    return chat_service.read_quota(db, user)
 
 
 @router.post("/sessions", status_code=status.HTTP_201_CREATED, response_model=ChatSessionRead)
