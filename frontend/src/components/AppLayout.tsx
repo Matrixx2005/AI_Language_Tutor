@@ -52,8 +52,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   // Tuần 14: màn làm bài /lesson tập trung — không thanh dọc, thanh trên, thanh tab dưới hay cột phải.
   // Luyện đề: một lượt làm đề (/exams/<id>) cũng là "phòng thi" tập trung; danh sách đề /exams vẫn có khung thường.
   const isFocusRoute = location.pathname === '/lesson' || /^\/exams\/[^/]+$/.test(location.pathname)
-  // Tối ưu giao diện mục 3: trang Học tự có cột phải (mục tiêu, 7 ngày, mẹo) → không dùng cột chung.
-  const showRail = !isChatRoute && !isFocusRoute && location.pathname !== '/learn'
+  // Trang Học và Ôn tập tự có cột phải riêng → không dùng cột chung (khỏi lặp nút "Ôn ngay").
+  const showRail = !isChatRoute && !isFocusRoute && location.pathname !== '/learn' && location.pathname !== '/review'
   const narrow = useMediaQuery(`(max-width: ${NARROW_MAX_PX}px)`)
   const wide = useMediaQuery(`(min-width: ${RIGHT_RAIL_MIN_PX}px)`)
   const status = useLearnerStatus(loggedIn, loggedIn && wide && showRail)

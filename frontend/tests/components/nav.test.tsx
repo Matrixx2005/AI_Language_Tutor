@@ -99,19 +99,22 @@ describe('SideNav (màn rộng)', () => {
 
   it('cột phải (≥ 1100 px): mục tiêu, thẻ ôn, bài nên làm tiếp từ /next; không có khi < 1100 px hoặc ở trang Học', async () => {
     screenWidth(1280)
-    renderAt('/review')
+    renderAt('/explore')
     const rail = await screen.findByRole('complementary', { name: 'Tóm tắt hôm nay' })
     expect(await within(rail).findByText('Bài nên làm tiếp')).toBeTruthy()
     expect(within(rail).getByText('12 bài đang chờ bạn.')).toBeTruthy()
     cleanup()
     mockApi.nextExercise.mockClear()
     screenWidth(1060)
-    renderAt('/review')
+    renderAt('/explore')
     expect(screen.queryByRole('complementary', { name: 'Tóm tắt hôm nay' })).toBeNull()
     expect(mockApi.nextExercise).not.toHaveBeenCalled() // không gọi /next khi không cần
     cleanup()
     screenWidth(1280)
     renderAt('/learn')  // trang Học có cột phải riêng
+    expect(screen.queryByRole('complementary', { name: 'Tóm tắt hôm nay' })).toBeNull()
+    cleanup()
+    renderAt('/review')  // trang Ôn tập cũng vậy: khỏi lặp nút "Ôn ngay"
     expect(screen.queryByRole('complementary', { name: 'Tóm tắt hôm nay' })).toBeNull()
   })
 
