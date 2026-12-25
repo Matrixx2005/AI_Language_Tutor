@@ -24,6 +24,7 @@ import { useIdle } from '../hooks/useIdle'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { NARROW_MAX_PX } from '../lib/nav'
+import { useCountUp } from '../hooks/useCountUp'
 import { useBuddy } from '../lib/buddy'
 import { buildLearnPath, PATH_STATUS_TEXT, weekStrip, type PathStatus } from '../lib/learnPath'
 import { safeLessonTitle } from '../lib/progress'
@@ -56,6 +57,8 @@ export function LearnPage() {
   const [scrollTick, setScrollTick] = useState(0)
   const pathRef = useRef<HTMLDivElement>(null)
   const buddy = useBuddy()
+  const [name, setName] = useState('')
+  const streakShown = useCountUp(dashboard?.streak_days, 'learn-streak')
 
   useEffect(() => {
     let active = true
@@ -71,6 +74,12 @@ export function LearnPage() {
     Promise.resolve(api.weeklyLetter?.()).then((letter) => {
       if (active && letter) setWeeklyLetter(letter)
     }).catch(() => { /* cờ tắt -> không hiện, không lỗi */ })
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    Promise.resolve(api.getMyProfile?.()).then((p) => { if (active) setName(p?.display_name?.trim() ?? '') }).catch(() => { /* không có tên thì chào chung */ })
     return () => { active = false }
   }, [])
 
@@ -106,6 +115,8 @@ export function LearnPage() {
     (language?.levels ?? []).map((l) => l.code),
   )
   const myLevel = recs?.level ?? null
+  const continueItem = path.flatMap((l) => l.items).find((i) => i.id === recommendations[0]?.lesson_id)
+  const continueMastery = continueItem && !continueItem.familiar ? continueItem.mastery : null
   // Mục tiêu hôm nay: điện thoại ngay dưới thẻ Học tiếp; máy tính (≥ 1024 px) ở cột phải.
   const wide = useMediaQuery(`(min-width: ${NARROW_MAX_PX + 1}px)`)
   const goalRing = dashboard && dashboard.daily_goal > 0 ? <GoalRing done={dashboard.done_today} goal={dashboard.daily_goal} /> : null
@@ -119,10 +130,10 @@ export function LearnPage() {
     <div data-feature="learn" className="learn-layout mx-auto max-w-6xl">
       <div className="min-w-0 space-y-6">
       <header className="flex flex-wrap items-center gap-4">
-        <MascotSlot feature="learn" character state={headerMascot} reactKey={0} showBubble />
+        <MascotSlot feature="learn" character state={headerMascot} reactKey={0} showBubble={idle} />
         <div className="min-w-0 flex-1 basis-56">
-          <h1 className="text-2xl font-semibold tracking-tight strong-text">{tr('Học hôm nay')}</h1>
-          <p className="text-sm muted-text">{tr('Mỗi ngày một chút: làm Bài hôm nay, rồi học tiếp theo đường học của bạn.')}</p>
+          <p className="text-sm muted-text">{COPY.GREETING(new Date().getHours())}</p>
+          <h1 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">{name ? COPY.LEARN_HEADING_NAME(name) : COPY.LEARN_HEADING}</h1>
         </div>
       </header>
 
@@ -130,10 +141,9 @@ export function LearnPage() {
       <PlacementReminderCard />
 
       {/* Tối ưu giao diện mục 2: thẻ chính "Học tiếp" → mục tiêu hôm nay → lối tắt. Dữ liệu thật, không có thì ẩn. */}
-      <ContinueCard recommendation={recommendations[0] ?? null} />
+      <ContinueCard recommendation={recommendations[0] ?? null} mastery={continueMastery} />
       {!wide && goalRing}
-      <ShortcutRow hasDictation={hasDictation} />
-
+      <ShortcutRow hasDictation={hasDictation} dueErrors={dashboard?.review?.due_today} />
 
       {weeklyLetter && <WeeklyLetterCard letter={weeklyLetter} />}
 
@@ -238,9 +248,9 @@ export function LearnPage() {
           <section aria-label={tr('Bảy ngày gần đây')} className="feature-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
             <p className="inline-flex items-center gap-2 font-display text-base font-extrabold text-[var(--base-text)]">
               <Icon name="flame" size={20} className="text-[var(--learn-accent)]" />
-              {tr('Chuỗi {0} ngày', dashboard.streak_days)}
+              {tr('Chuỗi {0} ngày', streakShown ?? 0)}
             </p>
-            <ol className="flex gap-1.5" aria-label={tr('Học trong 7 ngày gần đây')}>
+            <ol className="grid w-full max-w-xs grid-cols-7 gap-1" aria-label={tr('Học trong 7 ngày gần đây')}>
               {strip.map((d) => (
                 <li key={d.date} className="flex flex-col items-center gap-1 text-xs font-bold text-[var(--base-muted)]">
                   <span

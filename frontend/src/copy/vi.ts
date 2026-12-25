@@ -50,4 +50,11 @@ export const COPY = {
   QUOTA_LEFT_HINT: (n: number, limit: number) => tr('Hôm nay bạn còn {0}/{1} lượt hỏi gia sư.', n, limit),
   QUOTA_OUT: tr('Hôm nay hết lượt hỏi, mình dùng thẻ học nhanh nhé'),
   QUOTA_OUT_ACTION: tr('Mở thẻ học nhanh'),
+  // V2 mục 4: trang Học
+  GREETING: (hour: number) => hour >= 4 && hour < 12 ? tr('Chào buổi sáng,') : hour >= 12 && hour < 18 ? tr('Chào buổi chiều,') : tr('Chào buổi tối,'),
+  LEARN_HEADING: tr('Hôm nay học gì nào?'),
+  LEARN_HEADING_NAME: (name: string) => tr('{0}, hôm nay học gì nào?', name),
+  CONTINUE_MASTERY: (percent: number) => tr('Đã nắm {0}%', percent),
+  SHORTCUT_DUE: (n: number) => tr('{0} thẻ đến hạn', n),
+  SHORTCUT_PACKS: (n: number) => tr('{0} gói', n),
 } as const

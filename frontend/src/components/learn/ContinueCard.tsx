@@ -5,6 +5,7 @@
  */
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { COPY } from '../../copy/vi'
 import { Sparkles } from '../Sparkles'
 import { Buddy } from '../buddy/Buddy'
 import { useBuddy } from '../../lib/buddy'
@@ -13,7 +14,8 @@ import { humanizeLessonCodes, safeLessonTitle } from '../../lib/progress'
 import type { LessonRecommendationItem } from '../../types'
 import { tr } from '../../i18n.ts'
 
-export function ContinueCard({ recommendation }: { recommendation: LessonRecommendationItem | null }) {
+/** `mastery` (0–1): mức nắm chủ điểm thật từ /dashboard; null thì ẩn thanh. */
+export function ContinueCard({ recommendation, mastery = null }: { recommendation: LessonRecommendationItem | null; mastery?: number | null }) {
   const buddy = useBuddy()
   const title = safeLessonTitle(recommendation?.title, tr('Lượt 5 bài hợp với bạn'))
   const reason = humanizeLessonCodes(recommendation?.reason_vi?.trim() ?? '', {})
@@ -27,6 +29,12 @@ export function ContinueCard({ recommendation }: { recommendation: LessonRecomme
         <span className="continue-card__eyebrow"><span aria-hidden="true">★ </span>{tr('TIẾP TỤC')}</span>
         <span className="mt-1 block font-display text-2xl font-extrabold leading-tight">{title}</span>
         {reason && <span className="mt-1 block text-sm font-semibold opacity-95">{reason}</span>}
+        {mastery != null && (
+          <span className="continue-card__mastery">
+            <span className="continue-card__track" aria-hidden="true"><span style={{ width: `${Math.round(mastery * 100)}%` }} /></span>
+            <span className="text-sm font-bold">{COPY.CONTINUE_MASTERY(Math.round(mastery * 100))}</span>
+          </span>
+        )}
         <span className="continue-card__cta">{tr('Học tiếp')}<ArrowRight size={18} aria-hidden="true" /></span>
       </span>
       <span className="continue-card__buddy" aria-hidden="true">

@@ -605,10 +605,21 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 .shortcut-row { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px; margin: 0; list-style: none; }
 .shortcut-row > li { scroll-snap-align: start; flex: 0 0 auto; }
 .shortcut-card {
-  display: flex; min-width: 112px; min-height: 96px; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px;
-  padding: 16px; border-radius: 16px; background: var(--base-surface); border: 2px solid var(--base-border); color: var(--base-text); text-decoration: none;
+  display: flex; min-width: 136px; min-height: 120px; box-sizing: border-box; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px;
+  padding: 16px; border-radius: 24px; background: var(--base-surface); border: 2px solid var(--base-border); color: var(--base-text); text-decoration: none;
 }
-.shortcut-card:hover { border-color: var(--brick-blue); }
+.shortcut-card:hover { border-color: currentColor; }
+.shortcut-card .icon-tile { background: var(--base-surface); }
+.shortcut-card--blue { background: var(--review-soft); border-color: var(--review-soft); }
+.shortcut-card--orange { background: var(--learn-soft); border-color: var(--learn-soft); }
+.shortcut-card--yellow { background: var(--progress-soft); border-color: var(--progress-soft); }
+.shortcut-card--red { background: var(--brick-errors-soft); border-color: var(--brick-errors-soft); }
+.shortcut-card--green { background: var(--chat-soft); border-color: var(--chat-soft); }
+@media (min-width: 1024px) { .shortcut-row > li { flex: 1 1 0; } .shortcut-card { min-width: 0; height: 100%; } }
+.continue-card__mastery { display: flex; max-width: 420px; align-items: center; gap: 8px; margin-top: 12px; }
+.continue-card__track { height: 10px; flex: 1; overflow: hidden; border-radius: 9999px; background: rgb(255 255 255 / .28); }
+.continue-card__track > span { display: block; height: 100%; border-radius: 9999px; background: #ffffff; transform-origin: left; animation: grow-x 600ms ease-out; }
+@media (max-width: 480px) { .continue-card__cta { width: 100%; min-height: 52px; justify-content: center; } }
 .icon-tile { display: inline-flex; flex-shrink: 0; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 14px; }
 .icon-tile--blue { background: var(--review-soft); color: var(--review-strong); }
 .icon-tile--orange { background: var(--learn-soft); color: var(--learn-strong); }

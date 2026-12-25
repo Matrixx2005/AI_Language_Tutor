@@ -5,6 +5,7 @@ import { reasonText, TYPE_LABELS } from '../../lib/exercises'
 import { lessonPathForExercise } from '../../lib/lessonSession'
 import { lessonTitle } from '../../lib/progress'
 import { useLanguageInfo } from '../../hooks/useLanguageInfo'
+import { useCountUp } from '../../hooks/useCountUp'
 import { LanguageSelect } from '../LanguageSelect'
 import { Icon } from '../Icon'
 import { ProgressBar } from '../ui'
@@ -12,16 +13,18 @@ import { AccountMenu } from './Navigation'
 import { tr } from '../../i18n.ts'
 
 export function TopBar({ status, narrow, onAction }: { status: LearnerStatus; narrow: boolean; onAction: (id: 'export' | 'logout') => void }) {
+  const streak = useCountUp(status.streak, 'bar-streak')
+  const done = useCountUp(status.done, 'bar-done')
   return (
     <div className="top-bar">
       <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
         <span className="top-chip" title={tr('Chuỗi ngày học liên tiếp')}>
           <Icon name="flame" size={18} className="text-[var(--learn-accent)]" />
-          <span className="sr-only">{tr('Chuỗi ngày học:')}{' '}</span>{tr('{0} ngày', status.streak ?? '—')}
+          <span className="sr-only">{tr('Chuỗi ngày học:')}{' '}</span>{tr('{0} ngày', streak ?? '—')}
         </span>
         <span className="top-chip" title={tr('Mục tiêu hôm nay')}>
           <Icon name="target" size={18} className="text-[var(--chat-accent)]" />
-          <span className="sr-only">{tr('Mục tiêu hôm nay:')}{' '}</span>{tr('{0}/{1} bài', status.done ?? '—', status.goal ?? '—')}
+          <span className="sr-only">{tr('Mục tiêu hôm nay:')}{' '}</span>{tr('{0}/{1} bài', done ?? '—', status.goal ?? '—')}
         </span>
       </div>
       <div className="flex items-center gap-2">

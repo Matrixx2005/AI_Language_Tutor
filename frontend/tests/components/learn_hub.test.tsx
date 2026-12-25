@@ -140,7 +140,7 @@ describe('Trang Học – dải 7 ngày, thư tuần, lượt 5 bài', () => {
   it('API tiến bộ lỗi → ẩn dải, trang vẫn chạy', async () => {
     vi.mocked(api.dashboard).mockRejectedValue(new Error('500'))
     renderLearn()
-    expect(await screen.findByRole('heading', { name: 'Học hôm nay' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: /hôm nay học gì nào\?/i })).toBeTruthy()
     await screen.findByRole('region', { name: 'Bài hôm nay' })
     expect(screen.queryByRole('region', { name: 'Bảy ngày gần đây' })).toBeNull()
   })

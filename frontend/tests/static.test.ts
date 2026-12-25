@@ -145,7 +145,7 @@ test('lưới chứa dòng truncate có grid-cols-1 (minmax(0,1fr)) để không
 test('header có bạn đồng hành + bong bóng được xuống dòng (không ép bong bóng còn 1 chữ/dòng)', () => {
   for (const rel of ['pages/LearnPage.tsx', 'pages/DashboardPage.tsx']) {
     const t = read(rel)
-    assert.match(t, /<header className="flex flex-wrap items-center gap-4">\s*<MascotSlot[^>]*showBubble \/>\s*<div className="min-w-0 flex-1 basis-56">/, rel)
+    assert.match(t, /<header className="flex flex-wrap items-center gap-4">\s*<MascotSlot[^>]*showBubble(?:=\{idle\})? \/>\s*<div className="min-w-0 flex-1 basis-56">/, rel)
   }
 })
 
