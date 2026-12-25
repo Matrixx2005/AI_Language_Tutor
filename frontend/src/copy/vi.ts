@@ -57,4 +57,8 @@ export const COPY = {
   CONTINUE_MASTERY: (percent: number) => tr('Đã nắm {0}%', percent),
   SHORTCUT_DUE: (n: number) => tr('{0} thẻ đến hạn', n),
   SHORTCUT_PACKS: (n: number) => tr('{0} gói', n),
+  // V2 mục 7: Ôn tập và thẻ lật
+  REVIEW_SUBTITLE: tr('Nhớ lâu hơn nhờ ôn đúng lúc'),
+  REVIEW_TODAY_TAG: tr('HÔM NAY'),
+  FLIP_HINT: tr('Nghĩ đáp án rồi lật thẻ'),
 } as const

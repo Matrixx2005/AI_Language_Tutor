@@ -1135,7 +1135,6 @@ export const EN: Record<string, string> = {
   "{0} lỗi cần ôn": "{0} {0|mistake|mistakes} to review",
   "{0} thẻ đến hạn": "{0} {0|card|cards} due",
   "{0} từ vựng": "{0} {0|word|words}",
-  "Ôn đúng lúc sắp quên, nhớ được lâu hơn.": "Review just before you forget, remember longer.",
   "Đang tải thẻ ôn…": "Loading cards…",
   "Nhớ được thì thẻ lên hộp kế tiếp, lâu hơn mới phải ôn lại.": "When you remember a card it moves up a box and comes back later.",
   "Thoát lượt học": "Leave this lesson",
@@ -1152,4 +1151,7 @@ export const EN: Record<string, string> = {
   "{0}, hôm nay học gì nào?": "{0}, what shall we learn today?",
   "Đã nắm {0}%": "{0}% learned",
   "{0} gói": "{0|pack|packs}",
+  "Nhớ lâu hơn nhờ ôn đúng lúc": "Review at the right time, remember longer",
+  "HÔM NAY": "TODAY",
+  "Nghĩ đáp án rồi lật thẻ": "Think of the answer, then flip",
 }

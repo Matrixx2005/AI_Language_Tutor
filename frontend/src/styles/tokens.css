@@ -693,22 +693,32 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 .review-hero {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; overflow: hidden; padding: 24px;
   border-radius: 24px; background: linear-gradient(135deg, var(--review-blue), var(--review-blue-dark)); color: #ffffff;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--review-blue-dark) 80%, #000000);
 }
 .review-hero__cta {
   margin-top: 16px; display: inline-flex; min-height: 52px; align-items: center; gap: 8px; border-radius: 16px; padding: 8px 24px;
   background: #ffffff; color: var(--review-blue-dark); font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; box-shadow: 0 5px 0 rgb(0 0 0 / .25);
 }
 .review-hero__cta:active { transform: translateY(3px); }
-.review-hero__art { position: relative; z-index: 1; flex-shrink: 0; }
+.review-hero__art { position: relative; z-index: 1; flex-shrink: 0; width: 150px; height: 150px; }
+.review-hero__art > i { position: absolute; inset: 8px 24px; border-radius: 16px; background: rgb(255 255 255 / .22); border: 2px solid rgb(255 255 255 / .28); }
+.review-hero__art > i:nth-child(1) { transform: rotate(14deg) translateX(16px); }
+.review-hero__art > i:nth-child(2) { transform: rotate(-2deg) translateX(4px); }
+.review-hero__art > i:nth-child(3) { transform: rotate(9deg) translateX(-14px); }
 @media (max-width: 420px) { .review-hero__art { display: none; } }
 .box-chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 16px; text-align: center; }
 .box-chart > li { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .box-chart__track { display: flex; width: 100%; max-width: 56px; height: 96px; align-items: flex-end; overflow: hidden; border-radius: 12px; background: var(--review-blue-soft); }
 .box-chart__bar { display: block; width: 100%; border-radius: 12px; background: var(--review-blue); }
-.box-chart__bar.is-done { background: var(--brick-green); }
+/* Hộp càng cao, xanh càng đậm; số ghi chữ phía trên nên không dựa vào màu một mình. */
+.box-chart__bar--1 { background: color-mix(in srgb, var(--review-blue) 40%, var(--base-surface)); }
+.box-chart__bar--2 { background: color-mix(in srgb, var(--review-blue) 55%, var(--base-surface)); }
+.box-chart__bar--3 { background: color-mix(in srgb, var(--review-blue) 70%, var(--base-surface)); }
+.box-chart__bar--4 { background: color-mix(in srgb, var(--review-blue) 85%, var(--base-surface)); }
+.box-chart__bar--done { background: var(--brick-green); }
 .review-row { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--base-border); background: var(--base-surface); }
 .review-row__when { flex-shrink: 0; border-radius: 9999px; border: 2px solid var(--base-border); padding: 4px 12px; font-size: .85rem; font-weight: 800; }
-.review-row__when.is-now { border-color: var(--review-border); background: var(--review-soft); color: var(--review-strong); }
+.review-row__when.is-now { border-color: var(--progress-soft); background: var(--progress-soft); color: var(--progress-strong); }
 .review-button {
   display: inline-flex; min-height: 56px; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 18px; padding: 8px 24px;
   background: var(--review-blue); color: #ffffff; font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; box-shadow: 0 6px 0 var(--review-blue-dark);
@@ -718,10 +728,17 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 .lesson-progress.review-progress > span { background: var(--review-blue); }
 .flip-card {
   display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px; text-align: center;
-  border-radius: 24px; border: 2px solid var(--base-border); background: var(--base-surface);
+  border-radius: 24px; border: 2px solid var(--base-border); background: var(--base-surface); box-shadow: 0 8px 0 var(--base-border);
+  grid-area: 1 / 1; min-width: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
-.flip-card__back { display: flex; width: 100%; flex-direction: column; gap: 16px; border-top: 2px solid var(--base-border); padding-top: 16px; text-align: left; outline: none; animation: flip-in 320ms ease-out; }
-@keyframes flip-in { from { opacity: 0; transform: perspective(900px) rotateX(-70deg); } to { opacity: 1; transform: none; } }
+/* Lật 3D thật: hai mặt chồng cùng ô lưới, xoay quanh trục dọc 0,6 giây. */
+.flip-scene { display: flex; flex: 1; flex-direction: column; perspective: 1200px; }
+.flip-inner { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr); transform-style: preserve-3d; transition: transform 600ms cubic-bezier(.4, .1, .2, 1); }
+.flip-inner.is-flipped { transform: rotateY(180deg); }
+.flip-card__back { align-items: stretch; transform: rotateY(180deg); text-align: left; outline: none; }
+.flip-badge { border-radius: 9999px; background: var(--review-soft); color: var(--review-strong); padding: 4px 16px; font-size: .9rem; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+:root[data-reduced-motion="1"] .flip-inner { transition: none; }
 .review-actions { position: sticky; bottom: 0; z-index: 5; padding: 8px 0 calc(16px + env(safe-area-inset-bottom, 0px)); }
 .rate-button {
   display: flex; min-height: 60px; flex-direction: column; align-items: center; justify-content: center; border-radius: 16px; border: 2px solid; padding: 4px 8px;

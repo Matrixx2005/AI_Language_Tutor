@@ -59,7 +59,13 @@ describe('làm thẻ ôn', () => {
     expect(screen.getByText('1/2')).toBeTruthy()
     expect(screen.queryByText('nghĩa cat')).toBeNull()
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Lật thẻ' })) // Enter/Space lật được ngay
+    // V2 mục 7b: trước khi lật, mặt sau và nghĩa chưa có trong DOM.
+    expect(screen.queryByTestId('flip-back')).toBeNull()
+    expect(document.body.textContent).not.toContain('nghĩa cat')
+    expect(screen.getByTestId('flip-inner').className).not.toContain('is-flipped')
     flip()
+    expect(screen.getByTestId('flip-inner').className).toContain('is-flipped')
+    expect(document.activeElement).toBe(screen.getByTestId('flip-back'))
     expect(screen.getByText('nghĩa cat')).toBeTruthy()
     expect(screen.getByText('Tôi thấy cat.')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Gần nhớ' }))

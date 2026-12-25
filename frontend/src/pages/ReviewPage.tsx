@@ -3,14 +3,14 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { api } from '../api/client'
-import { Buddy } from '../components/buddy/Buddy'
 import { Icon, IconTile, type IconName, type IconTone } from '../components/Icon'
 import { GoalRing } from '../components/learn/GoalRing'
 import { MascotSlot } from '../components/MascotSlot'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { Sparkles } from '../components/Sparkles'
-import { useBuddy } from '../lib/buddy'
+import { COPY } from '../copy/vi'
+import { directMascot } from '../lib/mascot'
 import { TYPE_LABELS } from '../lib/exercises'
 import { lessonTitle } from '../lib/progress'
 import { boxCounts, isDueTomorrow } from '../lib/reviewSession'
@@ -54,11 +54,11 @@ function ReviewHome() {
   return (
     <div data-feature="review" className="mx-auto max-w-5xl space-y-6">
       <header className="flex items-center gap-4">
-        <MascotSlot feature="review" />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="font-display text-2xl font-extrabold strong-text">{tr('Ôn tập')}</h1>
-          <p className="text-sm muted-text">{tr('Ôn đúng lúc sắp quên, nhớ được lâu hơn.')}</p>
+          <p className="text-sm muted-text">{COPY.REVIEW_SUBTITLE}</p>
         </div>
+        <MascotSlot feature="review" character still state={directMascot('idle')} />
       </header>
       {error && <ErrorState error={error} onRetry={load} />}
       {!data && !error && <LoadingState label={tr('Đang tải thẻ ôn…')} />}
@@ -71,9 +71,9 @@ function ReviewHome() {
           </div>
           {dashboard && (
             <aside className="learn-aside" aria-label={tr('Hôm nay')}>
-              <section className="card flex items-center gap-3 px-4 py-4">
-                <IconTile name="flame" tone="orange" />
-                <p className="font-display font-extrabold">{tr('Chuỗi {0} ngày', dashboard.streak_days)}</p>
+              <section className="card space-y-3 px-4 py-4" aria-labelledby="review-today-title">
+                <h2 id="review-today-title" className="font-display text-lg font-extrabold">{tr('Hôm nay')}</h2>
+                <p className="flex items-center gap-3"><IconTile name="flame" tone="orange" />{tr('Chuỗi {0} ngày', dashboard.streak_days)}</p>
               </section>
               <GoalRing done={dashboard.done_today} goal={dashboard.daily_goal} />
             </aside>
@@ -85,7 +85,6 @@ function ReviewHome() {
 }
 
 function DueCard({ words, errors }: { words: number; errors: number }) {
-  const buddy = useBuddy()
   const total = words + errors
   if (total === 0) {
     return (
@@ -107,13 +106,14 @@ function DueCard({ words, errors }: { words: number; errors: number }) {
       <span className="continue-card__blob continue-card__blob--b" aria-hidden="true" />
       <Sparkles />
       <div className="relative z-[1]">
+        <span className="continue-card__eyebrow"><span aria-hidden="true">★ </span>{COPY.REVIEW_TODAY_TAG}</span>
         <h2 id="review-due-title" className="font-display text-3xl font-extrabold leading-tight">{tr('{0} thẻ đến hạn', total)}</h2>
         <p className="mt-1 font-semibold">
           {[words > 0 && tr('{0} từ vựng', words), errors > 0 && tr('{0} lỗi cần ôn', errors)].filter(Boolean).join(' · ')}
         </p>
         <Link to="/review/session" className="review-hero__cta">{tr('Ôn ngay')}<ArrowRight size={20} aria-hidden="true" /></Link>
       </div>
-      <span className="review-hero__art" aria-hidden="true"><Buddy kind={buddy.kind} color={buddy.color} size={104} /></span>
+      <span className="review-hero__art" aria-hidden="true"><i /><i /><i /></span>
     </section>
   )
 }
@@ -134,7 +134,7 @@ function Boxes({ words, summary }: { words: VocabWordRow[]; summary: ReviewSumma
           <li key={b.label}>
             <span className="font-display font-extrabold">{b.n}</span>
             <span className="box-chart__track" aria-hidden="true">
-              <span className={`box-chart__bar ${i === bars.length - 1 ? 'is-done' : ''}`} style={{ height: `${(b.n / top) * 100}%` }} />
+              <span className={`box-chart__bar box-chart__bar--${i === bars.length - 1 ? 'done' : i + 1}`} style={{ height: `${(b.n / top) * 100}%` }} />
             </span>
             <span className="text-xs font-bold">{b.label}</span>
             {b.days != null && <span className="text-xs muted-text">{tr('{0} ngày', b.days)}</span>}
