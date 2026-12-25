@@ -53,18 +53,25 @@ test('isForCurrentSession: chỉ áp dụng phản hồi/lịch sử khi phiên 
   assert.equal(isForCurrentSession(null, 's1'), false)
 })
 
-test('quick replies: no lesson hides the quick card and asks the tutor instead of a fixed example', async () => {
-  const { planQuickReply, visibleQuickReplies } = await import('../src/lib/chat.ts')
-  const replies = [
-    { id: 'example', label_vi: 'Cho mình xem ví dụ dễ hiểu nhé', action: 'not_understood_tier_2' },
-    { id: 'lesson_card', label_vi: 'Mở thẻ học nhanh của bài này', action: 'not_understood_tier_3' },
-  ]
-  assert.deepEqual(visibleQuickReplies(replies, null).map((r) => r.id), ['example'])
-  assert.deepEqual(visibleQuickReplies(replies, 'gram-a1').map((r) => r.id), ['example', 'lesson_card'])
-  assert.deepEqual(planQuickReply(replies[0], null), { kind: 'ask', text: 'Cho mình xem ví dụ dễ hiểu nhé' })
-  assert.deepEqual(planQuickReply(replies[0], 'gram-a1'), { kind: 'tier', tier: 2, lessonId: 'gram-a1' })
-  assert.deepEqual(planQuickReply(replies[1], 'gram-a1'), { kind: 'tier', tier: 3, lessonId: 'gram-a1' })
-  assert.deepEqual(planQuickReply({ label_vi: 'x', action: 'open_practice_set' }, null), { kind: 'practice' })
+test('chip sau câu trả lời: tất định theo chế độ và chủ điểm, chỉ là mã chip', async () => {
+  const { followUpChips } = await import('../src/lib/chat.ts')
+  const modes = [undefined, 'explain', 'analyze_text', 'vocab', 'compare', 'check_translation', 'explain_attempt'] as const
+  for (const mode of modes) {
+    assert.equal(followUpChips(mode, 'gram-a1').length, 3)
+    assert.deepEqual([...followUpChips(mode, null)].sort(), ['check', 'examples'])
+    // Chữ người học (dù lọt vào tham số) không bao giờ xuất hiện trong chip.
+    assert.ok(followUpChips(mode, 'tôi tên An 0912345678').every((c) => ['examples', 'check', 'practice'].includes(c)))
+  }
+  assert.equal(followUpChips('explain', 'x')[0], 'examples')
+  assert.equal(followUpChips('analyze_text', 'x')[0], 'practice')
+})
+
+test('"Chưa hiểu" 3 tầng: có bài thì 0 LLM, không có bài chỉ hỏi 2 lần, hết lượt dùng thẻ tất định', async () => {
+  const { notUnderstoodStep } = await import('../src/lib/chat.ts')
+  assert.deepEqual([0, 1, 2, 5].map((n) => notUnderstoodStep(n, 'gram-a1', false)), [1, 2, 3, 3].map((tier) => ({ kind: 'card', tier, lessonId: 'gram-a1' })))
+  assert.deepEqual([0, 1].map((n) => notUnderstoodStep(n, null, false)), [{ kind: 'ask', tier: 1 }, { kind: 'ask', tier: 2 }])
+  assert.equal(notUnderstoodStep(2, null, false), null)
+  assert.deepEqual(notUnderstoodStep(0, null, true), { kind: 'quota_card' })
 })
 
 test('practice target: luyện đúng loại lỗi vừa phân tích, rồi tới bài học, không có thì ẩn nút', async () => {

@@ -41,7 +41,7 @@ export const COPY = {
   PRACTICE_BACK_LEARN: tr('Tiếp tục Học hôm nay'),
   LISTEN_PLAY: tr('Nghe câu tiếng Anh'),
   LISTEN_NO_VOICE: tr('Trình duyệt chưa có giọng đọc tiếng Anh — mình hiện chữ để bạn chọn nhé:'),
-  KIDS_TOPICS_HEADING: tr('Chủ đề khám phá'),
+  KIDS_TOPICS_HEADING: tr('Chủ đề cho bé'),
   // Tuần 15 (C3): chủ đề mới làm ít bài → chưa đủ bằng chứng để nói phần trăm
   MASTERY_GETTING_FAMILIAR: tr('Đang làm quen'),
   MASTERY_GETTING_FAMILIAR_HINT: tr('Làm thêm vài bài để biết bạn nắm chủ đề này tới đâu.'),
@@ -61,4 +61,27 @@ export const COPY = {
   REVIEW_SUBTITLE: tr('Nhớ lâu hơn nhờ ôn đúng lúc'),
   REVIEW_TODAY_TAG: tr('HÔM NAY'),
   FLIP_HINT: tr('Nghĩ đáp án rồi lật thẻ'),
+  // V2 mục 8: Gia sư
+  TUTOR_TITLE: tr('Gia sư AI'),
+  TUTOR_SUBTITLE: (buddy: string, level: string) => tr('{0} · trình độ {1}', buddy, level),
+  TUTOR_STATUS_READY: tr('Sẵn sàng trả lời'),
+  TUTOR_STATUS_OUT: tr('Hôm nay đã hết lượt hỏi'),
+  TUTOR_NOTICE: tr('Gia sư AI có thể nhầm. Đừng nhập thông tin cá nhân.'),
+  TUTOR_REPORT: tr('Báo câu lạ'),
+  TUTOR_REPORT_HINT: tr('Câu trả lời gần nhất có gì lạ? Chọn 👎 rồi ghi ngắn gọn nhé.'),
+  TUTOR_SOURCE: (title: string) => tr('Nguồn: bài {0}', title),
+  TUTOR_STUCK_CARD: tr('Xem thẻ học nhanh'),
+  TUTOR_ASK_SIMPLER: tr('Mình chưa hiểu, giải thích đơn giản hơn giúp mình nhé.'),
+  TUTOR_ASK_EXAMPLES: tr('Cho mình thêm ví dụ dễ hiểu về điều bạn vừa giải thích nhé.'),
+  TUTOR_ASIDE: tr('Gia sư đang giúp bạn về'),
+  TUTOR_ASIDE_LESSON: (title: string) => tr('Bài đang học: {0}', title),
+  TUTOR_ASIDE_ERROR: (name: string) => tr('Lỗi hay gặp: {0}', name),
+  // Chỉ nói đúng phần đã có test (backend/tests/test_chat_privacy.py).
+  TUTOR_PRIVACY: tr('Riêng tư: tên bạn đồng hành không gửi cho AI. Email, số điện thoại và số CCCD trong câu hỏi được che trước khi gửi.'),
+  // V2 mục 9: Khám phá
+  EXPLORE_ASIDE: tr('Gợi ý bên cạnh'),
+  EXPLORE_SUGGEST_TAG: tr('GỢI Ý CHO BẠN'),
+  EXPLORE_LEVELS: tr('Chủ điểm theo cấp'),
+  EXPLORE_LEVELS_PICK: tr('Chọn cấp'),
+  EXPLORE_LEVELS_OF: (level: string) => tr('Chủ điểm cấp {0}', level),
 } as const

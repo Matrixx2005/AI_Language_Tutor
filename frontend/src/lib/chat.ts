@@ -1,5 +1,5 @@
 /** Logic thuần cho trang chat. Không phụ thuộc React. */
-import type { ChatQuota } from '../types'
+import type { ChatQuota, TutorMode } from '../types'
 import { tr } from '../i18n.ts'
 
 export interface MessageLike {
@@ -82,35 +82,30 @@ export function composerRows(text: string, focused: boolean): 1 | 2 | 3 {
   return Math.min(COMPOSER_MAX_ROWS, needed) as 1 | 2 | 3
 }
 
-export type QuickReplyPlan =
-  | { kind: 'tier'; tier: 1 | 2 | 3; lessonId: string }
-  | { kind: 'ask'; text: string }
-  | { kind: 'practice' }
-
-const TIER_ACTIONS: Record<string, 1 | 2 | 3> = {
-  not_understood_tier_1: 1,
-  not_understood_tier_2: 2,
-  not_understood_tier_3: 3,
-}
+export type FollowUpChip = 'examples' | 'check' | 'practice'
 
 /**
- * Nút trả lời nhanh nào còn hiện cho một câu trả lời. Thẻ học nhanh chỉ có khi câu trả lời dựa trên một bài học,
- * nên không có bài thì ẩn nút "Mở thẻ học nhanh" (bấm vào chỉ ra một câu thông báo trống).
+ * 2–3 chip sau câu trả lời, chọn theo chế độ gia sư và chủ điểm. Tất định: không gọi LLM để tạo chip,
+ * chỉ trả mã chip nên không bao giờ chứa chữ người học gõ. `practiceId`: bài/lỗi luyện được; thiếu thì bỏ chip làm bài.
  */
-export function visibleQuickReplies<T extends { action: string }>(replies: readonly T[], lessonId: string | null | undefined): T[] {
-  return lessonId ? [...replies] : replies.filter((r) => r.action !== 'not_understood_tier_3')
+export function followUpChips(mode: TutorMode | undefined, practiceId: string | null | undefined): FollowUpChip[] {
+  const order: FollowUpChip[] = mode === 'analyze_text' || mode === 'check_translation' || mode === 'explain_attempt'
+    ? ['practice', 'check', 'examples']
+    : ['examples', 'check', 'practice']
+  return practiceId ? order : order.filter((c) => c !== 'practice')
 }
 
+export type NotUnderstoodStep = { kind: 'card'; tier: 1 | 2 | 3; lessonId: string } | { kind: 'ask'; tier: 1 | 2 } | { kind: 'quota_card' } | null
+
 /**
- * Bấm nút thì làm gì. Có bài học: dùng thẻ học nhanh của bài đó (0 LLM).
- * Không có bài học: gửi câu trên nút cho gia sư, để ví dụ/giải thích đúng chủ đề vừa trò chuyện,
- * thay vì một ví dụ cố định không liên quan.
+ * "Chưa hiểu" 3 tầng, đếm riêng từng câu trả lời (`count` = số lần đã bấm ở câu đó).
+ * Có bài học: thẻ soạn sẵn (0 LLM). Không có bài: tầng 1–2 hỏi gia sư; hết lượt thì đường tất định. Không còn gì → null (ẩn nút).
  */
-export function planQuickReply(reply: { action: string; label_vi: string }, lessonId: string | null | undefined): QuickReplyPlan {
-  if (reply.action === 'open_practice_set') return { kind: 'practice' }
-  const tier = TIER_ACTIONS[reply.action]
-  if (tier && lessonId) return { kind: 'tier', tier, lessonId }
-  return { kind: 'ask', text: reply.label_vi }
+export function notUnderstoodStep(count: number, lessonId: string | null | undefined, exhausted: boolean): NotUnderstoodStep {
+  const tier = Math.min(3, count + 1) as 1 | 2 | 3
+  if (lessonId) return { kind: 'card', tier, lessonId }
+  if (exhausted) return { kind: 'quota_card' }
+  return tier === 3 ? null : { kind: 'ask', tier }
 }
 
 export interface PracticeTarget {

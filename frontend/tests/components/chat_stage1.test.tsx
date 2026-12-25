@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { api } from '../../src/api/client'
 import { ChatTutorCards } from '../../src/components/ChatTutorCards'
@@ -131,7 +131,7 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
       </MemoryRouter>,
     )
 
-    await screen.findByText(/Gia sư tiếng Anh · trình độ A2/)
+    await screen.findByText(/ · trình độ A2/)
     await screen.findByText(/Dùng "an" trước âm nguyên âm\./)
     // Người học không thấy ô chọn kỹ thuật (hybrid/dense); máy tự chọn cách trả lời.
     expect(screen.queryByLabelText('Chế độ trả lời')).toBeNull()
@@ -148,7 +148,7 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
     expect(sendSpy).toHaveBeenCalledTimes(0)
 
     // 3) Chọn chip chế độ "Kiểm tra câu của mình" -> aria-pressed=true, gửi đúng tutor_mode="analyze_text" + dedupe
-    const analyzeBtn = screen.getByRole('button', { name: 'Kiểm tra câu của mình' })
+    const analyzeBtn = within(screen.getByRole('group', { name: 'Chế độ gia sư' })).getByRole('button', { name: 'Kiểm tra câu của mình' })
     fireEvent.click(analyzeBtn)
     expect(analyzeBtn.getAttribute('aria-pressed')).toBe('true')
     expect(screen.getByText('Gõ câu tiếng Anh của bạn, mình sẽ xem giúp.')).toBeTruthy()
@@ -187,7 +187,7 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
         <ChatPage />
       </MemoryRouter>,
     )
-    await screen.findByText(/Gia sư tiếng Anh · trình độ A1/)
+    await screen.findByText(/ · trình độ A1/)
 
     const form = screen.getByTestId('chat-composer-form')
     const textarea = screen.getByLabelText(/Hỏi quy tắc ngữ pháp/) as HTMLTextAreaElement
@@ -204,7 +204,7 @@ describe('Giai đoạn 1 — Giao diện Chat khối xếp & nguồn ẩn mặc 
     expect(textarea.getAttribute('rows')).toBe('2')
 
     // Focus chuyển sang chip/ô chọn TRONG khung soạn -> không thu gọn (nếu không, nút xê dịch khi đang bấm)
-    const chip = screen.getByRole('button', { name: 'Kiểm tra câu của mình' })
+    const chip = within(screen.getByRole('group', { name: 'Chế độ gia sư' })).getByRole('button', { name: 'Kiểm tra câu của mình' })
     fireEvent.blur(textarea, { relatedTarget: chip })
     expect(form.getAttribute('data-compact')).toBe('false')
     expect(screen.getByLabelText('Chế độ trả lời')).toBeTruthy()

@@ -2,14 +2,14 @@
  * Bong bóng câu trả lời gia sư tập trung (Giai đoạn 1):
  * - Lead lớn đậm (không nền thẻ)
  * - Các thẻ màu bo tròn (Cấu trúc / Ví dụ + TTS 48x48 Lexend / Lỗi thường gặp / Tự kiểm tra) — CHỈ render khi có dữ liệu
- * - Hàng nút hành động: Chưa hiểu | Thêm ví dụ | Làm 5 câu về <chủ đề> | Xem nguồn (ẩn mặc định, ẩn nếu 0 nguồn) | ⋯ (👍/👎)
+ * - Xem nguồn (ẩn mặc định, ẩn nếu 0 nguồn) | ⋯ (👍/👎)
  */
 import { useState } from 'react'
-import { BookOpen, CheckCircle2, Ellipsis, HelpCircle, Play, Sparkles, Volume2, XCircle } from 'lucide-react'
+import { BookOpen, CheckCircle2, Ellipsis, HelpCircle, Volume2, XCircle } from 'lucide-react'
 import { parseTutorResponseCards } from '../lib/chatCards'
 import { humanizeLessonCodes } from '../lib/progress'
 import type { Inline } from '../lib/richText'
-import type { ChatSource, QuickReplyItem } from '../types'
+import type { ChatSource } from '../types'
 import { FeedbackButtons } from './FeedbackButtons'
 import { tr } from '../i18n.ts'
 
@@ -19,12 +19,6 @@ interface Props {
   sources: ChatSource[]
   /** Mở khối nguồn từ bên ngoài (ví dụ người dùng gõ "nguồn ở đâu?"). */
   forceOpenSources?: boolean
-  topicLabel?: string
-  quickReplies?: QuickReplyItem[]
-  onNotUnderstood?: () => void
-  onMoreExamples?: () => void
-  onStartPractice5?: () => void
-  onQuickReply?: (item: QuickReplyItem) => void
 }
 
 function speakExample(text: string): void {
@@ -71,18 +65,10 @@ export function ChatTutorCards({
   content,
   sources,
   forceOpenSources = false,
-  topicLabel,
-  quickReplies = [],
-  onNotUnderstood,
-  onMoreExamples,
-  onStartPractice5,
-  onQuickReply,
 }: Props) {
   // Gia sư đôi khi nhắc mã bài (vd. "gram-en-a1-be-001"): đổi sang tên bài trong nguồn, không hiện mã thô.
   const titles = Object.fromEntries(sources.filter((src) => src.title && src.title !== src.document_id).map((src) => [src.document_id, src.title]))
   const sections = parseTutorResponseCards(humanizeLessonCodes(content, titles))
-  const topic = topicLabel ? humanizeLessonCodes(topicLabel, titles) : ''
-  const topicName = topic && topic !== tr('bài học liên quan') ? topic : ''
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [quizChoice, setQuizChoice] = useState<number | null>(null)
@@ -266,36 +252,8 @@ export function ChatTutorCards({
         </div>
       )}
 
-      {/* Hàng nút hành động: Chưa hiểu | Thêm ví dụ | Làm 5 câu | Xem nguồn (ẩn nếu 0 nguồn) | ⋯ */}
+      {/* Xem nguồn (ẩn nếu 0 nguồn) | ⋯. Chip hỏi tiếp nằm dưới bong bóng (TutorFollowUps). */}
       <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--base-border)]">
-        {onNotUnderstood && (
-          <button
-            type="button"
-            onClick={onNotUnderstood}
-            className="min-h-11 rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] px-3 py-1.5 text-xs font-bold text-[var(--base-text)] hover:opacity-90"
-          >
-            {tr('Chưa hiểu')}
-          </button>
-        )}
-        {onMoreExamples && (
-          <button
-            type="button"
-            onClick={onMoreExamples}
-            className="min-h-11 rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-page)] px-3 py-1.5 text-xs font-bold text-[var(--base-text)] hover:opacity-90 inline-flex items-center gap-1"
-          >
-            <Sparkles size={13} aria-hidden="true" />{' '}{tr('Thêm ví dụ')}
-          </button>
-        )}
-        {onStartPractice5 && (
-          <button
-            type="button"
-            onClick={onStartPractice5}
-            className="min-h-11 rounded-xl bg-[var(--brick-green)] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[0_3px_0_var(--brick-green-shadow)] hover:opacity-95 inline-flex items-center gap-1.5"
-          >
-            <Play size={13} aria-hidden="true" />
-            {topicName ? tr('Làm 5 câu về {0}', topicName) : tr('Làm 5 câu luyện tập')}
-          </button>
-        )}
         {hasSources && (
           <button
             type="button"
@@ -343,22 +301,6 @@ export function ChatTutorCards({
               </span>
             ))}
           </div>
-        </div>
-      )}
-
-      {/* Quick replies dưới bong bóng: tối đa 3 chip */}
-      {quickReplies.length > 0 && onQuickReply && (
-        <div className="flex flex-wrap gap-2 pt-1" role="group" aria-label={tr('Gợi ý hỏi tiếp')}>
-          {quickReplies.slice(0, 3).map((qr) => (
-            <button
-              key={qr.id}
-              type="button"
-              onClick={() => onQuickReply(qr)}
-              className="min-h-11 rounded-full border-2 border-[var(--chat-border)] bg-[var(--chat-soft)] px-3.5 py-1.5 text-xs font-bold text-[var(--chat-strong)] hover:opacity-90"
-            >
-              {qr.label_vi}
-            </button>
-          ))}
         </div>
       )}
     </div>

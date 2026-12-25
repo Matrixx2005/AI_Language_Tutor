@@ -33,7 +33,7 @@ describe('Tuần 12 — Giao diện Brick* & copy/vi.ts', () => {
     for (const forbidden of ['sai rồi', 'chưa duyệt', 'ai soạn']) {
       expect(allCopy).not.toContain(forbidden)
     }
-    expect(allCopy).not.toMatch(/(?<!\w)(ngu|tệ)(?!\w)/)
+    expect(allCopy).not.toMatch(/(?<!\p{L})(ngu|tệ)(?!\p{L})/u)
   })
 
   it('TopicBlockSvg vẽ khối đồ chơi SVG với aria-label chuẩn', () => {
