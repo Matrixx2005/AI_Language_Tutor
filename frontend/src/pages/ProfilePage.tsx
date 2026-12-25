@@ -99,7 +99,7 @@ export function ProfilePage() {
 
   if (loading) return <div className="mx-auto max-w-3xl rounded-[2rem] bg-white p-8"><Loading label={tr('Đang tải hồ sơ của bạn…')} /></div>
   return <div className="mx-auto max-w-5xl">
-    <div className="mb-8"><p className="text-sm font-medium text-[var(--chat-accent)]">{tr('KHÔNG GIAN CỦA BẠN')}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{tr('Hồ sơ học tập')}</h1><p className="mt-2 text-[var(--base-muted)]">{tr('Điều chỉnh thông tin để hành trình học phù hợp với bạn.')}</p></div>
+    <div className="mb-8"><p className="text-sm font-medium text-[var(--chat-strong)]">{tr('KHÔNG GIAN CỦA BẠN')}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{tr('Hồ sơ học tập')}</h1><p className="mt-2 text-[var(--base-muted)]">{tr('Điều chỉnh thông tin để hành trình học phù hợp với bạn.')}</p></div>
     {error && <div className="mb-5"><FormMessage>{error}</FormMessage></div>}
     <section aria-labelledby="display-prefs" className="card mb-6 px-5 py-4">
       <h2 id="display-prefs" className="text-lg font-semibold">{tr('Hiển thị')}</h2>

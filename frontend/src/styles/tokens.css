@@ -93,6 +93,12 @@
   --round-lg: 24px;
   /* Chữ trên khối gạch sáng (cam/vàng/demo/khóa): luôn tối, cả ở chế độ tối (mục 7). */
   --ink-on-brick: #2b2a33;
+  /* Bản gộp mục 2: MỘT nền cho cả ứng dụng (vẽ ở body::before) — lưới chấm xanh lá rất nhạt + 3 mảng màu ở góc: cam, xanh lá, hồng. */
+  --app-bg:
+    radial-gradient(circle, rgba(23, 128, 58, .08) 1.5px, transparent 1.5px) 0 0 / 24px 24px,
+    radial-gradient(circle at 100% 0%, rgba(255, 160, 36, .24), transparent 38%),
+    radial-gradient(circle at 0% 50%, rgba(46, 159, 75, .15), transparent 36%),
+    radial-gradient(circle at 100% 100%, rgba(240, 100, 150, .17), transparent 40%);
 }
 
 /* ---------- Tối ưu giao diện mục 7 (sau đăng ký): chế độ tối — ghi đè CÙNG TÊN biến, khớp DARK trong tokens.ts.
@@ -142,6 +148,11 @@
   --brick-chat-mistake-bg: #3d1a1f;
   --brick-chat-mistake-title: #ffb3bb;
   --brick-chat-quiz-title: #ffc98a;
+  --app-bg:
+    radial-gradient(circle, rgba(255, 255, 255, .05) 1.5px, transparent 1.5px) 0 0 / 24px 24px,
+    radial-gradient(circle at 100% 0%, rgba(124, 92, 255, .20), transparent 38%),
+    radial-gradient(circle at 0% 50%, rgba(46, 110, 255, .15), transparent 36%),
+    radial-gradient(circle at 100% 100%, rgba(170, 80, 220, .17), transparent 40%);
 }
 
 /* Mỗi trang đặt data-feature để thành phần dùng chung lấy đúng màu tính năng.
@@ -239,7 +250,7 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
 
 .card { background: var(--base-surface); border: 2px solid var(--base-border); border-radius: var(--round-lg); box-shadow: 0 2px 0 var(--base-border); }
 .feature-card { background: var(--soft); border: 2px solid var(--fborder); border-radius: var(--round-lg); box-shadow: 0 2px 0 var(--fborder); }
-.accent-text { color: var(--accent); }
+.accent-text { color: var(--strong); } /* bản đậm: chữ nằm thẳng trên nền có mảng màu vẫn đủ tương phản */
 .strong-text { color: var(--strong); }
 .muted-text { color: var(--base-muted); }
 
@@ -332,11 +343,7 @@ kbd { border: 2px solid var(--base-border); border-bottom-width: 4px; border-rad
 /* H2: chiều cao tab đáy (chưa gồm safe-area) — dùng chung cho tab đáy, khung soạn Chat và khoảng cuộn để chúng không lệch nhau. */
 :root { --bottom-tabs-h: 6.25rem; } /* 72 px menu + 12 px lề + khoảng thở */
 .app-shell {
-  display: flex; min-height: 100vh; background-color: var(--base-page);
-  /* Tối ưu giao diện mục 6: mảng màu mờ nhẹ ở hai góc (chỉ trang trí). */
-  background-image: radial-gradient(48rem 26rem at 100% -6rem, var(--chat-soft), transparent 70%),
-    radial-gradient(40rem 24rem at -8rem 105%, var(--review-soft), transparent 70%);
-  background-attachment: fixed;
+  display: flex; min-height: 100vh; /* nền: body::before (--app-bg) */
 }
 .app-main { display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .app-content { display: flex; flex: 1; gap: 1.25rem; }
@@ -451,7 +458,6 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
 .auth-sky {
   position: relative;
   min-height: 100vh;
-  background: linear-gradient(180deg, var(--brick-sky) 0%, #ddf0ff 68%, var(--brick-cream) 100%);
   overflow-x: hidden;
 }
 .auth-grass {

@@ -166,7 +166,7 @@ export function PlacementPage() {
     }
   }
 
-  const header = <div className="mb-6"><p className="text-sm font-medium text-[var(--chat-accent)]">{tr('KIỂM TRA ĐẦU VÀO')}</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">{tr('Xếp trình độ tiếng Anh')}</h1></div>
+  const header = <div className="mb-6"><p className="text-sm font-medium text-[var(--chat-strong)]">{tr('KIỂM TRA ĐẦU VÀO')}</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">{tr('Xếp trình độ tiếng Anh')}</h1></div>
   const messages = <>
     {notice && <div role="status" className="mb-4 rounded-xl bg-[var(--chat-soft)] px-4 py-3 text-sm text-[var(--chat-accent)]">{notice}</div>}
     {error && <div className="mb-4"><FormMessage>{error}</FormMessage></div>}

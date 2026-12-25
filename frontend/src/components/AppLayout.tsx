@@ -97,7 +97,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   if (!loggedIn) {
     return (
-      <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
+      <div className="min-h-screen text-[var(--base-text)]">
         <a href="#main" onClick={focusMain} className="skip-link sr-only focus:not-sr-only">{tr('Chuyển tới nội dung chính')}</a>
         <div id="main" tabIndex={-1}>{children}</div>
       </div>
@@ -106,14 +106,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   if (isFocusRoute) {
     return (
-      <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
+      <div className="min-h-screen text-[var(--base-text)]">
         <main id="main" tabIndex={-1} className="min-w-0 px-4 py-4 sm:px-6">{children}</main>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[var(--base-page)] text-[var(--base-text)]">
+    <div className="min-h-screen text-[var(--base-text)]">
       <a href="#main" onClick={focusMain} className="skip-link sr-only focus:not-sr-only">{tr('Bỏ qua điều hướng')}</a>
       <div className={`app-shell ${narrow ? 'is-narrow' : ''}`}>
         {!narrow && <SideNav dueToday={status.dueToday} collapsed={collapsed} learnerName={learnerName} onToggle={toggleCollapsed} onAction={onAction} />}

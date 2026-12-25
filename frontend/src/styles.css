@@ -8,6 +8,8 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--base-page); color: var(--base-text); }
+/* Nền chung của cả ứng dụng, đứng yên khi cuộn (lớp fixed thay cho background-attachment để cuộn mượt trên điện thoại). */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--app-bg); }
 button, input, textarea, select { font: inherit; }
 button:disabled { cursor: not-allowed; opacity: .65; }
 

@@ -142,7 +142,7 @@ export function DictationPanel() {
         </div>
       </form>
 
-      {notice && <p role="status" className="text-xs text-[var(--chat-accent)]">{notice}</p>}
+      {notice && <p role="status" className="text-xs text-[var(--chat-strong)]">{notice}</p>}
 
       {result && (
         <div className="space-y-3 rounded-2xl border border-[var(--base-border)] bg-[var(--base-page)] p-4 text-sm" data-testid="dictation-result">

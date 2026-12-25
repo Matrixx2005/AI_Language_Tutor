@@ -32,6 +32,33 @@ test('tokens.css khai báo đúng giá trị của tokens.ts', () => {
   for (const [k, v] of Object.entries(BASE)) expect(`base-${k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`, v)
 })
 
+// Bản gộp mục 2: một nền chung --app-bg; chữ đặt thẳng trên chỗ đậm nhất của mảng màu + chấm vẫn đạt AA.
+test('nền chung: chữ trên chỗ đậm nhất của --app-bg đạt >= 4,5:1 ở cả hai chế độ', () => {
+  const css = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8')
+  const blocks = [...css.matchAll(/--app-bg:([^;]*);/g)].map((m) => m[1])
+  assert.equal(blocks.length, 2)
+  const over = (base: string, [r, g, b, a]: number[]) => '#' + [r, g, b]
+    .map((c, i) => Math.round(c * a + parseInt(base.slice(1 + i * 2, 3 + i * 2), 16) * (1 - a)).toString(16).padStart(2, '0')).join('')
+  for (const [block, base, features] of [[blocks[0], BASE, FEATURES], [blocks[1], DARK.base, DARK.features]] as const) {
+    const colors = [...block.matchAll(/rgba\(([^)]*)\)/g)].map((m) => m[1].split(',').map(Number))
+    assert.equal(colors.length, 4)
+    const [dot, ...blobs] = colors
+    for (const blob of blobs) {
+      const bg = over(over(base.page, blob), dot)
+      for (const fg of [base.text, base.muted, features.review.accent, ...Object.values(features).map((f) => f.strong)]) {
+        assert.ok(contrastRatio(fg, bg) >= MIN_NORMAL, `${fg} trên ${bg}: ${contrastRatio(fg, bg).toFixed(2)}`)
+      }
+    }
+  }
+})
+
+test('nền chung chỉ vẽ một lần (body::before), khung trang không đặt nền riêng', () => {
+  const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8')
+  const uses = ['styles.css', 'styles/tokens.css'].flatMap((p) => [...read(p).matchAll(/var\(--app-bg\)/g)])
+  assert.equal(uses.length, 1)
+  assert.doesNotMatch(read('components/AppLayout.tsx'), /min-h-screen bg-/)
+})
+
 // Tối ưu giao diện mục 7 (sau đăng ký): chế độ tối — cùng tên biến, khớp DARK, mọi cặp chữ/nền >= 4,5:1.
 test('chế độ tối: mọi cặp chữ/nền đạt >= 4,5:1 (chữ lớn >= 3:1), cùng số cặp với chế độ sáng', () => {
   const failed = checkPairs(DARK_CONTRAST_PAIRS).filter((r) => !r.ok).map((r) => `${r.name} ${r.ratio}`)

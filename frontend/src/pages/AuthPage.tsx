@@ -251,9 +251,9 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: AuthMode }) 
     <div className="auth-sky flex flex-col justify-between" data-feature="chat">
       {/* Mây bo tròn trang trí */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-12 z-0 flex justify-between px-10 opacity-80">
-        <div className="h-10 w-32 rounded-full bg-white/85 shadow-sm" />
-        <div className="hidden sm:block h-12 w-44 rounded-full bg-white/80 shadow-sm" />
-        <div className="h-9 w-28 rounded-full bg-white/85 shadow-sm" />
+        <div className="h-10 w-32 rounded-full bg-[var(--base-surface)]/85 shadow-sm" />
+        <div className="hidden sm:block h-12 w-44 rounded-full bg-[var(--base-surface)]/80 shadow-sm" />
+        <div className="h-9 w-28 rounded-full bg-[var(--base-surface)]/85 shadow-sm" />
       </div>
 
       <div className="relative z-10 flex justify-end px-4 pt-3"><LanguageSelect /></div>
