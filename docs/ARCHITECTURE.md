@@ -216,7 +216,7 @@ flowchart LR
 ```
 
 - **Thành thạo (`mastery.py`)**: trung bình trượt `m' = m + w·(s − m)` theo dạng bài; chỉ cập nhật ở **lần nộp đầu** mỗi bài (làm lại bài cũ không tăng điểm). Quên được áp **khi đọc** (bán rã về sàn), không ghi đè giá trị lưu.
-- **Ôn tập (`scheduler.py`)**: Leitner 5 hộp, hạn là 00:00 giờ `USER_TIMEZONE`. Thẻ được tạo khi làm sai; đúng → lên hộp, sai → về hộp 1. `/review/due` trả tối đa `REVIEW_DAILY_CAP` bài/ngày.
+- **Ôn tập (`scheduler.py`)**: Leitner 5 hộp, hạn là 00:00 giờ `USER_TIMEZONE`. Thẻ được tạo khi làm sai; đúng → lên hộp, sai → về hộp 1. `/review/due` trả tối đa `REVIEW_DAILY_CAP` bài/ngày. `/review/summary` kèm số thẻ theo hộp (`box_counts`) và khoảng ngày từ config (`box_intervals_days`). `/vocab/review` nhận thêm `near: true` (gần nhớ): giữ hộp, mai ôn lại, không tính là quên.
 - **Chọn bài v2 (`selection.py`)**: thứ tự `review_due` → `weak_topic` → `new_topic` (cùng cấp) → `practice`; trong mỗi nhóm tránh 10 bài và chủ đề của 2 bài gần nhất, xen kẽ dạng bài, chọn có seed (tất định). Khi `EXERCISE_PREFER_RULE_GRADED=auto` và đã dùng > 70% `LLM_GLOBAL_PER_DAY`, ưu tiên bài chấm bằng quy tắc. Trả `reason` để người học biết vì sao.
 - **Lên cấp**: chỉ **đề xuất** (≥ 6 chủ đề ở cấp hiện tại có thành thạo ≥ 0,75 và ≥ 15 bài); người học bấm xác nhận (`POST /learning/level-up`). Hệ thống không tự đổi trình độ.
 - **Dashboard (`dashboard.py`)**: streak theo ngày địa phương, độ chính xác và sao tính trên **lần làm đầu**, hoạt động 14 ngày. Không lưu số dư sao.

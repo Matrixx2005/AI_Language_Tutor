@@ -340,8 +340,9 @@ def apply_vocab_result(db: Session, user: User, row: VocabProgress | None, word:
     return row
 
 
-def submit_vocab_review(db: Session, user: User, *, word: str, remembered: bool, submission_key: str | None = None) -> dict:
-    """Nộp 'nhớ / chưa nhớ' cho thẻ từ vựng của chính mình; trùng lặp `submission_key` là idempotent."""
+def submit_vocab_review(db: Session, user: User, *, word: str, remembered: bool, near: bool = False,
+                        submission_key: str | None = None) -> dict:
+    """Nộp 'nhớ / gần nhớ / chưa nhớ' cho thẻ từ vựng của chính mình; trùng lặp `submission_key` là idempotent."""
     norm_word = word.strip().lower()
     book = VocabBook.for_user(db, user)
     if norm_word not in book.ngsl and norm_word not in book.topics and norm_word not in book.own:
@@ -351,7 +352,7 @@ def submit_vocab_review(db: Session, user: User, *, word: str, remembered: bool,
     # Idempotent: không tăng hộp hai lần nếu mạng gửi lặp cùng submission_key
     replay = row is not None and bool(submission_key) and row.last_submission_key == submission_key
     if not replay:
-        row = apply_vocab_result(db, user, row, norm_word, "correct" if remembered else "wrong")
+        row = apply_vocab_result(db, user, row, norm_word, "near" if near else "correct" if remembered else "wrong")
         row.last_submission_key = submission_key
         db.commit()
         db.refresh(row)

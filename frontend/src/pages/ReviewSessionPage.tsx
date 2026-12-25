@@ -24,7 +24,7 @@ export function ReviewSessionPage() {
   const [saveError, setSaveError] = useState<UiError | null>(null)
   const [busy, setBusy] = useState(false)
   const busyRef = useRef(false)
-  /** Đổi mỗi lượt đánh giá để thẻ quay lại ("Gần nhớ") cũng úp xuống như mới. */
+  /** Đổi sau mỗi thẻ để thẻ mới luôn úp. */
   const [turn, setTurn] = useState(0)
 
   const load = useCallback(async () => {
@@ -47,12 +47,10 @@ export function ReviewSessionPage() {
   const rateWord = useCallback(async (r: Rating) => {
     if (busyRef.current || card?.kind !== 'word') return
     setSaveError(null)
-    // "Gần nhớ": API chỉ nhận nhớ/chưa nhớ → chưa ghi lịch, thẻ quay lại cuối lượt.
-    if (r === 'near') { finishCard('near'); return }
     busyRef.current = true
     setBusy(true)
     try {
-      await api.vocabReview({ word: card.word.word, remembered: r === 'known', submission_key: `${card.word.word}-${Date.now()}`.slice(-64) })
+      await api.vocabReview({ word: card.word.word, remembered: r === 'known', near: r === 'near', submission_key: `${card.word.word}-${Date.now()}`.slice(-64) })
       notifyReviewChanged()
       finishCard(r)
     } catch (caught) {

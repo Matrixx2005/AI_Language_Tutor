@@ -315,6 +315,9 @@ export interface ReviewSummary {
   completed: number
   daily_cap: number
   due_by_topic: Record<string, number>
+  /** Số thẻ lỗi ở từng hộp Leitner và khoảng ngày của hộp (máy chủ cũ có thể chưa gửi). */
+  box_counts?: number[]
+  box_intervals_days?: number[]
 }
 
 export interface LevelSuggestion { from_level: string; to_level: string; strong_topics: number; attempts: number; status: string }

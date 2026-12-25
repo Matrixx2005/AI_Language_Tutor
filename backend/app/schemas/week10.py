@@ -9,6 +9,8 @@ class VocabReviewIn(BaseModel):
 
     word: str = Field(min_length=1, max_length=64)
     remembered: bool
+    # Tự đánh giá "gần nhớ": giữ nguyên hộp, ôn lại ngày mai, không tính là quên (ưu tiên hơn `remembered`).
+    near: bool = False
     submission_key: str | None = Field(default=None, max_length=64)
 
 

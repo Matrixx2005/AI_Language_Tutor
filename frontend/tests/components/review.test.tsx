@@ -16,7 +16,7 @@ const show = (el: React.ReactNode) => render(<MemoryRouter>{el}</MemoryRouter>)
 beforeEach(() => {
   vi.spyOn(api, 'getMyProfile').mockResolvedValue({ language_code: 'en' } as never)
   vi.spyOn(api, 'getLanguage').mockResolvedValue({ language_code: 'en', levels: [], error_types: [], lessons: [] } as never)
-  vi.spyOn(api, 'reviewSummary').mockResolvedValue({ due_today: 1, due_tomorrow: 0, active: 1, completed: 0, daily_cap: 15, due_by_topic: {} })
+  vi.spyOn(api, 'reviewSummary').mockResolvedValue({ due_today: 1, due_tomorrow: 0, active: 1, completed: 0, daily_cap: 15, due_by_topic: {}, box_counts: [0, 1, 0, 0, 0], box_intervals_days: [1, 2, 4, 8, 16] })
   vi.spyOn(api, 'reviewDue').mockResolvedValue([EX] as never)
   vi.spyOn(api, 'dashboard').mockRejectedValue(new Error('x'))
   vi.spyOn(api, 'vocabWords').mockResolvedValue([row('cat'), row('dog', { box: 2 }), row('sun', { due_today: false, due_at: null, status: 'mastered', box: 5 })] as never)
@@ -32,7 +32,7 @@ describe('trang Ôn tập', () => {
     expect(screen.getByText('2 từ vựng · 1 lỗi cần ôn')).toBeTruthy()
     expect(screen.getByRole('link', { name: /Ôn ngay/ }).getAttribute('href')).toBe('/review/session')
     const boxes = within(screen.getByRole('region', { name: 'Hộp ôn tập của bạn' })).getAllByRole('listitem').map((li) => li.textContent)
-    expect(boxes).toEqual(['1Hộp 1', '1Hộp 2', '0Hộp 3', '0Hộp 4', '0Hộp 5', '1Đã thuộc'])
+    expect(boxes).toEqual(['1Hộp 11 ngày', '2Hộp 22 ngày', '0Hộp 34 ngày', '0Hộp 48 ngày', '0Hộp 516 ngày', '1Đã thuộc'])
     expect(screen.getAllByText('Bây giờ')).toHaveLength(3)
     expect(screen.queryByRole('complementary')).toBeNull()
     expect(document.body.textContent).not.toMatch(/gram-en|llm_/)
@@ -40,6 +40,7 @@ describe('trang Ôn tập', () => {
 
   it('hết thẻ → lời khen và gợi ý luyện thêm; chưa học từ nào thì ẩn hộp', async () => {
     vi.mocked(api.reviewDue).mockResolvedValue([])
+    vi.mocked(api.reviewSummary).mockResolvedValue({ due_today: 0, due_tomorrow: 0, active: 0, completed: 0, daily_cap: 15, due_by_topic: {} })
     vi.mocked(api.vocabWords).mockResolvedValue([])
     show(<ReviewPage />)
     expect(await screen.findByText('Hôm nay hết thẻ rồi, giỏi quá!')).toBeTruthy()
@@ -51,7 +52,7 @@ describe('trang Ôn tập', () => {
 describe('làm thẻ ôn', () => {
   const flip = () => fireEvent.click(screen.getByRole('button', { name: 'Lật thẻ' }))
 
-  it('lật thẻ, ba nút đánh giá, "Gần nhớ" quay lại cuối lượt, rồi tổng kết', async () => {
+  it('lật thẻ, ba nút đánh giá đều ghi lịch, thẻ mới luôn úp, rồi tổng kết', async () => {
     vi.mocked(api.reviewDue).mockResolvedValue([])
     show(<ReviewSessionPage />)
     expect(await screen.findByText('cat')).toBeTruthy()
@@ -62,17 +63,13 @@ describe('làm thẻ ôn', () => {
     expect(screen.getByText('nghĩa cat')).toBeTruthy()
     expect(screen.getByText('Tôi thấy cat.')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Gần nhớ' }))
-    expect(api.vocabReview).not.toHaveBeenCalled()
     expect(await screen.findByText('dog')).toBeTruthy()
+    expect(screen.queryByText('nghĩa dog')).toBeNull()
     flip()
     fireEvent.keyDown(window, { key: '1' })
-    expect(await screen.findByText('cat')).toBeTruthy()
-    expect(screen.queryByText('nghĩa cat')).toBeNull() // thẻ quay lại vẫn úp
-    flip()
-    fireEvent.click(screen.getByRole('button', { name: 'Nhớ rồi' }))
     const end = await screen.findByTestId('review-summary')
     expect([...end.querySelectorAll('dd')].map((d) => d.textContent)).toEqual(['0', '1', '1'])
-    expect(vi.mocked(api.vocabReview).mock.calls.map(([d]) => [d.word, d.remembered])).toEqual([['dog', false], ['cat', true]])
+    expect(vi.mocked(api.vocabReview).mock.calls.map(([d]) => [d.word, d.remembered, d.near])).toEqual([['cat', false, true], ['dog', false, false]])
     expect(within(end).getByRole('link', { name: 'Về Ôn tập' }).getAttribute('href')).toBe('/review')
   })
 

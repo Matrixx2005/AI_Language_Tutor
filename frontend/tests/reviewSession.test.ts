@@ -5,14 +5,13 @@ import { boxCounts, doneCount, isDueTomorrow, isTrial, rate, startSession } from
 const w = (word: string) => ({ word }) as never
 const e = (exercise_id: string) => ({ exercise_id }) as never
 
-test('lượt ôn: "Gần nhớ" quay lại cuối hàng, mỗi thẻ chỉ đếm một lần nên tổng khớp số thẻ', () => {
+test('lượt ôn: mỗi thẻ đếm đúng một lần nên tổng khớp số thẻ', () => {
   let s = startSession([w('a'), w('b')], [e('x')])
   assert.equal(s.total, 3)
   s = rate(s, 'near')
-  assert.deepEqual(s.queue.map((c) => c.id), ['w:b', 'e:x', 'w:a'])
-  assert.equal(doneCount(s), 0)
+  assert.deepEqual(s.queue.map((c) => c.id), ['w:b', 'e:x'])
+  assert.equal(doneCount(s), 1)
   s = rate(rate(s, 'forgot'), 'pending')
-  s = rate(rate(s, 'near'), 'known')
   assert.deepEqual(s.counts, { forgot: 1, near: 1, known: 0, pending: 1 })
   assert.equal(doneCount(s), 3)
   assert.equal(rate(s, 'known'), s)
@@ -22,6 +21,8 @@ test('đếm hộp từ dữ liệu thật: bỏ từ chưa học, từ hết l�
   const row = (status: string, box: number, due_at: string | null) => ({ status, box, due_at }) as never
   assert.deepEqual(boxCounts([row('new', 0, null), row('learning', 1, 'x'), row('learning', 1, 'x'), row('mastered', 5, 'x'), row('mastered', 5, null)]),
     { boxes: [2, 0, 0, 0, 1], done: 1 })
+  // Cộng thêm thẻ lỗi do máy chủ đếm.
+  assert.deepEqual(boxCounts([row('learning', 1, 'x')], { box_counts: [1, 0, 3, 0, 0], completed: 2 }), { boxes: [2, 0, 3, 0, 0], done: 2 })
 })
 
 test('ngày mai tính theo ngày trên máy; nhãn bản thử', () => {

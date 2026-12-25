@@ -1138,7 +1138,7 @@ export const EN: Record<string, string> = {
   "{0} từ vựng": "{0} {0|word|words}",
   "Ôn đúng lúc sắp quên, nhớ được lâu hơn.": "Review just before you forget, remember longer.",
   "Đang tải thẻ ôn…": "Loading cards…",
-  "Đếm theo thẻ từ vựng. Nhớ một lần thì thẻ lên hộp kế tiếp.": "Counts vocabulary cards. Each time you remember, the card moves up a box.",
+  "Nhớ được thì thẻ lên hộp kế tiếp, lâu hơn mới phải ôn lại.": "When you remember a card it moves up a box and comes back later.",
   "Thoát lượt học": "Leave this lesson",
   "Thoát lượt học?": "Leave this lesson?",
   "Các bài đã nộp vẫn được lưu. Lượt đang làm dở sẽ dừng ở đây.": "The exercises you submitted are saved. This round will stop here.",

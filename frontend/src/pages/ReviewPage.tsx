@@ -66,7 +66,7 @@ function ReviewHome() {
         <div className={dashboard ? 'learn-layout' : ''}>
           <div className="flex min-w-0 flex-col gap-6">
             <DueCard words={data.words.filter((w) => w.due_today).length} errors={data.due.length} />
-            <Boxes words={data.words} />
+            <Boxes words={data.words} summary={data.summary} />
             <UpcomingList items={upcoming(data, (id) => lessonTitle(lessons, id))} />
           </div>
           {dashboard && (
@@ -118,15 +118,17 @@ function DueCard({ words, errors }: { words: number; errors: number }) {
   )
 }
 
-function Boxes({ words }: { words: VocabWordRow[] }) {
-  const { boxes, done } = boxCounts(words)
-  const bars = [...boxes.map((n, i) => ({ label: tr('Hộp {0}', i + 1), n })), { label: tr('Đã thuộc'), n: done }]
+function Boxes({ words, summary }: { words: VocabWordRow[]; summary: ReviewSummary }) {
+  const { boxes, done } = boxCounts(words, summary)
+  // Khoảng ngày lấy từ cấu hình Leitner của máy chủ, không tự đặt.
+  const gap = (i: number) => summary.box_intervals_days?.[i]
+  const bars = [...boxes.map((n, i) => ({ label: tr('Hộp {0}', i + 1), n, days: gap(i) })), { label: tr('Đã thuộc'), n: done, days: undefined }]
   const top = Math.max(...bars.map((b) => b.n))
   if (top === 0) return null
   return (
     <section className="card px-4 py-5 sm:px-6" aria-labelledby="review-boxes-title">
       <h2 id="review-boxes-title" className="font-display text-lg font-extrabold">{tr('Hộp ôn tập của bạn')}</h2>
-      <p className="text-sm muted-text">{tr('Đếm theo thẻ từ vựng. Nhớ một lần thì thẻ lên hộp kế tiếp.')}</p>
+      <p className="text-sm muted-text">{tr('Nhớ được thì thẻ lên hộp kế tiếp, lâu hơn mới phải ôn lại.')}</p>
       <ul className="box-chart">
         {bars.map((b, i) => (
           <li key={b.label}>
@@ -134,7 +136,8 @@ function Boxes({ words }: { words: VocabWordRow[] }) {
             <span className="box-chart__track" aria-hidden="true">
               <span className={`box-chart__bar ${i === bars.length - 1 ? 'is-done' : ''}`} style={{ height: `${(b.n / top) * 100}%` }} />
             </span>
-            <span className="text-xs font-bold muted-text">{b.label}</span>
+            <span className="text-xs font-bold">{b.label}</span>
+            {b.days != null && <span className="text-xs muted-text">{tr('{0} ngày', b.days)}</span>}
           </li>
         ))}
       </ul>

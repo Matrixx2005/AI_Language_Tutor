@@ -138,12 +138,17 @@ def due_reviews(db: Session, user: User, lang: str) -> list[ReviewItem]:
 
 def review_summary(db: Session, user: User) -> dict:
     lang, settings, now = _lang(user), get_settings(), limits_module.utcnow()
+    cfg = get_language_config(lang).learning
+    intervals = list(cfg.review_intervals_days) if cfg else []
     items = list(db.scalars(select(ReviewItem).where(ReviewItem.user_id == user.user_id, ReviewItem.language_code == lang)))
     today = [i for i in items if scheduler.is_due_today(i.due_at, now, settings.user_timezone)]
     tomorrow = [i for i in items if scheduler.is_due_tomorrow(i.due_at, now, settings.user_timezone)]
     return {"due_today": len(today), "due_tomorrow": len(tomorrow), "active": sum(1 for i in items if i.due_at is not None),
             "completed": sum(1 for i in items if i.due_at is None), "daily_cap": settings.review_daily_cap,
-            "due_by_topic": dict(Counter(i.document_id for i in today))}
+            "due_by_topic": dict(Counter(i.document_id for i in today)),
+            # Số thẻ đang ôn ở từng hộp Leitner và khoảng ngày của hộp (đúng cấu hình đang dùng để tính lịch).
+            "box_counts": [sum(1 for i in items if i.due_at is not None and i.box == n) for n in range(1, len(intervals) + 1)],
+            "box_intervals_days": intervals}
 
 
 # ---------- Chọn bài v2 ----------

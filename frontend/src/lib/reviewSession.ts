@@ -1,5 +1,5 @@
 /** Phần thuần của Ôn tập (bản gộp mục 7): gom thẻ, xếp hàng một lượt ôn, đếm hộp. Lịch ôn do máy chủ quyết định. */
-import type { Exercise, VocabCard, VocabWordRow } from '../types'
+import type { Exercise, ReviewSummary, VocabCard, VocabWordRow } from '../types'
 
 /** Báo cho thanh điều hướng cập nhật huy hiệu số bài ôn. */
 export function notifyReviewChanged() {
@@ -17,8 +17,6 @@ export type Outcome = Rating | 'pending'
 export interface SessionState {
   queue: ReviewCard[]
   total: number
-  /** Thẻ từng được chọn "Gần nhớ" trong lượt này. */
-  near: string[]
   counts: Record<Outcome, number>
 }
 
@@ -27,19 +25,15 @@ export function startSession(words: VocabCard[], exercises: Exercise[]): Session
     ...words.map((word): ReviewCard => ({ kind: 'word', id: `w:${word.word}`, word })),
     ...exercises.map((exercise): ReviewCard => ({ kind: 'error', id: `e:${exercise.exercise_id}`, exercise })),
   ]
-  return { queue, total: queue.length, near: [], counts: { forgot: 0, near: 0, known: 0, pending: 0 } }
+  return { queue, total: queue.length, counts: { forgot: 0, near: 0, known: 0, pending: 0 } }
 }
 
 /**
- * Ghi kết quả thẻ đầu hàng. "Gần nhớ" → thẻ quay lại cuối lượt (chưa đổi lịch); các mức khác → thẻ xong.
- * Thẻ từng "Gần nhớ" rồi mới nhớ được đếm vào "Gần nhớ". Mỗi thẻ chỉ đếm một lần nên tổng luôn bằng số thẻ.
+ * Ghi kết quả thẻ đầu hàng rồi sang thẻ sau. Mỗi thẻ đếm đúng một lần nên tổng luôn bằng số thẻ.
  */
 export function rate(s: SessionState, outcome: Outcome): SessionState {
-  const [card, ...rest] = s.queue
-  if (!card) return s
-  if (outcome === 'near') return { ...s, queue: [...rest, card], near: s.near.includes(card.id) ? s.near : [...s.near, card.id] }
-  const key: Outcome = outcome === 'known' && s.near.includes(card.id) ? 'near' : outcome
-  return { ...s, queue: rest, counts: { ...s.counts, [key]: s.counts[key] + 1 } }
+  if (s.queue.length === 0) return s
+  return { ...s, queue: s.queue.slice(1), counts: { ...s.counts, [outcome]: s.counts[outcome] + 1 } }
 }
 
 export const doneCount = (s: SessionState): number => s.total - s.queue.length
@@ -47,10 +41,10 @@ export const doneCount = (s: SessionState): number => s.total - s.queue.length
 /** Số hộp Leitner của lịch ôn (nhãn "Hộp n/5" đã dùng ở kết quả bài). */
 export const BOX_COUNT = 5
 
-/** Số từ đang ở mỗi hộp 1–5 và số từ đã học xong (không còn lịch ôn). Từ chưa học không tính. */
-export function boxCounts(words: VocabWordRow[]): { boxes: number[]; done: number } {
-  const boxes = Array<number>(BOX_COUNT).fill(0)
-  let done = 0
+/** Số thẻ (từ vựng + lỗi) ở mỗi hộp và số thẻ đã xong (hết lịch ôn). Từ chưa học không tính. */
+export function boxCounts(words: VocabWordRow[], summary?: Pick<ReviewSummary, 'box_counts' | 'completed'>): { boxes: number[]; done: number } {
+  const boxes = Array.from({ length: BOX_COUNT }, (_, i) => summary?.box_counts?.[i] ?? 0)
+  let done = summary?.completed ?? 0
   for (const w of words) {
     if (w.status === 'new') continue
     if (!w.due_at) done += 1

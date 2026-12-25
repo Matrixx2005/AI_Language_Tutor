@@ -181,6 +181,8 @@ def test_review_due_returns_due_items_and_next_has_reason(client, register_and_l
     assert nxt["reason"]["code"] == "review_due" and nxt["exercise_id"] == str(bank["mcq"].exercise_id)
     summary = client.get("/api/v1/review/summary", headers=headers).json()
     assert summary["due_today"] == 1 and summary["due_by_topic"] == {"gram-en-a1-articles-003": 1}
+    assert summary["box_intervals_days"] == [1, 2, 4, 8, 16]
+    assert len(summary["box_counts"]) == 5 and sum(summary["box_counts"]) == summary["active"]
 
 
 def test_next_reason_without_reviews_and_level_up_not_eligible(client, register_and_login, bank):

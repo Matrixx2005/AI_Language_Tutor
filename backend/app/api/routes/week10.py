@@ -60,10 +60,10 @@ def vocab_review(
     db: DbSession,
     limits: Limits,
 ) -> dict:
-    """Nộp 'nhớ / chưa nhớ' cho thẻ từ vựng (idempotent với `submission_key`)."""
+    """Nộp 'nhớ / gần nhớ / chưa nhớ' cho thẻ từ vựng (idempotent với `submission_key`)."""
     _enforce_rate(limits, user)
     return svc.submit_vocab_review(
-        db, user, word=data.word, remembered=data.remembered, submission_key=data.submission_key
+        db, user, word=data.word, remembered=data.remembered, near=data.near, submission_key=data.submission_key
     )
 
 

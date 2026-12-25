@@ -318,7 +318,7 @@ class ApiClient {
     return this.request<import('../types').VocabCard[]>(`/vocab/new${query.size ? `?${query}` : ''}`)
   }
 
-  vocabReview(data: { word: string; remembered: boolean; submission_key?: string }) {
+  vocabReview(data: { word: string; remembered: boolean; near?: boolean; submission_key?: string }) {
     return this.request<{ word: string; box: number; due_at: string | null; idempotent_replay: boolean }>('/vocab/review', {
       method: 'POST',
       body: JSON.stringify(data),
