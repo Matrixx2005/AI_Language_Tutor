@@ -58,6 +58,16 @@ describe('SideNav (màn rộng)', () => {
     expect(screen.getAllByRole('navigation', { name: 'Điều hướng chính' })).toHaveLength(1)
   })
 
+  it('số ở mục Ôn tập = bài lỗi + từ vựng đến hạn, khớp trang Ôn tập', async () => {
+    mockApi.dashboard.mockResolvedValue({ ...DASH, review: { due_today: 1 } })
+    ;(mockApi as Record<string, unknown>).vocabSummary = vi.fn().mockResolvedValue({ due_today: 4 })
+    try {
+      screenWidth(1280)
+      renderAt('/review')
+      expect(await screen.findByRole('link', { name: 'Ôn tập hôm nay (5 bài đến hạn)' })).toBeTruthy()
+    } finally { delete (mockApi as Record<string, unknown>).vocabSummary }
+  })
+
   it('menu tài khoản (avatar) chứa mục phụ, Esc đóng; mục phụ KHÔNG nằm trong thanh chính', () => {
     screenWidth(1280)
     renderAt('/learn')

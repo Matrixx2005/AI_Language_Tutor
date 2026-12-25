@@ -14,6 +14,12 @@ import { Icon } from '../components/Icon'
 import { errorPhrase, weekStats } from '../lib/errorPhrases'
 import { dateLocale, tr } from '../i18n.ts'
 
+/** Bài đúng/sai lưu đáp án dạng mã "true"/"false": hiện "Đúng"/"Sai" cho khớp nhau. */
+const TRUE_FALSE = [{ value: 'true', text: tr('Đúng') }, { value: 'false', text: tr('Sai') }]
+function trueFalseText(value: string): string {
+  return TRUE_FALSE.find((o) => o.value === value)?.text ?? value
+}
+
 export function ErrorsPage() {
   const navigate = useNavigate()
   const { errorTypes, lessons } = useLanguageInfo()
@@ -143,7 +149,7 @@ export function ErrorsPage() {
               {g.examples.map((e, i) => (
                 <li key={`${e.at}-${i}`} className="feature-card px-3 py-2">
                   {e.prompt && <p className="muted-text">{e.prompt}</p>}
-                  <p>{tr('Bạn viết:')}{' '}<span className="font-medium">{e.answer}</span>{e.correct && <>{' '}{tr('· Đúng là:')}{' '}<strong>{e.correct}</strong></>}</p>
+                  <p>{tr('Bạn viết:')}{' '}<span className="font-medium">{trueFalseText(e.answer)}</span>{e.correct && <>{' '}{tr('· Đúng là:')}{' '}<strong>{trueFalseText(e.correct)}</strong></>}</p>
                 </li>
               ))}
             </ul>
