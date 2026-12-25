@@ -26,6 +26,25 @@ describe('Nhân vật Buddy SVG 2D (3 × 6 kiểu) và chuyển động CSS', ()
     }
   })
 
+  it('V2 mục 6: mood chỉ đổi nét miệng; mặc định đúng hình gốc', () => {
+    for (const kind of KINDS) {
+      const html = (mood?: 'neutral' | 'happy' | 'sad') => {
+        const { container, unmount } = render(<Buddy kind={kind} color="cam" mood={mood} />)
+        const mouth = container.querySelector('[data-mood]')!
+        const d = mouth.getAttribute('d')
+        mouth.remove()
+        const rest = container.innerHTML
+        unmount()
+        return { d, rest }
+      }
+      const base = html(), happy = html('happy'), sad = html('sad')
+      expect(base.d).toBe({ dino: 'M180 216 Q200 236 220 216', turtle: 'M184 176 Q200 194 216 176', bunny: 'M182 214 Q200 236 218 214' }[kind])
+      expect(new Set([base.d, happy.d, sad.d]).size).toBe(3)
+      expect(happy.rest).toBe(base.rest)
+      expect(sad.rest).toBe(base.rest)
+    }
+  })
+
   it('AnimatedBuddy tắt chuyển động khi prefers-reduced-motion: reduce bật', () => {
     vi.stubGlobal('matchMedia', (query: string) => ({
       matches: query.includes('prefers-reduced-motion'),

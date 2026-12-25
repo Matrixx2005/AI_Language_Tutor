@@ -46,7 +46,7 @@ function renderAt(path = '/lesson') {
 /** Trả lời bài đúng/sai đang hiện rồi nộp. */
 async function answerTrueFalse() {
   fireEvent.click(await screen.findByRole('radio', { name: /Đúng/ }))
-  fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
 }
 
 const progress = () => screen.getByRole('progressbar', { name: 'Tiến độ lượt học' })
@@ -74,7 +74,7 @@ describe('Màn làm bài /lesson', () => {
       expect(await screen.findByText(`Statement ex-${i}.`)).toBeTruthy()
       expect(screen.getByRole('heading', { name: `Bài ${i}/5` })).toBeTruthy()
       expect(progress().getAttribute('aria-valuenow')).toBe(String(i - 1))
-      expect(screen.getByRole('button', { name: /Nộp bài/ }).parentElement?.className).toContain('lesson-sticky-actions')
+      expect(screen.getByRole('button', { name: /^Kiểm tra$/ }).parentElement?.className).toContain('lesson-sticky-actions')
       await answerTrueFalse()
       expect(await screen.findByText('Chính xác!')).toBeTruthy()
       // Tối ưu giao diện mục 4: thanh phản hồi xanh + pháo giấy (trang trí, aria-hidden), tiêu đề nảy.
@@ -113,7 +113,7 @@ describe('Màn làm bài /lesson', () => {
       fireEvent.click(await screen.findByRole('button', { name: /Tiếp tục/ }))
     }
     fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'x' } })
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     fireEvent.click(await screen.findByRole('button', { name: /Tiếp tục/ }))
 
     const box = await screen.findByRole('region', { name: 'Điểm cần luyện thêm' })
@@ -157,7 +157,7 @@ describe('Màn làm bài /lesson', () => {
     } as Attempt)
     renderAt('/lesson')
     fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'She is happy.' } })
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(await screen.findByText('Bài đã được lưu, đang chờ chấm')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Chấm lại/ }))
     await waitFor(() => expect(regrade).toHaveBeenCalledWith('att-p'))
@@ -313,7 +313,7 @@ async function reachSummaryWithPending() {
   vi.spyOn(api, 'submitAttempt').mockRejectedValue(new ApiRequestError('AI đang bận.', 503, 'llm_unavailable', [{ attempt_id: 'att-p' }] as never))
   renderAt('/lesson')
   fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'She is happy.' } })
-  fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
   fireEvent.click(await screen.findByRole('button', { name: /Tiếp tục/ }))
   expect(await screen.findByText('1 bài đang chấm')).toBeTruthy()
 }
@@ -408,7 +408,7 @@ describe('Lượt học được lưu khi sang trang khác', () => {
     const regrade = vi.spyOn(api, 'regradeAttempt').mockResolvedValue(pendingAttempt({ grading_status: 'graded', is_correct: true, score: 1 }))
     renderWithChat('/lesson')
     fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'She is happy.' } })
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(await screen.findByText('Bài đã được lưu, đang chờ chấm')).toBeTruthy()
     await waitFor(() => expect(Object.keys(sessionStorage).some((k) => k.includes(USER))).toBe(true))
     cleanup()  // rời trang (sang trang khác), rồi quay lại bằng nút Back

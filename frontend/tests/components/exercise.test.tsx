@@ -34,7 +34,7 @@ describe('ExerciseRunner', () => {
   it('trắc nghiệm: phím 2 chọn phương án thứ hai, Nộp gửi đúng chuỗi', () => {
     const onSubmit = vi.fn()
     render(<ExerciseRunner exercise={ex('mcq', { question: 'Yesterday I ___ home.', options: ['go', 'went', 'gone'] })} onSubmit={onSubmit} />)
-    const submit = screen.getByRole('button', { name: /Nộp bài/ }) as HTMLButtonElement
+    const submit = screen.getByRole('button', { name: /^Kiểm tra$/ }) as HTMLButtonElement
     expect(submit.disabled).toBe(true)
     fireEvent.keyDown(window, { key: '2' })
     expect(screen.getByRole('radio', { name: /went/ }).getAttribute('aria-checked')).toBe('true')
@@ -46,9 +46,9 @@ describe('ExerciseRunner', () => {
     const onSubmit = vi.fn()
     render(<ExerciseRunner exercise={ex('reorder', { tokens: ['apple', 'She', '.', 'an', 'eats'] })} onSubmit={onSubmit} />)
     for (const word of ['She', 'eats', 'an', 'apple']) fireEvent.click(screen.getByRole('button', { name: word }))
-    expect((screen.getByRole('button', { name: /Nộp bài/ }) as HTMLButtonElement).disabled).toBe(true)
+    expect((screen.getByRole('button', { name: /^Kiểm tra$/ }) as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: '.' }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(onSubmit).toHaveBeenCalledWith('She eats an apple.')
   })
 

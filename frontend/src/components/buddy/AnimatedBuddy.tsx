@@ -4,7 +4,7 @@
  */
 import { Component, useRef, type ReactNode } from 'react'
 import { isReducedMotionPreferred, useMotionAllowed } from '../../lib/motion'
-import { Buddy, type BuddyColor, type BuddyKind } from './Buddy'
+import { Buddy, type BuddyColor, type BuddyKind, type BuddyMood } from './Buddy'
 
 export { isReducedMotionPreferred }
 
@@ -21,6 +21,7 @@ export interface AnimatedBuddyProps {
   title?: string
   className?: string
   animate?: boolean
+  mood?: BuddyMood
 }
 
 export function AnimatedBuddy({
@@ -30,6 +31,7 @@ export function AnimatedBuddy({
   title,
   className = '',
   animate = true,
+  mood = 'neutral',
 }: AnimatedBuddyProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null)
   const shouldAnimate = useMotionAllowed(wrapRef, animate)
@@ -39,9 +41,9 @@ export function AnimatedBuddy({
     <div
       ref={wrapRef}
       data-buddy-animated={shouldAnimate ? 'true' : 'false'}
-      className={`inline-flex shrink-0 items-center justify-center ${animClass} ${className}`.trim()}
+      className={`inline-flex shrink-0 items-center justify-center ${animClass} buddy-mood--${mood} ${className}`.trim()}
     >
-      <Buddy kind={kind} color={color} size={size} title={title} />
+      <Buddy kind={kind} color={color} size={size} title={title} mood={mood} />
     </div>
   )
 }

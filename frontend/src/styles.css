@@ -81,6 +81,28 @@ summary:focus-visible { border-radius: .75rem; }
   .lesson-feedback { flex-direction: row; align-items: center; justify-content: space-between; border-radius: 0; animation: bar-tint 260ms ease-out; }
   .lesson-feedback .lesson-sticky-actions { flex-direction: row-reverse; }
 }
+/* V2 mục 6: câu hỏi chữ lớn, phương án 2 cột, buddy đứng yên, nút chính đủ rộng. */
+.question-text { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; line-height: 1.35; color: var(--base-text); }
+.option-grid { display: grid; gap: 12px; }
+@media (min-width: 640px) { .option-grid { grid-template-columns: 1fr 1fr; } }
+.option-grid .option-button { min-height: 64px; border-radius: 20px; font-weight: 700; }
+.option-grid--short { grid-template-columns: 1fr 1fr; }
+.option-grid--short .option-button { position: relative; min-height: 88px; justify-content: center; padding-inline: 1.5rem; text-align: center; font-size: 1.3rem; font-weight: 800; }
+.option-grid--short .option-button > span { min-width: 0; overflow-wrap: anywhere; }
+.option-grid--short .option-button > kbd { position: absolute; top: 8px; left: 8px; }
+.lesson-buddy { display: grid; place-items: center; padding-block: 8px; }
+.buddy-mood--sad > svg { transform: rotate(-9deg); transform-origin: 50% 90%; }
+@media (max-width: 1023px) {
+  .option-grid--short .option-button > kbd, .enter-hint, .lesson-main-button > kbd { display: none; }
+  .lesson-main-button { width: 100%; min-height: 52px; justify-content: center; }
+}
+/* Tấm đáy chạm đúng hai mép và bo theo góc thẻ (thẻ dùng sm:px-7). */
+.lesson-feedback, .lesson-sticky-actions { border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+@media (min-width: 640px) { .lesson-feedback, form > .lesson-sticky-actions { margin-inline: -1.75rem; padding-inline: 1.75rem; } }
+@media (min-width: 1024px) {
+  form > .lesson-sticky-actions { flex-direction: row-reverse; }
+  .lesson-main-button { min-width: 180px; justify-content: center; }
+}
 @keyframes bar-tint { from { background: var(--base-surface); } }
 .lesson-card--wrong { border-color: var(--wrong-border); }
 .result-pop { animation: result-pop 420ms ease-out; transform-origin: left center; }

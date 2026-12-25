@@ -4,12 +4,13 @@
  * Hỗ trợ luồng thử lại 2 lần (`retryHint`), phím tắt 1–9, Enter gửi, focus về ô nhập khi thử lại.
  */
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { RotateCcw, Send, Undo2, Volume2 } from 'lucide-react'
+import { RotateCcw, Undo2, Volume2 } from 'lucide-react'
 import { COPY } from '../copy/vi'
 import type { RetryHintState } from '../hooks/useAttemptFlow'
 import { answerText, isTypingTarget, optionIndexForKey, remainingTokens, TYPE_HINTS, TYPE_LABELS } from '../lib/exercises'
 import { isTopicIconName, TopicBlockSvg } from './buddy/TopicBlockSvg'
 import { BrickBadge } from './ui'
+import { LessonBuddy } from './MascotSlot'
 import type { Exercise } from '../types'
 import { tr, uiLanguage } from '../i18n.ts'
 
@@ -27,6 +28,11 @@ interface Props {
   onSubmitPayload?: (payload: Record<string, unknown>, label: string) => void
   /** Màn /lesson: hàng nút nộp bài dính ở đáy màn hình. */
   stickyActions?: boolean
+}
+
+/** Phương án ngắn (≤ 16 ký tự): 2 cột chữ lớn cả trên điện thoại; dài hơn: 1 cột, từ 640 px mới 2 cột. */
+function optionGridClass(options: string[]): string {
+  return `option-grid${options.every((o) => o.length <= 16) ? ' option-grid--short' : ''}`
 }
 
 function speakEnglish(text: string): boolean {
@@ -76,6 +82,8 @@ export function ExerciseRunner({
     return voices.length > 0 && !voices.some((v) => v.lang?.toLowerCase().startsWith('en'))
   })
 
+  const [seenHint, setSeenHint] = useState<RetryHintState | null>(null)
+  const [sentLabel, setSentLabel] = useState<string | null>(null)
   const formRef = useRef<HTMLFormElement | null>(null)
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null)
 
@@ -156,6 +164,7 @@ export function ExerciseRunner({
   function submit(event: FormEvent) {
     event.preventDefault()
     if (!ready || disabled || submitting) return
+    setSentLabel(label)
     if (onSubmitPayload) {
       onSubmitPayload(payload, label)
     } else {
@@ -186,14 +195,15 @@ export function ExerciseRunner({
 
   const usedRights = new Set(Object.values(pairs))
 
-  return (
-    <form ref={formRef} onSubmit={submit} className="space-y-5" aria-describedby={`hint-${exercise.exercise_id}`}>
-      {retryHint && (
-        <div
+  // V2 mục 6: ở /lesson, gợi ý thử lại hiện trong tấm đáy, nút "Thử lại" đúng chỗ nút Kiểm tra; sửa đáp án thì nút Kiểm tra trở lại.
+  if (stickyActions && retryHint && seenHint !== retryHint && label !== sentLabel) setSeenHint(retryHint)
+  const sheetOpen = stickyActions && !!retryHint && seenHint !== retryHint
+  const retryBanner = retryHint && (
+      <div
           role="status"
           aria-live="polite"
           data-testid="retry-hint-banner"
-          className="space-y-2 rounded-2xl border-2 border-[var(--brick-yellow-shadow)] bg-[var(--chat-soft)] px-4 py-3 text-sm"
+          className={`space-y-2 text-sm ${sheetOpen ? 'min-w-0 flex-1' : 'rounded-2xl border-2 border-[var(--brick-yellow-shadow)] bg-[var(--chat-soft)] px-4 py-3'}`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-bold text-[var(--base-text)]">{COPY.TRY_AGAIN_GENTLE}</p>
@@ -207,7 +217,7 @@ export function ExerciseRunner({
             </div>
           </div>
           {retryHint.hintVi && <p className="text-[var(--base-text)]">{retryHint.hintVi}</p>}
-          {onRetryClick && (
+          {onRetryClick && !stickyActions && (
             <button
               type="button"
               onClick={onRetryClick}
@@ -218,7 +228,12 @@ export function ExerciseRunner({
             </button>
           )}
         </div>
-      )}
+  )
+
+  return (
+    <form ref={formRef} onSubmit={submit} className="space-y-5"
+      onClick={(e) => { if (sheetOpen && (e.target as HTMLElement).closest('.option-button, .token-button')) setSeenHint(retryHint) }} aria-describedby={`hint-${exercise.exercise_id}`}>
+      {!sheetOpen && retryBanner}
 
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide accent-text">{TYPE_LABELS[type] ?? type}</p>
@@ -228,8 +243,8 @@ export function ExerciseRunner({
       {/* 1. MCQ */}
       {type === 'mcq' && (
         <fieldset disabled={disabled} className="space-y-3">
-          <legend className="mb-3 text-lg font-semibold leading-relaxed">{prompt.question}</legend>
-          <div role="radiogroup" aria-label={tr('Các phương án')} className="grid gap-2 sm:grid-cols-2">
+          <legend className="question-text mb-4">{prompt.question}</legend>
+          <div role="radiogroup" aria-label={tr('Các phương án')} className={optionGridClass(options)}>
             {options.map((option, index) => (
               <button key={`${index}-${option}`} type="button" role="radio" aria-checked={choice === option}
                 className="option-button" onClick={() => setChoice(option)}>
@@ -243,10 +258,10 @@ export function ExerciseRunner({
       {/* 2. True / False */}
       {type === 'true_false' && (
         <fieldset disabled={disabled} className="space-y-3">
-          <legend className="mb-3 text-lg font-semibold leading-relaxed">
+          <legend className="question-text mb-4">
             {typeof prompt.statement === 'string' ? prompt.statement : prompt.sentence}
           </legend>
-          <div role="radiogroup" aria-label={tr('Chọn Đúng hoặc Sai')} className="grid gap-3 sm:grid-cols-2">
+          <div role="radiogroup" aria-label={tr('Chọn Đúng hoặc Sai')} className="option-grid option-grid--short">
             {[
               { value: 'true', text: TRUE_LABEL },
               { value: 'false', text: tr('Sai') },
@@ -256,7 +271,7 @@ export function ExerciseRunner({
                 type="button"
                 role="radio"
                 aria-checked={choice === item.value}
-                className="option-button font-display text-base font-extrabold"
+                className="option-button"
                 onClick={() => setChoice(item.value)}
               >
                 <kbd aria-hidden="true">{idx + 1}</kbd>
@@ -270,7 +285,7 @@ export function ExerciseRunner({
       {/* 3. Listen & Choose */}
       {type === 'listen_choose' && (
         <fieldset disabled={disabled} className="space-y-4">
-          <legend className="mb-2 text-lg font-semibold leading-relaxed">
+          <legend className="question-text mb-3">
             {prompt.question || tr('Nghe và chọn đáp án đúng')}
           </legend>
           <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-[var(--chat-soft)] p-4">
@@ -292,7 +307,7 @@ export function ExerciseRunner({
               </p>
             )}
           </div>
-          <div role="radiogroup" aria-label={tr('Các phương án nghe')} className="grid gap-2 sm:grid-cols-2">
+          <div role="radiogroup" aria-label={tr('Các phương án nghe')} className={optionGridClass(options)}>
             {options.map((option, index) => (
               <button key={`${index}-${option}`} type="button" role="radio" aria-checked={choice === option}
                 className="option-button" onClick={() => setChoice(option)}>
@@ -422,7 +437,7 @@ export function ExerciseRunner({
       {/* 6. Cloze / Error correction / Translate */}
       {(type === 'cloze' || type === 'error_correction' || type === 'translate_vi_en') && (
         <div>
-          <p className="text-lg font-semibold leading-relaxed">{type === 'translate_vi_en' ? prompt.source_vi : prompt.sentence}</p>
+          <p className="question-text">{type === 'translate_vi_en' ? prompt.source_vi : prompt.sentence}</p>
           <label htmlFor={inputId} className="field-label mt-4">
             {type === 'cloze' ? tr('Từ còn thiếu') : type === 'error_correction' ? tr('Câu đã sửa') : tr('Bản dịch tiếng Anh')}
           </label>
@@ -471,12 +486,22 @@ export function ExerciseRunner({
         </div>
       )}
 
-      <div className={`flex flex-wrap items-center gap-3${stickyActions ? ' lesson-sticky-actions' : ''}`}>
-        <button type="submit" className="feature-button" disabled={!ready || disabled || submitting}>
-          <Send size={16} aria-hidden="true" />{submitting ? tr('Đang chấm…') : tr('Nộp bài')}
-        </button>
-        <span className="text-xs muted-text">{tr('Phím')}{' '}<kbd>Enter</kbd>{' '}{tr('để nộp')}</span>
-      </div>
+      {stickyActions && !sheetOpen && <LessonBuddy mood={retryHint ? 'sad' : 'neutral'} />}
+      {sheetOpen ? (
+        <div className="lesson-feedback lesson-feedback--wrong" data-testid="retry-sheet">
+          <div className="flex min-w-0 flex-1 items-center gap-3"><LessonBuddy mood="sad" size={72} />{retryBanner}</div>
+          <button type="button" className="feature-button lesson-main-button" onClick={() => { setSeenHint(retryHint); onRetryClick?.() }}>
+            <RotateCcw size={16} aria-hidden="true" />{COPY.RETRY_BTN}
+          </button>
+        </div>
+      ) : (
+        <div className={`flex flex-wrap items-center gap-3${stickyActions ? ' lesson-sticky-actions' : ''}`}>
+          <button type="submit" className={`feature-button${stickyActions ? ' lesson-main-button' : ''}`} disabled={!ready || disabled || submitting}>
+            {submitting ? tr('Đang chấm…') : tr('Kiểm tra')}
+          </button>
+          <span className="enter-hint text-xs muted-text">{tr('Phím')}{' '}<kbd>Enter</kbd>{' '}{tr('để nộp')}</span>
+        </div>
+      )}
     </form>
   )
 }

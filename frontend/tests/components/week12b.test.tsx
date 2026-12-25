@@ -70,20 +70,27 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
 
     // Lần 1: chọn Sai -> nộp -> thấy gợi ý cấp 1, còn 2 lần, chưa lộ đáp án
     fireEvent.click(screen.getByRole('radio', { name: /Sai/ }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(await screen.findByText('Xem lại động từ đi với She nhé.')).toBeTruthy()
     expect(screen.getByText(COPY.RETRY_LEFT(2))).toBeTruthy()
     expect(screen.queryByTestId('solution')).toBeNull()
 
     // Bấm Thử lại rồi nộp lần 2 -> gợi ý cấp 2, còn 1 lần
     fireEvent.click(screen.getByRole('button', { name: COPY.RETRY_BTN }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(await screen.findByText('Với She mình dùng is.')).toBeTruthy()
     expect(screen.getByText(COPY.RETRY_LEFT(1))).toBeTruthy()
     expect(screen.queryByTestId('solution')).toBeNull()
 
+    // V2 mục 6: đang mở tấm phản hồi thì nút "Thử lại" đứng đúng chỗ nút Kiểm tra; Buddy đổi nét mặt.
+    expect(screen.queryByRole('button', { name: /^Kiểm tra$/ })).toBeNull()
+    expect(screen.getByTestId('retry-sheet').className).toContain('lesson-feedback--wrong')
+    expect(screen.getByTestId('lesson-buddy').querySelector('[data-mood]')?.getAttribute('data-mood')).toBe('sad')
+    fireEvent.click(screen.getByRole('button', { name: COPY.RETRY_BTN }))
+    expect(screen.getByText('Với She mình dùng is.')).toBeTruthy()  // gợi ý vẫn còn khi làm lại
+
     // Lần 3 -> chốt cuối, hiện ResultPanel với đáp án & loại lỗi & nút thẻ học nhanh
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(await screen.findByTestId('solution')).toBeTruthy()
     expect(await screen.findByText('Thì động từ')).toBeTruthy()  // tên tiếng Việt, không hiện mã thô
     expect(screen.getByRole('button', { name: COPY.QUICK_CARD_OPEN })).toBeTruthy()
@@ -100,7 +107,7 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
     }
     const { unmount: u1 } = render(<ExerciseRunner exercise={tfEx} onSubmit={() => {}} onSubmitPayload={onPayload} />)
     fireEvent.keyDown(window, { key: '2' })
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(onPayload).toHaveBeenLastCalledWith({ text: 'false' }, 'Sai')
     u1()
 
@@ -117,7 +124,7 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
     fireEvent.click(screen.getByRole('button', { name: 'con mèo' }))
     fireEvent.click(screen.getByRole('button', { name: /dog/ }))
     fireEvent.click(screen.getByRole('button', { name: 'con chó' }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(onPayload).toHaveBeenLastCalledWith({ pairs: { cat: 'con mèo', dog: 'con chó' } }, expect.any(String))
     u2()
 
@@ -132,7 +139,7 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
     expect(c3.querySelector('svg[role="img"]')).not.toBeNull()
     expect(screen.getByText(COPY.LISTEN_NO_VOICE)).toBeTruthy()
     fireEvent.click(screen.getByRole('radio', { name: /apple/ }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(onPayload).toHaveBeenLastCalledWith({ text: 'apple' }, 'apple')
     u3()
 
@@ -145,7 +152,7 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
     fireEvent.click(screen.getByRole('button', { name: 'She' }))
     fireEvent.click(screen.getByRole('button', { name: 'is' }))
     fireEvent.click(screen.getByRole('button', { name: 'happy' }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(onPayload).toHaveBeenLastCalledWith({ text: 'She is happy' }, 'She is happy')
     u4()
 
@@ -159,7 +166,7 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
     render(<ExerciseRunner exercise={fxEx} onSubmit={() => {}} onSubmitPayload={onPayload} />)
     fireEvent.click(screen.getByRole('button', { name: 'are' }))
     fireEvent.click(screen.getByRole('button', { name: 'is' }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(onPayload).toHaveBeenLastCalledWith({ selected_index: 1, replacement: 'is' }, 'are → is')
   })
 
@@ -218,13 +225,13 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
 
     // Câu 1 -> nộp -> Câu tiếp theo
     fireEvent.click(screen.getByRole('radio', { name: /Đúng/ }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     fireEvent.click(await screen.findByRole('button', { name: /Câu tiếp theo/ }))
 
     // Câu 2 -> nộp -> Xem tổng kết
     await screen.findByText('Sentence 2')
     fireEvent.click(screen.getByRole('radio', { name: /Đúng/ }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     fireEvent.click(await screen.findByRole('button', { name: /Xem tổng kết/ }))
 
     // Màn tổng kết: đúng 2/2, gợi ý bài tiếp theo, mục tiêu ngày

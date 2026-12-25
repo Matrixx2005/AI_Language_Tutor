@@ -68,7 +68,7 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
   )
   const actions = (
     <div className={`flex flex-wrap gap-3${stickyActions ? ' lesson-sticky-actions' : ''}`}>
-      {onNext && <button type="button" className="feature-button" onClick={onNext} aria-keyshortcuts="N"><ArrowRight size={16} aria-hidden="true" />{nextLabel} <kbd aria-hidden="true" className="text-[var(--base-text)]">N</kbd></button>}
+      {onNext && <button type="button" className={`feature-button${stickyActions ? ' lesson-main-button' : ''}`} onClick={onNext} aria-keyshortcuts="N"><ArrowRight size={16} aria-hidden="true" />{nextLabel} <kbd aria-hidden="true" className="text-[var(--base-text)]">N</kbd></button>}
       {tone === 'pending' && onRegrade && (
         <button type="button" className="ghost-button" onClick={onRegrade} disabled={pending?.checking}><RotateCcw size={15} aria-hidden="true" />{tr('Chấm lại')}</button>
       )}
@@ -81,7 +81,7 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
 
   return (
     <section aria-live="polite" aria-label={tr('Kết quả bài làm')} className="space-y-4">
-      {withMascot && <MascotSlot feature="learn" character state={mascot} reactKey={1} showBubble />}
+      {withMascot && <MascotSlot feature="learn" character state={mascot} reactKey={1} showBubble still={stickyActions} />}
       {!stickyActions && header}
       {tone === 'pending' && pending && (
         <p className="text-sm muted-text" role="status">

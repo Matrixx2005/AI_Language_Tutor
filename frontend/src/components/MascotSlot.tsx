@@ -11,6 +11,7 @@ import type { MascotState } from '../lib/mascot'
 import { readFlag } from '../lib/prefs'
 import type { Feature } from '../styles/tokens'
 import { AnimatedBuddy, BuddyBoundary } from './buddy/AnimatedBuddy'
+import type { BuddyMood } from './buddy/Buddy'
 
 export const MASCOT_SLOT_SIZE = 56 // px — giữ nguyên khi thay bằng nhân vật thật
 
@@ -35,6 +36,8 @@ interface Props {
   reactKey?: number
   /** Hiện bong bóng lời thoại bên cạnh. */
   showBubble?: boolean
+  /** Đứng yên (màn làm bài: chỉ chuyển động khi có phản hồi). */
+  still?: boolean
 }
 
 function Placeholder({ feature, mood = 'idle' }: { feature: Feature; mood?: string }) {
@@ -47,7 +50,24 @@ function Placeholder({ feature, mood = 'idle' }: { feature: Feature; mood?: stri
   )
 }
 
-export function MascotSlot({ feature, mood = 'idle', character = false, state, showBubble = false }: Props) {
+/** Biểu cảm của MascotDirector → nét mặt Buddy; các biểu cảm khác giữ hình gốc. */
+function buddyMood(expression: MascotState['expression']): BuddyMood {
+  return expression === 'happy' ? 'happy' : expression === 'oops' ? 'sad' : 'neutral'
+}
+
+/** Buddy lớn đứng yên dưới câu hỏi ở màn làm bài; chọn "Ẩn nhân vật" thì không hiện. */
+export function LessonBuddy({ mood, size = 112 }: { mood: BuddyMood; size?: number }) {
+  const hidden = useHideMascot()
+  const buddy = useBuddy()
+  if (hidden) return null
+  return (
+    <div aria-hidden="true" data-testid="lesson-buddy" className="lesson-buddy">
+      <BuddyBoundary fallback={null}><AnimatedBuddy kind={buddy.kind} color={buddy.color} size={size} title={buddy.name} mood={mood} animate={false} /></BuddyBoundary>
+    </div>
+  )
+}
+
+export function MascotSlot({ feature, mood = 'idle', character = false, state, showBubble = false, still = false }: Props) {
   const hidden = useHideMascot()
   const buddy = useBuddy()
   if (!character || hidden || !state) return <Placeholder feature={feature} mood={mood} />
@@ -55,7 +75,7 @@ export function MascotSlot({ feature, mood = 'idle', character = false, state, s
     <div className="flex min-w-0 items-center gap-3">
       <div aria-hidden="true" data-testid="mascot" data-mascot-slot={feature} className="grid shrink-0 place-items-center" style={{ width: MASCOT_SLOT_SIZE, height: MASCOT_SLOT_SIZE }}>
         <BuddyBoundary fallback={<Placeholder feature={feature} mood={mood} />}>
-          <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={MASCOT_SLOT_SIZE} title={buddy.name} />
+          <AnimatedBuddy kind={buddy.kind} color={buddy.color} size={MASCOT_SLOT_SIZE} title={buddy.name} mood={buddyMood(state.expression)} animate={!still} />
         </BuddyBoundary>
       </div>
       {showBubble && state.bubble && (

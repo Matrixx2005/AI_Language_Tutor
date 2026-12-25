@@ -92,7 +92,7 @@ describe('làm thẻ ôn', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Bản thử' }))
     expect(screen.getByText('Nội dung đang chờ kiểm duyệt.')).toBeTruthy()
     fireEvent.click(screen.getByRole('radio', { name: /went/ }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(await screen.findByText(/Lên hộp 2\/5/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Thẻ tiếp theo/ }))
     await waitFor(() => expect(screen.getByTestId('review-summary')).toBeTruthy())

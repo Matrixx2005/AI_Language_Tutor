@@ -65,7 +65,7 @@ describe('LessonPage (trước đây LearnPage)', () => {
     mockApi.regradeAttempt.mockRejectedValue(new ApiRequestError('x', 504, 'llm_timeout', [{ attempt_id: 'att-1' }]))
     at('/lesson', <LessonPage />)
     fireEvent.change(await screen.findByLabelText('Bản dịch tiếng Anh'), { target: { value: 'I go market' } })
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     expect(await screen.findByText(/đang chờ chấm/)).toBeTruthy()
     expect(screen.getAllByText(/không phải lỗi của bạn/).length).toBeGreaterThan(0)
     for (let i = 0; i < 10; i++) await act(async () => { await vi.advanceTimersByTimeAsync(61_000) })
@@ -86,7 +86,7 @@ describe('LessonPage (trước đây LearnPage)', () => {
       <Route path="/lesson" element={<LessonPage />} /><Route path="/chat" element={<p>Trang chat</p>} />
     </Routes></MemoryRouter>)
     fireEvent.change(await screen.findByLabelText('Bản dịch tiếng Anh'), { target: { value: 'I go market' } })
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Kiểm tra$/ }))
     await act(async () => { await vi.advanceTimersByTimeAsync(6_000) })
     expect(await screen.findByTestId('solution')).toBeTruthy()
     expect(mockApi.regradeAttempt).toHaveBeenCalledTimes(1)
