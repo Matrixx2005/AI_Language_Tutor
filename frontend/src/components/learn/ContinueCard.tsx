@@ -9,13 +9,14 @@ import { Sparkles } from '../Sparkles'
 import { Buddy } from '../buddy/Buddy'
 import { useBuddy } from '../../lib/buddy'
 import { lessonPathForTopic } from '../../lib/lessonSession'
+import { humanizeLessonCodes, safeLessonTitle } from '../../lib/progress'
 import type { LessonRecommendationItem } from '../../types'
 import { tr } from '../../i18n.ts'
 
 export function ContinueCard({ recommendation }: { recommendation: LessonRecommendationItem | null }) {
   const buddy = useBuddy()
-  const title = recommendation?.title || tr('Lượt 5 bài hợp với bạn')
-  const reason = recommendation?.reason_vi?.trim() || ''
+  const title = safeLessonTitle(recommendation?.title, tr('Lượt 5 bài hợp với bạn'))
+  const reason = humanizeLessonCodes(recommendation?.reason_vi?.trim() ?? '', {})
   const to = recommendation ? lessonPathForTopic(recommendation.lesson_id) : '/lesson'
   return (
     <Link to={to} className="continue-card" aria-label={tr('Học tiếp: {0}', title)} data-testid="continue-card">

@@ -143,4 +143,37 @@ describe('không lộ mã nội bộ trong dữ liệu bài', () => {
     await settle()
     expectNoLeak()
   })
+
+  // V2 mục 1e: Gia sư, Khám phá, trang Học với dữ liệu máy chủ trả mã thay cho tên.
+  const LEAKY_REC = { lesson_id: 'gram-en-a1-zz-999', title: 'gram-en-a1-zz-999', level: 'A1', reason_vi: 'Bạn nên ôn gram-en-a1-zz-999.', reason_code: 'llm_reason' }
+
+  it('ChatPage: câu trả lời và nguồn chứa mã bài → không in mã', async () => {
+    overrides.listChatSessions = () => Promise.resolve([{ session_id: 's1', title: 'Hỏi bài', created_at: '2026-12-25T00:00:00Z', updated_at: '2026-12-25T00:00:00Z' }])
+    overrides.listChatMessages = () => Promise.resolve([
+      { message_id: 'm1', role: 'user', content: 'Giải thích giúp mình', status: 'ok', error_code: null, created_at: '2026-12-25T00:00:00Z' },
+      {
+        message_id: 'm2', role: 'assistant', content: 'Dùng is với he. (Bài: gram-en-a1-zz-999) Xem gram-en-a1-zz-999.', status: 'ok', error_code: null,
+        created_at: '2026-12-25T00:00:01Z', rag_mode: 'hybrid', rag_fallback: false,
+        sources: [{ n: 1, document_id: 'gram-en-a1-zz-999', title: 'gram-en-a1-zz-999', level: 'A1', rank: 1, score: 1, text: 'document_id: gram-en-a1-zz-999', cited: true }],
+      },
+    ])
+    overrides.chatQuickReplies = () => Promise.resolve({ items: [], quick_replies: [] })
+    at('/chat', <PAGES.ChatPage />)
+    await settle()
+    expect(document.body.textContent).toContain('Dùng is với he.')
+    const sources = screen.queryByTestId('toggle-sources-btn')
+    if (sources) fireEvent.click(sources)
+    expectNoLeak()
+  })
+
+  for (const name of ['ExplorePage', 'LearnPage'] as const) {
+    it(`${name}: gợi ý bài trả mã thay cho tên → không in mã`, async () => {
+      const Page = PAGES[name]
+      overrides.learnRecommendations = () => Promise.resolve({ recommendations: [LEAKY_REC], lesson_statuses: {} })
+      at('/x', <Page />)
+      await settle()
+      expect(document.body.textContent).toContain('Bạn nên ôn')
+      expectNoLeak()
+    })
+  }
 })

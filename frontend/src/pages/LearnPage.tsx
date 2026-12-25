@@ -26,6 +26,7 @@ import { useMediaQuery } from '../hooks/useMediaQuery'
 import { NARROW_MAX_PX } from '../lib/nav'
 import { useBuddy } from '../lib/buddy'
 import { buildLearnPath, PATH_STATUS_TEXT, weekStrip, type PathStatus } from '../lib/learnPath'
+import { safeLessonTitle } from '../lib/progress'
 import { lessonPathForExercise, lessonPathForTopic } from '../lib/lessonSession'
 import { directMascot, IDLE_LONG_MS } from '../lib/mascot'
 import { scrollAndFocus } from '../lib/scroll'
@@ -195,7 +196,7 @@ export function LearnPage() {
                 {lv.items.map((item) => (
                   <li key={item.id} className="flex flex-col gap-2 rounded-2xl border-2 border-[var(--base-border)] bg-[var(--base-page)] p-3">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="min-w-0 font-display font-extrabold text-[var(--base-text)]">{item.title}</p>
+                      <p className="min-w-0 font-display font-extrabold text-[var(--base-text)]">{safeLessonTitle(item.title)}</p>
                       <span className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold ${STATUS_CLASS[item.status]}`}>
                         {item.status === 'done' ? <Check size={13} aria-hidden="true" /> : item.status === 'suggested' ? <Sparkles size={13} aria-hidden="true" /> : null}
                         {PATH_STATUS_TEXT[item.status]}

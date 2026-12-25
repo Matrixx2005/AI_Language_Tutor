@@ -15,7 +15,7 @@ import { COPY } from '../copy/vi'
 import { useTeacherFeature } from '../hooks/useFeatures'
 import { lessonPathForTopic } from '../lib/lessonSession'
 import type { KidsTopicItem, LessonRecommendationItem } from '../types'
-import { safeLessonTitle } from '../lib/progress'
+import { humanizeLessonCodes, safeLessonTitle } from '../lib/progress'
 import { tr } from '../i18n.ts'
 
 /** null = đang kiểm tra (vẫn cho bấm); true = có nội dung; false = chưa có nội dung cho người này. */
@@ -131,7 +131,7 @@ export function ExplorePage() {
             <BrickBadge variant="blue">{recommendations[0].level}</BrickBadge>
           </div>
           <p className="text-sm font-semibold text-[var(--base-text)]">{safeLessonTitle(recommendations[0].title)}</p>
-          <p className="text-sm text-[var(--base-muted)]">{recommendations[0].reason_vi}</p>
+          <p className="text-sm text-[var(--base-muted)]">{humanizeLessonCodes(recommendations[0].reason_vi, {})}</p>
           <div className="flex flex-wrap gap-2">
             <BrickButton variant="blue" onClick={() => openQuickCard(recommendations[0].lesson_id)}>{COPY.QUICK_CARD_OPEN}</BrickButton>
             <BrickButton variant="green" onClick={() => startTopic(recommendations[0].lesson_id)}>{COPY.QUICK_CARD_START_PRACTICE}</BrickButton>
