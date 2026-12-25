@@ -97,7 +97,7 @@ export function ProfilePage() {
     finally { setBusy(false) }
   }
 
-  if (loading) return <div className="mx-auto max-w-3xl rounded-[2rem] bg-white p-8"><Loading label={tr('Đang tải hồ sơ của bạn…')} /></div>
+  if (loading) return <div className="mx-auto max-w-3xl rounded-[2rem] bg-[var(--base-surface)] p-8"><Loading label={tr('Đang tải hồ sơ của bạn…')} /></div>
   return <div className="mx-auto max-w-5xl">
     <div className="mb-8"><p className="text-sm font-medium text-[var(--chat-strong)]">{tr('KHÔNG GIAN CỦA BẠN')}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{tr('Hồ sơ học tập')}</h1><p className="mt-2 text-[var(--base-muted)]">{tr('Điều chỉnh thông tin để hành trình học phù hợp với bạn.')}</p></div>
     {error && <div className="mb-5"><FormMessage>{error}</FormMessage></div>}
@@ -176,7 +176,7 @@ export function ProfilePage() {
         <div className="mt-8 border-t border-white/15 pt-6"><p className="text-sm text-white/60">{tr('Ngôn ngữ đang học')}</p><p className="mt-2 flex items-center gap-2 font-medium">{profile?.language_code.toUpperCase()} <ArrowUpRight size={16} className="text-[var(--chat-soft)]" /></p></div>
         <div className="mt-6 rounded-2xl bg-white/10 p-4"><p className="text-xs text-white/60">{tr('Hồ sơ được tạo')}</p><p className="mt-1 text-sm">{profile ? new Date(profile.created_at).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</p></div>
       </aside>
-      <section className="rounded-[1.75rem] bg-white p-6 shadow-[0_6px_0_var(--base-border)] sm:p-9">
+      <section className="rounded-[1.75rem] bg-[var(--base-surface)] p-6 shadow-[0_6px_0_var(--base-border)] sm:p-9">
         <div className="flex items-start gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--chat-soft)] text-[var(--chat-accent)]"><Target size={19} /></span><div><h2 className="text-lg font-semibold">{tr('Thông tin học tập')}</h2><p className="mt-1 text-sm text-[var(--base-muted)]">{tr('Các thay đổi sẽ được lưu vào hồ sơ của bạn.')}</p></div></div>
         {notice && <div role="status" className="mt-5 flex items-center gap-2 rounded-xl bg-[var(--chat-soft)] px-4 py-3 text-sm text-[var(--chat-accent)]"><Check size={17} />{notice}</div>}
         <form onSubmit={submit} className="mt-7 space-y-5">

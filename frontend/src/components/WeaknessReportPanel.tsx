@@ -304,7 +304,7 @@ export function WeaknessReportPanel({ report }: Props) {
                     type="button"
                     disabled={loadingCode === item.error_code}
                     onClick={() => void openMiniLesson(item.error_code)}
-                    className="min-h-12 min-w-12 inline-flex items-center gap-1.5 rounded-xl border-2 border-[var(--base-border)] bg-white px-3.5 py-2 tscale-xs font-bold text-[var(--base-text)]"
+                    className="min-h-12 min-w-12 inline-flex items-center gap-1.5 rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-surface)] px-3.5 py-2 tscale-xs font-bold text-[var(--base-text)]"
                   >
                     <BookOpen size={14} aria-hidden="true" />
                     <span>{loadingCode === item.error_code ? tr('Đang mở…') : tr('Xem bài học nhỏ')}</span>
@@ -341,7 +341,7 @@ export function WeaknessReportPanel({ report }: Props) {
               type="button"
               onClick={() => setMiniLesson(null)}
               aria-label={tr('Đóng bài học nhỏ')}
-              className="grid size-12 shrink-0 place-items-center rounded-xl border border-[var(--base-border)] bg-white text-[var(--base-text)]"
+              className="grid size-12 shrink-0 place-items-center rounded-xl border border-[var(--base-border)] bg-[var(--base-surface)] text-[var(--base-text)]"
             >
               <X size={16} aria-hidden="true" />
             </button>
@@ -358,7 +358,7 @@ export function WeaknessReportPanel({ report }: Props) {
           {miniLesson.examples.length > 0 && (
             <ul className="space-y-2" aria-label={tr('Ví dụ đối chiếu gợi ý')}>
               {miniLesson.examples.map((ex, idx) => (
-                <li key={idx} className="rounded-xl bg-white p-3 tscale-sm space-y-1">
+                <li key={idx} className="rounded-xl bg-[var(--base-surface)] p-3 tscale-sm space-y-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="tscale-xs font-bold muted-text">{tr('Ví dụ {0} ({1})', idx + 1, ex.label_tag)}</span>
                   </div>

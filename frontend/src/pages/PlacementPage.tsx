@@ -372,7 +372,7 @@ function WeakGroups({ result }: { result: PlacementOutcome }) {
 function History({ summaries, current, onView }: { summaries: PlacementAttemptSummary[]; current: string | null; onView: (id: string) => void }) {
   const completed = summaries.filter((s) => s.status === 'completed')
   if (completed.length === 0) return null
-  return <section className="mt-6 rounded-[1.5rem] bg-white p-6">
+  return <section className="mt-6 rounded-[1.5rem] bg-[var(--base-surface)] p-6">
     <h2 className="text-lg font-semibold">{tr('Các lần làm trước')}</h2>
     <ul className="mt-3 divide-y divide-[var(--base-border)]">
       {completed.map((s) => <li key={s.attempt_id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">

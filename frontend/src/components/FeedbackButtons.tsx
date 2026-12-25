@@ -31,15 +31,15 @@ export function FeedbackButtons({ targetType, targetId }: { targetType: 'chat_me
     <div className="flex flex-wrap items-center gap-2 text-xs" aria-label={tr('Phản hồi cho nội dung này')}>
       <span className="muted-text">{tr('Hữu ích không?')}</span>
       <button type="button" aria-pressed={rating === 'up'} aria-label={tr('Hữu ích')} disabled={state === 'sending'} onClick={() => send('up', comment)}
-        className={`ghost-button !min-h-9 !min-w-9 !px-2.5 ${rating === 'up' ? 'status-correct' : ''}`}><ThumbsUp size={14} aria-hidden="true" /></button>
+        className={`ghost-button !min-h-11 !min-w-11 !px-2.5 ${rating === 'up' ? 'status-correct' : ''}`}><ThumbsUp size={14} aria-hidden="true" /></button>
       <button type="button" aria-pressed={rating === 'down'} aria-label={tr('Chưa hữu ích')} disabled={state === 'sending'} onClick={() => send('down', comment)}
-        className={`ghost-button !min-h-9 !min-w-9 !px-2.5 ${rating === 'down' ? 'status-wrong' : ''}`}><ThumbsDown size={14} aria-hidden="true" /></button>
+        className={`ghost-button !min-h-11 !min-w-11 !px-2.5 ${rating === 'down' ? 'status-wrong' : ''}`}><ThumbsDown size={14} aria-hidden="true" /></button>
       {rating && (
         <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); send(rating, comment) }}>
           <label className="sr-only" htmlFor={`fb-${targetId}`}>{tr('Góp ý thêm (không bắt buộc)')}</label>
           <input id={`fb-${targetId}`} className="field-input !mt-0 !py-1.5 text-xs" maxLength={300} placeholder={tr('Góp ý thêm (không bắt buộc)')}
             value={comment} onChange={(e) => setComment(e.target.value)} />
-          <button type="submit" className="ghost-button !min-h-9 text-xs" disabled={state === 'sending' || !comment.trim()}>{tr('Gửi góp ý')}</button>
+          <button type="submit" className="ghost-button !min-h-11 text-xs" disabled={state === 'sending' || !comment.trim()}>{tr('Gửi góp ý')}</button>
         </form>
       )}
       {message && <span role="status" className={state === 'error' ? 'text-[var(--wrong-text)]' : 'muted-text'}>{message}</span>}

@@ -121,7 +121,7 @@ export function ChatTutorCards({
             {sections.structure.map((chip, i) => (
               <span
                 key={i}
-                className="rounded-xl border border-[var(--progress-border)] bg-white px-3 py-1 text-sm font-bold text-[var(--base-text)]"
+                className="rounded-xl border border-[var(--progress-border)] bg-[var(--base-surface)] px-3 py-1 text-sm font-bold text-[var(--base-text)]"
               >
                 {chip}
               </span>
@@ -142,7 +142,7 @@ export function ChatTutorCards({
           </h3>
           <ul className="space-y-2">
             {sections.examples.map((ex, i) => (
-              <li key={i} className="flex items-start gap-2.5 rounded-xl bg-white/85 p-2.5">
+              <li key={i} className="flex items-start gap-2.5 rounded-xl bg-[var(--base-surface)]/85 p-2.5">
                 <button
                   type="button"
                   onClick={() => speakExample(ex.en)}
@@ -175,7 +175,7 @@ export function ChatTutorCards({
           </h3>
           <ul className="space-y-2">
             {sections.mistakes.map((m, i) => (
-              <li key={i} className="rounded-xl bg-white/90 p-2.5 space-y-1.5 text-sm">
+              <li key={i} className="rounded-xl bg-[var(--base-surface)]/90 p-2.5 space-y-1.5 text-sm">
                 <div className="grid gap-2 sm:grid-cols-2">
                   <div className="rounded-lg bg-[var(--brick-chat-mistake-bg)] px-2.5 py-1.5">
                     <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[var(--brick-chat-mistake-title)]">
@@ -218,8 +218,8 @@ export function ChatTutorCards({
                   aria-pressed={quizChoice === idx}
                   className={`min-h-12 rounded-xl border-2 px-3 py-2 text-left text-sm font-bold transition ${
                     quizChoice === idx
-                      ? 'border-[var(--brick-chat-quiz-title)] bg-white text-[var(--base-text)]'
-                      : 'border-[var(--learn-border)] bg-white/80 text-[var(--base-text)] hover:bg-white'
+                      ? 'border-[var(--brick-chat-quiz-title)] bg-[var(--base-surface)] text-[var(--base-text)]'
+                      : 'border-[var(--learn-border)] bg-[var(--base-surface)]/80 text-[var(--base-text)] hover:bg-[var(--base-surface)]'
                   }`}
                 >
                   {opt}
@@ -319,7 +319,7 @@ export function ChatTutorCards({
             <Ellipsis size={16} aria-hidden="true" />
           </button>
           {menuOpen && (
-            <div className="mt-1.5 rounded-xl border border-[var(--base-border)] bg-white p-2 shadow-sm">
+            <div className="mt-1.5 rounded-xl border border-[var(--base-border)] bg-[var(--base-surface)] p-2 shadow-sm">
               <FeedbackButtons targetType="chat_message" targetId={messageId} />
             </div>
           )}
@@ -337,7 +337,7 @@ export function ChatTutorCards({
             {sources.map((src) => (
               <span
                 key={src.document_id}
-                className="rounded-full border border-[var(--base-border)] bg-white px-2.5 py-1 font-semibold text-[var(--base-text)]"
+                className="rounded-full border border-[var(--base-border)] bg-[var(--base-surface)] px-2.5 py-1 font-semibold text-[var(--base-text)]"
               >
                 {src.title && src.title !== src.document_id ? src.title : tr('Bài học liên quan')} · {src.level}
               </span>

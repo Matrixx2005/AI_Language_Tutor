@@ -92,7 +92,7 @@ export function DashboardPage() {
           <dd className="mt-1 text-lg font-semibold strong-text">{streakText(data.streak_days)}</dd></div>
         <div className="feature-card px-4 py-4"><dt className="flex items-center gap-2 text-sm muted-text"><Icon name="target" size={16} />{tr('Mục tiêu hôm nay')}</dt>
           <dd className="mt-1 text-lg font-semibold strong-text">{goalText(data.done_today, data.daily_goal)}
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-white" role="progressbar" aria-label={tr('Tiến độ mục tiêu ngày')}
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--base-surface)]" role="progressbar" aria-label={tr('Tiến độ mục tiêu ngày')}
               aria-valuemin={0} aria-valuemax={data.daily_goal} aria-valuenow={Math.min(data.done_today, data.daily_goal)}>
               <div className="h-full bg-[var(--accent)]" style={{ width: `${Math.round((data.goal_progress ?? 0) * 100)}%` }} />
             </div></dd></div>

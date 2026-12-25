@@ -206,7 +206,7 @@ export function TeacherPage() {
 
       {view === 'talk' && session && (
         <section aria-label={tr('Hội thoại với giáo viên')} className="flex flex-col gap-3">
-          <header className="flex flex-wrap items-center justify-between gap-2 rounded-3xl border-2 border-[var(--base-border)] bg-white px-4 py-3">
+          <header className="flex flex-wrap items-center justify-between gap-2 rounded-3xl border-2 border-[var(--base-border)] bg-[var(--base-surface)] px-4 py-3">
             <div className="min-w-0">
               <h1 className="font-display truncate tscale-xl font-extrabold">{session.scenario_title_vi}</h1>
               <p className="tscale-sm font-bold" aria-label={tr('Lượt {0} trên {1}', session.turn_count, session.max_turns)} data-testid="turn-counter">
@@ -273,7 +273,7 @@ export function TeacherPage() {
           {error && <ErrorState error={error} compact />}
           {locked && <p className="status-info rounded-2xl px-4 py-2.5 tscale-sm" role="status">{tr('Hết lượt rồi! Bấm “Kết thúc” để xem tóm tắt nhé.')}</p>}
 
-          <form onSubmit={submit} className="flex flex-wrap items-end gap-2 rounded-3xl border-2 border-[var(--base-border)] bg-white p-3">
+          <form onSubmit={submit} className="flex flex-wrap items-end gap-2 rounded-3xl border-2 border-[var(--base-border)] bg-[var(--base-surface)] p-3">
             <label htmlFor="teacher-input" className="sr-only">{tr('Câu trả lời của bạn (tiếng Anh)')}</label>
             <textarea id="teacher-input" value={draft} onChange={(e) => setDraft(e.target.value)} disabled={locked || sending}
               maxLength={list?.max_message_chars ?? 300} rows={2} placeholder={locked ? tr('Đã hết lượt') : tr('Trả lời bằng tiếng Anh…')}

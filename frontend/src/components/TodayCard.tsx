@@ -16,7 +16,7 @@ import { BrickButton, BrickCard, ProgressBar } from './ui'
 import { tr } from '../i18n.ts'
 
 // Vùng chạm 44px (lề âm giữ nguyên độ cao dòng) + tên đầy đủ cho trình đọc màn hình (nhiều nút "Mở" cạnh nhau).
-const OPEN_STEP_CLASS = '-my-2.5 -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl px-2 font-extrabold text-[var(--brick-blue-shadow)] underline-offset-2 hover:underline'
+const OPEN_STEP_CLASS = '-my-2.5 -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl px-2 font-extrabold text-[var(--review-accent)] underline-offset-2 hover:underline'
 
 interface Props {
   onSelectTab?: (tab: 'exercise' | 'dictation') => void
@@ -120,13 +120,13 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
           {plan.steps.map((step, i) => (
             <li
               key={step.step_id}
-              className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--brick-blue-shadow)]/25 bg-white px-3.5 py-2.5 text-sm text-[var(--base-text)] shadow-[0_3px_0_rgba(27,84,184,0.25)]"
+              className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[var(--brick-blue-shadow)]/25 bg-[var(--base-surface)] px-3.5 py-2.5 text-sm text-[var(--base-text)] shadow-[0_3px_0_rgba(27,84,184,0.25)]"
             >
               <span className="flex min-w-0 items-center gap-2">
                 <CheckCircle2
                   size={18}
                   aria-hidden="true"
-                  className={step.completed ? 'shrink-0 text-[var(--brick-green)]' : 'shrink-0 text-[var(--brick-locked-shadow)]'}
+                  className={step.completed ? 'shrink-0 text-[var(--chat-accent)]' : 'shrink-0 text-[var(--brick-locked-shadow)]'}
                 />
                 <span className={`truncate ${step.completed ? 'line-through text-[var(--base-muted)]' : 'font-extrabold'}`}>
                   {titles[i]}

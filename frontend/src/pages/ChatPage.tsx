@@ -371,7 +371,7 @@ export function ChatPage() {
       className="chat-scaled mx-auto flex min-h-[calc(100vh-8rem)] max-w-[860px] flex-col"
     >
       {/* Header gọn: avatar bạn đồng hành + tên + trình độ + A-/A+ + Lịch sử */}
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl border-2 border-[var(--base-border)] bg-white px-4 py-3 shadow-[0_5px_0_var(--base-border)]">
+      <header className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl border-2 border-[var(--base-border)] bg-[var(--base-surface)] px-4 py-3 shadow-[0_5px_0_var(--base-border)]">
         <div className="flex min-w-0 items-center gap-3">
           <MascotSlot
             feature="chat"
@@ -423,7 +423,7 @@ export function ChatPage() {
 
       {/* Ngăn kéo lịch sử trò chuyện (mở khi cần, không chiếm cột riêng) */}
       {showSessions && (
-        <aside className="mb-4 rounded-2xl border-2 border-[var(--base-border)] bg-white p-4 space-y-3" aria-label={tr('Danh sách cuộc trò chuyện')}>
+        <aside className="mb-4 rounded-2xl border-2 border-[var(--base-border)] bg-[var(--base-surface)] p-4 space-y-3" aria-label={tr('Danh sách cuộc trò chuyện')}>
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
@@ -627,7 +627,7 @@ export function ChatPage() {
           onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setComposerFocused(false) }}
           data-testid="chat-composer-form"
           data-compact={isComposerCompact ? 'true' : 'false'}
-          className="chat-composer rounded-b-3xl border-t-2 border-[var(--base-border)] bg-white px-3 pt-2.5 sm:px-5"
+          className="chat-composer rounded-b-3xl border-t-2 border-[var(--base-border)] bg-[var(--base-surface)] px-3 pt-2.5 sm:px-5"
         >
           {limitError && waiting && (
             <div className="mb-2.5">
@@ -651,7 +651,7 @@ export function ChatPage() {
                   type="button"
                   disabled={notUnderstoodBusy}
                   onClick={() => void askNotUnderstood()}
-                  className="min-h-11 rounded-xl bg-white px-3 py-1 text-xs font-extrabold text-[var(--chat-strong)] border border-[var(--chat-border)]"
+                  className="min-h-11 rounded-xl bg-[var(--base-surface)] px-3 py-1 text-xs font-extrabold text-[var(--chat-strong)] border border-[var(--chat-border)]"
                 >
                   {tr('Vẫn chưa rõ, xem mức {0} nhé', notUnderstood.next_tier)}
                 </button>
@@ -722,7 +722,7 @@ export function ChatPage() {
                   aria-label={tr('Chế độ trả lời')}
                   value={ragMode}
                   onChange={(e) => setRagMode(e.target.value as RagMode | '')}
-                  className="min-h-11 rounded-xl border-2 border-[var(--base-border)] bg-white px-2.5 py-1.5 text-xs font-bold text-[var(--base-text)]"
+                  className="min-h-11 rounded-xl border-2 border-[var(--base-border)] bg-[var(--base-surface)] px-2.5 py-1.5 text-xs font-bold text-[var(--base-text)]"
                 >
                   <option value="">{tr('Máy tự chọn')}</option>
                   {ragConfig.modes.map((m) => <option key={m} value={m}>{ragModeLabel(m)}</option>)}
@@ -785,7 +785,7 @@ function AnalysisCards({
                     const key = `${messageId}:${idx}:${eIdx}`
                     const saved = Boolean(savedErrors[key])
                     return (
-                      <li key={key} className="rounded-lg bg-white p-2">
+                      <li key={key} className="rounded-lg bg-[var(--base-surface)] p-2">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span>
                             <span className="font-bold text-[var(--wrong-text)]">{err.wrong_span}</span> →{' '}

@@ -31,12 +31,12 @@ summary:focus-visible { border-radius: .75rem; }
 .secondary-button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--base-border); }
 
 .nav-link { display: inline-flex; align-items: center; gap: .45rem; border-radius: 16px; padding: .65rem .85rem; }
-.nav-link-active { color: var(--brick-green); background: var(--chat-soft); }
+.nav-link-active { color: var(--chat-accent); background: var(--chat-soft); }
 
 .field-label { display: block; color: var(--base-text); font-size: .95rem; font-weight: 700; }
 .field-input {
   display: block; width: 100%; min-height: 50px; margin-top: .45rem;
-  border: 2px solid var(--base-border); border-radius: 16px; background: #fffdf8;
+  border: 2px solid var(--base-border); border-radius: 16px; background: var(--field-bg);
   padding: .75rem 1rem; color: var(--base-text); font-weight: 600;
 }
 .field-input::placeholder { color: var(--base-muted); opacity: .7; }

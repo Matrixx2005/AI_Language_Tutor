@@ -97,6 +97,7 @@
   --round-lg: 24px;
   /* Chữ trên khối gạch sáng (cam/vàng/demo/khóa): luôn tối, cả ở chế độ tối (mục 7). */
   --ink-on-brick: #2b2a33;
+  --field-bg: #fffdf8;
   /* Bản gộp mục 2: MỘT nền cho cả ứng dụng (vẽ ở body::before) — lưới chấm xanh lá rất nhạt + 3 mảng màu ở góc: cam, xanh lá, hồng. */
   --app-bg:
     radial-gradient(circle, rgba(23, 128, 58, .08) 1.5px, transparent 1.5px) 0 0 / 24px 24px,
@@ -153,6 +154,7 @@
   --brick-chat-mistake-bg: #3d1a1f;
   --brick-chat-mistake-title: #ffb3bb;
   --brick-chat-quiz-title: #ffc98a;
+  --field-bg: #1a1d24;
   --app-bg:
     radial-gradient(circle, rgba(255, 255, 255, .05) 1.5px, transparent 1.5px) 0 0 / 24px 24px,
     radial-gradient(circle at 100% 0%, rgba(124, 92, 255, .20), transparent 38%),
@@ -486,13 +488,13 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
   color: var(--base-muted); font-family: var(--font-display); font-weight: 800; font-size: 1.15rem;
 }
 .auth-tab.is-active {
-  background: var(--base-surface); border-color: var(--brick-green); color: var(--brick-green);
+  background: var(--base-surface); border-color: var(--brick-green); color: var(--chat-accent);
   box-shadow: 0 4px 0 var(--brick-green-shadow);
 }
 .auth-input {
   display: block; width: 100%; min-height: 54px; margin-top: .45rem;
   border: 2px solid var(--base-border); border-radius: 16px;
-  background: #fffdf8; padding: .8rem 1.05rem; color: var(--base-text);
+  background: var(--field-bg); padding: .8rem 1.05rem; color: var(--base-text);
   font-size: 1.05rem; font-weight: 700; outline: none;
 }
 .auth-input::placeholder { color: var(--base-muted); opacity: .7; }
@@ -598,7 +600,7 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
   padding: 16px; border-radius: 16px; background: var(--base-surface); border: 2px solid var(--base-border); color: var(--base-text); text-decoration: none;
 }
 .shortcut-card:hover { border-color: var(--brick-blue); }
-.icon-tile { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; }
+.icon-tile { display: inline-flex; flex-shrink: 0; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; }
 .icon-tile--blue { background: var(--review-soft); color: var(--review-strong); }
 .icon-tile--orange { background: var(--learn-soft); color: var(--learn-strong); }
 .icon-tile--green { background: var(--chat-soft); color: var(--chat-strong); }

@@ -81,6 +81,13 @@ test('chế độ tối: tokens.css có khối :root[data-theme="dark"] khai bá
   assert.doesNotMatch(block, /--ink-on-brick/)  // không đổi theo chế độ
 })
 
+test('ô nhập: chữ đọc được trên nền ô ở cả hai chế độ; không còn nền trắng cứng', () => {
+  const css = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8')
+  const [light, dark] = [...css.matchAll(/--field-bg: (#[0-9a-f]{6});/g)].map((m) => m[1])
+  for (const [bg, text] of [[light, BASE.text], [dark, DARK.base.text]]) assert.ok(contrastRatio(text, bg) >= 7, bg)
+  for (const f of ['../src/styles.css', '../src/styles/tokens.css']) assert.doesNotMatch(readFileSync(new URL(f, import.meta.url), 'utf8'), /background: #fffdf8/)
+})
+
 test('xanh dương Ôn tập: khớp tokens.css và chữ đạt >= 4,5:1 ở cả hai chế độ', () => {
   const css = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8')
   const { blue, dark, soft, softDark } = REVIEW_BLUE

@@ -188,7 +188,7 @@ export function PackDetailPage() {
           <div className="space-y-2 rounded-xl bg-[var(--base-page)] p-4 text-sm">
             <p className="font-semibold strong-text">{tr('Kết quả: {0}/{1} câu đúng', quizResult.correct_count, quizResult.total_questions)}</p>
             {quizResult.results.map((r) => (
-              <div key={r.question_id} className="rounded-lg bg-white p-2.5 text-xs">
+              <div key={r.question_id} className="rounded-lg bg-[var(--base-surface)] p-2.5 text-xs">
                 <p className={r.is_correct ? 'font-semibold text-[var(--chat-accent)]' : 'font-semibold text-[var(--wrong-text)]'}>
                   {r.is_correct ? tr('✓ Đúng') : tr('✗ Chưa đúng (đáp án: {0})', r.correct_answer)}
                 </p>
