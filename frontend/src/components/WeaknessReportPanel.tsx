@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom'
 import { BookOpen, Play, Sparkles, X } from 'lucide-react'
 import { api } from '../api/client'
 import { CHAT_SCALES, readChatScale, stepChatScale, writeChatScale, type ChatScale } from '../lib/chatCards'
+import { errorPhrase } from '../lib/errorPhrases'
 import type { ErrorMiniLessonResponse, RadarAxisItem, WeaknessReportResponse } from '../types'
 import { safeLessonTitle } from '../lib/progress'
 import { tr } from '../i18n.ts'
@@ -265,7 +266,7 @@ export function WeaknessReportPanel({ report }: Props) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
                     <p className="font-display tscale-base font-extrabold text-[var(--base-text)] break-words">
-                      {item.name_vi}{' '}
+                      {errorPhrase(item.error_code, item.name_vi)}{' '}
                       <span className="tscale-xs font-semibold muted-text">({item.label_tag})</span>
                     </p>
                     <p className="tscale-xs muted-text">{item.reason_vi}</p>

@@ -1,7 +1,7 @@
 /** "Lỗi của tôi" (Tuần 7A): loại lỗi theo bảng phân loại, ví dụ từ CHÍNH bài làm đã chấm của người dùng, nút luyện lại. */
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Award, Clock, MessageCircle, RefreshCw } from 'lucide-react'
+import { Clock, MessageCircle, RefreshCw } from 'lucide-react'
 import { api } from '../api/client'
 import { MascotSlot } from '../components/MascotSlot'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
@@ -10,6 +10,7 @@ import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { softenFeedbackVi } from '../lib/exercises'
 import type { Attempt } from '../types'
 import { groupErrors, lessonTitle, type ErrorGroup } from '../lib/progress'
+import { Icon } from '../components/Icon'
 import { errorPhrase, weekStats } from '../lib/errorPhrases'
 import { dateLocale, tr } from '../i18n.ts'
 
@@ -85,7 +86,7 @@ export function ErrorsPage() {
       {/* Huy hiệu tuần — chỉ số liệu thật của /dashboard; không tải được thì ẩn. */}
       {week && (
         <section className="week-badge" aria-label={tr('Tuần này của bạn')}>
-          <span className="week-badge__icon" aria-hidden="true"><Award size={26} /></span>
+          <span className="week-badge__icon" aria-hidden="true"><Icon name="medal" size={26} /></span>
           <div className="min-w-0">
             <h2 className="font-display text-base font-extrabold">{tr('Tuần này của bạn')}</h2>
             <p className="text-sm">{tr('{0} câu đã làm · {1}/7 ngày có học · chuỗi {2} ngày', week.attempts, week.activeDays, week.streak)}</p>
