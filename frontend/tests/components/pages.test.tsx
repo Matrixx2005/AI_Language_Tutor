@@ -27,7 +27,6 @@ vi.mock('../../src/api/client', async (importOriginal) => {
 
 const { ApiRequestError } = await import('../../src/api/client')
 const { LessonPage } = await import('../../src/pages/LessonPage')
-const { ReviewPage } = await import('../../src/pages/ReviewPage')
 const { DashboardPage } = await import('../../src/pages/DashboardPage')
 const { clearLanguageCache } = await import('../../src/hooks/useLanguageInfo')
 
@@ -99,27 +98,6 @@ describe('LessonPage (trước đây LearnPage)', () => {
     mockApi.nextExercise.mockRejectedValue(new ApiRequestError('x', 404, 'exercise_not_available'))
     at('/lesson', <LessonPage />)
     expect(await screen.findByText('Chưa có bài phù hợp lúc này')).toBeTruthy()
-  })
-})
-
-describe('ReviewPage', () => {
-  it('không có bài đến hạn → "Hôm nay không có bài ôn" + số bài ngày mai', async () => {
-    mockApi.reviewDue.mockResolvedValue([])
-    at('/review', <ReviewPage />)
-    expect(await screen.findByText('Hôm nay không có bài ôn')).toBeTruthy()
-    expect(screen.getByText(/Ngày mai có 2 bài/)).toBeTruthy()
-  })
-
-  it('làm bài ôn đúng → báo lên hộp', async () => {
-    const mcq: Exercise = { ...EXERCISE, exercise_id: 'm1', exercise_type: 'mcq', prompt: { question: 'I ___ home.', options: ['go', 'went'] }, reason: { code: 'review_due', message: '' } }
-    mockApi.reviewDue.mockResolvedValue([mcq])
-    mockApi.submitAttempt.mockResolvedValue({ attempt_id: 'r1', exercise_id: 'm1', grading_status: 'graded', graded_by: 'rule', is_correct: true, score: 1,
-      feedback: {}, error_types: [], answer: { text: 'went' }, created_at: '', solution: { correct_answers: ['went'], explanation: '', source: {} },
-      stars_earned: 0, review: { box_before: 1, box: 2, due_at: null, completed: false, lapses: 0 } } satisfies Attempt)
-    at('/review', <ReviewPage />)
-    fireEvent.click(await screen.findByRole('radio', { name: /went/ }))
-    fireEvent.click(screen.getByRole('button', { name: /Nộp bài/ }))
-    expect(await screen.findByText(/Lên hộp 2\/5/)).toBeTruthy()
   })
 })
 

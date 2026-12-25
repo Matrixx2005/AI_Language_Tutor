@@ -325,6 +325,11 @@ class ApiClient {
     })
   }
 
+  /** Thẻ từ vựng đến hạn hôm nay (máy chủ cho tối đa 50 thẻ mỗi lượt). */
+  vocabDue(limit = 50) {
+    return this.request<import('../types').VocabCard[]>(`/vocab/due?limit=${limit}`)
+  }
+
   vocabSummary() {
     return this.request<import('../types').VocabSummary>('/vocab/summary')
   }

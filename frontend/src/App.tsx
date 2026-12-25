@@ -22,6 +22,7 @@ const PlacementPage = lazy(() => import('./pages/PlacementPage').then((m) => ({ 
 const PracticeSetPage = lazy(() => import('./pages/PracticeSetPage').then((m) => ({ default: m.PracticeSetPage })))
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })))
 const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })))
+const ReviewSessionPage = lazy(() => import('./pages/ReviewSessionPage').then((m) => ({ default: m.ReviewSessionPage })))
 const ReviewPage = lazy(() => import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage })))
 const WelcomePage = lazy(() => import('./pages/WelcomePage').then((m) => ({ default: m.WelcomePage })))
 // Tách chunk riêng cho trang đăng nhập/đăng ký để đo dung lượng và tải nhanh khi chưa đăng nhập.
@@ -54,6 +55,7 @@ export default function App() {
     <Route path="/lesson" element={<ProtectedRoute><LessonPage /></ProtectedRoute>} />
     <Route path="/explore" element={<ProtectedRoute><ExplorePage /></ProtectedRoute>} />
     <Route path="/practice" element={<ProtectedRoute><PracticeSetPage /></ProtectedRoute>} />
+    <Route path="/review/session" element={<ProtectedRoute><ReviewSessionPage /></ProtectedRoute>} />
     <Route path="/review" element={<ProtectedRoute><ReviewPage /></ProtectedRoute>} />
     <Route path="/vocab" element={<ProtectedRoute><Suspense fallback={null}><VocabPage /></Suspense></ProtectedRoute>} />
     <Route path="/vocab/study" element={<ProtectedRoute><Suspense fallback={null}><VocabStudyPage /></Suspense></ProtectedRoute>} />

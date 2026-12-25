@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { checkPairs, contrastRatio, MIN_LARGE, MIN_NORMAL } from '../src/lib/contrast.ts'
-import { BASE, CONTRAST_PAIRS, FEATURES, MASCOT, STATUS, DARK, DARK_CONTRAST_PAIRS, INK_ON_BRICK } from '../src/styles/tokens.ts'
+import { BASE, CONTRAST_PAIRS, FEATURES, MASCOT, STATUS, DARK, DARK_CONTRAST_PAIRS, INK_ON_BRICK, REVIEW_BLUE } from '../src/styles/tokens.ts'
 
 test('công thức tương phản đúng với giá trị chuẩn WCAG', () => {
   assert.equal(Math.round(contrastRatio('#000000', '#ffffff') * 100) / 100, 21)
@@ -79,4 +79,13 @@ test('chế độ tối: tokens.css có khối :root[data-theme="dark"] khai bá
   for (const [name, value] of want) assert.ok(block.includes(`--${name}: ${value.toLowerCase()};`), `khối tối thiếu --${name}: ${value}`)
   assert.ok(css.includes(`--ink-on-brick: ${INK_ON_BRICK.toLowerCase()};`))
   assert.doesNotMatch(block, /--ink-on-brick/)  // không đổi theo chế độ
+})
+
+test('xanh dương Ôn tập: khớp tokens.css và chữ đạt >= 4,5:1 ở cả hai chế độ', () => {
+  const css = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8')
+  const { blue, dark, soft, softDark } = REVIEW_BLUE
+  for (const line of [`--review-blue: ${blue};`, `--review-blue-dark: ${dark};`, `--review-blue-soft: ${soft};`, `--review-blue-soft: ${softDark};`]) assert.ok(css.includes(line), line)
+  for (const [fg, bg] of [['#ffffff', blue], ['#ffffff', dark], [dark, '#ffffff'], [BASE.text, soft], [BASE.muted, soft], [DARK.base.text, softDark], [DARK.base.muted, softDark]]) {
+    assert.ok(contrastRatio(fg, bg) >= MIN_NORMAL, `${fg} trên ${bg}`)
+  }
 })

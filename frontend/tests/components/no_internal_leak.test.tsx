@@ -28,6 +28,7 @@ const { clearLanguageCache } = await import('../../src/hooks/useLanguageInfo')
 const PAGES = {
   LearnPage: (await import('../../src/pages/LearnPage')).LearnPage,
   ReviewPage: (await import('../../src/pages/ReviewPage')).ReviewPage,
+  ReviewSessionPage: (await import('../../src/pages/ReviewSessionPage')).ReviewSessionPage,
   LessonPage: (await import('../../src/pages/LessonPage')).LessonPage,
   ErrorsPage: (await import('../../src/pages/ErrorsPage')).ErrorsPage,
   ProfilePage: (await import('../../src/pages/ProfilePage')).ProfilePage,
@@ -120,10 +121,10 @@ describe('không lộ mã nội bộ trong dữ liệu bài', () => {
     overrides.getMyProfile = () => Promise.resolve({ language_code: 'en', age_group: 'adult' })
   })
 
-  it('ReviewPage: bài không có tên bài học → ẩn, không in topic', async () => {
+  it('ReviewSessionPage: bài không có tên bài học → ẩn, không in topic', async () => {
     overrides.reviewDue = () => Promise.resolve([LEAKY_EXERCISE])
-    overrides.reviewSummary = () => Promise.resolve({ due_today: 1, due_tomorrow: 0, active: 1, completed: 0, daily_cap: 15, due_by_topic: {} })
-    at('/review', <PAGES.ReviewPage />)
+    overrides.vocabDue = () => Promise.resolve([])
+    at('/review/session', <PAGES.ReviewSessionPage />)
     await settle()
     expect(document.body.textContent).toContain('I have ___ apple.')
     expectNoLeak()

@@ -83,6 +83,9 @@ export const MASCOT = {
   bubbleBorder: '#e5dbc7',
 } as const
 
+/** Xanh dương của trang Ôn tập (bản gộp mục 7); chế độ tối chỉ đổi nền nhạt. */
+export const REVIEW_BLUE = { blue: '#2563d6', dark: '#1b49a3', soft: '#e6efff', softDark: '#1a2c4d' } as const
+
 export const TYPE_SCALE = { xs: '0.85rem', sm: '0.95rem', base: '1.0625rem', lg: '1.25rem', xl: '1.75rem', '2xl': '2.5rem' } as const
 export const RADIUS = { sm: '0.875rem', md: '1.125rem', lg: '1.5rem', pill: '9999px' } as const
 export const SHADOW = { card: '0 6px 0 #e5dbc7' } as const

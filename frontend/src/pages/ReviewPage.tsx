@@ -1,135 +1,179 @@
-/** "Ôn tập hôm nay" (Tuần 7A): thẻ đến hạn (đã giới hạn số bài/ngày ở máy chủ), làm lần lượt, báo lên/xuống hộp Leitner. */
+/** Trang Ôn tập (bản gộp mục 7a): số thẻ đến hạn, hộp ôn tập, thẻ sắp đến hạn. Mọi con số lấy từ API; thiếu dữ liệu thì ẩn. */
 import { useCallback, useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { CalendarCheck } from 'lucide-react'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { api } from '../api/client'
-import { ExerciseRunner } from '../components/ExerciseRunner'
+import { Buddy } from '../components/buddy/Buddy'
+import { Icon, IconTile, type IconName, type IconTone } from '../components/Icon'
+import { GoalRing } from '../components/learn/GoalRing'
 import { MascotSlot } from '../components/MascotSlot'
-import { ResultPanel } from '../components/ResultPanel'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
-import { useAttemptFlow } from '../hooks/useAttemptFlow'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
+import { useBuddy } from '../lib/buddy'
 import { TYPE_LABELS } from '../lib/exercises'
 import { lessonTitle } from '../lib/progress'
-import type { Exercise, ReviewSummary } from '../types'
+import { boxCounts, isDueTomorrow } from '../lib/reviewSession'
+import type { Dashboard, Exercise, ReviewSummary, VocabWordRow } from '../types'
 import { tr } from '../i18n.ts'
 
-/** Báo cho thanh điều hướng cập nhật huy hiệu số bài ôn. */
-export function notifyReviewChanged() {
-  window.dispatchEvent(new Event('review-changed'))
-}
+const UPCOMING_MAX = 3
+
+interface ReviewData { due: Exercise[]; summary: ReviewSummary; words: VocabWordRow[] }
+interface Upcoming { key: string; icon: IconName; tone: IconTone; title: string; kind: string; now: boolean }
 
 export function ReviewPage() {
   const [params] = useSearchParams()
   // Đường dẫn cũ của thẻ từ vựng (kế hoạch ngày đã chốt, dấu trang): chuyển sang trang Từ vựng.
-  return params.get('tab') === 'vocab' ? <Navigate to="/vocab" replace /> : <ExerciseReview />
+  return params.get('tab') === 'vocab' ? <Navigate to="/vocab" replace /> : <ReviewHome />
 }
 
-function ExerciseReview() {
-  const navigate = useNavigate()
-  const { errorNames, lessons } = useLanguageInfo()
-  const [queue, setQueue] = useState<Exercise[]>([])
-  const [summary, setSummary] = useState<ReviewSummary | null>(null)
-  const [index, setIndex] = useState(0)
-  const [done, setDone] = useState({ correct: 0, total: 0 })
-  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading')
-  const [loadError, setLoadError] = useState<UiError | null>(null)
-  const flow = useAttemptFlow()
-  const { reset } = flow
+function ReviewHome() {
+  const { lessons } = useLanguageInfo()
+  const [data, setData] = useState<ReviewData | null>(null)
+  const [dashboard, setDashboard] = useState<Dashboard | null>(null)
+  const [error, setError] = useState<UiError | null>(null)
 
   const load = useCallback(async () => {
-    reset()
-    setState('loading')
+    setError(null)
     try {
-      const [due, sum] = await Promise.all([api.reviewDue(), api.reviewSummary()])
-      setQueue(due)
-      setSummary(sum)
-      setIndex(0)
-      setDone({ correct: 0, total: 0 })
-      setState('ready')
+      const [due, summary, words] = await Promise.all([api.reviewDue(), api.reviewSummary(), api.vocabWords()])
+      setData({ due, summary, words })
     } catch (caught) {
-      setLoadError(toUiError(caught))
-      setState('error')
+      setError(toUiError(caught))
     }
-  }, [reset])
-
-  useEffect(() => { load() }, [load])
-
+  }, [])
+  useEffect(() => { void load() }, [load])
+  // Cột "Hôm nay" chỉ là phần phụ: lỗi thì ẩn, không chặn trang.
   useEffect(() => {
-    const r = flow.result
-    if (r && r.grading_status === 'graded') {
-      setDone((d) => ({ correct: d.correct + (r.is_correct ? 1 : 0), total: d.total + 1 }))
-      notifyReviewChanged()
-    }
-  }, [flow.result])
-
-  const current = queue[index]
-  const finished = state === 'ready' && queue.length > 0 && index >= queue.length
-
-  function next() {
-    reset()
-    setIndex((i) => i + 1)
-  }
+    let active = true
+    api.dashboard().then((d) => { if (active) setDashboard(d) }, () => {})
+    return () => { active = false }
+  }, [])
 
   return (
-    <div data-feature="review" className="mx-auto max-w-3xl space-y-6">
+    <div data-feature="review" className="mx-auto max-w-5xl space-y-6">
       <header className="flex items-center gap-4">
         <MascotSlot feature="review" />
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight strong-text">{tr('Ôn tập hôm nay')}</h1>
-          <p className="text-sm muted-text">{tr('Ôn lại những bài từng vấp, đúng lúc sắp quên.')}</p>
+          <h1 className="font-display text-2xl font-extrabold strong-text">{tr('Ôn tập')}</h1>
+          <p className="text-sm muted-text">{tr('Ôn đúng lúc sắp quên, nhớ được lâu hơn.')}</p>
         </div>
       </header>
-
-      {summary && (
-        <dl className="grid grid-cols-3 gap-3 text-center">
-          {[[tr('Đến hạn hôm nay'), summary.due_today], [tr('Ngày mai'), summary.due_tomorrow], [tr('Đã thuộc'), summary.completed]].map(([label, value]) => (
-            <div key={label} className="feature-card px-3 py-3">
-              <dt className="text-xs muted-text">{label}</dt>
-              <dd className="text-xl font-semibold strong-text">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      {state === 'loading' && <LoadingState label={tr('Đang tải bài ôn…')} />}
-      {state === 'error' && loadError && <ErrorState error={loadError} onRetry={load} />}
-
-      {state === 'ready' && queue.length === 0 && (
-        <EmptyState title={tr('Hôm nay không có bài ôn')} action={<Link to="/learn" className="feature-button">{tr('Học bài mới')}</Link>}>
-          {summary && summary.due_tomorrow > 0 ? tr('Ngày mai có {0} bài đến hạn.', summary.due_tomorrow) : tr('Khi bạn vấp ở một bài, nó sẽ quay lại đây đúng lúc để ôn.')}
-        </EmptyState>
-      )}
-
-      {finished && (
-        <EmptyState title={tr('Xong bài ôn hôm nay! 🎉')} action={<button type="button" className="feature-button" onClick={load}>{tr('Tải lại danh sách')}</button>}>
-          {tr('Bạn ôn đúng {0}/{1} bài. Bài đúng sẽ quay lại thưa hơn; bài chưa đúng sẽ gặp lại sớm.', done.correct, done.total)}
-        </EmptyState>
-      )}
-
-      {state === 'ready' && current && (
-        <>
-          <div className="flex items-center justify-between gap-3 text-sm">
-            <p className="flex items-center gap-2 font-semibold strong-text"><CalendarCheck size={16} aria-hidden="true" />{tr('Bài {0}/{1}', index + 1, queue.length)}</p>
-            <p className="muted-text">{[TYPE_LABELS[current.exercise_type], lessonTitle(lessons, current.document_id)].filter(Boolean).join(' · ')}</p>
+      {error && <ErrorState error={error} onRetry={load} />}
+      {!data && !error && <LoadingState label={tr('Đang tải thẻ ôn…')} />}
+      {data && (
+        <div className={dashboard ? 'learn-layout' : ''}>
+          <div className="flex min-w-0 flex-col gap-6">
+            <DueCard words={data.words.filter((w) => w.due_today).length} errors={data.due.length} />
+            <Boxes words={data.words} />
+            <UpcomingList items={upcoming(data, (id) => lessonTitle(lessons, id))} />
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-[var(--soft)]" role="progressbar" aria-label={tr('Tiến độ ôn tập')}
-            aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={index}>
-            <div className="h-full bg-[var(--accent)]" style={{ width: `${(index / queue.length) * 100}%` }} />
-          </div>
-          <section className="card px-5 py-6 sm:px-7" aria-label={tr('Bài ôn')}>
-            {flow.result ? (
-              <ResultPanel attempt={flow.result} errorNames={errorNames} pending={flow.pending} onRegrade={flow.regradeNow} withMascot
-                onNext={next} nextLabel={index + 1 < queue.length ? tr('Bài ôn tiếp theo') : tr('Xem tổng kết')}
-                onAskTutor={() => navigate(`/chat?attempt=${encodeURIComponent(flow.result!.attempt_id)}`)} />
-            ) : (
-              <ExerciseRunner key={current.exercise_id} exercise={current} submitting={flow.submitting}
-                onSubmit={(answer) => flow.submit(current.exercise_id, answer)} />
-            )}
-            {flow.error && <div className="mt-4"><ErrorState error={flow.error} compact /></div>}
-          </section>
-        </>
+          {dashboard && (
+            <aside className="learn-aside" aria-label={tr('Hôm nay')}>
+              <section className="card flex items-center gap-3 px-4 py-4">
+                <IconTile name="flame" tone="orange" />
+                <p className="font-display font-extrabold">{tr('Chuỗi {0} ngày', dashboard.streak_days)}</p>
+              </section>
+              <GoalRing done={dashboard.done_today} goal={dashboard.daily_goal} />
+            </aside>
+          )}
+        </div>
       )}
     </div>
+  )
+}
+
+function DueCard({ words, errors }: { words: number; errors: number }) {
+  const buddy = useBuddy()
+  const total = words + errors
+  if (total === 0) {
+    return (
+      <EmptyState title={tr('Hôm nay hết thẻ rồi, giỏi quá!')}
+        action={(
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link to="/vocab" className="ghost-button min-h-11"><Icon name="book" size={18} />{tr('Từ vựng')}</Link>
+            <Link to="/packs" className="ghost-button min-h-11"><Icon name="box" size={18} />{tr('Gói bài')}</Link>
+            <Link to="/exams" className="ghost-button min-h-11"><Icon name="trophy" size={18} />{tr('Luyện đề')}</Link>
+          </div>
+        )}>
+        {tr('Muốn luyện thêm thì chọn một mục dưới đây nhé.')}
+      </EmptyState>
+    )
+  }
+  return (
+    <section className="review-hero" aria-labelledby="review-due-title">
+      <span className="continue-card__blob continue-card__blob--a" aria-hidden="true" />
+      <span className="continue-card__blob continue-card__blob--b" aria-hidden="true" />
+      <div className="relative z-[1]">
+        <h2 id="review-due-title" className="font-display text-3xl font-extrabold leading-tight">{tr('{0} thẻ đến hạn', total)}</h2>
+        <p className="mt-1 font-semibold">
+          {[words > 0 && tr('{0} từ vựng', words), errors > 0 && tr('{0} lỗi cần ôn', errors)].filter(Boolean).join(' · ')}
+        </p>
+        <Link to="/review/session" className="review-hero__cta">{tr('Ôn ngay')}<ArrowRight size={20} aria-hidden="true" /></Link>
+      </div>
+      <span className="review-hero__art" aria-hidden="true"><Buddy kind={buddy.kind} color={buddy.color} size={104} /></span>
+    </section>
+  )
+}
+
+function Boxes({ words }: { words: VocabWordRow[] }) {
+  const { boxes, done } = boxCounts(words)
+  const bars = [...boxes.map((n, i) => ({ label: tr('Hộp {0}', i + 1), n })), { label: tr('Đã thuộc'), n: done }]
+  const top = Math.max(...bars.map((b) => b.n))
+  if (top === 0) return null
+  return (
+    <section className="card px-4 py-5 sm:px-6" aria-labelledby="review-boxes-title">
+      <h2 id="review-boxes-title" className="font-display text-lg font-extrabold">{tr('Hộp ôn tập của bạn')}</h2>
+      <p className="text-sm muted-text">{tr('Đếm theo thẻ từ vựng. Nhớ một lần thì thẻ lên hộp kế tiếp.')}</p>
+      <ul className="box-chart">
+        {bars.map((b, i) => (
+          <li key={b.label}>
+            <span className="font-display font-extrabold">{b.n}</span>
+            <span className="box-chart__track" aria-hidden="true">
+              <span className={`box-chart__bar ${i === bars.length - 1 ? 'is-done' : ''}`} style={{ height: `${(b.n / top) * 100}%` }} />
+            </span>
+            <span className="text-xs font-bold muted-text">{b.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** Tối đa 3 dòng: thẻ đến hạn hôm nay trước, rồi thẻ ngày mai. */
+function upcoming({ due, summary, words }: ReviewData, titleOf: (documentId: string) => string): Upcoming[] {
+  const word = (w: VocabWordRow, now: boolean): Upcoming => ({ key: `w:${w.word}`, icon: 'cards', tone: 'blue', title: w.word, kind: tr('Từ vựng'), now })
+  const rows: Upcoming[] = [
+    ...words.filter((w) => w.due_today).map((w) => word(w, true)),
+    ...due.map((e): Upcoming => ({
+      key: `e:${e.exercise_id}`, icon: 'pen', tone: 'red', title: titleOf(e.document_id) || TYPE_LABELS[e.exercise_type] || tr('Bài ôn'), kind: tr('Lỗi cần ôn'), now: true,
+    })),
+    ...words.filter((w) => isDueTomorrow(w)).map((w) => word(w, false)),
+  ]
+  // API chỉ trả số lượng bài lỗi của ngày mai, không trả từng bài.
+  if (summary.due_tomorrow > 0) {
+    rows.push({ key: 'e:tomorrow', icon: 'pen', tone: 'red', title: tr('{0} bài ôn', summary.due_tomorrow), kind: tr('Lỗi cần ôn'), now: false })
+  }
+  return rows.slice(0, UPCOMING_MAX)
+}
+
+function UpcomingList({ items }: { items: Upcoming[] }) {
+  if (items.length === 0) return null
+  return (
+    <section aria-labelledby="review-upcoming-title" className="space-y-3">
+      <h2 id="review-upcoming-title" className="font-display text-lg font-extrabold">{tr('Sắp đến hạn')}</h2>
+      <ul className="space-y-2">
+        {items.map((it) => (
+          <li key={it.key} className="review-row">
+            <IconTile name={it.icon} tone={it.tone} />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-display font-extrabold">{it.title}</span>
+              <span className="block text-sm muted-text">{it.kind}</span>
+            </span>
+            <span className={`review-row__when ${it.now ? 'is-now' : ''}`}>{it.now ? tr('Bây giờ') : tr('Ngày mai')}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

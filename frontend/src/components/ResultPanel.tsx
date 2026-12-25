@@ -10,6 +10,7 @@ import type { Attempt } from '../types'
 import { FeedbackButtons } from './FeedbackButtons'
 import { MascotSlot } from './MascotSlot'
 import { directMascot } from '../lib/mascot'
+import { Confetti } from './Confetti'
 import { tr } from '../i18n.ts'
 
 export interface PendingInfo {
@@ -127,14 +128,5 @@ export function ResultPanel({ attempt, errorNames = {}, pending, onNext, onAskTu
         </div>
       ) : actions}
     </section>
-  )
-}
-
-/** Pháo giấy CSS thuần, < 2 giây, chỉ trang trí (aria-hidden). */
-function Confetti() {
-  return (
-    <span className="confetti" aria-hidden="true">
-      {Array.from({ length: 14 }, (_, i) => <span key={i} style={{ '--i': i } as React.CSSProperties} />)}
-    </span>
   )
 }
