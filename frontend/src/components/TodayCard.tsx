@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { Award, CheckCircle2, Clock, Sparkles } from 'lucide-react'
 import { api } from '../api/client'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
+import { messageForError } from '../lib/apiErrors'
 import { useBuddy } from '../lib/buddy'
 import { distinctStepTitles } from '../lib/progress'
 import type { DailyPlan, DailyPlanStep } from '../types'
@@ -77,7 +78,8 @@ export function TodayCard({ onSelectTab, onOpenStep, refreshKey }: Props) {
       setNotice(tr('Tuyệt vời! Bạn đã hoàn thành Bài hôm nay!'))
       await load()
     } catch (err) {
-      setNotice(err instanceof Error ? err.message : tr('Chưa đủ số bước để hoàn thành Bài hôm nay.'))
+      // Không in err.message thô: chỉ "chưa đủ bước" có câu riêng, lỗi khác đi qua messageForCode.
+      setNotice((err as { code?: string } | null)?.code === 'daily_plan_incomplete' ? tr('Chưa đủ số bước để hoàn thành Bài hôm nay.') : messageForError(err))
     } finally {
       setBusy(false)
     }

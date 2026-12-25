@@ -1,7 +1,7 @@
 // Tối ưu giao diện mục 1e (sau đăng ký): các trang chính KHÔNG BAO GIỜ in mã nội bộ ra màn hình,
 // kể cả khi máy chủ trả lỗi lạ có câu chứa mã, hay dữ liệu bài có topic/document_id/trạng thái duyệt thô.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, cleanup, render } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 
 const LEAKS = ['gram-en-', 'llm_', 'unreviewed', 'document_id']
@@ -34,7 +34,14 @@ const PAGES = {
   PacksListPage: (await import('../../src/pages/PacksPage')).PacksListPage,
   DashboardPage: (await import('../../src/pages/DashboardPage')).DashboardPage,
   ChatPage: (await import('../../src/pages/ChatPage')).ChatPage,
+  ExamsPage: (await import('../../src/pages/ExamsPage')).ExamsPage,
+  ExamAttemptPage: (await import('../../src/pages/ExamAttemptPage')).ExamAttemptPage,
+  VocabPage: (await import('../../src/pages/VocabPage')).VocabPage,
+  ExplorePage: (await import('../../src/pages/ExplorePage')).ExplorePage,
+  BuddyPickerPage: (await import('../../src/pages/BuddyPickerPage')).BuddyPickerPage,
+  AccountDeletePage: (await import('../../src/pages/AccountDeletePage')).AccountDeletePage,
 }
+const { TodayCard } = await import('../../src/components/TodayCard')
 const { RightRail } = await import('../../src/components/nav/Bars')
 
 const LEAKY_EXERCISE = {
@@ -71,6 +78,40 @@ describe('không lộ mã nội bộ khi máy chủ trả lỗi lạ', () => {
       expectNoLeak()
     })
   }
+})
+
+describe('không lộ mã nội bộ khi bấm nút mà máy chủ trả lỗi lạ', () => {
+  it('BuddyPickerPage: lưu bạn đồng hành lỗi', async () => {
+    at('/buddy', <PAGES.BuddyPickerPage />)
+    await settle()
+    for (const b of screen.getAllByRole('button')) if (!(b as HTMLButtonElement).disabled) fireEvent.click(b)
+    await settle()
+    expectNoLeak()
+  })
+
+  it('AccountDeletePage: xóa tài khoản lỗi', async () => {
+    at('/account/delete', <PAGES.AccountDeletePage />)
+    fireEvent.change(document.querySelector('input[type="password"]')!, { target: { value: 'mat-khau-1' } })
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.submit(document.querySelector('form')!)
+    await settle()
+    expect(document.body.textContent).toContain('Chưa xóa được tài khoản. Vui lòng thử lại.')
+    expectNoLeak()
+  })
+
+  it('TodayCard: đánh dấu hoàn thành lỗi → câu chung, không in err.message', async () => {
+    overrides.getLanguage = () => Promise.resolve({ language_code: 'en', levels: [], error_types: [], lessons: [] })
+    overrides.todayPlan = overrides.getTodayPlan = overrides.learnToday = () => Promise.resolve({
+      plan_date: '2026-12-25', completed_today: false, completed_steps: 1, total_steps: 1, min_steps_to_complete: 1, estimated_minutes: 5,
+      steps: [{ id: 's1', kind: 'exercise', title: 'Bài 1', completed: true, target_path: '/lesson', estimated_minutes: 2 }],
+    })
+    at('/learn', <TodayCard />)
+    await settle()
+    fireEvent.click(screen.getByRole('button', { name: /hoàn thành/i }))
+    await settle()
+    expect(document.body.textContent).toContain('Chưa làm được, thử lại nhé')
+    expectNoLeak()
+  })
 })
 
 describe('không lộ mã nội bộ trong dữ liệu bài', () => {
