@@ -177,6 +177,7 @@
 [data-feature="learn"] { --accent: var(--chat-accent); --strong: var(--chat-strong); --soft: var(--chat-soft); --fborder: var(--chat-border); }
 [data-feature="chat"] { --accent: var(--tutor-accent); --strong: var(--tutor-strong); --soft: var(--tutor-soft); --fborder: var(--tutor-border); }
 [data-feature="explore"] { --accent: var(--learn-accent); --strong: var(--learn-strong); --soft: var(--learn-soft); --fborder: var(--learn-border); }
+[data-feature="errors"] { --accent: var(--brick-errors-text); --strong: var(--brick-errors-text); --soft: var(--brick-errors-soft); --fborder: var(--brick-errors-border); }
 [data-feature="review"] { --accent: var(--review-accent); --strong: var(--review-strong); --soft: var(--review-soft); --fborder: var(--review-border); }
 [data-feature="progress"] { --accent: var(--progress-accent); --strong: var(--progress-strong); --soft: var(--progress-soft); --fborder: var(--progress-border); }
 

@@ -7,7 +7,7 @@ export interface NavItem {
   label: string
   /** Tên đầy đủ cho trình đọc màn hình / chú thích khi thu gọn. */
   title: string
-  feature: Feature | 'explore'
+  feature: Feature | 'explore' | 'errors'
   icon: 'home' | 'chat' | 'learn' | 'review' | 'vocab' | 'progress' | 'errors' | 'explore'
   badge?: 'review'
 }
@@ -21,6 +21,13 @@ export const MAIN_NAV: NavItem[] = [
   { to: '/review', label: tr('Ôn tập'), title: tr('Ôn tập hôm nay'), feature: 'review', icon: 'review', badge: 'review' },
   { to: '/chat', label: tr('Gia sư'), title: tr('Hỏi gia sư AI'), feature: 'chat', icon: 'chat' },
   { to: '/explore', label: tr('Khám phá'), title: tr('Khám phá thêm'), feature: 'explore', icon: 'explore' },
+]
+
+/** Thanh trái (≥ 1024 px) có thêm "Lỗi của tôi" trước Khám phá; menu đáy vẫn 4 mục. */
+export const SIDE_NAV: NavItem[] = [
+  ...MAIN_NAV.slice(0, 3),
+  { to: '/errors', label: tr('Lỗi của tôi'), title: tr('Lỗi của tôi'), feature: 'errors', icon: 'errors' },
+  ...MAIN_NAV.slice(3),
 ]
 
 export type MoreAction = { kind: 'link'; to: string; label: string } | { kind: 'action'; id: 'export' | 'logout'; label: string }
@@ -47,9 +54,9 @@ function matches(pathname: string, to: string): boolean {
   return pathname === to || pathname.startsWith(`${to}/`)
 }
 
-/** Mục chính đang chọn cho đường dẫn hiện tại (khớp tiền tố, rồi trang con). */
-export function activeMainNav(pathname: string): string | null {
-  const direct = MAIN_NAV.find((i) => matches(pathname, i.to))?.to
+/** Mục đang chọn trong danh sách đang hiển thị (khớp tiền tố, rồi trang con). */
+export function activeMainNav(pathname: string, items: NavItem[] = MAIN_NAV): string | null {
+  const direct = items.find((i) => matches(pathname, i.to))?.to
   if (direct) return direct
   return Object.entries(NAV_PARENT).find(([child]) => matches(pathname, child))?.[1] ?? null
 }

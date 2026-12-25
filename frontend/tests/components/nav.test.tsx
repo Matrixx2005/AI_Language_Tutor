@@ -40,13 +40,13 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('SideNav (màn rộng)', () => {
-  it('4 mục chính có nhãn (tối ưu giao diện mục 3), aria-current đúng mục, huy hiệu 9+ ở Ôn tập; không có thanh tab đáy', async () => {
+  it('4 mục chính và Lỗi của tôi có nhãn (V2 mục 5), aria-current đúng mục, huy hiệu 9+ ở Ôn tập; không có thanh tab đáy', async () => {
     screenWidth(1280)
     renderAt('/review')
     const nav = screen.getByRole('navigation', { name: 'Điều hướng chính' })
     const links = within(nav).getAllByRole('link')
-    expect(links.map((l) => l.textContent?.replace(/\d|\+/g, '').trim())).toEqual(['Học', 'Ôn tập', 'Gia sư', 'Khám phá'])
-    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/learn', '/review', '/chat', '/explore'])
+    expect(links.map((l) => l.textContent?.replace(/\d|\+/g, '').trim())).toEqual(['Học', 'Ôn tập', 'Gia sư', 'Lỗi của tôi', 'Khám phá'])
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/learn', '/review', '/chat', '/errors', '/explore'])
     const review = await within(nav).findByRole('link', { name: 'Ôn tập hôm nay (9+ bài đến hạn)' })
     expect(review.getAttribute('aria-current')).toBe('page')
     expect(within(nav).getByRole('link', { name: 'Hỏi gia sư AI' }).getAttribute('aria-current')).toBeNull()
@@ -129,7 +129,7 @@ describe('SideNav (màn rộng)', () => {
 })
 
 describe('Tuần 14 – D: trang con tô đúng mục chính', () => {
-  it.each([['/dashboard', 'Khám phá thêm'], ['/errors', 'Khám phá thêm'], ['/practice', 'Học hôm nay']])('%s → aria-current ở "%s"', (path, name) => {
+  it.each([['/dashboard', 'Khám phá thêm'], ['/errors', 'Lỗi của tôi'], ['/practice', 'Học hôm nay']])('%s → aria-current ở "%s"', (path, name) => {
     screenWidth(1280)
     renderAt(path)
     const nav = screen.getByRole('navigation', { name: 'Điều hướng chính' })

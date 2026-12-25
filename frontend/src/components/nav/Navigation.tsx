@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronsLeft, ChevronsRight, ChevronUp } from 'lucide-react'
-import { activeMainNav, badgeText, MAIN_NAV, moreNavItems, type NavItem } from '../../lib/nav'
+import { activeMainNav, badgeText, MAIN_NAV, moreNavItems, SIDE_NAV, type NavItem } from '../../lib/nav'
 import { useTeacherFeature } from '../../hooks/useFeatures'
 import { useBuddy } from '../../lib/buddy'
 import { Buddy } from '../buddy/Buddy'
@@ -17,7 +17,7 @@ const ICONS: Record<NavItem['icon'], IconName> = { home: 'home', chat: 'chat', l
 
 function NavEntry({ item, dueToday, compact, variant }: { item: NavItem; dueToday: number | null; compact: boolean; variant: 'side' | 'bottom' }) {
   const location = useLocation()
-  const current = activeMainNav(location.pathname) === item.to
+  const current = activeMainNav(location.pathname, variant === 'side' ? SIDE_NAV : MAIN_NAV) === item.to
   const badge = item.badge === 'review' ? badgeText(dueToday) : null
   const label = badge ? tr('{0} ({1} bài đến hạn)', item.title, badge) : item.title
   return (
@@ -94,7 +94,7 @@ export function SideNav({ dueToday, collapsed, learnerName = '', onToggle, onAct
         )}
       </Link>
       <nav aria-label={tr('Điều hướng chính')} className="flex flex-1 flex-col gap-1.5">
-        {MAIN_NAV.map((item) => <NavEntry key={item.to} item={item} dueToday={dueToday} compact={collapsed} variant="side" />)}
+        {SIDE_NAV.map((item) => <NavEntry key={item.to} item={item} dueToday={dueToday} compact={collapsed} variant="side" />)}
       </nav>
       <div className="flex flex-col gap-1.5">
         <AccountMenu onAction={onAction} learnerName={learnerName} compact={collapsed} />
