@@ -1,5 +1,5 @@
 /** Cấu hình công khai của ngôn ngữ đang học (tên loại lỗi, tiêu đề bài học). Lưu tạm trong bộ nhớ; đăng xuất thì xóa. */
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { api } from '../api/client'
 import type { Language } from '../types'
 
@@ -25,6 +25,10 @@ export function useLanguageInfo() {
     load().then((l) => { if (active) setLanguage(l) })
     return () => { active = false }
   }, [])
-  const errorNames: Record<string, string> = Object.fromEntries((language?.error_types ?? []).map((t) => [t.id, t.name_vi]))
-  return { language, errorNames, lessons: language?.lessons ?? [], errorTypes: language?.error_types ?? [] }
+  // useMemo: giữ nguyên tham chiếu giữa các lần vẽ, vì các trang đặt chúng trong danh sách phụ thuộc của useEffect.
+  return useMemo(() => {
+    const errorTypes = language?.error_types ?? []
+    const errorNames: Record<string, string> = Object.fromEntries(errorTypes.map((t) => [t.id, t.name_vi]))
+    return { language, errorNames, lessons: language?.lessons ?? [], errorTypes }
+  }, [language])
 }
