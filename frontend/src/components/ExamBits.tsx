@@ -11,6 +11,11 @@ export function LevelBadge({ level, size = 'md' }: { level: string; size?: 'sm' 
 
 const KIND: Record<SectionKind, string> = { single: tr('Câu hỏi ngắn'), reading: tr('Đọc hiểu'), cloze: tr('Đọc và điền từ') }
 
+/** Chữ của đề: chỉ hiểu <u>…</u> (câu phát âm, tìm lỗi sai); mọi thứ khác hiện nguyên văn, không chèn HTML. */
+export function ExamText({ text }: { text: string }) {
+  return text.split(/<u>(.+?)<\/u>/).map((bit, k) => (k % 2 ? <u key={k} className="decoration-2 underline-offset-4">{bit}</u> : bit))
+}
+
 /** "Phần 2 · Đọc hiểu"; đề chỉ có một Phần thì chỉ ghi loại câu. */
 export function sectionName(sections: readonly ExamSection[], at: number): string {
   const kind = KIND[sections[at].kind]
@@ -27,7 +32,7 @@ export function PassageText({ passage, current = '' }: { passage: string; curren
             ? bit.blank === current
               ? <mark key={j} className="exam-blank is-current" aria-label={tr('Chỗ trống {0}, câu đang làm', bit.blank)}>{bit.text}</mark>
               : <span key={j} className="exam-blank">{bit.text}</span>
-            : bit.text))}
+            : <ExamText key={j} text={bit.text} />))}
         </p>
       ))}
     </div>

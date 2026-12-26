@@ -17,6 +17,11 @@ MAX_EXPLANATION = 2000
 MAX_TOPIC = 120
 MAX_QUESTIONS = 200
 LETTERS = "ABCD"
+UNDERLINE = re.compile(r"<u>(.+?)</u>")  # định dạng duy nhất được hiểu trong đề; giao diện tự vẽ, không chèn HTML
+
+
+def without_underline(text: str) -> str:
+    return UNDERLINE.sub(r"\1", text)
 
 
 @dataclass(frozen=True)
@@ -51,6 +56,8 @@ def validate(q: QuestionDraft, norm: NormalizationConfig) -> list[str]:
         errors.append(f"Chủ đề dài quá {MAX_TOPIC} ký tự.")
     if any(len(t) > MAX_OPTION for t in [*q.options, *q.answers]):
         errors.append(f"Lựa chọn hoặc đáp án dài quá {MAX_OPTION} ký tự.")
+    if any(re.search(r"</?u>", without_underline(t)) for t in [q.prompt, q.explanation, *q.options]):
+        errors.append("Phần gạch chân phải ghi đủ cặp <u>…</u> trên cùng một dòng.")
     if not q.answers:
         errors.append("Thiếu đáp án.")
     if q.question_type == "mcq":
@@ -65,6 +72,8 @@ def validate(q: QuestionDraft, norm: NormalizationConfig) -> list[str]:
     elif q.question_type == "fill":
         if q.options:
             errors.append("Câu điền từ phải để trống các cột A, B, C, D.")
+        if any(re.search(r"</?u>", a) for a in q.answers):
+            errors.append("Đáp án điền từ không dùng được <u>…</u>.")
         if len(q.answers) > MAX_ANSWERS:
             errors.append(f"Nhiều hơn {MAX_ANSWERS} đáp án.")
         if any(not normalize_answer(a, norm) for a in q.answers):

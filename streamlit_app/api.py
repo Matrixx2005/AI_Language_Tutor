@@ -59,8 +59,8 @@ class ApiClient:
         return self._request("GET", "/system/status")
 
     # Tài khoản
-    def register(self, email: str, password: str):
-        return self._request("POST", "/auth/register", json={"email": email, "password": password})
+    def register(self, email: str, password: str, age_group: str):
+        return self._request("POST", "/auth/register", json={"email": email, "password": password, "age_group": age_group})
 
     def login(self, email: str, password: str) -> str:
         return self._request("POST", "/auth/login", json={"email": email, "password": password})["access_token"]

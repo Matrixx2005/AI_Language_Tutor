@@ -146,6 +146,11 @@ def plain_markdown(text: str) -> str:
     return escaped.replace("\n", "  \n")
 
 
+def exam_text(text: str) -> str:
+    """Đề luyện: <u>…</u> → chữ gạch chân bằng ký tự nối U+0332 (markdown của Streamlit không có gạch chân)."""
+    return re.sub(r"<u>(.+?)</u>", lambda m: "".join(c + "\u0332" for c in m.group(1)), text)
+
+
 # ---------- Corpus ----------
 
 

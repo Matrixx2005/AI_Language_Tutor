@@ -344,3 +344,7 @@ def test_exam_page_word_preview_saves_only_ticked_questions(monkeypatch):
 def test_exam_row_errors_table():
     assert logic.exam_row_errors([{"row": 3, "message": "Thiếu đáp án."}, {"field": "x"}]) == [{"Dòng trong Excel": "3", "Cần sửa": "Thiếu đáp án."}]
     assert logic.exam_row_errors(None) == []
+
+
+def test_chu_gach_chan_trong_de():
+    assert logic.exam_text("n<u>a</u>me <b>x</b>") == "na\u0332me <b>x</b>"

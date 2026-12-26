@@ -6,6 +6,8 @@ hoặc phần đáp án gửi riêng. Hai nguồn khác nhau thì KHÔNG đoán:
 
 File Word thường không đều như Excel nên hàm trả mọi câu đọc được, kèm lý do cần xem lại của từng câu; người gọi cho admin
 sửa rồi mới lưu.
+
+Gạch chân trong nội dung (phát âm, tìm lỗi sai) giữ lại dạng <u>…</u>.
 """
 from __future__ import annotations
 
@@ -16,10 +18,11 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter
 from dataclasses import dataclass, field, replace
+from itertools import groupby
 from xml.sax.saxutils import escape
 
 from app.core.languages import NormalizationConfig
-from app.exams.questions import MAX_PROMPT, MAX_QUESTIONS, QuestionDraft, duplicate_of, plain_key, validate
+from app.exams.questions import MAX_PROMPT, MAX_QUESTIONS, UNDERLINE, QuestionDraft, duplicate_of, plain_key, validate, without_underline
 from app.exams.workbook import MAX_UNZIPPED_BYTES, WorkbookError, _xml
 
 MAX_WORD_BYTES = 5 * 1024 * 1024
@@ -330,6 +333,7 @@ _COMMAND_INSIDE = re.compile(rf"\b{_COMMANDS}\s+\w", re.IGNORECASE)  # "PHẦN I
 # Câu lệnh cần để hiểu câu trắc nghiệm; câu lệnh kiểu "chọn đáp án đúng" thì không cần chép vào từng câu.
 _NEEDED = re.compile(r"closest|opposite|underlined|correction|mistake|error|stress|pronounc|differ|combin|rewrite|same meaning"
                      r"|dong nghia|trai nghia|gach chan|trong am|phat am|loi sai|khac|gan nghia")
+_LETTER_ROW = re.compile(r"^\s*A\s+B\s+C(?:\s+D)?\s*$")  # hàng chữ cái ghi dưới các chỗ gạch chân của câu tìm lỗi
 _TRUE_FALSE = {"t": "True", "true": "True", "f": "False", "false": "False"}
 
 
@@ -462,21 +466,55 @@ def _marked(body: Line, options: list[tuple[str, Line, re.Match]]) -> tuple[dict
     return out, problems
 
 
-def _inner_underline(line: Line) -> bool:
-    words = [i for i, ch in enumerate(line.text) if ch.isalnum()]
-    marked = [i for i in words if line.under[i]]
-    return bool(marked)
+def _underlined(line: Line) -> str:
+    """"" (không gạch), "part" (một phần chữ) hoặc "all" (cả dòng)."""
+    words = [line.under[i] for i, ch in enumerate(line.text) if ch.isalnum()]
+    return "" if not any(words) else "all" if all(words) else "part"
+
+
+def _markup(line: Line, *, keep_all: bool = False) -> str:
+    """Chữ kèm <u>…</u>. Cả dòng gạch chân là trang trí (tiêu đề) nên bỏ, trừ khi `keep_all`."""
+    out, at = [], 0
+    for text in line.text.split("\n"):
+        part = line.cut(at, at + len(text))
+        at += len(text) + 1
+        if not keep_all and _underlined(part) == "all":
+            out.append(text)
+            continue
+        pieces = []
+        for under, run in groupby(range(len(text)), key=lambda i, p=part: p.under[i]):
+            piece = "".join(text[i] for i in run)
+            core = piece.strip()
+            pieces.append(piece.replace(core, f"<u>{core}</u>", 1) if under and any(ch.isalpha() for ch in core) else piece)
+        out.append("".join(pieces))
+    return "\n".join(out)
+
+
+def _option_texts(body: Line, options: list[tuple[str, Line, re.Match]], answered: bool) -> tuple[list[str], list[str]]:
+    """Chữ của từng phương án. Gạch chân cả phương án là cách đánh dấu đáp án; gạch một phần chữ là nội dung (phát âm)."""
+    kinds = {k: _underlined(o) for k, o, _ in options}
+    marked = {k for k, _, m in options if body.under[m.start(2)] and kinds[k] == "all"}
+    inner = [k for k, v in kinds.items() if v and k not in marked]
+    problems = []
+    if len(inner) == 1 and kinds[inner[0]] == "all":  # chỉ một phương án gạch cả chữ mà không gạch chữ cái
+        if not answered:
+            problems.append(f"Phương án {inner[0]} được gạch chân phần chữ nhưng không gạch chữ cái {inner[0]}. Nếu đó là đáp án, hãy điền đáp án.")
+        marked.add(inner[0])
+    elif len(inner) >= 2 and (lost := [k for k in kinds if k not in inner]):
+        problems.append(f"Phương án {', '.join(lost)} thiếu phần gạch chân so với các phương án khác. Hãy thêm <u>…</u> quanh chữ cần gạch.")
+    return [_clean(o.text if k in marked else _markup(o, keep_all=True)).replace("\n", " ") for k, o, _ in options], problems
 
 
 def _shared(raw: _Raw, first: bool) -> str:
     """Phần chữ chung phía trên câu, bỏ tên trường, tên đề và tiêu đề "PHẦN I" không mang chỉ dẫn."""
-    texts = [ln.text for ln in raw.group]
-    if len(whole := _clean("\n".join(texts))) > LONG_TEXT:
-        return whole
+    lines = [_blanks(ln) for ln in raw.group]
+    texts = [ln.text for ln in lines]
+    if len(_clean("\n".join(texts))) > LONG_TEXT:
+        return _clean("\n".join(map(_markup, lines)))
     start = next((i for i, t in enumerate(texts) if _COMMAND_INSIDE.search(t)), None)
     if start is None:
         start = len(texts) if first else next((i for i, t in enumerate(texts) if not _SECTION.match(t)), len(texts))
-    return _clean("\n".join(texts[start:]))
+    return _clean("\n".join(map(_markup, lines[start:])))
 
 
 def _build(raw: _Raw, key: dict[int, str], norm: NormalizationConfig, *, first: bool, copy_passages: bool) -> Item:
@@ -496,38 +534,38 @@ def _build(raw: _Raw, key: dict[int, str], norm: NormalizationConfig, *, first: 
             explanation.append(line.text[m.end():])
         elif explaining:
             explanation.append(line.text)
-        else:
+        elif not _LETTER_ROW.match(line.text):
             body = line if n == 0 else body.join(line, "\n")
     prompt_line, options = _options(body)
-    prompt = _clean(prompt_line.text)
+    prompt = _clean(_markup(prompt_line))
+    names = [k for k, _, _ in options]
+    texts: list[str] = []
 
     if options:
         marked, more = _marked(body, options)
         found = {**marked, **found}
         problems += more
-        # Gạch chân cả phương án (kèm chữ cái) là đánh dấu đáp án; gạch chân một phần chữ là nội dung (phát âm, tìm lỗi).
-        inner = any(_inner_underline(o) for k, o, m in options if not body.under[m.start(2)])
         if m := _CHOOSE_INSIDE.search("\n".join(explanation)):
             found.setdefault("lời giải", m.group(1))
-    else:
-        inner = False
-        if re.search(r"^\s*a\s*[.)].+\n\s*b\s*[.)]", body.text, re.MULTILINE):
-            problems.append("Có các ý a), b)… Dạng nhiều ý trong một câu chưa hỗ trợ, hãy tách thành từng câu.")
-    if inner or _inner_underline(prompt_line):
-        problems.append("Có chữ gạch chân trong nội dung (phát âm, tìm lỗi…). App chưa hiện được gạch chân, hãy viết lại câu nếu cần.")
+        texts, more = _option_texts(body, options, bool(found) or raw.number in key)
+        problems += more
+    elif re.search(r"^\s*a\s*[.)].+\n\s*b\s*[.)]", body.text, re.MULTILINE):
+        problems.append("Có các ý a), b)… Dạng nhiều ý trong một câu chưa hỗ trợ, hãy tách thành từng câu.")
     if picture:
         problems.append("Có hình hoặc công thức. App chưa hiện được, hãy viết lại bằng chữ.")
     if raw.number in key:
         found["phần đáp án"] = key[raw.number]
+    # Tìm lỗi sai: câu gạch chân đúng 4 chỗ, không ghi phương án, đáp án là một chữ cái → bốn chỗ đó là A, B, C, D.
+    if not options and len(spots := UNDERLINE.findall(prompt)) == 4 and found and all(re.fullmatch(r"[A-Da-d]\s*[.)]?", v.strip()) for v in found.values()):
+        names, texts = list("ABCD"), spots
 
-    texts = [_clean(o.text).replace("\n", " ") for _, o, _ in options]
     answers: list[str] = []
     source = ""
-    if options:
+    if names:
         letters = {}
         for name, value in found.items():
             m = _KEY_LETTER.match(value)
-            letter = m.group(1).upper() if m else next((k for k, t in zip((o[0] for o in options), texts, strict=True) if t.casefold() == _clean(value).casefold()), "")
+            letter = m.group(1).upper() if m else next((k for k, t in zip(names, texts, strict=True) if without_underline(t).casefold() == _clean(value).casefold()), "")
             if letter:
                 letters[name] = letter
             else:
@@ -560,7 +598,7 @@ def _build(raw: _Raw, key: dict[int, str], norm: NormalizationConfig, *, first: 
         else:
             problems.append("Câu dùng chung đoạn văn phía trên. " + (
                 f"Chép vào thì dài quá {MAX_PROMPT} ký tự." if copy_passages else "Chọn “Chép đoạn văn vào từng câu” hoặc bỏ câu này."))
-    elif group and (kind == "fill" or not prompt or _NEEDED.search(plain_key(group))):
+    elif group and (kind == "fill" or not prompt or _NEEDED.search(plain_key(without_underline(group)))):
         prompt = f"{group}\n{prompt}".strip()
 
     draft = QuestionDraft(kind, prompt, texts, answers, _clean("\n".join(explanation)), topic)

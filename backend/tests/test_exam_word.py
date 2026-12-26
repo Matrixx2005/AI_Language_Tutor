@@ -4,12 +4,14 @@ from __future__ import annotations
 import base64
 import io
 import zipfile
+from dataclasses import replace
 
 import pytest
 
 from app.core.config import get_settings
 from app.core.languages import get_language_config
 from app.exams import word
+from app.exams.questions import QuestionDraft, validate
 
 ADMIN = "word-admin@example.com"
 NORM = get_language_config("en").exercises.normalization
@@ -126,8 +128,6 @@ def test_cho_trong_bang_khoang_trang_gach_chan():
 
 
 def test_cau_can_xem_lai():
-    sound = read(["Câu 1.", ["A. h", ("a", "u"), "t"], ["B. n", ("a", "u"), "me"]], key_text="1B").items[0]
-    assert sound.draft.answers == ["name"] and any("gạch chân trong nội dung" in p for p in sound.problems)
     assert any("Thiếu đáp án" in p for p in read(["Câu 1. She ___.", "A. is", "B. are"]).items[0].problems)
     assert any("chỉ có 2 phương án" in p for p in read(["Câu 1. She ___.", "A. is", "B. are"], key_text="1D").items[0].problems)
     r = read(["Câu 1. She ___.", "*A. is", "B. are", "Câu 3. She ___.", "*A. is", "B. are"], key_text="9A")
@@ -135,6 +135,49 @@ def test_cau_can_xem_lai():
     r = read(["Phần 1", "Câu 1. She ___.", "A. is", "B. are", "Phần 2", "Câu 1. They ___.", "A. is", "B. are"], key_text="1A")
     assert answers(r) == [[], []] and "Số câu bị trùng: 1" in r.notes[0]
     assert any("nhiều ý" in p for p in read(["Câu 1. True or false?", "a) It is hot.", "b) It is cold."], key_text="1T").items[0].problems)
+
+
+SOUND = "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation."
+
+
+def test_cau_phat_am_giu_phan_gach_chan():
+    options = [["A. h", ("a", "u"), "t"], ["B. n", ("a", "u"), "me"], ["C. c", ("a", "u"), "t"], ["D. m", ("a", "u"), "p"]]
+    item = read([SOUND, "Câu 1.", *options], key_text="1B").items[0]
+    assert item.problems == [] and item.draft.prompt == SOUND
+    assert item.draft.options == ["h<u>a</u>t", "n<u>a</u>me", "c<u>a</u>t", "m<u>a</u>p"] and item.draft.answers == ["n<u>a</u>me"]
+    # đáp án đánh dấu bằng gạch chân chữ cái: phần gạch chân của nội dung vẫn còn
+    item = read([SOUND, "Câu 1.", options[0], [("B", "u"), ". n", ("a", "u"), "me"], *options[2:]]).items[0]
+    assert item.problems == [] and item.draft.answers == ["n<u>a</u>me"]
+    # đáp án ghi bằng chữ
+    assert read([SOUND, "Câu 1.", *options], key_text="1. name").items[0].draft.answers == ["n<u>a</u>me"]
+    # gạch cả phương án B làm mất phần cần gạch: phải báo
+    item = read([SOUND, "Câu 1.", options[0], [("B. name", "u")], *options[2:]]).items[0]
+    assert item.draft.answers == ["name"] and any("Phương án B thiếu phần gạch chân" in p for p in item.problems)
+
+
+def test_cau_tim_loi_sai():
+    line = ["Câu 1. My brother ", ("go", "u"), " to ", ("school", "u"), " by ", ("bike ", "u"), "every ", ("day", "u"), "."]
+    prompt = "My brother <u>go</u> to <u>school</u> by <u>bike</u> every <u>day</u>."
+    for extra in ([], ["     A      B      C      D"], ["A. go", "B. school", "C. bike", "D. day"]):
+        item = read([line, *extra], key_text="1A").items[0]
+        assert (item.draft.prompt, item.draft.options, item.draft.answers) == (prompt, ["go", "school", "bike", "day"], ["go"])
+        assert item.problems == []
+    item = read([line], key_text="1. goes").items[0]
+    assert item.draft.question_type == "fill" and item.draft.answers == ["goes"]
+
+
+def test_gach_chan_de_trang_tri_hoac_chua_ro():
+    item = read([[("Choose the best answer.", "u")], ["Câu 1. ", ("She ___ here.", "u")], "*A. is", "B. are"]).items[0]
+    assert item.draft.prompt == "She ___ here." and item.problems == []
+    item = read(["Câu 1. She ___ here.", ["A. ", ("is", "u")], "B. are"]).items[0]
+    assert item.draft.options == ["is", "are"] and item.draft.answers == [] and "gạch chân phần chữ" in item.problems[0]
+
+
+def test_the_gach_chan_ghi_tay_phai_du_cap():
+    ok = QuestionDraft("mcq", "Find <u>it</u>.", ["h<u>a</u>t", "hat"], ["hat"])
+    assert validate(ok, NORM) == []
+    assert "đủ cặp" in validate(replace(ok, prompt="Find <u>it."), NORM)[0]
+    assert "không dùng được" in validate(QuestionDraft("fill", "x", [], ["<u>a</u>"]), NORM)[0]
 
 
 def test_doan_van_doc_hieu():

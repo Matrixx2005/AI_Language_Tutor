@@ -399,3 +399,20 @@ describe('Luyện đề — phòng thi: đoạn văn hiện một lần, chia Ph
     expect(container.textContent).not.toMatch(NO_WRONG_WORD)
   })
 })
+
+describe('chữ gạch chân trong đề', () => {
+  it('phương án và câu hỏi hiện gạch chân thật, gửi đi đúng chữ gốc; thẻ khác hiện nguyên văn', async () => {
+    const options = ['h<u>a</u>t', 'n<u>a</u>me', '<b>x</b>']
+    vi.mocked(api.getExamAttempt).mockResolvedValue({ ...TAKING, questions: [{ question_id: 'q1', position: 1, question_type: 'mcq', prompt: 'My brother <u>go</u> home.', options }] })
+    show('/exams/att1')
+    const heading = await screen.findByRole('heading', { level: 1 })
+    expect(heading.textContent).toBe('My brother go home.')
+    expect(heading.querySelector('u')?.textContent).toBe('go')
+    const name = screen.getByText((_, el) => el?.tagName === 'STRONG' && el.textContent === 'name')
+    expect(name.querySelector('u')?.textContent).toBe('a')
+    expect(screen.getByText('<b>x</b>')).toBeTruthy()
+    fireEvent.click(name.closest('button')!)
+    press('Nộp bài')
+    await waitFor(() => expect(api.submitExam).toHaveBeenCalledWith('att1', { q1: 'n<u>a</u>me' }))
+  })
+})

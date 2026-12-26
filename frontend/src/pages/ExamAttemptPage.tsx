@@ -10,7 +10,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Clock, Flag, History, Timer, XCircle } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ApiRequestError, api } from '../api/client'
-import { LevelBadge, PassageText, sectionName } from '../components/ExamBits'
+import { ExamText, LevelBadge, PassageText, sectionName } from '../components/ExamBits'
 import { FormMessage } from '../components/FormMessage'
 import { Loading } from '../components/Loading'
 import { createAnswerSaver, type AnswerSaver, type Answers, type SaveState } from '../lib/answerSaver'
@@ -294,7 +294,7 @@ export function ExamAttemptPage() {
             {/* Một vùng cuộn riêng: màn hẹp cao tối đa ~40% màn hình để câu hỏi vẫn ở gần; màn rộng cao gần hết màn hình. */}
             <div id="exam-passage" ref={passageRef} tabIndex={0} aria-label={tr('Nội dung đoạn văn')}
               className={`relative max-h-[40vh] flex-col gap-3 overflow-y-auto pr-1 @3xl:flex @3xl:max-h-[calc(100vh-15rem)] ${passageOpen ? 'flex' : 'hidden'}`}>
-              {part.instruction && <p className="text-sm font-bold muted-text">{part.instruction}</p>}
+              {part.instruction && <p className="text-sm font-bold muted-text"><ExamText text={part.instruction} /></p>}
               <PassageText passage={part.passage} current={section.kind === 'cloze' ? blankNumber(part.question) : ''} />
             </div>
           </aside>
@@ -311,7 +311,7 @@ export function ExamAttemptPage() {
             </div>
             <h1 ref={promptRef} tabIndex={-1} id={`exam-q-${q.question_id}`}
               className={`whitespace-pre-line break-words font-display font-extrabold leading-tight outline-none ${part.question.length > 140 ? 'text-xl' : 'text-2xl sm:text-[26px]'}`}>
-              {part.question}
+              <ExamText text={part.question} />
             </h1>
             {q.question_type === 'mcq' ? (
               <div role="group" aria-labelledby={`exam-q-${q.question_id}`} className="flex flex-col gap-3">
@@ -319,7 +319,7 @@ export function ExamAttemptPage() {
                   <button key={option} type="button" aria-pressed={value === option} disabled={timeUp}
                     className="choice-card choice-card--compact flex items-center gap-3 px-4 py-2.5 text-left text-lg" onClick={() => answer(q.question_id, option)}>
                     <span className="choice-letter" aria-hidden="true">{optionLetter(k)}</span>
-                    <strong className="min-w-0 break-words">{option}</strong>
+                    <strong className="min-w-0 break-words"><ExamText text={option} /></strong>
                   </button>
                 ))}
               </div>
@@ -507,12 +507,12 @@ function Result({ attempt, result, error, busy, onRetry, onRetryIncorrect }: Res
                     <details className="rounded-xl border border-[var(--base-border)] bg-[var(--base-surface)] px-4 py-3">
                       <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
                         {item.is_correct ? <CheckCircle2 size={17} className="shrink-0 text-[var(--chat-accent)]" aria-label={tr('Đúng')} /> : <XCircle size={17} className="shrink-0 text-[var(--wrong-text)]" aria-label={tr('Chưa đúng')} />}
-                        <span className="min-w-0 whitespace-pre-line break-words">{tr('Câu {0}: {1}', item.position, parts[k].question)}</span>
+                        <span className="min-w-0 whitespace-pre-line break-words"><ExamText text={tr('Câu {0}: {1}', item.position, parts[k].question)} /></span>
                       </summary>
                       <dl className="mt-2 space-y-1 break-words pl-6 text-sm">
-                        <div><dt className="inline muted-text">{tr('Bạn trả lời:')}{' '}</dt><dd className="inline">{item.answer ?? tr('(bỏ trống)')}</dd></div>
-                        <div><dt className="inline muted-text">{tr('Đáp án:')}{' '}</dt><dd className="inline font-bold">{item.correct_answers.join(tr(' hoặc '))}</dd></div>
-                        {item.explanation && <div><dt className="inline muted-text">{tr('Giải thích:')}{' '}</dt><dd className="inline whitespace-pre-line">{item.explanation}</dd></div>}
+                        <div><dt className="inline muted-text">{tr('Bạn trả lời:')}{' '}</dt><dd className="inline"><ExamText text={item.answer ?? tr('(bỏ trống)')} /></dd></div>
+                        <div><dt className="inline muted-text">{tr('Đáp án:')}{' '}</dt><dd className="inline font-bold"><ExamText text={item.correct_answers.join(tr(' hoặc '))} /></dd></div>
+                        {item.explanation && <div><dt className="inline muted-text">{tr('Giải thích:')}{' '}</dt><dd className="inline whitespace-pre-line"><ExamText text={item.explanation} /></dd></div>}
                       </dl>
                     </details>
                   </li>

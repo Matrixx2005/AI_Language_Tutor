@@ -24,9 +24,10 @@ if not logged_in():
         with st.form("register"):
             email = st.text_input("Email", key="reg_email")
             password = st.text_input("Mật khẩu (8–128 ký tự)", type="password", key="reg_password")
+            age = st.radio("Tài khoản dành cho", ["adult", "child"], format_func={"adult": "Người lớn", "child": "Trẻ em"}.get, horizontal=True)
             if st.form_submit_button("Tạo tài khoản", disabled=wait_remaining("register") > 0):
                 try:
-                    client().register(email, password)
+                    client().register(email, password, age)
                     st.session_state["token"] = client().login(email, password)
                     st.success("Đã tạo tài khoản và đăng nhập.")
                     st.rerun()

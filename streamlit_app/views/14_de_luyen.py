@@ -3,7 +3,7 @@ Chỉ mở khi có STREAMLIT_ACCESS_CODE, không ở chế độ công khai, và
 import streamlit as st
 
 from api import ApiError
-from logic import EXAM_ACTIONS, EXAM_STATUS_LABELS, EXAM_TYPE_LABELS, admin_page_enabled, exam_row_errors, plain_markdown, word_questions, word_rows, word_save_errors
+from logic import EXAM_ACTIONS, EXAM_STATUS_LABELS, EXAM_TYPE_LABELS, admin_page_enabled, exam_row_errors, exam_text, plain_markdown, word_questions, word_rows, word_save_errors
 from ui import client, is_public, plain, require_login, show_error
 
 LEVELS = ["A1", "A2", "B1"]
@@ -75,7 +75,7 @@ def word_upload() -> None:
         file = st.file_uploader("File đề (.docx)", type=["docx"], max_upload_size=5)
         key_file = st.file_uploader("File đáp án (.docx), nếu để riêng", type=["docx"], max_upload_size=5)
         key_text = st.text_area("Hoặc dán đáp án", placeholder="1A 2C 3B 4D…", height=80, max_chars=20_000)
-        passages = st.checkbox("Chép đoạn văn vào từng câu của bài đọc hiểu", help="App chưa hiện đoạn văn dùng chung cho nhiều câu.")
+        passages = st.checkbox("Chép đoạn văn vào từng câu của bài đọc hiểu", help="Tích khi đề có bài đọc hiểu. Học viên chỉ thấy đoạn văn một lần, bên cạnh các câu hỏi.")
         if st.form_submit_button("Đọc file", type="primary"):
             if file is None:
                 st.error("Hãy chọn file đề.")
@@ -96,7 +96,7 @@ def word_review(reading: dict) -> None:
     (st.warning if waiting else st.success)(f"Đọc được {len(reading['items'])} câu: {ready} câu dùng được ngay" + (f", {waiting} câu cần xem lại." if waiting else "."))
     for note in reading["notes"]:
         st.info(plain_markdown(note))
-    st.caption("Bấm vào ô để sửa. Câu cần xem lại chưa được chọn: sửa xong thì tích “Lưu”. Chỉ những câu có tích “Lưu” được đưa vào đề.")
+    st.caption("Bấm vào ô để sửa. Chữ gạch chân ghi trong cặp `<u>…</u>`. Câu cần xem lại chưa được chọn: sửa xong thì tích “Lưu”. Chỉ những câu có tích “Lưu” được đưa vào đề.")
     only = st.checkbox(f"Chỉ hiện {waiting} câu cần xem lại", key=f"word_only_{reading['turn']}") if waiting else False
     rows = st.session_state.setdefault(f"word_rows_{reading['turn']}", word_rows(reading["items"]))
     groups = [[i for i, it in enumerate(reading["items"]) if it["problems"]], [i for i, it in enumerate(reading["items"]) if not it["problems"]]]
@@ -224,13 +224,13 @@ with view_tab:
     for q in paper["questions"]:
         with st.container(border=True):
             st.caption(" · ".join(x for x in (f"Câu {q['position']}", EXAM_TYPE_LABELS[q["question_type"]], q["topic"]) if x))
-            plain(q["prompt"])
+            plain(exam_text(q["prompt"]))
             for letter, option in zip("ABCD", q["options"]):
-                plain(f"{'✅' if option in q['answers'] else '▫️'} {letter}. {option}")
+                plain(f"{'✅' if option in q['answers'] else '▫️'} {letter}. {exam_text(option)}")
             if not q["options"]:
                 plain("✅ " + "  hoặc  ".join(q["answers"]))
             if q["explanation"]:
-                plain(f"Giải thích: {q['explanation']}")
+                plain(exam_text(f"Giải thích: {q['explanation']}"))
 
 with try_tab:
     st.caption("Làm như học viên. Kết quả ở đây không được lưu.")
@@ -238,11 +238,11 @@ with try_tab:
         answers = {}
         for q in paper["questions"]:
             st.markdown(f"**Câu {q['position']}**")
-            plain(q["prompt"])
+            plain(exam_text(q["prompt"]))
             key = f"try_{q['question_id']}"
             if q["question_type"] == "mcq":
                 picked = st.radio("Chọn đáp án", range(len(q["options"])), index=None, key=key, label_visibility="collapsed",
-                                  format_func=lambda i, o=q["options"]: f"{'ABCD'[i]}. {o[i]}")
+                                  format_func=lambda i, o=q["options"]: f"{'ABCD'[i]}. {exam_text(o[i])}")
                 answers[q["question_id"]] = "" if picked is None else q["options"][picked]
             else:
                 answers[q["question_id"]] = st.text_input("Điền đáp án", key=key, label_visibility="collapsed", max_chars=500)
@@ -251,7 +251,7 @@ with try_tab:
         st.markdown(f"**Đúng {result['score']}/{result['max_score']} câu**")
         for item in result["review"]:
             if not item["is_correct"]:
-                plain(f"Câu {item['position']}: bạn trả lời “{item['answer'] or '(bỏ trống)'}”, đáp án là “{' hoặc '.join(item['correct_answers'])}”.")
+                plain(exam_text(f"Câu {item['position']}: bạn trả lời “{item['answer'] or '(bỏ trống)'}”, đáp án là “{' hoặc '.join(item['correct_answers'])}”."))
 
 
 def question_form(q: dict | None, form_key: str) -> None:
@@ -261,7 +261,7 @@ def question_form(q: dict | None, form_key: str) -> None:
                     horizontal=True, key=f"kind_{form_key}")
     with st.form(f"form_{form_key}_{kind}"):
         same = q if q and q["question_type"] == kind else None
-        prompt = st.text_area("Câu hỏi", q["prompt"] if q else "")
+        prompt = st.text_area("Câu hỏi", q["prompt"] if q else "", help="Muốn gạch chân thì ghi `<u>chữ cần gạch</u>`.")
         options, answers = [], []
         if kind == "mcq":
             raw = [st.text_input(f"Lựa chọn {x}", same["options"][i] if same and i < len(same["options"]) else "") for i, x in enumerate("ABCD")]
@@ -297,7 +297,7 @@ with edit_tab:
                                                 duration_minutes=int(new_minutes) or None), "Đã lưu thông tin đề. Cần duyệt lại.")
         questions = {q["question_id"]: q for q in paper["questions"]}
         choice = st.selectbox("Chọn câu để sửa", [*questions, "new"], key=f"pick_{paper_id}",
-                              format_func=lambda i: "➕ Thêm câu mới" if i == "new" else f"Câu {questions[i]['position']}: {questions[i]['prompt'][:70]}")
+                              format_func=lambda i: "➕ Thêm câu mới" if i == "new" else f"Câu {questions[i]['position']}: {exam_text(questions[i]['prompt'])[:70]}")
         question_form(questions.get(choice), f"{paper_id}_{choice}")
         if choice != "new" and st.button("Xóa câu này"):
             run(lambda: api.exam_delete_question(paper_id, choice), "Đã xóa câu. Cần duyệt lại đề.")
