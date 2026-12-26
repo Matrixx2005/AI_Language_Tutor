@@ -31,6 +31,9 @@ Soạn như đề giấy thông thường (cùng cách với Azota). Nút **Tả
 2. Xem bảng **Cần xem lại**: mỗi câu có ghi lý do (thiếu đáp án, hai nguồn đáp án khác nhau, có hình, trùng câu…). Sửa ngay trong bảng rồi tích **Lưu**.
 3. Nhập tên đề, trình độ, bấm **Lưu nháp**. Sau đó làm thử, duyệt và xuất bản như đề Excel.
 
+Đề đánh số lại từ 1 ở mỗi phần: đáp án cũng phải chia phần theo đúng thứ tự (ví dụ `Phần I: 1A 2B`, `Phần II: 1C 2D`), app sẽ ghép theo phần. Số phần không khớp thì
+các câu trùng số được để trống đáp án.
+
 Khi hai nguồn đáp án khác nhau, app để trống đáp án và báo lại, không tự chọn. App đọc bằng quy tắc cố định, không dùng AI.
 
 Trong bảng xem trước, form sửa câu và file Excel, chữ gạch chân ghi là `<u>…</u>` (ví dụ `n<u>a</u>me`); học viên thấy chữ được gạch chân.

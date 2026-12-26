@@ -246,28 +246,33 @@ def read_docx(content: bytes) -> list[Block]:
 
 _NUMBER = r"(?:(?:câu|question|bài)\s*)?"
 _KEY_MARK = re.compile(rf"(?<![\w.,]){_NUMBER}(\d{{1,3}})(?:\s*[.:)/\-–]\s*|\s*(?=[A-Ha-h](?![\w'’])))", re.IGNORECASE)
+_KEY_PART = re.compile(r"^\s*(?:phần|part|section)\s*(?:\d+|[IVX]+)\s*[.:)\-–]\s*", re.IGNORECASE)  # "Phần I: 1A 2B"
 _ONE_LETTER = re.compile(r"\s*[A-Ha-h](?![\w'’])\s*(?:[;,|.\t ]|$)")
 _KEY_LETTER = re.compile(r"^\s*(?:chọn|đáp án|answer)?\s*(?:đáp án|là)?\s*:?\s*([A-Ha-h])(?=\s*(?:[.):;,/\-–]|$)|\s)", re.IGNORECASE)
 
 
-def _key_line(text: str) -> dict[int, str]:
+Key = list[tuple[int, str]]  # (số câu, đáp án) theo thứ tự đọc; số có thể lặp lại khi đề đánh số lại ở mỗi phần
+
+
+def _key_line(text: str) -> Key:
     """"1A 2C 3B", "1. A   2. C", "Câu 3: went | gone"."""
+    text = _KEY_PART.sub("", text)
     marks: list[re.Match] = []
     for m in _KEY_MARK.finditer(text):
         first = not marks and not text[:m.start()].strip(" \t|-•")
         if first or (marks and (int(m.group(1)) == int(marks[-1].group(1)) + 1 or _ONE_LETTER.match(text, m.end()))):
             marks.append(m)
     if not marks:
-        return {}
+        return []
     ends = [m.start() for m in marks[1:]] + [len(text)]
-    out = {int(m.group(1)): text[m.end():end].strip(" \t;,") for m, end in zip(marks, ends, strict=True)}
-    return {n: v for n, v in out.items() if v}
+    out = [(int(m.group(1)), text[m.end():end].strip(" \t;,")) for m, end in zip(marks, ends, strict=True)]
+    return [(n, v) for n, v in out if v]
 
 
-def _key_grid(grid: list[list[str]]) -> dict[int, str]:
+def _key_grid(grid: list[list[str]]) -> Key:
     """Bảng đáp án ngang (hàng số câu, hàng đáp án) hoặc dọc (cột số câu, cột đáp án)."""
     number = lambda s: int(m.group(1)) if (m := re.fullmatch(rf"{_NUMBER}(\d{{1,3}})\s*[.:)]?", s.strip(), re.IGNORECASE)) else None  # noqa: E731
-    out: dict[int, str] = {}
+    out: Key = []
     skip = False
     for i, row in enumerate(grid):
         if skip:
@@ -276,28 +281,46 @@ def _key_grid(grid: list[list[str]]) -> dict[int, str]:
         nums = {c: n for c, s in enumerate(row) if (n := number(s)) is not None}
         below = grid[i + 1] if i + 1 < len(grid) else []
         if nums and all(c < len(below) and number(below[c]) is None for c in nums) and any(below[c].strip() for c in nums):
-            out.update({n: below[c].strip() for c, n in nums.items() if below[c].strip()})
+            out += [(n, below[c].strip()) for c, n in nums.items() if below[c].strip()]
             skip = True
         elif nums:
-            out.update({n: row[c + 1].strip() for c, n in nums.items() if c + 1 < len(row) and c + 1 not in nums and row[c + 1].strip()})
+            out += [(n, row[c + 1].strip()) for c, n in nums.items() if c + 1 < len(row) and c + 1 not in nums and row[c + 1].strip()]
         else:
             for cell in row:
-                out.update(_key_line(cell))
+                out += _key_line(cell)
+    # Bảng dọc nhiều cột đọc theo hàng ra 1, 11, 2, 12…: xếp lại, trừ khi số lặp (bảng chứa nhiều phần).
+    return out if len({n for n, _ in out}) < len(out) else sorted(out)
+
+
+def read_key(blocks: list[Block]) -> Key:
+    return [pair for b in blocks for pair in (_key_grid(b.grid) if b.grid is not None else [p for ln in b.lines for p in _key_line(ln.text)])]
+
+
+def _sections(numbers: list[int]) -> list[list[int]]:
+    """Vị trí các số, tách phần mới mỗi khi số không tăng nữa: 1 2 3 1 2 → [[0, 1, 2], [3, 4]]."""
+    out: list[list[int]] = []
+    for i, n in enumerate(numbers):
+        if not out or n <= numbers[i - 1]:
+            out.append([])
+        out[-1].append(i)
     return out
 
 
-def read_key(blocks: list[Block]) -> dict[int, str]:
-    out: dict[int, str] = {}
-    for b in blocks:
-        found = _key_grid(b.grid) if b.grid is not None else {}
-        for line in [] if b.grid is not None else b.lines:
-            found.update(_key_line(line.text))
-        for n, v in found.items():
-            out.setdefault(n, v)
-    return out
+def _match_key(key: Key, numbers: list[int]) -> tuple[dict[int, str], bool]:
+    """{vị trí câu: đáp án} và có ghép theo phần hay không. Đề có số câu trùng thì chỉ ghép khi đề và đáp án có cùng số phần
+    và số câu từng phần khớp nhau; nếu không thì bỏ trống các câu trùng số, không đoán."""
+    questions, answers = _sections(numbers), _sections([n for n, _ in key])
+    if len(set(numbers)) < len(numbers) and len(questions) == len(answers):
+        pairs = [({numbers[i]: i for i in q}, [key[j] for j in a]) for q, a in zip(questions, answers, strict=True)]
+        if all(n in at for at, part in pairs for n, _ in part):
+            return {at[n]: v for at, part in pairs for n, v in part}, True
+    first: dict[int, str] = {}
+    for n, v in key:
+        first.setdefault(n, v)
+    return {i: first[n] for i, n in enumerate(numbers) if n in first and numbers.count(n) == 1}, False
 
 
-def read_key_text(text: str) -> dict[int, str]:
+def read_key_text(text: str) -> Key:
     return read_key([Block([Line(t) for t in text.splitlines()])])
 
 
@@ -308,7 +331,7 @@ def _is_key(block: Block) -> bool:
     else:
         text = " ".join(ln.text for ln in block.lines)
         found, least = _key_line(text), 3
-    return len(found) >= least and all(re.fullmatch(r"[A-Ha-h]\.?", v) for v in found.values())
+    return len(found) >= least and all(re.fullmatch(r"[A-Ha-h]\.?", v) for _, v in found)
 
 
 # ---------- Các dòng → câu hỏi ----------
@@ -381,22 +404,23 @@ def _goes_on(rest: list[Block], explicit: bool, last: int) -> bool:
     return False
 
 
-def _split(blocks: list[Block]) -> tuple[list[_Raw], dict[int, str]]:
+def _split(blocks: list[Block]) -> tuple[list[_Raw], Key, list[Block]]:
+    """(các câu, đáp án ở cuối đề, phần sau chỗ bắt đầu đáp án)."""
     explicit = any(_EXPLICIT.match(ln.text) and not _SECTION.match(ln.text) for b in blocks for ln in b.lines)
     raws: list[_Raw] = []
     group: list[Line] = []
     fresh = True  # đang gom phần chữ chung cho các câu sắp tới
     for i, block in enumerate(blocks):
         if raws and _is_key(block):
-            return raws, read_key(blocks[i:])
+            return raws, read_key(blocks[i:]), blocks[i + 1:]
         for line in block.lines:
             plain = plain_key(line.text)
             if raws and _THE_END.match(plain):
-                return raws, read_key(blocks[i + 1:])
+                return raws, read_key(blocks[i + 1:]), blocks[i + 1:]
             if raws and _KEY_TITLE.match(plain) and not _goes_on(blocks[i + 1:], explicit, raws[-1].number):
-                return raws, read_key(blocks[i + (block.grid is None):])
-            if raws and (m := _KEY_ROW.match(line.text)) and len(row := _key_line(m.group(1))) >= 2 and all(re.fullmatch(r"[A-Ha-h]\.?", v) for v in row.values()):
-                return raws, {**read_key(blocks[i + 1:]), **row}
+                return raws, read_key(blocks[i + (block.grid is None):]), blocks[i + 1:]
+            if raws and (m := _KEY_ROW.match(line.text)) and len(row := _key_line(m.group(1))) >= 2 and all(re.fullmatch(r"[A-Ha-h]\.?", v) for _, v in row):
+                return raws, row + read_key(blocks[i + 1:]), blocks[i + 1:]
             start = None if _SECTION.match(line.text) else _question_start(line, explicit, raws[-1].number if raws else 0)
             if start:
                 raws.append(_Raw(int(start.group(1)), [line.cut(start.end())], group))
@@ -414,7 +438,7 @@ def _split(blocks: list[Block]) -> tuple[list[_Raw], dict[int, str]]:
                     continue
             if line.text.strip() or line.picture:
                 group = [*group, line]
-    return raws, {}
+    return raws, [], []
 
 
 def _clean(text: str) -> str:
@@ -533,7 +557,7 @@ def _shared(raw: _Raw, first: bool) -> str:
     return _clean("\n".join(map(_markup, lines[start:])))
 
 
-def _build(raw: _Raw, key: dict[int, str], norm: NormalizationConfig, *, first: bool, copy_passages: bool) -> Item:
+def _build(raw: _Raw, answer: str, norm: NormalizationConfig, *, first: bool, copy_passages: bool) -> Item:
     problems: list[str] = []
     found: dict[str, str] = {}
     body, explanation, topic, explaining = Line(), [], "", False
@@ -555,7 +579,7 @@ def _build(raw: _Raw, key: dict[int, str], norm: NormalizationConfig, *, first: 
     prompt_line, options = _options(body)
     if not options:  # a. b. c. d. chỉ là phương án khi đáp án là một chữ cái; nếu không thì là các ý nhỏ
         small = _options(body, _SMALL_OPTION)
-        if len(small[1]) >= 3 and (_marked(body, small[1])[0] or any(_LETTER.fullmatch(v.strip()) for v in (*found.values(), key.get(raw.number, "")))):
+        if len(small[1]) >= 3 and (_marked(body, small[1])[0] or any(_LETTER.fullmatch(v.strip()) for v in (*found.values(), answer))):
             prompt_line, options = small
     prompt = _clean(_markup(prompt_line))
     names = [k for k, _, _ in options]
@@ -567,14 +591,14 @@ def _build(raw: _Raw, key: dict[int, str], norm: NormalizationConfig, *, first: 
         problems += more
         if m := _CHOOSE_INSIDE.search("\n".join(explanation)):
             found.setdefault("lời giải", m.group(1))
-        texts, more = _option_texts(body, options, bool(found) or raw.number in key)
+        texts, more = _option_texts(body, options, bool(found or answer))
         problems += more
     elif re.search(r"^\s*a\s*[.)].+\n\s*b\s*[.)]", body.text, re.MULTILINE):
         problems.append("Có các ý a), b)… Dạng nhiều ý trong một câu chưa hỗ trợ, hãy tách thành từng câu.")
     if picture:
         problems.append("Có hình hoặc công thức. App chưa hiện được, hãy viết lại bằng chữ.")
-    if raw.number in key:
-        found["phần đáp án"] = key[raw.number]
+    if answer:
+        found["phần đáp án"] = answer
     # Tìm lỗi sai: câu gạch chân đúng 4 chỗ, không ghi phương án, đáp án là một chữ cái → bốn chỗ đó là A, B, C, D.
     if not options and len(spots := UNDERLINE.findall(prompt)) == 4 and found and all(_LETTER.fullmatch(v.strip()) for v in found.values()):
         names, texts = list("ABCD"), spots
@@ -640,35 +664,49 @@ def _build(raw: _Raw, key: dict[int, str], norm: NormalizationConfig, *, first: 
 
 
 def parse(content: bytes, norm: NormalizationConfig, *, key_text: str = "", key_file: bytes | None = None, copy_passages: bool = False) -> Reading:
-    raws, key = _split(read_docx(content))
+    raws, key, tail = _split(read_docx(content))
     if not raws:
         raise WordError("Không thấy câu hỏi nào. Mỗi câu phải bắt đầu bằng “Câu 1.” (hoặc “Question 1.”, “1.”). Hãy xem file mẫu.")
     if len(raws) > MAX_QUESTIONS:
         raise WordError(f"Một đề tối đa {MAX_QUESTIONS} câu (file có {len(raws)} câu).")
     notes: list[str] = []
-    separate = read_key(read_docx(key_file)) if key_file else {}
-    for n, v in read_key_text(key_text).items():
-        if n in separate and plain_key(separate[n]) != plain_key(v):
-            notes.append(f"Câu {n}: file đáp án ghi “{separate[n][:40]}” còn ô dán đáp án ghi “{v[:40]}”. Đang dùng ô dán.")
-        separate[n] = v
-    if (key_file or key_text.strip()) and not separate:
+    if any(re.match(r"\s*\*?\(?B\s?[.)/:]\s*\S", ln.text) or len(_options(ln)[1]) > 2 for b in tail if not _is_key(b) and b.grid is None for ln in b.lines):
+        notes.append("Sau phần đáp án vẫn còn các dòng phương án A, B, C, D. App dừng đọc câu hỏi ở phần đáp án: nếu đề còn câu phía sau, hãy chuyển hết đáp án xuống cuối đề.")
+    numbers = [r.number for r in raws]
+    from_file, from_text = read_key(read_docx(key_file)) if key_file else [], read_key_text(key_text)
+    if (key_file or key_text.strip()) and not from_file and not from_text:
         notes.append("Không đọc được đáp án nào từ phần đáp án gửi kèm. Hãy viết dạng “1A 2C 3B” hoặc bảng hai hàng Câu / Đáp án.")
-    clash = {n for n in key.keys() & separate.keys() if plain_key(key[n]) != plain_key(separate[n])}
+    matched = [_match_key(k, numbers) for k in (key, from_file, from_text)]
+    inside, separate, pasted = (m[0] for m in matched)
+    for i, v in pasted.items():
+        if i in separate and plain_key(separate[i]) != plain_key(v):
+            notes.append(f"Câu {numbers[i]}: file đáp án ghi “{separate[i][:40]}” còn ô dán đáp án ghi “{v[:40]}”. Đang dùng ô dán.")
+        separate[i] = v
+    clash = {i for i in inside.keys() & separate.keys() if plain_key(inside[i]) != plain_key(separate[i])}
 
-    count = Counter(r.number for r in raws)
-    repeated = {n for n, c in count.items() if c > 1}
-    if repeated:  # đánh số lại từ 1 ở phần sau: không biết đáp án số N của câu nào
-        notes.append("Số câu bị trùng: " + ", ".join(map(str, sorted(repeated))) + ". Đáp án ở bảng không dùng được cho các câu này.")
-    usable = {n: v for n, v in {**key, **separate}.items() if n not in repeated and n not in clash}
-    items = [_build(r, usable, norm, first=r.group is raws[0].group, copy_passages=copy_passages) for r in raws]
-    items = [replace(it, draft=replace(it.draft, answers=[]), problems=[*it.problems, f"Đáp án trong đề là {key[it.number][:40]}, phần đáp án gửi kèm là {separate[it.number][:40]}."])
-             if it.number in clash and it.number not in repeated else it for it in items]
+    parts = _sections(numbers)
+    restarts = len(set(numbers)) < len(numbers)
+    if any(by_part for _, by_part in matched):
+        notes.append(f"Đề có {len(parts)} phần, mỗi phần đánh số lại. Đáp án được ghép theo thứ tự các phần, hãy xem lại vài câu mỗi phần cho chắc.")
+    elif restarts and (key or from_file or from_text):
+        repeated = sorted(n for n, c in Counter(numbers).items() if c > 1)
+        notes.append("Số câu bị trùng: " + ", ".join(map(str, repeated)) + ". Đáp án không chia phần khớp với đề nên chưa ghép được cho các câu này.")
+    if restarts:
+        notes.append(f"Bảng dưới đánh số liên tục từ 1 đến {len(raws)} theo thứ tự trong đề.")
+    answers = {i: v for i, v in {**inside, **separate}.items() if i not in clash}
+    items = [_build(r, answers.get(i, ""), norm, first=r.group is raws[0].group, copy_passages=copy_passages) for i, r in enumerate(raws)]
+    if restarts:
+        items = [replace(it, number=i) for i, it in enumerate(items, 1)]
+    for i in clash:
+        items[i] = replace(items[i], draft=replace(items[i].draft, answers=[]),
+                           problems=[*items[i].problems, f"Đáp án trong đề là {inside[i][:40]}, phần đáp án gửi kèm là {separate[i][:40]}."])
     for i, first in duplicate_of([(i, it.draft) for i, it in enumerate(items)]).items():
         items[i].problems.append(f"Trùng với câu {items[first].number}.")
-    missing = sorted(set(range(min(count), max(count))) - set(count))
-    if missing:
-        notes.append("Không thấy câu: " + ", ".join(map(str, missing)) + ". Kiểm tra xem các câu này có ghi “Câu N.” không.")
-    if extra := sorted((key.keys() | separate.keys()) - set(count)):
+    for p, part in enumerate(parts, 1):
+        have = {numbers[i] for i in part}
+        if missing := sorted(set(range(min(have), max(have))) - have):
+            notes.append("Không thấy câu: " + ", ".join(map(str, missing)) + (f" ở phần {p}" if restarts else "") + ". Kiểm tra xem các câu này có ghi “Câu N.” không.")
+    if extra := sorted({n for n, _ in [*key, *from_file, *from_text]} - set(numbers)):
         notes.append("Phần đáp án có số câu không có trong đề: " + ", ".join(map(str, extra[:20])) + ".")
     return Reading(items, notes)
 

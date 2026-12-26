@@ -308,6 +308,27 @@ def test_dong_dap_an_chung_va_dap_an_in_dam():
     assert read(["Câu 1. x ___", [("A. is", "b")], [("B. are", "b")]]).items[0].draft.answers == []
 
 
+PARTS = ["PHẦN I", "1. She ___ x.", "A. is", "B. are", "2. He ___ x.", "A. is", "B. are", "PHẦN II", "1. They ___ x.", "A. is", "B. are", "2. We ___ x.", "A. is", "B. are"]
+
+
+@pytest.mark.parametrize(("end", "tables", "pasted"), [
+    (["HẾT", "PHẦN I", "1A 2B", "PHẦN II", "1B 2A"], [], ""),
+    (["HẾT"], [[["1", "2"], ["A", "B"]], [["1", "2"], ["B", "A"]]], ""),
+    ([], [], "1A 2B 1B 2A"),
+    ([], [], "Phần I: 1A 2B\nPhần II: 1B 2A"),
+])
+def test_danh_so_lai_o_moi_phan_thi_ghep_theo_phan(end, tables, pasted):
+    r = read([*PARTS, *end], tables, key_text=pasted)
+    assert answers(r) == [["is"], ["are"], ["are"], ["is"]] and [it.number for it in r.items] == [1, 2, 3, 4]
+    assert all(not it.problems for it in r.items) and "2 phần" in r.notes[0]
+
+
+@pytest.mark.parametrize("pasted", ["1A 2B", "1A 2B 1B 2A 1A 2A", "1A 2B 1B 3A"])
+def test_so_phan_khong_khop_thi_khong_doan(pasted):
+    r = read(PARTS, key_text=pasted)
+    assert answers(r) == [[], [], [], []] and "Số câu bị trùng: 1, 2" in r.notes[0]
+
+
 def test_nhan_abcd_trong_cau_tim_loi_duoc_bo():
     item = read([["Câu 1. She ", ("go", "u"), " (A) to ", ("school", "u"), " (B) by ", ("bus", "u"), " (C) every ", ("day", "u"), " (D)."]], key_text="1A").items[0]
     assert item.draft.prompt == "She <u>go</u> to <u>school</u> by <u>bus</u> every <u>day</u>." and item.draft.answers == ["go"]
@@ -322,3 +343,8 @@ def test_dien_cho_trong_trong_doan_van_ghi_ro_cho_trong(length):
     assert all(not it.problems and "I (2) ___ to school." in it.draft.prompt for it in r.items)
     q[2], q[5] = "Câu 7.", "Câu 8."
     assert all(any("chỗ trống nào" in p for p in it.problems) for it in read(q, key_text="7A 8A", copy_passages=True).items)
+
+
+def test_dap_an_nam_giua_de_thi_bao_con_cau_phia_sau():
+    r = read(["Câu 1. a ___", "A. is", "B. are", "ĐÁP ÁN", "1A", "PHẦN II", "Câu 3. b ___", "A. is", "B. are"])
+    assert len(r.items) == 1 and any("vẫn còn các dòng phương án" in n for n in r.notes)
