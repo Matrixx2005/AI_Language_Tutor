@@ -23,7 +23,7 @@ Trả lời chưa đúng thì câu quay lại cuối buổi đến khi làm đú
 
 | Nhóm | Nguồn | Trạng thái |
 |---|---|---|
-| 8 chủ đề (29–30 từ mỗi bộ), 8 bộ thiếu nhi | `data/extended/vocab_topics_v1.json` (317 từ khác nhau) | Do AI soạn, đã duyệt cả 317 từ (17/12/2026) |
+| 8 chủ đề (29–30 từ mỗi bộ), 8 bộ thiếu nhi (15 từ mỗi bộ) | `data/extended/vocab_topics_v1.json` (357 từ khác nhau) | Do AI soạn. Đã duyệt 317 từ (17/12/2026); 40 từ thêm cho bộ thiếu nhi (26/12/2026) CHƯA DUYỆT, file duyệt: `docs/tu-vung/TU_VUNG_BE_THEM_40_TU.xlsx` |
 | Từ thông dụng | Danh sách từ có sẵn của dự án (NGSL), bỏ từ chức năng như *the*, *of* | Như trước |
 | Từ của tôi | Người học tự lưu, hoặc lưu từ Gia sư và Truyện | Riêng của từng người |
 

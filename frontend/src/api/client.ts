@@ -512,10 +512,6 @@ class ApiClient {
     )
   }
 
-  listKidsTopics() {
-    return this.request<{ items: import('../types').KidsTopicItem[] }>('/kids-topics')
-  }
-
   // ---------- Đề luyện ----------
 
   listExams() {

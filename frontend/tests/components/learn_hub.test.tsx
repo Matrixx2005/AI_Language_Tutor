@@ -85,7 +85,6 @@ beforeEach(() => {
     level: 'A1', lesson_statuses: { 'b1-cond': 'locked' },
     recommendations: [{ lesson_id: 'a1-can', title: 'Can', level: 'A1', reason_code: 'next_unlocked', reason_vi: 'Bài tiếp theo.', mastery: 0, due_count: 0 }],
   })
-  vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
   vi.spyOn(api, 'weeklyLetter').mockResolvedValue(LETTER)
   vi.spyOn(api, 'dictationNext').mockResolvedValue({ pair_id: 'd2', level: 'A1', vi_hint: 'Tôi thích táo.', speak_text: 'I like apples.', word_count: 3, source: 'Tatoeba' } as never)
   vi.spyOn(api, 'listPacks').mockResolvedValue([{ pack_id: 'p1' }] as never) // có gói bài → nút "Gói bài ngắn" hiện

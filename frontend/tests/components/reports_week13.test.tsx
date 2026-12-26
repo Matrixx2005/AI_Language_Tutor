@@ -188,7 +188,6 @@ describe('Tuần 13 Lượt 2 — Điểm cần luyện, Biểu đồ 5 trục &
     vi.spyOn(api, 'nextExercise').mockRejectedValue(new ApiRequestError('empty', 404, 'exercise_not_available'))
     vi.spyOn(api, 'todayPlan').mockRejectedValue(new ApiRequestError('empty', 404, 'not_found'))
     vi.spyOn(api, 'learnRecommendations').mockResolvedValue({ level: 'A1', recommendations: [], lesson_statuses: {} })
-    vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
 
     const { unmount } = render(<MemoryRouter><DashboardPage /></MemoryRouter>)
     expect(await screen.findByText('Tiến bộ của bạn')).toBeTruthy()
@@ -228,7 +227,6 @@ describe('Tuần 13 Lượt 2 — Điểm cần luyện, Biểu đồ 5 trục &
     vi.spyOn(api, 'weeklyLetter').mockRejectedValue(new ApiRequestError('off', 404, 'weekly_letter_disabled'))
     vi.spyOn(api, 'todayPlan').mockRejectedValue(new ApiRequestError('empty', 404, 'not_found'))
     vi.spyOn(api, 'learnRecommendations').mockResolvedValue({ level: 'A1', recommendations: [], lesson_statuses: {} })
-    vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
     vi.spyOn(api, 'nextExercise').mockResolvedValue({
       exercise_id: 'ex-g7-1',
       language_code: 'en',

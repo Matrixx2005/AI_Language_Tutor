@@ -24,7 +24,7 @@ beforeEach(() => {
   vi.spyOn(api, 'getLanguage').mockResolvedValue({ levels: [{ code: 'A1' }, { code: 'A2' }], error_types: [], lessons: [
     { document_id: 'a1-be', title: 'Động từ to be', level: 'A1' }, { document_id: 'a2-past', title: 'Quá khứ đơn', level: 'A2' }] } as never)
   vi.spyOn(api, 'getFeatures').mockResolvedValue({ teacher: true } as never)
-  vi.spyOn(api, 'vocabHome').mockResolvedValue({ summary: { total_started: 5, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 5 }, recent_due: 0, hard: 0, sets: [{ id: 'travel' }] } as never)
+  vi.spyOn(api, 'vocabHome').mockResolvedValue({ summary: { total_started: 5, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 5 }, recent_due: 0, hard: 0, sets: [{ id: 'travel', kind: 'topic' }, { id: 'kids-animals', title_vi: 'Con vật', kind: 'kids', icon: 'cat', level: 'A1', total: 15, started: 3, mastered: 0, percent: 4 }, { id: 'kids-family', title_vi: 'Gia đình', kind: 'kids', icon: 'family', level: 'A1', total: 15, started: 0, mastered: 0, percent: 0 }] } as never)
   vi.spyOn(api, 'dictationNext').mockResolvedValue({ pair_id: 'p1' } as never)
   vi.spyOn(api, 'listPacks').mockResolvedValue([{ id: 'pack-1' }] as never)
   vi.spyOn(api, 'listExams').mockResolvedValue([{ paper_id: 'p1' }] as never)
@@ -32,7 +32,6 @@ beforeEach(() => {
     level: 'A1', lesson_statuses: {},
     recommendations: [{ lesson_id: 'a1-be', title: 'Động từ to be', level: 'A1', reason_code: 'next_unlocked', reason_vi: 'Bài nền tảng.', mastery: 0, due_count: 0 }],
   })
-  vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [{ id: 'animals', title_vi: 'Con vật', words: [{ word: 'cat', icon_key: 'cat' }, { word: 'dog', icon_key: 'dog' }] }] } as never)
 })
 
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
@@ -98,7 +97,7 @@ describe('Khám phá', () => {
     const box = await screen.findByRole('region', { name: COPY.RECOMMENDED_HEADING })
     expect(within(box).getByText('Động từ to be')).toBeTruthy()
     expect(within(box).getByText('Bài nền tảng.')).toBeTruthy()
-    await waitFor(() => expect(api.listKidsTopics).toHaveBeenCalled())
+    await waitFor(() => expect(api.vocabHome).toHaveBeenCalled())
     expect(screen.queryByText('Con vật')).toBeNull()
     expect(screen.queryByText(COPY.KIDS_TOPICS_HEADING)).toBeNull()
   })
@@ -123,10 +122,14 @@ describe('Khám phá', () => {
   it('tài khoản trẻ em thấy chủ đề cho bé; chưa có nội dung thì ghi "Đang chuẩn bị"', async () => {
     vi.mocked(api.getMyProfile).mockResolvedValue({ age_group: 'child' } as never)
     show()
-    expect(await screen.findByRole('region', { name: COPY.KIDS_TOPICS_HEADING })).toBeTruthy()
-    expect(screen.getByText('Con vật')).toBeTruthy()
+    const box = await screen.findByRole('region', { name: COPY.KIDS_TOPICS_HEADING })
+    const links = within(box).getAllByRole('link')
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/vocab/sets/kids-animals', '/vocab/sets/kids-family'])  // chỉ bộ thiếu nhi, bấm được
+    expect(links[0].textContent).toContain('Con vật')
+    expect(links[0].textContent).toContain('15 từ')
+    for (const a of links) expect(a.querySelector('svg')).toBeTruthy()  // chủ đề nào cũng có hình
     cleanup()
-    vi.mocked(api.listKidsTopics).mockResolvedValue({ items: [] } as never)
+    vi.mocked(api.vocabHome).mockResolvedValue({ summary: { total_started: 0 }, sets: [] } as never)
     show()
     expect((await screen.findByTestId('kids-empty')).textContent).toContain(PREPARING)
   })

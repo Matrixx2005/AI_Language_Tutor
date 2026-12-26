@@ -141,7 +141,6 @@ describe('5) Nhóm bé: ẩn "Gói bài ngắn" và tab "Chép chính tả" khi 
     vi.spyOn(api, 'todayPlan').mockResolvedValue(PLAN)
     vi.spyOn(api, 'dashboard').mockRejectedValue(new Error('x'))
     vi.spyOn(api, 'learnRecommendations').mockResolvedValue({ level: 'A1', lesson_statuses: {}, recommendations: [] })
-    vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
     vi.spyOn(api, 'weeklyLetter').mockResolvedValue(null as never)
   })
 
@@ -170,7 +169,6 @@ describe('7) Bài hôm nay: bước trùng tên được phân biệt', () => {
     vi.spyOn(api, 'todayPlan').mockResolvedValue(PLAN)
     vi.spyOn(api, 'dashboard').mockRejectedValue(new Error('x'))
     vi.spyOn(api, 'learnRecommendations').mockResolvedValue({ level: 'A1', lesson_statuses: {}, recommendations: [] })
-    vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
     vi.spyOn(api, 'weeklyLetter').mockResolvedValue(null as never)
     vi.spyOn(api, 'listPacks').mockResolvedValue([])
     vi.spyOn(api, 'dictationNext').mockRejectedValue(new ApiRequestError('x', 404, 'dictation_not_available'))

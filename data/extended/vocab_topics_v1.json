@@ -1,8 +1,8 @@
 {
  "version": "v1",
  "license": "CC BY 4.0",
- "review_status": "approved",
- "note": "Từ vựng theo chủ đề do AI soạn, đã được người duyệt kiểm tra.",
+ "review_status": "unreviewed",
+ "note": "Từ vựng theo chủ đề do AI soạn. 317 từ đầu đã được người duyệt kiểm tra; 40 từ thêm cho 8 bộ thiếu nhi (26/12/2026) chưa duyệt.",
  "sets": [
   {
    "id": "travel",
@@ -322,13 +322,18 @@
     "cow",
     "horse",
     "monkey",
-    "elephant"
+    "elephant",
+    "tiger",
+    "lion",
+    "bear",
+    "pig",
+    "frog"
    ]
   },
   {
    "id": "kids-colors",
    "title_vi": "Màu sắc",
-   "icon": "sun",
+   "icon": "palette",
    "kind": "kids",
    "words": [
     "red",
@@ -340,13 +345,18 @@
     "white",
     "black",
     "brown",
-    "purple"
+    "purple",
+    "gray",
+    "gold",
+    "silver",
+    "color",
+    "rainbow"
    ]
   },
   {
    "id": "kids-family",
    "title_vi": "Gia đình",
-   "icon": "house",
+   "icon": "family",
    "kind": "kids",
    "words": [
     "mother",
@@ -358,7 +368,12 @@
     "grandfather",
     "baby",
     "uncle",
-    "aunt"
+    "aunt",
+    "parent",
+    "son",
+    "daughter",
+    "cousin",
+    "home"
    ]
   },
   {
@@ -376,7 +391,12 @@
     "banana",
     "cake",
     "carrot",
-    "fruit"
+    "fruit",
+    "pizza",
+    "cookie",
+    "juice",
+    "potato",
+    "grape"
    ]
   },
   {
@@ -394,13 +414,18 @@
     "pen",
     "picture",
     "notebook",
-    "book"
+    "book",
+    "eraser",
+    "crayon",
+    "paper",
+    "chair",
+    "student"
    ]
   },
   {
    "id": "kids-body",
    "title_vi": "Cơ thể",
-   "icon": "star",
+   "icon": "hand",
    "kind": "kids",
    "words": [
     "hand",
@@ -412,7 +437,12 @@
     "hair",
     "head",
     "leg",
-    "face"
+    "face",
+    "foot",
+    "arm",
+    "finger",
+    "tooth",
+    "knee"
    ]
   },
   {
@@ -430,7 +460,12 @@
     "moon",
     "snow",
     "hot",
-    "cold"
+    "cold",
+    "sky",
+    "flower",
+    "leaf",
+    "sea",
+    "sunny"
    ]
   },
   {
@@ -448,7 +483,12 @@
     "bike",
     "train",
     "game",
-    "robot"
+    "robot",
+    "balloon",
+    "puzzle",
+    "drum",
+    "boat",
+    "toy"
    ]
   }
  ],
@@ -3318,6 +3358,366 @@
    "example_en": "This game is for four players.",
    "example_vi": "Trò chơi này dành cho bốn người.",
    "review_status": "approved"
+  },
+  {
+   "word": "tiger",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con hổ",
+   "example_en": "The tiger has orange and black fur.",
+   "example_vi": "Con hổ có bộ lông màu cam và đen.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "lion",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con sư tử",
+   "example_en": "The lion is sleeping under a tree.",
+   "example_vi": "Con sư tử đang ngủ dưới gốc cây.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "bear",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con gấu",
+   "example_en": "The brown bear likes fish.",
+   "example_vi": "Con gấu nâu thích ăn cá.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "pig",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con lợn",
+   "example_en": "The pig is pink and round.",
+   "example_vi": "Con lợn màu hồng và tròn trịa.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "frog",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con ếch",
+   "example_en": "A green frog can jump high.",
+   "example_vi": "Con ếch xanh nhảy được rất cao.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "gray",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu xám",
+   "example_en": "The elephant is big and gray.",
+   "example_vi": "Con voi to và có màu xám.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "gold",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu vàng kim",
+   "example_en": "She has a gold star on her book.",
+   "example_vi": "Bạn ấy có một ngôi sao vàng kim trên quyển sách.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "silver",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu bạc",
+   "example_en": "My bike is silver.",
+   "example_vi": "Xe đạp của mình màu bạc.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "color",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "màu sắc",
+   "example_en": "What is your favorite color?",
+   "example_vi": "Bạn thích màu nào nhất?",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "rainbow",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cầu vồng",
+   "example_en": "I can see a rainbow after the rain.",
+   "example_vi": "Mình nhìn thấy cầu vồng sau cơn mưa.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "parent",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bố hoặc mẹ",
+   "example_en": "Every parent loves their child.",
+   "example_vi": "Bố mẹ nào cũng yêu con mình.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "son",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con trai",
+   "example_en": "They have one son and two daughters.",
+   "example_vi": "Họ có một con trai và hai con gái.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "daughter",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con gái",
+   "example_en": "Her daughter is five years old.",
+   "example_vi": "Con gái của cô ấy năm tuổi.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "cousin",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "anh chị em họ",
+   "example_en": "I play with my cousin on Sunday.",
+   "example_vi": "Chủ nhật mình chơi với em họ.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "home",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "nhà, mái ấm",
+   "example_en": "Our home is small and warm.",
+   "example_vi": "Mái ấm của chúng mình nhỏ và ấm áp.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "pizza",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bánh pizza",
+   "example_en": "We eat pizza on Saturday.",
+   "example_vi": "Thứ Bảy chúng mình ăn pizza.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "cookie",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bánh quy",
+   "example_en": "Can I have a cookie, please?",
+   "example_vi": "Cho mình xin một chiếc bánh quy được không ạ?",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "juice",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "nước ép",
+   "example_en": "I drink orange juice in the morning.",
+   "example_vi": "Buổi sáng mình uống nước cam ép.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "potato",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "củ khoai tây",
+   "example_en": "This potato is very big.",
+   "example_vi": "Củ khoai tây này rất to.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "grape",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quả nho",
+   "example_en": "This grape is very sweet.",
+   "example_vi": "Quả nho này rất ngọt.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "eraser",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cục tẩy",
+   "example_en": "Can I use your eraser?",
+   "example_vi": "Mình dùng cục tẩy của bạn được không?",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "crayon",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bút sáp màu",
+   "example_en": "I draw the sun with a yellow crayon.",
+   "example_vi": "Mình vẽ mặt trời bằng bút sáp màu vàng.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "paper",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "giấy",
+   "example_en": "Please write your name on the paper.",
+   "example_vi": "Hãy viết tên của bạn lên tờ giấy.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "chair",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái ghế",
+   "example_en": "My bag is on the chair.",
+   "example_vi": "Cặp của mình ở trên ghế.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "student",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "học sinh",
+   "example_en": "She is a new student in my class.",
+   "example_vi": "Bạn ấy là học sinh mới trong lớp mình.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "foot",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bàn chân",
+   "example_en": "I kick the ball with my foot.",
+   "example_vi": "Mình đá bóng bằng bàn chân.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "arm",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cánh tay",
+   "example_en": "Raise your arm, please.",
+   "example_vi": "Hãy giơ cánh tay lên nào.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "finger",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "ngón tay",
+   "example_en": "The ring is on her finger.",
+   "example_vi": "Chiếc nhẫn ở trên ngón tay của cô ấy.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "tooth",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái răng",
+   "example_en": "The baby has one small tooth.",
+   "example_vi": "Em bé có một chiếc răng nhỏ.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "knee",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "đầu gối",
+   "example_en": "Touch your knee with your hand.",
+   "example_vi": "Hãy chạm tay vào đầu gối.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "sky",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bầu trời",
+   "example_en": "The sky is blue today.",
+   "example_vi": "Hôm nay bầu trời màu xanh.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "flower",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bông hoa",
+   "example_en": "This red flower smells nice.",
+   "example_vi": "Bông hoa đỏ này rất thơm.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "leaf",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "chiếc lá",
+   "example_en": "A yellow leaf is on the ground.",
+   "example_vi": "Có một chiếc lá vàng trên mặt đất.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "sea",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "biển",
+   "example_en": "We swim in the sea in summer.",
+   "example_vi": "Mùa hè chúng mình tắm biển.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "sunny",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "có nắng",
+   "example_en": "It is sunny, so we play outside.",
+   "example_vi": "Trời nắng nên chúng mình chơi ngoài trời.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "balloon",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bóng bay",
+   "example_en": "He has a big red balloon.",
+   "example_vi": "Bạn ấy có một quả bóng bay to màu đỏ.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "puzzle",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "trò xếp hình",
+   "example_en": "This puzzle has twenty pieces.",
+   "example_vi": "Bộ xếp hình này có hai mươi mảnh.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "drum",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái trống",
+   "example_en": "The boy plays the drum.",
+   "example_vi": "Cậu bé chơi trống.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "boat",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "chiếc thuyền",
+   "example_en": "My toy boat is on the water.",
+   "example_vi": "Chiếc thuyền đồ chơi của mình ở trên mặt nước.",
+   "review_status": "unreviewed"
+  },
+  {
+   "word": "toy",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "đồ chơi",
+   "example_en": "Please put the toy in the box.",
+   "example_vi": "Hãy cất món đồ chơi vào hộp nhé.",
+   "review_status": "unreviewed"
   }
  ]
 }

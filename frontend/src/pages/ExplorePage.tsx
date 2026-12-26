@@ -3,25 +3,25 @@
  * Ô: Chủ điểm, Từ vựng, Chép chính tả, Gói bài, Luyện đề (luôn hiện; tài khoản trẻ em bấm vào thì trang Luyện đề tự giải thích), Giáo viên ảo (chỉ khi máy chủ bật), Lỗi của tôi, Tiến bộ.
  * Ô nào không có nội dung cho người này (ví dụ nhóm bé khi nội dung chưa duyệt) thì ghi "Đang chuẩn bị", không dẫn vào trang trống.
  * V2 mục 9: lưới 2/3 cột, bộ chọn A1/A2/B1 với chủ điểm thật, thẻ gợi ý kèm lý do; Chủ đề cho bé chỉ hiện cho tài khoản trẻ em
- * (API trả danh sách cho mọi tài khoản nên chặn ở đây).
+ * (API trả bộ từ thiếu nhi cho mọi tài khoản nên chặn ở đây), mỗi thẻ mở bộ từ tương ứng ở trang Từ vựng.
  */
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Check } from 'lucide-react'
 import { api } from '../api/client'
 import { useQuickCard } from '../components/QuickCardArea'
-import { isTopicIconName, TopicBlockSvg } from '../components/buddy/TopicBlockSvg'
 import { IconTile, type IconName, type IconTone } from '../components/Icon'
 import { MascotSlot } from '../components/MascotSlot'
 import { Sparkles } from '../components/Sparkles'
-import { BrickCard } from '../components/ui'
+import { BrickCard, ProgressBar } from '../components/ui'
+import { SetIcon } from '../components/vocab/SetIcon'
 import { COPY } from '../copy/vi'
 import { useTeacherFeature } from '../hooks/useFeatures'
 import { useLanguageInfo } from '../hooks/useLanguageInfo'
 import { buildLearnPath, PATH_STATUS_TEXT } from '../lib/learnPath'
 import { lessonPathForTopic } from '../lib/lessonSession'
 import { directMascot } from '../lib/mascot'
-import type { Dashboard, KidsTopicItem, LessonRecommendationsResponse } from '../types'
+import type { Dashboard, LessonRecommendationsResponse, VocabSetSummary } from '../types'
 import { humanizeLessonCodes, safeLessonTitle } from '../lib/progress'
 import { tr } from '../i18n.ts'
 
@@ -42,6 +42,7 @@ interface Tile {
 
 function useContentAvailability() {
   const [vocab, setVocab] = useState<Availability>(null)
+  const [kidsSets, setKidsSets] = useState<VocabSetSummary[] | null>(null)
   const [dictation, setDictation] = useState<Availability>(null)
   const [packs, setPacks] = useState<Availability>(null)
   /** Lỗi khi kiểm tra (kể cả tài khoản trẻ em bị máy chủ từ chối) → null: vẫn hiện ô bình thường và cho bấm. */
@@ -51,7 +52,10 @@ function useContentAvailability() {
     const set = (fn: (v: Availability) => void) => (v: Availability) => { if (active) fn(v) }
     // Từ vựng: có thẻ mới/đến hạn, hoặc đã từng học (hết hạn mức hôm nay vẫn tính là có).
     api.vocabHome()
-      .then((home) => set(setVocab)(home.sets.length > 0 || home.summary.total_started > 0))
+      .then((home) => {
+        set(setVocab)(home.sets.length > 0 || home.summary.total_started > 0)
+        if (active) setKidsSets(home.sets.filter((s) => s.kind === 'kids'))
+      })
       .catch(() => set(setVocab)(null))
     api.dictationNext()
       .then(() => set(setDictation)(true))
@@ -64,17 +68,16 @@ function useContentAvailability() {
       .catch(() => set(setExams)(null))
     return () => { active = false }
   }, [])
-  return { vocab, dictation, packs, exams }
+  return { vocab, dictation, packs, exams, kidsSets }
 }
 
 export function ExplorePage() {
   const navigate = useNavigate()
   const teacher = useTeacherFeature()
-  const { vocab, dictation, packs, exams } = useContentAvailability()
+  const { vocab, dictation, packs, exams, kidsSets } = useContentAvailability()
   const [recs, setRecs] = useState<LessonRecommendationsResponse | null>(null)
   const [mastery, setMastery] = useState<Dashboard['mastery']>([])
   const [isChild, setIsChild] = useState(false)
-  const [kidsTopics, setKidsTopics] = useState<KidsTopicItem[] | null>(null)
   const startTopic = (lessonId: string) => navigate(lessonPathForTopic(lessonId))
   const { openQuickCard, area } = useQuickCard(startTopic)
 
@@ -83,9 +86,6 @@ export function ExplorePage() {
     Promise.resolve(api.learnRecommendations?.()).then((res) => {
       if (active && Array.isArray(res?.recommendations)) setRecs(res)
     }).catch(() => { /* gợi ý bài học là bổ sung */ })
-    Promise.resolve(api.listKidsTopics?.()).then((res) => {
-      if (active && Array.isArray(res?.items)) setKidsTopics(res.items)
-    }).catch(() => { /* chủ đề trẻ em tự rút gọn khi ẩn */ })
     Promise.resolve(api.getMyProfile?.()).then((p) => { if (active) setIsChild(p?.age_group === 'child') }).catch(() => { /* không rõ nhóm tuổi → coi như không phải bé, ẩn mục cho bé */ })
     Promise.resolve().then(() => api.dashboard()).then((d) => { if (active && Array.isArray(d?.mastery)) setMastery(d.mastery) }).catch(() => { /* chỉ mất dấu "Đã xong" */ })
     return () => { active = false }
@@ -136,7 +136,7 @@ export function ExplorePage() {
           </ul>
           {area}
           <LevelTopics recs={recs} mastery={mastery} />
-          {isChild && kidsTopics && <KidsTopics topics={kidsTopics} />}
+          {isChild && kidsSets && <KidsTopics sets={kidsSets} />}
         </div>
 
         {suggestion && (
@@ -192,8 +192,9 @@ function LevelTopics({ recs, mastery }: { recs: LessonRecommendationsResponse | 
   )
 }
 
-function KidsTopics({ topics }: { topics: KidsTopicItem[] }) {
-  if (topics.length === 0) {
+/** Bộ từ thiếu nhi thật của trang Từ vựng: tên, hình, số từ và tiến độ khớp với trang mở ra khi bấm. */
+function KidsTopics({ sets }: { sets: VocabSetSummary[] }) {
+  if (sets.length === 0) {
     return (
       <div className="explore-tile is-empty" data-testid="kids-empty">
         <IconTile name="medal" tone="yellow" />
@@ -205,20 +206,20 @@ function KidsTopics({ topics }: { topics: KidsTopicItem[] }) {
   return (
     <BrickCard as="section" aria-label={COPY.KIDS_TOPICS_HEADING} className="space-y-3 p-5">
       <h2 className="font-display text-lg font-extrabold text-[var(--base-text)]">{COPY.KIDS_TOPICS_HEADING}</h2>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {topics.slice(0, 4).map((kt) => {
-          const firstIcon = kt.words.find((w) => isTopicIconName(w.icon_key))?.icon_key
-          return (
-            <div key={kt.id} className="flex items-center gap-3 rounded-2xl border border-[var(--base-border)] bg-[var(--base-page)] p-3">
-              {isTopicIconName(firstIcon) && <TopicBlockSvg name={firstIcon} size={44} label={kt.title_vi} />}
-              <div className="min-w-0">
-                <p className="font-display font-bold text-[var(--base-text)]">{kt.title_vi}</p>
-                <p className="truncate text-xs text-[var(--base-muted)]">{kt.words.slice(0, 3).map((w) => w.word).join(', ')}</p>
-              </div>
-            </div>
-          )
-        })}
-      </div>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {sets.map((s) => (
+          <li key={s.id}>
+            <Link to={`/vocab/sets/${encodeURIComponent(s.id)}`} className="kids-topic">
+              <SetIcon icon={s.icon} className="h-16 w-16 shrink-0 rounded-2xl" />
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <strong className="font-display font-bold leading-tight">{s.title_vi}</strong>
+                <span className="text-sm muted-text">{tr('{0} từ', s.total)}</span>
+                <ProgressBar value={s.percent} label={tr('Mức thuộc bộ {0}', s.title_vi)} />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </BrickCard>
   )
 }

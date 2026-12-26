@@ -64,7 +64,6 @@ beforeEach(() => {
     level: 'A1', lesson_statuses: {},
     recommendations: [{ lesson_id: CARD.lesson_id, title: 'Động từ to be', level: 'A1', reason_vi: 'Bài nền tảng.' }],
   } as never)
-  vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
   vi.spyOn(api, 'weeklyLetter').mockResolvedValue(null as never)
   // Khám phá (Tuần 14 – C): kiểm tra có nội dung cho từng ô.
   vi.spyOn(api, 'dictationNext').mockRejectedValue(new ApiRequestError('none', 404, 'not_found'))

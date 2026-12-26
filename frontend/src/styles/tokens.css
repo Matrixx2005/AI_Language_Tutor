@@ -659,6 +659,11 @@ html:has(.app-shell.is-narrow) { scroll-padding-bottom: calc(var(--bottom-tabs-h
   background: var(--base-surface); color: var(--base-text); padding: 16px; box-shadow: 0 4px 0 var(--base-border); overflow-wrap: anywhere;
 }
 a.explore-tile:hover { border-color: var(--fborder); }
+.kids-topic {
+  display: flex; height: 100%; align-items: center; gap: 12px; border-radius: 16px; border: 2px solid var(--base-border);
+  background: var(--base-page); color: var(--base-text); padding: 12px;
+}
+.kids-topic:hover { border-color: var(--fborder); }
 .explore-tile.is-empty { border-style: dashed; background: transparent; box-shadow: none; color: var(--base-muted); }
 .explore-tile.is-empty .icon-tile { background: var(--base-border); color: var(--base-muted); }
 /* Thẻ "Gợi ý cho bạn": chữ trắng trên dải xanh lá cố định, như thẻ Học tiếp. */
@@ -825,11 +830,11 @@ a.explore-tile:hover { border-color: var(--fborder); }
 
 /* ---------- V2 mục 11: nhấn nảy kiểu lò xo (~3px, co 0,97), chỉ transform; tắt khi giảm chuyển động ---------- */
 :is(.brick-btn, .feature-button, .ghost-button, .secondary-button, .primary-button, .review-button, .pill-button, .level-pill, .starter-chip, .follow-chip, .topic-chip,
-  .rate-button, .option-button, .token-button, .review-hero__cta, .suggest-card__cta, a.explore-tile, .shortcut-card, .nav-item) {
+  .rate-button, .option-button, .token-button, .review-hero__cta, .suggest-card__cta, a.explore-tile, .kids-topic, .shortcut-card, .nav-item) {
   transition: transform 280ms cubic-bezier(.34, 1.56, .64, 1);
 }
 :is(.brick-btn, .feature-button, .ghost-button, .secondary-button, .primary-button, .review-button, .pill-button, .level-pill, .starter-chip, .follow-chip, .topic-chip,
-  .rate-button, .option-button, .token-button, .review-hero__cta, .suggest-card__cta, a.explore-tile, .shortcut-card, .nav-item):active:not(:disabled) {
+  .rate-button, .option-button, .token-button, .review-hero__cta, .suggest-card__cta, a.explore-tile, .kids-topic, .shortcut-card, .nav-item):active:not(:disabled) {
   transform: translateY(3px) scale(.97);
 }
 @media (prefers-reduced-motion: reduce) { :is(button, a):active:not(:disabled) { transform: none !important; } }

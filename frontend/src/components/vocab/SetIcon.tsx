@@ -1,5 +1,5 @@
 /** Hình của bộ từ: khối màu, biểu tượng theo chủ đề. */
-import { BookMarked, Briefcase, GraduationCap, HeartPulse, House, Laptop, Leaf, Plane, Star, Utensils, type LucideIcon } from 'lucide-react'
+import { BookMarked, Briefcase, GraduationCap, Hand, HeartPulse, House, Laptop, Leaf, Palette, Plane, Star, Users, Utensils, type LucideIcon } from 'lucide-react'
 import { isTopicIconName, TopicBlockSvg } from '../buddy/TopicBlockSvg'
 
 const ICONS: Record<string, { Icon: LucideIcon; color: string }> = {
@@ -11,6 +11,9 @@ const ICONS: Record<string, { Icon: LucideIcon; color: string }> = {
   laptop: { Icon: Laptop, color: 'chat' },
   briefcase: { Icon: Briefcase, color: 'progress' },
   leaf: { Icon: Leaf, color: 'chat' },
+  palette: { Icon: Palette, color: 'progress' },
+  family: { Icon: Users, color: 'learn' },
+  hand: { Icon: Hand, color: 'review' },
   common: { Icon: Star, color: 'review' },
   mine: { Icon: BookMarked, color: 'chat' },
 }

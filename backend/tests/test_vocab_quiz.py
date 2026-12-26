@@ -28,7 +28,7 @@ POOL = [TICKET, _entry("house", "ngôi nhà"), _entry("home", "nhà"), _entry("m
 def test_topic_data_is_complete_and_child_safe():
     assert {s["id"] for s in SETS if s["kind"] == "topic"} == {"travel", "daily", "food", "health", "education", "technology", "work", "environment"}
     assert all(len(s["words"]) >= 29 for s in SETS if s["kind"] == "topic")
-    assert all(len(s["words"]) == 10 for s in SETS if s["kind"] == "kids")
+    assert all(len(s["words"]) == 15 for s in SETS if s["kind"] == "kids")
     for s in SETS:
         assert len(set(s["words"])) == len(s["words"]) and set(s["words"]) <= set(WORDS), s["id"]
         assert not i18n.has_vietnamese(i18n.to_english(s["title_vi"])), s["title_vi"]

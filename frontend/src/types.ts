@@ -638,15 +638,6 @@ export interface RetryAttemptResponse {
   solution: Solution | null
 }
 
-export interface KidsTopicItem {
-  id: string
-  slug: string
-  title_vi: string
-  title_en: string
-  level: string
-  words: { word: string; meaning_vi: string; example_en: string; icon_key?: string }[]
-}
-
 // ---------- Tuần 13 – Lượt 2: Báo cáo điểm cần luyện, Thư tuần, Bài học nhỏ (sau đăng ký) ----------
 
 export interface WeaknessItem {

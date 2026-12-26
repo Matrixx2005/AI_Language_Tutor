@@ -34,7 +34,6 @@ describe('Tuần 12B — Luồng thử lại, 5 dạng bài mới & Phiên 5 câ
     vi.spyOn(api, 'nextExercise').mockResolvedValue(ex)
     vi.spyOn(api, 'dashboard').mockResolvedValue({ mastery: [], done_today: 0, daily_goal: 5 } as never)
     vi.spyOn(api, 'learnRecommendations').mockResolvedValue({ level: 'A1', recommendations: [], lesson_statuses: {} })
-    vi.spyOn(api, 'listKidsTopics').mockResolvedValue({ items: [] })
     vi.spyOn(api, 'todayPlan').mockRejectedValue(new Error('skip'))
     clearLanguageCache()
     vi.spyOn(api, 'getMyProfile').mockResolvedValue({ language_code: 'en' } as never)
