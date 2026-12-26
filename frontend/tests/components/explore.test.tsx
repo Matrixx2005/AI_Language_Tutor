@@ -24,7 +24,7 @@ beforeEach(() => {
   vi.spyOn(api, 'getLanguage').mockResolvedValue({ levels: [{ code: 'A1' }, { code: 'A2' }], error_types: [], lessons: [
     { document_id: 'a1-be', title: 'Động từ to be', level: 'A1' }, { document_id: 'a2-past', title: 'Quá khứ đơn', level: 'A2' }] } as never)
   vi.spyOn(api, 'getFeatures').mockResolvedValue({ teacher: true } as never)
-  vi.spyOn(api, 'vocabHome').mockResolvedValue({ summary: { total_started: 5, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 5 }, recent_due: 0, hard: 0, sets: [{ id: 'travel', kind: 'topic' }, { id: 'kids-animals', title_vi: 'Con vật', kind: 'kids', icon: 'cat', level: 'A1', total: 15, started: 3, mastered: 0, percent: 4 }, { id: 'kids-family', title_vi: 'Gia đình', kind: 'kids', icon: 'family', level: 'A1', total: 15, started: 0, mastered: 0, percent: 0 }] } as never)
+  vi.spyOn(api, 'vocabHome').mockResolvedValue({ summary: { total_started: 5, mastered: 0, due_today: 0, daily_new_limit: 5, new_today: 5 }, recent_due: 0, hard: 0, sets: [{ id: 'travel', title_vi: 'Du lịch', kind: 'topic', icon: 'plane', level: 'A1–B1', total: 30, started: 0, mastered: 0, percent: 0 }, { id: 'kids-animals', title_vi: 'Con vật', kind: 'kids', icon: 'cat', level: 'A1', total: 15, started: 3, mastered: 0, percent: 4 }, { id: 'kids-family', title_vi: 'Gia đình', kind: 'kids', icon: 'family', level: 'A1', total: 15, started: 0, mastered: 0, percent: 0 }] } as never)
   vi.spyOn(api, 'dictationNext').mockResolvedValue({ pair_id: 'p1' } as never)
   vi.spyOn(api, 'listPacks').mockResolvedValue([{ id: 'pack-1' }] as never)
   vi.spyOn(api, 'listExams').mockResolvedValue([{ paper_id: 'p1' }] as never)
@@ -92,8 +92,12 @@ describe('Khám phá', () => {
     expect(within(tile('exams')).getByText('Đề A1, A2, B1 — tự chọn trình độ.')).toBeTruthy()
   })
 
-  it('người lớn không thấy chủ đề cho bé dù API có trả; gợi ý có tên bài và lý do', async () => {
+  it('người lớn thấy Từ vựng theo chủ đề, không thấy chủ đề cho bé dù API có trả; gợi ý có tên bài và lý do', async () => {
+    vi.mocked(api.getMyProfile).mockResolvedValue({ age_group: 'adult' } as never)
     show()
+    const topics = await screen.findByRole('region', { name: COPY.VOCAB_TOPICS_HEADING })
+    expect(within(topics).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/vocab/sets/travel'])
+    expect(topics.textContent).toContain('30 từ · A1–B1')
     const box = await screen.findByRole('region', { name: COPY.RECOMMENDED_HEADING })
     expect(within(box).getByText('Động từ to be')).toBeTruthy()
     expect(within(box).getByText('Bài nền tảng.')).toBeTruthy()
@@ -123,6 +127,7 @@ describe('Khám phá', () => {
     vi.mocked(api.getMyProfile).mockResolvedValue({ age_group: 'child' } as never)
     show()
     const box = await screen.findByRole('region', { name: COPY.KIDS_TOPICS_HEADING })
+    expect(screen.queryByText(COPY.VOCAB_TOPICS_HEADING)).toBeNull()
     const links = within(box).getAllByRole('link')
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['/vocab/sets/kids-animals', '/vocab/sets/kids-family'])  // chỉ bộ thiếu nhi, bấm được
     expect(links[0].textContent).toContain('Con vật')

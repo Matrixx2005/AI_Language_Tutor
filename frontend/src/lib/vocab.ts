@@ -19,6 +19,26 @@ export function groupSets(sets: VocabSetSummary[]): { title: string; sets: Vocab
   return [...new Set(sets.map((s) => s.kind))].map((kind) => ({ title: GROUP_TITLES[kind], sets: sets.filter((s) => s.kind === kind) }))
 }
 
+/** Mỗi viên gạch ở trang bộ từ là 5 từ đã học (viên cuối có thể ít hơn). */
+export function wallBricks(total: number, started: number): { bricks: number; built: number } {
+  const bricks = Math.ceil(total / LEARN_BATCH)
+  return { bricks, built: started >= total ? bricks : Math.floor(started / LEARN_BATCH) }
+}
+
+/** Bộ đang học dở để mời học tiếp: đã học nhiều từ nhất mà chưa hết; không có thì null. */
+export function setInProgress(sets: VocabSetSummary[]): VocabSetSummary | null {
+  const open = sets.filter((s) => (s.kind === 'topic' || s.kind === 'kids') && s.started > 0 && s.started < s.total)
+  return open.sort((a, b) => b.started - a.started)[0] ?? null
+}
+
+const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim()
+
+/** Tìm theo từ tiếng Anh hoặc nghĩa tiếng Việt, gõ không dấu cũng được. */
+export function searchWords(words: VocabWordRow[], query: string): VocabWordRow[] {
+  const q = plain(query)
+  return q ? words.filter((w) => plain(w.word).includes(q) || plain(w.meaning_vi).includes(q)) : words
+}
+
 export type WordFilter = 'all' | 'learning' | 'mastered' | 'hard' | 'own'
 
 export function filterWords(words: VocabWordRow[], filter: WordFilter): VocabWordRow[] {

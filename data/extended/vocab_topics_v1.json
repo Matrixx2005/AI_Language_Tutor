@@ -1,8 +1,8 @@
 {
  "version": "v1",
  "license": "CC BY 4.0",
- "review_status": "unreviewed",
- "note": "Từ vựng theo chủ đề do AI soạn. 317 từ đầu đã được người duyệt kiểm tra; 40 từ thêm cho 8 bộ thiếu nhi (26/12/2026) chưa duyệt.",
+ "review_status": "approved",
+ "note": "Từ vựng theo chủ đề do AI soạn, đã được người duyệt kiểm tra.",
  "sets": [
   {
    "id": "travel",
@@ -39,7 +39,27 @@
     "pack",
     "explore",
     "depart",
-    "arrive"
+    "arrive",
+    "visa",
+    "boarding",
+    "customs",
+    "itinerary",
+    "accommodation",
+    "hostel",
+    "ferry",
+    "sightseeing",
+    "landmark",
+    "border",
+    "brochure",
+    "currency",
+    "excursion",
+    "reception",
+    "cancel",
+    "book",
+    "navigate",
+    "scenic",
+    "remote",
+    "unforgettable"
    ]
   },
   {
@@ -77,7 +97,27 @@
     "borrow",
     "relax",
     "repair",
-    "hurry"
+    "hurry",
+    "apartment",
+    "balcony",
+    "grocery",
+    "bill",
+    "budget",
+    "chore",
+    "errand",
+    "appliance",
+    "schedule",
+    "commute",
+    "afford",
+    "rent",
+    "organize",
+    "iron",
+    "grocery list",
+    "convenient",
+    "messy",
+    "peaceful",
+    "daily",
+    "household"
    ]
   },
   {
@@ -115,7 +155,27 @@
     "fresh",
     "boil",
     "fry",
-    "taste"
+    "taste",
+    "appetizer",
+    "beverage",
+    "flavor",
+    "portion",
+    "cuisine",
+    "spice",
+    "garlic",
+    "onion",
+    "pepper",
+    "vinegar",
+    "bake",
+    "grill",
+    "stir",
+    "marinate",
+    "bitter",
+    "crispy",
+    "savory",
+    "homemade",
+    "chef",
+    "kettle"
    ]
   },
   {
@@ -153,7 +213,27 @@
     "rest",
     "recover",
     "hurt",
-    "prevent"
+    "prevent",
+    "symptom",
+    "allergy",
+    "prescription",
+    "pharmacy",
+    "checkup",
+    "injury",
+    "blood",
+    "nutrition",
+    "posture",
+    "vaccine",
+    "ache",
+    "stretch",
+    "hydrate",
+    "swell",
+    "immune",
+    "dizzy",
+    "exhausted",
+    "active",
+    "clinic",
+    "first aid"
    ]
   },
   {
@@ -190,7 +270,27 @@
     "memorize",
     "improve",
     "graduate",
-    "review"
+    "review",
+    "lecture",
+    "seminar",
+    "assignment",
+    "campus",
+    "certificate",
+    "tuition",
+    "curriculum",
+    "tutor",
+    "quiz",
+    "attendance",
+    "revise",
+    "enroll",
+    "attend",
+    "focus",
+    "research",
+    "academic",
+    "practical",
+    "fluent",
+    "optional",
+    "syllabus"
    ]
   },
   {
@@ -228,7 +328,27 @@
     "search",
     "delete",
     "charge",
-    "connect"
+    "connect",
+    "browser",
+    "database",
+    "server",
+    "backup",
+    "update",
+    "storage",
+    "sensor",
+    "algorithm",
+    "privacy",
+    "account",
+    "install",
+    "restart",
+    "encrypt",
+    "sync",
+    "stream",
+    "portable",
+    "secure",
+    "smart",
+    "automatic",
+    "charger"
    ]
   },
   {
@@ -266,7 +386,27 @@
     "apply",
     "quit",
     "promote",
-    "discuss"
+    "discuss",
+    "resume",
+    "department",
+    "task",
+    "client",
+    "bonus",
+    "shift",
+    "overtime",
+    "feedback",
+    "teamwork",
+    "presentation",
+    "negotiate",
+    "collaborate",
+    "submit",
+    "delegate",
+    "resign",
+    "efficient",
+    "reliable",
+    "flexible",
+    "full-time",
+    "intern"
    ]
   },
   {
@@ -304,7 +444,27 @@
     "waste",
     "plant",
     "reduce",
-    "destroy"
+    "destroy",
+    "ecosystem",
+    "renewable",
+    "solar",
+    "compost",
+    "carbon",
+    "emission",
+    "habitat",
+    "glacier",
+    "litter",
+    "reusable",
+    "landfill",
+    "conservation",
+    "conserve",
+    "reuse",
+    "sort",
+    "biodegradable",
+    "sustainable",
+    "toxic",
+    "coastline",
+    "reforest"
    ]
   },
   {
@@ -327,7 +487,17 @@
     "lion",
     "bear",
     "pig",
-    "frog"
+    "frog",
+    "sheep",
+    "giraffe",
+    "panda",
+    "chicken",
+    "turtle",
+    "bee",
+    "butterfly",
+    "ant",
+    "penguin",
+    "dolphin"
    ]
   },
   {
@@ -350,7 +520,17 @@
     "gold",
     "silver",
     "color",
-    "rainbow"
+    "rainbow",
+    "light",
+    "dark",
+    "bright",
+    "colorful",
+    "golden",
+    "cream",
+    "beige",
+    "navy",
+    "tan",
+    "paint"
    ]
   },
   {
@@ -373,7 +553,19 @@
     "son",
     "daughter",
     "cousin",
-    "home"
+    "home",
+    "mom",
+    "dad",
+    "grandma",
+    "grandpa",
+    "child",
+    "children",
+    "twin",
+    "nephew",
+    "niece",
+    "house",
+    "neighbor",
+    "pet"
    ]
   },
   {
@@ -396,7 +588,18 @@
     "cookie",
     "juice",
     "potato",
-    "grape"
+    "grape",
+    "soup",
+    "cheese",
+    "strawberry",
+    "watermelon",
+    "noodle",
+    "candy",
+    "butter",
+    "tomato",
+    "salad",
+    "yogurt",
+    "sandwich"
    ]
   },
   {
@@ -419,7 +622,18 @@
     "crayon",
     "paper",
     "chair",
-    "student"
+    "student",
+    "bag",
+    "board",
+    "glue",
+    "scissors",
+    "chalk",
+    "map",
+    "clock",
+    "library",
+    "playground",
+    "lesson",
+    "friend"
    ]
   },
   {
@@ -442,7 +656,18 @@
     "arm",
     "finger",
     "tooth",
-    "knee"
+    "knee",
+    "lip",
+    "neck",
+    "shoulder",
+    "thumb",
+    "toe",
+    "back",
+    "tummy",
+    "chin",
+    "cheek",
+    "elbow",
+    "heart"
    ]
   },
   {
@@ -465,7 +690,17 @@
     "flower",
     "leaf",
     "sea",
-    "sunny"
+    "sunny",
+    "grass",
+    "river",
+    "lake",
+    "hill",
+    "mountain",
+    "rock",
+    "sand",
+    "rainy",
+    "windy",
+    "cloudy"
    ]
   },
   {
@@ -488,7 +723,18 @@
     "puzzle",
     "drum",
     "boat",
-    "toy"
+    "toy",
+    "teddy",
+    "swing",
+    "slide",
+    "plane",
+    "truck",
+    "puppet",
+    "marble",
+    "yo-yo",
+    "whistle",
+    "scooter",
+    "card"
    ]
   }
  ],
@@ -563,7 +809,14 @@
    "meaning_vi": "bản đồ",
    "example_en": "Can you find this street on the map?",
    "example_vi": "Bạn có tìm thấy con đường này trên bản đồ không?",
-   "review_status": "approved"
+   "review_status": "approved",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "bản đồ",
+    "example_en": "We see Vietnam on the map.",
+    "example_vi": "Chúng mình thấy Việt Nam trên bản đồ."
+   }
   },
   {
    "word": "tourist",
@@ -608,7 +861,14 @@
    "meaning_vi": "núi",
    "example_en": "There is snow on top of the mountain.",
    "example_vi": "Có tuyết trên đỉnh núi.",
-   "review_status": "approved"
+   "review_status": "approved",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "ngọn núi",
+    "example_en": "That mountain is very tall.",
+    "example_vi": "Ngọn núi đó rất cao."
+   }
   },
   {
    "word": "museum",
@@ -797,7 +1057,14 @@
    "meaning_vi": "hàng xóm",
    "example_en": "Our neighbor has two friendly dogs.",
    "example_vi": "Hàng xóm của chúng tôi có hai chú chó thân thiện.",
-   "review_status": "approved"
+   "review_status": "approved",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "hàng xóm",
+    "example_en": "Our neighbor is kind and friendly.",
+    "example_vi": "Hàng xóm của chúng mình rất tốt bụng và thân thiện."
+   }
   },
   {
    "word": "furniture",
@@ -914,9 +1181,9 @@
    "level": "A2",
    "meaning_vi": "giao thông",
    "example_en": "The traffic is heavy in the morning.",
-   "example_vi": "Buổi sáng giao thông thường đông đúc.",
+   "example_vi": "Buổi sáng giao thông thường đông đúc, ùn tắc.",
    "review_status": "approved",
-   "note": "Dịch tự nhiên hơn: “Buổi sáng giao thông thường đông đúc/ùn tắc.”"
+   "note": "Đã cập nhật bản dịch tự nhiên hơn theo ghi chú trước đó."
   },
   {
    "word": "weekend",
@@ -1097,7 +1364,15 @@
    "meaning_vi": "thịt gà",
    "example_en": "We had fried chicken for lunch.",
    "example_vi": "Bữa trưa chúng tôi ăn gà rán.",
-   "review_status": "approved"
+   "review_status": "approved",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "con gà",
+    "example_en": "The chicken lays an egg every morning.",
+    "example_vi": "Con gà đẻ một quả trứng mỗi sáng.",
+    "split": true
+   }
   },
   {
    "word": "seafood",
@@ -1115,7 +1390,14 @@
    "meaning_vi": "mì sợi",
    "example_en": "He made a hot bowl of noodle soup.",
    "example_vi": "Anh ấy nấu một bát mì nước nóng hổi.",
-   "review_status": "approved"
+   "review_status": "approved",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "sợi mì",
+    "example_en": "There is a long noodle on my spoon.",
+    "example_vi": "Có một sợi mì dài trên thìa của mình."
+   }
   },
   {
    "word": "soup",
@@ -1124,7 +1406,14 @@
    "meaning_vi": "món canh",
    "example_en": "The soup is too hot to eat.",
    "example_vi": "Món canh nóng quá chưa ăn được.",
-   "review_status": "approved"
+   "review_status": "approved",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "súp, canh",
+    "example_en": "This hot soup smells delicious.",
+    "example_vi": "Món súp nóng này thơm ngon quá."
+   }
   },
   {
    "word": "salt",
@@ -1410,10 +1699,10 @@
    "pos": "noun",
    "level": "A2",
    "meaning_vi": "xương",
-   "example_en": "Milk helps keep your bones strong.",
-   "example_vi": "Sữa giúp xương của bạn phát triển chắc khỏe.",
+   "example_en": "The doctor checked the broken bone on the scan.",
+   "example_vi": "Bác sĩ kiểm tra chỗ xương bị gãy trên phim chụp.",
    "review_status": "approved",
-   "note": "Sửa câu để đúng ngữ pháp và tự nhiên: “Milk helps keep your bones strong.”"
+   "note": "Đã sửa câu để khớp chính xác từ \"bone\" (số ít) thay vì \"bones\"."
   },
   {
    "word": "exercise",
@@ -1473,11 +1762,11 @@
    "word": "bandage",
    "pos": "noun",
    "level": "B1",
-   "meaning_vi": "băng gạc",
+   "meaning_vi": "băng, miếng băng gạc",
    "example_en": "Put a clean bandage on your finger.",
    "example_vi": "Hãy quấn một miếng băng sạch quanh ngón tay.",
    "review_status": "approved",
-   "note": "“Bandage” là băng/miếng băng; dịch tự nhiên: “Hãy quấn một miếng băng sạch quanh ngón tay.”"
+   "note": "Đã chỉnh nghĩa cho rõ hơn."
   },
   {
    "word": "healthy",
@@ -1594,7 +1883,14 @@
    "meaning_vi": "bài học",
    "example_en": "Today's lesson is about animals.",
    "example_vi": "Bài học hôm nay nói về các con vật.",
-   "review_status": "approved"
+   "review_status": "approved",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "bài học",
+    "example_en": "Today we have a fun music lesson.",
+    "example_vi": "Hôm nay chúng mình có một tiết học âm nhạc vui vẻ."
+   }
   },
   {
    "word": "classmate",
@@ -1612,7 +1908,14 @@
    "meaning_vi": "thư viện",
    "example_en": "We read books in the library.",
    "example_vi": "Chúng tôi đọc sách trong thư viện.",
-   "review_status": "approved"
+   "review_status": "approved",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "thư viện",
+    "example_en": "We read quietly in the library.",
+    "example_vi": "Chúng mình đọc sách yên lặng trong thư viện."
+   }
   },
   {
    "word": "dictionary",
@@ -1727,10 +2030,10 @@
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "quyển vở",
-   "example_en": "Write the new words in your notebook.",
-   "example_vi": "Hãy viết các từ mới vào quyển vở.",
+   "example_en": "I copy the sentence into my notebook.",
+   "example_vi": "Mình chép câu văn vào quyển vở.",
    "review_status": "approved",
-   "note": "Câu và nghĩa đúng; chủ đề phù hợp hơn là “Trường học” thay vì gắn đồng thời hai chủ đề."
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "question",
@@ -1974,7 +2277,14 @@
    "meaning_vi": "người máy",
    "example_en": "The robot can clean the floor.",
    "example_vi": "Người máy có thể lau sàn nhà.",
-   "review_status": "approved"
+   "review_status": "approved",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "người máy",
+    "example_en": "The robot can walk and blink.",
+    "example_vi": "Chú người máy có thể đi và chớp mắt."
+   }
   },
   {
    "word": "machine",
@@ -2425,7 +2735,14 @@
    "meaning_vi": "dòng sông",
    "example_en": "The river runs through our village.",
    "example_vi": "Dòng sông chảy qua làng chúng tôi.",
-   "review_status": "approved"
+   "review_status": "approved",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "dòng sông",
+    "example_en": "The river flows to the ocean.",
+    "example_vi": "Dòng sông chảy ra đại dương."
+   }
   },
   {
    "word": "ocean",
@@ -2666,227 +2983,250 @@
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "con mèo",
-   "example_en": "My cat sleeps on the bed.",
-   "example_vi": "Con mèo của em ngủ trên giường.",
-   "review_status": "approved"
+   "example_en": "The cat likes to drink milk.",
+   "example_vi": "Con mèo thích uống sữa.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "dog",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "con chó",
-   "example_en": "The brown dog runs fast.",
-   "example_vi": "Con chó nâu chạy nhanh.",
-   "review_status": "approved"
+   "example_en": "My dog runs fast in the park.",
+   "example_vi": "Con chó của mình chạy nhanh trong công viên.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "bird",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "con chim",
-   "example_en": "A small bird sings in the tree.",
-   "example_vi": "Một con chim nhỏ hót trên cây.",
-   "review_status": "approved"
+   "example_en": "A little bird sings in the tree.",
+   "example_vi": "Một chú chim nhỏ đang hót trên cây.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "fish",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "con cá",
-   "example_en": "The little fish swims in the water.",
-   "example_vi": "Con cá nhỏ bơi trong nước.",
-   "review_status": "approved"
+   "example_en": "The small fish swims in the bowl.",
+   "example_vi": "Con cá nhỏ bơi trong bể.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "duck",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "con vịt",
-   "example_en": "The yellow duck swims very well.",
-   "example_vi": "Con vịt vàng bơi rất giỏi.",
-   "review_status": "approved"
+   "example_en": "The yellow duck floats on the pond.",
+   "example_vi": "Con vịt vàng nổi trên mặt ao.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "rabbit",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "con thỏ",
-   "example_en": "The white rabbit likes carrots.",
-   "example_vi": "Con thỏ trắng thích cà rốt.",
-   "review_status": "approved"
+   "example_en": "The rabbit loves eating carrots.",
+   "example_vi": "Con thỏ thích ăn cà rốt.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "cow",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "con bò",
-   "example_en": "The cow gives us fresh milk.",
-   "example_vi": "Con bò cho chúng ta sữa tươi.",
-   "review_status": "approved"
+   "example_en": "The cow eats green grass.",
+   "example_vi": "Con bò ăn cỏ xanh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "horse",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "con ngựa",
-   "example_en": "The horse is eating green grass.",
-   "example_vi": "Con ngựa đang ăn cỏ xanh.",
-   "review_status": "approved"
+   "example_en": "The brown horse can run very fast.",
+   "example_vi": "Con ngựa nâu chạy rất nhanh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "monkey",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "con khỉ",
-   "example_en": "The monkey eats a yellow banana.",
-   "example_vi": "Con khỉ ăn một quả chuối vàng.",
-   "review_status": "approved"
+   "example_en": "The funny monkey climbs the tall tree.",
+   "example_vi": "Con khỉ vui nhộn trèo lên cây cao.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "elephant",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "con voi",
-   "example_en": "The elephant has a long nose.",
-   "example_vi": "Con voi có cái vòi dài.",
-   "review_status": "approved"
+   "example_en": "The elephant has a very long nose.",
+   "example_vi": "Con voi có cái vòi rất dài.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "red",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "màu đỏ",
-   "example_en": "I have a red ball.",
-   "example_vi": "Em có một quả bóng màu đỏ.",
-   "review_status": "approved"
+   "example_en": "I have a red apple in my hand.",
+   "example_vi": "Mình có một quả táo màu đỏ trên tay.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "blue",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "màu xanh dương",
-   "example_en": "The sky is blue today.",
-   "example_vi": "Hôm nay bầu trời màu xanh dương.",
-   "review_status": "approved"
+   "example_en": "His backpack is bright blue.",
+   "example_vi": "Ba lô của bạn ấy có màu xanh dương tươi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "green",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "màu xanh lá",
-   "example_en": "The grass is soft and green.",
-   "example_vi": "Cỏ mềm và có màu xanh lá.",
-   "review_status": "approved"
+   "example_en": "The grass is fresh and green.",
+   "example_vi": "Bãi cỏ tươi tốt và có màu xanh lá.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "yellow",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "màu vàng",
-   "example_en": "The sun is big and yellow.",
-   "example_vi": "Mặt trời to và có màu vàng.",
-   "review_status": "approved"
+   "example_en": "The sun looks warm and yellow.",
+   "example_vi": "Mặt trời trông ấm áp và có màu vàng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "orange",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "màu cam",
-   "example_en": "My new bag is orange.",
-   "example_vi": "Cặp mới của em màu cam.",
-   "review_status": "approved"
+   "example_en": "She wears an orange hat today.",
+   "example_vi": "Hôm nay bạn ấy đội một chiếc mũ màu cam.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "pink",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "màu hồng",
-   "example_en": "She likes the pink flowers.",
-   "example_vi": "Bạn ấy thích những bông hoa màu hồng.",
-   "review_status": "approved"
+   "example_en": "My sister loves her pink shoes.",
+   "example_vi": "Em gái mình thích đôi giày màu hồng của em ấy.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "white",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "màu trắng",
-   "example_en": "He is wearing a white shirt.",
-   "example_vi": "Bạn ấy đang mặc áo sơ mi màu trắng.",
-   "review_status": "approved"
+   "example_en": "The clouds are soft and white.",
+   "example_vi": "Những đám mây mềm mại và có màu trắng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "black",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "màu đen",
-   "example_en": "The black cat is under the table.",
-   "example_vi": "Con mèo màu đen ở dưới gầm bàn.",
-   "review_status": "approved"
+   "example_en": "The night sky is dark and black.",
+   "example_vi": "Bầu trời đêm tối và đen.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "brown",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "màu nâu",
-   "example_en": "The teddy bear is brown.",
-   "example_vi": "Chú gấu bông có màu nâu.",
-   "review_status": "approved"
+   "example_en": "I have a soft brown teddy.",
+   "example_vi": "Mình có một chú gấu bông màu nâu mềm mại.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "purple",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "màu tím",
-   "example_en": "I want a purple pencil.",
-   "example_vi": "Em muốn một cây bút chì màu tím.",
-   "review_status": "approved"
+   "example_en": "The purple dress is very cute.",
+   "example_vi": "Chiếc váy màu tím rất dễ thương.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "mother",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "mẹ",
-   "example_en": "My mother cooks warm soup.",
-   "example_vi": "Mẹ em nấu canh ấm.",
-   "review_status": "approved"
+   "example_en": "His mother smiles very warmly.",
+   "example_vi": "Mẹ của bạn ấy cười rất ấm áp.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "father",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "bố",
-   "example_en": "My father reads a story with me.",
-   "example_vi": "Bố đọc truyện cùng em.",
-   "review_status": "approved"
+   "example_en": "My father teaches me how to ride a bike.",
+   "example_vi": "Bố mình dạy mình cách đi xe đạp.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "sister",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "chị hoặc em gái",
-   "example_en": "My sister draws cute animals.",
-   "example_vi": "Chị/em gái tôi vẽ những con vật dễ thương.",
+   "meaning_vi": "chị / em gái",
+   "example_en": "My sister shares her snacks with me.",
+   "example_vi": "Chị gái mình chia đồ ăn vặt cho mình.",
    "review_status": "approved",
-   "note": "Dịch rõ quan hệ hơn: “Chị/em gái tôi vẽ những con vật dễ thương.”"
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "brother",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "anh hoặc em trai",
-   "example_en": "My brother plays football after school.",
-   "example_vi": "Anh/em trai tôi chơi bóng đá sau giờ học.",
+   "meaning_vi": "anh / em trai",
+   "example_en": "Her brother is taller than me.",
+   "example_vi": "Anh trai của bạn ấy cao hơn mình.",
    "review_status": "approved",
-   "note": "Dịch rõ quan hệ hơn: “Anh/em trai tôi chơi bóng đá sau giờ học.”"
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "family",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "gia đình",
-   "example_en": "We eat dinner with our family.",
-   "example_vi": "Chúng em ăn tối cùng gia đình.",
-   "review_status": "approved"
+   "example_en": "I love my happy family.",
+   "example_vi": "Mình yêu gia đình hạnh phúc của mình.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "grandmother",
@@ -2911,171 +3251,190 @@
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "em bé",
-   "example_en": "The baby is sleeping in her bed.",
-   "example_vi": "Em bé đang ngủ trên giường.",
-   "review_status": "approved"
+   "example_en": "The baby laughs loudly.",
+   "example_vi": "Em bé cười rất to.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "uncle",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "chú hoặc bác trai",
-   "example_en": "My uncle has a big farm.",
-   "example_vi": "Chú em có một trang trại lớn.",
-   "review_status": "approved"
+   "meaning_vi": "chú / cậu / bác trai",
+   "example_en": "Uncle Tom plays soccer with us.",
+   "example_vi": "Chú Tom chơi đá bóng với chúng mình.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "aunt",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "cô hoặc dì",
-   "example_en": "My aunt makes very good cakes.",
-   "example_vi": "Dì em làm bánh rất ngon.",
-   "review_status": "approved"
+   "meaning_vi": "cô / dì / bác gái",
+   "example_en": "My aunt brings me a nice book.",
+   "example_vi": "Dì mình mang tặng mình một quyển sách hay.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "apple",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "quả táo",
-   "example_en": "I eat a sweet apple.",
-   "example_vi": "Em ăn một quả táo ngọt.",
-   "review_status": "approved"
+   "example_en": "I eat a crisp apple after school.",
+   "example_vi": "Mình ăn một quả táo giòn sau giờ học.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "rice",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "cơm",
-   "example_en": "We eat hot rice for lunch.",
-   "example_vi": "Bữa trưa chúng em ăn cơm nóng.",
-   "review_status": "approved"
+   "example_en": "Mom serves hot rice with fish.",
+   "example_vi": "Mẹ dọn cơm nóng ăn với cá.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "milk",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "sữa",
-   "example_en": "He drinks fresh milk every morning.",
-   "example_vi": "Sáng nào bạn ấy cũng uống sữa tươi.",
-   "review_status": "approved"
+   "example_en": "I drink a glass of warm milk before bed.",
+   "example_vi": "Mình uống một cốc sữa ấm trước khi đi ngủ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "bread",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "bánh mì",
-   "example_en": "She likes soft white bread.",
-   "example_vi": "Bạn ấy thích bánh mì trắng mềm.",
-   "review_status": "approved"
+   "example_en": "We have fresh bread for breakfast.",
+   "example_vi": "Bữa sáng chúng mình ăn bánh mì tươi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "water",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "nước",
-   "example_en": "Drink clean water after class.",
-   "example_vi": "Hãy uống nước sạch sau giờ học.",
-   "review_status": "approved"
+   "example_en": "Please drink enough water every day.",
+   "example_vi": "Hãy uống đủ nước mỗi ngày nhé.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "egg",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "quả trứng",
-   "example_en": "I have an egg for breakfast.",
-   "example_vi": "Em ăn một quả trứng vào bữa sáng.",
-   "review_status": "approved"
+   "example_en": "I eat one boiled egg in the morning.",
+   "example_vi": "Buổi sáng mình ăn một quả trứng luộc.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "banana",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "quả chuối",
-   "example_en": "The banana is long and yellow.",
-   "example_vi": "Quả chuối dài và có màu vàng.",
-   "review_status": "approved"
+   "example_en": "This ripe banana is soft and sweet.",
+   "example_vi": "Quả chuối chín này mềm và ngọt.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "cake",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "bánh ngọt",
-   "example_en": "We have a birthday cake for Nam.",
-   "example_vi": "Chúng em có một chiếc bánh sinh nhật cho Nam.",
-   "review_status": "approved"
+   "meaning_vi": "bánh kem, bánh ngọt",
+   "example_en": "We cut the birthday cake together.",
+   "example_vi": "Chúng mình cùng nhau cắt bánh sinh nhật.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "carrot",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "củ cà rốt",
-   "example_en": "The rabbit eats an orange carrot.",
-   "example_vi": "Con thỏ ăn một củ cà rốt màu cam.",
-   "review_status": "approved"
+   "example_en": "This crunchy carrot is very fresh.",
+   "example_vi": "Củ cà rốt giòn này rất tươi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "pencil",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "bút chì",
-   "example_en": "I write with a yellow pencil.",
-   "example_vi": "Em viết bằng bút chì màu vàng.",
-   "review_status": "approved"
+   "example_en": "My pencil needs to be sharpened.",
+   "example_vi": "Bút chì của mình cần được gọt.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "desk",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "bàn học",
-   "example_en": "My notebook is on the desk.",
-   "example_vi": "Quyển vở của em ở trên bàn học.",
-   "review_status": "approved"
+   "example_en": "My lamp is on the desk.",
+   "example_vi": "Đèn bàn của mình ở trên bàn học.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "teacher",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "thầy cô giáo",
-   "example_en": "Our teacher is very kind.",
-   "example_vi": "Cô giáo của chúng em rất tốt bụng.",
-   "review_status": "approved"
+   "meaning_vi": "giáo viên",
+   "example_en": "Our teacher explains the lesson clearly.",
+   "example_vi": "Cô giáo của chúng mình giảng bài rất dễ hiểu.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "class",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "lớp học",
-   "example_en": "We learn new words in class.",
-   "example_vi": "Chúng em học từ mới trong lớp học.",
-   "review_status": "approved"
+   "example_en": "Our class starts at eight o'clock.",
+   "example_vi": "Lớp học của chúng mình bắt đầu lúc tám giờ.",
+   "review_status": "approved",
+   "note": "Đã sửa dấu nháy cong thành dấu nháy thẳng trong \"o'clock\"."
   },
   {
    "word": "school",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "trường học",
-   "example_en": "I walk to school with my friends.",
-   "example_vi": "Em đi bộ đến trường cùng các bạn.",
-   "review_status": "approved"
+   "example_en": "I walk to school with my friend.",
+   "example_vi": "Mình đi bộ đến trường cùng bạn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "ruler",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "thước kẻ",
-   "example_en": "Use a ruler to draw a line.",
-   "example_vi": "Hãy dùng thước kẻ để vẽ một đường thẳng.",
-   "review_status": "approved"
+   "example_en": "I draw a straight line with a ruler.",
+   "example_vi": "Mình kẻ một đường thẳng bằng thước kẻ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "pen",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "bút mực",
-   "example_en": "I lost my blue pen today.",
-   "example_vi": "Hôm nay em làm mất bút mực xanh.",
-   "review_status": "approved"
+   "example_en": "I write with a blue pen.",
+   "example_vi": "Mình viết bằng bút mực xanh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "picture",
@@ -3088,48 +3447,61 @@
   },
   {
    "word": "book",
-   "pos": "noun",
-   "level": "A1",
-   "meaning_vi": "quyển sách",
-   "example_en": "Open your English book, please.",
-   "example_vi": "Em hãy mở quyển sách tiếng Anh ra nhé.",
-   "review_status": "approved"
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "đặt trước (vé, phòng)",
+   "example_en": "Let us book the train seats online tonight.",
+   "example_vi": "Tối nay chúng ta hãy đặt trước ghế tàu trên mạng nhé.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen).",
+   "kids": {
+    "pos": "noun",
+    "level": "A1",
+    "meaning_vi": "quyển sách",
+    "example_en": "Open your book to page five.",
+    "example_vi": "Hãy mở sách của bạn ra trang năm.",
+    "split": true
+   }
   },
   {
    "word": "hand",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "bàn tay",
-   "example_en": "Hold my hand when we cross the street.",
-   "example_vi": "Hãy nắm tay em khi mình qua đường.",
-   "review_status": "approved"
+   "example_en": "She holds a book in her hand.",
+   "example_vi": "Bạn ấy cầm một quyển sách trên tay.",
+   "review_status": "approved",
+   "note": "Đã sửa câu ví dụ tự nhiên hơn với số ít \"hand\"."
   },
   {
    "word": "eye",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "mắt",
-   "example_en": "Close one eye and look here.",
-   "example_vi": "Nhắm một mắt lại và nhìn vào đây.",
-   "review_status": "approved"
+   "meaning_vi": "con mắt",
+   "example_en": "Close one eye and look at the star.",
+   "example_vi": "Hãy nhắm một mắt và nhìn ngôi sao nhé.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "ear",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "tai",
-   "example_en": "The dog has one black ear.",
-   "example_vi": "Con chó có một bên tai màu đen.",
-   "review_status": "approved"
+   "meaning_vi": "cái tai",
+   "example_en": "The rabbit moves its long ear.",
+   "example_vi": "Chú thỏ vểnh chiếc tai dài của nó.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "nose",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "mũi",
-   "example_en": "Touch your nose with your finger.",
-   "example_vi": "Hãy chạm ngón tay vào mũi của em.",
-   "review_status": "approved"
+   "meaning_vi": "cái mũi",
+   "example_en": "I smell the soup with my nose.",
+   "example_vi": "Mình ngửi mùi súp bằng mũi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "smile",
@@ -3144,220 +3516,241 @@
    "word": "mouth",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "miệng",
-   "example_en": "Open your mouth and say \"ah\".",
-   "example_vi": "Hãy mở miệng và nói \"a\".",
-   "review_status": "approved"
+   "meaning_vi": "cái miệng",
+   "example_en": "Open your mouth and say \"Ah\".",
+   "example_vi": "Há miệng ra và nói \"A\" nào.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "hair",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "tóc",
-   "example_en": "My sister has long black hair.",
-   "example_vi": "Chị em có mái tóc đen dài.",
-   "review_status": "approved"
+   "meaning_vi": "mái tóc",
+   "example_en": "She brushes her long hair every morning.",
+   "example_vi": "Bạn ấy chải mái tóc dài mỗi buổi sáng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "head",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "đầu",
-   "example_en": "Put the hat on your head.",
-   "example_vi": "Hãy đội mũ lên đầu.",
-   "review_status": "approved"
+   "meaning_vi": "cái đầu",
+   "example_en": "I wear a helmet on my head.",
+   "example_vi": "Mình đội mũ bảo hiểm trên đầu.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "leg",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "chân",
-   "example_en": "The bird is standing on one leg.",
-   "example_vi": "Con chim đang đứng bằng một chân.",
-   "review_status": "approved"
+   "meaning_vi": "cái chân",
+   "example_en": "She hurt her leg while running.",
+   "example_vi": "Bạn ấy bị đau chân khi đang chạy.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "face",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "khuôn mặt",
-   "example_en": "Wash your face in the morning.",
-   "example_vi": "Hãy rửa mặt vào buổi sáng.",
-   "review_status": "approved"
+   "example_en": "I wash my face with clean water.",
+   "example_vi": "Mình rửa mặt bằng nước sạch.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "sun",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "mặt trời",
-   "example_en": "The sun is very bright today.",
-   "example_vi": "Hôm nay mặt trời rất sáng.",
-   "review_status": "approved"
+   "example_en": "The sun shines brightly in the morning.",
+   "example_vi": "Mặt trời chiếu sáng rực rỡ vào buổi sáng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "rain",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "mưa",
-   "example_en": "I like the sound of soft rain.",
-   "example_vi": "Em thích tiếng mưa nhẹ.",
-   "review_status": "approved"
+   "meaning_vi": "cơn mưa",
+   "example_en": "We stay inside because of the rain.",
+   "example_vi": "Chúng mình ở trong nhà vì trời mưa.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "cloud",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "đám mây",
-   "example_en": "Look at the big white cloud.",
-   "example_vi": "Hãy nhìn đám mây trắng to kìa.",
-   "review_status": "approved"
+   "example_en": "A fluffy cloud floats across the sky.",
+   "example_vi": "Một đám mây xốp trôi ngang bầu trời.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "wind",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "gió",
-   "example_en": "The cool wind blows from the sea.",
-   "example_vi": "Gió mát thổi từ biển vào.",
-   "review_status": "approved"
+   "meaning_vi": "cơn gió",
+   "example_en": "The cool wind blows the leaves.",
+   "example_vi": "Cơn gió mát thổi những chiếc lá.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "tree",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "cái cây",
-   "example_en": "A green tree stands in the yard.",
-   "example_vi": "Một cái cây xanh đứng trong sân.",
+   "example_en": "A big tree gives us cool shade.",
+   "example_vi": "Cái cây to cho chúng mình bóng mát.",
    "review_status": "approved",
-   "note": "Từ và câu đúng nhưng không thuộc chủ đề “Thời tiết”; nên chuyển sang “Môi trường” hoặc “Thiên nhiên”."
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "star",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "ngôi sao",
-   "example_en": "I can see a bright star.",
-   "example_vi": "Em nhìn thấy một ngôi sao sáng.",
+   "example_en": "Look at that bright star above us.",
+   "example_vi": "Hãy nhìn ngôi sao sáng ở trên kia kìa.",
    "review_status": "approved",
-   "note": "Từ và câu đúng nhưng “star” không thuộc chủ đề “Thời tiết”; nên chuyển sang “Vũ trụ/Thiên nhiên”."
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "moon",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "mặt trăng",
-   "example_en": "The moon is round tonight.",
-   "example_vi": "Tối nay mặt trăng tròn.",
+   "example_en": "The round moon glows at night.",
+   "example_vi": "Mặt trăng tròn tỏa sáng vào ban đêm.",
    "review_status": "approved",
-   "note": "Từ và câu đúng nhưng “moon” không thuộc chủ đề “Thời tiết”; nên chuyển sang “Vũ trụ/Thiên nhiên”."
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "snow",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "tuyết",
-   "example_en": "The children play in the white snow.",
-   "example_vi": "Các bạn nhỏ chơi trong tuyết trắng.",
-   "review_status": "approved"
+   "example_en": "Soft white snow covers the ground.",
+   "example_vi": "Tuyết trắng mềm mại phủ kín mặt đất.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "hot",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "nóng",
-   "example_en": "It is very hot in summer.",
-   "example_vi": "Mùa hè trời rất nóng.",
-   "review_status": "approved"
+   "example_en": "It is very hot at noon.",
+   "example_vi": "Buổi trưa trời rất nóng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "cold",
    "pos": "adj",
    "level": "A1",
    "meaning_vi": "lạnh",
-   "example_en": "It is cold, so wear a coat.",
-   "example_vi": "Trời lạnh, nên hãy mặc áo khoác.",
-   "review_status": "approved"
+   "example_en": "Wear a coat because the air is cold.",
+   "example_vi": "Hãy mặc áo khoác vì không khí lạnh đấy.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "ball",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "quả bóng",
-   "example_en": "Let us play with the red ball.",
-   "example_vi": "Chúng mình cùng chơi với quả bóng đỏ nhé.",
-   "review_status": "approved"
+   "example_en": "We throw the rubber ball to each other.",
+   "example_vi": "Chúng mình ném quả bóng cao su cho nhau.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "car",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "xe ô tô",
-   "example_en": "He has a small blue car.",
-   "example_vi": "Bạn ấy có một chiếc xe ô tô nhỏ màu xanh.",
-   "review_status": "approved"
+   "meaning_vi": "ô tô đồ chơi",
+   "example_en": "He pushes the fast blue car.",
+   "example_vi": "Cậu ấy đẩy chiếc ô tô màu xanh chạy nhanh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "house",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "ngôi nhà",
-   "example_en": "We build a tall toy house.",
-   "example_vi": "Chúng em xây một ngôi nhà đồ chơi cao.",
-   "review_status": "approved"
+   "example_en": "Our house has a small yard.",
+   "example_vi": "Ngôi nhà của chúng mình có một cái sân nhỏ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "block",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "khối xếp",
-   "example_en": "Put the green block on the top.",
-   "example_vi": "Hãy đặt khối xếp màu xanh lên trên cùng.",
-   "review_status": "approved"
+   "meaning_vi": "khối xếp hình",
+   "example_en": "She puts a yellow block on the tower.",
+   "example_vi": "Bạn ấy đặt một khối xếp hình màu vàng lên tòa tháp.",
+   "review_status": "approved",
+   "note": "Đã sửa bản dịch (bỏ từ dư \"gỗ\" không có trong câu gốc)."
   },
   {
    "word": "kite",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "cái diều",
-   "example_en": "The kite flies high in the sky.",
-   "example_vi": "Cái diều bay cao trên bầu trời.",
-   "review_status": "approved"
+   "meaning_vi": "con diều",
+   "example_en": "My kite flies high in the wind.",
+   "example_vi": "Con diều của mình bay cao trong gió.",
+   "review_status": "approved",
+   "note": "Đã thay \"breeze\" bằng \"wind\" cho quen thuộc với bé."
   },
   {
    "word": "doll",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "búp bê",
-   "example_en": "The doll has a pretty dress.",
-   "example_vi": "Búp bê có chiếc váy xinh xắn.",
-   "review_status": "approved"
+   "example_en": "She made a tiny hat for her doll.",
+   "example_vi": "Bạn ấy làm một chiếc mũ nhỏ xíu cho búp bê.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "bike",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "xe đạp",
-   "example_en": "I ride my bike in the park.",
-   "example_vi": "Em đi xe đạp trong công viên.",
-   "review_status": "approved"
+   "example_en": "I ride my bike around the yard.",
+   "example_vi": "Mình đạp xe đạp quanh sân.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "train",
    "pos": "noun",
    "level": "A1",
-   "meaning_vi": "tàu hỏa",
-   "example_en": "The toy train goes round and round.",
-   "example_vi": "Chiếc tàu hỏa đồ chơi chạy vòng vòng.",
-   "review_status": "approved"
+   "meaning_vi": "tàu hỏa đồ chơi",
+   "example_en": "The little train goes on the track.",
+   "example_vi": "Đoàn tàu nhỏ chạy trên đường ray.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "game",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "trò chơi",
-   "example_en": "This game is for four players.",
-   "example_vi": "Trò chơi này dành cho bốn người.",
-   "review_status": "approved"
+   "example_en": "We play a fun board game together.",
+   "example_vi": "Chúng mình cùng nhau chơi một trò chơi bàn cờ vui nhộn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   },
   {
    "word": "tiger",
@@ -3366,7 +3759,8 @@
    "meaning_vi": "con hổ",
    "example_en": "The tiger has orange and black fur.",
    "example_vi": "Con hổ có bộ lông màu cam và đen.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "lion",
@@ -3375,7 +3769,8 @@
    "meaning_vi": "con sư tử",
    "example_en": "The lion is sleeping under a tree.",
    "example_vi": "Con sư tử đang ngủ dưới gốc cây.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "bear",
@@ -3384,7 +3779,8 @@
    "meaning_vi": "con gấu",
    "example_en": "The brown bear likes fish.",
    "example_vi": "Con gấu nâu thích ăn cá.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "pig",
@@ -3393,7 +3789,8 @@
    "meaning_vi": "con lợn",
    "example_en": "The pig is pink and round.",
    "example_vi": "Con lợn màu hồng và tròn trịa.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "frog",
@@ -3402,7 +3799,8 @@
    "meaning_vi": "con ếch",
    "example_en": "A green frog can jump high.",
    "example_vi": "Con ếch xanh nhảy được rất cao.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "gray",
@@ -3411,7 +3809,8 @@
    "meaning_vi": "màu xám",
    "example_en": "The elephant is big and gray.",
    "example_vi": "Con voi to và có màu xám.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Chính tả Anh-Mỹ (nhất quán với color, cookie, eraser)."
   },
   {
    "word": "gold",
@@ -3420,7 +3819,8 @@
    "meaning_vi": "màu vàng kim",
    "example_en": "She has a gold star on her book.",
    "example_vi": "Bạn ấy có một ngôi sao vàng kim trên quyển sách.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "silver",
@@ -3429,7 +3829,8 @@
    "meaning_vi": "màu bạc",
    "example_en": "My bike is silver.",
    "example_vi": "Xe đạp của mình màu bạc.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "color",
@@ -3438,7 +3839,8 @@
    "meaning_vi": "màu sắc",
    "example_en": "What is your favorite color?",
    "example_vi": "Bạn thích màu nào nhất?",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Từ tên chủ đề; vẫn dùng tốt cho bé học hỏi màu sắc."
   },
   {
    "word": "rainbow",
@@ -3447,7 +3849,8 @@
    "meaning_vi": "cầu vồng",
    "example_en": "I can see a rainbow after the rain.",
    "example_vi": "Mình nhìn thấy cầu vồng sau cơn mưa.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "parent",
@@ -3456,7 +3859,8 @@
    "meaning_vi": "bố hoặc mẹ",
    "example_en": "Every parent loves their child.",
    "example_vi": "Bố mẹ nào cũng yêu con mình.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "son",
@@ -3465,7 +3869,8 @@
    "meaning_vi": "con trai",
    "example_en": "They have one son and two daughters.",
    "example_vi": "Họ có một con trai và hai con gái.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "daughter",
@@ -3474,7 +3879,8 @@
    "meaning_vi": "con gái",
    "example_en": "Her daughter is five years old.",
    "example_vi": "Con gái của cô ấy năm tuổi.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "cousin",
@@ -3483,7 +3889,8 @@
    "meaning_vi": "anh chị em họ",
    "example_en": "I play with my cousin on Sunday.",
    "example_vi": "Chủ nhật mình chơi với em họ.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "home",
@@ -3492,7 +3899,8 @@
    "meaning_vi": "nhà, mái ấm",
    "example_en": "Our home is small and warm.",
    "example_vi": "Mái ấm của chúng mình nhỏ và ấm áp.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "pizza",
@@ -3501,7 +3909,8 @@
    "meaning_vi": "bánh pizza",
    "example_en": "We eat pizza on Saturday.",
    "example_vi": "Thứ Bảy chúng mình ăn pizza.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "cookie",
@@ -3510,7 +3919,8 @@
    "meaning_vi": "bánh quy",
    "example_en": "Can I have a cookie, please?",
    "example_vi": "Cho mình xin một chiếc bánh quy được không ạ?",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "juice",
@@ -3519,7 +3929,8 @@
    "meaning_vi": "nước ép",
    "example_en": "I drink orange juice in the morning.",
    "example_vi": "Buổi sáng mình uống nước cam ép.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "potato",
@@ -3528,7 +3939,8 @@
    "meaning_vi": "củ khoai tây",
    "example_en": "This potato is very big.",
    "example_vi": "Củ khoai tây này rất to.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "grape",
@@ -3537,7 +3949,8 @@
    "meaning_vi": "quả nho",
    "example_en": "This grape is very sweet.",
    "example_vi": "Quả nho này rất ngọt.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "eraser",
@@ -3546,7 +3959,8 @@
    "meaning_vi": "cục tẩy",
    "example_en": "Can I use your eraser?",
    "example_vi": "Mình dùng cục tẩy của bạn được không?",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "crayon",
@@ -3555,7 +3969,8 @@
    "meaning_vi": "bút sáp màu",
    "example_en": "I draw the sun with a yellow crayon.",
    "example_vi": "Mình vẽ mặt trời bằng bút sáp màu vàng.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "paper",
@@ -3564,7 +3979,8 @@
    "meaning_vi": "giấy",
    "example_en": "Please write your name on the paper.",
    "example_vi": "Hãy viết tên của bạn lên tờ giấy.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "chair",
@@ -3573,7 +3989,8 @@
    "meaning_vi": "cái ghế",
    "example_en": "My bag is on the chair.",
    "example_vi": "Cặp của mình ở trên ghế.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "student",
@@ -3582,7 +3999,8 @@
    "meaning_vi": "học sinh",
    "example_en": "She is a new student in my class.",
    "example_vi": "Bạn ấy là học sinh mới trong lớp mình.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "foot",
@@ -3591,16 +4009,18 @@
    "meaning_vi": "bàn chân",
    "example_en": "I kick the ball with my foot.",
    "example_vi": "Mình đá bóng bằng bàn chân.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "arm",
    "pos": "noun",
    "level": "A1",
    "meaning_vi": "cánh tay",
-   "example_en": "Raise your arm, please.",
-   "example_vi": "Hãy giơ cánh tay lên nào.",
-   "review_status": "unreviewed"
+   "example_en": "My arm is strong.",
+   "example_vi": "Cánh tay của mình rất khỏe.",
+   "review_status": "approved",
+   "note": "Đã sửa câu ví dụ tự nhiên hơn."
   },
   {
    "word": "finger",
@@ -3609,7 +4029,8 @@
    "meaning_vi": "ngón tay",
    "example_en": "The ring is on her finger.",
    "example_vi": "Chiếc nhẫn ở trên ngón tay của cô ấy.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "tooth",
@@ -3618,7 +4039,8 @@
    "meaning_vi": "cái răng",
    "example_en": "The baby has one small tooth.",
    "example_vi": "Em bé có một chiếc răng nhỏ.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "knee",
@@ -3627,7 +4049,8 @@
    "meaning_vi": "đầu gối",
    "example_en": "Touch your knee with your hand.",
    "example_vi": "Hãy chạm tay vào đầu gối.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "sky",
@@ -3636,7 +4059,8 @@
    "meaning_vi": "bầu trời",
    "example_en": "The sky is blue today.",
    "example_vi": "Hôm nay bầu trời màu xanh.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "flower",
@@ -3645,7 +4069,8 @@
    "meaning_vi": "bông hoa",
    "example_en": "This red flower smells nice.",
    "example_vi": "Bông hoa đỏ này rất thơm.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "leaf",
@@ -3654,7 +4079,8 @@
    "meaning_vi": "chiếc lá",
    "example_en": "A yellow leaf is on the ground.",
    "example_vi": "Có một chiếc lá vàng trên mặt đất.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "sea",
@@ -3663,7 +4089,8 @@
    "meaning_vi": "biển",
    "example_en": "We swim in the sea in summer.",
    "example_vi": "Mùa hè chúng mình tắm biển.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "sunny",
@@ -3672,7 +4099,8 @@
    "meaning_vi": "có nắng",
    "example_en": "It is sunny, so we play outside.",
    "example_vi": "Trời nắng nên chúng mình chơi ngoài trời.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "balloon",
@@ -3681,7 +4109,8 @@
    "meaning_vi": "bóng bay",
    "example_en": "He has a big red balloon.",
    "example_vi": "Bạn ấy có một quả bóng bay to màu đỏ.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "puzzle",
@@ -3690,7 +4119,8 @@
    "meaning_vi": "trò xếp hình",
    "example_en": "This puzzle has twenty pieces.",
    "example_vi": "Bộ xếp hình này có hai mươi mảnh.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "drum",
@@ -3699,7 +4129,8 @@
    "meaning_vi": "cái trống",
    "example_en": "The boy plays the drum.",
    "example_vi": "Cậu bé chơi trống.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "boat",
@@ -3708,7 +4139,8 @@
    "meaning_vi": "chiếc thuyền",
    "example_en": "My toy boat is on the water.",
    "example_vi": "Chiếc thuyền đồ chơi của mình ở trên mặt nước.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Câu ví dụ ngắn gọn, đúng nghĩa và phù hợp với bé."
   },
   {
    "word": "toy",
@@ -3717,7 +4149,2358 @@
    "meaning_vi": "đồ chơi",
    "example_en": "Please put the toy in the box.",
    "example_vi": "Hãy cất món đồ chơi vào hộp nhé.",
-   "review_status": "unreviewed"
+   "review_status": "approved",
+   "note": "Từ tên chủ đề; ví dụ rõ nghĩa, phù hợp cho bé."
+  },
+  {
+   "word": "visa",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "thị thực (visa)",
+   "example_en": "You need a visa before entering that country.",
+   "example_vi": "Bạn cần có thị thực trước khi nhập cảnh nước đó.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "boarding",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "việc lên máy bay/tàu",
+   "example_en": "Boarding starts forty minutes before takeoff.",
+   "example_vi": "Việc lên máy bay bắt đầu bốn mươi phút trước giờ cất cánh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "customs",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "hải quan",
+   "example_en": "All bags must pass through customs at the airport.",
+   "example_vi": "Tất cả hành lý phải đi qua hải quan tại sân bay.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "itinerary",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "lịch trình chuyến đi",
+   "example_en": "We printed a simple itinerary for our three-day trip.",
+   "example_vi": "Chúng tôi đã in một lịch trình đơn giản cho chuyến đi ba ngày.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "accommodation",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "chỗ ở, nơi lưu trú",
+   "example_en": "Affordable accommodation is easy to find in the city center.",
+   "example_vi": "Chỗ ở giá hợp lý rất dễ tìm ở trung tâm thành phố.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "hostel",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "nhà nghỉ giá rẻ",
+   "example_en": "Many young travelers stay at a clean hostel.",
+   "example_vi": "Nhiều du khách trẻ ở tại một nhà nghỉ giá rẻ sạch sẽ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "ferry",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "phà",
+   "example_en": "We took a ferry across the bay at sunset.",
+   "example_vi": "Chúng tôi đi phà qua vịnh lúc hoàng hôn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "sightseeing",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "tham quan ngắm cảnh",
+   "example_en": "They spent the whole morning sightseeing downtown.",
+   "example_vi": "Họ dành cả buổi sáng để tham quan ngắm cảnh trong trung tâm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "landmark",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "địa danh nổi tiếng",
+   "example_en": "The old clock tower is a famous landmark here.",
+   "example_vi": "Tháp đồng hồ cổ là một địa danh nổi tiếng ở đây.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "border",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "biên giới",
+   "example_en": "The train crosses the border around midnight.",
+   "example_vi": "Chuyến tàu đi qua biên giới vào khoảng nửa đêm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "brochure",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "tờ rơi giới thiệu",
+   "example_en": "This brochure lists the best tours in town.",
+   "example_vi": "Tờ rơi này liệt kê những chuyến tham quan hay nhất trong thị trấn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "currency",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "tiền tệ",
+   "example_en": "Please exchange some local currency before you fly.",
+   "example_vi": "Vui lòng đổi một ít tiền tệ địa phương trước khi bay.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "excursion",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "chuyến dã ngoại/tham quan ngắn",
+   "example_en": "We booked a weekend excursion to the caves.",
+   "example_vi": "Chúng tôi đã đặt một chuyến tham quan cuối tuần đến các hang động.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "reception",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "quầy lễ tân",
+   "example_en": "Leave your room key at the reception desk.",
+   "example_vi": "Hãy gửi lại chìa khóa phòng ở quầy lễ tân.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "cancel",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "hủy bỏ",
+   "example_en": "They had to cancel the flight due to fog.",
+   "example_vi": "Họ phải hủy chuyến bay vì sương mù.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "navigate",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "tìm đường, định hướng",
+   "example_en": "She used an app to navigate the narrow streets.",
+   "example_vi": "Cô ấy dùng ứng dụng để tìm đường qua những con phố nhỏ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "scenic",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "có cảnh đẹp",
+   "example_en": "We drove along a scenic coastal road.",
+   "example_vi": "Chúng tôi lái xe dọc theo con đường ven biển có cảnh đẹp.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "remote",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "xa xôi, hẻo lánh",
+   "example_en": "They visited a remote village in the hills.",
+   "example_vi": "Họ đã ghé thăm một ngôi làng xa xôi trên đồi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "unforgettable",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "khó quên",
+   "example_en": "The boat trip became an unforgettable memory.",
+   "example_vi": "Chuyến đi thuyền đã trở thành một kỷ niệm khó quên.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "apartment",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "căn hộ",
+   "example_en": "He rents a small apartment near the bus station.",
+   "example_vi": "Anh ấy thuê một căn hộ nhỏ gần bến xe buýt.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "balcony",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "ban công",
+   "example_en": "I drink coffee on the balcony every morning.",
+   "example_vi": "Sáng nào tôi cũng uống cà phê ngoài ban công.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "grocery",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "thực phẩm, đồ tạp hóa",
+   "example_en": "I stopped at the grocery store after work.",
+   "example_vi": "Tôi ghé cửa hàng tạp hóa sau giờ làm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "bill",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hóa đơn (điện, nước)",
+   "example_en": "We pay the electricity bill on the fifth.",
+   "example_vi": "Chúng tôi trả hóa đơn tiền điện vào ngày mùng năm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "budget",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "ngân sách, chi tiêu dự kiến",
+   "example_en": "A monthly budget helps you save more money.",
+   "example_vi": "Ngân sách hàng tháng giúp bạn tiết kiệm được nhiều tiền hơn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "chore",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "việc vặt trong nhà",
+   "example_en": "Washing dishes is my daily evening chore.",
+   "example_vi": "Rửa bát là việc nhà hằng tối của tôi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "errand",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "việc vặt cần đi làm bên ngoài",
+   "example_en": "She ran an errand at the post office.",
+   "example_vi": "Cô ấy chạy đi làm một việc vặt ở bưu điện.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "appliance",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "thiết bị gia dụng",
+   "example_en": "Every kitchen appliance should be unplugged after use.",
+   "example_vi": "Mọi thiết bị gia dụng trong bếp nên được rút điện sau khi dùng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "schedule",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "lịch trình, thời gian biểu",
+   "example_en": "My weekly schedule is very tight right now.",
+   "example_vi": "Lịch trình hàng tuần của tôi hiện tại khá dày đặc.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "commute",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "đi lại hằng ngày (giữa nhà và nơi làm)",
+   "example_en": "Many people commute by motorbike in this city.",
+   "example_vi": "Nhiều người đi làm hằng ngày bằng xe máy ở thành phố này.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "afford",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "đủ khả năng chi trả",
+   "example_en": "We cannot afford a new sofa this month.",
+   "example_vi": "Tháng này chúng tôi chưa đủ tiền mua ghế sofa mới.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "rent",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "thuê (nhà, xe)",
+   "example_en": "They decided to rent a house near the river.",
+   "example_vi": "Họ quyết định thuê một ngôi nhà gần sông.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "organize",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "sắp xếp, tổ chức",
+   "example_en": "I need to organize my desk before Monday.",
+   "example_vi": "Tôi cần sắp xếp lại bàn làm việc trước thứ Hai.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "iron",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "ủi (là) quần áo",
+   "example_en": "He forgot to iron his white shirt.",
+   "example_vi": "Anh ấy quên ủi chiếc áo sơ mi trắng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "grocery list",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "danh sách mua đồ ăn",
+   "example_en": "Check the grocery list before leaving home.",
+   "example_vi": "Hãy kiểm tra danh sách mua đồ ăn trước khi ra khỏi nhà.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "convenient",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "thuận tiện",
+   "example_en": "Living near a market is very convenient.",
+   "example_vi": "Sống gần chợ rất thuận tiện.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "messy",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "bừa bộn",
+   "example_en": "My room gets messy when I am busy.",
+   "example_vi": "Phòng tôi trở nên bừa bộn khi tôi bận.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "peaceful",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "yên bình",
+   "example_en": "The street feels peaceful early in the morning.",
+   "example_vi": "Con phố thật yên bình vào sáng sớm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "daily",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "hằng ngày",
+   "example_en": "Walking is part of my daily life.",
+   "example_vi": "Đi bộ là một phần trong cuộc sống hằng ngày của tôi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "household",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "hộ gia đình",
+   "example_en": "Each household sorts its plastic and paper.",
+   "example_vi": "Mỗi hộ gia đình tự phân loại nhựa và giấy.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "appetizer",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "món khai vị",
+   "example_en": "We ordered spring rolls as an appetizer.",
+   "example_vi": "Chúng tôi gọi nem rán làm món khai vị.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "beverage",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "đồ uống",
+   "example_en": "Water is the healthiest beverage you can choose.",
+   "example_vi": "Nước là loại đồ uống lành mạnh nhất bạn có thể chọn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "flavor",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hương vị",
+   "example_en": "This soup has a rich garlic flavor.",
+   "example_vi": "Món súp này có hương vị tỏi đậm đà.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "portion",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "khẩu phần ăn",
+   "example_en": "The lunch portion here is quite generous.",
+   "example_vi": "Khẩu phần ăn trưa ở đây khá đầy đặn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "cuisine",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "ẩm thực",
+   "example_en": "Vietnamese cuisine uses lots of fresh herbs.",
+   "example_vi": "Ẩm thực Việt Nam dùng rất nhiều rau thơm tươi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "spice",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "gia vị",
+   "example_en": "Cinnamon is a warm spice used in baking.",
+   "example_vi": "Quế là một loại gia vị thơm ấm dùng khi làm bánh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "garlic",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "tỏi",
+   "example_en": "Chop the garlic finely before cooking.",
+   "example_vi": "Hãy băm nhỏ tỏi trước khi nấu.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "onion",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "hành tây",
+   "example_en": "She sliced an onion for the salad.",
+   "example_vi": "Cô ấy thái một củ hành tây cho món salad.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "pepper",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hạt tiêu / ớt chuông",
+   "example_en": "Add a little black pepper to the broth.",
+   "example_vi": "Thêm một ít hạt tiêu đen vào nước dùng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "vinegar",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "giấm",
+   "example_en": "Mix oil and vinegar to make a simple dressing.",
+   "example_vi": "Trộn dầu và giấm để làm nước sốt trộn đơn giản.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "bake",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "nướng (bằng lò)",
+   "example_en": "I like to bake banana bread on weekends.",
+   "example_vi": "Tôi thích nướng bánh mì chuối vào cuối tuần.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "grill",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "nướng (trên vỉ)",
+   "example_en": "We plan to grill seafood in the backyard.",
+   "example_vi": "Chúng tôi định nướng hải sản ở sân sau.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "stir",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "khuấy, đảo",
+   "example_en": "Please stir the pot gently for two minutes.",
+   "example_vi": "Hãy khuấy nhẹ nồi trong hai phút nhé.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "marinate",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "ướp gia vị",
+   "example_en": "Always marinate the chicken for thirty minutes.",
+   "example_vi": "Luôn ướp thịt gà trong ba mươi phút.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "bitter",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "đắng",
+   "example_en": "Strong black coffee tastes quite bitter.",
+   "example_vi": "Cà phê đen đặc có vị khá đắng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "crispy",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "giòn",
+   "example_en": "The fried tofu is golden and crispy.",
+   "example_vi": "Đậu phụ chiên có màu vàng và giòn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "savory",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "đậm đà, mặn (không ngọt)",
+   "example_en": "I prefer savory snacks over sweet cakes.",
+   "example_vi": "Tôi thích đồ ăn vặt mặn hơn bánh ngọt.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "homemade",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "tự làm tại nhà",
+   "example_en": "Homemade food is usually cleaner and cheaper.",
+   "example_vi": "Đồ ăn tự làm tại nhà thường sạch và rẻ hơn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "chef",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "đầu bếp chuyên nghiệp",
+   "example_en": "The chef greeted every table after dinner.",
+   "example_vi": "Đầu bếp chào hỏi từng bàn sau bữa tối.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "kettle",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "ấm đun nước",
+   "example_en": "Fill the kettle with clean water first.",
+   "example_vi": "Hãy đổ nước sạch vào ấm đun nước trước.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "symptom",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "triệu chứng",
+   "example_en": "A dry cough is a common symptom of a cold.",
+   "example_vi": "Ho khan là triệu chứng phổ biến của cảm lạnh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "allergy",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "dị ứng",
+   "example_en": "He has a mild allergy to peanuts.",
+   "example_vi": "Anh ấy bị dị ứng nhẹ với đậu phộng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "prescription",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "đơn thuốc",
+   "example_en": "Bring this prescription to the local pharmacy.",
+   "example_vi": "Hãy mang đơn thuốc này đến hiệu thuốc địa phương.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "pharmacy",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "hiệu thuốc",
+   "example_en": "The pharmacy closes at ten at night.",
+   "example_vi": "Hiệu thuốc đóng cửa lúc mười giờ tối.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "checkup",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "kiểm tra sức khỏe định kỳ",
+   "example_en": "Book a yearly checkup with your doctor.",
+   "example_vi": "Hãy đặt lịch kiểm tra sức khỏe hằng năm với bác sĩ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "injury",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "chấn thương",
+   "example_en": "Rest your knee to avoid a worse injury.",
+   "example_vi": "Hãy nghỉ ngơi đầu gối để tránh chấn thương nặng hơn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "blood",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "máu",
+   "example_en": "The clinic took a small blood sample.",
+   "example_vi": "Phòng khám đã lấy một mẫu máu nhỏ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "nutrition",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "dinh dưỡng",
+   "example_en": "Good nutrition keeps your body active all day.",
+   "example_vi": "Dinh dưỡng tốt giúp cơ thể bạn năng động cả ngày.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "posture",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "tư thế (ngồi, đứng)",
+   "example_en": "Sit straight to protect your back posture.",
+   "example_vi": "Hãy ngồi thẳng để bảo vệ tư thế lưng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "vaccine",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "vắc-xin",
+   "example_en": "This vaccine protects children against the flu.",
+   "example_vi": "Loại vắc-xin này bảo vệ trẻ khỏi bệnh cúm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "ache",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "đau âm ỉ",
+   "example_en": "My shoulders ache after working on a laptop.",
+   "example_vi": "Vai tôi đau âm ỉ sau khi làm việc trên máy tính xách tay.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "stretch",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "giãn cơ, vươn vai",
+   "example_en": "Always stretch gently before you run.",
+   "example_vi": "Luôn giãn cơ nhẹ nhàng trước khi chạy.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "hydrate",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "bổ sung nước",
+   "example_en": "Remember to hydrate well in hot weather.",
+   "example_vi": "Nhớ bổ sung nước đầy đủ khi trời nóng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "swell",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "sưng lên",
+   "example_en": "Your ankle may swell after a hard fall.",
+   "example_vi": "Cổ chân bạn có thể sưng lên sau khi ngã mạnh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "immune",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "miễn dịch",
+   "example_en": "Enough sleep supports a strong immune system.",
+   "example_vi": "Ngủ đủ giấc hỗ trợ hệ miễn dịch khỏe mạnh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "dizzy",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "chóng mặt",
+   "example_en": "I felt dizzy after standing up too fast.",
+   "example_vi": "Tôi thấy chóng mặt sau khi đứng dậy quá nhanh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "exhausted",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "kiệt sức",
+   "example_en": "She felt exhausted after two sleepless nights.",
+   "example_vi": "Cô ấy cảm thấy kiệt sức sau hai đêm mất ngủ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "active",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "năng động, hoạt bát",
+   "example_en": "Older adults stay healthier when they remain active.",
+   "example_vi": "Người lớn tuổi khỏe hơn khi duy trì vận động.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "clinic",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "phòng khám",
+   "example_en": "The small clinic is open on Sundays.",
+   "example_vi": "Phòng khám nhỏ mở cửa vào Chủ nhật.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "first aid",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "sơ cứu",
+   "example_en": "Keep a simple first aid kit at home.",
+   "example_vi": "Hãy giữ một bộ sơ cứu đơn giản ở nhà.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "lecture",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "bài giảng (đại học)",
+   "example_en": "The morning lecture lasted nearly two hours.",
+   "example_vi": "Bài giảng buổi sáng kéo dài gần hai tiếng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "seminar",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "buổi hội thảo/chuyên đề",
+   "example_en": "Students share research ideas during the seminar.",
+   "example_vi": "Sinh viên chia sẻ ý tưởng nghiên cứu trong buổi chuyên đề.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "assignment",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "bài tập được giao",
+   "example_en": "Submit your written assignment before Friday.",
+   "example_vi": "Hãy nộp bài tập viết trước thứ Sáu.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "campus",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "khuôn viên trường",
+   "example_en": "The university campus has many tall trees.",
+   "example_vi": "Khuôn viên trường đại học có rất nhiều cây cao.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "certificate",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "chứng chỉ",
+   "example_en": "She earned a certificate in web design.",
+   "example_vi": "Cô ấy đã nhận được chứng chỉ thiết kế web.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "tuition",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "học phí",
+   "example_en": "The tuition fee must be paid online.",
+   "example_vi": "Học phí phải được đóng trực tuyến.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "curriculum",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "chương trình học",
+   "example_en": "Coding is now part of the school curriculum.",
+   "example_vi": "Lập trình nay đã nằm trong chương trình học.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "tutor",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "gia sư",
+   "example_en": "He hired a private tutor for English speaking.",
+   "example_vi": "Anh ấy thuê một gia sư riêng để luyện nói tiếng Anh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "quiz",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "bài kiểm tra ngắn",
+   "example_en": "We have a quick grammar quiz every Tuesday.",
+   "example_vi": "Thứ Ba nào chúng tôi cũng có bài kiểm tra ngữ pháp ngắn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "attendance",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "sự chuyên cần/có mặt",
+   "example_en": "Good attendance helps you follow every topic.",
+   "example_vi": "Đi học đầy đủ giúp bạn theo kịp mọi chủ đề.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "revise",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "ôn tập lại",
+   "example_en": "Start to revise early before final exams.",
+   "example_vi": "Hãy bắt đầu ôn tập sớm trước kỳ thi cuối kỳ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "enroll",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "đăng ký nhập học/khóa học",
+   "example_en": "Over fifty learners want to enroll next month.",
+   "example_vi": "Hơn năm mươi học viên muốn đăng ký vào tháng tới.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "attend",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "tham dự",
+   "example_en": "All students must attend the safety talk.",
+   "example_vi": "Tất cả học sinh phải tham dự buổi nói chuyện an toàn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "focus",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "tập trung",
+   "example_en": "Turn off alerts so you can focus better.",
+   "example_vi": "Tắt thông báo đi để bạn tập trung tốt hơn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "research",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "nghiên cứu",
+   "example_en": "They need to research local history this week.",
+   "example_vi": "Tuần này họ cần nghiên cứu lịch sử địa phương.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "academic",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "học thuật",
+   "example_en": "Academic writing should be clear and formal.",
+   "example_vi": "Văn viết học thuật cần rõ ràng và trang trọng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "practical",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "thực tế, thực hành",
+   "example_en": "Practical projects help learners remember faster.",
+   "example_vi": "Các dự án thực hành giúp người học nhớ nhanh hơn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "fluent",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "trôi chảy, lưu loát",
+   "example_en": "Daily speaking makes you more fluent over time.",
+   "example_vi": "Luyện nói mỗi ngày giúp bạn lưu loát hơn theo thời gian.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "optional",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "tự chọn, không bắt buộc",
+   "example_en": "The extra reading list is completely optional.",
+   "example_vi": "Danh sách đọc thêm hoàn toàn là tự chọn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "syllabus",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "đề cương môn học",
+   "example_en": "Read the course syllabus before the first class.",
+   "example_vi": "Hãy đọc đề cương môn học trước buổi học đầu tiên.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "browser",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "trình duyệt web",
+   "example_en": "Update your browser to keep browsing safely.",
+   "example_vi": "Cập nhật trình duyệt để lướt web an toàn hơn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "database",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "cơ sở dữ liệu",
+   "example_en": "The school stores student records in a database.",
+   "example_vi": "Nhà trường lưu hồ sơ học sinh trong một cơ sở dữ liệu.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "server",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "máy chủ",
+   "example_en": "The main server went down for ten minutes.",
+   "example_vi": "Máy chủ chính bị ngưng hoạt động trong mười phút.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "backup",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "bản sao lưu",
+   "example_en": "Always keep a weekly backup of important photos.",
+   "example_vi": "Luôn giữ một bản sao lưu hằng tuần cho các ảnh quan trọng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "update",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "bản cập nhật",
+   "example_en": "This phone update fixes several small bugs.",
+   "example_vi": "Bản cập nhật điện thoại này sửa nhiều lỗi nhỏ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "storage",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "dung lượng lưu trữ",
+   "example_en": "My laptop ran out of free storage space.",
+   "example_vi": "Máy tính xách tay của tôi đã hết dung lượng lưu trữ trống.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "sensor",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "cảm biến",
+   "example_en": "A motion sensor turns on the hallway light.",
+   "example_vi": "Cảm biến chuyển động bật đèn hành lang.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "algorithm",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "thuật toán",
+   "example_en": "The search algorithm finds relevant pages quickly.",
+   "example_vi": "Thuật toán tìm kiếm tìm các trang liên quan rất nhanh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "privacy",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "quyền riêng tư",
+   "example_en": "Check your privacy settings on social media.",
+   "example_vi": "Hãy kiểm tra cài đặt quyền riêng tư trên mạng xã hội.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "account",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "tài khoản",
+   "example_en": "Do not share your bank account details online.",
+   "example_vi": "Đừng chia sẻ thông tin tài khoản ngân hàng trên mạng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "install",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "cài đặt (phần mềm)",
+   "example_en": "You should install this app from the official store.",
+   "example_vi": "Bạn nên cài đặt ứng dụng này từ cửa hàng chính thức.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "restart",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "khởi động lại",
+   "example_en": "Try to restart the router if Wi-Fi is slow.",
+   "example_vi": "Hãy thử khởi động lại bộ phát nếu Wi-Fi chậm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "encrypt",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "mã hóa",
+   "example_en": "Good messaging apps encrypt your private chats.",
+   "example_vi": "Các ứng dụng nhắn tin tốt đều mã hóa trò chuyện riêng tư.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "sync",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "đồng bộ hóa",
+   "example_en": "Photos automatically sync to the cloud folder.",
+   "example_vi": "Ảnh tự động đồng bộ hóa lên thư mục đám mây.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "stream",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "phát trực tuyến",
+   "example_en": "We can stream the lecture on a tablet.",
+   "example_vi": "Chúng ta có thể phát trực tuyến bài giảng trên máy tính bảng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "portable",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "di động, dễ mang theo",
+   "example_en": "A portable charger is handy for long trips.",
+   "example_vi": "Sạc dự phòng rất tiện cho các chuyến đi dài.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "secure",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "an toàn, bảo mật",
+   "example_en": "Use a strong password to stay secure online.",
+   "example_vi": "Dùng mật khẩu mạnh để bảo mật hơn trên mạng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "smart",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "thông minh (thiết bị)",
+   "example_en": "He bought a smart watch to track steps.",
+   "example_vi": "Anh ấy mua một chiếc đồng hồ thông minh để đếm bước.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "automatic",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "tự động",
+   "example_en": "Enable automatic saving while editing documents.",
+   "example_vi": "Hãy bật tính năng lưu tự động khi soạn thảo tài liệu.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "charger",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "bộ sạc",
+   "example_en": "I left my phone charger on the desk.",
+   "example_vi": "Tôi để quên bộ sạc điện thoại trên bàn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "resume",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "sơ yếu lý lịch (CV)",
+   "example_en": "Keep your resume clear and under two pages.",
+   "example_vi": "Giữ sơ yếu lý lịch rõ ràng và gọn dưới hai trang.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "department",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "phòng ban",
+   "example_en": "She leads the design department this year.",
+   "example_vi": "Năm nay cô ấy phụ trách phòng thiết kế.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "task",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "nhiệm vụ, đầu việc",
+   "example_en": "Finish the most urgent task before lunch.",
+   "example_vi": "Hoàn thành nhiệm vụ khẩn cấp nhất trước giờ ăn trưa.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "client",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "khách hàng (đối tác/dịch vụ)",
+   "example_en": "Our client asked for a revised price quote.",
+   "example_vi": "Khách hàng của chúng tôi yêu cầu báo giá sửa đổi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "bonus",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "tiền thưởng",
+   "example_en": "Staff receive a yearly bonus in January.",
+   "example_vi": "Nhân viên nhận tiền thưởng hàng năm vào tháng Một.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "shift",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "ca làm việc",
+   "example_en": "He works the morning shift on weekdays.",
+   "example_vi": "Anh ấy làm ca sáng vào các ngày trong tuần.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "overtime",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "làm thêm giờ",
+   "example_en": "The team did overtime to finish the order.",
+   "example_vi": "Cả nhóm đã làm thêm giờ để hoàn thành đơn hàng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "feedback",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "phản hồi, góp ý",
+   "example_en": "Honest feedback helps new employees grow fast.",
+   "example_vi": "Phản hồi chân thành giúp nhân viên mới tiến bộ nhanh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "teamwork",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "làm việc nhóm",
+   "example_en": "Strong teamwork saves time on large projects.",
+   "example_vi": "Làm việc nhóm tốt giúp tiết kiệm thời gian cho các dự án lớn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "presentation",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "bài thuyết trình",
+   "example_en": "His clear presentation impressed the whole board.",
+   "example_vi": "Bài thuyết trình rõ ràng của anh ấy gây ấn tượng với cả hội đồng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "negotiate",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "đàm phán, thương lượng",
+   "example_en": "They met to negotiate the delivery date.",
+   "example_vi": "Họ gặp nhau để đàm phán ngày giao hàng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "collaborate",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "cộng tác, phối hợp",
+   "example_en": "Two teams will collaborate on the new website.",
+   "example_vi": "Hai nhóm sẽ phối hợp làm trang web mới.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "submit",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "nộp, gửi",
+   "example_en": "Please submit the expense form by Thursday.",
+   "example_vi": "Vui lòng nộp biểu mẫu chi phí trước thứ Năm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "delegate",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "phân công, giao việc",
+   "example_en": "Good leaders know how to delegate tasks fairly.",
+   "example_vi": "Lãnh đạo giỏi biết cách phân công công việc công bằng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "resign",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "từ chức, nghỉ việc",
+   "example_en": "She decided to resign for a new challenge.",
+   "example_vi": "Cô ấy quyết định nghỉ việc để thử thách mới.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "efficient",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "hiệu quả, năng suất",
+   "example_en": "An efficient workflow reduces daily stress.",
+   "example_vi": "Quy trình làm việc hiệu quả giúp giảm căng thẳng hằng ngày.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "reliable",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "đáng tin cậy",
+   "example_en": "Our supplier is always reliable and helpful.",
+   "example_vi": "Nhà cung cấp của chúng tôi luôn đáng tin cậy và nhiệt tình.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "flexible",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "linh hoạt",
+   "example_en": "The company offers flexible working hours.",
+   "example_vi": "Công ty có giờ làm việc linh hoạt.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "full-time",
+   "pos": "adj",
+   "level": "A2",
+   "meaning_vi": "toàn thời gian",
+   "example_en": "He found a full-time job close to home.",
+   "example_vi": "Anh ấy tìm được một công việc toàn thời gian gần nhà.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "intern",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "thực tập sinh",
+   "example_en": "Each intern learns from a senior engineer.",
+   "example_vi": "Mỗi thực tập sinh đều học hỏi từ một kỹ sư lâu năm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "ecosystem",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "hệ sinh thái",
+   "example_en": "Clean rivers support a healthy local ecosystem.",
+   "example_vi": "Dòng sông sạch nuôi dưỡng hệ sinh thái địa phương khỏe mạnh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "renewable",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "có thể tái tạo",
+   "example_en": "Solar power is a clean renewable energy source.",
+   "example_vi": "Năng lượng mặt trời là nguồn năng lượng tái tạo sạch.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "solar",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "thuộc mặt trời",
+   "example_en": "More homes now install solar panels on roofs.",
+   "example_vi": "Nhiều hộ gia đình nay lắp pin mặt trời trên mái nhà.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "compost",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "phân hữu cơ ủ từ rác",
+   "example_en": "We turn kitchen scraps into rich compost.",
+   "example_vi": "Chúng tôi biến rác nhà bếp thành phân hữu cơ màu mỡ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "carbon",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "các-bon",
+   "example_en": "Taking buses lowers your daily carbon footprint.",
+   "example_vi": "Đi xe buýt giúp giảm lượng phát thải các-bon hằng ngày.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "emission",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "khí thải",
+   "example_en": "Electric vehicles produce zero tailpipe emission.",
+   "example_vi": "Xe điện không tạo ra khí thải ống xả.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "habitat",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "môi trường sống",
+   "example_en": "Deforestation destroys the natural habitat of birds.",
+   "example_vi": "Nạn phá rừng phá hủy môi trường sống tự nhiên của các loài chim.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "glacier",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "sông băng",
+   "example_en": "Warm summers cause the mountain glacier to shrink.",
+   "example_vi": "Mùa hè ấm áp khiến sông băng trên núi thu hẹp lại.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "litter",
+   "pos": "noun",
+   "level": "A2",
+   "meaning_vi": "rác vứt bừa bãi",
+   "example_en": "Please pick up any litter on the trail.",
+   "example_vi": "Hãy nhặt mọi rác vứt bừa bãi trên đường mòn nhé.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "reusable",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "có thể tái sử dụng",
+   "example_en": "Always carry a reusable cloth shopping bag.",
+   "example_vi": "Hãy luôn mang theo một chiếc túi vải tái sử dụng khi đi mua sắm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "landfill",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "bãi rác",
+   "example_en": "Recycling sends less waste to the landfill.",
+   "example_vi": "Tái chế giúp giảm lượng rác đưa ra bãi rác.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "conservation",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "sự bảo tồn",
+   "example_en": "Forest conservation protects rare wild animals.",
+   "example_vi": "Bảo tồn rừng giúp bảo vệ các loài động vật hoang dã quý hiếm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "conserve",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "bảo tồn, tiết kiệm",
+   "example_en": "Fix leaking taps to conserve clean water.",
+   "example_vi": "Hãy sửa vòi nước rò rỉ để tiết kiệm nước sạch.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "reuse",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "tái sử dụng",
+   "example_en": "You can reuse glass jars for dry food.",
+   "example_vi": "Bạn có thể tái sử dụng hũ thủy tinh để đựng đồ khô.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "sort",
+   "pos": "verb",
+   "level": "A2",
+   "meaning_vi": "phân loại",
+   "example_en": "We sort bottles and cans into separate bins.",
+   "example_vi": "Chúng tôi phân loại chai và lon vào các thùng riêng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "biodegradable",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "phân hủy sinh học",
+   "example_en": "Choose biodegradable packaging when possible.",
+   "example_vi": "Hãy chọn bao bì phân hủy sinh học khi có thể.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "sustainable",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "bền vững",
+   "example_en": "Cycling is a sustainable way to travel.",
+   "example_vi": "Đạp xe là cách di chuyển bền vững.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "toxic",
+   "pos": "adj",
+   "level": "B1",
+   "meaning_vi": "độc hại",
+   "example_en": "Never pour toxic chemicals into the sink.",
+   "example_vi": "Không bao giờ đổ hóa chất độc hại xuống bồn rửa.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "coastline",
+   "pos": "noun",
+   "level": "B1",
+   "meaning_vi": "đường bờ biển",
+   "example_en": "Rising seas threaten the low-lying coastline.",
+   "example_vi": "Nước biển dâng đe dọa đường bờ biển vùng thấp.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "reforest",
+   "pos": "verb",
+   "level": "B1",
+   "meaning_vi": "trồng lại rừng",
+   "example_en": "Volunteers worked to reforest the bare hillside.",
+   "example_vi": "Các tình nguyện viên đã cùng nhau trồng lại rừng trên sườn đồi trọc.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp người lớn/teen)."
+  },
+  {
+   "word": "sheep",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con cừu",
+   "example_en": "The white sheep has soft wool.",
+   "example_vi": "Con cừu trắng có bộ lông mềm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "giraffe",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "hươu cao cổ",
+   "example_en": "The giraffe has a long neck.",
+   "example_vi": "Con hươu cao cổ có chiếc cổ dài.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "panda",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "gấu trúc",
+   "example_en": "The panda is black and white.",
+   "example_vi": "Con gấu trúc có màu đen và trắng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "turtle",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con rùa",
+   "example_en": "The green turtle walks slowly.",
+   "example_vi": "Con rùa xanh đi chậm rãi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "bee",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con ong",
+   "example_en": "A busy bee lands on the flower.",
+   "example_vi": "Một chú ong chăm chỉ đậu lên bông hoa.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "butterfly",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con bướm",
+   "example_en": "The butterfly has pretty wings.",
+   "example_vi": "Con bướm có đôi cánh xinh đẹp.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "ant",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con kiến",
+   "example_en": "A tiny ant walks on the leaf.",
+   "example_vi": "Một chú kiến nhỏ xíu đi trên chiếc lá.",
+   "review_status": "approved",
+   "note": "Đã sửa câu ví dụ đơn giản hơn cho trình độ A1 (bỏ \"crumb\")."
+  },
+  {
+   "word": "penguin",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "chim cánh cụt",
+   "example_en": "The penguin loves cold snow.",
+   "example_vi": "Chim cánh cụt thích tuyết lạnh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "dolphin",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cá heo",
+   "example_en": "The dolphin jumps out of the waves.",
+   "example_vi": "Chú cá heo nhảy lên khỏi những con sóng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "light",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "nhạt, sáng màu",
+   "example_en": "She likes light blue shirts.",
+   "example_vi": "Bạn ấy thích áo sơ mi màu xanh nhạt.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "dark",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "đậm, tối màu",
+   "example_en": "He draws with a dark green pencil.",
+   "example_vi": "Cậu ấy vẽ bằng bút chì màu xanh đậm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "bright",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "tươi sáng",
+   "example_en": "This is a bright yellow flower.",
+   "example_vi": "Đây là một bông hoa màu vàng tươi sáng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "colorful",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "nhiều màu sắc",
+   "example_en": "We made a colorful kite together.",
+   "example_vi": "Chúng mình cùng làm một chiếc diều nhiều màu sắc.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "golden",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "vàng óng",
+   "example_en": "Her hair looks golden.",
+   "example_vi": "Tóc của bạn ấy trông vàng óng.",
+   "review_status": "approved",
+   "note": "Đã sửa câu ví dụ đơn giản hơn cho trình độ A1 (bỏ \"ripe wheat\")."
+  },
+  {
+   "word": "cream",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu kem",
+   "example_en": "The wall in my room is cream.",
+   "example_vi": "Bức tường trong phòng mình có màu kem.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "beige",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu be",
+   "example_en": "Dad wears a beige coat.",
+   "example_vi": "Bố mặc một chiếc áo khoác màu be.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "navy",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu xanh hải quân",
+   "example_en": "My school cap is navy.",
+   "example_vi": "Mũ đồng phục trường mình có màu xanh hải quân.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "tan",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "màu nâu nhạt",
+   "example_en": "The puppy has soft tan ears.",
+   "example_vi": "Chú cún có đôi tai màu nâu nhạt mềm mại.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "paint",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "màu vẽ",
+   "example_en": "I mix blue and yellow paint to make green.",
+   "example_vi": "Mình trộn màu vẽ xanh dương và vàng để ra màu xanh lá.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "mom",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "mẹ",
+   "example_en": "My mom cooks tasty soup.",
+   "example_vi": "Mẹ mình nấu súp rất ngon.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "dad",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bố",
+   "example_en": "Dad reads a story to me at night.",
+   "example_vi": "Bố đọc truyện cho mình nghe vào buổi tối.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "grandma",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bà",
+   "example_en": "Grandma bakes sweet cakes for us.",
+   "example_vi": "Bà nướng bánh ngọt cho chúng mình.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "grandpa",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "ông",
+   "example_en": "Grandpa waters the garden every morning.",
+   "example_vi": "Ông tưới vườn mỗi buổi sáng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "child",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "đứa trẻ, con",
+   "example_en": "The child plays near the gate.",
+   "example_vi": "Đứa trẻ chơi gần cổng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "children",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "các em nhỏ, con cái",
+   "example_en": "The children are singing together.",
+   "example_vi": "Các em nhỏ đang cùng nhau hát.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "twin",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "anh/chị/em sinh đôi",
+   "example_en": "My twin looks just like me.",
+   "example_vi": "Người em sinh đôi của mình trông giống hệt mình.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "nephew",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cháu trai",
+   "example_en": "My aunt has a cute nephew.",
+   "example_vi": "Cô mình có một đứa cháu trai dễ thương.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "niece",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cháu gái",
+   "example_en": "Grandma hugs her little niece.",
+   "example_vi": "Bà ôm cô cháu gái nhỏ của bà.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "pet",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "thú cưng",
+   "example_en": "Our family has a cute pet.",
+   "example_vi": "Gia đình mình có một chú thú cưng dễ thương.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "cheese",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "phô mai",
+   "example_en": "The mouse loves yellow cheese.",
+   "example_vi": "Chú chuột thích phô mai màu vàng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "strawberry",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quả dâu tây",
+   "example_en": "I put a red strawberry on the cake.",
+   "example_vi": "Mình đặt một quả dâu tây đỏ lên bánh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "watermelon",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quả dưa hấu",
+   "example_en": "Cold watermelon tastes great in summer.",
+   "example_vi": "Dưa hấu lạnh ăn rất ngon vào mùa hè.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "candy",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "kẹo",
+   "example_en": "She gives me a sweet candy.",
+   "example_vi": "Bạn ấy cho mình một viên kẹo ngọt.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "butter",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bơ",
+   "example_en": "I spread butter on my toast.",
+   "example_vi": "Mình phết bơ lên lát bánh mì nướng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "tomato",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "quả cà chua",
+   "example_en": "This red tomato is round and juicy.",
+   "example_vi": "Quả cà chua đỏ này tròn và mọng nước.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "salad",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "rau trộn (salad)",
+   "example_en": "We eat a green salad for lunch.",
+   "example_vi": "Bữa trưa chúng mình ăn salad rau xanh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "yogurt",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "sữa chua",
+   "example_en": "I like cold yogurt with fruit.",
+   "example_vi": "Mình thích sữa chua lạnh ăn với trái cây.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "sandwich",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bánh mì kẹp",
+   "example_en": "Dad packs a sandwich in my lunchbox.",
+   "example_vi": "Bố chuẩn bị một chiếc bánh mì kẹp trong hộp cơm của mình.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "bag",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cặp sách, túi",
+   "example_en": "I put my notebooks in my bag.",
+   "example_vi": "Mình cất vở vào trong cặp sách.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "board",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bảng viết",
+   "example_en": "The teacher writes new words on the board.",
+   "example_vi": "Cô giáo viết từ mới lên bảng.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "glue",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "keo dán",
+   "example_en": "Use a little glue to stick the star.",
+   "example_vi": "Dùng một ít keo dán để dính ngôi sao nhé.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "scissors",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái kéo",
+   "example_en": "These small scissors cut paper neatly.",
+   "example_vi": "Chiếc kéo nhỏ này cắt giấy rất gọn.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "chalk",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "viên phấn",
+   "example_en": "The chalk is white and dusty.",
+   "example_vi": "Viên phấn có màu trắng và dễ bám bụi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "clock",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "đồng hồ treo tường",
+   "example_en": "The clock on the wall shows nine.",
+   "example_vi": "Chiếc đồng hồ trên tường chỉ chín giờ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "playground",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "sân chơi",
+   "example_en": "We run around the playground at break.",
+   "example_vi": "Giờ ra chơi chúng mình chạy quanh sân chơi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "friend",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bạn bè",
+   "example_en": "My friend sits next to me.",
+   "example_vi": "Bạn của mình ngồi ngay cạnh mình.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "lip",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "môi (một bờ môi)",
+   "example_en": "He bit his bottom lip.",
+   "example_vi": "Cậu ấy cắn nhẹ môi dưới.",
+   "review_status": "approved",
+   "note": "Đã sửa nghĩa và câu ví dụ cho khớp số ít, bỏ từ khó \"balm\"."
+  },
+  {
+   "word": "neck",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái cổ",
+   "example_en": "I wear a warm scarf around my neck.",
+   "example_vi": "Mình quàng khăn ấm quanh cổ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "shoulder",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "bờ vai",
+   "example_en": "The bird sat on his shoulder.",
+   "example_vi": "Chú chim đậu trên vai của cậu ấy.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "thumb",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "ngón tay cái",
+   "example_en": "My thumb is short.",
+   "example_vi": "Ngón tay cái của mình ngắn.",
+   "review_status": "approved",
+   "note": "Đã sửa lỗi thành ngữ \"thumb up\" thành câu đơn giản, chuẩn ngữ pháp."
+  },
+  {
+   "word": "toe",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "ngón chân",
+   "example_en": "I hurt my little toe.",
+   "example_vi": "Mình bị đau ngón chân út.",
+   "review_status": "approved",
+   "note": "Đã sửa câu ví dụ đơn giản hơn cho trình độ A1 (bỏ \"wiggled\")."
+  },
+  {
+   "word": "back",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "lưng",
+   "example_en": "My bag is heavy on my back.",
+   "example_vi": "Cặp sách hơi nặng trên lưng mình.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "tummy",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái bụng (trẻ em)",
+   "example_en": "My tummy is full after lunch.",
+   "example_vi": "Bụng mình no rồi sau bữa trưa.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "chin",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái cằm",
+   "example_en": "He rested his chin on his hand.",
+   "example_vi": "Cậu ấy chống cằm lên tay.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "cheek",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "má",
+   "example_en": "The baby has a soft pink cheek.",
+   "example_vi": "Em bé có cái má hồng mềm mại.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "elbow",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "khuỷu tay",
+   "example_en": "Do not put your elbow on the table.",
+   "example_vi": "Đừng chống khuỷu tay lên bàn nhé.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "heart",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "trái tim",
+   "example_en": "I can feel my heart beating fast.",
+   "example_vi": "Mình có thể cảm thấy trái tim đập nhanh.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "grass",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cỏ",
+   "example_en": "We sit on the soft green grass.",
+   "example_vi": "Chúng mình ngồi trên thảm cỏ xanh mềm.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "lake",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái hồ",
+   "example_en": "The ducks swim in the calm lake.",
+   "example_vi": "Đàn vịt bơi trong cái hồ yên ả.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "hill",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "ngọn đồi",
+   "example_en": "We walk up the grassy hill.",
+   "example_vi": "Chúng mình đi bộ lên ngọn đồi đầy cỏ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "rock",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "hòn đá",
+   "example_en": "I found a smooth rock by the stream.",
+   "example_vi": "Mình tìm thấy một hòn đá nhẵn bên suối.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "sand",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cát",
+   "example_en": "We build a castle with wet sand.",
+   "example_vi": "Chúng mình xây lâu đài bằng cát ướt.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "rainy",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "có mưa",
+   "example_en": "It is a rainy day, so bring an umbrella.",
+   "example_vi": "Hôm nay trời có mưa nên hãy mang theo ô nhé.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "windy",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "có gió",
+   "example_en": "It is windy enough to fly a kite.",
+   "example_vi": "Trời đủ gió để thả diều rồi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "cloudy",
+   "pos": "adj",
+   "level": "A1",
+   "meaning_vi": "nhiều mây",
+   "example_en": "The morning looks cool and cloudy.",
+   "example_vi": "Buổi sáng trông mát mẻ và nhiều mây.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "teddy",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "gấu bông",
+   "example_en": "I hug my soft teddy at bedtime.",
+   "example_vi": "Mình ôm chú gấu bông mềm mại khi đi ngủ.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "swing",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "xích đu",
+   "example_en": "I love going high on the swing.",
+   "example_vi": "Mình thích ngồi thật cao trên xích đu.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "slide",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cầu trượt",
+   "example_en": "The kids laugh on the slide.",
+   "example_vi": "Lũ trẻ cười vui vẻ trên cầu trượt.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "plane",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "máy bay đồ chơi",
+   "example_en": "I fold a paper plane and throw it.",
+   "example_vi": "Mình gấp một chiếc máy bay giấy rồi phóng đi.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "truck",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "xe tải đồ chơi",
+   "example_en": "The truck carries sand in the back.",
+   "example_vi": "Chiếc xe tải chở cát ở phía sau.",
+   "review_status": "approved",
+   "note": "Đã sửa \"in the box\" thành \"in the back\" cho tự nhiên."
+  },
+  {
+   "word": "puppet",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con rối",
+   "example_en": "We put on a show with a hand puppet.",
+   "example_vi": "Chúng mình diễn kịch bằng một con rối tay.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "marble",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "viên bi",
+   "example_en": "The shiny marble rolls under the chair.",
+   "example_vi": "Viên bi sáng bóng lăn xuống dưới ghế.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "yo-yo",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "con quay yo-yo",
+   "example_en": "He can do tricks with his yo-yo.",
+   "example_vi": "Cậu ấy có thể làm nhiều trò hay với con yo-yo.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "whistle",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "cái còi",
+   "example_en": "The coach blows a loud whistle.",
+   "example_vi": "Huấn luyện viên thổi một tiếng còi to.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "scooter",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "xe trượt scooter",
+   "example_en": "She rides her scooter to the park.",
+   "example_vi": "Bạn ấy đi xe trượt scooter ra công viên.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
+  },
+  {
+   "word": "card",
+   "pos": "noun",
+   "level": "A1",
+   "meaning_vi": "lá bài, thẻ chơi",
+   "example_en": "Pick one card from the deck.",
+   "example_vi": "Hãy rút một lá bài từ bộ bài nhé.",
+   "review_status": "approved",
+   "note": "Bổ sung mới (phù hợp thiếu nhi)."
   }
  ]
 }

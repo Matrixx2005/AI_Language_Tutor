@@ -1,15 +1,17 @@
 """Danh mục từ vựng (hàm thuần, 0 DB, 0 LLM): bộ chủ đề, từ thông dụng, từ chức năng không dạy bằng thẻ.
 
-Một từ chỉ có MỘT nghĩa và MỘT tiến độ dù nằm trong nhiều bộ. Nghĩa lấy theo thứ tự: bản đã duyệt trước, rồi
+Với mỗi người học, một từ chỉ có MỘT nghĩa và MỘT tiến độ dù nằm trong nhiều bộ (xem `for_audience`). Nghĩa lấy theo thứ tự: bản đã duyệt trước, rồi
 `vocab_topics_v1.json`, rồi `vocab_glosses_vi.json`.
 """
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
 from app.core.config import PROJECT_ROOT
+from app.learning.dictation import CHILD_UNSAFE_WORDS
 
 VOCAB_TOPICS_PATH = PROJECT_ROOT / "data" / "extended" / "vocab_topics_v1.json"
 COMMON_SET_SIZE = 50
@@ -40,6 +42,21 @@ def load_topic_data(path: Path = VOCAB_TOPICS_PATH) -> tuple[dict[str, dict], li
         return words, [{**s, "words": [w for w in s["words"] if w in words]} for s in raw["sets"]]
     except (OSError, ValueError, TypeError, KeyError):
         return {}, []
+
+
+def for_audience(words: dict[str, dict], sets: list[dict], *, child: bool) -> tuple[dict[str, dict], list[dict]]:
+    """Danh mục theo nhóm tuổi. Từ có bản riêng cho bé (khoá `kids`) thì bé thấy bản đó, người khác thấy bản chính.
+
+    `kids.split` = hai bản khác hẳn nghĩa ("book": quyển sách / đặt trước): từ đó chỉ nằm trong bộ hợp nhóm tuổi của người học,
+    để nghĩa trong bộ, thẻ ôn và câu hỏi luôn là một. Từ hoặc câu ví dụ không hợp trẻ em ("blood") thì bé không thấy.
+    """
+    split = {w for w, e in words.items() if (e.get("kids") or {}).get("split")}
+    other = "topic" if child else "kids"
+    if child:
+        words = {w: {**e, **e["kids"]} if e.get("kids") else e for w, e in words.items()}
+        words = {w: e for w, e in words.items()
+                 if not set(re.findall("[a-z]+", f"{w} {e.get('example_en', '')}".lower())) & CHILD_UNSAFE_WORDS}
+    return words, [{**s, "words": [w for w in s["words"] if w in words and not (s["kind"] == other and w in split)]} for s in sets]
 
 
 def resolve_entry(word: str, topics: dict[str, dict], glosses: dict[str, dict]) -> dict | None:

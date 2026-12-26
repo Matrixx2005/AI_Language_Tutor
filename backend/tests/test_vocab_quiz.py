@@ -27,8 +27,8 @@ POOL = [TICKET, _entry("house", "ngôi nhà"), _entry("home", "nhà"), _entry("m
 
 def test_topic_data_is_complete_and_child_safe():
     assert {s["id"] for s in SETS if s["kind"] == "topic"} == {"travel", "daily", "food", "health", "education", "technology", "work", "environment"}
-    assert all(len(s["words"]) >= 29 for s in SETS if s["kind"] == "topic")
-    assert all(len(s["words"]) == 15 for s in SETS if s["kind"] == "kids")
+    assert all(len(s["words"]) >= 49 for s in SETS if s["kind"] == "topic")
+    assert all(len(s["words"]) >= 25 for s in SETS if s["kind"] == "kids")
     for s in SETS:
         assert len(set(s["words"])) == len(s["words"]) and set(s["words"]) <= set(WORDS), s["id"]
         assert not i18n.has_vietnamese(i18n.to_english(s["title_vi"])), s["title_vi"]
@@ -36,7 +36,24 @@ def test_topic_data_is_complete_and_child_safe():
         assert e["meaning_vi"] and e["example_vi"] and e["level"] in ("A1", "A2", "B1") and e["pos"] in ("noun", "verb", "adj", "adv"), w
         # "bone" dùng câu có "bones" theo người duyệt: không làm câu điền từ, hỏi Việt → Anh.
         assert w == "bone" or q.blank_sentence(e["example_en"], w).count(q.BLANK) == 1, w
+    child = VocabBook(False, child=True)
+    for w, e in child.topics.items():
         assert not set(re.findall("[a-z]+", e["example_en"].lower())) & CHILD_UNSAFE_WORDS, w
+    assert "blood" not in child.topics and all("blood" not in s["words"] for s in child.topic_sets) and "blood" in VocabBook(False).topics
+    assert all(len(s["words"]) >= 25 for s in child.topic_sets if s["kind"] == "kids")
+
+
+def test_kids_and_adults_each_see_one_meaning_everywhere():
+    adult, child = VocabBook(False), VocabBook(False, child=True)
+    assert adult.entry("book")["meaning_vi"].startswith("đặt trước") and child.entry("book")["meaning_vi"] == "quyển sách"
+    where = lambda book, kind: {w for s in book.topic_sets if s["kind"] == kind for w in s["words"]}  # noqa: E731
+    assert "book" in where(adult, "topic") and "book" not in where(adult, "kids")
+    assert "book" in where(child, "kids") and "book" not in where(child, "topic")
+    # Cùng nghĩa, chỉ khác câu ví dụ thì vẫn nằm ở cả hai loại bộ.
+    assert "map" in where(adult, "kids") and "map" in where(child, "topic")
+    for w, e in WORDS.items():
+        if kids := e.get("kids"):
+            assert q.blank_sentence(kids["example_en"], w).count(q.BLANK) == 1, w
 
 
 def test_every_set_word_can_be_shown_and_asked():
@@ -129,6 +146,20 @@ def test_excel_review_round_trip(tmp_path):
     tool.write_pack(pack, file)
     assert "Dòng 2" in tool.apply(tool.read(), file)[0]
     assert tool.example_ok("Keep your bones strong.", "bone") and not tool.example_ok("A bone is a bone.", "bone")
+
+    # Từ mới: chỉ nhận khi có --add, vào đúng bộ; dòng của bộ thiếu nhi không ghi đè bản người lớn.
+    pack = tool.build_pack(tool.read())
+    base = {c: pack.rows[0][c] for c in ("Tu_loai", "Cap_do", "Nghia_tieng_Viet", "Cau_vi_du", "Dich_cau_vi_du", "KET_QUA", "GHI_CHU")}
+    pack.rows[:] = [{**base, "Bo_tu": "Du lịch", "Tu": "zebra crossing", "Cau_vi_du": "Use the zebra crossing."},
+                    {**base, "Bo_tu": "Đồ chơi", "Tu": "airport", "Nghia_tieng_Viet": "sân bay đồ chơi", "Cau_vi_du": "My toy airport is big."}]
+    tool.write_pack(pack, file)
+    assert "zebra crossing" in tool.apply(tool.read(), file)[0]
+    data = tool.read()
+    assert tool.apply(data, file, add=True) == []
+    by_word, by_title = {w["word"]: w for w in data["words"]}, {s["title_vi"]: s["words"] for s in data["sets"]}
+    assert "zebra crossing" in by_title["Du lịch"] and by_word["zebra crossing"]["review_status"] == "approved"
+    assert by_word["airport"]["meaning_vi"] == "sân bay" and by_word["airport"]["kids"]["example_en"] == "My toy airport is big."
+    pack = tool.build_pack(tool.read())
 
     pack.rows[0]["Bo_tu"] = "Bộ khác"
     tool.write_pack(pack, file)

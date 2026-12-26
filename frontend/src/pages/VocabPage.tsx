@@ -1,15 +1,16 @@
 /** Trang Từ vựng: việc ôn hôm nay, bộ từ theo chủ đề, từ của tôi. */
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { ChevronRight } from 'lucide-react'
 import { api } from '../api/client'
 import { MascotSlot } from '../components/MascotSlot'
 import { EmptyState, ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
-import { ProgressBar } from '../components/ui'
 import { AddWordForm } from '../components/vocab/AddWordForm'
-import { SetIcon } from '../components/vocab/SetIcon'
+import { SetCard } from '../components/vocab/SetCard'
+import { SetIcon, setTone } from '../components/vocab/SetIcon'
 import { WordList } from '../components/vocab/WordList'
 import { COPY } from '../copy/vi'
-import { filterWords, groupSets, type WordFilter } from '../lib/vocab'
+import { filterWords, groupSets, setInProgress, type WordFilter } from '../lib/vocab'
 import type { VocabHome, VocabSetSummary, VocabWordRow } from '../types'
 import { tr } from '../i18n.ts'
 
@@ -40,6 +41,7 @@ export function VocabPage() {
       {home && (
         <>
           <TodayBox home={home} />
+          <ContinueSet sets={home.sets} />
           <div className="flex flex-wrap gap-3" role="tablist" aria-label={tr('Loại từ vựng')}>
             {([['sets', tr('Bộ từ')], ['mine', tr('Từ của tôi')]] as const).map(([id, label]) => (
               <button key={id} type="button" role="tab" id={`vocab-tab-${id}`} aria-selected={tab === id} aria-controls="vocab-panel"
@@ -88,6 +90,23 @@ function TodayBox({ home }: { home: VocabHome }) {
   )
 }
 
+/** Bộ đang học dở: một chạm là vào học tiếp. Chưa có bộ nào đang học thì ẩn. */
+function ContinueSet({ sets }: { sets: VocabSetSummary[] }) {
+  const s = setInProgress(sets)
+  if (!s) return null
+  return (
+    <Link to={`/vocab/sets/${encodeURIComponent(s.id)}`} className="continue-set" style={setTone(s.icon)}>
+      <SetIcon icon={s.icon} className="h-16 w-16 shrink-0 rounded-2xl" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-bold">{COPY.VOCAB_CONTINUE}</span>
+        <strong className="block font-display text-lg font-extrabold leading-tight">{s.title_vi}</strong>
+        <span className="block text-sm">{tr('Đã học {0}/{1} từ', s.started, s.total)}</span>
+      </span>
+      <ChevronRight size={24} aria-hidden="true" />
+    </Link>
+  )
+}
+
 function SetsPanel({ sets }: { sets: VocabSetSummary[] }) {
   if (sets.length === 0) return <EmptyState title={COPY.CONTENT_PREPARING} />
   return (
@@ -98,17 +117,7 @@ function SetsPanel({ sets }: { sets: VocabSetSummary[] }) {
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {group.sets.map((s) => (
               <li key={s.id}>
-                <Link to={`/vocab/sets/${encodeURIComponent(s.id)}`} className="brick-card flex h-full flex-col overflow-hidden hover:brightness-[1.02]">
-                  <SetIcon icon={s.icon} className="h-24" />
-                  <span className="flex flex-1 flex-col gap-1.5 p-3">
-                    <strong className="font-display text-base font-extrabold leading-tight text-[var(--base-text)]">{s.title_vi}</strong>
-                    <span className="text-xs muted-text">{tr('{0} từ', s.total)} · {s.level}</span>
-                    <span className="mt-auto flex items-center gap-2 pt-1">
-                      <ProgressBar value={s.percent} label={tr('Mức thuộc bộ {0}', s.title_vi)} />
-                      <span className="text-xs font-bold text-[var(--base-text)]">{s.percent}%</span>
-                    </span>
-                  </span>
-                </Link>
+                <SetCard set={s} />
               </li>
             ))}
           </ul>

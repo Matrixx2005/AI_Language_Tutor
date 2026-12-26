@@ -2,7 +2,9 @@
 
   python scripts/vocab_topics_xlsx.py export     # ghi docs/tu-vung/TU_VUNG_CHU_DE.xlsx
   python scripts/vocab_topics_xlsx.py import     # đọc lại file đã duyệt, cập nhật data/extended/vocab_topics_v1.json
+  python scripts/vocab_topics_xlsx.py import --add --file <file>   # nhập cả từ mới: thêm vào danh mục và vào bộ ghi ở cột Bo_tu
 
+Một từ có ở cả bộ thiếu nhi và bộ người lớn mà nội dung khác nhau thì dòng của bộ thiếu nhi được lưu thành bản riêng cho bé.
 Cột KET_QUA: ĐẠT = duyệt, LOẠI = không dùng, để trống = chưa duyệt. Có thể sửa thẳng nghĩa và câu ví dụ trong file.
 """
 from __future__ import annotations
@@ -18,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_common as rc  # noqa: E402  (tự thêm backend/ vào sys.path)
 from review_xlsx import DATA_SHEET, Column, Pack, has_any_answer, read_sheets, write_pack  # noqa: E402
 
-from app.learning.vocab_quiz import BLANK, blank_sentence  # noqa: E402
+from app.learning.vocab_quiz import BLANK, blank_sentence, same_meaning  # noqa: E402
 
 DATA = rc.ROOT / "data" / "extended" / "vocab_topics_v1.json"
 XLSX = rc.ROOT / "docs" / "tu-vung" / "TU_VUNG_CHU_DE.xlsx"
@@ -67,19 +69,54 @@ def moved_sets(data: dict, path: Path) -> list[str]:
     return [f"{r['Tu']}: {now[r['Tu']]} → {r['Bo_tu']}" for r in rows if r.get("Tu") in now and r.get("Bo_tu", "") != now[r["Tu"]]]
 
 
-def apply(data: dict, path: Path) -> list[str]:
-    """Cập nhật `data` theo file Excel; trả danh sách lỗi (có lỗi thì không ghi gì)."""
+def _kids_variant(kids: dict, base: dict) -> dict:
+    """Bản riêng cho bé; `split` khi khác hẳn nghĩa hoặc từ loại với bản người lớn."""
+    out = {f: kids[f] for f in FIELDS.values()}
+    reordered = sorted(kids["meaning_vi"].split()) == sorted(base["meaning_vi"].split())  # "sợi mì" / "mì sợi"
+    if kids["pos"] != base["pos"] or not (reordered or same_meaning(kids["meaning_vi"], base["meaning_vi"])):
+        out["split"] = True
+    return out
+
+
+def apply(data: dict, path: Path, *, add: bool = False) -> list[str]:
+    """Cập nhật `data` theo file Excel; trả danh sách lỗi (có lỗi thì không ghi gì). `add`: nhận cả từ mới và bộ mới của từ cũ."""
     words, errors = {w["word"]: w for w in data["words"]}, []
+    sets = {s["title_vi"]: s for s in data["sets"]}
     for n, raw in enumerate(read_sheets(path).get(DATA_SHEET, []), start=2):
         row = {k: " ".join(str(v).split()) for k, v in raw.items()}
         if not any(row.values()):
             continue
-        entry = words.get(row.get("Tu", ""))
+        word = row.get("Tu", "")
+        entry = words.get(word)
+        named = [t.strip() for t in row.get("Bo_tu", "").split(",") if t.strip()]
+        kinds = {sets[t]["kind"] for t in named if t in sets}
+        before = {s["kind"] for s in data["sets"] if word in s["words"]}
+        if add:
+            if not named or any(t not in sets for t in named) or word != " ".join(word.lower().split()) or not word:
+                errors.append(f"Dòng {n} ({word}): từ phải viết thường và cột Bo_tu phải là tên bộ có sẵn.")
+                continue
+            if entry is None:
+                entry = words[word] = {"word": word}
+                data["words"].append(entry)
+            for t in named:
+                if word not in sets[t]["words"]:
+                    sets[t]["words"].append(word)
         if entry is None:
             errors.append(f"Dòng {n}: không có từ {row.get('Tu', '')!r} trong danh mục.")
             continue
         where = f"Dòng {n} ({entry['word']})"
-        entry.update({f: row.get(c, "") for c, f in FIELDS.items()})
+        fields = {f: row.get(c, "") for c, f in FIELDS.items()}
+        if kinds == {"kids"} and "topic" in before:  # từ của người lớn: chỉ đổi bản dành cho bé
+            if row.get("KET_QUA", "").upper() != "ĐẠT" or not all(fields.values()) or not example_ok(fields["example_en"], word):
+                errors.append(f"{where}: bản riêng cho bé phải đủ nội dung, câu ví dụ có từ cần học một lần, và là ĐẠT.")
+                continue
+            entry.pop("kids", None)
+            if any(entry[f] != v for f, v in fields.items()):
+                entry["kids"] = _kids_variant(fields, entry)
+            continue
+        if "topic" in kinds and before == {"kids"} and any(entry[f] != v for f, v in fields.items()):
+            entry["kids"] = _kids_variant(entry, fields)  # giữ nội dung bé đang học trước khi ghi bản người lớn
+        entry.update(fields)
         status = TO_STATUS.get(row.get("KET_QUA", "").upper())
         if status is None:
             errors.append(f"{where}: cột KET_QUA chỉ nhận ĐẠT, LOẠI hoặc để trống.")
@@ -101,6 +138,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["export", "import"])
     ap.add_argument("--file", type=Path, default=XLSX)
+    ap.add_argument("--add", action="store_true", help="nhận cả từ mới (vào bộ ghi ở cột Bo_tu)")
     args = ap.parse_args()
     data = read()
     if args.action == "export":
@@ -111,7 +149,7 @@ def main() -> int:
         write_pack(pack, args.file)
         print(f"Đã ghi {len(pack.rows)} từ vào {args.file}")
         return 0
-    errors = apply(data, args.file)
+    errors = apply(data, args.file, add=args.add)
     if errors:
         print("Chưa cập nhật vì có lỗi:", *errors, sep="\n- ")
         return 1
@@ -120,7 +158,7 @@ def main() -> int:
     DATA.write_bytes((json.dumps(data, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
     counts = {s: sum(w["review_status"] == s for w in data["words"]) for s in TO_STATUS.values()}
     print(f"Đã cập nhật: duyệt {counts['approved']}, loại {counts['rejected']}, chưa duyệt {counts['unreviewed']}. Khởi động lại máy chủ để dùng.")
-    if moved := moved_sets(data, args.file):
+    if not args.add and (moved := moved_sets(data, args.file)):
         print("Cột Bo_tu khác dữ liệu, chưa chuyển:", *moved, sep="\n- ")
     return 0
 

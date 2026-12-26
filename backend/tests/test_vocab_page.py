@@ -68,7 +68,7 @@ def test_home_lists_topic_sets_and_learning_moves_progress(client, register_and_
     h = register_and_login("v-home@example.com")
     home = client.get(f"{API}/home", headers=h).json()
     travel = next(s for s in home["sets"] if s["id"] == "travel")
-    assert travel == {"id": "travel", "title_vi": "Du lịch", "kind": "topic", "icon": "plane", "level": "A1–B1", "total": 30, "started": 0, "mastered": 0, "percent": 0}
+    assert travel == {"id": "travel", "title_vi": "Du lịch", "kind": "topic", "icon": "plane", "level": "A1–B1", "total": 50, "started": 0, "mastered": 0, "percent": 0}
     assert home["sets"][0]["kind"] == "topic" and home["summary"]["due_today"] == 0
 
     cards = client.get(f"{API}/new?limit=5&set_id=travel", headers=h).json()
@@ -82,10 +82,10 @@ def test_home_lists_topic_sets_and_learning_moves_progress(client, register_and_
     clock["now"] += timedelta(days=1)
     home = client.get(f"{API}/home", headers=h).json()
     assert home["summary"]["due_today"] == home["recent_due"] == 5
-    assert next(s for s in home["sets"] if s["id"] == "travel")["percent"] == 3
+    assert next(s for s in home["sets"] if s["id"] == "travel")["percent"] == 2
 
     detail = client.get(f"{API}/sets/travel", headers=h).json()
-    assert len(detail["words"]) == 30
+    assert len(detail["words"]) == 50
     first = detail["words"][0]
     assert first["word"] == "airport" and first["status"] == "learning" and first["due_today"] and first["example"]["vi"]
     assert detail["words"][10]["status"] == "new"
@@ -233,7 +233,7 @@ def test_unreviewed_sets_are_hidden_when_flags_are_off(client, register_and_logi
 def test_approved_topic_words_are_shown_to_children_when_flags_are_off(client, register_and_login, db_session):
     h = register_and_login("v-approved@example.com", age_group="child")
     assert {s["kind"] for s in client.get(f"{API}/home", headers=h).json()["sets"]} >= {"topic", "kids"}
-    assert len(client.get(f"{API}/sets/kids-animals", headers=h).json()["words"]) == 10
+    assert len(client.get(f"{API}/sets/kids-animals", headers=h).json()["words"]) == 25
 
 
 def test_quiz_is_private_exported_and_deleted_with_the_account(client, register_and_login, db_session, show_all):

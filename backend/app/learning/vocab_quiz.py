@@ -16,7 +16,8 @@ BLANK = "_____"
 _LEVEL_RANK = {"A1": 1, "A2": 2, "B1": 3}
 # Chính tả Anh – Mỹ đều đúng.
 _VARIANTS = {"neighbor": {"neighbour"}, "practice": {"practise"}, "memorize": {"memorise"}, "color": {"colour"}, "behavior": {"behaviour"},
-             "realize": {"realise"}, "center": {"centre"}, "favorite": {"favourite"}, "organize": {"organise"}, "gray": {"grey"}, "program": {"programme"}}
+             "realize": {"realise"}, "center": {"centre"}, "favorite": {"favourite"}, "organize": {"organise"}, "gray": {"grey"}, "program": {"programme"},
+             "flavor": {"flavour"}, "savory": {"savoury"}, "colorful": {"colourful"}, "enroll": {"enrol"}, "yogurt": {"yoghurt"}, "mom": {"mum"}}
 
 
 def normalize(text: str) -> str:

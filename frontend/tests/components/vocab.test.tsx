@@ -45,7 +45,7 @@ describe('Trang Từ vựng', () => {
     at('/review?tab=vocab')
     expect(await screen.findByText('Hôm nay có 3 từ cần ôn')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Ôn ngay' }).getAttribute('href')).toBe('/vocab/study?mode=review')
-    expect(screen.getByRole('link', { name: /Du lịch/ }).getAttribute('href')).toBe('/vocab/sets/travel')
+    expect(within(screen.getByRole('region', { name: 'Theo chủ đề' })).getByRole('link', { name: /Du lịch/ }).getAttribute('href')).toBe('/vocab/sets/travel')
     expect(screen.getByRole('progressbar', { name: 'Mức thuộc bộ Du lịch' }).getAttribute('aria-valuenow')).toBe('12')
   })
 
@@ -67,6 +67,39 @@ describe('Trang Từ vựng', () => {
     at('/vocab/sets/travel')
     expect(await screen.findByRole('link', { name: 'Đổi số từ mới mỗi ngày' })).toBeTruthy()
     expect(screen.queryByRole('link', { name: /từ tiếp theo/ })).toBeNull()
+  })
+
+  it('trang bộ: nghĩa chỉ hiện sau khi lật thẻ; tìm không dấu, lọc và đổi sang danh sách', async () => {
+    vi.spyOn(api, 'vocabSet').mockResolvedValue({ ...travel, total: 12, started: 6, words: [row('ticket', 'vé'), row('map', 'bản đồ', { status: 'new' })] })
+    at('/vocab/sets/travel')
+    const card = await screen.findByRole('button', { name: /^map/ })
+    expect(screen.getByRole('img', { name: 'Đã xây 1/3 viên gạch, mỗi viên là 5 từ' })).toBeTruthy()
+    expect(screen.queryByText('bản đồ')).toBeNull()
+    fireEvent.click(card)
+    expect(card.getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByText('bản đồ')).toBeTruthy()
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Tìm từ hoặc nghĩa' }), { target: { value: 'ban do' } })
+    expect(screen.queryByRole('button', { name: /^ticket/ })).toBeNull()
+    expect(screen.getByRole('button', { name: /^map/ })).toBeTruthy()
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'zzz' } })
+    expect(screen.getByRole('status').textContent).toContain('Chưa thấy từ nào khớp')
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Chưa học1' }))
+    expect(screen.queryByRole('button', { name: /^ticket/ })).toBeNull()
+    click('Danh sách')
+    expect(within(screen.getByRole('list', { name: 'Danh sách từ' })).getByText('bản đồ')).toBeTruthy()
+    localStorage.removeItem('alt_pref_vocab_list')
+  })
+
+  it('bộ đang học dở hiện lời mời học tiếp; chưa học bộ nào thì ẩn', async () => {
+    vi.mocked(api.vocabHome).mockResolvedValue({ summary: summary(), recent_due: 0, hard: 0, sets: [{ ...travel, total: 50, started: 7 }] })
+    at('/vocab')
+    expect((await screen.findByRole('link', { name: /Học tiếp bộ đang dở/ })).getAttribute('href')).toBe('/vocab/sets/travel')
+    cleanup()
+    vi.mocked(api.vocabHome).mockResolvedValue({ summary: summary(), recent_due: 0, hard: 0, sets: [{ ...travel, total: 50, started: 0 }] })
+    at('/vocab')
+    await screen.findByRole('link', { name: /Du lịch/ })
+    expect(screen.queryByText('Học tiếp bộ đang dở')).toBeNull()
   })
 
   it('từ của tôi: lọc, thêm từ, bỏ lưu', async () => {

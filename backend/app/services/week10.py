@@ -162,17 +162,17 @@ class VocabBook:
     Mọi danh sách, bộ đếm và câu hỏi đều hỏi qua đây nên luôn khớp nhau.
     """
 
-    def __init__(self, show_unreviewed: bool, own: dict[str, VocabUserWord] | None = None) -> None:
+    def __init__(self, show_unreviewed: bool, own: dict[str, VocabUserWord] | None = None, *, child: bool = False) -> None:
         self.show_unreviewed = show_unreviewed
         self.own = own or {}
-        self.topics, self.topic_sets = vocab_catalog.load_topic_data()
+        self.topics, self.topic_sets = vocab_catalog.for_audience(*vocab_catalog.load_topic_data(), child=child)
         self.glosses = load_vocab_glosses()
         self.ngsl = load_ngsl()
         self._examples = _vocab_example_index()
 
     @classmethod
     def for_user(cls, db: Session, user: User) -> "VocabBook":
-        return cls(show_unreviewed_for(user), user_vocab_words(db, user))
+        return cls(show_unreviewed_for(user), user_vocab_words(db, user), child=is_child(user))
 
     def entry(self, word: str) -> dict | None:
         """Nghĩa, cấp độ, từ loại, ví dụ của một từ; None nếu không có nghĩa, chưa được xem, hoặc là từ chức năng."""

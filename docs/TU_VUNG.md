@@ -23,7 +23,7 @@ Trả lời chưa đúng thì câu quay lại cuối buổi đến khi làm đú
 
 | Nhóm | Nguồn | Trạng thái |
 |---|---|---|
-| 8 chủ đề (29–30 từ mỗi bộ), 8 bộ thiếu nhi (15 từ mỗi bộ) | `data/extended/vocab_topics_v1.json` (357 từ khác nhau) | Do AI soạn. Đã duyệt 317 từ (17/12/2026); 40 từ thêm cho bộ thiếu nhi (26/12/2026) CHƯA DUYỆT, file duyệt: `docs/tu-vung/TU_VUNG_BE_THEM_40_TU.xlsx` |
+| 8 chủ đề (49–50 từ mỗi bộ), 8 bộ thiếu nhi (25–27 từ mỗi bộ) | `data/extended/vocab_topics_v1.json` (592 từ khác nhau) | Do AI soạn, người duyệt đã duyệt cả 592 từ (26/12/2026) |
 | Từ thông dụng | Danh sách từ có sẵn của dự án (NGSL), bỏ từ chức năng như *the*, *of* | Như trước |
 | Từ của tôi | Người học tự lưu, hoặc lưu từ Gia sư và Truyện | Riêng của từng người |
 
@@ -35,6 +35,8 @@ python scripts/vocab_topics_xlsx.py import   # nhập lại sau khi duyệt
 ```
 
 Cột `KET_QUA`: `ĐẠT` là duyệt, `LOẠI` là không dùng, để trống là chưa duyệt. Có thể sửa thẳng nghĩa và câu ví dụ trong file. Cột `Bo_tu` không tự nhập: đổi ở đó thì lệnh import chỉ báo lại, phải chuyển từ trong file JSON. Thêm `--file <đường dẫn>` để nhập một file khác. Nhập xong thì khởi động lại backend.
+
+Có từ mới thì thêm `--add`: từ được đưa vào bộ ghi ở cột `Bo_tu`. Từ có ở cả bộ thiếu nhi và bộ người lớn mà nội dung khác nhau (ví dụ *book*: quyển sách / đặt trước) thì dòng của bộ thiếu nhi lưu thành bản riêng (`kids` trong JSON): tài khoản trẻ em thấy bản này, teen và người lớn thấy bản chính. File Excel do lệnh export tạo chỉ chứa bản chính.
 
 ## Cài đặt
 

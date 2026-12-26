@@ -10,6 +10,8 @@ export const PREF_KEYS = {
   uiLanguage: 'alt_pref_ui_language',
   /** Tối ưu giao diện mục 7: 'dark' | 'light' (mặc định sáng), nhớ theo thiết bị. */
   theme: 'alt_pref_theme',
+  /** Trang bộ từ: '1' = xem dạng danh sách, mặc định thẻ lật. */
+  vocabList: 'alt_pref_vocab_list',
 } as const
 
 export type PrefKey = keyof typeof PREF_KEYS

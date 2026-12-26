@@ -1,14 +1,14 @@
-/** Một bộ từ: tiến độ, học từ tiếp theo, kiểm tra, danh sách từ. */
+/** Một bộ từ: bức tường gạch tiến độ, học từ tiếp theo, kiểm tra, thẻ lật và danh sách từ. */
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { api } from '../api/client'
 import { ErrorState, LoadingState, toUiError, type UiError } from '../components/States'
-import { ProgressBar } from '../components/ui'
-import { SetIcon } from '../components/vocab/SetIcon'
-import { WordList } from '../components/vocab/WordList'
+import { Sparkles } from '../components/Sparkles'
+import { SetIcon, setTone } from '../components/vocab/SetIcon'
+import { WordBrowser } from '../components/vocab/WordBrowser'
 import { COPY } from '../copy/vi'
-import { LEARN_BATCH } from '../lib/vocab'
+import { LEARN_BATCH, wallBricks } from '../lib/vocab'
 import type { VocabSetDetail, VocabSummary } from '../types'
 import { tr } from '../i18n.ts'
 
@@ -30,6 +30,7 @@ export function VocabSetPage() {
   const limit = data?.summary.daily_new_limit ?? 0
   const left = set ? set.total - set.started : 0
   const batch = Math.min(LEARN_BATCH, left, Math.max(0, limit - (data?.summary.new_today ?? 0)))
+  const wall = set ? wallBricks(set.total, set.started) : null
   const study = (mode: string) => `/vocab/study?mode=${mode}&set=${encodeURIComponent(setId)}`
 
   return (
@@ -39,27 +40,33 @@ export function VocabSetPage() {
       {!data && !error && <LoadingState label={tr('Đang tải từ vựng…')} />}
       {set && (
         <>
-          <header className="brick-card overflow-hidden">
-            <div className="flex items-stretch">
-              <SetIcon icon={set.icon} className="w-24 shrink-0 sm:w-32" />
-              <div className="min-w-0 flex-1 space-y-2 p-4">
-                <h1 className="font-display text-2xl font-extrabold leading-tight text-[var(--base-text)]">{set.title_vi}</h1>
-                <p className="text-sm muted-text">{tr('{0} từ', set.total)} · {set.level} · {tr('đã học {0}, thuộc {1}', set.started, set.mastered)}</p>
-                <div className="flex items-center gap-2">
-                  <ProgressBar value={set.percent} label={tr('Mức thuộc bộ {0}', set.title_vi)} /><strong className="text-sm">{set.percent}%</strong>
-                </div>
+          <header className="set-hero" style={setTone(set.icon)}>
+            {left === 0 && <Sparkles />}
+            <div className="flex items-center gap-4">
+              <SetIcon icon={set.icon} className="set-hero__icon" />
+              <div className="min-w-0 flex-1">
+                <h1 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">{set.title_vi}</h1>
+                <p className="text-sm font-semibold">{tr('{0} từ', set.total)} · {set.level} · {tr('đã học {0}, thuộc {1}', set.started, set.mastered)}</p>
               </div>
             </div>
+            {wall && (
+              <div className="space-y-1.5">
+                <div className="set-wall" role="img" aria-label={COPY.VOCAB_WALL(wall.built, wall.bricks)}>
+                  {Array.from({ length: wall.bricks }, (_, n) => <span key={n} className={n < wall.built ? 'is-built' : n === wall.built ? 'is-next' : ''} />)}
+                </div>
+                <p className="text-sm font-semibold">{wall.built === wall.bricks ? COPY.VOCAB_WALL_DONE : COPY.VOCAB_WALL(wall.built, wall.bricks)}</p>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-3 empty:hidden">
+              {batch > 0 && <Link to={study('learn')} className="feature-button">{tr('Học {0} từ tiếp theo', batch)}</Link>}
+              {set.started > 0 && <Link to={study('test')} className="ghost-button">{tr('Kiểm tra bộ này')}</Link>}
+            </div>
           </header>
-          <div className="flex flex-wrap items-center gap-3 empty:hidden">
-            {batch > 0 && <Link to={study('learn')} className="feature-button">{tr('Học {0} từ tiếp theo', batch)}</Link>}
-            {set.started > 0 && <Link to={study('test')} className="ghost-button">{tr('Kiểm tra bộ này')}</Link>}
-          </div>
           {left > 0 && batch === 0 && (
             <p className="text-sm muted-text">{COPY.VOCAB_DAILY_DONE(limit)} <Link to="/profile" className="font-bold accent-text underline">{tr('Đổi số từ mới mỗi ngày')}</Link></p>
           )}
           {left === 0 && <p className="text-sm font-semibold text-[var(--correct-text)]">{tr('Bạn đã học hết từ trong bộ này. Ôn đều để thuộc hẳn nhé!')}</p>}
-          <WordList words={set.words} />
+          <WordBrowser words={set.words} pictures={set.kind === 'kids'} />
         </>
       )}
     </div>
