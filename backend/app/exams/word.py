@@ -1,7 +1,7 @@
 """Đọc đề luyện từ file Word (.docx) theo cách soạn quen thuộc kiểu Azota. Thư viện chuẩn, quy tắc cố định, 0 LLM.
 
-Nhận: "Câu 1." / "Question 1:" / "1.", phương án "A." … "D." (mỗi dòng một hoặc chung một dòng), số và chữ cái đánh tự động
-của Word. Đáp án lấy từ: gạch chân CHỮ CÁI, dấu * trước chữ cái, tô màu riêng, dòng "Đáp án: B", bảng đáp án cuối đề,
+Nhận: "Câu 1." / "Question 1:" / "1.", phương án "A." "A)" "(A)" "A/" "a." … "D." (mỗi dòng một hoặc chung một dòng), số và chữ cái đánh tự động
+của Word. Đáp án lấy từ: gạch chân CHỮ CÁI, dấu * trước chữ cái, tô màu hoặc in đậm riêng, dòng "Đáp án: B", bảng đáp án cuối đề,
 hoặc phần đáp án gửi riêng. Hai nguồn khác nhau thì KHÔNG đoán: để trống đáp án và báo người soạn.
 
 File Word thường không đều như Excel nên hàm trả mọi câu đọc được, kèm lý do cần xem lại của từng câu; người gọi cho admin
@@ -27,6 +27,7 @@ from app.exams.workbook import MAX_UNZIPPED_BYTES, WorkbookError, _xml
 
 MAX_WORD_BYTES = 5 * 1024 * 1024
 BLANK = "___"
+BOLD = "#b"  # đi kèm màu trong Line.color; xem _run_format
 LONG_TEXT = 400  # phần chữ chung dài hơn mức này là đoạn văn đọc hiểu, không phải câu lệnh
 
 _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -162,6 +163,7 @@ def _run_format(r: ET.Element) -> tuple[bool, str]:
     color = (get("color") or "").lower()
     marks = ["" if color in ("", "auto", "000000") else color]
     marks += [v for v in ((get("highlight") or "").lower(), (get("shd", "fill") or "").lower()) if v not in ("", "none", "auto", "ffffff", "white")]
+    marks += [BOLD] if get("b") not in (None, "0", "false", "none") else []
     return under not in (None, "none"), "|".join(m for m in marks if m)
 
 
@@ -243,9 +245,9 @@ def read_docx(content: bytes) -> list[Block]:
 # ---------- Đáp án ----------
 
 _NUMBER = r"(?:(?:câu|question|bài)\s*)?"
-_KEY_MARK = re.compile(rf"(?<![\w.,]){_NUMBER}(\d{{1,3}})(?:\s*[.:)\-–]\s*|\s*(?=[A-Ha-h](?![\w'’])))", re.IGNORECASE)
+_KEY_MARK = re.compile(rf"(?<![\w.,]){_NUMBER}(\d{{1,3}})(?:\s*[.:)/\-–]\s*|\s*(?=[A-Ha-h](?![\w'’])))", re.IGNORECASE)
 _ONE_LETTER = re.compile(r"\s*[A-Ha-h](?![\w'’])\s*(?:[;,|.\t ]|$)")
-_KEY_LETTER = re.compile(r"^\s*(?:chọn|đáp án|answer)?\s*(?:đáp án|là)?\s*:?\s*([A-Ha-h])(?=\s*(?:[.):;,\-–]|$)|\s)", re.IGNORECASE)
+_KEY_LETTER = re.compile(r"^\s*(?:chọn|đáp án|answer)?\s*(?:đáp án|là)?\s*:?\s*([A-Ha-h])(?=\s*(?:[.):;,/\-–]|$)|\s)", re.IGNORECASE)
 
 
 def _key_line(text: str) -> dict[int, str]:
@@ -312,10 +314,14 @@ def _is_key(block: Block) -> bool:
 # ---------- Các dòng → câu hỏi ----------
 
 _POINTS = r"(?:\s*[(\[](?:[\d.,]+\s*(?:điểm|đ|pts?|points?|marks?)|NB|TH|VDC?)[)\]])?"
-_EXPLICIT = re.compile(rf"^\s*(?:câu(?:\s*hỏi)?|question)\s*(\d{{1,3}}){_POINTS}(?:\s*[.:)]|(?=\s*$)|(?=\s+(?!(?:to|and|đến|và|tới)\b|[-–&,])))\s*", re.IGNORECASE)
-_PLAIN = re.compile(rf"^\s*(\d{{1,3}}){_POINTS}\s*[.)](?!\d)\s*", re.IGNORECASE)
-_OPTION = re.compile(r"(?:(?<=\s)|^)(\*?)\s?([A-H])\s?([.):])(?=\s|\S)", re.MULTILINE)
+_EXPLICIT = re.compile(rf"^\s*(?:câu(?:\s*hỏi)?|question)\s*(\d{{1,3}}){_POINTS}(?:\s*[.:)/]|\s*[-–](?!\s*\d)|(?=\s*$)|(?=\s+(?!(?:to|and|đến|và|tới)\b|[-–&,])))\s*", re.IGNORECASE)
+_PLAIN = re.compile(rf"^\s*(\d{{1,3}}){_POINTS}\s*[.)/](?!\d)\s*", re.IGNORECASE)
+_OPTION = re.compile(r"(?:(?<=\s)|^)(\*?)\s?\(?([A-H])\s?([.):/])(?=\s|\S)", re.MULTILINE)
+_SMALL_OPTION = re.compile(r"(?:(?<=\s)|^)(\*?)\s?\(?([a-h])\s?([.)/])(?=\s|\S)", re.MULTILINE)
+_KEY_ROW = re.compile(r"^\s*(?:bảng\s*)?(?:đáp án|answers?(?:\s*keys?)?|keys?)\s*:\s*(.+)$", re.IGNORECASE)
+_CLOZE = re.compile(r"\((\d{1,3})\)\s*_{2,}")
 _ANSWER = re.compile(r"^\s*(?:đáp án|đ/a|answers?|key|ans)(?:\s*đúng)?(?:\s*là)?\s*(?::\s*(.+)|[.\-]?\s*([A-H])\s*\.?)\s*$", re.IGNORECASE)
+_LETTER = re.compile(r"[A-Da-d]\s*[.)]?")
 _CHOOSE = re.compile(r"^\s*(?:=>|→|⇒)?\s*chọn\s*(?:đáp án|phương án)?\s*:?\s*([A-H])\s*\.?\s*$", re.IGNORECASE)
 _CHOOSE_INSIDE = re.compile(r"(?:[Cc]họn|[Đđ]áp án(?: đúng)?(?: là)?)\s*(?:đáp án|phương án)?\s*:?\s*([A-H])(?![\w'’])")
 _EXPLAIN = re.compile(r"^\s*(?:lời giải(?: chi tiết)?|giải thích|hướng dẫn giải|explanation)\s*(?:[.:]\s*|$)", re.IGNORECASE)
@@ -323,7 +329,7 @@ _TOPIC = re.compile(r"^\s*(?:\[\s*(?:chủ đề|topic)\s*:\s*([^\]]+)\]|(?:ch�
 _KEY_TITLE = re.compile(r"^(?:phan |bang )?(?:dap an|answer keys?|answers|keys?)(?: (?:va loi giai|chi tiet|de|tham khao|trac nghiem).*)?[ .:]*$")
 _THE_END = re.compile(r"^[\W_]*(?:het|the end)[\W_]*$")
 _SECTION = re.compile(r"^\s*(?:(?:phần|part|section|exercise|bài tập)\s*(?:\d+|[IVX]+)\b|[IVX]+\s*[.:)]\s"
-                      r"|(?:câu|questions?)\s*\d+\s*(?:to|and|đến|và|tới|[-–&,]))", re.IGNORECASE)
+                      r"|(?:câu|questions?)\s*\d+\s*(?:to|and|đến|và|tới|[-–&,]\s*\d))", re.IGNORECASE)
 _COMMANDS = (
     r"(?:mark the|choose the|read the|fill in|complete the|give the|find the|circle the|rewrite the|listen|"
     r"chọn (?:đáp án|phương án|từ|câu)|đọc (?:đoạn|bài)|điền (?:từ|vào)|khoanh tròn|hoàn thành|tìm (?:từ|lỗi)|viết lại|use the|write the|put the|make (?:questions|sentences)|answer the|match the|correct the|supply the|"
@@ -333,7 +339,7 @@ _COMMAND_INSIDE = re.compile(rf"\b{_COMMANDS}\s+\w", re.IGNORECASE)  # "PHẦN I
 # Câu lệnh cần để hiểu câu trắc nghiệm; câu lệnh kiểu "chọn đáp án đúng" thì không cần chép vào từng câu.
 _NEEDED = re.compile(r"closest|opposite|underlined|correction|mistake|error|stress|pronounc|differ|combin|rewrite|same meaning"
                      r"|dong nghia|trai nghia|gach chan|trong am|phat am|loi sai|khac|gan nghia")
-_LETTER_ROW = re.compile(r"^\s*A\s+B\s+C(?:\s+D)?\s*$")  # hàng chữ cái ghi dưới các chỗ gạch chân của câu tìm lỗi
+_LETTER_ROW = re.compile(r"^\s*\(?A[.)]?\s+\(?B[.)]?\s+\(?C[.)]?(?:\s+\(?D[.)]?)?\s*$")  # hàng chữ cái ghi dưới các chỗ gạch chân của câu tìm lỗi
 _TRUE_FALSE = {"t": "True", "true": "True", "f": "False", "false": "False"}
 
 
@@ -389,15 +395,17 @@ def _split(blocks: list[Block]) -> tuple[list[_Raw], dict[int, str]]:
                 return raws, read_key(blocks[i + 1:])
             if raws and _KEY_TITLE.match(plain) and not _goes_on(blocks[i + 1:], explicit, raws[-1].number):
                 return raws, read_key(blocks[i + (block.grid is None):])
+            if raws and (m := _KEY_ROW.match(line.text)) and len(row := _key_line(m.group(1))) >= 2 and all(re.fullmatch(r"[A-Ha-h]\.?", v) for v in row.values()):
+                return raws, {**read_key(blocks[i + 1:]), **row}
             start = None if _SECTION.match(line.text) else _question_start(line, explicit, raws[-1].number if raws else 0)
             if start:
                 raws.append(_Raw(int(start.group(1)), [line.cut(start.end())], group))
                 fresh = False
                 continue
             if raws and not fresh:
-                has_options = any(m.group(2) == "B" for ln in raws[-1].lines for m in _OPTION.finditer(ln.text))
+                has_options = any(m.group(2) in "Bc" for ln in raws[-1].lines for r in (_OPTION, _SMALL_OPTION) for m in r.finditer(ln.text))
                 explaining = any(_EXPLAIN.match(ln.text) for ln in raws[-1].lines)
-                belongs = explaining or any(r.search(line.text) for r in (_OPTION, _ANSWER, _CHOOSE, _EXPLAIN, _TOPIC))
+                belongs = explaining or any(r.search(line.text) for r in (_OPTION, _SMALL_OPTION, _ANSWER, _CHOOSE, _EXPLAIN, _TOPIC))
                 command = not explaining and _COMMAND.match(line.text) and not _CHOOSE.match(line.text)
                 if _SECTION.match(line.text) or command or (has_options and not belongs and line.text.strip()):
                     group, fresh = [], True
@@ -431,28 +439,34 @@ def _blanks(line: Line) -> Line:
     return out
 
 
-def _options(body: Line) -> tuple[Line, list[tuple[str, Line, re.Match]]]:
-    """Tách đề bài và các phương án theo thứ tự A, B, C… Chữ "A." nằm giữa câu mà không có "B." theo sau thì không tính."""
-    marks = list(_OPTION.finditer(body.text))
+def _options(body: Line, pattern: re.Pattern = _OPTION) -> tuple[Line, list[tuple[str, Line, re.Match]]]:
+    """Tách đề bài và các phương án theo thứ tự A, B, C… Chữ "A." nằm giữa câu mà không có "B." theo sau thì không tính.
+    Chuỗi dài nhất thắng: hội thoại "A: … B: …" đứng trước các phương án A. B. C. D."""
+    marks = list(pattern.finditer(body.text))
     at_line_start = lambda m: not body.text[:m.start()].rpartition("\n")[2].strip()  # noqa: E731
-    starts = sorted((m for m in marks if m.group(2) == "A"), key=lambda m: (not at_line_start(m), m.start()))
-    for first in starts:
+    best: list[re.Match] = []
+    for first in sorted((m for m in marks if m.group(2) in "Aa"), key=lambda m: (not at_line_start(m), m.start())):
+        if "(" in first.group() and not at_line_start(first):  # "She (A) go to (B) school": nhãn trong câu tìm lỗi
+            continue
         chain = [first]
         for m in marks:
             if m.start() > chain[-1].start() and ord(m.group(2)) == ord(chain[-1].group(2)) + 1 and m.group(3) == first.group(3):
                 chain.append(m)
-        if len(chain) >= 2:
-            ends = [m.start() for m in chain[1:]] + [len(body.text)]
-            return body.cut(0, first.start()), [(m.group(2), body.cut(m.end(), end), m) for m, end in zip(chain, ends, strict=True)]
-    return body, []
+        best = max(best, chain, key=len)
+    if len(best) < 2:
+        return body, []
+    ends = [m.start() for m in best[1:]] + [len(body.text)]
+    return body.cut(0, best[0].start()), [(m.group(2).upper(), body.cut(m.end(), end), m) for m, end in zip(best, ends, strict=True)]
 
 
 def _marked(body: Line, options: list[tuple[str, Line, re.Match]]) -> tuple[dict[str, str], list[str]]:
     """{nguồn: chữ cái} từ cách đánh dấu ngay trong phương án, và lỗi khi đánh dấu nhiều phương án."""
     star = [k for k, _, m in options if m.group(1)]
     under = [k for k, _, m in options if body.under[m.start(2)]]
-    shade = {k: body.color[m.start(2)] or (c.pop() if len(c := {o.color[i] for i, ch in enumerate(o.text) if not ch.isspace()}) == 1 else "")
-             for k, o, m in options}
+    looks = {k: {o.color[i] for i, ch in enumerate(o.text) if not ch.isspace()} for k, o, _ in options}
+    hue = lambda look: "|".join(x for x in look.split("|") if x != BOLD)  # noqa: E731
+    shade = {k: hue(body.color[m.start(2)]) or (c.pop() if len(c := {hue(x) for x in looks[k]}) == 1 else "") for k, _, m in options}
+    bold = [k for k, look in looks.items() if look and all(BOLD in x.split("|") for x in look)]
     usual = Counter(shade.values()).most_common(1)[0][0]
     colored = [k for k, v in shade.items() if v != usual]
     if len(options) == 2 and len(set(shade.values())) == 2:
@@ -463,6 +477,8 @@ def _marked(body: Line, options: list[tuple[str, Line, re.Match]]) -> tuple[dict
             out[name] = keys[0]
         elif len(keys) > 1 and (name == "dấu *" or len(keys) < len(options)):
             problems.append(f"Có {len(keys)} phương án cùng được đánh dấu bằng {name}: {', '.join(keys)}.")
+    if len(bold) == 1:  # nhiều phương án in đậm là kiểu trình bày, không phải đáp án
+        out["in đậm"] = bold[0]
     return out, problems
 
 
@@ -537,6 +553,10 @@ def _build(raw: _Raw, key: dict[int, str], norm: NormalizationConfig, *, first: 
         elif not _LETTER_ROW.match(line.text):
             body = line if n == 0 else body.join(line, "\n")
     prompt_line, options = _options(body)
+    if not options:  # a. b. c. d. chỉ là phương án khi đáp án là một chữ cái; nếu không thì là các ý nhỏ
+        small = _options(body, _SMALL_OPTION)
+        if len(small[1]) >= 3 and (_marked(body, small[1])[0] or any(_LETTER.fullmatch(v.strip()) for v in (*found.values(), key.get(raw.number, "")))):
+            prompt_line, options = small
     prompt = _clean(_markup(prompt_line))
     names = [k for k, _, _ in options]
     texts: list[str] = []
@@ -556,8 +576,10 @@ def _build(raw: _Raw, key: dict[int, str], norm: NormalizationConfig, *, first: 
     if raw.number in key:
         found["phần đáp án"] = key[raw.number]
     # Tìm lỗi sai: câu gạch chân đúng 4 chỗ, không ghi phương án, đáp án là một chữ cái → bốn chỗ đó là A, B, C, D.
-    if not options and len(spots := UNDERLINE.findall(prompt)) == 4 and found and all(re.fullmatch(r"[A-Da-d]\s*[.)]?", v.strip()) for v in found.values()):
+    if not options and len(spots := UNDERLINE.findall(prompt)) == 4 and found and all(_LETTER.fullmatch(v.strip()) for v in found.values()):
         names, texts = list("ABCD"), spots
+    if len(texts) == 4 and texts == UNDERLINE.findall(prompt):  # app xáo phương án nên nhãn (A)…(D) trong câu sẽ lệch
+        prompt = re.sub(r" ?\([A-D]\)", "", prompt)
 
     answers: list[str] = []
     source = ""
@@ -588,16 +610,26 @@ def _build(raw: _Raw, key: dict[int, str], norm: NormalizationConfig, *, first: 
             if value.strip(" .").casefold() in _TRUE_FALSE:
                 texts, answers = ["True", "False"], [_TRUE_FALSE[value.strip(" .").casefold()]]
             else:
+                if re.fullmatch(r"[A-H]", value.strip(" .")):
+                    problems.append(f"Đáp án là chữ {value.strip(' .')} nhưng app không nhận ra các phương án. Hãy tách phương án vào các cột A, B, C, D.")
                 answers = list(dict.fromkeys(a for v in re.split(r"\s*[|]\s*|\s+/\s+", value) if (a := _clean(v))))
 
     group = _shared(raw, first)
     kind = "mcq" if texts else "fill"
+    blanks = _CLOZE.findall(group)
+    if blanks and not prompt:  # bài đọc điền chỗ trống: câu chỉ có phương án, phải nói rõ đang hỏi chỗ nào
+        if str(raw.number) in blanks:
+            prompt = f"Choose the best answer for blank ({raw.number})."
+        else:
+            problems.append("Không rõ câu này hỏi chỗ trống nào trong đoạn văn. Hãy ghi thêm vào câu hỏi.")
     if len(group) > LONG_TEXT:
         if copy_passages and len(group) + len(prompt) + 2 <= MAX_PROMPT:
             prompt = f"{group}\n\n{prompt}".strip()
         else:
             problems.append("Câu dùng chung đoạn văn phía trên. " + (
-                f"Chép vào thì dài quá {MAX_PROMPT} ký tự." if copy_passages else "Chọn “Chép đoạn văn vào từng câu” hoặc bỏ câu này."))
+                f"Chép vào thì dài quá {MAX_PROMPT} ký tự." if copy_passages else "Tích ô “gắn đoạn văn vào từng câu” hoặc bỏ câu này."))
+    elif blanks:
+        prompt = f"{group}\n\n{prompt}".strip()
     elif group and (kind == "fill" or not prompt or _NEEDED.search(plain_key(without_underline(group)))):
         prompt = f"{group}\n{prompt}".strip()
 

@@ -276,3 +276,49 @@ def test_xem_truoc_khong_luu_roi_luu_nhap(client, admin, register_and_login):
     for call in (client.get(f"{url}/word/template", headers=learner), client.post(f"{url}/word/preview", headers=learner, json={"file": "eA=="}),
                  client.post(f"{url}/word/papers", headers=learner, json=body)):
         assert call.status_code == 404
+
+
+# ---------- Các kiểu soạn từng bị đọc nhầm ----------
+
+FOUR = ["is", "are", "am", "be"]
+
+
+@pytest.mark.parametrize("options", [["A/ is   B/ are   C/ am   D/ be"], ["(A) is  (B) are  (C) am  (D) be"], ["a. is", "b. are", "c. am", "d. be"], ["a) is  b) are  c) am  d) be"]])
+@pytest.mark.parametrize("start", ["Câu 1/ ", "Câu 1 - ", "1/ "])
+def test_cach_viet_phuong_an_khac(options, start):
+    item = read([f"{start}She ___ x.", *options], key_text="1A").items[0]
+    assert (item.draft.prompt, item.draft.options, item.draft.answers, item.problems) == ("She ___ x.", FOUR, ["is"], [])
+
+
+def test_dap_an_chu_cai_ma_khong_thay_phuong_an_thi_phai_bao():
+    assert any("không nhận ra các phương án" in p for p in read(["Câu 1. She ___ x. is / are / am"], key_text="1A").items[0].problems)
+    assert read(["Câu 1. She has ___ cat."], key_text="1. a").items[0].problems == []  # mạo từ "a" là đáp án thật
+
+
+def test_hoi_thoai_a_b_khong_phai_phuong_an():
+    item = read(["Câu 1. A: How are you?", "B: ___", "A. Fine.", "B. No.", "C. Yes.", "D. Bye."], key_text="1A").items[0]
+    assert item.draft.prompt == "A: How are you?\nB: ___" and item.draft.options == ["Fine.", "No.", "Yes.", "Bye."] and item.problems == []
+
+
+def test_dong_dap_an_chung_va_dap_an_in_dam():
+    q = ["Câu 1. x ___", "A. is", "B. are", "Câu 2. y ___", "A. is", "B. are"]
+    assert answers(read([*q, "Đáp án: 1-A, 2-B"])) == [["is"], ["are"]]
+    item = read(["Câu 1. x ___", [("A. ", "b"), "is"], [("B. are", "b")], [("C. ", "b"), "am"]]).items[0]
+    assert item.draft.answers == ["are"] and item.answer_source == "in đậm"
+    assert read(["Câu 1. x ___", [("A. is", "b")], [("B. are", "b")]]).items[0].draft.answers == []
+
+
+def test_nhan_abcd_trong_cau_tim_loi_duoc_bo():
+    item = read([["Câu 1. She ", ("go", "u"), " (A) to ", ("school", "u"), " (B) by ", ("bus", "u"), " (C) every ", ("day", "u"), " (D)."]], key_text="1A").items[0]
+    assert item.draft.prompt == "She <u>go</u> to <u>school</u> by <u>bus</u> every <u>day</u>." and item.draft.answers == ["go"]
+
+
+@pytest.mark.parametrize("length", [1, 12])
+def test_dien_cho_trong_trong_doan_van_ghi_ro_cho_trong(length):
+    passage = "My name is Lan and I live in a big city. " * length + "I (1) ___ a student. I (2) ___ to school."
+    q = ["Read the passage and choose the best answer.", passage, "Câu 1.", "A. am", "B. is", "Câu 2.", "A. go", "B. goes"]
+    r = read(q, key_text="1A 2A", copy_passages=True)
+    assert [it.draft.prompt.split("\n\n")[-1] for it in r.items] == [f"Choose the best answer for blank ({n})." for n in (1, 2)]
+    assert all(not it.problems and "I (2) ___ to school." in it.draft.prompt for it in r.items)
+    q[2], q[5] = "Câu 7.", "Câu 8."
+    assert all(any("chỗ trống nào" in p for p in it.problems) for it in read(q, key_text="7A 8A", copy_passages=True).items)

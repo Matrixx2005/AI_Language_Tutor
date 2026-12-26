@@ -20,9 +20,9 @@ Soạn như đề giấy thông thường (cùng cách với Azota). Nút **Tả
 | Phần | Cách ghi |
 |---|---|
 | Câu hỏi | `Câu 1.` hoặc `Question 1.` hoặc `1.` ở đầu dòng. Số Word tự đánh cũng nhận. |
-| Phương án | `A.` `B.` `C.` `D.`, mỗi dòng một phương án hoặc chung một dòng |
+| Phương án | `A.` `B.` `C.` `D.` (cũng nhận `A)`, `(A)`, `A/`, `a.`), mỗi dòng một phương án hoặc chung một dòng |
 | Điền từ | Câu không có phương án. Nhiều đáp án thì ngăn bằng dấu `\|` |
-| Đáp án (chọn một cách) | gạch chân **chữ cái** `A.`; dấu `*` trước chữ cái; tô màu riêng; dòng `Đáp án: B`; bảng đáp án cuối đề; file đáp án riêng; hoặc dán `1A 2C 3B` |
+| Đáp án (chọn một cách) | gạch chân **chữ cái** `A.`; dấu `*` trước chữ cái; tô màu hoặc in đậm riêng phương án đúng; dòng `Đáp án: B`; bảng đáp án cuối đề; file đáp án riêng; hoặc dán `1A 2C 3B` |
 | Phát âm, tìm lỗi sai | gạch chân phần chữ cần hỏi như đề giấy. Câu tìm lỗi gạch chân đúng 4 chỗ thì không cần ghi lại phương án. |
 | Không bắt buộc | dòng `Lời giải: …`, dòng `[Chủ đề: tên bài]` |
 | Hết đề | dòng `HẾT` hoặc `BẢNG ĐÁP ÁN` |
@@ -36,7 +36,7 @@ Khi hai nguồn đáp án khác nhau, app để trống đáp án và báo lại
 Trong bảng xem trước, form sửa câu và file Excel, chữ gạch chân ghi là `<u>…</u>` (ví dụ `n<u>a</u>me`); học viên thấy chữ được gạch chân.
 
 Chưa hỗ trợ: hình ảnh, công thức, câu nhiều ý a) b) c). Các câu này vẫn được đọc ra và
-báo ở **Cần xem lại**. Đoạn văn đọc hiểu: tích **Chép đoạn văn vào từng câu** (tối đa 2000 ký tự mỗi câu). File `.doc` cũ phải lưu lại thành `.docx`. Tối đa 5 MB, 200 câu.
+báo ở **Cần xem lại**. Đoạn văn đọc hiểu được gắn sẵn vào từng câu, học viên chỉ thấy một lần (tối đa 2000 ký tự mỗi câu). File `.doc` cũ phải lưu lại thành `.docx`. Tối đa 5 MB, 200 câu.
 
 ## Đăng đề từ file Excel
 

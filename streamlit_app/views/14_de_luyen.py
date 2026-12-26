@@ -66,7 +66,7 @@ def paper_info(key: str) -> dict:
 
 def word_upload() -> None:
     st.markdown("Mỗi câu bắt đầu bằng **Câu 1.** (hoặc **Question 1.**, **1.**), phương án là **A. B. C. D.** "
-                "Đáp án: gạch chân chữ cái, dấu * trước chữ cái, tô màu, hoặc bảng đáp án cuối đề.")
+                "Đáp án: gạch chân chữ cái, dấu * trước chữ cái, tô màu, in đậm, hoặc bảng đáp án cuối đề.")
     if "exam_word_template" not in st.session_state:
         st.session_state["exam_word_template"] = run(api.exam_word_template)
     if st.session_state["exam_word_template"]:
@@ -75,7 +75,7 @@ def word_upload() -> None:
         file = st.file_uploader("File đề (.docx)", type=["docx"], max_upload_size=5)
         key_file = st.file_uploader("File đáp án (.docx), nếu để riêng", type=["docx"], max_upload_size=5)
         key_text = st.text_area("Hoặc dán đáp án", placeholder="1A 2C 3B 4D…", height=80, max_chars=20_000)
-        passages = st.checkbox("Chép đoạn văn vào từng câu của bài đọc hiểu", help="Tích khi đề có bài đọc hiểu. Học viên chỉ thấy đoạn văn một lần, bên cạnh các câu hỏi.")
+        passages = st.checkbox("Đề có bài đọc hiểu: gắn đoạn văn vào từng câu", value=True, help="Học viên chỉ thấy đoạn văn một lần, bên cạnh các câu hỏi.")
         if st.form_submit_button("Đọc file", type="primary"):
             if file is None:
                 st.error("Hãy chọn file đề.")
