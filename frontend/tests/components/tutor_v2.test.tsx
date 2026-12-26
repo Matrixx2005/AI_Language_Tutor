@@ -52,6 +52,21 @@ describe('Gia sư V2', () => {
     expect(send).not.toHaveBeenCalled()
   })
 
+  it('câu trả lời thật: bỏ số trích dẫn [1], tách Anh–Việt khi có dấu chấm sau ngoặc; ví dụ soạn sẵn không in hai lần', async () => {
+    const { prepared } = setup([src])
+    vi.mocked(api.listChatMessages).mockResolvedValue([msg('u', 'user', 'a hay an?'), msg('a', 'assistant', 'Chọn a hay an theo âm [1].\n\nVí dụ:\n- She eats an apple (Cô ấy ăn một quả táo).', { sources: [src] })] as never)
+    cleanup()
+    render(<MemoryRouter><ChatPage /></MemoryRouter>)
+    expect(await screen.findByRole('button', { name: 'Nghe ví dụ: She eats an apple' })).toBeTruthy()
+    expect(screen.getByText('Cô ấy ăn một quả táo')).toBeTruthy()
+    expect(document.body.textContent).not.toContain('[1]')
+    prepared.mockResolvedValue({ ...card(2, [{ en: 'She is kind.', vi: 'Cô ấy tốt bụng.' }]), message_vi: 'Xem thêm ví dụ dễ nhớ này nhé: She is kind. (Cô ấy tốt bụng.).' } as never)
+    press(await chips(), 'Thêm ví dụ')
+    const panel = await screen.findByTestId('not-understood')
+    expect(within(panel).getByText('Xem thêm ví dụ dễ nhớ này nhé:')).toBeTruthy()
+    expect(panel.textContent!.split('She is kind.')).toHaveLength(2)
+  })
+
   it('không có bài học: chip chỉ điền câu cố định, người học tự gửi; "Chưa hiểu" hỏi gia sư và đếm riêng từng câu', async () => {
     const { send, prepared } = setup([])
     const box = await chips()

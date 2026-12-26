@@ -53,19 +53,28 @@ export function TutorFollowUps({ chips, disabled, onChip, notUnderstood }: {
   )
 }
 
+/** Máy chủ viết sẵn ví dụ ngay trong câu nhắn: tầng 2 thì chỉ giữ lời dẫn (ví dụ hiện ở khung riêng), tầng khác bỏ ví dụ đã có trong câu. */
+function preparedText({ tier, message_vi: message, examples }: NotUnderstoodResponse) {
+  const all = examples ?? []
+  const at = all.length > 0 ? message.indexOf(all[0].en) : -1
+  if (tier === 2 && at > 0) return { message: message.slice(0, at).trim(), examples: all }
+  return { message, examples: all.filter((ex) => !message.includes(ex.en)) }
+}
+
 /** Lời giải thích lại soạn sẵn: câu nhắn, ví dụ Anh–Việt, thẻ học nhanh. */
 export function NotUnderstoodPanel({ data, onClose }: { data: NotUnderstoodResponse; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
+  const { message, examples } = preparedText(data)
   useEffect(() => { ref.current?.scrollIntoView?.({ block: 'nearest' }) }, [data])
   return (
-    <div ref={ref} className="mt-3 space-y-2 rounded-2xl border-2 border-[var(--fborder)] bg-[var(--soft)] p-3 text-sm" role="status" data-testid="not-understood">
+    <div ref={ref} className="chat-end mt-3 space-y-2 rounded-2xl border-2 border-[var(--fborder)] bg-[var(--soft)] p-3 text-sm" role="status" data-testid="not-understood">
       <div className="flex items-start justify-between gap-2">
-        <p className="font-bold text-[var(--base-text)]">{data.message_vi}</p>
+        <p className="font-bold text-[var(--base-text)]">{message}</p>
         <button type="button" onClick={onClose} className="min-h-11 px-2 text-xs font-bold text-[var(--base-muted)]">{tr('Đóng')}</button>
       </div>
-      {(data.examples ?? []).length > 0 && (
+      {examples.length > 0 && (
         <ul className="space-y-2" aria-label={tr('Ví dụ')}>
-          {data.examples.map((ex) => (
+          {examples.map((ex) => (
             <li key={ex.en} className="rounded-xl bg-[var(--brick-chat-example-bg)] p-3">
               <p className="font-example font-bold" lang="en">{ex.en}</p>
               {ex.vi && <p className="text-[var(--base-muted)]">{ex.vi}</p>}

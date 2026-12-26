@@ -114,7 +114,7 @@ function splitExampleLine(raw: string): ParsedExample | null {
     const enPlain = enInline.map((x) => x.text).join('').trim()
     if (enPlain) return { en: enPlain, vi, enInline }
   }
-  const parenMatch = cleaned.match(/^(.+?)\s*\(([^()]{2,})\)\s*$/)
+  const parenMatch = cleaned.match(/^(.+?)\s*\(([^()]{2,})\)\s*[.;,]?\s*$/)
   if (parenMatch) {
     const enRaw = parenMatch[1].trim()
     const vi = parenMatch[2].trim()
@@ -154,7 +154,8 @@ const RAW_ANALYSIS_JSON_RE =
  * Không bịa nội dung; mục nào không có dữ liệu thì để rỗng/null.
  */
 export function parseTutorResponseCards(content: string): TutorCardSections {
-  const text = (content || '').replace(/\r\n?/g, '\n').trim()
+  // Số trích dẫn [1] dành cho máy chủ; người học đã có nhãn "Nguồn: bài …" và "Xem nguồn".
+  const text = (content || '').replace(/\r\n?/g, '\n').replace(/[ \t]*\[\d{1,2}\](?!\()/g, '').trim()
   if (!text) {
     return { lead: [], structure: [], examples: [], mistakes: [], quiz: null, extra: [] }
   }
