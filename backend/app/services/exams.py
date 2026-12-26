@@ -15,7 +15,7 @@ from __future__ import annotations
 import logging
 import uuid
 from collections import defaultdict
-from dataclasses import replace
+from dataclasses import asdict, replace
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 
@@ -25,8 +25,8 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
 from app.core.languages import get_language_config
-from app.exams import workbook
-from app.exams.questions import MAX_QUESTIONS, QuestionDraft, is_correct, plain_key, shuffled, validate
+from app.exams import word, workbook
+from app.exams.questions import MAX_QUESTIONS, QuestionDraft, duplicate_of, is_correct, plain_key, shuffled, validate
 from app.learning import display_names
 from app.models import ExamAttempt, ExamPaper, ExamQuestion, User
 
@@ -106,6 +106,11 @@ def import_paper(db: Session, admin: User, content: bytes, *, title: str, level_
     if errors:
         rows = len({e["row"] for e in errors})
         raise AppError(422, "exam_rows_invalid", f"Có {rows} dòng cần sửa. Chưa lưu gì.", details=errors)
+    return _create_paper(db, admin, drafts, language=language, title=title, level_code=level_code, source=source, duration_minutes=duration_minutes)
+
+
+def _create_paper(db: Session, admin: User, drafts: list[QuestionDraft], *, language: str, title: str, level_code: str, source: str,
+                  duration_minutes: int | None) -> ExamPaper:
     paper = ExamPaper(family_id=uuid.uuid4(), version=1, language_code=language, level_code=level_code, title=title.strip(),
                       source=source.strip(), duration_minutes=duration_minutes, status="draft", created_by=user_label(admin))
     db.add(paper)
@@ -114,6 +119,32 @@ def import_paper(db: Session, admin: User, content: bytes, *, title: str, level_
     db.commit()
     logger.info("exam import paper=%s questions=%d", paper.paper_id, len(drafts))
     return paper
+
+
+def read_word(content: bytes, *, key_text: str, key_file: bytes | None, copy_passages: bool) -> dict:
+    """Đọc thử file Word, KHÔNG lưu: admin xem lại, sửa rồi mới gọi `create_paper`."""
+    try:
+        reading = word.parse(content, _norm("en"), key_text=key_text, key_file=key_file, copy_passages=copy_passages)
+    except word.WordError as error:
+        raise AppError(422, "exam_file_invalid", str(error)) from None
+    return {"items": [{"number": it.number, **asdict(it.draft), "answer_source": it.answer_source, "problems": it.problems} for it in reading.items],
+            "notes": reading.notes}
+
+
+def create_paper(db: Session, admin: User, drafts: list[QuestionDraft], *, title: str, level_code: str, source: str,
+                 duration_minutes: int | None) -> ExamPaper:
+    """Lưu nháp danh sách câu đã xem lại; kiểm tra y như file Excel, có câu chưa đạt thì KHÔNG lưu gì."""
+    language = "en"
+    _check_level(language, level_code)
+    if not title.strip():
+        raise AppError(422, "exam_title_missing", "Hãy nhập tên đề.")
+    rows = list(enumerate(drafts, 1))
+    errors = [{"row": n, "message": p} for n, d in rows for p in validate(d, _norm(language))]
+    errors += [{"row": n, "message": f"Trùng với câu ở dòng {first}."} for n, first in duplicate_of(rows).items()]
+    if errors:
+        raise AppError(422, "exam_rows_invalid", f"Có {len({e['row'] for e in errors})} câu cần sửa. Chưa lưu gì.",
+                       details=sorted(errors, key=lambda e: e["row"]))
+    return _create_paper(db, admin, drafts, language=language, title=title, level_code=level_code, source=source, duration_minutes=duration_minutes)
 
 
 def admin_view(p: ExamPaper, question_count: int, attempt_count: int) -> dict:

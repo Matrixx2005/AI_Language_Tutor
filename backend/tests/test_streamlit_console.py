@@ -255,6 +255,7 @@ def _exam_page(monkeypatch, paper: dict | None):
     import api
 
     monkeypatch.setattr(api.ApiClient, "exam_template", lambda self: b"x")
+    monkeypatch.setattr(api.ApiClient, "exam_word_template", lambda self: b"x")
     monkeypatch.setattr(api.ApiClient, "exam_admin_list", lambda self: [paper] if paper else [])
     monkeypatch.setattr(api.ApiClient, "exam_admin_get", lambda self, paper_id: paper)
     monkeypatch.setenv("STREAMLIT_ACCESS_CODE", "ma")
@@ -301,6 +302,43 @@ def test_exam_page_sends_edit_and_status(monkeypatch):
                                                           "answers": ["is"], "explanation": "vì", "topic": "to be"})
     next(b for b in at.button if b.label == "Duyệt đề").click().run()
     assert not at.exception and calls[1] == ("p1", "approve") and any("Đã duyệt" in s.value for s in at.success)
+
+
+WORD_ITEMS = [
+    {"number": 1, "question_type": "mcq", "prompt": "She ___ here.", "options": ["is", "are"], "answers": ["is"], "explanation": "", "topic": "to be",
+     "answer_source": "gạch chân", "problems": []},
+    {"number": 2, "question_type": "fill", "prompt": "They ___.", "options": [], "answers": ["are", "'re"], "explanation": "", "topic": "",
+     "answer_source": "phần đáp án", "problems": []},
+    {"number": 4, "question_type": "mcq", "prompt": "He ___ <b>.", "options": ["is", "are"], "answers": [], "explanation": "", "topic": "",
+     "answer_source": "", "problems": ["Thiếu đáp án."]}]
+
+
+def test_word_rows_turn_into_questions():
+    rows = logic.word_rows(WORD_ITEMS)
+    assert [(r["Lưu"], r["Đáp án"]) for r in rows] == [(True, "A"), (True, "are | 're"), (False, "")]
+    questions, numbers = logic.word_questions(rows)
+    assert numbers == [1, 2] and [q["answers"] for q in questions] == [["is"], ["are", "'re"]] and questions[1]["question_type"] == "fill"
+    rows[2] |= {"Lưu": True, "Đáp án": "b", "C": None}  # admin sửa trong bảng; ô bị xoá trắng trả về None
+    questions, numbers = logic.word_questions(rows)
+    assert numbers == [1, 2, 4] and questions[2]["answers"] == ["are"] and questions[2]["options"] == ["is", "are"]
+    assert logic.word_save_errors([{"row": 3, "message": "Thiếu đáp án."}, {"row": 9, "message": "x"}], numbers) == [{"Câu": "4", "Cần sửa": "Thiếu đáp án."}]
+
+
+def test_exam_page_word_preview_saves_only_ticked_questions(monkeypatch):
+    import api
+
+    sent = []
+    at = _exam_page(monkeypatch, None)
+    monkeypatch.setattr(api.ApiClient, "exam_word_save", lambda self, body: sent.append(body) or {"paper_id": "p9", "title": body["title"], "question_count": 2})
+    at.session_state["exam_word"] = {"items": WORD_ITEMS, "notes": ["Không thấy câu: 3."], "name": "de.docx", "turn": 1}
+    at.run()
+    assert not at.exception and any("1 câu cần xem lại" in w.value for w in at.warning) and any("Không thấy câu: 3" in i.value for i in at.info)
+    next(b for b in at.button if b.label == "Lưu nháp 2 câu").click().run()
+    assert not sent and any("Hãy nhập tên đề" in e.value for e in at.error)
+    at.text_input(key="word_title").input("Đề Word")
+    next(b for b in at.button if b.label == "Lưu nháp 2 câu").click().run()
+    assert not at.exception and sent[0]["title"] == "Đề Word" and [q["prompt"] for q in sent[0]["questions"]] == ["She ___ here.", "They ___."]
+    assert "exam_word" not in at.session_state and any("Đã lưu nháp" in s.value for s in at.success)
 
 
 def test_exam_row_errors_table():

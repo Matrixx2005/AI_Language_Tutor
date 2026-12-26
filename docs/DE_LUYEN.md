@@ -1,6 +1,6 @@
 # Đề luyện: hướng dẫn cho admin
 
-Admin tải đề bằng Excel, tự duyệt rồi xuất bản. Mọi học viên (kể cả tài khoản trẻ em, ở bất kỳ trình độ nào) đều làm được mọi đề; trang Luyện đề mặc định hiện tất cả đề, lọc theo bậc A1, A2, B1 nếu muốn.
+Admin tải đề bằng Word hoặc Excel, tự duyệt rồi xuất bản. Mọi học viên (kể cả tài khoản trẻ em, ở bất kỳ trình độ nào) đều làm được mọi đề; trang Luyện đề mặc định hiện tất cả đề, lọc theo bậc A1, A2, B1 nếu muốn.
 
 ## Mở trang quản lý
 
@@ -13,7 +13,29 @@ Admin tải đề bằng Excel, tự duyệt rồi xuất bản. Mọi học vi�
 Quyền admin chỉ có hiệu lực cho lần mở đó. Muốn bật cố định trên máy chủ, đặt `EXERCISE_ADMIN_ENABLED=true` và
 `EXERCISE_ADMIN_EMAILS=email1,email2` trong `.env`, kèm `STREAMLIT_ACCESS_CODE` cho Streamlit.
 
-## Đăng một đề
+## Đăng đề từ file Word (nhanh nhất)
+
+Soạn như đề giấy thông thường (cùng cách với Azota). Nút **Tải file Word mẫu** có sẵn 3 câu ví dụ.
+
+| Phần | Cách ghi |
+|---|---|
+| Câu hỏi | `Câu 1.` hoặc `Question 1.` hoặc `1.` ở đầu dòng. Số Word tự đánh cũng nhận. |
+| Phương án | `A.` `B.` `C.` `D.`, mỗi dòng một phương án hoặc chung một dòng |
+| Điền từ | Câu không có phương án. Nhiều đáp án thì ngăn bằng dấu `\|` |
+| Đáp án (chọn một cách) | gạch chân **chữ cái** `A.`; dấu `*` trước chữ cái; tô màu riêng; dòng `Đáp án: B`; bảng đáp án cuối đề; file đáp án riêng; hoặc dán `1A 2C 3B` |
+| Không bắt buộc | dòng `Lời giải: …`, dòng `[Chủ đề: tên bài]` |
+| Hết đề | dòng `HẾT` hoặc `BẢNG ĐÁP ÁN` |
+
+1. Mở **Tải đề mới lên → Từ file Word**, chọn file đề (và file đáp án nếu để riêng), bấm **Đọc file**. Bước này chưa lưu gì.
+2. Xem bảng **Cần xem lại**: mỗi câu có ghi lý do (thiếu đáp án, hai nguồn đáp án khác nhau, có hình, trùng câu…). Sửa ngay trong bảng rồi tích **Lưu**.
+3. Nhập tên đề, trình độ, bấm **Lưu nháp**. Sau đó làm thử, duyệt và xuất bản như đề Excel.
+
+Khi hai nguồn đáp án khác nhau, app để trống đáp án và báo lại, không tự chọn. App đọc bằng quy tắc cố định, không dùng AI.
+
+Chưa hỗ trợ: hình ảnh, công thức, chữ gạch chân trong nội dung (câu phát âm, tìm lỗi sai), câu nhiều ý a) b) c). Các câu này vẫn được đọc ra và
+báo ở **Cần xem lại**. Đoạn văn đọc hiểu: tích **Chép đoạn văn vào từng câu** (tối đa 2000 ký tự mỗi câu). File `.doc` cũ phải lưu lại thành `.docx`. Tối đa 5 MB, 200 câu.
+
+## Đăng đề từ file Excel
 
 Muốn thử nhanh: dùng sẵn `docs/DE_MAU_A2.xlsx` (12 câu A2, chủ đề khớp tên bài học), nhập 10 phút để có chế độ Thi thử.
 

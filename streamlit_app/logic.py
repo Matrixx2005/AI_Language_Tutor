@@ -196,3 +196,50 @@ EXAM_ACTIONS: dict[str, tuple[tuple[str, str, str], ...]] = {
 def exam_row_errors(details: list | None) -> list[dict]:
     """Lỗi theo dòng của file Excel → bảng hiển thị; bỏ qua chi tiết lỗi dạng khác."""
     return [{"Dòng trong Excel": str(d["row"]), "Cần sửa": d["message"]} for d in details or [] if "row" in d and "message" in d]
+
+
+# ---------- Nhập đề từ Word: bảng xem trước ----------
+
+WORD_LETTERS = "ABCD"
+
+
+def word_rows(items: list[dict]) -> list[dict]:
+    """Câu đọc từ Word → dòng của bảng sửa. Câu còn chỗ cần xem thì chưa chọn lưu."""
+    rows = []
+    for it in items:
+        options = it["options"]
+        answer = " | ".join(it["answers"])
+        if options and it["answers"] and it["answers"][0] in options and options.index(it["answers"][0]) < len(WORD_LETTERS):
+            answer = WORD_LETTERS[options.index(it["answers"][0])]
+        rows.append({"Lưu": not it["problems"], "Câu": it["number"], "Cần xem lại": " ".join(it["problems"]), "Câu hỏi": it["prompt"],
+                     **{x: options[i] if i < len(options) else "" for i, x in enumerate(WORD_LETTERS)},
+                     "Đáp án": answer, "Lấy đáp án từ": it["answer_source"], "Giải thích": it["explanation"], "Chủ đề": it["topic"]})
+    return rows
+
+
+def word_questions(rows: list[dict]) -> tuple[list[dict], list[int]]:
+    """Các dòng được chọn → (câu gửi API, số câu trong đề gốc theo cùng thứ tự). Có phương án là trắc nghiệm, không có là điền từ."""
+    questions, numbers = [], []
+    for row in rows:
+        if not row["Lưu"]:
+            continue
+        text = lambda k, row=row: str(row.get(k) or "").strip()  # noqa: E731
+        options = [text(x) for x in WORD_LETTERS]
+        while options and not options[-1]:
+            options.pop()
+        raw = text("Đáp án")
+        if options:
+            index = WORD_LETTERS.find(raw.upper()) if len(raw) == 1 else -1
+            answers = [options[index]] if 0 <= index < len(options) else [raw] if raw else []
+        else:
+            answers = [a.strip() for a in raw.split("|") if a.strip()]
+        questions.append({"question_type": "mcq" if options else "fill", "prompt": text("Câu hỏi"), "options": options, "answers": answers,
+                          "explanation": text("Giải thích"), "topic": text("Chủ đề")})
+        numbers.append(row["Câu"])
+    return questions, numbers
+
+
+def word_save_errors(details: list | None, numbers: list[int]) -> list[dict]:
+    """Lỗi theo thứ tự câu gửi đi → số câu trong đề gốc để admin tìm lại đúng dòng."""
+    return [{"Câu": str(numbers[d["row"] - 1]), "Cần sửa": d["message"]} for d in details or []
+            if "message" in d and isinstance(d.get("row"), int) and 0 < d["row"] <= len(numbers)]

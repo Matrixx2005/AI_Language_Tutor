@@ -2,6 +2,7 @@
 theo định dạng chung của backend {"error": {"code", "message"}}; không kết nối được → code "network_error"."""
 from __future__ import annotations
 
+import base64
 from dataclasses import dataclass
 
 import httpx
@@ -182,6 +183,17 @@ def _exam_methods():
         params = {"title": title, "level_code": level_code, "source": source} | ({"duration_minutes": duration_minutes} if duration_minutes else {})
         return self._request("POST", base, params=params, content=content)
 
+    def exam_word_template(self) -> bytes:
+        return self._request("GET", "/exams/admin/word/template", raw=True)
+
+    def exam_word_preview(self, content: bytes, key_file: bytes | None, key_text: str, copy_passages: bool):
+        encode = lambda b: base64.b64encode(b).decode("ascii") if b else None  # noqa: E731
+        return self._request("POST", "/exams/admin/word/preview", json={
+            "file": encode(content), "key_file": encode(key_file), "key_text": key_text, "copy_passages": copy_passages})
+
+    def exam_word_save(self, body: dict):
+        return self._request("POST", "/exams/admin/word/papers", json=body)
+
     def exam_update(self, paper_id: str, **fields):
         return self._request("PATCH", f"{base}/{paper_id}", json=fields)
 
@@ -205,7 +217,7 @@ def _exam_methods():
     def exam_delete_question(self, paper_id: str, question_id: str):
         return self._request("DELETE", f"{base}/{paper_id}/questions/{question_id}")
 
-    for fn in (exam_template, exam_admin_list, exam_admin_get, exam_import, exam_update, exam_delete, exam_status, exam_new_version,
+    for fn in (exam_template, exam_admin_list, exam_admin_get, exam_import, exam_word_template, exam_word_preview, exam_word_save, exam_update, exam_delete, exam_status, exam_new_version,
                exam_try, exam_save_question, exam_delete_question):
         setattr(ApiClient, fn.__name__, fn)
 

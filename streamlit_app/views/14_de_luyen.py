@@ -1,14 +1,15 @@
-"""Quản lý Đề luyện: tải Excel, xem, làm thử, sửa, duyệt, xuất bản, ẩn, tạo bản mới. Mọi kiểm tra nằm ở backend.
+"""Quản lý Đề luyện: tải Word hoặc Excel, xem, làm thử, sửa, duyệt, xuất bản, ẩn, tạo bản mới. Mọi kiểm tra nằm ở backend.
 Chỉ mở khi có STREAMLIT_ACCESS_CODE, không ở chế độ công khai, và tài khoản là admin của backend."""
 import streamlit as st
 
 from api import ApiError
-from logic import EXAM_ACTIONS, EXAM_STATUS_LABELS, EXAM_TYPE_LABELS, admin_page_enabled, exam_row_errors
+from logic import EXAM_ACTIONS, EXAM_STATUS_LABELS, EXAM_TYPE_LABELS, admin_page_enabled, exam_row_errors, plain_markdown, word_questions, word_rows, word_save_errors
 from ui import client, is_public, plain, require_login, show_error
 
 LEVELS = ["A1", "A2", "B1"]
 MINUTES_HELP = "Có số phút thì học viên chọn được Luyện tự do hoặc Thi thử có giờ (đếm ngược, hết giờ tự nộp)."
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 st.title("Đề luyện")
 if is_public() or not admin_page_enabled():
@@ -46,7 +47,96 @@ if notice := st.session_state.pop("exam_notice", None):
     st.success(notice)
 
 # ---------- Tải đề lên ----------
-with st.expander("➕ Tải đề mới lên", expanded=not papers):
+
+
+def saved(paper: dict) -> None:
+    st.session_state["exam_selected"] = paper["paper_id"]
+    st.session_state["exam_notice"] = f"Đã lưu nháp “{paper['title']}” với {paper['question_count']} câu. Hãy xem lại rồi duyệt."
+    st.rerun()
+
+
+def paper_info(key: str) -> dict:
+    """Các ô thông tin chung của đề (hai cách tải dùng chung)."""
+    title = st.text_input("Tên đề", max_chars=200, key=f"{key}_title")
+    level = st.selectbox("Trình độ", LEVELS, key=f"{key}_level")
+    source = st.text_input("Nguồn đề (tự soạn, tên sách…)", max_chars=300, key=f"{key}_source")
+    minutes = st.number_input("Số phút làm bài (0 = không tính giờ)", help=MINUTES_HELP, min_value=0, max_value=300, value=0, key=f"{key}_minutes")
+    return {"title": title.strip(), "level_code": level, "source": source.strip(), "duration_minutes": int(minutes) or None}
+
+
+def word_upload() -> None:
+    st.markdown("Mỗi câu bắt đầu bằng **Câu 1.** (hoặc **Question 1.**, **1.**), phương án là **A. B. C. D.** "
+                "Đáp án: gạch chân chữ cái, dấu * trước chữ cái, tô màu, hoặc bảng đáp án cuối đề.")
+    if "exam_word_template" not in st.session_state:
+        st.session_state["exam_word_template"] = run(api.exam_word_template)
+    if st.session_state["exam_word_template"]:
+        st.download_button("⬇️ Tải file Word mẫu", st.session_state["exam_word_template"], "mau_de_luyen.docx", DOCX)
+    with st.form("word_read"):
+        file = st.file_uploader("File đề (.docx)", type=["docx"], max_upload_size=5)
+        key_file = st.file_uploader("File đáp án (.docx), nếu để riêng", type=["docx"], max_upload_size=5)
+        key_text = st.text_area("Hoặc dán đáp án", placeholder="1A 2C 3B 4D…", height=80, max_chars=20_000)
+        passages = st.checkbox("Chép đoạn văn vào từng câu của bài đọc hiểu", help="App chưa hiện đoạn văn dùng chung cho nhiều câu.")
+        if st.form_submit_button("Đọc file", type="primary"):
+            if file is None:
+                st.error("Hãy chọn file đề.")
+            else:
+                st.session_state.pop("exam_word", None)
+                result = run(lambda: api.exam_word_preview(file.getvalue(), key_file.getvalue() if key_file else None, key_text, passages))
+                if result:
+                    st.session_state["exam_word"] = {**result, "name": file.name, "turn": st.session_state.get("exam_word_turn", 0) + 1}
+                    st.session_state["exam_word_turn"] = st.session_state["exam_word"]["turn"]
+    if "exam_word" in st.session_state:
+        word_review(st.session_state["exam_word"])
+
+
+def word_review(reading: dict) -> None:
+    ready = sum(not it["problems"] for it in reading["items"])
+    waiting = len(reading["items"]) - ready
+    st.subheader(f"Xem trước: {plain_markdown(reading['name'])}")
+    (st.warning if waiting else st.success)(f"Đọc được {len(reading['items'])} câu: {ready} câu dùng được ngay" + (f", {waiting} câu cần xem lại." if waiting else "."))
+    for note in reading["notes"]:
+        st.info(plain_markdown(note))
+    st.caption("Bấm vào ô để sửa. Câu cần xem lại chưa được chọn: sửa xong thì tích “Lưu”. Chỉ những câu có tích “Lưu” được đưa vào đề.")
+    only = st.checkbox(f"Chỉ hiện {waiting} câu cần xem lại", key=f"word_only_{reading['turn']}") if waiting else False
+    rows = st.session_state.setdefault(f"word_rows_{reading['turn']}", word_rows(reading["items"]))
+    groups = [[i for i, it in enumerate(reading["items"]) if it["problems"]], [i for i, it in enumerate(reading["items"]) if not it["problems"]]]
+    edited: dict[int, dict] = {}
+    for g, (label, indexes) in enumerate(zip(("Cần xem lại", "Dùng được ngay"), groups, strict=True)):
+        if not indexes:
+            continue
+        if g == 1 and only:
+            for i, row in st.session_state.get(f"word_done_{reading['turn']}", {}).items():
+                rows[i] = row  # bảng bị ẩn thì Streamlit quên phần đã sửa: chép lại để lúc hiện vẫn còn
+            edited.update({i: rows[i] for i in indexes})
+            continue
+        st.markdown(f"**{label}** ({len(indexes)} câu)")
+        if g == 0:  # ô trong bảng cắt chữ dài: ghi đủ lý do ở đây
+            st.markdown("\n".join(f"- Câu {rows[i]['Câu']}: {plain_markdown(rows[i]['Cần xem lại'])}" for i in indexes))
+        table = st.data_editor([rows[i] for i in indexes], key=f"word_table_{reading['turn']}_{g}", hide_index=True, width="stretch",
+                               disabled=["Câu", "Cần xem lại", "Lấy đáp án từ"],
+                               column_config={"Câu hỏi": st.column_config.TextColumn(width="large"), "Cần xem lại": None})
+        edited.update(dict(zip(indexes, table, strict=True)))
+        if g == 1:
+            st.session_state[f"word_done_{reading['turn']}"] = {i: edited[i] for i in indexes}
+    questions, numbers = word_questions([edited[i] for i in sorted(edited)])
+    with st.form("word_save"):
+        info = paper_info("word")
+        if st.form_submit_button(f"Lưu nháp {len(questions)} câu", type="primary", disabled=not questions):
+            if not info["title"]:
+                st.error("Hãy nhập tên đề.")
+                return
+            try:
+                paper = api.exam_word_save({**info, "questions": questions})
+            except ApiError as error:
+                show_error(error, "exam")
+                if problems := word_save_errors(error.details, numbers):
+                    st.table(problems)
+            else:
+                st.session_state.pop("exam_word", None)
+                saved(paper)
+
+
+def excel_upload() -> None:
     st.markdown("**1.** Tải file mẫu, điền câu hỏi (mỗi dòng một câu), lưu lại dạng .xlsx.")
     if "exam_template" not in st.session_state:
         st.session_state["exam_template"] = run(api.exam_template)
@@ -54,25 +144,28 @@ with st.expander("➕ Tải đề mới lên", expanded=not papers):
         st.download_button("⬇️ Tải file Excel mẫu", st.session_state["exam_template"], "mau_de_luyen.xlsx", XLSX)
     st.markdown("**2.** Điền thông tin và chọn file.")
     with st.form("upload"):
-        title = st.text_input("Tên đề", max_chars=200)
-        level = st.selectbox("Trình độ", LEVELS)
-        source = st.text_input("Nguồn đề (tự soạn, tên sách…)", max_chars=300)
-        minutes = st.number_input("Số phút làm bài (0 = không tính giờ)", help=MINUTES_HELP, min_value=0, max_value=300, value=0)
-        file = st.file_uploader("File Excel (.xlsx)", type=["xlsx"])
+        info = paper_info("excel")
+        file = st.file_uploader("File Excel (.xlsx)", type=["xlsx"], max_upload_size=2)
         if st.form_submit_button("Tải lên và kiểm tra", type="primary"):
-            if not title.strip() or file is None:
+            if not info["title"] or file is None:
                 st.error("Hãy nhập tên đề và chọn file.")
             else:
                 try:
-                    paper = api.exam_import(file.getvalue(), title.strip(), level, source.strip(), int(minutes) or None)
+                    paper = api.exam_import(file.getvalue(), *info.values())
                 except ApiError as error:
                     show_error(error, "exam")
                     if rows := exam_row_errors(error.details):
                         st.table(rows)
                 else:
-                    st.session_state["exam_selected"] = paper["paper_id"]
-                    st.session_state["exam_notice"] = f"Đã lưu nháp “{paper['title']}” với {paper['question_count']} câu. Hãy xem lại rồi duyệt."
-                    st.rerun()
+                    saved(paper)
+
+
+with st.expander("➕ Tải đề mới lên", expanded=not papers or "exam_word" in st.session_state):
+    from_word, from_excel = st.tabs(["Từ file Word", "Từ file Excel"])
+    with from_word:
+        word_upload()
+    with from_excel:
+        excel_upload()
 
 if not papers:
     st.stop()

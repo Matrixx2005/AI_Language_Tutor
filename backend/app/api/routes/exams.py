@@ -3,10 +3,12 @@ import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response
+from pydantic import ValidationError
 
 from app.api.deps import CurrentUser, DbSession, Limits
 from app.core.errors import AppError
 from app.core.limits import log_rejection, rate_limit_error
+from app.exams import word
 from app.exams.questions import QuestionDraft
 from app.exams.workbook import MAX_FILE_BYTES, template
 from app.models import User
@@ -16,17 +18,22 @@ from app.schemas.exam import (
     ExamHistoryItem,
     ExamPaperAdmin,
     ExamPaperAdminDetail,
+    ExamPaperDraftIn,
     ExamPaperRead,
     ExamPaperUpdate,
     ExamQuestionIn,
     ExamResult,
     ExamStatusIn,
+    ExamWordIn,
+    ExamWordPreview,
 )
 from app.services import exams as service
 from app.services.exercises import require_admin
 
 router = APIRouter(prefix="/exams", tags=["exams"])
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+MAX_WORD_BODY = 2 * word.MAX_WORD_BYTES * 4 // 3 + 64 * 1024  # đề + file đáp án dạng base64
 
 
 def _admin(user: CurrentUser) -> User:
@@ -46,14 +53,26 @@ Admin = Annotated[User, Depends(_admin)]
 Learner = Annotated[User, Depends(_learner)]
 
 
-async def _upload(request: Request, _: Admin) -> bytes:
-    """Nội dung file gửi thẳng trong thân yêu cầu (không cần python-multipart); dừng đọc ngay khi quá cỡ."""
+async def _read_body(request: Request, limit: int, message: str) -> bytes:
+    """Đọc thân yêu cầu, dừng ngay khi quá cỡ (không cần python-multipart)."""
     content = bytearray()
     async for chunk in request.stream():
         content += chunk
-        if len(content) > MAX_FILE_BYTES:
-            raise AppError(413, "exam_file_invalid", "File lớn hơn 2 MB.")
+        if len(content) > limit:
+            raise AppError(413, "exam_file_invalid", message)
     return bytes(content)
+
+
+async def _upload(request: Request, _: Admin) -> bytes:
+    return await _read_body(request, MAX_FILE_BYTES, "File lớn hơn 2 MB.")
+
+
+async def _word_upload(request: Request, _: Admin) -> ExamWordIn:
+    body = await _read_body(request, MAX_WORD_BODY, f"File Word lớn hơn {word.MAX_WORD_BYTES // 1024 // 1024} MB.")
+    try:
+        return ExamWordIn.model_validate_json(body)
+    except ValidationError:
+        raise AppError(422, "exam_file_invalid", "Dữ liệu gửi lên không đúng dạng.") from None
 
 
 # ---------- Admin ----------
@@ -62,6 +81,23 @@ async def _upload(request: Request, _: Admin) -> bytes:
 @router.get("/admin/template", include_in_schema=False)
 def admin_template(_: Admin) -> Response:
     return Response(template(), media_type=XLSX, headers={"Content-Disposition": 'attachment; filename="mau_de_luyen.xlsx"'})
+
+
+@router.get("/admin/word/template", include_in_schema=False)
+def admin_word_template(_: Admin) -> Response:
+    return Response(word.template(), media_type=DOCX, headers={"Content-Disposition": 'attachment; filename="mau_de_luyen.docx"'})
+
+
+@router.post("/admin/word/preview", response_model=ExamWordPreview, include_in_schema=False)
+def admin_word_preview(data: Annotated[ExamWordIn, Depends(_word_upload)]):
+    return service.read_word(data.file, key_text=data.key_text, key_file=data.key_file, copy_passages=data.copy_passages)
+
+
+@router.post("/admin/word/papers", response_model=ExamPaperAdminDetail, status_code=201, include_in_schema=False)
+def admin_word_save(data: ExamPaperDraftIn, admin: Admin, db: DbSession):
+    drafts = [QuestionDraft(**q.model_dump()) for q in data.questions]
+    paper = service.create_paper(db, admin, drafts, **data.model_dump(exclude={"questions"}))
+    return service.admin_detail(db, paper.paper_id)
 
 
 @router.get("/admin/papers", response_model=list[ExamPaperAdmin], include_in_schema=False)

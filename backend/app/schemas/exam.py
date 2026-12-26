@@ -5,7 +5,7 @@ import uuid
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Base64Bytes, BaseModel, ConfigDict, Field
 
 
 class ExamPaperAdmin(BaseModel):
@@ -54,6 +54,46 @@ class ExamPaperUpdate(BaseModel):
     level_code: str = Field(default="", max_length=16)
     source: str = Field(default="", max_length=300)
     duration_minutes: int | None = Field(default=None, ge=1, le=300)
+
+
+class ExamPaperDraftIn(BaseModel):
+    """Lưu nháp cả đề từ danh sách câu đã xem lại (nhập từ Word)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: str = Field(min_length=1, max_length=200)
+    level_code: str = Field(max_length=16)
+    source: str = Field(default="", max_length=300)
+    duration_minutes: int | None = Field(default=None, ge=1, le=300)
+    questions: list[ExamQuestionIn] = Field(min_length=1, max_length=200)
+
+
+class ExamWordIn(BaseModel):
+    """File gửi dạng base64 trong JSON để kèm được phần đáp án mà không cần multipart."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    file: Base64Bytes
+    key_file: Base64Bytes | None = None
+    key_text: str = Field(default="", max_length=20_000)
+    copy_passages: bool = False
+
+
+class ExamWordItem(BaseModel):
+    number: int
+    question_type: str
+    prompt: str
+    options: list[str]
+    answers: list[str]
+    explanation: str
+    topic: str
+    answer_source: str
+    problems: list[str]  # rỗng = lưu được ngay
+
+
+class ExamWordPreview(BaseModel):
+    items: list[ExamWordItem]
+    notes: list[str]
 
 
 class ExamStatusIn(BaseModel):

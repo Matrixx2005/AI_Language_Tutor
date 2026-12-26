@@ -34,7 +34,7 @@ def english():
 
 # Chuỗi tiếng Việt KHÔNG gửi cho người học.
 SKIP_FILES = {
-    "exams/questions.py", "exams/workbook.py",  # trang quản trị đề (chỉ tiếng Việt)
+    "exams/questions.py", "exams/workbook.py", "exams/word.py",  # trang quản trị đề (chỉ tiếng Việt)
     "llm/gemini.py", "llm/providers.py", "llm/service.py", "llm/__init__.py",  # lỗi nội bộ, chỉ vào log
     "retrieval/tokenizer.py", "retrieval/citations.py", "core/security.py", "services/question_bank.py",
     "i18n/__init__.py", "db/session.py",
@@ -51,7 +51,7 @@ SKIP_TEXT = re.compile(
     r"|Cô ấy chơi bóng đá mỗi ngày\.)$")
 # Soạn/duyệt đề: chỉ người quản trị thấy (services/exams.py).
 ADMIN_TEXT = re.compile(
-    r"^(Hãy nhập tên đề\.|Có \{\} dòng cần sửa.*|Đề đã có người làm.*|Đề đang xuất bản.*|Một đề tối đa.*|Đề phải còn.*"
+    r"^(Hãy nhập tên đề\.|Có \{\} (?:dòng|câu) cần sửa.*|File Word lớn hơn.*|Dữ liệu gửi lên không đúng dạng\.|Đề đã có người làm.*|Đề đang xuất bản.*|Một đề tối đa.*|Đề phải còn.*"
     r"|Không làm được bước này.*|Bản mới vừa được tạo.*|Trùng với câu .*|File lớn hơn 2 MB\.)$")
 
 
